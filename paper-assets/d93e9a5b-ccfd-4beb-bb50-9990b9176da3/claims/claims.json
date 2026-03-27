@@ -1,0 +1,76 @@
+{
+  "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+  "items": [
+    {
+      "claim_id": "f1aa9c7f-1785-4c55-b73c-cde9c58486d6",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "claim_text": "# A Systematic Review and Meta-Analysis of Efficacy and Safety of Liraglutide in Patients with Type 2 Diabetes Mellitus\n\nShashank Joshi<sup>1</sup>, Ashok Kumar Das<sup>2</sup>, Kamlesh Khunti<sup>3</sup>, Sachin Khunti<sup>4</sup>, Sanjay Yallappa Choudhari<sup>5</sup>\n\n<sup>1</sup>Lilavati Hospital and Joshi Clinic, Mumbai, India; <sup>2</sup>Department of Medicine & Endocrinology, MGMCRI, Sri Balaji Vidyapeeth, Pondicherry, India; <sup>3</sup>University of Leicester, Leicester, UK; <sup>4</sup>Leicester General Practice Training Scheme, Leicester, UK; <sup>5</sup>Medical Affairs, Glenmark Pharmaceuticals Ltd, Mumbai, India\n\nCorrespondence: Sanjay Yallappa Choudhari, Medical Affairs, Glenmark Pharmaceuticals Ltd, Mumbai, India, Email Sanjay.Choudhari@glenmarkpharma.com\n\nBackground: Obesity plays a pivotal and modifiable role in the development and progression of type 2 diabetes mellitus (T2DM).",
+      "claim_type": "harm",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.875
+    },
+    {
+      "claim_id": "6117e496-1714-4537-ae59-fa183ba37685",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "claim_text": "Clinicians increasingly use lower doses of liraglutide (1.2 mg and 1.8 mg) to achieve clinically meaningful weight loss while maintaining effective glycemic control in people with T2DM and obesity.",
+      "claim_type": "benefit",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.825
+    },
+    {
+      "claim_id": "2c748bad-b89b-4c0b-864a-9e0cb3d0d599",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "claim_text": "In this meta-analysis, we compared the efficacy and safety of liraglutide 1.2 mg and 1.8 mg in this population.",
+      "claim_type": "observation",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.775
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "b4ce79c0-76c8-43a7-bbfb-fddc024a63c5",
+      "claim_id": "f1aa9c7f-1785-4c55-b73c-cde9c58486d6",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "source_basis": "full_text",
+      "text_span": "# A Systematic Review and Meta-Analysis of Efficacy and Safety of Liraglutide in Patients with Type 2 Diabetes Mellitus\n\nShashank Joshi<sup>1</sup>, Ashok Kumar Das<sup>2</sup>, Kamlesh Khunti<sup>3</sup>, Sachin Khunti<sup>4</sup>, Sanjay Yallappa Choudhari<sup>5</sup>\n\n<sup>1</sup>Lilavati Hospital and Joshi Clinic, Mumbai, India; <sup>2</sup>Department of Medicine & Endocrinology, MGMCRI, Sri Balaji Vidyapeeth, Pondicherry, India; <sup>3</sup>University of Leicester, Leicester, UK; <sup>4</sup>Leicester General Practice Training Scheme, Leicester, UK; <sup>5</sup>Medical Affairs, Glenmark Pharmaceuticals Ltd, Mumbai, India\n\nCorrespondence: Sanjay Yallappa Choudhari, Medical Affairs, Glenmark Pharmaceuticals Ltd, Mumbai, India, Email Sanjay.Choudhari@glenmarkpharma.com\n\nBackground: Obesity plays a pivotal and modifiable role in the development and progression of type 2 diabetes mellitus (T2DM).",
+      "location_hint": "full.md:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "7e3ec8ee-9c14-44fa-8389-ac0a677a560f",
+      "claim_id": "6117e496-1714-4537-ae59-fa183ba37685",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "source_basis": "full_text",
+      "text_span": "Clinicians increasingly use lower doses of liraglutide (1.2 mg and 1.8 mg) to achieve clinically meaningful weight loss while maintaining effective glycemic control in people with T2DM and obesity.",
+      "location_hint": "full.md:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "d25e54a9-3737-48f7-98e9-ed0cebd1a0a1",
+      "claim_id": "2c748bad-b89b-4c0b-864a-9e0cb3d0d599",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "source_basis": "full_text",
+      "text_span": "In this meta-analysis, we compared the efficacy and safety of liraglutide 1.2 mg and 1.8 mg in this population.",
+      "location_hint": "full.md:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    }
+  ]
+}

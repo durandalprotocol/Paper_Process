@@ -1,0 +1,2140 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.112,
+                0.052,
+                0.51,
+                0.073
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.783,
+                0.047,
+                0.913,
+                0.082
+            ],
+            "angle": 0,
+            "content": "Dovepress Taylor & Francis Group"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.112,
+                0.099,
+                0.129,
+                0.115
+            ],
+            "angle": 0,
+            "content": "a"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.132,
+                0.102,
+                0.255,
+                0.113
+            ],
+            "angle": 0,
+            "content": "Open Access Full Text Article"
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.666,
+                0.102,
+                0.914,
+                0.116
+            ],
+            "angle": 0,
+            "content": "CLINICAL TRIAL REPORT"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.112,
+                0.123,
+                0.868,
+                0.296
+            ],
+            "angle": 0,
+            "content": "Safety, Tolerability, and Pharmacokinetics of HBM9378 (SKB378/WIN378), a Fully Human IgGI Monoclonal Antibody Against TSLP After Single Ascending Doses in Chinese Healthy Subjects"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.108,
+                0.311,
+                0.844,
+                0.348
+            ],
+            "angle": 0,
+            "content": "Xiaojia Yang\\(^{1, *}\\), Min Xu\\(^{1, *}\\), Nan Cao\\(^{2}\\), Shuai Zhao\\(^{2}\\), Yuanqing Wei\\(^{2}\\), Jia Lu\\(^{2}\\), Ruixuan Luo\\(^{2}\\), Junyou Ge\\(^{3}\\), Xiaolu Tao\\(^{2}\\), Wen He\\(^{1}\\)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.36,
+                0.916,
+                0.41
+            ],
+            "angle": 0,
+            "content": "\\(^{1}\\)Geriatric Diseases Institute of Chengdu/Cancer Prevention and Treatment Institute of Chengdu, Chengdu Fifth People's Hospital (The Second Clinical Medical College, Affiliated Fifth People's Hospital of Chengdu University of Traditional Chinese Medicine), Chengdu, 611137, People's Republic of China; \\(^{2}\\)Harbour BioMed, Shanghai, 201203, People's Republic of China; \\(^{3}\\)Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd./National Engineering Research Center of Targeted Biologics, Chengdu, 611137, People's Republic of China"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.111,
+                0.42,
+                0.38,
+                0.433
+            ],
+            "angle": 0,
+            "content": "*These authors contributed equally to this work"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.445,
+                0.914,
+                0.482
+            ],
+            "angle": 0,
+            "content": "Correspondence: Wen He, Geriatric Diseases Institute of Chengdu/Cancer Prevention and Treatment Institute of Chengdu, Chengdu Fifth People's Hospital (The Second Clinical Medical College, Affiliated Fifth People's Hospital of Chengdu University of Traditional Chinese Medicine), Chengdu, 611137, People's Republic of China, Email hw_1215@cdutcm.edu.cn"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.507,
+                0.915,
+                0.572
+            ],
+            "angle": 0,
+            "content": "Purpose: HBM9378 (SKB378/WIN378) is a novel monoclonal antibody targeting thymic stromal lymphopoietin (TSLP), characterized by an extended half-life and developed to address the unmet medical need for a more durable and convenient biologic therapy for asthma. This first-in-human (FIH) study was conducted to evaluate the safety, tolerability, pharmacokinetics (PK) and immunogenicity of HBM9378 in healthy subjects, providing essential human data to support further clinical development."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.573,
+                0.915,
+                0.669
+            ],
+            "angle": 0,
+            "content": "Participants and Methods: This Phase I study utilized a single ascending dose (SAD) design with randomization, double-blind, and placebo control. Five dose-escalation cohorts were included: \\(20\\mathrm{mg}\\), \\(60\\mathrm{mg}\\), \\(200\\mathrm{mg}\\), \\(600\\mathrm{mg}\\), and \\(900\\mathrm{mg}\\). Each cohort comprised ten healthy subjects, of whom eight received HBM9378 at the assigned dose and two received placebo. Safety was evaluated through monitoring of adverse events and laboratory assessments. Pharmacokinetics (PK) were characterized by calculating and comparison of key PK parameters. Immunogenicity was assessed by determining the incidence of anti-drug antibody (ADA) following administration."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.672,
+                0.915,
+                0.737
+            ],
+            "angle": 0,
+            "content": "Results: The safety profiles of the HBM9378 dose groups were comparable to those of the placebo group with respect to treatment-emergent adverse events (TEAEs), and no dose-dependent increase in safety risk was observed. The median \\( \\mathrm{T}_{\\mathrm{max}} \\) was 4.05-14.1 days and the mean \\( \\mathrm{T}_{1/2} \\) was 55.0-65.8 days. HBM9378 exposure (\\( C_{\\mathrm{max}} \\) and AUC) increased dose-proportionally across the 20-900 mg dose range, and the ADA incidence during the study was 5% (2/40)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.738,
+                0.915,
+                0.768
+            ],
+            "angle": 0,
+            "content": "Conclusion: HBM9378 was well-tolerated and exhibited a prolonged half-life in healthy subjects. These results support further investigation of HBM9378 in patients with severe immunological disorders."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.77,
+                0.915,
+                0.801
+            ],
+            "angle": 0,
+            "content": "Trial Registration: This trial was registered on ClinicalTrials.gov (NCT05790694) and on the China Center for Drug Evaluation (CDE) platform (CTR20221961)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.11,
+                0.803,
+                0.549,
+                0.818
+            ],
+            "angle": 0,
+            "content": "Keywords: TSLP, half-life extension, asthma, pharmacokinetics, safety"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.111,
+                0.853,
+                0.251,
+                0.87
+            ],
+            "angle": 0,
+            "content": "Introduction"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.873,
+                0.914,
+                0.908
+            ],
+            "angle": 0,
+            "content": "Asthma is a prevalent chronic airway disorder characterized by bronchial hyperreactivity, variable airflow obstruction, and respiratory symptoms. The clinical manifestation, underlying mechanisms and therapeutic responses in asthma are"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.112,
+                0.926,
+                0.303,
+                0.948
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649  \nReceived: 13 June 2025"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.114,
+                0.949,
+                0.253,
+                0.968
+            ],
+            "angle": 0,
+            "content": "Accepted: 25 February 2026  \nPublished: 18 March 2026"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.357,
+                0.926,
+                0.669,
+                0.94
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20 538649"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.357,
+                0.94,
+                0.913,
+                0.976
+            ],
+            "angle": 0,
+            "content": "© 2026 Yang et al. This work is published and licensed by Dove Medical Press Limited. The full terms of this license are available at https://www.dovepress.com/terms.php and incorporate the Creative Commons Attribution - Non Commercial (unported, v4.0) License (http://creativecommons.org/licenses/by-nc/4.0/). By accessing the work you hereby accept the Terms. Non-commercial uses of the work are permitted without any further permission from Dove Medical Press Limited, provided the work is properly attributed. For permission for commercial use of this work, please see paragraphs 4.2 and 5 of our Terms (https://www.dovepress.com/terms.php)."
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.086,
+                0.036,
+                0.142,
+                0.048
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.064,
+                0.885,
+                0.096
+            ],
+            "angle": 0,
+            "content": "considerably heterogeneous,\\(^{1-6}\\) affecting \\(5 - 10\\%\\) of the global population and imposing a substantial health and socioeconomic burden.\\(^{2}\\)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.1,
+                0.887,
+                0.257
+            ],
+            "angle": 0,
+            "content": "Thymic stromal lymphopoietin (TSLP) is produced by various cell types and plays a crucial role in mediating environmentally triggered inflammation through multiple signaling pathways.\\(^{7-10}\\) As a key mediator of asthma pathogenesis,\\(^{11-14}\\) TSLP activates both innate and adaptive immune cascades that contribute to asthmatic inflammation. Elevated TSLP levels in asthma are associated with increased Th2 chemokine and greater disease severity.\\(^{15-17}\\) Hence, TSLP inhibitors have emerged as clinically validated therapeutic strategies for asthma. Phase II/III studies of tezepelumab, a potent TSLP inhibitor, have demonstrated significant and sustained reductions in asthma exacerbations among patients with severe disease.\\(^{18,19}\\) However, limitations remain, including diminished efficacy in patients with lower baseline TSLP levels and unresolved long-term safety uncertainties, such as a higher incidence of serious cardiac adverse events compared to placebo.\\(^{20}\\)"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.259,
+                0.887,
+                0.416
+            ],
+            "angle": 0,
+            "content": "HBM9378 (9378/WIN378) is the second fully human IgG1 monoclonal antibody targeting TSLP developed globally, expressed in Chinese hamster ovary (CHO-K1) cells. It may offer substantial therapeutic benefits for individuals with severe asthma. Notably, HBM9378 exhibits a half-life more than twice that of tezepelumab in both monkeys and humans, along with strong stability at high concentrations, favorable druggability, and improved dosing convenience via subcutaneous administration.[20] The extended half-life of HBM9378 enables reduced dosing frequency while maintaining potent TSLP inhibition, potentially enhancing patient adherence and improving control of asthma symptoms and exacerbations. Preclinical studies have demonstrated proof-of-mechanism for HBM9378 in animal models of asthma. Here, we present the results of first-in-human (FIH) study evaluating the safety, tolerability, pharmacokinetics (PK) and immunogenicity of HBM9378 in healthy male and female subjects."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.433,
+                0.181,
+                0.45
+            ],
+            "angle": 0,
+            "content": "Methods"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.453,
+                0.887,
+                0.522
+            ],
+            "angle": 0,
+            "content": "The study was conducted in accordance with Good Clinical Practice and the Declaration of Helsinki. The study protocol and informed consent forms were approved by the Ethics Committee of the Chengdu Fifth People's Hospital Affiliated to Chengdu University of Traditional Chinese Medicine (Chengdu, China). Written informed consent was obtained from all subjects prior to study enrollment."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.539,
+                0.245,
+                0.559
+            ],
+            "angle": 0,
+            "content": "Study Population"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.56,
+                0.885,
+                0.611
+            ],
+            "angle": 0,
+            "content": "Healthy adults (18-50 years, BMI \\(18 - 28\\mathrm{kg} / \\mathrm{m}^2\\)) meeting gender-specific weight criteria (\\(\\geq 50\\) kg for males; \\(\\geq 45\\) kg for females) were recruited. All subjects were assessed as healthy based on normal or clinically insignificant findings from required examinations, as determined by the investigator."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.613,
+                0.887,
+                0.735
+            ],
+            "angle": 0,
+            "content": "Exclusion criteria included: a history of allergic or hypersensitivity reactions, any clinically significant concomitant disease as determined by the investigator; clinical signs of active infection at screening; history of organ transplantation; receipt of immunosuppressive therapy (except topical glucocorticoids) within 6 months prior to randomization; previous exposure to any biological therapy or participation in other clinical trials with study drug administration within 90 days or 5 half-lives of the study drug prior to randomization; use of prescription drugs, health products, herbal supplements, traditional Chinese medicine or over-the-counter drugs within 4 weeks before randomization; immunization within 4 weeks before randomization or planned immunization during the study or within 4 weeks following study completion."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.737,
+                0.887,
+                0.805
+            ],
+            "angle": 0,
+            "content": "The Safety Analysis Set included all subjects who received any dose of study drug. The PK Analysis Set included all randomized subjects who received any dose of study drug and had at least one valid post-dose drug concentration measurement, while the Immunogenicity Analysis Set comprised randomized subjects who received any dose and had at least one immunogenicity sample test result."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.822,
+                0.21,
+                0.842
+            ],
+            "angle": 0,
+            "content": "Study Design"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.843,
+                0.885,
+                0.876
+            ],
+            "angle": 0,
+            "content": "This randomized, double-blind, placebo-controlled, single ascending dose (SAD) study evaluated five doses (20, 60, 200, 600, and \\(900\\mathrm{mg}\\)) of HBM9378 administered via subcutaneous (SC) injection versus placebo in healthy volunteers."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.878,
+                0.887,
+                0.911
+            ],
+            "angle": 0,
+            "content": "As a FIH study of HBM9378, five cohorts (20, 60, 200, 600, \\(900\\mathrm{mg}\\)) were pre-specified, including two Sentinel Cohorts (20 mg and 900 mg) and three Regular Cohorts (60, 200, 600 mg). In the Sentinel Cohorts (Cohort 1 and 5) the"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.087,
+                0.947,
+                0.097,
+                0.957
+            ],
+            "angle": 0,
+            "content": "2"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.145,
+                0.947,
+                0.29,
+                0.955
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.624,
+                0.946,
+                0.885,
+                0.957
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.859,
+                0.036,
+                0.913,
+                0.047
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.275,
+                0.065,
+                0.472,
+                0.078
+            ],
+            "angle": 0,
+            "content": "Table I Administration Schema"
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.275,
+                0.082,
+                0.751,
+                0.213
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"2\">Cohort</td><td rowspan=\"2\">Cohort Setting</td><td rowspan=\"2\">Dose (mg)</td><td colspan=\"2\">Subjects Number</td><td rowspan=\"2\">Dosing Time</td></tr><tr><td>HBM9378 (SKB378)</td><td>Placebo</td></tr><tr><td>1</td><td>Sentinel</td><td>20</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>2</td><td>Regular</td><td>60</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>3</td><td>Regular</td><td>200</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>4</td><td>Regular</td><td>600</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>5</td><td>Sentinel</td><td>900</td><td>8</td><td>2</td><td>Day 1</td></tr></table>"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.239,
+                0.915,
+                0.329
+            ],
+            "angle": 0,
+            "content": "first two subjects were randomized to receive HBM9378 or placebo at a 1:1 ratio. Following confirmation of safety in these sentinel subjects, the remaining eight subjects were randomized to receive HBM9378 or placebo at a 7:1 ratio. In each Regular Cohort (Cohort 2, 3 and 4), all ten subjects were randomized to receive HBM9378 or placebo at an 8:2 ratio. Dose escalation decisions were made based on a blinded review of safety and tolerability data through visit 8 (inclusive) for all dosed subjects in the preceding cohort. Detailed cohort and dosing information is presented in Table 1."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.331,
+                0.915,
+                0.436
+            ],
+            "angle": 0,
+            "content": "This study was exploratory and did not involve formal hypothesis testing; therefore, no formal sample size calculation was performed. A fixed sample size of 50 subjects (10 per cohort) was planned. A cohort size of 10 subjects (8 active: 2 placebo) facilitates blinded placebo control to better distinguish drug-related adverse events from background events, allows detection of common safety signals, and provides sufficient pharmacokinetic data for reliable initial modeling and parameter estimation. This approach is a pragmatic, historically established standard supporting safe and efficient dose escalation."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.115,
+                0.461,
+                0.69,
+                0.481
+            ],
+            "angle": 0,
+            "content": "Pharmacokinetic (PK) and Immunogenicity Sample Collection"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.482,
+                0.915,
+                0.626
+            ],
+            "angle": 0,
+            "content": "In cohorts 1, 2 and 3, blood samples were collected at predetermined time points to measure serum concentrations of HBM9378. PK samples were collected at predose on Day 1 and at 4 hours, 24 hours, 48 hours, 96 hours, 168 hours, Day 15, Day 29, Day 43, Day 57, Day 85 and Day 113 postdose. Immunogenicity samples were collected at predose on Day 1 and on Day 29, Day 85 and Day 113 postdose. In Cohorts 4 and 5, PK samples were collected at predose on Day 1 and at 4 hours, 24 hours, 48 hours, 96 hours, 168 hours, Day 15, Day 29, Day 43, Day 57, Day 85, Day 113, Day 169 and Day 225 postdose. Immunogenicity samples were collected at predose on Day 1 and on Day 29, Day 85, Day 169 and Day 225 postdose. All samples were processed according to the lab manual and stored at \\(-80^{\\circ}\\mathrm{C}\\) until transfer to the central lab for analysis."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.115,
+                0.65,
+                0.395,
+                0.668
+            ],
+            "angle": 0,
+            "content": "Pharmacokinetic Assessments"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.671,
+                0.915,
+                0.796
+            ],
+            "angle": 0,
+            "content": "Serum concentrations of HBM9378 were measured using a fully validated enzyme-linked immunosorbent assay (ELISA). The assay utilized the drug target (TSLP), which was coated onto 96-well ELISA plates to capture HBM9378. Bound HBM9378 was detected with a specific detection antibody, followed by Goat anti-Mouse IgG conjugated to horseradish peroxidase (HRP). Tetramethylbenzidine (TMB) substrate solution was added for color development, which was terminated by the addition of 2N sulfuric acid. Absorbance was measured at \\(450~\\mathrm{nm}\\) and \\(620~\\mathrm{nm}\\) using a Molecule Devices SpectraMax plate reader. Serum concentrations of HBM9378 were determined by nonlinear regression curve. The quantification range of the assay was \\(40.0 - 2000~\\mathrm{ng / mL}\\)."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.798,
+                0.915,
+                0.886
+            ],
+            "angle": 0,
+            "content": "PK parameters were calculated using a non-compartment model with Phoenix WinNonlin version 8.4 (Certara, L.P., Princeton, NJ, USA). Key PK parameters included maximum observed serum concentration \\((\\mathrm{C}_{\\mathrm{max}})\\), time to reach \\(\\mathrm{C}_{\\mathrm{max}}\\) \\((\\mathrm{T}_{\\mathrm{max}})\\), area under the concentration-time curve (AUC) from time zero to the last measurable concentration \\((\\mathrm{AUC}_{\\mathrm{last}})\\) and to infinity \\((\\mathrm{AUC}_{0 - \\infty})\\), terminal elimination half-life \\((\\mathrm{T}_{1 / 2})\\), apparent total clearance \\((\\mathrm{CL} / \\mathrm{F})\\), and apparent volume of distribution \\((\\mathrm{Vd} / \\mathrm{F})\\). AUC calculations employed the Linear Up Log Down method."
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.114,
+                0.947,
+                0.38,
+                0.959
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.712,
+                0.947,
+                0.857,
+                0.955
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.902,
+                0.947,
+                0.912,
+                0.959
+            ],
+            "angle": 0,
+            "content": "3"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.086,
+                0.036,
+                0.142,
+                0.048
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.064,
+                0.47,
+                0.084
+            ],
+            "angle": 0,
+            "content": "Anti-Drug Antibody (ADA) Assessments"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.086,
+                0.887,
+                0.191
+            ],
+            "angle": 0,
+            "content": "ADA levels were measured using a fully validated electrochemiluminescence (ECL) assay employing a bridging design. Anti-HBM9378 antibodies present in human serum were captured on ELISA plates pre-coated with HBM9378 and subsequently incubated with ruthenium-labeled HBM9378 and biotin-labeled HBM9378, forming a \"biotinylated-HBM9378-ADA-HBM9378-ruthenylated\" complex. The complex was then transferred to Streptavidin-coated Meso Scale Discovery (SA-MSD) plates. Following incubation and the addition of MSD read buffer, electrochemiluminescent signals were detected using an MSD reader."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.109,
+                0.194,
+                0.645,
+                0.21
+            ],
+            "angle": 0,
+            "content": "The ADA incidence was evaluated in all subjects who received the active drug."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.234,
+                0.419,
+                0.254
+            ],
+            "angle": 0,
+            "content": "Safety and Tolerability Assessments"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.256,
+                0.887,
+                0.343
+            ],
+            "angle": 0,
+            "content": "Safety and tolerability were evaluated based on treatment-emergent adverse events (TEAEs), serious adverse events (SAEs), clinical laboratory parameters, vital signs, physical examinations, and electrocardiograms (ECGs). All TEAEs were coded according to Medical Dictionary for Regulatory Activities (MedDRA) version 26.1 and their severity was graded using Common Terminology Criteria for Adverse Events (CTCAE) version 5.0. The causal relationship between study treatment and each TEAE was assessed as either Related or Not Related."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.368,
+                0.257,
+                0.388
+            ],
+            "angle": 0,
+            "content": "Statistical Analysis"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.389,
+                0.887,
+                0.587
+            ],
+            "angle": 0,
+            "content": "Statistical analyses were performed using SAS software (version 9.4, SAS Institute, Inc). Demographic characteristics, PK parameters, immunogenicity results and Adverse events (AEs) were summarized using descriptive statistics for continuous variables and frequency counts (number and percentage of subjects) for categorical variables. Dose proportionality across the evaluated dose range was assessed based on the PK parameters \\( C_{\\mathrm{max}} \\) and AUC. The linear relationship between the natural logarithm-transformed PK parameters (\\( C_{\\mathrm{max}} \\) or AUC) and the natural logarithm-transformed dose received in mg was evaluated using a power model, expressed as: \\( \\log(PK \\, parameter) = \\alpha + \\beta \\cdot \\log(dose) + \\varepsilon \\), where \\( \\alpha \\) is the intercept, \\( \\beta \\) represents the slope and \\( \\varepsilon \\) denotes error term. Among them, the slope (\\( \\beta \\)) reflects the relationship between the PK parameter and dose. Estimated slope (\\( \\beta \\)) values with their corresponding \\( 90\\% \\) confidence intervals were provided. PK Analysis Set, as defined in the method section, was utilized for dose proportionality assessment. In the dataset, BLQ (below limit of quantification) prior to \\( C_{\\mathrm{max}} \\) were set to 0, and those after \\( C_{\\mathrm{max}} \\) were set to \"ND\" before PK parameter calculation for modelling."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.611,
+                0.166,
+                0.628
+            ],
+            "angle": 0,
+            "content": "Results"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.633,
+                0.245,
+                0.651
+            ],
+            "angle": 0,
+            "content": "Study Population"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.653,
+                0.887,
+                0.813
+            ],
+            "angle": 0,
+            "content": "A total of 209 healthy subjects were screened, of whom 50 were enrolled in the study, as depicted in Figure 1. Of these, 40 subjects received HBM9378 and 10 received placebo. Forty-eight subjects completed the study. One subject from Cohort 4 was found to be pregnant on Day 175 (with an estimated conception date on Day 136), underwent elective abortion on Day 179, and was subsequently withdrawn prematurely from the study on Day 188. Another subject from the placebo cohort was withdrawn due to an AE of ruptured ectopic pregnancy. The mean (SD) age of the enrolled subjects was 27 (5.3) years, ranging from 20 to 41 years. Among the subjects, \\(70.0\\%\\) were male and \\(30.0\\%\\) were female, all were of Asian descent. Regarding smoking status, 48 subjects \\((96.0\\%)\\) were never smokers while 2 subjects \\((4.0\\%)\\) were former smokers. Demographics and baseline characteristics are presented in Table 2, all groups exhibited comparable and well-balanced baseline characteristics."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.838,
+                0.302,
+                0.857
+            ],
+            "angle": 0,
+            "content": "Exposure of HBM9378"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.086,
+                0.86,
+                0.887,
+                0.911
+            ],
+            "angle": 0,
+            "content": "Exposure to HBM9378 is summarized in Table 3. All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of \\(100\\%\\) with no interruptions in dosing. Subjects in Cohorts 1, 2 and 3 were followed for 107 to 115 days post-injection, while those in Cohorts 4 and 5 were followed for 188 to 225 days."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.087,
+                0.947,
+                0.097,
+                0.957
+            ],
+            "angle": 0,
+            "content": "4"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.145,
+                0.947,
+                0.29,
+                0.955
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.625,
+                0.947,
+                0.885,
+                0.957
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.858,
+                0.036,
+                0.913,
+                0.047
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.115,
+                0.066,
+                0.913,
+                0.221
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.114,
+                0.233,
+                0.258,
+                0.245
+            ],
+            "angle": 0,
+            "content": "Figure 1 Subject Disposition."
+        },
+        {
+            "type": "image_footnote",
+            "bbox": [
+                0.114,
+                0.245,
+                0.916,
+                0.303
+            ],
+            "angle": 0,
+            "content": "Note: Inclusion Criteria: healthy Chinese male and females aged \\(\\geq 18\\) and \\(\\leq 50\\) years, males weight \\(\\geq 50\\mathrm{kg}\\), females \\(\\geq 45\\mathrm{kg}\\), and all subjects with body mass index (BMI) \\(18 - 28\\mathrm{kg} / \\mathrm{m}^2\\); females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical examination, vital signs, ECG, lab safety parameters, injection site reaction, AEs, SAEs), 2) Pharmacokinetics (include \\(C_{\\max}\\), \\(T_{\\max}\\), \\(AUC_{\\text{last}}\\), \\(AUC_{0-\\infty}\\), \\(T_{1/2}\\), \\(CL/F\\), \\(V_d/F\\)), and Secondary Endpoint 1) Immunogenicity (include ADA positive rate)."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.114,
+                0.326,
+                0.172,
+                0.346
+            ],
+            "angle": 0,
+            "content": "Safety"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.347,
+                0.916,
+                0.485
+            ],
+            "angle": 0,
+            "content": "Among subjects receiving HBM9378 and placebo, 36 (90.0%) and 9 (90.0%) subjects experienced TEAEs, respectively, while 24 (60.0%) and 6 (60.0%) subjects experienced treatment-related adverse events (TRAEs). All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported. In the placebo group, no TEAEs resulted in discontinuation or death. One subject in placebo group experienced a Grade 4 TEAE (Subject ID: 1001171, Preferred Term: ruptured ectopic pregnancy, which was also reported as a SAE and led to withdraw from the study; this event was unrelated to placebo administration). No injection site reactions were observed in any dose group. Except for the Grade 4 ruptured ectopic pregnancy, all other TEAEs were Grade 1-2 and most resolved spontaneously without medical intervention."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.488,
+                0.916,
+                0.646
+            ],
+            "angle": 0,
+            "content": "TRAEs with an incidence of \\(\\geq 5\\%\\) in any HBM9378 dose group compared to placebo are summarized in Table 4. By worst CTCAE grade, all TRAEs were Grade 1 except for two Grade 2 TRAEs, each occurring in one subject from the \\(20\\mathrm{mg}\\) and \\(200\\mathrm{mg}\\) groups. The Grade 2 TRAEs were acute pericoronitis (Preferred Term: Pericoronitis) in the HBM9378 \\(20\\mathrm{mg}\\) group, which occurred on Day 53 and resolved on Day 59 following treatment with ornidazole, and liver enzymes elevations (Preferred Term: Alanine aminotransferase increased, Aspartate aminotransferase increased, and Gamma-glutamyltransferase increased) in the HBM9378 \\(200\\mathrm{mg}\\) group, which occurred on Day 85, were not associated with increases in bilirubin or alkaline phosphatase and resolved with hepatoprotective therapy (bicycloI and polyene phosphatidylcholine). No other subjects developed liver enzyme elevations during the study period. All TRAEs in the placebo group were Grade 1."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.114,
+                0.663,
+                0.279,
+                0.681
+            ],
+            "angle": 0,
+            "content": "Pharmacokinetics"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.684,
+                0.916,
+                0.841
+            ],
+            "angle": 0,
+            "content": "Serum concentrations of HBM9378 post single SC dose were measured in the 40 subjects received HBM9378. PK parameters are summarized in Table 5, and PK profiles are presented in Figure 2 and 3. Following a single SC injection of \\(20\\mathrm{mg}\\), \\(60\\mathrm{mg}\\), \\(200\\mathrm{mg}\\), \\(600\\mathrm{mg}\\), and \\(900\\mathrm{mg}\\) HBM9378, the median \\(\\mathrm{T}_{\\mathrm{max}}\\) ranged from 4.05–14.1 days. The mean \\(\\mathrm{C}_{\\mathrm{max}}\\) (mean \\(\\pm\\) SD) was \\(1.71 \\pm 0.2171\\), \\(5.12 \\pm 1.593\\), \\(22.3 \\pm 6.892\\), \\(54.2 \\pm 17.64\\) and \\(114 \\pm 19.94~\\mu \\mathrm{g / mL}\\), respectively. The mean \\(\\mathrm{AUC}_{\\mathrm{last}}\\) (mean \\(\\pm\\) SD) was \\(122 \\pm 17.40\\), \\(332 \\pm 85.24\\), \\(1240 \\pm 280.9\\), \\(4740 \\pm 1254\\) and \\(8550 \\pm 1728~\\mu \\mathrm{g} \\cdot \\mathrm{day / mL}\\), respectively. The mean \\(\\mathrm{AUC}_{0 - \\infty}\\) (mean \\(\\pm\\) SD) for 20, 200, 600 and \\(900\\mathrm{mg}\\) cohorts was \\(156 \\pm 20.88\\), \\(1730 \\pm 419.4\\), \\(5100 \\pm 1362\\) and \\(9430 \\pm 2220~\\mu \\mathrm{g} \\cdot \\mathrm{day / mL}\\), respectively. Due to the small sample size in \\(60\\mathrm{mg}\\) cohort (\\(n = 2\\)), the \\(\\mathrm{AUC}_{0 - \\infty}\\) [mean (minimum, maximum)] was reported as 467 (463, 471) \\(\\mu \\mathrm{g} \\cdot \\mathrm{day / mL}\\). Exposure to HBM9378 (\\(\\mathrm{C}_{\\mathrm{max}}\\) and AUC) increased in a dose-proportional manner across the \\(20 - 900\\mathrm{mg}\\) dose range."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.843,
+                0.913,
+                0.876
+            ],
+            "angle": 0,
+            "content": "The coefficient of variation (CV%) of \\( C_{\\mathrm{max}} \\) for HBM9378 ranged from 12.68% to 32.57%, and for AUC (both \\( \\mathrm{AUC}_{\\mathrm{last}} \\) and \\( \\mathrm{AUC}_{0 - \\infty} \\)) ranged from 13.40% to 26.70%, indicating low to moderate variability for HBM9378."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.878,
+                0.913,
+                0.912
+            ],
+            "angle": 0,
+            "content": "The mean clearance (CL/F) ranged from 0.101 to \\(0.130\\mathrm{L/day}\\) across dose groups; the mean apparent volume of distribution \\((\\mathrm{V_d / F})\\) ranged from 8.54 to \\(11.0~\\mathrm{L}\\); and the mean half-life \\((\\mathrm{T}_{1 / 2})\\) ranged from 55.0 to 65.8 days."
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.114,
+                0.947,
+                0.38,
+                0.959
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.712,
+                0.947,
+                0.857,
+                0.955
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.902,
+                0.947,
+                0.912,
+                0.959
+            ],
+            "angle": 0,
+            "content": "5"
+        }
+    ],
+    [
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.042,
+                0.144,
+                0.052,
+                0.291
+            ],
+            "angle": 90,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.042,
+                0.625,
+                0.052,
+                0.885
+            ],
+            "angle": 90,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.951,
+                0.087,
+                0.962,
+                0.141
+            ],
+            "angle": 90,
+            "content": "Yang et al"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.091,
+                0.257,
+                0.356,
+                0.274
+            ],
+            "angle": 0,
+            "content": "Table 2 The Demographics and Baseline Characteristics"
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.089,
+                0.277,
+                0.933,
+                0.725
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"2\"></td><td colspan=\"5\">HBM9378 (SKB378)</td><td rowspan=\"2\">Placebo\n(N = 10)</td><td rowspan=\"2\">Total\n(N = 50)</td></tr><tr><td>Cohort 1: 20 mg\n(N = 8)</td><td>Cohort 2: 60 mg\n(N = 8)</td><td>Cohort 3: 200 mg\n(N = 8)</td><td>Cohort 4: 600 mg\n(N = 8)</td><td>Cohort 5: 900 mg\n(N = 8)</td></tr><tr><td>Age (years)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>25 (3.3)</td><td>31 (6.8)</td><td>26 (6.0)</td><td>25 (2.0)</td><td>28 (5.6)</td><td>29 (5.3)</td><td>27 (5.3)</td></tr><tr><td>Median (Q1, Q3)</td><td>26 (23, 27)</td><td>30 (26, 38)</td><td>24 (22, 28)</td><td>25 (25, 27)</td><td>27 (24, 33)</td><td>27 (26, 33)</td><td>26 (24, 29)</td></tr><tr><td>Sex N (%)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Male</td><td>6 (75.0%)</td><td>4 (50.0%)</td><td>7 (87.5%)</td><td>5 (62.5%)</td><td>6 (75.0%)</td><td>7 (70.0%)</td><td>35 (70.0%)</td></tr><tr><td>Female</td><td>2 (25.0%)</td><td>4 (50.0%)</td><td>1 (12.5%)</td><td>3 (37.5%)</td><td>2 (25.0%)</td><td>3 (30.0%)</td><td>15 (30.0%)</td></tr><tr><td>Race N (%)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Asian</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>10 (100%)</td><td>50 (100%)</td></tr><tr><td>Other</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Height (cm)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>167.4 (3.19)</td><td>162.4 (8.51)</td><td>169.1 (6.79)</td><td>165.3 (6.95)</td><td>169.4 (4.27)</td><td>165.6 (8.92)</td><td>166.5 (6.95)</td></tr><tr><td>Median (Q1,Q3)</td><td>168.0 (164.5, 169.3)</td><td>162.8 (156.0, 167.0)</td><td>167.8 (165.0, 174.0)</td><td>165.0 (160.3, 170.8)</td><td>168.5 (166.3, 171.8)</td><td>167.0 (157.5,173.0)</td><td>167.0 (163.0, 171.5)</td></tr><tr><td>Weight (kg)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>63.2 (7.59)</td><td>56.4 (4.85)</td><td>63.9 (8.54)</td><td>62.0 (11.13)</td><td>62.8 (9.94)</td><td>60.7 (5.81)</td><td>61.5 (8.13)</td></tr><tr><td>Median (Q1, Q3)</td><td>62.1 (58.6, 68.4)</td><td>53.9 (53.3,58.8)</td><td>64.7 (59.1, 69.8)</td><td>60.8 (52.4, 66.2)</td><td>60.1 (55.8, 66.6)</td><td>61.6 (55.7, 66.2)</td><td>60.7 (54.2, 66.2)</td></tr><tr><td>BMI (kg/m2)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>22.5 (2.24)</td><td>21.5 (1.82)</td><td>22.3 (2.39)</td><td>22.6 (2.69)</td><td>21.9 (2.91)</td><td>22.2 (1.52)</td><td>22.1 (2.20)</td></tr><tr><td>Median (Q1, Q3)</td><td>21.6 (21.4, 24.2)</td><td>21.2 (20.1, 23.1)</td><td>23.0 (19.9, 24.2)</td><td>22.6 (20.2, 23.7)</td><td>21.4 (19.4, 24.1)</td><td>21.9 (21.3, 22.6)</td><td>22.0 (20.5, 23.6)</td></tr></table>"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.859,
+                0.036,
+                0.913,
+                0.047
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.114,
+                0.065,
+                0.371,
+                0.079
+            ],
+            "angle": 0,
+            "content": "Table 3 Exposure of HBM9378 (SKB378)"
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.113,
+                0.082,
+                0.915,
+                0.417
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"3\"></td><td colspan=\"5\">HBM9378 (SKB378)</td><td rowspan=\"2\">Placebo</td><td rowspan=\"2\">Total</td></tr><tr><td>Cohort 1: 20 mg</td><td>Cohort 2: 60 mg</td><td>Cohort 3: 200 mg</td><td>Cohort 4: 600 mg</td><td>Cohort 5: 900 mg</td></tr><tr><td>(N = 8)</td><td>(N = 8)</td><td>(N = 8)</td><td>(N = 8)</td><td>(N = 8)</td><td>(N = 10)</td><td>(N = 50)</td></tr><tr><td>Infusion to end of follow-up (Days)a</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>107 (0.7)</td><td>113 (0)</td><td>113 (0.7)</td><td>220 (13.1)</td><td>221 (2.3)</td><td>157 (58.6)</td><td>155 (54.8)</td></tr><tr><td>Min, Max</td><td>107, 109</td><td>113, 113</td><td>113, 115</td><td>188, 225</td><td>219, 225</td><td>107, 228</td><td>107, 228</td></tr><tr><td>Average dose (mL)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>0.14 (0)</td><td>0.4 (0)</td><td>1.34 (0)</td><td>4 (0)</td><td>6 (0)</td><td>2.38 (2.392)</td><td>2.38 (2.292)</td></tr><tr><td>Min, Max</td><td>0.14, 0.14</td><td>0.4, 0.4</td><td>1.34, 1.34</td><td>4, 4</td><td>6, 6</td><td>0.14, 6</td><td>0.14, 6</td></tr><tr><td>Complianceb</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td></tr><tr><td>Min, Max</td><td>100, 100</td><td>100, 100</td><td>100, 100</td><td>100, 100</td><td>100, 100</td><td>100, 100</td><td>100, 100</td></tr><tr><td>&lt;80%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>80%--&lt;125%</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>10 (100%)</td><td>50 (100%)</td></tr><tr><td>≥125%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Infusion status</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Finished</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>10 (100%)</td><td>50 (100%)</td></tr><tr><td>Interrupted</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.114,
+                0.42,
+                0.913,
+                0.431
+            ],
+            "angle": 0,
+            "content": "Notes: a Infusion to end of follow-up = date of study completion or early withdrawal - date of dose + 1. b Compliance (%) = actual dose (mL)/planned dose (mL) × 100."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.115,
+                0.466,
+                0.409,
+                0.485
+            ],
+            "angle": 0,
+            "content": "Dose-Exposure Proportionality"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.115,
+                0.487,
+                0.913,
+                0.537
+            ],
+            "angle": 0,
+            "content": "Results from the power model analysis are shown in Table 6. The \\(\\beta\\) value for \\(\\mathrm{AUC}_{0 - \\infty}\\) was 1.05 (90% confidence interval: 1.00-1.10), and the \\(\\beta\\) value for \\(C_{\\mathrm{max}}\\) was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure (\\(C_{\\mathrm{max}}\\) and AUC) increased near dose-proportionally over the range of 20-900 mg."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.115,
+                0.556,
+                0.344,
+                0.575
+            ],
+            "angle": 0,
+            "content": "Immunogenicity Analysis"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.115,
+                0.577,
+                0.913,
+                0.645
+            ],
+            "angle": 0,
+            "content": "ADA results for each dose group following SC injection of HBM9378 are summarized in Table 7. Two subjects tested positive for ADA; both were treatment-induced ADA and exhibited low titers. One subject in the \\(20\\mathrm{mg}\\) cohort was ADA-positive on Day 85 but reverted to negative on Day 113. Another subject in the \\(60\\mathrm{mg}\\) cohort was ADA-positive on Day 113 (end of study). The overall incidence of ADA was \\(5.0\\%\\) (2/40)."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.115,
+                0.663,
+                0.228,
+                0.681
+            ],
+            "angle": 0,
+            "content": "Discussion"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.115,
+                0.685,
+                0.913,
+                0.717
+            ],
+            "angle": 0,
+            "content": "This study provides preliminary safety data in humans and a comprehensive evaluation of the PK characteristics following single escalating doses of HBM9378, a fully human IgG1 monoclonal antibody targeting TSLP."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.115,
+                0.72,
+                0.913,
+                0.911
+            ],
+            "angle": 0,
+            "content": "Overall, HBM9378 was safe and well tolerated after a single SC injection of 20 to \\(900\\mathrm{mg}\\) in healthy Chinese subjects. The incidence of TEAEs in the HBM9378 dose groups was the same compared to that in the placebo group. Except for a single case of ruptured ectopic pregnancy requiring hospitalization in the placebo group, all other TEAEs were Grade 1-2. No SAEs, deaths, or TEAEs leading to study discontinuation or withdrawal occurred in any of the HBM9378 dose groups. No injection site reactions or hypersensitivity-related AEs were observed in either the HBM9378 or placebo groups. There was no evidence of an increased safety risk associated with escalating doses of HBM9378. In contrast to products of the same mechanism of action (MOA) such as tezepelumab, commonly reported adverse reactions of pharyngitis, arthralgia, back pain and hypersensitivities including rash were not observed in this study. Only one subject from \\(20\\mathrm{mg}\\) group reported treatment-related Grade 1 conjunctivitis. However, due to the limited clinical data available, the safety profile of HBM9378 is not yet fully established, which may partly explain differences in observed adverse event types."
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.114,
+                0.947,
+                0.38,
+                0.959
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.712,
+                0.947,
+                0.857,
+                0.955
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.902,
+                0.948,
+                0.912,
+                0.959
+            ],
+            "angle": 0,
+            "content": "7"
+        }
+    ],
+    [
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.04,
+                0.623,
+                0.053,
+                0.885
+            ],
+            "angle": 90,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.04,
+                0.086,
+                0.053,
+                0.099
+            ],
+            "angle": 90,
+            "content": "8"
+        },
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.042,
+                0.142,
+                0.053,
+                0.292
+            ],
+            "angle": 90,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.042,
+                0.385,
+                0.053,
+                0.509
+            ],
+            "angle": 90,
+            "content": ""
+        },
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.042,
+                0.599,
+                0.053,
+                0.749
+            ],
+            "angle": 90,
+            "content": "Drug Design, Development"
+        },
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.042,
+                0.75,
+                0.053,
+                0.885
+            ],
+            "angle": 90,
+            "content": "ment and Therapy 2026:20"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.089,
+                0.14,
+                0.686,
+                0.16
+            ],
+            "angle": 0,
+            "content": "Table 4 Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo"
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.089,
+                0.162,
+                0.933,
+                0.825
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"2\">Category</td><td colspan=\"6\">HBM9378 (SKB378)</td><td rowspan=\"2\">Placebo(N = 10)n (%)</td></tr><tr><td>Cohort 1: 20 mg(N = 8) n (%)</td><td>Cohort 2: 60 mg(N = 8) n (%)</td><td>Cohort 3: 200 mg (N = 8) n (%)</td><td>Cohort 4: 600 mg(N = 8) n (%)</td><td>Cohort 5: 900 mg(N = 8) n (%)</td><td>Total(N = 40)n (%)</td></tr><tr><td>AE Summary</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>TEAE</td><td>8 (100)</td><td>8 (100)</td><td>6 (75.0)</td><td>8 (100)</td><td>6 (75.0)</td><td>36 (90.0)</td><td>9 (90.0)</td></tr><tr><td>≥ Grade 3 TEAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (10.0)</td></tr><tr><td>TRAE</td><td>5 (62.5)</td><td>4 (50.0)</td><td>6 (75.0)</td><td>6 (75.0)</td><td>3 (37.5)</td><td>24 (60.0)</td><td>6 (60.0)</td></tr><tr><td>≥ Grade 3 TRAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>SAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (10.0)</td></tr><tr><td>Treatment-related SAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td colspan=\"8\">Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo</td></tr><tr><td>System Organ Class/Preferred Term</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Investigations</td><td>4 (50.0)</td><td>4 (50.0)</td><td>5 (62.5)</td><td>6 (75.0)</td><td>3 (37.5)</td><td>22 (55.0)</td><td>3 (30.0)</td></tr><tr><td>White blood cells urine positive</td><td>0</td><td>2 (25.0)</td><td>1 (12.5)</td><td>3 (37.5)</td><td>1 (12.5)</td><td>7 (17.5)</td><td>1 (10.0)</td></tr><tr><td>Alanine aminotransferase increased</td><td>1 (12.5)</td><td>0</td><td>3 (37.5)</td><td>1 (12.5)</td><td>1 (12.5)</td><td>6 (15.0)</td><td>0</td></tr><tr><td>Red blood cells urine positive</td><td>2 (25.0)</td><td>1 (12.5)</td><td>0</td><td>1 (12.5)</td><td>1 (12.5)</td><td>5 (12.5)</td><td>0</td></tr><tr><td>Urinary occult blood positive</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>2 (25.0)</td><td>0</td><td>4 (10.0)</td><td>0</td></tr><tr><td>Gamma-glutamyltransferase increased</td><td>0</td><td>0</td><td>2 (25.0)</td><td>0</td><td>0</td><td>2 (5.0)</td><td>0</td></tr><tr><td>Blood uric acid increased</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>2 (5.0)</td><td>0</td></tr><tr><td>Low density lipoprotein increased</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Lymphocyte count decreased</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Protein urine present</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Urobilinogen urine increased</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Basophil percentage increased</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Aspartate aminotransferase increased</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Electrocardiogram ST segment depression</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Blood triglycerides increased</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Infections and infectious diseases</td><td>3 (37.5)</td><td>1 (12.5)</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>6 (15.0)</td><td>4 (40.0)</td></tr><tr><td>Pericoronitis</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Conjunctivitis</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.089,
+                0.827,
+                0.561,
+                0.842
+            ],
+            "angle": 0,
+            "content": "Abbreviations: TEAE, Treatment-emergent adverse event; TRAE, Treatment-related adverse event; SAE, Serious adverse event."
+        },
+        {
+            "type": "aside_text",
+            "bbox": [
+                0.951,
+                0.086,
+                0.962,
+                0.141
+            ],
+            "angle": 90,
+            "content": "Yang et al"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.858,
+                0.035,
+                0.914,
+                0.048
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.153,
+                0.064,
+                0.819,
+                0.079
+            ],
+            "angle": 0,
+            "content": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS)"
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.155,
+                0.082,
+                0.874,
+                0.328
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"3\">Parameter</td><td colspan=\"10\">HBM9378 (SKB378)</td></tr><tr><td colspan=\"2\">Cohort 1: 20 mg</td><td colspan=\"2\">Cohort 2: 60 mg</td><td colspan=\"2\">Cohort 3: 200 mg</td><td colspan=\"2\">Cohort 4: 600 mg</td><td colspan=\"2\">Cohort 5: 900 mg</td></tr><tr><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td></tr><tr><td rowspan=\"2\">Cmax(μg/mL)</td><td rowspan=\"2\">8</td><td>1.71 ± 0.2171</td><td rowspan=\"2\">8</td><td>5.12 ± 1.593</td><td rowspan=\"2\">8</td><td>22.3 ± 6.892</td><td rowspan=\"2\">8</td><td>54.2 ± 17.64</td><td rowspan=\"2\">8</td><td>114 ± 19.94</td></tr><tr><td>(12.68%)</td><td>(31.09%)</td><td>(30.87%)</td><td>(32.57%)</td><td>(17.46%)</td></tr><tr><td rowspan=\"2\">Tmax(day)</td><td rowspan=\"2\">8</td><td>10.5</td><td rowspan=\"2\">8</td><td>14.1</td><td rowspan=\"2\">8</td><td>7.06</td><td rowspan=\"2\">8</td><td>7.05</td><td rowspan=\"2\">8</td><td>4.05</td></tr><tr><td>(7.06, 28.1)</td><td>(7.07, 28.1)</td><td>(2.00, 28.1)</td><td>(4.05, 28.1)</td><td>(4.03, 14.1)</td></tr><tr><td rowspan=\"2\">AUClast(μg·day/mL)</td><td rowspan=\"2\">8</td><td>122 ± 17.40</td><td rowspan=\"2\">8</td><td>332 ± 85.24</td><td rowspan=\"2\">8</td><td>1240 ± 280.9</td><td rowspan=\"2\">8</td><td>4740 ± 1254</td><td rowspan=\"2\">8</td><td>8550 ± 1728</td></tr><tr><td>(14.30%)</td><td>(25.67%)</td><td>(22.64%)</td><td>(26.45%)</td><td>(20.20%)</td></tr><tr><td rowspan=\"2\">AUC0-∞(μg·day/mL)</td><td rowspan=\"2\">6</td><td>156 ± 20.88</td><td rowspan=\"2\">2</td><td>467</td><td rowspan=\"2\">3</td><td>1730 ± 419.4</td><td rowspan=\"2\">8</td><td>5100 ± 1362</td><td rowspan=\"2\">8</td><td>9430 ± 2220</td></tr><tr><td>(13.40%)</td><td>(463, 471)</td><td>(24.19%)</td><td>(26.70%)</td><td>(23.55%)</td></tr><tr><td rowspan=\"2\">T1/2(day)</td><td rowspan=\"2\">6</td><td>55.0 ± 12.53</td><td rowspan=\"2\">2</td><td>58.9</td><td rowspan=\"2\">3</td><td>65.8 ± 16.23</td><td rowspan=\"2\">8</td><td>56.0 ± 3.091</td><td rowspan=\"2\">8</td><td>61.4 ± 13.13</td></tr><tr><td>(22.77%)</td><td>(55.4, 62.3)</td><td>(24.65%)</td><td>(5.520%)</td><td>(21.38%)</td></tr><tr><td rowspan=\"2\">CL/F (L/day)</td><td rowspan=\"2\">6</td><td>0.130 ± 0.01662</td><td rowspan=\"2\">2</td><td>0.128</td><td rowspan=\"2\">3</td><td>0.121 ± 0.03179</td><td rowspan=\"2\">8</td><td>0.125 ± 0.03334</td><td rowspan=\"2\">8</td><td>0.101 ± 0.02590</td></tr><tr><td>(12.82%)</td><td>(0.127, 0.129)</td><td>(26.38%)</td><td>(26.58%)</td><td>(25.71%)</td></tr><tr><td rowspan=\"2\">Vd/F (L)</td><td rowspan=\"2\">6</td><td>10.1 ± 1.729</td><td rowspan=\"2\">2</td><td>10.9</td><td rowspan=\"2\">3</td><td>11.0 ± 1.935</td><td rowspan=\"2\">8</td><td>10.1 ± 2.701</td><td rowspan=\"2\">8</td><td>8.54 ± 0.7545</td></tr><tr><td>(17.08%)</td><td>(10.3, 11.4)</td><td>(17.53%)</td><td>(26.68%)</td><td>(8.838%)</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.152,
+                0.33,
+                0.874,
+                0.365
+            ],
+            "angle": 0,
+            "content": "Notes: N represents the number of subjects enrolled, and n represents the number of subjects included in descriptive statistics. The summary results of each parameter are presented as follows: \\( T_{\\max} \\) is presented as median (minimum, maximum); Other parameters were presented as arithmetic mean ± standard deviation (arithmetic CV%) when n ≥3 and presented as arithmetic mean (minimum, maximum) when n = 2."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.11,
+                0.389,
+                0.916,
+                0.461
+            ],
+            "angle": 0,
+            "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1–2 laboratory abnormalities – including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) – with no"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.116,
+                0.49,
+                0.913,
+                0.873
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.11,
+                0.883,
+                0.908,
+                0.907
+            ],
+            "angle": 0,
+            "content": "Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is \\(0.04~\\mu \\mathrm{g / mL}\\) For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph."
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.112,
+                0.946,
+                0.382,
+                0.959
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.711,
+                0.946,
+                0.859,
+                0.955
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.901,
+                0.947,
+                0.913,
+                0.959
+            ],
+            "angle": 0,
+            "content": "9"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.086,
+                0.035,
+                0.143,
+                0.048
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.087,
+                0.065,
+                0.885,
+                0.449
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.082,
+                0.459,
+                0.848,
+                0.484
+            ],
+            "angle": 0,
+            "content": "Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is \\(0.04~\\mu \\mathrm{g / mL}\\) . For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.082,
+                0.518,
+                0.888,
+                0.571
+            ],
+            "angle": 0,
+            "content": "clear dose relationship observed. These findings were not associated with nonclinical safety signals or known class effects of TSLP inhibition; while possible explanations such as mild urinary tract infection or undiagnosed lithiasis cannot be excluded, causality remains uncertain given the small sample size and healthy-volunteer context."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.082,
+                0.572,
+                0.888,
+                0.679
+            ],
+            "angle": 0,
+            "content": "The PK profile of HBM9378 was characterized in 40 healthy subjects. Following single SC doses ranging from \\(20\\mathrm{mg}\\) to \\(900\\mathrm{mg}\\), exposure \\((C_{\\mathrm{max}}\\) and AUC) increased near dose-proportionally with dose escalation. The mean \\(\\mathrm{T}_{1/2}\\) was 55.0–65.8 days, substantially longer than that reported for tezepelumab (19.9–25.7 days). This extended half-life may be attributable to molecular modifications within the Fc domain of HBM9378. The recommended dosing regimen for tezepelumab in severe asthma is \\(210\\mathrm{mg}\\) every 4 weeks; the extended half-life of HBM9378 may allow for less frequent administration in clinical practice, potentially improving patient adherence and convenience during long-term treatment."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.082,
+                0.68,
+                0.888,
+                0.767
+            ],
+            "angle": 0,
+            "content": "Immunogenicity was also evaluated following a single SC injection of HBM9378 in 40 healthy subjects. Only two subjects tested positive for ADA – one each in the \\(20\\mathrm{mg}\\) and \\(60\\mathrm{mg}\\) cohorts – resulting in an overall ADA incidence of \\(5.0\\%\\). Both cases involved low-titer, treatment-induced ADA responses; notably, ADA positivity did not impact PK exposure in these subjects. The incidence and clinical impact of ADAs after multiple dosing and in patient populations remain to be determined in future studies."
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.2,
+                0.79,
+                0.472,
+                0.805
+            ],
+            "angle": 0,
+            "content": "Table 6 Evaluation of Dose-Exposure Ratio"
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.202,
+                0.807,
+                0.772,
+                0.886
+            ],
+            "angle": 0,
+            "content": "<table><tr><td>Parameter</td><td>Dose range</td><td>n</td><td>Slope</td><td>90% Confidence Interval</td><td>P Value</td></tr><tr><td>AUC0-∞ (μg·day/mL)</td><td>20 mg-900 mg</td><td>27a</td><td>1.05</td><td>(1.00, 1.10)</td><td>&lt;0.0001</td></tr><tr><td>Cmax(μg/mL)</td><td>20 mg-900 mg</td><td>40b</td><td>1.07</td><td>(1.02, 1.13)</td><td>&lt;0.0001</td></tr><tr><td>AUClast (μg·day/mL)</td><td>20 mg-900 mg</td><td>40b</td><td>1.12</td><td>(1.07, 1.16)</td><td>&lt;0.0001</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.2,
+                0.887,
+                0.772,
+                0.912
+            ],
+            "angle": 0,
+            "content": "Note: \\( {}^{a}n = {27};6,2,3,8 \\) ,and 8 subjects in the 20,60,200,600,and \\( {900}\\mathrm{{mg}} \\) cohorts were included in the statistical analysis,respectively. \\( {}^{\\mathrm{b}}\\mathrm{n} = {40} \\) ; all subjects who received HBM9378 and had evaluable PK samples."
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.088,
+                0.947,
+                0.107,
+                0.959
+            ],
+            "angle": 0,
+            "content": "10"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.144,
+                0.946,
+                0.29,
+                0.956
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT:S538649"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.623,
+                0.945,
+                0.887,
+                0.958
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.859,
+                0.036,
+                0.913,
+                0.047
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.112,
+                0.065,
+                0.646,
+                0.079
+            ],
+            "angle": 0,
+            "content": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection"
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.113,
+                0.082,
+                0.915,
+                0.304
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"2\"></td><td colspan=\"5\">HBM9378 (SKB378)</td></tr><tr><td>Cohort 1: 20 mg (N = 8) n (%)</td><td>Cohort 2: 60 mg (N = 8) n (%)</td><td>Cohort 3: 200 mg (N = 8) n (%)</td><td>Cohort 4: 600 mg (N = 8) n (%)</td><td>Cohort 5: 900 mg (N = 8) n (%)</td></tr><tr><td>Subjects with at least one ADA data</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td></tr><tr><td>Subjects with at least one post treatment ADA</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td></tr><tr><td>ADA positive</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Baseline ADA positive</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Treatment-Enhanced ADA</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Post-Baseline ADA positive</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Treatment-Induced ADA</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ADA negative</td><td>7 (87.5)</td><td>7 (87.5)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.114,
+                0.306,
+                0.915,
+                0.351
+            ],
+            "angle": 0,
+            "content": "Notes: ADA positive is defined as subjects with at least one positive ADA. Treatment-Enhanced ADA is defined as subjects who had a baseline-positive ADA results and at least one enhanced result (greater than 4-fold of baseline-positive ADA titer) at any time after first drug administration. Treatment-Induced ADA is defined as subjects who had a baseline-negative ADA results and at least one positive ADA results at any time after first drug administration. ADA negative is defined as subjects with all ADA negative results."
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.114,
+                0.352,
+                0.309,
+                0.363
+            ],
+            "angle": 0,
+            "content": "Abbreviation: ADA, anti-drug antibody."
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.114,
+                0.306,
+                0.915,
+                0.363
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.406,
+                0.915,
+                0.586
+            ],
+            "angle": 0,
+            "content": "A limitation of this study is the inability to evaluate biomarkers of disease activity due to enrollment of healthy subjects. Additionally, a gender imbalance (approximately \\(70\\%\\) male), and the enrolled population was predominately young (mean age approximately 27 years), potentially reducing age-related variability and limiting extrapolation to older adults where metabolic differences may influence PK/PD and safety profiles. Future studies involving broader and more diverse populations are warranted to establish comprehensive dosing recommendations and safety profiles across all patient populations. Earlier clinical data with Tezepelumab, including DESTINATION, raised concerns for certain cardiac events, but longer-term follow-up did not confirm a clear cardiovascular safety signal. In this SAD healthy-volunteer study of HBM9378, no major adverse cardiovascular events were observed. Future studies will include scheduled ECGs, systematic assessment and prompt reporting of cardiovascular symptoms, and event adjudication as appropriate to ensure comprehensive cardiac safety monitoring."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.114,
+                0.61,
+                0.236,
+                0.627
+            ],
+            "angle": 0,
+            "content": "Conclusion"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.631,
+                0.915,
+                0.683
+            ],
+            "angle": 0,
+            "content": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies. The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.685,
+                0.915,
+                0.737
+            ],
+            "angle": 0,
+            "content": "Further studies are warranted to evaluate its safety, tolerability, PK, immunogenicity and efficacy of HBM9378 following repeated dosing in patients with asthma and related inflammatory airway disease mediated by the TSLP pathway."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.114,
+                0.761,
+                0.38,
+                0.78
+            ],
+            "angle": 0,
+            "content": "Data Sharing Statement"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.782,
+                0.915,
+                0.832
+            ],
+            "angle": 0,
+            "content": "All data supporting the findings of this study are available within the manuscript. Additional data are available upon reasonable request from the corresponding author (Wen He). Any shared data will be deidentified to protect participant confidentiality."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.114,
+                0.857,
+                0.314,
+                0.876
+            ],
+            "angle": 0,
+            "content": "Acknowledgments"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.114,
+                0.878,
+                0.913,
+                0.911
+            ],
+            "angle": 0,
+            "content": "Xiaojia Yang and Min Xu are co-first authors for this study. Medical writing was supported by Yebo He (PhD, Harbour BioMed)."
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.114,
+                0.947,
+                0.38,
+                0.959
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.712,
+                0.947,
+                0.857,
+                0.955
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.895,
+                0.947,
+                0.911,
+                0.959
+            ],
+            "angle": 0,
+            "content": "11"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.085,
+                0.035,
+                0.143,
+                0.048
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.084,
+                0.061,
+                0.326,
+                0.079
+            ],
+            "angle": 0,
+            "content": "Author Contributions"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.082,
+                0.082,
+                0.888,
+                0.152
+            ],
+            "angle": 0,
+            "content": "All authors made a significant contribution to the work reported, whether that is in the conception, study design, execution, acquisition of data, analysis and interpretation, or in all these areas; took part in drafting, revising or critically reviewing the article; gave final approval of the version to be published; have agreed on the journal to which the article has been submitted; and agree to be accountable for all aspects of the work."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.084,
+                0.168,
+                0.177,
+                0.187
+            ],
+            "angle": 0,
+            "content": "Funding"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.084,
+                0.188,
+                0.724,
+                0.205
+            ],
+            "angle": 0,
+            "content": "Harbour BioMed (Shanghai) Co. Ltd. and Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.084,
+                0.221,
+                0.201,
+                0.238
+            ],
+            "angle": 0,
+            "content": "Disclosure"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.082,
+                0.24,
+                0.89,
+                0.293
+            ],
+            "angle": 0,
+            "content": "Nan Cao, Shuai Zhao, Yuanqing Wei, Jia Lu, Ruixuan Luo and Xiaolu Tao are employees of Harbour BioMed. Junyou Ge is affiliated with Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd./National Engineering Research Center of Targeted Biologics. All other authors report no conflicts of interest in this work."
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.086,
+                0.311,
+                0.208,
+                0.328
+            ],
+            "angle": 0,
+            "content": "References"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.337,
+                0.49,
+                0.349
+            ],
+            "angle": 0,
+            "content": "1. The global asthma report 2022. Int J Tuberc Lung Dis. 2022;26:1-102."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.35,
+                0.886,
+                0.374
+            ],
+            "angle": 0,
+            "content": "2. Louis R, Satia I, Ojanguren I, et al. European respiratory society guidelines for the diagnosis of asthma in adults. Eur Respir J. 2022;60 (3):2101585. doi:10.1183/13993003.01585-2021"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.375,
+                0.888,
+                0.4
+            ],
+            "angle": 0,
+            "content": "3. Arnlov J. Global burden of 369 diseases and injuries in 204 countries and territories, 1990-2019: a systematic analysis for the global burden of disease study 2019. Lancet. 2020;396:1204-1222. doi:10.1016/S0140-6736(20)30925-9"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.401,
+                0.886,
+                0.437
+            ],
+            "angle": 0,
+            "content": "4. OECD/EU. Health at a Glance: Europe 2022: State of Health in the EU Cycle. Availablefrom:https://www.oecd-library.org/docserver/507433b0-en.pdf?expires=1684438131&id=id&accname=guest&checksum=38EE450C1739DD0C1A AE1DAE9FE0BBA5 [last accessed 18 May 2023]. Paris: OECD Publishing;2022."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.438,
+                0.885,
+                0.463
+            ],
+            "angle": 0,
+            "content": "5. Nurmagambetov T, Kuwahara R, Garbe P. The economic burden of asthma in the United States, 2008-2013. Ann Am Thorac Soc. 2018;15 (3):348-356. doi:10.1513/AnnalsATS.201703-259OC"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.464,
+                0.885,
+                0.488
+            ],
+            "angle": 0,
+            "content": "6. Yaghoubi M, Adibi A, Safari A, FitzGerald JM, Sadatsafavi M. The projected economic and health burden of uncontrolled asthma in the United States. Am J Respir Crit Care Med. 2019;200(9):1102-1112. doi:10.1164/rccm.201901-0016OC"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.489,
+                0.875,
+                0.501
+            ],
+            "angle": 0,
+            "content": "7. Ziegler SF, Liu YJ. Thymic stromal lymphopoietin in normal and pathogenic T cell development and function. Nat Immunol. 2006;7:709-714."
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.502,
+                0.885,
+                0.526
+            ],
+            "angle": 0,
+            "content": "8. Liu YJ, Soumelis V, Watanabe N, et al. TSLP: an epithelial cell cytokine that regulates T cell differentiation by conditioning dendritic cell maturation. Annu Rev Immunol. 2007;25:193-219. doi:10.1146/annurev.immunol.25.022106.141718"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.093,
+                0.527,
+                0.885,
+                0.551
+            ],
+            "angle": 0,
+            "content": "9. Soumelis V, Reche PA, Kanzler H, et al. Human epithelial cells trigger dendritic cell-mediated allergic inflammation by producing TSLP. Nat Immunol. 2002;3:673-680. doi:10.1038/ni805"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.552,
+                0.885,
+                0.577
+            ],
+            "angle": 0,
+            "content": "10. Allakhverdi Z, Comeau MR, Jessup HK, et al. Thymic stromal lymphopoietin is released by human epithelial cells in response to microbes, trauma, or inflammation and potently activates mast cells. J Exp Med. 2007;204:253-258. doi:10.1084/jem.20062211"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.089,
+                0.578,
+                0.885,
+                0.602
+            ],
+            "angle": 0,
+            "content": "11. Liu YJ. Thymic stromal lymphopoietin and OX40 ligand pathway in the initiation of dendritic cell-mediated allergic inflammation. J Allergy Clin Immunol. 2007;120:238-244. doi:10.1016/j.jaci.2007.06.004"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.089,
+                0.603,
+                0.838,
+                0.614
+            ],
+            "angle": 0,
+            "content": "12. Barnes PJ. Immunology of asthma and chronic obstructive pulmonary disease. Nat Rev Immunol. 2008;8:183-192. doi:10.1038/nri2254"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.089,
+                0.615,
+                0.885,
+                0.64
+            ],
+            "angle": 0,
+            "content": "13. Hammad H, Lambrecht BN. Dendritic cells and epithelial cells: linking innate and adaptive immunity in asthma. Nat Rev Immunol. 2008;8:193-204. doi:10.1038/nri2275"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.641,
+                0.711,
+                0.653
+            ],
+            "angle": 0,
+            "content": "14. Holgate ST. Pathogenesis of asthma. Clin Exp Allergy. 2008;38:872-897. doi:10.1111/j.1365-2222.2008.02971.x"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.654,
+                0.821,
+                0.665
+            ],
+            "angle": 0,
+            "content": "15. Parnes JR, Molfino NA, Colice G, et al. Targeting TSLP in Asthma. J Asthma Allergy. 2022;15:749-765. doi:10.2147/JAA.S275039"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.666,
+                0.888,
+                0.69
+            ],
+            "angle": 0,
+            "content": "16. Ying S, O'Connor B, Ratoff J, et al. Thymic stromal lymphopoietin expression is increased in asthmatic airways and correlates with expression of Th2-attracting chemokines and disease severity. J Immunol. 2005;174:8183-8190. doi:10.4049/jimmunol.174.12.8183"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.691,
+                0.85,
+                0.703
+            ],
+            "angle": 0,
+            "content": "17. Pr'efontaine D, Hamid Q. Airway epithelial cells in asthma. J Allergy Clin Immunol. 2007;120:1475-1478. doi:10.1016/j.jaci.2007.09.041"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.704,
+                0.886,
+                0.727
+            ],
+            "angle": 0,
+            "content": "18. Corren J, Parnes JR, Wang L, et al. Tezepelumab in adults with uncontrolled asthma. N Engl J Med. 2017;377(10):936-946. doi:10.1056/NEJMoa1704064"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.728,
+                0.886,
+                0.765
+            ],
+            "angle": 0,
+            "content": "19. Menzies-Gow A, Colice G, Griffiths JM, et al. NAVIGATOR: a Phase 3 multicentre, randomized, double-blind, placebo-controlled, parallel-group trial to evaluate the efficacy and safety of tezepelumab in adults and adolescents with severe, uncontrolled asthma. Respir Res. 2020;21:266. doi:10.1186/s12931-020-01526-6"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.766,
+                0.885,
+                0.803
+            ],
+            "angle": 0,
+            "content": "20. Menzies-Gow A, Lima J, Brightling CE, et al. Long-term safety and efficacy of tezepelumab in people with severe, uncontrolled asthma (DESTINATION): a randomised, placebo-controlled extension study. Lancet Respir Med. 2023;11(5):425-438. doi:10.1016/S2213-2600(22)00492-1"
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.088,
+                0.805,
+                0.885,
+                0.83
+            ],
+            "angle": 0,
+            "content": "21. R PJ, T SJ, Chen L, et al. Pharmacokinetics, safety, and tolerability of tezepelumab (AMG 157) in healthy and atopic dermatitis adult subjects. Clin. Pharmacol. Ther. 2019;106(2):441-449. doi:10.1002/cpt.1401"
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.088,
+                0.337,
+                0.888,
+                0.83
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.088,
+                0.946,
+                0.108,
+                0.959
+            ],
+            "angle": 0,
+            "content": "12"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.144,
+                0.945,
+                0.291,
+                0.956
+            ],
+            "angle": 0,
+            "content": "https://doi.org/10.2147/DDDT.S538649"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.623,
+                0.945,
+                0.886,
+                0.958
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.859,
+                0.036,
+                0.912,
+                0.047
+            ],
+            "angle": 0,
+            "content": "Yang et al"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.137,
+                0.79,
+                0.404,
+                0.805
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy"
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.137,
+                0.812,
+                0.442,
+                0.83
+            ],
+            "angle": 0,
+            "content": "Publish your work in this journal"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.765,
+                0.781,
+                0.879,
+                0.801
+            ],
+            "angle": 0,
+            "content": "Dovepress"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.765,
+                0.802,
+                0.892,
+                0.814
+            ],
+            "angle": 0,
+            "content": "Taylor & Francis Group"
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.136,
+                0.838,
+                0.895,
+                0.89
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy is an international, peer-reviewed open-access journal that spans the spectrum of drug design and development through to clinical applications. Clinical outcomes, patient safety, and programs for the development and effective, safe, and sustained use of medicines are a feature of the journal, which has also been accepted for indexing on PubMed Central. The manuscript management system is completely online and includes a very quick and fair peer-review system, which is all easy to use. Visit http://www.dovepress.com/testimonials.php to read real quotes from published authors."
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.137,
+                0.9,
+                0.568,
+                0.911
+            ],
+            "angle": 0,
+            "content": "Submit your manuscript here: https://www.dovepress.com/drug-design-development-and-therapy-journal"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.113,
+                0.946,
+                0.381,
+                0.959
+            ],
+            "angle": 0,
+            "content": "Drug Design, Development and Therapy 2026:20"
+        },
+        {
+            "type": "footer",
+            "bbox": [
+                0.747,
+                0.945,
+                0.846,
+                0.961
+            ],
+            "angle": 0,
+            "content": "fXin"
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.894,
+                0.947,
+                0.912,
+                0.959
+            ],
+            "angle": 0,
+            "content": "13"
+        }
+    ]
+]

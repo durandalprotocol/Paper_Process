@@ -1,0 +1,76 @@
+{
+  "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+  "items": [
+    {
+      "claim_id": "02e7b883-1552-426a-a95d-2c0d23950de5",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "claim_text": "# GLP-1 receptor agonists for weight loss A systematic review and meta-analysis of randomized controlled trials\n\nNehad Ahmad, PhDa , Abdulaziz Alruwayyes, BScb, Amer Alarjani, BScb, Abdulelah Tawhari, BScb, Abdulaziz Aldosri, BScb, Abdullah Alahmari, PhDa , Mohamed Balaha, PhDa, *\n\n# Abstract\n\nBackground: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease.",
+      "claim_type": "method",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.84
+    },
+    {
+      "claim_id": "caf8f9f5-8565-48d3-bfee-a04940fa5f01",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "claim_text": "Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management.",
+      "claim_type": "observation",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.79
+    },
+    {
+      "claim_id": "9114a8cd-0f38-4516-af12-aa72b2fa5715",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "claim_text": "Methods: We conducted a systematic review and meta-analysis of randomized controlled trials (PubMed, last 5 years, English language) evaluating GLP-1–based pharmacotherapies versus placebo or active comparators for weight loss.",
+      "claim_type": "harm",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.74
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "2e085530-8f22-413d-9958-bf2cf6d8f1ac",
+      "claim_id": "02e7b883-1552-426a-a95d-2c0d23950de5",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "source_basis": "full_text",
+      "text_span": "# GLP-1 receptor agonists for weight loss A systematic review and meta-analysis of randomized controlled trials\n\nNehad Ahmad, PhDa , Abdulaziz Alruwayyes, BScb, Amer Alarjani, BScb, Abdulelah Tawhari, BScb, Abdulaziz Aldosri, BScb, Abdullah Alahmari, PhDa , Mohamed Balaha, PhDa, *\n\n# Abstract\n\nBackground: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease.",
+      "location_hint": "full.md:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "f75d6194-3756-4b0c-8122-22a77d5a3d30",
+      "claim_id": "caf8f9f5-8565-48d3-bfee-a04940fa5f01",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "source_basis": "full_text",
+      "text_span": "Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management.",
+      "location_hint": "full.md:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "fb93384a-cdea-4e4c-8744-4d332cfad135",
+      "claim_id": "9114a8cd-0f38-4516-af12-aa72b2fa5715",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "source_basis": "full_text",
+      "text_span": "Methods: We conducted a systematic review and meta-analysis of randomized controlled trials (PubMed, last 5 years, English language) evaluating GLP-1–based pharmacotherapies versus placebo or active comparators for weight loss.",
+      "location_hint": "full.md:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    }
+  ]
+}

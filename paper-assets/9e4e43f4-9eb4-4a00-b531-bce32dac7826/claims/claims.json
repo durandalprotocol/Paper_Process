@@ -1,0 +1,76 @@
+{
+  "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+  "items": [
+    {
+      "claim_id": "441cac7e-4e68-4cb0-ac15-2b0367b56e51",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_text": "# ORIGINAL ARTICLE\n\n# Cardiac impact of dapagliflozin in advanced chronic kidney disease: rationale and design of the Renal Lifecycle Trial cardiac imaging sub-studies\n\nMicky Karsten1,2, Sunil V.",
+      "claim_type": "method",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.665
+    },
+    {
+      "claim_id": "13227221-5146-484f-8e7c-c90523f2b710",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_text": "Badve3,4, Ron T.",
+      "claim_type": "observation",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.615
+    },
+    {
+      "claim_id": "fe55d58f-3054-42c0-8a00-4bb0437dc6fb",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_text": "Gansevoort5, Stefan P.",
+      "claim_type": "observation",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.565
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "f401668b-8979-4f14-8438-f7ba377cec14",
+      "claim_id": "441cac7e-4e68-4cb0-ac15-2b0367b56e51",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "source_basis": "full_text",
+      "text_span": "# ORIGINAL ARTICLE\n\n# Cardiac impact of dapagliflozin in advanced chronic kidney disease: rationale and design of the Renal Lifecycle Trial cardiac imaging sub-studies\n\nMicky Karsten1,2, Sunil V.",
+      "location_hint": "full.md:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "672fe229-2809-41a5-8dd9-ecda6272878a",
+      "claim_id": "13227221-5146-484f-8e7c-c90523f2b710",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "source_basis": "full_text",
+      "text_span": "Badve3,4, Ron T.",
+      "location_hint": "full.md:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "49f9bef3-2d78-4c13-bed6-2b88a0f68009",
+      "claim_id": "fe55d58f-3054-42c0-8a00-4bb0437dc6fb",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "source_basis": "full_text",
+      "text_span": "Gansevoort5, Stefan P.",
+      "location_hint": "full.md:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    }
+  ]
+}

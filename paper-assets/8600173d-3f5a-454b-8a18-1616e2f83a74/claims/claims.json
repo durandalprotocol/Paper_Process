@@ -1,0 +1,76 @@
+{
+  "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+  "items": [
+    {
+      "claim_id": "4a8586f9-f004-4870-aefd-103b6fe749b9",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "claim_text": "# RESEARCH\n\n# Open Access\n\n# A study of post-urination external genital cleansing behavior and its impact on improving dapaglifozin adherence in Chinese male heart failure patients\n\nXiaorong Yuan1 , Tao Liu2 , Xiaoyu Zhang3 , Chunyan He4 , Shifang Xiao5 , Hong Xiao6 , Hua Liu7 and Bin Zhu1*\n\n![](images/d79e9d1135470844e55304946ed337630a3210e5ceb35ad6bb3f63e5e3cb3c23.jpg)\n\n# Abstract\n\nBackground While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin.",
+      "claim_type": "harm",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.665
+    },
+    {
+      "claim_id": "8bb1292f-50c9-47ee-a7c5-2860d7d7210b",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "claim_text": "This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients.",
+      "claim_type": "method",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.615
+    },
+    {
+      "claim_id": "820a5783-db02-4311-af96-4d78be21cdc3",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "claim_text": "Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy.",
+      "claim_type": "method",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.565
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "8287e041-9a28-43e8-bc34-f65914b2e4be",
+      "claim_id": "4a8586f9-f004-4870-aefd-103b6fe749b9",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "source_basis": "full_text",
+      "text_span": "# RESEARCH\n\n# Open Access\n\n# A study of post-urination external genital cleansing behavior and its impact on improving dapaglifozin adherence in Chinese male heart failure patients\n\nXiaorong Yuan1 , Tao Liu2 , Xiaoyu Zhang3 , Chunyan He4 , Shifang Xiao5 , Hong Xiao6 , Hua Liu7 and Bin Zhu1*\n\n![](images/d79e9d1135470844e55304946ed337630a3210e5ceb35ad6bb3f63e5e3cb3c23.jpg)\n\n# Abstract\n\nBackground While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin.",
+      "location_hint": "full.md:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "943d4df4-983a-49ac-a84c-b966f82fbde5",
+      "claim_id": "8bb1292f-50c9-47ee-a7c5-2860d7d7210b",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "source_basis": "full_text",
+      "text_span": "This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients.",
+      "location_hint": "full.md:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "68abb273-5e17-4d38-bde6-9541f2586248",
+      "claim_id": "820a5783-db02-4311-af96-4d78be21cdc3",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "source_basis": "full_text",
+      "text_span": "Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy.",
+      "location_hint": "full.md:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    }
+  ]
+}

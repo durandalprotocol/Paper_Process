@@ -1,0 +1,39 @@
+{
+  "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+  "source_basis": "full_text",
+  "abstract_text": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve ≥5% or ≥10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving ≥10% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a substantial subset of patients has suboptimal weight or glycemic improvements or discontinues therapy. This study was registered with PROSPERO (CRD420251086132).",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13006432/",
+  "pdf_object_key": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/content/content.pdf",
+  "xml_object_key": null,
+  "fetch_status": "full_text_ready",
+  "provider": "pmc",
+  "provider_payload_ref": {
+    "pmcid": "PMC13006432",
+    "mapping": {
+      "status": "ok",
+      "response-date": "2026-03-26 05:40:29",
+      "request": {
+        "warnings": [],
+        "format": "json",
+        "ids": [
+          "41850241"
+        ],
+        "email": "porter@example.com",
+        "tool": "opencode",
+        "echo": "ids=41850241&format=json&tool=opencode&email=porter%40example.com",
+        "versions": "no",
+        "showaiid": "no",
+        "idtype": "pmid"
+      },
+      "records": [
+        {
+          "doi": "10.1016/j.xcrm.2026.102614",
+          "pmcid": "PMC13006432",
+          "pmid": 41850241,
+          "requested-id": "41850241"
+        }
+      ]
+    },
+    "fallback_reason": null
+  }
+}

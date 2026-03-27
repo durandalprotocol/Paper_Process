@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "meta.schema.json",
+  "type": "object",
+  "required": ["run_id", "log_id", "created_at", "contract_version"],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^\\d{8}_\\d{6}$"
+    },
+    "log_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "contract_version": {
+      "type": "string"
+    }
+  }
+}

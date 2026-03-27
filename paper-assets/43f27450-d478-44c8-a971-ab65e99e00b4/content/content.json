@@ -1,0 +1,39 @@
+{
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "source_basis": "full_text",
+  "abstract_text": "As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting ≥15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population.\nThe REPAIR trial is a prospective, randomised, 2-arm, open-label, blinded-endpoint efficacy trial. Participants will include 160 adults with early T2D (<6 years) and living with obesity. They will be randomised to standard of care or a 2-phase ILI targeting ≥15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum. The primary outcome is diabetes remission (HbA1c <6.5% without glucose-lowering medication for ≥3 months) and the key secondary outcome is the proportion achieving ≥15% weight loss at 52 weeks.\nThis trial will provide high-quality clinical evidence on the use of plant-based ILIs to address the epidemics of obesity and diabetes to inform public health policies and programs in Canada and beyond.",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12992195/",
+  "pdf_object_key": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/content/content.pdf",
+  "xml_object_key": null,
+  "fetch_status": "full_text_ready",
+  "provider": "pmc",
+  "provider_payload_ref": {
+    "pmcid": "PMC12992195",
+    "mapping": {
+      "status": "ok",
+      "response-date": "2026-03-26 05:26:11",
+      "request": {
+        "warnings": [],
+        "format": "json",
+        "ids": [
+          "41623136"
+        ],
+        "email": "porter@example.com",
+        "tool": "opencode",
+        "echo": "ids=41623136&format=json&tool=opencode&email=porter%40example.com",
+        "versions": "no",
+        "showaiid": "no",
+        "idtype": "pmid"
+      },
+      "records": [
+        {
+          "doi": "10.1111/dom.70510",
+          "pmcid": "PMC12992195",
+          "pmid": 41623136,
+          "requested-id": "41623136"
+        }
+      ]
+    },
+    "fallback_reason": null
+  }
+}

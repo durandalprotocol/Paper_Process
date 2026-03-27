@@ -1,0 +1,3808 @@
+[
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.091,
+                0.066,
+                0.461,
+                0.082
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                150,
+                145,
+                760,
+                145,
+                760,
+                180,
+                150,
+                180
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.691,
+                0.034,
+                0.941,
+                0.079
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1140,
+                74,
+                1552,
+                74,
+                1552,
+                173,
+                1140,
+                173
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.876,
+                0.09,
+                0.932,
+                0.104
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1445,
+                198,
+                1537,
+                198,
+                1537,
+                228,
+                1445,
+                228
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.082,
+                0.112,
+                0.817,
+                0.181
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                246,
+                1348,
+                246,
+                1348,
+                398,
+                135,
+                398
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.186,
+                0.838,
+                0.218
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                409,
+                1382,
+                409,
+                1382,
+                479,
+                132,
+                479
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.094,
+                0.267,
+                0.169,
+                0.278
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                155,
+                587,
+                278,
+                587,
+                278,
+                611,
+                155,
+                611
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.091,
+                0.28,
+                0.93,
+                0.322
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                150,
+                616,
+                1534,
+                616,
+                1534,
+                708,
+                150,
+                708
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.091,
+                0.325,
+                0.931,
+                0.409
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                150,
+                715,
+                1536,
+                715,
+                1536,
+                899,
+                150,
+                899
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.091,
+                0.412,
+                0.931,
+                0.469
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                150,
+                906,
+                1536,
+                906,
+                1536,
+                1031,
+                150,
+                1031
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.091,
+                0.472,
+                0.931,
+                0.514
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                150,
+                1038,
+                1536,
+                1038,
+                1536,
+                1130,
+                150,
+                1130
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.091,
+                0.517,
+                0.931,
+                0.56
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                150,
+                1137,
+                1536,
+                1137,
+                1536,
+                1232,
+                150,
+                1232
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.093,
+                0.563,
+                0.42,
+                0.577
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                153,
+                1238,
+                693,
+                1238,
+                693,
+                1269,
+                153,
+                1269
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.082,
+                0.608,
+                0.206,
+                0.62
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                1337,
+                339,
+                1337,
+                339,
+                1364,
+                135,
+                1364
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.625,
+                0.502,
+                0.729
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                1375,
+                828,
+                1375,
+                828,
+                1603,
+                132,
+                1603
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.52,
+                0.605,
+                0.94,
+                0.681
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                1331,
+                1551,
+                1331,
+                1551,
+                1498,
+                858,
+                1498
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.52,
+                0.681,
+                0.942,
+                0.721
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                1498,
+                1554,
+                1498,
+                1554,
+                1586,
+                858,
+                1586
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.081,
+                0.759,
+                0.434,
+                0.794
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                133,
+                1669,
+                716,
+                1669,
+                716,
+                1746,
+                133,
+                1746
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.083,
+                0.797,
+                0.35,
+                0.808
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                136,
+                1753,
+                577,
+                1753,
+                577,
+                1777,
+                136,
+                1777
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.083,
+                0.812,
+                0.49,
+                0.835
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                136,
+                1786,
+                808,
+                1786,
+                808,
+                1837,
+                136,
+                1837
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.083,
+                0.839,
+                0.494,
+                0.873
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                136,
+                1845,
+                815,
+                1845,
+                815,
+                1920,
+                136,
+                1920
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.083,
+                0.877,
+                0.499,
+                0.911
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                136,
+                1929,
+                823,
+                1929,
+                823,
+                2004,
+                136,
+                2004
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.083,
+                0.914,
+                0.499,
+                0.949
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                136,
+                2010,
+                823,
+                2010,
+                823,
+                2087,
+                136,
+                2087
+            ]
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.081,
+                0.759,
+                0.499,
+                0.949
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.52,
+                0.759,
+                0.935,
+                0.828
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                1669,
+                1542,
+                1669,
+                1542,
+                1821,
+                858,
+                1821
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.52,
+                0.831,
+                0.92,
+                0.877
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                1828,
+                1518,
+                1828,
+                1518,
+                1929,
+                858,
+                1929
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.522,
+                0.88,
+                0.907,
+                0.904
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                861,
+                1936,
+                1496,
+                1936,
+                1496,
+                1988,
+                861,
+                1988
+            ]
+        },
+        {
+            "type": "page_footnote",
+            "bbox": [
+                0.522,
+                0.907,
+                0.786,
+                0.918
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                861,
+                1995,
+                1296,
+                1995,
+                1296,
+                2019,
+                861,
+                2019
+            ]
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.52,
+                0.759,
+                0.935,
+                0.918
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.507,
+                0.961,
+                0.515,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                836,
+                2114,
+                849,
+                2114,
+                849,
+                2134,
+                836,
+                2134
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.056,
+                0.034,
+                0.294,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                92,
+                74,
+                485,
+                74,
+                485,
+                103,
+                92,
+                103
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.853,
+                0.035,
+                0.916,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1407,
+                77,
+                1511,
+                77,
+                1511,
+                103,
+                1407,
+                103
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.065,
+                0.475,
+                0.129
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                143,
+                783,
+                143,
+                783,
+                283,
+                90,
+                283
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.129,
+                0.476,
+                0.306
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                283,
+                785,
+                283,
+                785,
+                673,
+                90,
+                673
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.306,
+                0.476,
+                0.445
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                673,
+                785,
+                673,
+                785,
+                979,
+                90,
+                979
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.445,
+                0.477,
+                0.598
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                979,
+                787,
+                979,
+                787,
+                1315,
+                90,
+                1315
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.065,
+                0.916,
+                0.142
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                143,
+                1511,
+                143,
+                1511,
+                312,
+                813,
+                312
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.142,
+                0.916,
+                0.318
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                312,
+                1511,
+                312,
+                1511,
+                699,
+                813,
+                699
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.318,
+                0.917,
+                0.459
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                699,
+                1513,
+                699,
+                1513,
+                1009,
+                813,
+                1009
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.495,
+                0.482,
+                0.707,
+                0.495
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                816,
+                1060,
+                1166,
+                1060,
+                1166,
+                1089,
+                816,
+                1089
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.495,
+                0.502,
+                0.623,
+                0.517
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                816,
+                1104,
+                1027,
+                1104,
+                1027,
+                1137,
+                816,
+                1137
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.52,
+                0.916,
+                0.598
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                1144,
+                1511,
+                1144,
+                1511,
+                1315,
+                813,
+                1315
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.065,
+                0.631,
+                0.121,
+                0.641
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                107,
+                1388,
+                199,
+                1388,
+                199,
+                1410,
+                107,
+                1410
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.058,
+                0.645,
+                0.175,
+                0.657
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1419,
+                288,
+                1419,
+                288,
+                1445,
+                95,
+                1445
+            ]
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.055,
+                0.658,
+                0.92,
+                0.938
+            ],
+            "angle": 0,
+            "content": "<table><tr><td>Study</td><td>Year</td><td>Medications</td><td>Participants</td></tr><tr><td>Inagaki et al[17]</td><td>2022</td><td>Tirzepatide vs dulaglutide</td><td>Patients with type 2 diabetes</td></tr><tr><td>Lingvay et al[18]</td><td>2023</td><td>Tirzepatide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Elkind-Hirsch et al[19]</td><td>2022</td><td>Liraglutide vs placebo</td><td>Women with PCOS</td></tr><tr><td>Rosenstock et al[20]</td><td>2023</td><td>Retatrutide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Jensen et al[21]</td><td>2023</td><td>Liraglutide vs semaglutide</td><td>Patients having bariatric surgery</td></tr><tr><td>Aroda et al[22]</td><td>2019</td><td>Semaglutide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Rodbard et al[23]</td><td>2019</td><td>Semaglutide vs empagliflozin</td><td>Patients with type 2 diabetes</td></tr><tr><td>Rubino et al[24]</td><td>2022</td><td>Semaglutide vs liraglutide</td><td>Adults with obesity without diabetes</td></tr><tr><td>Zhang et al[25]</td><td>2024</td><td>Mazdutide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Wadden et al[26]</td><td>2023</td><td>Tirzepatide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Mok et al[27]</td><td>2023</td><td>Liraglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Jastreboff et al[28]</td><td>2023</td><td>Retatrutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Silver et al[29]</td><td>2023</td><td>Liraglutide vs sitagliptin</td><td>Adults with obesity and prediabetes</td></tr><tr><td>Weighuber et al[30]</td><td>2022</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Jastreboff et al[31]</td><td>2022</td><td>Tirzepatide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Dahl et al[32]</td><td>2022</td><td>Tirzepatide vs placebo</td><td>Adults with type 2 diabetes</td></tr><tr><td>Nahra et al[33]</td><td>2021</td><td>Cotadutide vs placebo</td><td>Adults with type 2 diabetes</td></tr><tr><td>Rubino et al[34]</td><td>2021</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Wadden et al[35]</td><td>2021</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Wilding et al[36]</td><td>2021</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Ji et al[37]</td><td>2021</td><td>Semaglutide vs sitagliptin</td><td>Adults with type 2 diabetes</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.057,
+                0.938,
+                0.21,
+                0.949
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                94,
+                2063,
+                346,
+                2063,
+                346,
+                2087,
+                94,
+                2087
+            ]
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.481,
+                0.96,
+                0.492,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                793,
+                2112,
+                811,
+                2112,
+                811,
+                2134,
+                793,
+                2134
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.082,
+                0.034,
+                0.319,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                74,
+                526,
+                74,
+                526,
+                105,
+                135,
+                105
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.811,
+                0.035,
+                0.942,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1338,
+                77,
+                1554,
+                77,
+                1554,
+                105,
+                1338,
+                105
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.081,
+                0.065,
+                0.223,
+                0.078
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                133,
+                143,
+                367,
+                143,
+                367,
+                171,
+                133,
+                171
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.082,
+                0.504,
+                0.236
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                180,
+                831,
+                180,
+                831,
+                519,
+                132,
+                519
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.081,
+                0.258,
+                0.245,
+                0.272
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                133,
+                567,
+                404,
+                567,
+                404,
+                598,
+                133,
+                598
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.275,
+                0.504,
+                0.366
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                605,
+                831,
+                605,
+                831,
+                805,
+                132,
+                805
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.52,
+                0.065,
+                0.942,
+                0.132
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                143,
+                1554,
+                143,
+                1554,
+                290,
+                858,
+                290
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.521,
+                0.153,
+                0.6,
+                0.165
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                859,
+                336,
+                990,
+                336,
+                990,
+                363,
+                859,
+                363
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.52,
+                0.17,
+                0.942,
+                0.261
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                374,
+                1554,
+                374,
+                1554,
+                574,
+                858,
+                574
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.521,
+                0.282,
+                0.608,
+                0.295
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                859,
+                620,
+                1003,
+                620,
+                1003,
+                649,
+                859,
+                649
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.52,
+                0.3,
+                0.942,
+                0.366
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                660,
+                1554,
+                660,
+                1554,
+                805,
+                858,
+                805
+            ]
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.108,
+                0.385,
+                0.922,
+                0.923
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.081,
+                0.928,
+                0.306,
+                0.941
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                133,
+                2041,
+                504,
+                2041,
+                504,
+                2070,
+                133,
+                2070
+            ]
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.506,
+                0.96,
+                0.518,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                834,
+                2112,
+                854,
+                2112,
+                854,
+                2134,
+                834,
+                2134
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.057,
+                0.034,
+                0.294,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                94,
+                74,
+                485,
+                74,
+                485,
+                103,
+                94,
+                103
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.853,
+                0.035,
+                0.915,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1407,
+                77,
+                1509,
+                77,
+                1509,
+                103,
+                1407,
+                103
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.062,
+                0.069,
+                0.127,
+                0.082
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                102,
+                151,
+                209,
+                151,
+                209,
+                180,
+                102,
+                180
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.058,
+                0.085,
+                0.543,
+                0.098
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                187,
+                895,
+                187,
+                895,
+                215,
+                95,
+                215
+            ]
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.055,
+                0.099,
+                0.919,
+                0.506
+            ],
+            "angle": 0,
+            "content": "<table><tr><td>Study</td><td>Event</td><td>Total</td><td>Percentage</td><td>Event</td><td>Total</td><td>Percentage</td></tr><tr><td>Zhang et al[25]</td><td></td><td>Mazdutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>38</td><td>49</td><td>77.5%</td><td>10</td><td>51</td><td>19.6%</td></tr><tr><td>Wadden et al[26]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>251</td><td>287</td><td>87.5%</td><td>48</td><td>282</td><td>17.0%</td></tr><tr><td>Lingvay et al[18]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>73</td><td>121</td><td>60.3%</td><td>6</td><td>112</td><td>5.4%</td></tr><tr><td>Mok et al[27]</td><td></td><td>Liraglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>23</td><td>32</td><td>71.9%</td><td>3</td><td>34</td><td>8.8%</td></tr><tr><td>Jastreboff et al[28]</td><td></td><td>Retatrutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>63</td><td>68</td><td>92.6%</td><td>18</td><td>68</td><td>26.5%</td></tr><tr><td>Rosenstock et al[20]</td><td></td><td>Retatrutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>2</td><td>21</td><td>9.5%</td><td>1</td><td>34</td><td>2.9%</td></tr><tr><td>Elkind-Hirsch et al[19]</td><td></td><td>Liraglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>25</td><td>44</td><td>56.8%</td><td>5</td><td>23</td><td>21.7%</td></tr><tr><td>Weighuber et al[30]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>95</td><td>131</td><td>72.5%</td><td>11</td><td>62</td><td>17.7%</td></tr><tr><td>Jastreboff et al[31]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>536</td><td>630</td><td>85.1%</td><td>225</td><td>643</td><td>35.0%</td></tr><tr><td>Rubino et al[24]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>83</td><td>117</td><td>70.9%</td><td>13</td><td>85</td><td>15.3%</td></tr><tr><td>Dahl et al[32]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>56</td><td>116</td><td>48.3%</td><td>7</td><td>120</td><td>5.8%</td></tr><tr><td>Nahra et al[33]</td><td></td><td>Cotadutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>30</td><td>75</td><td>40.0%</td><td>9</td><td>91</td><td>9.9%</td></tr><tr><td>Rubino et al[34]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>475</td><td>535</td><td>88.8%</td><td>128</td><td>268</td><td>47.8%</td></tr><tr><td>Wadden et al[35]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>306</td><td>407</td><td>75.2%</td><td>55</td><td>204</td><td>27.0%</td></tr><tr><td>Wilding et al[36]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>1128</td><td>1306</td><td>86.4%</td><td>206</td><td>655</td><td>31.4%</td></tr><tr><td>Aroda et al[22]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>47</td><td>175</td><td>26.9%</td><td>27</td><td>178</td><td>15.2%</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.057,
+                0.506,
+                0.203,
+                0.518
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                94,
+                1113,
+                334,
+                1113,
+                334,
+                1139,
+                94,
+                1139
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.543,
+                0.475,
+                0.606
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                1194,
+                783,
+                1194,
+                783,
+                1333,
+                90,
+                1333
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.607,
+                0.475,
+                0.871
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                1335,
+                783,
+                1335,
+                783,
+                1916,
+                90,
+                1916
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.871,
+                0.475,
+                0.949
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                1916,
+                783,
+                1916,
+                783,
+                2087,
+                90,
+                2087
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.543,
+                0.915,
+                0.568
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                1194,
+                1509,
+                1194,
+                1509,
+                1249,
+                813,
+                1249
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.569,
+                0.915,
+                0.758
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                1251,
+                1509,
+                1251,
+                1509,
+                1667,
+                813,
+                1667
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.759,
+                0.915,
+                0.897
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                1669,
+                1509,
+                1669,
+                1509,
+                1973,
+                813,
+                1973
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.897,
+                0.915,
+                0.949
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                1973,
+                1509,
+                1973,
+                1509,
+                2087,
+                813,
+                2087
+            ]
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.481,
+                0.961,
+                0.492,
+                0.971
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                793,
+                2114,
+                811,
+                2114,
+                811,
+                2136,
+                793,
+                2136
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.082,
+                0.034,
+                0.319,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                74,
+                526,
+                74,
+                526,
+                105,
+                135,
+                105
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.812,
+                0.035,
+                0.942,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1339,
+                77,
+                1554,
+                77,
+                1554,
+                105,
+                1339,
+                105
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.086,
+                0.069,
+                0.153,
+                0.082
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                141,
+                151,
+                252,
+                151,
+                252,
+                180,
+                141,
+                180
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.082,
+                0.085,
+                0.514,
+                0.098
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                187,
+                848,
+                187,
+                848,
+                215,
+                135,
+                215
+            ]
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.081,
+                0.099,
+                0.943,
+                0.342
+            ],
+            "angle": 0,
+            "content": "<table><tr><td>Study</td><td>Event</td><td>Total</td><td>Percentage</td><td>Event</td><td>Total</td><td>Percentage</td></tr><tr><td rowspan=\"2\">Jensen et al[21]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Liraglutide</td><td></td></tr><tr><td>18</td><td>21</td><td>85.71</td><td>20</td><td>29</td><td>68.97</td></tr><tr><td rowspan=\"2\">Ji et al[37]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Sitagliptin</td><td></td></tr><tr><td>160</td><td>290</td><td>55.17</td><td>17</td><td>290</td><td>5.86</td></tr><tr><td rowspan=\"2\">Lingvay et al[18]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Tirzepatide</td><td></td></tr><tr><td>235</td><td>461</td><td>50.98</td><td>286</td><td>461</td><td>62.04</td></tr><tr><td rowspan=\"2\">Rodbard et al[23]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Empagliflozin</td><td></td></tr><tr><td>164</td><td>411</td><td>39.90</td><td>160</td><td>410</td><td>39.02</td></tr><tr><td rowspan=\"2\">Rubino et al[24]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Liraglutide</td><td></td></tr><tr><td>83</td><td>117</td><td>70.94</td><td>30</td><td>117</td><td>25.64</td></tr><tr><td rowspan=\"2\">Inagaki et al[17]</td><td></td><td>Dulaglutide</td><td></td><td></td><td>Tirzepatide</td><td></td></tr><tr><td>17</td><td>159</td><td>10.69</td><td>97</td><td>159</td><td>61.01</td></tr><tr><td rowspan=\"2\">Rosenstock et al[20]</td><td></td><td>Dulaglutide</td><td></td><td></td><td>Tirzepatide</td><td></td></tr><tr><td>1</td><td>40</td><td>2.50</td><td>2</td><td>21</td><td>9.52</td></tr><tr><td rowspan=\"2\">Zhang et al[25]</td><td></td><td>Dulaglutide</td><td></td><td></td><td>Mazdutide</td><td></td></tr><tr><td>18</td><td>50</td><td>36.00</td><td>38</td><td>49</td><td>77.55</td></tr><tr><td rowspan=\"2\">Silver et al[29]</td><td></td><td>Liraglutide</td><td></td><td></td><td>Sitagliptin</td><td></td></tr><tr><td>10</td><td>44</td><td>22.73</td><td>1</td><td>22</td><td>4.55</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.082,
+                0.343,
+                0.227,
+                0.355
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                754,
+                374,
+                754,
+                374,
+                781,
+                135,
+                781
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.086,
+                0.381,
+                0.153,
+                0.393
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                141,
+                838,
+                252,
+                838,
+                252,
+                864,
+                141,
+                864
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.082,
+                0.395,
+                0.333,
+                0.408
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                869,
+                549,
+                869,
+                549,
+                897,
+                135,
+                897
+            ]
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.081,
+                0.409,
+                0.943,
+                0.687
+            ],
+            "angle": 0,
+            "content": "<table><tr><td>Study</td><td>Randomization</td><td>Deviations</td><td>Missing data</td><td>Outcome measurement</td><td>Reporting</td><td>Overall</td></tr><tr><td>Inagaki et al[17]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Lingvay et al[18]</td><td>Randomized</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Elkind-Hirsch et al[19]</td><td>Randomized</td><td>Low risk</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Rosenstock et al[20]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Jensen et al[21]</td><td>Randomized</td><td>Low risk</td><td>23% attrition</td><td>Low risk</td><td>Low risk</td><td>High risk</td></tr><tr><td>Aroda et al[22]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Rodbard et al[23]</td><td>Randomized</td><td>Low risk</td><td>17% dropout</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Rubino et al[24]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Zhang et al[25]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Wadden et al[26]</td><td>Randomized</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Mok et al[27]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Jastreboff et al[28]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Silver et al[29]</td><td>Randomized</td><td>Low risk</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Weighuber et al[30]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Jastreboff et al[31]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Dahl et al[32]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Nahra et al[33]</td><td>Randomized</td><td>Low risk</td><td>26% attrition</td><td>Low risk</td><td>Low risk</td><td>High risk</td></tr><tr><td>Rubino et al[34]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Wadden et al[35]</td><td>Randomized</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Wilding et al[36]</td><td>Randomized</td><td>Low risk</td><td>22% dropout</td><td>Low risk</td><td>Low risk</td><td>High risk</td></tr><tr><td>Ji et al[37]</td><td>Randomized</td><td>Low risk</td><td>18% dropout</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr></table>"
+        },
+        {
+            "type": "table_footnote",
+            "bbox": [
+                0.082,
+                0.688,
+                0.231,
+                0.7
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                1513,
+                381,
+                1513,
+                381,
+                1540,
+                135,
+                1540
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.72,
+                0.502,
+                0.797
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                1584,
+                828,
+                1584,
+                828,
+                1753,
+                132,
+                1753
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.797,
+                0.501,
+                0.95
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                1753,
+                826,
+                1753,
+                826,
+                2090,
+                132,
+                2090
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.519,
+                0.72,
+                0.943,
+                0.825
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                856,
+                1584,
+                1555,
+                1584,
+                1555,
+                1815,
+                856,
+                1815
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.52,
+                0.842,
+                0.636,
+                0.855
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                858,
+                1852,
+                1049,
+                1852,
+                1049,
+                1881,
+                858,
+                1881
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.519,
+                0.859,
+                0.943,
+                0.95
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                856,
+                1889,
+                1555,
+                1889,
+                1555,
+                2090,
+                856,
+                2090
+            ]
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.507,
+                0.96,
+                0.518,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                836,
+                2112,
+                854,
+                2112,
+                854,
+                2134,
+                836,
+                2134
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.057,
+                0.034,
+                0.294,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                94,
+                74,
+                485,
+                74,
+                485,
+                103,
+                94,
+                103
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.853,
+                0.035,
+                0.916,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1407,
+                77,
+                1511,
+                77,
+                1511,
+                103,
+                1407,
+                103
+            ]
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.082,
+                0.068,
+                0.894,
+                0.351
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.055,
+                0.357,
+                0.916,
+                0.382
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                785,
+                1511,
+                785,
+                1511,
+                840,
+                90,
+                840
+            ]
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.079,
+                0.41,
+                0.804,
+                0.427
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                130,
+                902,
+                1326,
+                902,
+                1326,
+                939,
+                130,
+                939
+            ]
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.082,
+                0.434,
+                0.894,
+                0.589
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.056,
+                0.593,
+                0.738,
+                0.607
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                92,
+                1304,
+                1217,
+                1304,
+                1217,
+                1335,
+                92,
+                1335
+            ]
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.082,
+                0.636,
+                0.894,
+                0.771
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.056,
+                0.775,
+                0.731,
+                0.789
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                92,
+                1705,
+                1206,
+                1705,
+                1206,
+                1735,
+                92,
+                1735
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.807,
+                0.479,
+                0.949
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                1775,
+                790,
+                1775,
+                790,
+                2087,
+                90,
+                2087
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.807,
+                0.916,
+                0.834
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                1775,
+                1511,
+                1775,
+                1511,
+                1834,
+                813,
+                1834
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.493,
+                0.833,
+                0.917,
+                0.949
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                813,
+                1832,
+                1513,
+                1832,
+                1513,
+                2087,
+                813,
+                2087
+            ]
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.481,
+                0.96,
+                0.492,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                793,
+                2112,
+                811,
+                2112,
+                811,
+                2134,
+                793,
+                2134
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.082,
+                0.034,
+                0.319,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                135,
+                74,
+                526,
+                74,
+                526,
+                105,
+                135,
+                105
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.811,
+                0.035,
+                0.942,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1338,
+                77,
+                1554,
+                77,
+                1554,
+                105,
+                1338,
+                105
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.105,
+                0.072,
+                0.759,
+                0.089
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                173,
+                158,
+                1252,
+                158,
+                1252,
+                195,
+                173,
+                195
+            ]
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.137,
+                0.097,
+                0.92,
+                0.212
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Experimental</td><td colspan=\"2\">Control</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Inagaki et al. 2022</td><td>97</td><td>159</td><td>17</td><td>159</td><td>49.2%</td><td>13.07 [7.20, 23.70]</td><td></td></tr><tr><td>Lingway et al. 2023</td><td>286</td><td>461</td><td>235</td><td>461</td><td>50.8%</td><td>1.57 [1.21, 2.04]</td><td></td></tr><tr><td>Total (95% CI)</td><td></td><td>620</td><td></td><td>620</td><td>100.0%</td><td>4.45 [0.55, 35.74]</td><td></td></tr><tr><td>Total events</td><td>383</td><td></td><td>252</td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Tau² = 2.20; Chi² = 41.00, df = 1 (P &lt; 0.00001); I² = 98%</td></tr><tr><td colspan=\"8\">Test for overall effect: Z = 1.41 (P = 0.16)</td></tr></table>"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.08,
+                0.217,
+                0.72,
+                0.232
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                477,
+                1188,
+                477,
+                1188,
+                510,
+                132,
+                510
+            ]
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.105,
+                0.26,
+                0.82,
+                0.277
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                173,
+                572,
+                1353,
+                572,
+                1353,
+                609,
+                173,
+                609
+            ]
+        },
+        {
+            "type": "table",
+            "bbox": [
+                0.106,
+                0.285,
+                0.917,
+                0.415
+            ],
+            "angle": 0,
+            "content": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Experimental</td><td colspan=\"2\">Control</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Jensen et al. 2023</td><td>20</td><td>29</td><td>18</td><td>21</td><td>33.2%</td><td>0.37 [0.09, 1.58]</td><td></td></tr><tr><td>Rubino et al. 2022</td><td>30</td><td>117</td><td>83</td><td>117</td><td>39.4%</td><td>0.14 [0.08, 0.25]</td><td></td></tr><tr><td>Silver et al. 2023</td><td>10</td><td>44</td><td>1</td><td>22</td><td>27.4%</td><td>6.18 [0.74, 51.79]</td><td></td></tr><tr><td>Total (95% CI)</td><td></td><td>190</td><td></td><td>160</td><td>100.0%</td><td>0.55 [0.08, 3.79]</td><td></td></tr><tr><td>Total events</td><td>60</td><td></td><td>102</td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Tau² = 2.39; Chi² = 12.86, df = 2 (P = 0.002); I² = 84%</td></tr><tr><td colspan=\"8\">Test for overall effect: Z = 0.61 (P = 0.54)</td></tr></table>"
+        },
+        {
+            "type": "table_caption",
+            "bbox": [
+                0.08,
+                0.419,
+                0.743,
+                0.433
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                921,
+                1225,
+                921,
+                1225,
+                952,
+                132,
+                952
+            ]
+        },
+        {
+            "type": "image",
+            "bbox": [
+                0.147,
+                0.466,
+                0.877,
+                0.791
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "image_caption",
+            "bbox": [
+                0.08,
+                0.794,
+                0.744,
+                0.809
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                1746,
+                1227,
+                1746,
+                1227,
+                1779,
+                132,
+                1779
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.827,
+                0.502,
+                0.905
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                1819,
+                828,
+                1819,
+                828,
+                1991,
+                132,
+                1991
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.08,
+                0.905,
+                0.503,
+                0.945
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                132,
+                1991,
+                829,
+                1991,
+                829,
+                2079,
+                132,
+                2079
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.519,
+                0.827,
+                0.943,
+                0.945
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                856,
+                1819,
+                1555,
+                1819,
+                1555,
+                2079,
+                856,
+                2079
+            ]
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.506,
+                0.96,
+                0.518,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                834,
+                2112,
+                854,
+                2112,
+                854,
+                2134,
+                834,
+                2134
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.056,
+                0.035,
+                0.292,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                92,
+                77,
+                481,
+                77,
+                481,
+                103,
+                92,
+                103
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.853,
+                0.035,
+                0.916,
+                0.047
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1407,
+                77,
+                1511,
+                77,
+                1511,
+                103,
+                1407,
+                103
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.065,
+                0.477,
+                0.32
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                143,
+                787,
+                143,
+                787,
+                704,
+                90,
+                704
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.343,
+                0.172,
+                0.356
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                92,
+                754,
+                283,
+                754,
+                283,
+                783,
+                92,
+                783
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.055,
+                0.361,
+                0.477,
+                0.464
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                90,
+                794,
+                787,
+                794,
+                787,
+                1020,
+                90,
+                1020
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.056,
+                0.482,
+                0.228,
+                0.495
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                92,
+                1060,
+                376,
+                1060,
+                376,
+                1089,
+                92,
+                1089
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.056,
+                0.5,
+                0.32,
+                0.514
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                92,
+                1100,
+                528,
+                1100,
+                528,
+                1130,
+                92,
+                1130
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.514,
+                0.258,
+                0.526
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1130,
+                425,
+                1130,
+                425,
+                1157,
+                95,
+                1157
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.527,
+                0.271,
+                0.539
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1159,
+                447,
+                1159,
+                447,
+                1185,
+                95,
+                1185
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.539,
+                0.236,
+                0.551
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1185,
+                389,
+                1185,
+                389,
+                1212,
+                95,
+                1212
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.552,
+                0.308,
+                0.564
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1214,
+                508,
+                1214,
+                508,
+                1240,
+                95,
+                1240
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.565,
+                0.384,
+                0.577
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1242,
+                633,
+                1242,
+                633,
+                1269,
+                95,
+                1269
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.577,
+                0.255,
+                0.588
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1269,
+                420,
+                1269,
+                420,
+                1293,
+                95,
+                1293
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.589,
+                0.275,
+                0.601
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1295,
+                453,
+                1295,
+                453,
+                1322,
+                95,
+                1322
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.602,
+                0.274,
+                0.614
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1324,
+                452,
+                1324,
+                452,
+                1350,
+                95,
+                1350
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.614,
+                0.32,
+                0.627
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1350,
+                528,
+                1350,
+                528,
+                1379,
+                95,
+                1379
+            ]
+        },
+        {
+            "type": "text",
+            "bbox": [
+                0.058,
+                0.627,
+                0.364,
+                0.64
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1379,
+                600,
+                1379,
+                600,
+                1408,
+                95,
+                1408
+            ]
+        },
+        {
+            "type": "title",
+            "bbox": [
+                0.058,
+                0.661,
+                0.153,
+                0.674
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                95,
+                1454,
+                252,
+                1454,
+                252,
+                1482,
+                95,
+                1482
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.679,
+                0.475,
+                0.702
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1493,
+                783,
+                1493,
+                783,
+                1544,
+                110,
+                1544
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.703,
+                0.475,
+                0.735
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1546,
+                783,
+                1546,
+                783,
+                1617,
+                110,
+                1617
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.737,
+                0.475,
+                0.77
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1621,
+                783,
+                1621,
+                783,
+                1694,
+                110,
+                1694
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.771,
+                0.475,
+                0.793
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1696,
+                783,
+                1696,
+                783,
+                1744,
+                110,
+                1744
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.794,
+                0.475,
+                0.827
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1746,
+                783,
+                1746,
+                783,
+                1819,
+                110,
+                1819
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.828,
+                0.475,
+                0.85
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1821,
+                783,
+                1821,
+                783,
+                1870,
+                110,
+                1870
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.851,
+                0.475,
+                0.873
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1872,
+                783,
+                1872,
+                783,
+                1920,
+                110,
+                1920
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.874,
+                0.475,
+                0.907
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1922,
+                783,
+                1922,
+                783,
+                1995,
+                110,
+                1995
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.067,
+                0.908,
+                0.475,
+                0.941
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                110,
+                1997,
+                783,
+                1997,
+                783,
+                2070,
+                110,
+                2070
+            ]
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.067,
+                0.679,
+                0.475,
+                0.941
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.499,
+                0.066,
+                0.915,
+                0.089
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                823,
+                145,
+                1509,
+                145,
+                1509,
+                195,
+                823,
+                195
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.09,
+                0.915,
+                0.122
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                198,
+                1509,
+                198,
+                1509,
+                268,
+                825,
+                268
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.124,
+                0.915,
+                0.146
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                272,
+                1509,
+                272,
+                1509,
+                321,
+                825,
+                321
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.147,
+                0.915,
+                0.168
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                323,
+                1509,
+                323,
+                1509,
+                369,
+                825,
+                369
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.169,
+                0.915,
+                0.19
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                371,
+                1509,
+                371,
+                1509,
+                418,
+                825,
+                418
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.191,
+                0.915,
+                0.236
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                420,
+                1509,
+                420,
+                1509,
+                519,
+                825,
+                519
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.237,
+                0.915,
+                0.271
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                521,
+                1509,
+                521,
+                1509,
+                596,
+                825,
+                596
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.271,
+                0.915,
+                0.327
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                596,
+                1509,
+                596,
+                1509,
+                719,
+                825,
+                719
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.328,
+                0.915,
+                0.384
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                721,
+                1509,
+                721,
+                1509,
+                844,
+                825,
+                844
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.385,
+                0.915,
+                0.44
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                847,
+                1509,
+                847,
+                1509,
+                968,
+                825,
+                968
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.442,
+                0.915,
+                0.487
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                972,
+                1509,
+                972,
+                1509,
+                1071,
+                825,
+                1071
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.488,
+                0.915,
+                0.532
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1073,
+                1509,
+                1073,
+                1509,
+                1170,
+                825,
+                1170
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.533,
+                0.915,
+                0.577
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1172,
+                1509,
+                1172,
+                1509,
+                1269,
+                825,
+                1269
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.578,
+                0.915,
+                0.612
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1271,
+                1509,
+                1271,
+                1509,
+                1346,
+                825,
+                1346
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.613,
+                0.915,
+                0.657
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1348,
+                1509,
+                1348,
+                1509,
+                1445,
+                825,
+                1445
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.658,
+                0.915,
+                0.691
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1447,
+                1509,
+                1447,
+                1509,
+                1520,
+                825,
+                1520
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.692,
+                0.915,
+                0.725
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1522,
+                1509,
+                1522,
+                1509,
+                1595,
+                825,
+                1595
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.726,
+                0.915,
+                0.77
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1597,
+                1509,
+                1597,
+                1509,
+                1694,
+                825,
+                1694
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.771,
+                0.915,
+                0.804
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1696,
+                1509,
+                1696,
+                1509,
+                1768,
+                825,
+                1768
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.805,
+                0.915,
+                0.861
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1771,
+                1509,
+                1771,
+                1509,
+                1894,
+                825,
+                1894
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.862,
+                0.915,
+                0.895
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1896,
+                1509,
+                1896,
+                1509,
+                1969,
+                825,
+                1969
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.896,
+                0.915,
+                0.919
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                1971,
+                1509,
+                1971,
+                1509,
+                2021,
+                825,
+                2021
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.5,
+                0.92,
+                0.915,
+                0.942
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                825,
+                2024,
+                1509,
+                2024,
+                1509,
+                2072,
+                825,
+                2072
+            ]
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.482,
+                0.961,
+                0.492,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                795,
+                2114,
+                811,
+                2114,
+                811,
+                2134,
+                795,
+                2134
+            ]
+        }
+    ],
+    [
+        {
+            "type": "header",
+            "bbox": [
+                0.083,
+                0.035,
+                0.317,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                136,
+                77,
+                523,
+                77,
+                523,
+                105,
+                136,
+                105
+            ]
+        },
+        {
+            "type": "header",
+            "bbox": [
+                0.812,
+                0.035,
+                0.941,
+                0.048
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                1339,
+                77,
+                1552,
+                77,
+                1552,
+                105,
+                1339,
+                105
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.114,
+                0.065,
+                0.501,
+                0.088
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                188,
+                143,
+                826,
+                143,
+                826,
+                193,
+                188,
+                193
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.086,
+                0.089,
+                0.501,
+                0.122
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                141,
+                195,
+                826,
+                195,
+                826,
+                268,
+                141,
+                268
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.085,
+                0.123,
+                0.501,
+                0.167
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                140,
+                270,
+                826,
+                270,
+                826,
+                367,
+                140,
+                367
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.085,
+                0.168,
+                0.501,
+                0.213
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                140,
+                369,
+                826,
+                369,
+                826,
+                468,
+                140,
+                468
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.085,
+                0.215,
+                0.501,
+                0.237
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                140,
+                473,
+                826,
+                473,
+                826,
+                521,
+                140,
+                521
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.085,
+                0.238,
+                0.501,
+                0.281
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                140,
+                523,
+                826,
+                523,
+                826,
+                618,
+                140,
+                618
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.085,
+                0.282,
+                0.501,
+                0.316
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                140,
+                620,
+                826,
+                620,
+                826,
+                695,
+                140,
+                695
+            ]
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.085,
+                0.065,
+                0.501,
+                0.316
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.523,
+                0.066,
+                0.941,
+                0.089
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                862,
+                145,
+                1552,
+                145,
+                1552,
+                195,
+                862,
+                195
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.523,
+                0.09,
+                0.941,
+                0.122
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                862,
+                198,
+                1552,
+                198,
+                1552,
+                268,
+                862,
+                268
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.523,
+                0.123,
+                0.941,
+                0.156
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                862,
+                270,
+                1552,
+                270,
+                1552,
+                343,
+                862,
+                343
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.523,
+                0.157,
+                0.941,
+                0.19
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                862,
+                345,
+                1552,
+                345,
+                1552,
+                418,
+                862,
+                418
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.523,
+                0.192,
+                0.941,
+                0.236
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                862,
+                422,
+                1552,
+                422,
+                1552,
+                519,
+                862,
+                519
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.523,
+                0.237,
+                0.941,
+                0.281
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                862,
+                521,
+                1552,
+                521,
+                1552,
+                618,
+                862,
+                618
+            ]
+        },
+        {
+            "type": "ref_text",
+            "bbox": [
+                0.523,
+                0.282,
+                0.941,
+                0.316
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                862,
+                620,
+                1552,
+                620,
+                1552,
+                695,
+                862,
+                695
+            ]
+        },
+        {
+            "type": "list",
+            "bbox": [
+                0.523,
+                0.066,
+                0.941,
+                0.316
+            ],
+            "angle": 0,
+            "content": null
+        },
+        {
+            "type": "page_number",
+            "bbox": [
+                0.507,
+                0.96,
+                0.517,
+                0.97
+            ],
+            "angle": 0,
+            "content": null,
+            "poly": [
+                836,
+                2112,
+                853,
+                2112,
+                853,
+                2134,
+                836,
+                2134
+            ]
+        }
+    ]
+]

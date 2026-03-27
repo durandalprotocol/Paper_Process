@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info:
+  title: Python Project Template API
+  version: 1.0.0
+  description: Canonical interface baseline for the single-repository Python template.
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Template health probe
+      operationId: getHealth
+      responses:
+        '200':
+          description: Successful health check
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+components:
+  schemas:
+    Meta:
+      type: object
+      required: [run_id, log_id, created_at, contract_version]
+      properties:
+        run_id:
+          type: string
+        log_id:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        contract_version:
+          type: string
+    HealthResponse:
+      type: object
+      required: [meta, data]
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          type: object
+          required: [service_name, status]
+          properties:
+            service_name:
+              type: string
+            status:
+              type: string
+              enum: [ok, degraded]

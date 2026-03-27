@@ -1,0 +1,30 @@
+# 图表视觉识别模块 — 架构
+
+```
+images/ + full.md
+      │
+      ▼
+┌─────────────┐
+│ A: 配对      │  规则：正则匹配 ![](images/x) + 图注文本
+│   零LLM     │  输出：[(file, caption)]
+└──────┬──────┘
+       ▼
+┌─────────────┐
+│ B: 识别      │  L1视觉模型
+│   通用prompt │  输入：图片 + caption
+└──────┬──────┘  输出：{figure_type, description, data_points, conclusion}
+       ▼
+┌─────────────┐
+│ C: 拼chunk   │  规则：caption + description + data_points → 文本
+│   零LLM     │  输出：chunk对象，并入主Chunks[]
+└─────────────┘
+```
+
+**模型**：视觉
+ API Base URL=https://api.bltcy.ai/v1
+ APIkey=sk-mNO47kKKfV04weXrQZM0joFdOCaFbZxdgLyr7SgLgW3izG8W
+ Model=gemini-2.5-flash-lite
+
+**Prompt**：一个通用prompt，不按图表类型分支，让模型自行判断类型并提取数据点
+
+**输出格式**：`{figure_type, description, data_points[], conclusion}` → 拼成文本chunk → 可被向量检索 → 可被Phase 1引用为论据

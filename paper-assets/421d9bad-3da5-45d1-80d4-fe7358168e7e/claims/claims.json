@@ -1,0 +1,76 @@
+{
+  "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+  "items": [
+    {
+      "claim_id": "f6699934-eacc-4a05-998f-66eacd1fdf9c",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "claim_text": "# Suboptimal therapeutic responses associated with semaglutide in type 2 diabetes and obesity: A metaanalysis of randomized controlled trials\n\n![](images/fbc47c96c8d3a2590a168db0fc34d0a445bf1b1237de48dc02fde70d76fa6311.jpg)  \nGraphical abstract\n\n# Highlights\n\n• A subset of patients fails to achieve meaningful weight or glycemic targets   \n• Suboptimal responses are more prevalent among individuals with type 2 diabetes   \n• Gastrointestinal adverse events are the leading cause of treatment discontinuation   \n• Highlights the need for individualized, response-guided therapy strategies\n\n# Authors\n\nDonghyun Ko, Do Han Kim, Faith Xin Ning Tan, ..., Carel W.",
+      "claim_type": "harm",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.91
+    },
+    {
+      "claim_id": "af8b20dc-d088-488d-a61d-fe4609899990",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "claim_text": "Le Roux, Mohammad Shadab Siddiqui, Cheng Han Ng\n\n# Correspondence\n\ndonghyun.ko@bpthosp.org (D.K.), mohammad.siddiqui@vcuhealth.org (M.S.S.), chenghanng@gmail.com (C.H.N.)\n\n# In brief\n\nKo et al.",
+      "claim_type": "observation",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.86
+    },
+    {
+      "claim_id": "d982529f-a7c0-4854-b405-49da0d17eedf",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "claim_text": "quantify the prevalence of suboptimal therapeutic response and treatment discontinuation among patients receiving semaglutide across randomized trials.",
+      "claim_type": "method",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.81
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "7e479ac2-7518-4a10-a09b-63651afbb6ad",
+      "claim_id": "f6699934-eacc-4a05-998f-66eacd1fdf9c",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "source_basis": "full_text",
+      "text_span": "# Suboptimal therapeutic responses associated with semaglutide in type 2 diabetes and obesity: A metaanalysis of randomized controlled trials\n\n![](images/fbc47c96c8d3a2590a168db0fc34d0a445bf1b1237de48dc02fde70d76fa6311.jpg)  \nGraphical abstract\n\n# Highlights\n\n• A subset of patients fails to achieve meaningful weight or glycemic targets   \n• Suboptimal responses are more prevalent among individuals with type 2 diabetes   \n• Gastrointestinal adverse events are the leading cause of treatment discontinuation   \n• Highlights the need for individualized, response-guided therapy strategies\n\n# Authors\n\nDonghyun Ko, Do Han Kim, Faith Xin Ning Tan, ..., Carel W.",
+      "location_hint": "full.md:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "724741ec-3c8a-485f-b961-c4783afd7339",
+      "claim_id": "af8b20dc-d088-488d-a61d-fe4609899990",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "source_basis": "full_text",
+      "text_span": "Le Roux, Mohammad Shadab Siddiqui, Cheng Han Ng\n\n# Correspondence\n\ndonghyun.ko@bpthosp.org (D.K.), mohammad.siddiqui@vcuhealth.org (M.S.S.), chenghanng@gmail.com (C.H.N.)\n\n# In brief\n\nKo et al.",
+      "location_hint": "full.md:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "313e8778-92ad-449d-97ff-d16758b48051",
+      "claim_id": "d982529f-a7c0-4854-b405-49da0d17eedf",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "source_basis": "full_text",
+      "text_span": "quantify the prevalence of suboptimal therapeutic response and treatment discontinuation among patients receiving semaglutide across randomized trials.",
+      "location_hint": "full.md:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    }
+  ]
+}

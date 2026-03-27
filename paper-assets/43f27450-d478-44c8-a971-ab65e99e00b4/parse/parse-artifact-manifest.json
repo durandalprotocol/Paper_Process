@@ -1,0 +1,23 @@
+{
+  "parse_provider": "mineru",
+  "parse_task_id": null,
+  "parse_batch_id": "5a0da9b1-fd48-4161-b4d3-933285cd7eff",
+  "parse_markdown_ready": true,
+  "parse_structured_ready": true,
+  "result_zip_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/result.zip",
+  "workspace_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru",
+  "files": [
+    "c5c39f1c-6202-4f4d-9457-7409e5c9ca5f_content_list.json",
+    "c5c39f1c-6202-4f4d-9457-7409e5c9ca5f_model.json",
+    "c5c39f1c-6202-4f4d-9457-7409e5c9ca5f_origin.pdf",
+    "content_list_v2.json",
+    "full.md",
+    "images/5079482705484a27aacf5e0dc779ee6a78be54a6d4c9665bcf07edf9492d3270.jpg",
+    "images/a70eee36b7c66fddd92865b5111a3c1615ed3cbe0add8fdedecc2d1c5d993253.jpg",
+    "images/c277a617dc607332b7df48eea2927fed51dbf2eded6aee771b9b604d54c07a8a.jpg",
+    "images/e33c8dcf83b705d5f1a2b0302a975658ecf97dd6208ff6fa2d341f9061e94be5.jpg",
+    "images/ef06090973192b39148b2f62ad6b04c9637ae0877003ef4ef2b38ef56e9f5ce2.jpg",
+    "layout.json",
+    "result.zip"
+  ]
+}

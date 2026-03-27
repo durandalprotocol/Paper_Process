@@ -1,0 +1,76 @@
+{
+  "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+  "items": [
+    {
+      "claim_id": "89d93824-82b7-4152-9664-eab91e26f5d2",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "claim_text": "Cardiovascular diseases (CVDs) are the leading cause of death globally, accounting for almost 18 million deaths annually.",
+      "claim_type": "observation",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.665
+    },
+    {
+      "claim_id": "c65c2204-25d8-45dc-b168-fe898550bf2c",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "claim_text": "People with CVDs have a five times greater chance of suffering a recurrent cardiovascular event than people without known CVDs.",
+      "claim_type": "observation",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.615
+    },
+    {
+      "claim_id": "4da9515f-c348-4640-8ef7-26d6f9c70d7e",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "claim_text": "Although drug interventions have been shown to be cost-effective in reducing the risk of recurrent cardiovascular events, adherence to medication remains suboptimal.",
+      "claim_type": "benefit",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.565
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "9993406f-fe02-4dfe-94bc-243558a57752",
+      "claim_id": "89d93824-82b7-4152-9664-eab91e26f5d2",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "source_basis": "full_text",
+      "text_span": "Cardiovascular diseases (CVDs) are the leading cause of death globally, accounting for almost 18 million deaths annually.",
+      "location_hint": "abstract:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    },
+    {
+      "span_id": "e62794a8-412c-4258-8aee-7cbc3aa95937",
+      "claim_id": "c65c2204-25d8-45dc-b168-fe898550bf2c",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "source_basis": "full_text",
+      "text_span": "People with CVDs have a five times greater chance of suffering a recurrent cardiovascular event than people without known CVDs.",
+      "location_hint": "abstract:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    },
+    {
+      "span_id": "8ee7e5bc-0ed0-49d5-9cbc-a32a3f86872e",
+      "claim_id": "4da9515f-c348-4640-8ef7-26d6f9c70d7e",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "source_basis": "full_text",
+      "text_span": "Although drug interventions have been shown to be cost-effective in reducing the risk of recurrent cardiovascular events, adherence to medication remains suboptimal.",
+      "location_hint": "abstract:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    }
+  ]
+}

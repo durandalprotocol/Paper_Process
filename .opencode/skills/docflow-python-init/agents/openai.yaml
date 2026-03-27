@@ -1,0 +1,5 @@
+version: 1
+agent:
+  display_name: "Python 初始化"
+  short_description: "建立 docs-first / card-first 初始化基线"
+  default_prompt: "使用 $docflow-python-init，严格执行初始化步骤并输出完整初始化报告。"

@@ -1,0 +1,21 @@
+{
+  "workflow": "idle",
+  "phase": "idle",
+  "card_dir": "docs/cards/2026-03-27-repo-init",
+  "card_path": "docs/cards/2026-03-27-repo-init/card-v1.md",
+  "architecture_selected": false,
+  "selected_option": null,
+  "ask_allowed": false,
+  "allowed_next_agents": [
+    "python",
+    "python-init",
+    "python-debug-plan",
+    "python-feature-plan"
+  ],
+  "plan_locked": false,
+  "replay_locked": false,
+  "require_mcp_review": false,
+  "replay_card_path": null,
+  "regression_profile_path": null,
+  "real_data_sources_confirmed": false
+}

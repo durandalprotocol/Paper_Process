@@ -1,0 +1,2925 @@
+[
+    {
+        "type": "text",
+        "text": "A Systematic Review and Meta-Analysis of Efficacy and Safety of Liraglutide in Patients with Type 2 Diabetes Mellitus ",
+        "text_level": 1,
+        "bbox": [
+            111,
+            122,
+            915,
+            220
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Shashank Joshi<sup>1</sup>, Ashok Kumar Das<sup>2</sup>, Kamlesh Khunti<sup>3</sup>, Sachin Khunti<sup>4</sup>, Sanjay Yallappa Choudhari<sup>5</sup> ",
+        "bbox": [
+            109,
+            239,
+            694,
+            275
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "<sup>1</sup>Lilavati Hospital and Joshi Clinic, Mumbai, India; <sup>2</sup>Department of Medicine & Endocrinology, MGMCRI, Sri Balaji Vidyapeeth, Pondicherry, India; <sup>3</sup>University of Leicester, Leicester, UK; <sup>4</sup>Leicester General Practice Training Scheme, Leicester, UK; <sup>5</sup>Medical Affairs, Glenmark Pharmaceuticals Ltd, Mumbai, India ",
+        "bbox": [
+            109,
+            287,
+            911,
+            325
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Correspondence: Sanjay Yallappa Choudhari, Medical Affairs, Glenmark Pharmaceuticals Ltd, Mumbai, India, Email Sanjay.Choudhari@glenmarkpharma.com ",
+        "bbox": [
+            109,
+            337,
+            913,
+            351
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Background: Obesity plays a pivotal and modifiable role in the development and progression of type 2 diabetes mellitus (T2DM). Clinicians increasingly use lower doses of liraglutide (1.2 mg and 1.8 mg) to achieve clinically meaningful weight loss while maintaining effective glycemic control in people with T2DM and obesity. In this meta-analysis, we compared the efficacy and safety of liraglutide 1.2 mg and 1.8 mg in this population. ",
+        "bbox": [
+            109,
+            376,
+            913,
+            439
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Methods: We systematically searched PubMed, the Cochrane Central Register of Controlled Trials, LENS, ClinicalTrials.gov, and the Virtual Health Library (VHL) for randomized controlled trials published in English up to 30 September 2024. We included trials with 24-52 weeks of treatment that evaluated liraglutide at doses of $1.2\\mathrm{mg}$ or $1.8\\mathrm{mg}$ against placebo or glucose-lowering therapies (GLTs). Comparators included insulin, sulfonylureas, dipeptidyl peptidase-4 inhibitors (DPP-4i), sodium-glucose cotransporter-2 inhibitors (SGLT2i), other glucagon-like peptide-1 receptor agonists (GLP-1RAs), and oral antidiabetic drugs (OADs). We assessed changes in body weight and HbA1c as efficacy outcomes and evaluated the occurrence of nausea and vomiting as safety outcomes. Two reviewers independently extracted data and assessed study quality using PRISMA guidelines and the Cochrane Risk of Bias 2 tool. ",
+        "bbox": [
+            109,
+            441,
+            913,
+            555
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Results: We included 25 RCTs comprising 10,593 participants. Liraglutide $1.2\\mathrm{mg}$ (8 studies, 3,455 participants) produced a mean weight reduction of $-1.24\\mathrm{kg}$ versus GLTs, $-0.75\\mathrm{kg}$ versus placebo, and $-2.46\\mathrm{kg}$ versus OADs. Liraglutide $1.8\\mathrm{mg}$ (22 studies, 8,259 participants) achieved significantly greater weight loss of $-2.30\\mathrm{kg}$ versus GLTs, $-1.93\\mathrm{kg}$ versus placebo, and $-2.81\\mathrm{kg}$ versus OADs. When compared with oral semaglutide, exenatide, dulaglutide, lixisenatide, and albiglutide, liraglutide showed comparable efficacy. For glycemic control, liraglutide $1.2\\mathrm{mg}$ reduced HbA1c by $-0.24\\%$ versus OADs, while liraglutide $1.8\\mathrm{mg}$ reduced HbA1c by $-0.26\\%$ versus GLTs. Liraglutide $1.2\\mathrm{mg}$ showed a numerically lower incidence of nausea and similar rates of vomiting compared with other GLP-1RAs. ",
+        "bbox": [
+            109,
+            556,
+            913,
+            667
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Conclusion: Liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ doses improve weight and glycemic outcomes with a favourable safety profile, supporting its role as an effective therapeutic option for comprehensive management of T2DM with comorbid obesity. ",
+        "bbox": [
+            109,
+            672,
+            913,
+            702
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Keywords: liraglutide, type 2 diabetes mellitus, GLP-1 receptor agonist, glycemic control, systematic review, meta-analysis ",
+        "bbox": [
+            109,
+            705,
+            866,
+            720
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Introduction ",
+        "text_level": 1,
+        "bbox": [
+            111,
+            753,
+            250,
+            771
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Effective weight management plays a critical role in people with type 2 diabetes mellitus (T2DM) due to its significant impact on disease progression and associated comorbidities. Obesity is a well-established, modifiable risk factor contributing to both the onset and progression of T2DM. Clinical evidence suggests that weight reduction in the range of $5\\%$ to $10\\%$ can substantially improve metabolic outcomes in people with T2DM. This is particularly relevant in regions like South Asia, where the prevalence of T2DM and central obesity is remarkably high. $^{1}$ ",
+        "bbox": [
+            109,
+            773,
+            913,
+            864
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Recognizing the strong association between obesity and T2DM, leading international guidelines—including those from the American Diabetes Association (ADA), the European Society of Cardiology (ESC), and the Lancet Obesity ",
+        "bbox": [
+            109,
+            866,
+            913,
+            898
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "Diabetes, Metabolic Syndrome and Obesity ",
+        "bbox": [
+            111,
+            51,
+            537,
+            71
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "Dovepress Taylor & Francis Group ",
+        "bbox": [
+            782,
+            46,
+            911,
+            80
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "a ",
+        "bbox": [
+            111,
+            98,
+            127,
+            114
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "Open Access Full Text Article ",
+        "bbox": [
+            130,
+            101,
+            254,
+            112
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "header",
+        "text": "ORIGINAL RESEARCH ",
+        "bbox": [
+            697,
+            101,
+            911,
+            114
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273  \nReceived: 30 September 2025 ",
+        "bbox": [
+            111,
+            926,
+            303,
+            946
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "footer",
+        "text": "Accepted: 26 January 2026 ",
+        "bbox": [
+            112,
+            948,
+            246,
+            958
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "footer",
+        "text": "Published: 8 March 2026 ",
+        "bbox": [
+            112,
+            958,
+            235,
+            967
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 570273 ",
+        "bbox": [
+            357,
+            926,
+            681,
+            938
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "footer",
+        "text": "© 2026 Joshi et al. This work is published and licensed by Dove Medical Press Limited. The full terms of this license are available at https://www.dovepress.com/terms.php and incorporate the Creative Commons Attribution - Non Commercial (unported, v4.0) License (http://creativecommons.org/licenses/by-nc/4.0/). By accessing the work you hereby accept the Terms. Non-commercial uses of the work are permitted without any further permission from Dove Medical Press Limited, provided the work is properly attributed. For permission for commercial use of this work, please see paragraphs 4.2 and 5 of our Terms (https://www.dovepress.com/terms.php). ",
+        "bbox": [
+            357,
+            939,
+            911,
+            974
+        ],
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "Commission - emphasize the importance of integrating obesity management into the overall treatment strategy for T2DM. Among the pharmacological interventions available, liraglutide, a glucagon-like peptide-1 receptor agonist (GLP1RA), has gained considerable attention for its dual benefit in improving glycemic control and promoting weight loss.[2-4] ",
+        "bbox": [
+            83,
+            64,
+            885,
+            116
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Studies indicate that lower doses of liraglutide can effectively facilitate weight reduction while maintaining glycemic benefits. The use of lower doses may provide an effective and more tolerable option, particularly in people with obesity-related T2DM characterized by visceral and ectopic fat accumulation, which may not always be reflected in overall body mass index (BMI). Additionally, lower doses have been associated with a reduced incidence of adverse effects, offering a favorable balance between weight loss and modest glucose-lowering effects, potentially improving patient adherence and tolerability. Furthermore, utilizing lower doses and their biosimilars may help maintain liraglutide as a reasonably low-cost option by reducing medication expenses while preserving its clinical benefits, making it a more viable choice for long-term treatment. ",
+        "bbox": [
+            81,
+            118,
+            885,
+            261
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "South Asians tend to develop T2DM at lower BMI thresholds and have relatively lower muscle mass and higher visceral adiposity compared to Western populations. Given these physiological differences, lower-dose GLP-1RAs therapy such as liraglutide $1.2\\mathrm{mg}$ may be sufficient to achieve meaningful glycemic and weight-related benefits in this population. The potential for greater responsiveness to GLP-1RAs among Asians has been suggested in prior studies, but specific data on muscle mass preservation and optimal dosing in South Asians remain limited. Moreover, the recent availability of generic formulations has made liraglutide more accessible, further supporting its use as a cost-effective option in low- and middle-income settings. While several systematic reviews and meta-analyses have evaluated the efficacy of liraglutide, this study uniquely examines dose-specific effects of both liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ in patients with T2DM, offering targeted insights relevant to clinical practice in the South Asian population. ",
+        "bbox": [
+            81,
+            262,
+            885,
+            425
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "This systematic review and meta-analysis aimed to evaluate the efficacy and safety of liraglutide $1.2\\mathrm{mg}$ and liraglutide $1.8\\mathrm{mg}$ compared with other therapeutic options in people with T2DM and comorbid obesity, providing insights into its role in effective weight management and overall treatment outcomes. This meta-analysis addresses a key evidence gap in existing literature, as no previous synthesis has comprehensively compared the dual effects of glycemic control and weight reduction between liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ in patients with T2DM, thereby underscoring the novelty and clinical relevance of the present study. ",
+        "bbox": [
+            81,
+            426,
+            885,
+            532
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Materials and Methods ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            556,
+            334,
+            574
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Protocol and Reporting Guidelines ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            578,
+            413,
+            597
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "The meta-analysis was registered with PROSPERO under the registration ID CRD42024552647. A PRISMA flowchart [Figure 1] is used to illustrate the flow of information through different stages of the review process. By adhering to the PRISMA guidelines, we followed a structured approach in study selection, data extraction, quality assessment, data synthesis, and bias assessment, promoting transparency and robust reporting. $^{10}$ ",
+        "bbox": [
+            81,
+            599,
+            885,
+            671
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Selection Criteria ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            693,
+            253,
+            710
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Randomized clinical trials (RCTs) with the intervention arm involving Liraglutide at doses of $1.2\\mathrm{mg}$ and / or $1.8\\mathrm{mg}$ , compared against other Glucagon-Like Peptide-1 Receptor Agonists (GLP-1Ras), Insulins, and oral anti-diabetic drugs (OADs) [sodium-glucose co-transporter-2 (SGLT2) inhibitors, dipeptidyl peptidase-4 (DPP4) inhibitors, sulphonylureas (SU), or placebo were included in the analysis. The patient profile of interest included individuals with T2DM with or without atherosclerotic cardiovascular disease (ASCVD), obesity, non-alcoholic fatty liver disease (NAFLD), or chronic kidney disease (CKD), with T2DM being a mandatory criterion. The endpoints included change in weight, hemoglobin A1c (HbA1c), fasting plasma glucose (FPG), postprandial glucose (PPG). The duration of assessment included in the studies ranged from 24 to 52 weeks. ",
+        "bbox": [
+            81,
+            713,
+            885,
+            857
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "Studies were excluded if Liraglutide was used at doses other than $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ . Additionally, patients without T2DM but with ASCVD, Obesity, NAFLD, or CKD were also excluded from the review. Observational studies were excluded from the analysis to maintain the focus on RCTs meeting the specified criteria. ",
+        "bbox": [
+            81,
+            859,
+            885,
+            912
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            35,
+            142,
+            46
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "page_number",
+        "text": "2 ",
+        "bbox": [
+            84,
+            946,
+            96,
+            955
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            945,
+            289,
+            955
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            607,
+            944,
+            885,
+            955
+        ],
+        "page_idx": 1
+    },
+    {
+        "type": "image",
+        "img_path": "images/29d358328ea5d070caf3b34c882d0d72ce9a7b03e3c49d06fddea353c803fccc.jpg",
+        "image_caption": [
+            "Figure 1 Identification of studies via databases and registers. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            116,
+            66,
+            908,
+            790
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "Search Strategy ",
+        "text_level": 1,
+        "bbox": [
+            109,
+            835,
+            261,
+            854
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "The study conducted a comprehensive search for relevant literature from its inception until September 30, 2024, utilizing databases which included PubMed, Cochrane Central Register, LENS, and VHL. Although major databases such as Embase, Scopus, and Web of Science were not included due to institutional access limitations, the search was ",
+        "bbox": [
+            109,
+            856,
+            915,
+            910
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            34,
+            911,
+            47
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            112,
+            945,
+            395,
+            958
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            945,
+            857,
+            955
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "page_number",
+        "text": "3 ",
+        "bbox": [
+            901,
+            946,
+            911,
+            958
+        ],
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "supplemented with extensive secondary strategies to minimize the risk of missing eligible studies. The search terms employed included \"Liraglutide,\" \"Victoza,\" \"Saxenda,\" \"Randomized controlled trial,\" \"Controlled clinical trial,\" \"Type 2 diabetes,\" \"Obesity,\" and other pertinent keywords, with Boolean operators (AND, OR, NOT) used to further refine the search (Supplementary File 1). The extracted data included details such as the first author's name, Country, number of participants, comparator, age, gender, duration of diabetes, name of the journal, year of publication, treatment groups, dosage, and sample size. Manual searches of the reference list of included studies were also conducted to identify additional relevant literature. ",
+        "bbox": [
+            81,
+            64,
+            887,
+            186
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Bias Assessment ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            203,
+            241,
+            220
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The risk of bias for all randomized controlled trials was assessed using the Cochrane Risk of Bias 2 (RoB 2) tool, focusing on the primary outcome of interest. This tool evaluates bias across five domains: the randomization process, deviations from intended interventions, missing outcome data, measurement of the outcome, and selection of the reported result. Two independent reviewers conducted the assessments, and any discrepancies were resolved through discussion to ensure consistency. The structured approach of the RoB 2 tool ensured a transparent and systematic evaluation of study quality. The detailed risk-of-bias assessments are presented in the ROB table (Figure 2A) and summarized in the ROB summary figure (Figure 2B). Most studies demonstrated low risk of bias across key domains, particularly in measurement of outcomes, missing outcome data, and randomization. Some concerns were mainly noted for deviations from intended interventions and selection of the reported result, with only a very small proportion rated as high risk. ",
+        "bbox": [
+            81,
+            223,
+            888,
+            381
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Data Extraction and Assessment ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            398,
+            393,
+            415
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The initial step involved a comprehensive literature search conducted by S.J., followed by independent manual screening of all potentially relevant studies by A.K.D. The full texts of eligible records were subsequently retrieved, and a thorough evaluation was performed by S.J. and S.K. based on pre-defined inclusion and exclusion criteria. Data extraction was carried out by S.J., A.K.D., and S.Y.C. using a standardized Microsoft Excel spreadsheet to systematically organize patient demographics and treatment characteristics for both intervention and comparator arms. Data quality validation was subsequently performed by S.K., ensuring accuracy and completeness of the extracted dataset. Any discrepancies identified during this process were resolved through collaborative review prior to formal analysis. The validated dataset was then entered into RevMan software version 8.1.1 by S.J., A.K.D., and S.Y.C. for comprehensive statistical analysis. Reasons for the exclusion of studies were documented in alignment with the PRISMA guidelines. In cases where trials randomized patients to different doses of the active intervention, only data pertaining to the specified doses of Liraglutide (1.2 mg and 1.8 mg) were utilized. A comprehensive account of the data abstraction process is available in the Appendix in the Supplement. ",
+        "bbox": [
+            81,
+            417,
+            888,
+            630
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Outcome Analysis ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            645,
+            259,
+            664
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "The outcome measures were analyzed separately for both the doses of Liraglutide to assess the overall effect of each dose on the reduction of weight in (kgs) and glycemic parameters. The study quantitatively compared efficacy parameters like weight reduction (kg), reduction in HbA1c levels (mmol/mol and %), FPG levels (mg/dL), PPG levels (mg/dL) and safety parameters like GI adverse events such as nausea and vomiting from baseline to the end of the study between the Liraglutide intervention arm and the comparator arm [glucose lowering therapies (GLTs), OADs, insulin, other GLP-1RAs and placebo wherever applicable]. Heterogeneity was evaluated using the $I^2$ statistic and Cochran's Q test. $I^2$ values were interpreted following Cochrane thresholds (0–25%: low; 26–50%: moderate; 51–75%: substantial; >75%: considerable heterogeneity). For analyses with substantial or considerable heterogeneity ( $I^2 >10\\%$ ), a random-effects model was applied to account for between-study variability. ",
+        "bbox": [
+            81,
+            665,
+            888,
+            824
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "Statistical Analysis ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            839,
+            256,
+            859
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "After identification of studies pertaining to the efficacy and safety of Liraglutide, data was extracted from the selected studies and represented qualitatively followed by quantitative analysis using forest plots. The Meta-analysis was performed using RevMan software 8.1.1 online version from the Cochrane website. With due consideration to ",
+        "bbox": [
+            84,
+            859,
+            887,
+            911
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            35,
+            142,
+            46
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "page_number",
+        "text": "4 ",
+        "bbox": [
+            86,
+            946,
+            96,
+            955
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            946,
+            289,
+            954
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            607,
+            944,
+            883,
+            955
+        ],
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/a6945dcf29ec09fb7d3955382b19531e979dadec57a646b6a3690ce925a0f55f.jpg",
+        "table_caption": [
+            "7A ",
+            "7B "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td>Intention-to-treat</td><td>Unique ID</td><td>Study ID</td><td>Experimental</td><td>Comparator</td><td>Outcome</td><td>Weight</td><td>D1</td><td>D2</td><td>D3</td><td>D4</td><td>D5</td><td>Overall</td><td></td></tr><tr><td>1</td><td>NCT02461589</td><td>Semaglutide</td><td>Liraglutide, Placebo</td><td>HbA1c reduction(primary), Body</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>Low risk</td></tr><tr><td>2</td><td>ChCTR200003509 1</td><td>Liraglutide + Metformin</td><td>Placebo + Metformin</td><td>Reduction in IHL (primary); SAT, VAT,</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td><td>Some concerns</td></tr><tr><td>3</td><td>NCT01617434</td><td>Liraglutide 1.8 mg/day + basal insulin ±</td><td>Placebo + basal insulin ± metformin</td><td>Change in HbA1c(primary), body</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td><td>High risk</td></tr><tr><td>4</td><td>NCT00518882</td><td>Liraglutide 1.8 mg QD</td><td>Exenatide 10 mg BID</td><td>HbA1c (primary); FPG, PPG, body weight, AEs</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>Randomisation process Deviations from the intended Missing outcome data Measurement of the outcome Selection of the reported result</td></tr><tr><td>5</td><td>NCT01029886</td><td>Liraglutide 1.8 mg QD</td><td>Exenatide 2 mg GIIW</td><td>HbA1c (primary); weight, FPG, lipids,</td><td>1</td><td>!</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td><td>D1</td></tr><tr><td>6</td><td>NA</td><td>Semaglutide 1.0 mg once weekly</td><td>Liraglutide 1.2 mg once daily</td><td>HbA1c reduction (primary), body</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td><td>D2</td></tr><tr><td>7</td><td>NCT01296412</td><td>Injectable strategy Liraglutide 1.2–1.8</td><td>Oral strategy: Sitagliptin ± Glimepiride</td><td>HbA1c (primary); FPG, body weight, lipids,</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td><td>D3</td></tr><tr><td>8</td><td>NCT01624259</td><td>Dulaglutide 1.5 mg once weekly</td><td>Liraglutide 1.8 mg once daily</td><td>Change in HbA1c (primary), FPG,</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td><td>D4</td></tr><tr><td>9</td><td>NCT00294723</td><td>Liraglutide 1.2 mg or 1.8 mg once daily</td><td>Glimepiride 8 mg once daily</td><td>HbA1c (primary); FPG, weight, AEs, PROs</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td><td rowspan=\"17\">D5</td></tr><tr><td>10</td><td>NCT00294723</td><td>Liraglutide 1.2 mg or 1.8 mg QD</td><td>Glimepiride 8 mg QD</td><td>HbA1c, weight, FPG, AEs over 2 years</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>11</td><td>NCT01272332</td><td>Liraglutide 3.0 mg once daily</td><td>Placebo + lifestyle</td><td>% weight loss, 25% weight loss, ≥10%</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>12</td><td>NCT00318461</td><td>Liraglutide 0.6, 1.2, or 1.8 mg QD + metformin</td><td>Glimepiride 4 mg QD + metformin; Placebo +</td><td>HbA1c (primary); weight, FPG,</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>13</td><td>NCT01128894</td><td>Liraglutide 1.8 mg once daily</td><td>Albiglutide 30–950 mg once weekly</td><td>HbA1c (primary); FPG, weight, AEs,</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>14</td><td>NCT02863419</td><td>Oral semaglutide 14 mg once daily</td><td>Subcutaneous liraglutide 1.8 mg once daily,</td><td>Change in HbA1c (primary); body</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>15</td><td>NCT02043054</td><td>Liraglutide 1.8 mg subcutaneously once</td><td>Sitagliptin 100 mg orally once daily</td><td>Primary: Change in PEDSR (diastolic</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>16</td><td>NCT00333151</td><td>Liraglutide 1.2 mg or 1.8 mg + metformin +</td><td>Glimepiride + metformin + rosiglitazone</td><td>Primary: A1C reduction; Secondary:</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>17</td><td>EudraCT 2012-001941-42</td><td>Liraglutide 1.8 mg SC once daily + multiple</td><td>Placebo + multiple insulin insulin</td><td>HbA1c (primary); weight, insulin dose,</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>18</td><td>NA</td><td>Liraglutide 1.2 mg once daily + oral</td><td>Saxagliptin 5 mg once daily or Vildagliptin 50 mg</td><td>HbA1c, FBG, P2BG, body weight, BMI,</td><td>1</td><td>+</td><td>!</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><td>19</td><td>NCT01761318</td><td>Liraglutide 1.8 mg once daily subcutaneously</td><td>Placebo once daily subcutaneously</td><td>NA</td><td>1</td><td>!</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>20</td><td>NCT02147925</td><td>Liraglutide 1.8 mg/day SC + metformin</td><td>Sitagliptin 100 mg/day PO or Insulin glargine SC +</td><td>Primary: MRI-PoFF (IHL); Secondary: VAT,</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>21</td><td>NCT01973231</td><td>Liraglutide 1.8 mg/day + metformin</td><td>Ulexisenatide 20 mg/day + metformin</td><td>HbA1c (primary); FPG, SMPG, weight,</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>22</td><td>NCT01919489</td><td>Liraglutide 1.8 mg/day (up titrated) + usual</td><td>Insulin glargine (50–80% of inpatient dose) + usual</td><td>HbA1c (primary); weight, hypoglycemia,</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>23</td><td>NCT02660047</td><td>Liraglutide 1.8 mg/day + standard care</td><td>Placebo + standard care</td><td>Primary: Cardiac function (reported)</td><td>1</td><td>!</td><td>!</td><td>!</td><td>!</td><td>!</td><td>!</td><td>!</td></tr><tr><td>24</td><td>ChiCTR180001986 4</td><td>Liraglutide 1.2 mg/day SC</td><td>Dapagliflozin 10 mg/day PO</td><td>HbA1c (primary); FPG, 2hPG, PPGE, SBP,</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>!</td><td>!</td></tr><tr><td>25</td><td>NCT01392898</td><td>Liraglutide 1.8 mg/day + continued insulin</td><td>Continued standard insulin therapy</td><td>Body weight (primary); HbA1c,</td><td>1</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr></table>",
+        "bbox": [
+            241,
+            88,
+            781,
+            415
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "image",
+        "img_path": "images/5c9d105c518774b6e09f9b8369e2643aaadecade8f6a9a0996321d1c4cf1940e.jpg",
+        "image_caption": [
+            "Figure 2 Liraglutide MA ROB. (A) Risk of Bias assessment Table of all the included studies. (B) Summary figure for risk of Bias assessment of all the included studies. Notes: Risk of bias assessment of all included studies evaluating liraglutide, conducted using the Cochrane Risk of Bias tool. Domains assessed include random sequence generation, allocation concealment, blinding of participants and personnel, blinding of outcome assessment, incomplete outcome data, selective reporting, and other sources of bias. Green (+): low risk; yellow (?): unclear risk; red (-): high risk. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            245,
+            455,
+            790,
+            815
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            35,
+            911,
+            46
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            112,
+            945,
+            393,
+            958
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            945,
+            857,
+            954
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "page_number",
+        "text": "5 ",
+        "bbox": [
+            901,
+            946,
+            911,
+            958
+        ],
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "heterogeneity amongst the studies included, data was pooled using the Mantel-Haenszel (MH) equation utilizing random effects model. Publication bias was assessed visually using funnel plots, as formal statistical tests (eg, Egger's or Begg's) were not feasible due to the limited number of studies included. A leave-one-out (LOO) sensitivity analysis was performed for the primary outcome of weight reduction to evaluate the robustness of the pooled estimates. Subgroup analyses were performed by Liraglutide dose (1.2 mg and 1.8 mg) and comparator type (GLTs, OADs, insulin, other GLP-1RAs, and placebo) to evaluate consistency of efficacy and safety outcomes. Forest plots mentioning the Mean ± SD of the point estimates along with 95% CI of the factors responsible for weight reduction and glycemic efficacy of Liraglutide (1.2 mg and 1.8 mg) was plotted while Odds ratio (OR) was used to represent the safety parameters. A $p$ value of $< 0.05$ was statistically significant for the analysis. ",
+        "bbox": [
+            81,
+            64,
+            887,
+            223
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Results ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            246,
+            165,
+            262
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Literature Selection ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            268,
+            272,
+            284
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "We identified 4373 studies from the initial database search. After removing duplicates (n=1190), 3183 studies were assessed. Following the title and abstract (TiAb) screening of these studies based on predefined criteria, 138 studies were selected for full text review from which 25 studies were identified as being eligible for inclusion. The entire process is detailed in the PRISMA flow diagram (Figure 1). ",
+        "bbox": [
+            81,
+            287,
+            885,
+            357
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Included Studies ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            381,
+            238,
+            398
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "The studies were analyzed according to the inclusion criteria. The characteristics of the included studies for the meta-analysis are summarized in Table 1. $^{10-33}$ ",
+        "bbox": [
+            84,
+            401,
+            885,
+            434
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Efficacy Outcomes ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            459,
+            261,
+            478
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide $(1.2\\mathrm{mg}$ and $1.8\\mathrm{mg})$ were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0. ",
+        "bbox": [
+            81,
+            479,
+            888,
+            566
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Weight Reduction ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            590,
+            256,
+            609
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "The weight reduction efficacy of Liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ was assessed across the comparator groups. When comparing Liraglutide $1.2\\mathrm{mg}$ to GLTs, OADs, and Placebo, the mean difference in weight reductions were $-1.24\\mathrm{kg}$ ([95% CI: $-2.93, 0.46], p = 0.15), -2.46\\mathrm{kg}$ ([95% CI: $-4.32, -0.60], p = 0.010)$ , and $-0.75\\mathrm{kg}$ ([95% CI: $-1.44, -0.06], p = 0.03)$ respectively. (Figure 3A–C) In subgroup analysis, Liraglutide $1.2\\mathrm{mg}$ showed significant weight reduction compared to DPP-4 inhibitors $(-5.10\\mathrm{kg}$ [95% CI: $-5.32, -4.88]; p < 0.00001)$ . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide $1.2\\mathrm{mg}$ resulted in significant less weight reduction $(+3.80\\mathrm{kg}$ [95% CI: 3.08, 4.52]; $p < 0.00001)$ . Additionally, there was a comparable reduction with sulfonylureas $(-2.27\\mathrm{kg}$ [95% CI: $-4.88, 0.35]; p = 0.09)$ and SGLT2 inhibitors $(-0.19\\mathrm{kg}$ [95% CI: $-0.51, 0.13]; p = 0.24)$ did not reach statistical significance (Figure 3D). ",
+        "bbox": [
+            81,
+            611,
+            887,
+            752
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "Liraglutide $1.8\\mathrm{mg}$ exhibited significant reduction in weight when compared to other GLTs, with a mean difference of $-2.30\\mathrm{kg}$ ([95% CI: $-3.51, -1.09]$ , $p = 0.0002$ ) (Figure 3E), and against the placebo arm, with a mean difference of $-1.93\\mathrm{kg}$ ([95% CI: $-2.23, -1.63]$ , $p < 0.00001$ ). (Figure 3F) Additionally, Liraglutide $1.8\\mathrm{mg}$ demonstrated statistically significant reductions in weight compared to OADs, with a mean difference of $-2.81\\mathrm{kg}$ ([95% CI: $-4.53, -1.09]$ , $p = 0.001$ ) (Figure 3G). Liraglutide $1.8\\mathrm{mg}$ sub-group showed significant weight reduction versus insulin (mean difference: $-5.37\\mathrm{kg}$ [95% CI: $-5.67, -5.07]$ ; $p < 0.00001$ ), DPP-4 inhibitors (mean difference: $-2.95\\mathrm{kg}$ [95% CI: $-4.36, -1.55]$ ; $p < 0.0001$ ), and sulfonylureas (mean difference: $-2.57\\mathrm{kg}$ [95% CI: $-4.99, -0.14]$ ; $p = 0.04$ ). Comparison with other GLP-1 RAs demonstrated no statistically significant difference (mean difference: $-0.48\\mathrm{kg}$ [95% CI: $-1.78, 0.83]$ ; $p = 0.47$ ). (Figure 3H) Heterogeneity was observed across the studies, ranging from $[\\mathrm{I}^2 = 0\\%$ to $100\\%]$ , and $\\tau_{\\mathrm{A}}^2$ values ranged from ",
+        "bbox": [
+            81,
+            753,
+            887,
+            912
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            35,
+            142,
+            46
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "page_number",
+        "text": "6 ",
+        "bbox": [
+            84,
+            946,
+            96,
+            955
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            945,
+            289,
+            954
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            607,
+            944,
+            885,
+            955
+        ],
+        "page_idx": 5
+    },
+    {
+        "type": "table",
+        "img_path": "images/b68e8a3c1cfa9ad224df7b9f5ab277b2992e584ab1789c6b7d798b2406e9c22b.jpg",
+        "table_caption": [
+            "Table I The Characteristics of the Included Studies for the Meta-Analysis "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Sr No</td><td rowspan=\"2\">Study</td><td rowspan=\"2\">Name</td><td rowspan=\"2\">Trial Design</td><td rowspan=\"2\">Patient Population</td><td rowspan=\"2\">Duration (Weeks)</td><td colspan=\"2\">Sample Size</td><td colspan=\"4\">Efficacy Endpoints</td><td colspan=\"2\">Safety Endpoints</td></tr><tr><td>Liraglutide</td><td>Comparator ARM</td><td>HbA1c</td><td>FPG</td><td>PPG</td><td>Weight</td><td>Nausea</td><td>Vomiting</td></tr><tr><td>1</td><td>A 26-{Week} {Randomized} \n{Controlled} {Trial} of \n{Semaglutide} {Once} {Daily} \n{Versus} {Liraglutide} and \n{Placebo} in {Patients} {With} \n{Type} 2 {Diabetes} \n{Suboptimally} {Controlled} on \n{Diet} and {Exercise} {With} or \n{Without} {Metformin}.</td><td>Desouza et al 201812</td><td>Randomized, double blind trial</td><td>T2DM</td><td>26</td><td>1.2mg, 64; 1.8mg, 65</td><td>Semaglutide - 0.05mg, 64; Semaglutide - 0.1mg, 63; Semaglutide - 0.2mg, 65; Semaglutide - 0.3mg, 63; Semaglutide - flexible dose, 64; Placebo, 129</td><td>NO</td><td>NO</td><td>NO</td><td>NO</td><td>YES</td><td>YES</td></tr><tr><td>2</td><td>Liraglutide or insulin glargine treatments improves hepatic fat in obese patients with type 2 diabetes and nonalcoholic fatty liver disease in twenty-six weeks: {A} randomized placebo-controlled trial</td><td>Guo et al 202013</td><td>Single-center, prospective, randomized placebo-controlled study</td><td>T2DM + NAFLD under metformin monotherapy &gt;3 months</td><td>26</td><td>1.8mg, 32</td><td>Glargine 10IU, 32; Placebo, 32</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>3</td><td>The Effect of Liraglutide Versus Placebo When Added to Basal Insulin Analgesics With or Without Metformin in Subjects With Type 2 Diabetes</td><td>Ahmann et al 201519</td><td>Randomised controlled trial, double-blind, parallel-group study</td><td>T2DM</td><td>26</td><td>1.8mg, 226</td><td>Glargine 10IU, 225</td><td>NO</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>4</td><td>Effect of Liraglutide or Exenatide Added to a Background Treatment of Metformin, Sulphonylurea or a Combination of Both on Glycaemic Control in Subjects With Type 2 Diabetes (LEAD-6)</td><td>Buse et al 200920</td><td>Randomised, Open-label, Active comparator, Parallel-group, Multinational trial</td><td>T2DM + OAD dosage for &gt;3 months</td><td>26 Weeks; 52 weeks extension</td><td>1.8 mg, 232</td><td>Exenatide 10mcg, 232</td><td>NO</td><td>NO</td><td>NO</td><td>NO</td><td>YES</td><td>YES</td></tr><tr><td>5</td><td>Exenatide once weekly versus liraglutide once daily in patients with type 2 diabetes: a randomised, open-label study. (DURATION 6)</td><td>Buse et al 201321</td><td>Open-label, randomised, parallel-group study</td><td>T2DM +OADs</td><td>26</td><td>1.8mg, 450</td><td>Exenatide 2mg, 461</td><td>YES</td><td>YES</td><td>NO</td><td>YES</td><td>YES</td><td>YES</td></tr><tr><td>6</td><td>Efficacy and Safety of Semaglutide 1.0 mg Once-weekly Versus Liraglutide 1.2 mg Once-daily as add-on to 1–3 Oral Anti-diabetic Drugs (OADs) in Subjects With Type 2 Diabetes (SUSTAIN - 10)</td><td>Capehorn et al 202022</td><td>Randomized, multicentre, multinational, active-controlled, parallel-group, open-label, two-armed Phase 3b trial</td><td>T2DM</td><td>30</td><td>1.2mg, 287</td><td>Semaglutide 1.0mg, 290</td><td>YES</td><td>YES</td><td>NO</td><td>YES</td><td>YES</td><td>YES</td></tr></table>",
+        "bbox": [
+            88,
+            138,
+            931,
+            888
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "(Continued) ",
+        "bbox": [
+            873,
+            893,
+            925,
+            911
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "aside_text",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            39,
+            111,
+            53,
+            395
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "aside_text",
+        "text": "https://doi.org/10.2.147/DMSO.S570273 ",
+        "bbox": [
+            41,
+            707,
+            53,
+            857
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "page_number",
+        "text": "7 ",
+        "bbox": [
+            39,
+            901,
+            51,
+            911
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "aside_text",
+        "text": "Joshi et al ",
+        "bbox": [
+            950,
+            857,
+            960,
+            911
+        ],
+        "page_idx": 6
+    },
+    {
+        "type": "table",
+        "img_path": "images/e1c1a0707d88705b3f56ef2755470b8413d2e1172a968767fe5070f39f4aac19.jpg",
+        "table_caption": [
+            "Table I (Continued). "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Sr No</td><td rowspan=\"2\">Study</td><td rowspan=\"2\">Name</td><td rowspan=\"2\">Trial Design</td><td rowspan=\"2\">Patient Population</td><td rowspan=\"2\">Duration (Weeks)</td><td colspan=\"2\">Sample Size</td><td colspan=\"4\">Efficacy Endpoints</td><td colspan=\"2\">Safety Endpoints</td></tr><tr><td>Liraglutide</td><td>Comparator ARM</td><td>HbA1c</td><td>FPG</td><td>PPG</td><td>Weight</td><td>Nausea</td><td>Vomiting</td></tr><tr><td>7</td><td>Efficacy and safety over 26 weeks of an oral treatment strategy including sitagliptin compared with an injectable treatment strategy with liraglutide in patients with type 2 diabetes mellitus inadequately controlled on metformin: a randomised clinical trial.</td><td>Charbonnel et al 201323</td><td>Multinational, randomised, open label, active-controlled, parallel-arm study</td><td>T2DM + metformin &gt;12 weeks</td><td>26</td><td>1.8mg, 327</td><td>Sitagliptin 100mg/day, 326</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>8</td><td>A Randomized, Open-Label, Parallel-Arm Study Comparing the Effect of Once-Weekly Dulaglutide With Once-Daily Liraglutide in Patients With Type 2 Diabetes (AWARD-6)</td><td>Dungan et al 201424</td><td>Randomized, Parallel Assignment, Open label</td><td>T2DM</td><td>26</td><td>1.8mg, 300</td><td>Dulaglutide 1.2mg, 299</td><td>YES</td><td>YES</td><td>YES</td><td>YES</td><td>YES</td><td>YES</td></tr><tr><td>9</td><td>To Evaluate the Effect of Liraglutide Versus Glimepiride (Amaryl®) on Haemoglobin A1c (LEAD 3)</td><td>Garber et al 200925</td><td>Randomized, double blind, parallel assignment trial</td><td>T2DM</td><td>52</td><td>1.2mg, 251; 1.8mg, 247</td><td>Glimepiride 8mg, 248</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>10</td><td>Liraglutide, a once-daily human glucagon-like peptide 1 analogue, provides sustained improvements in glycaemic control and weight for 2 years as monotherapy compared with glimepiride in patients with type 2 diabetes</td><td>Garber et al 201126</td><td>Active-control, parallel-group trial with an initial 52-week randomized, double-blind, double-dummy treat ment period followed by a 52-week open-label extension</td><td>T2DM +OADs</td><td>104</td><td>1.2mg, 251; 1.8mg, 247</td><td>Glimepiride 8mg, 248</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td><td>NO</td><td>NO</td></tr><tr><td>11</td><td>Effect of Liraglutide on Body Weight in Overweight or Obese Subjects With Type 2 Diabetes: A 56 Week Randomised, Double-blind, Placebo-controlled, Three Armed Parallel Group, Multi-centre, Multinational Trial With a 12 Week Observational Follow-up Period</td><td>Melanie et al 20151</td><td>Randomized, double-blind, placebo-controlled, parallel-group trial</td><td>T2DM + metformin/thiazolidinedione/sulphonylurea</td><td>56</td><td>1.8mg, 211</td><td>Placebo, 212</td><td>YES</td><td>NO</td><td>NO</td><td>NO</td><td>NO</td><td>NO</td></tr><tr><td>12</td><td>Liraglutide Effect and Action in Diabetes (LEAD-2): Effect on Glycaemic Control After Once Daily Administration of Liraglutide in Combination With Metformin Versus Metformin Monotherapy Versus Metformin and Glimepiride Combination Therapy in Subjects With Type 2 Diabetes (LEAD 2)</td><td>Nauck et al \\( {2009}^{27} \\)</td><td>Randomised, double-blinded, followed by an 18- month open-label extension.</td><td>T2DM + OAD dosage for &gt;3 months</td><td>26, followed by 18- month extension. Total 2 years.</td><td>1.2mg, 242; 1.8mg, 242</td><td>Glimepiride 4mg, 242; Placebo, 121</td><td>YES</td><td>YES</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>13</td><td>A Randomized, Open-Label, Parallel-Group, Multicenter Study to Determine the Efficacy and Safety of Albiglutide as Compared With Liraglutide in Subjects With Type 2 Diabetes Mellitus - (HARMONY 7)</td><td>Pratley et al \\( {2014}^{28} \\)</td><td>Randomized, Open-Label, Parallel-Group, Multicenter Study</td><td>T2DM inadequately controlled with metformin</td><td>32</td><td>1.8mg, 419</td><td>Albiglutide 30mg 422</td><td>YES</td><td>YES</td><td>NO</td><td>YES</td><td>YES</td><td>YES</td></tr><tr><td>14</td><td>55-{OR}: \\{Oral\\} \\{Semaglutide\\} vs \\{Liraglutide\\} and \\{Placebo\\} in \\{T2D\\}: (PIONEER 4)</td><td>Richard et al \\( {2019}^{29} \\)</td><td>Randomised, double-blind, double-dummy, active-controlled, and placebo-controlled phase 3a trial</td><td>T2DM + metformin with or without an SGLT2 inhibitor</td><td>52</td><td>1.8mg, 284</td><td>Semaglutide 14 mg, 285; Placebo, 142</td><td>NO</td><td>YES</td><td>NO</td><td>YES</td><td>YES</td><td>YES</td></tr><tr><td>15</td><td>Impact of Liraglutide on Cardiac Function and Structure in Young Adults With Type 2 Diabetes: an Open-label, Randomised Active-comparator Trial</td><td>Webb et al \\( {2020}^{30} \\)</td><td>Single-centre, prospective, randomized, open- label, blinded endpoint active comparator trial.</td><td>T2DM</td><td>26</td><td>1.8mg, 38</td><td>Sitagliptin 100mg, 38</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>16</td><td>Efficacy and safety of the human glucagon-like peptide-I analog liraglutide in combination with metformin and thiazolidinedione in patients with type 2 diabetes (LEAD-4)</td><td>Zinman et al \\( {2009}^{31} \\)</td><td>Randomized, double blind, parallel assignment trial</td><td>T2DM + OAD dosage for &gt;3 months</td><td>26</td><td>1.2mg, 100; 1.8mg, 100</td><td>Placebo, 100</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>17</td><td>Liraglutide in people treated for type 2 diabetes with multiple daily insulin injections: randomised clinical trial (MDI Liraglutide trial)</td><td>Lind et al \\( {2015}^{32} \\)</td><td>Randomised, double blind, placebo controlled trial</td><td>T2DM + multiple daily insulin injections.</td><td>24</td><td>1.8mg, 58</td><td>Placebo, 55</td><td>YES</td><td>YES</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr></table>",
+        "bbox": [
+            88,
+            138,
+            931,
+            843
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "aside_text",
+        "text": "8 https://doi.org/10.2147/DMSO.S570273 Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            40,
+            84,
+            51,
+            883
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "aside_text",
+        "text": "Joshi et al ",
+        "bbox": [
+            949,
+            84,
+            960,
+            142
+        ],
+        "page_idx": 7
+    },
+    {
+        "type": "table",
+        "img_path": "",
+        "table_caption": [],
+        "table_footnote": [],
+        "bbox": [
+            88,
+            158,
+            931,
+            864
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "(Continued) ",
+        "bbox": [
+            873,
+            872,
+            925,
+            888
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "aside_text",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            40,
+            112,
+            51,
+            395
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "aside_text",
+        "text": "https://doi.org/10.2.147/DMSO.S570273 ",
+        "bbox": [
+            41,
+            707,
+            51,
+            857
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "page_number",
+        "text": "9 ",
+        "bbox": [
+            40,
+            901,
+            51,
+            911
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "aside_text",
+        "text": "Joshi et al ",
+        "bbox": [
+            950,
+            857,
+            960,
+            911
+        ],
+        "page_idx": 8
+    },
+    {
+        "type": "table",
+        "img_path": "images/58a06b528e0884bba4fd3d2cfe29d6991d73c382fe729864850a17f570c16d5d.jpg",
+        "table_caption": [
+            "Table I (Continued). "
+        ],
+        "table_footnote": [
+            "Abbreviations: T2DM, Type 2 Diabetes Mellitus; NAFLD, Non-Alcoholic Fatty Liver Disease; OAD, Oral Anti-Diabetic Drug; HbA1c, Glycated Hemoglobin; FPG, Fasting Plasma Glucose; PPG, Postprandial Glucose; IU, International Units; mg, Milligrams; mcg, Micrograms; SGLT2, Sodium-Glucose Cotransporter-2; LEAD, Liraglutide Effect and Action in Diabetes; AWARD, Assessment of Weekly AdministRation of Dulaglutide; PIONEER, Peptide INsullIN secretion in diabetes Evaluation trial with oral semaglutide; MDI, Multiple Daily Insulin; ELEGANT, Efficacy of Liraglutide in inversing wEight gain AND improving glycaemic conTrol; SUD, Sulfonylurea Derivative. "
+        ],
+        "table_body": "<table><tr><td rowspan=\"2\">Sr No</td><td rowspan=\"2\">Study</td><td rowspan=\"2\">Name</td><td rowspan=\"2\">Trial Design</td><td rowspan=\"2\">Patient Population</td><td rowspan=\"2\">Duration (Weeks)</td><td colspan=\"2\">Sample Size</td><td colspan=\"4\">Efficacy Endpoints</td><td colspan=\"2\">Safety Endpoints</td></tr><tr><td>Liraglutide</td><td>Comparator ARM</td><td>HbA1c</td><td>FPG</td><td>PPG</td><td>Weight</td><td>Nausea</td><td>Vomiting</td></tr><tr><td>18</td><td>Efficacy and safety comparison of add-on therapy with liraglutide, saxagliptin and vildagliptin, all in combination with current conventional oral hypoglycemic agents therapy in poorly controlled {Chinese} type 2 diabetes.</td><td>C J Li et al 201433</td><td>Randomized, open-label, parallel clinical trial</td><td>T2DM + metformin/sulphonylurea for &gt;6 months or &lt;10 year</td><td>24</td><td>1.2mg, 68</td><td>Saxagliptin 5mg, 68; Vildagliptin 50mg, 67</td><td>YES</td><td>YES</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>19</td><td>Magnetic Resonance Assessment of Victoza Efficacy in the Regression of Cardiovascular Dysfunction In Type 2 Diabetes Mellitus</td><td>Bizino et al 201914</td><td>Randomized, parallel assigned, quadruple masked</td><td>T2DM + metformin, and/or sulfonylurea derivative (SUD) and/or insulin.</td><td>26</td><td>1.8mg, 22</td><td>Placebo, 28</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>20</td><td>Efficacy of Liraglutide vs Sitagliptin vs Insulin Glargine Per Day on Liver Fat When Combined With Metformin in T2DM Subjects With Non-alcoholic Fatty-liver Disease</td><td>Jinhua et al 201915</td><td>Open-label, active-controlled, parallel-group, multicenter trial</td><td>T2DM + NAFLD treated with metformin &gt;3 months</td><td>26</td><td>1.8 mg, 24</td><td>Glargine 10IU, 24 Sitagliptin 100mg, 27</td><td>YES</td><td>YES</td><td>YES</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>21</td><td>Efficacy and Safety of Liraglutide Versus Lixisenatide as add-on to Metformin in Subjects With Type 2 Diabetes</td><td>Nauck et al 201616</td><td>Randomized, two armed, open-label, active-controlled, multicenter, multinational, parallel-group trial</td><td>T2DM + metformin &gt;90 days</td><td>26</td><td>1.8mg, 202</td><td>Lixisenatide 20mcg, 202</td><td>NO</td><td>NO</td><td>NO</td><td>YES</td><td>YES</td><td>YES</td></tr><tr><td>22</td><td>A Randomized Controlled Trial Comparing the Safety and Efficacy of Liraglutide Versus Glargine Insulin for the Management of Patients With Type 2 Diabetes After Hospital Discharge</td><td>Pasquel et al 202117</td><td>Randomized, Parallel Assignment, Open label</td><td>T2DM + OAD treatment</td><td>26</td><td>1.8mg 136</td><td>Glargine 10 IU, 137</td><td>NO</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>23</td><td>A double-blind, placebo-controlled, randomised trial to assess the effect of liraglutide on ectopic fat accumulation in {South} {Asian} type 2 diabetes patients</td><td>Van Eyk et al 201911</td><td>Prospective, randomised, double-blind, clinical trial.</td><td>T2DM</td><td>26</td><td>1.8 mg, 22</td><td>Placebo, 25</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>24</td><td>Efficacy and {Safety} of \n{Dapagliflozin} versus \n{Liraglutide} in {Patients} with \n{Overweight} or {Obesity} and \n{Type} 2 {Diabetes} {Mellitus} : \n{A} {Randomised} {Controlled} \n{Clinical} {Trial} in {Tianjin}, \n{China}.</td><td>Zhaohu et al \n202218</td><td>Single-centre, \nrandomised, \nparallel, controlled \nclinical \nobservational study</td><td>T2DM + \nmetformin \n(≥1500 mg/d) \nalone or in \ncombination with \npremixed insulin \nfor ≥8 weeks</td><td>24</td><td>1.2 mg, 180</td><td>Dapagliflozin 10mg, 180</td><td>YES</td><td>YES</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr><tr><td>25</td><td>Liraglutide reverses \npronounced insulin-associated \nweight gain, improves glycaemic \ncontrol and decreases insulin \ndose in patients with type 2 \ndiabetes: a 26 week, \nrandomised clinical trial \n(ELEGANT)</td><td>Helena et al \n201434</td><td>Open-label, \nrandomised, \ncontrolled clinical \ntrial</td><td>T2D + insulin \ntherapy \n(≥3and≤16 \nmonths), with \nconcomitant \ndocumented \nweight gain of ≥4% \nbody weight since \ninitiation of insulin \ntreatment</td><td>26</td><td>1.8 mg, 26</td><td>Insulin 6 IU, 24</td><td>YES</td><td>NO</td><td>NO</td><td>YES</td><td>NO</td><td>NO</td></tr></table>",
+        "bbox": [
+            88,
+            138,
+            931,
+            843
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "aside_text",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            40,
+            86,
+            51,
+            885
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "aside_text",
+        "text": "Joshi et al ",
+        "bbox": [
+            949,
+            84,
+            960,
+            142
+        ],
+        "page_idx": 9
+    },
+    {
+        "type": "table",
+        "img_path": "",
+        "table_caption": [],
+        "table_footnote": [
+            ""
+        ],
+        "bbox": [
+            88,
+            354,
+            931,
+            653
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "aside_text",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            39,
+            112,
+            53,
+            395
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "aside_text",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            40,
+            707,
+            51,
+            857
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "aside_text",
+        "text": "Joshi et al ",
+        "bbox": [
+            950,
+            856,
+            960,
+            911
+        ],
+        "page_idx": 10
+    },
+    {
+        "type": "table",
+        "img_path": "images/3421e7d87d562b23b3417e1cdac1fe12f3a52e2672068801b72f37a63f1ba38c.jpg",
+        "table_caption": [
+            "2A "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.2 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\" colspan=\"3\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\" colspan=\"3\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td>Weight</td></tr><tr><td>C J Li et al 2014 (Vildagliptin)</td><td>-6</td><td>0.75</td><td>68</td><td>-0.9</td><td>0.55</td><td>68</td><td>20.1%</td><td>-5.10 [-5.32, -4.88]</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Caephorn et al 2020 (Semaglutide)</td><td>-2</td><td>4.1</td><td>287</td><td>-5.8</td><td>4.7</td><td>290</td><td>19.5%</td><td>3.60 [3.08, 4.52]</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-2.05</td><td>0.28</td><td>251</td><td>-1.12</td><td>0.27</td><td>248</td><td>20.2%</td><td>-0.93 [-0.98, -0.88]</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-2.6</td><td>0.2</td><td>242</td><td>1</td><td>0.2</td><td>242</td><td>20.2%</td><td>-3.60 [-3.64, -3.56]</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-0.8</td><td>1.86</td><td>180</td><td>-0.61</td><td>1.12</td><td>180</td><td>20.0%</td><td>-0.19 [-0.51, 0.13]</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>1028</td><td></td><td></td><td>1028</td><td>100.0%</td><td>-1.24 [-2.93, 0.46]</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Test for overall effect: Z = 1.43 (P = 0.15)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"15\">Heterogeneity: Tau2(DLB) = 3.71; Chi2= 8619.58, df = 4 (P &lt; 0.00001); I2= 100%</td></tr></table>",
+        "bbox": [
+            254,
+            83,
+            715,
+            181
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "table",
+        "img_path": "images/72f74f7f2ff00805c80d4d4a0611bdac6ff73da8cdc3a33b7c01019ac2e03264.jpg",
+        "table_caption": [
+            "2B "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.2 mg</td><td colspan=\"3\">OAD</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>C J Li et al 2014 (Vildagliplin)</td><td>-6</td><td>0.75</td><td>68</td><td>-0.9</td><td>0.55</td><td>68</td><td>25.0%</td><td>-5.10 [-5.32, -4.88]</td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-2.05</td><td>0.28</td><td>251</td><td>-1.12</td><td>0.27</td><td>248</td><td>25.1%</td><td>-0.93 [-0.98, -0.88]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-2.6</td><td>0.2</td><td>242</td><td>1</td><td>0.2</td><td>242</td><td>25.1%</td><td>-3.60 [-3.64, -3.56]</td><td></td><td></td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-0.8</td><td>1.86</td><td>180</td><td>-0.61</td><td>1.12</td><td>180</td><td>24.9%</td><td>-0.19 [-0.51, 0.13]</td><td></td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>741</td><td></td><td></td><td>738</td><td>100.0%</td><td>-2.46 [-4.32, -0.60]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 2.59 (P = 0.010)</td></tr></table>",
+        "bbox": [
+            254,
+            208,
+            715,
+            292
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "table",
+        "img_path": "images/0bfeed961d68c81ff0d6912445789cd55a20c37228334272b2022b386e471da7.jpg",
+        "table_caption": [
+            "2C "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.2mg</td><td colspan=\"3\">Placebo</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td></tr><tr><td>Nauck et al 2009 (Placebo)</td><td>-2.6</td><td>0.2</td><td>242</td><td>-1.5</td><td>0.3</td><td>121</td><td>50.0%</td><td>-1.10 [-1.16, -1.04]</td><td></td></tr><tr><td>Zinman et al 2009 (Placebo)</td><td>-1</td><td>0.3</td><td>177</td><td>-0.6</td><td>0.3</td><td>177</td><td>50.0%</td><td>-0.40 [-0.46, -0.34]</td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>419</td><td></td><td></td><td>298</td><td>100.0%</td><td>-0.75 [-1.44, -0.06]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 2.14 (P= 0.03)</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2(REMLb) = 0.24; Chi2= 254.41, df = 1 (P&lt; 0.00001); I2= 100%</td></tr></table>",
+        "bbox": [
+            254,
+            324,
+            715,
+            404
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "table",
+        "img_path": "images/ab3ca8367a4f2e9677473e1597ece5a0ce38004680ecbaa239a70c465c4c79fc.jpg",
+        "table_caption": [
+            "2D "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.2 mg</td><td colspan=\"3\">GLTs</td><td colspan=\"2\">Mean difference</td><td>Mean difference</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td>Weight</td><td colspan=\"2\">IV, Random, 95% CI</td><td>IV, Random, 95% CI</td></tr><tr><td colspan=\"11\">6.1.1 Liraglutide 1.2 mg vs DPP4i</td></tr><tr><td>C J Li et al 2014 (Vildagliptin)</td><td>-6</td><td>0.75</td><td>68</td><td>-0.9</td><td>0.55</td><td>68</td><td>20.1%</td><td>-5.10 [-5.32, -4.88]</td><td></td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>68</td><td></td><td></td><td>68</td><td>20.1%</td><td>-5.10 [-5.32, -4.88]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 45.22 (P &lt; 0.00001)</td></tr><tr><td colspan=\"11\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"11\">6.1.2 Liraglutide 1.2mg vs Other-GLP1RAs</td></tr><tr><td>Capehorn et al 2020 (Semaglitol)</td><td>-2</td><td>4.1</td><td>287</td><td>-5.8</td><td>4.7</td><td>290</td><td>19.5%</td><td>3.80 [3.08, 4.52]</td><td></td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>287</td><td></td><td></td><td>290</td><td>19.5%</td><td>3.80 [3.08, 4.52]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 10.35 (P &lt; 0.00001)</td></tr><tr><td colspan=\"11\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"11\">6.1.3 Liraglutide 1.2 mg vs Sultonylureas</td></tr><tr><td>Garber et al 2009 (Glinipride)</td><td>-2.05</td><td>0.28</td><td>251</td><td>-1.12</td><td>0.27</td><td>248</td><td>20.2%</td><td>-0.93 [-0.98, -0.88]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glinipride)</td><td>-2.6</td><td>0.2</td><td>242</td><td>1</td><td>0.2</td><td>242</td><td>20.2%</td><td>-3.60 [-3.64, -3.56]</td><td></td><td></td></tr><tr><td>Subtotal (Wald#)</td><td></td><td></td><td>493</td><td></td><td></td><td>490</td><td>40.4%</td><td>-2.27 [-4.88, 0.35]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.70 (P = 0.09)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 3.56; Chi2= 7609.19, df = 1 (P &lt; 0.00001); I2= 100%</td></tr><tr><td colspan=\"11\">6.1.4 Liraglutide 1.2 mg vs SGLT2i</td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-0.8</td><td>1.86</td><td>180</td><td>-0.61</td><td>1.12</td><td>180</td><td>20.0%</td><td>-0.19 [-0.51, 0.13]</td><td></td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>180</td><td></td><td></td><td>180</td><td>20.0%</td><td>-0.19 [-0.51, 0.13]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.17 (P = 0.24)</td></tr><tr><td colspan=\"11\">Heterogeneity: Not applicable</td></tr><tr><td>Total (Wald#)</td><td></td><td></td><td>1028</td><td></td><td></td><td>1028</td><td>100.0%</td><td>-1.24 [-2.93, 0.46]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.43 (P = 0.15)</td></tr><tr><td colspan=\"11\">Test for subgroup differences: CnI2= 991.28, df = 3 (P &lt; 0.00001), I2= 99.7%</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 3.71; Chi2= 8619.58, df = 4 (P &lt; 0.00001), I2= 100%</td></tr></table>",
+        "bbox": [
+            254,
+            435,
+            702,
+            652
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "table",
+        "img_path": "images/f7d62a734090456a29385e2a85db2c9932927626e5ed849316fc43922c792c9b.jpg",
+        "table_caption": [
+            "2E "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.8 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>Buse et al 2013 (Exenatide)</td><td>-3.57</td><td>3.6</td><td>450</td><td>-2.68</td><td>2.67</td><td>461</td><td>8.7%</td><td>-0.89 [-1.30, -0.48]</td><td></td><td></td><td></td></tr><tr><td>Charbonnel et al 2013 (Sitagliptin)</td><td>-2.8</td><td>2.75</td><td>327</td><td>-0.4</td><td>0.4</td><td>326</td><td>8.7%</td><td>-2.40 [-2.70, -2.10]</td><td></td><td></td><td></td></tr><tr><td>Dungan et al 2009 (Dulaglutide)</td><td>-3.61</td><td>0.22</td><td>300</td><td>-2.9</td><td>0.22</td><td>299</td><td>8.8%</td><td>-0.71 [-0.75, -0.67]</td><td></td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-2.45</td><td>0.28</td><td>247</td><td>-1.12</td><td>0.27</td><td>248</td><td>8.8%</td><td>-1.33 [-1.38, -1.28]</td><td></td><td></td><td></td></tr><tr><td>Guo et al 2020 (Insulin Glargine)</td><td>-5.1</td><td>4.3</td><td>32</td><td>-0.9</td><td>3.6</td><td>32</td><td>7.2%</td><td>-4.20 [-6.14, -2.26]</td><td></td><td></td><td></td></tr><tr><td>Helena et al 2014 (Insulin)</td><td>-4.5</td><td>0.5</td><td>26</td><td>0.9</td><td>0.6</td><td>24</td><td>8.7%</td><td>-5.40 [-5.71, -5.09]</td><td></td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-2.8</td><td>0.2</td><td>242</td><td>1</td><td>0.2</td><td>242</td><td>8.8%</td><td>-3.80 [-3.84, -3.76]</td><td></td><td></td><td></td></tr><tr><td>Nauck et al 2016 (Lixisenatide)</td><td>-4.24</td><td>4.27</td><td>202</td><td>-3.69</td><td>4.76</td><td>202</td><td>8.4%</td><td>-0.55 [-1.43, 0.33]</td><td></td><td></td><td></td></tr><tr><td>Pasquel et al 2021 (Insulin Glargine)</td><td>-4.77</td><td>8</td><td>136</td><td>0.6</td><td>11</td><td>137</td><td>6.7%</td><td>-5.37 [-7.65, -3.09]</td><td></td><td></td><td></td></tr><tr><td>Pratley et al 2014 (Albigiutide)</td><td>-2.19</td><td>0.36</td><td>419</td><td>-0.64</td><td>0.36</td><td>422</td><td>8.8%</td><td>-1.55 [-1.60, -1.50]</td><td></td><td></td><td></td></tr><tr><td>Richard et al 2019 (Oral Semaglutide)</td><td>-3.1</td><td>0.2</td><td>284</td><td>-4.4</td><td>0.2</td><td>285</td><td>8.8%</td><td>1.30 [1.27, 1.33]</td><td></td><td></td><td></td></tr><tr><td>Webb et al 2020 (Sitagliptin)</td><td>-4.51</td><td>4.51</td><td>38</td><td>-0.63</td><td>1.29</td><td>38</td><td>7.7%</td><td>-3.88 [-5.37, -2.39]</td><td></td><td></td><td></td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>2703</td><td></td><td></td><td>2716</td><td>100.0%</td><td>-2.30 [-3.51, -1.09]</td><td></td><td></td><td></td></tr><tr><td colspan=\"12\">Test for overall effect: Z = 3.73 (P = 0.0002)</td></tr></table>",
+        "bbox": [
+            254,
+            676,
+            715,
+            814
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "Figure 3 continued. ",
+        "bbox": [
+            84,
+            834,
+            184,
+            845
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            35,
+            142,
+            46
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "page_number",
+        "text": "12 ",
+        "bbox": [
+            86,
+            946,
+            106,
+            958
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            946,
+            289,
+            954
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            609,
+            944,
+            885,
+            955
+        ],
+        "page_idx": 11
+    },
+    {
+        "type": "table",
+        "img_path": "images/3af9be1ba7b13cdcd6e9239f12f6fdfbc43c8de192b80f31d13c9892570884ca.jpg",
+        "table_caption": [
+            "2F "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.8 mg</td><td colspan=\"3\">Placebo</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td></tr><tr><td colspan=\"10\">7.2.1 Liraglutide 1.8 mg vs Placebo</td></tr><tr><td>Ahmann et al 2015 (Placebo)</td><td>-3.5</td><td>3.15</td><td>226</td><td>-0.4</td><td>3.1</td><td>225</td><td>15.6%</td><td>-3.10 [-3.68, -2.52]</td><td></td></tr><tr><td>Bizino et al 2019 (Placebo)</td><td>-4.3</td><td>3.8</td><td>22</td><td>0.1</td><td>2.5</td><td>28</td><td>2.5%</td><td>-4.40 [-6.24, -2.56]</td><td></td></tr><tr><td>Jinhua et al 2019 (Placebo)</td><td>-3.6</td><td>4.9</td><td>24</td><td>-1.2</td><td>4.2</td><td>24</td><td>1.3%</td><td>-2.40 [-4.98, 0.18]</td><td></td></tr><tr><td>Lind et al 2015 (Placebo)</td><td>-3.77</td><td>3.1</td><td>58</td><td>0.058</td><td>2.74</td><td>55</td><td>6.5%</td><td>-3.83 [-4.91, -2.75]</td><td></td></tr><tr><td>Nauck et al 2009 (Placebo)</td><td>-2.8</td><td>0.2</td><td>242</td><td>-1.5</td><td>0.3</td><td>121</td><td>35.6%</td><td>-1.30 [-1.36, -1.24]</td><td></td></tr><tr><td>Van Eyk et al 2019 (Placebo)</td><td>-3.9</td><td>3.6</td><td>22</td><td>-0.6</td><td>2.2</td><td>25</td><td>2.8%</td><td>-3.30 [-5.03, -1.57]</td><td></td></tr><tr><td>Zinman et al 2009 (Placebo)</td><td>-2</td><td>0.3</td><td>177</td><td>-0.6</td><td>0.3</td><td>177</td><td>35.6%</td><td>-1.40 [-1.46, -1.34]</td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>771</td><td></td><td></td><td>655</td><td>100.0%</td><td>-1.93 [-2.23, -1.63]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 12.48 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2 (DLb) = 0.07; Chi2 = 76.55, df = 6 (P &lt; 0.00001); I2 = 92%</td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>771</td><td></td><td></td><td>655</td><td>100.0%</td><td>-1.93 [-2.23, -1.63]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 12.48 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Test for subgroup differences: Not applicable</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2 (DLb) = 0.07; Chi2 = 76.55, df = 6 (P &lt; 0.00001); I2 = 92%</td></tr></table>",
+        "bbox": [
+            282,
+            84,
+            743,
+            224
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "table",
+        "img_path": "images/55b3da709be00c45147f5bd5a97a1f5f672569f41ae4614f6e3385ee86f4a91e.jpg",
+        "table_caption": [
+            "2G "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.8 mg</td><td colspan=\"3\">OAD</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>Charbonnel et al 2013 (Sitagliptin)</td><td>-2.8</td><td>2.75</td><td>327</td><td>-0.4</td><td>0.4</td><td>326</td><td>25.9%</td><td>-2.40 [-2.70, -2.10]</td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glinipirede)</td><td>-2.45</td><td>0.28</td><td>247</td><td>-1.12</td><td>0.27</td><td>248</td><td>26.1%</td><td>-1.33 [-1.38, -1.28]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glinipirede)</td><td>-2.8</td><td>0.2</td><td>242</td><td>1</td><td>0.2</td><td>242</td><td>26.1%</td><td>-3.80 [-3.84, -3.76]</td><td></td><td></td></tr><tr><td>Webb et al 2020 (Sitagliplin)</td><td>-4.51</td><td>4.51</td><td>38</td><td>-0.63</td><td>1.29</td><td>38</td><td>21.8%</td><td>-3.88 [-5.37, -2.39]</td><td></td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>854</td><td></td><td></td><td>854</td><td>100.0%</td><td>-2.81 [-4.53, -1.09]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 3.19 (P = 0.001)</td></tr></table>",
+        "bbox": [
+            282,
+            248,
+            743,
+            334
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "table",
+        "img_path": "images/61dd632d083a840c5e602669279557ebba850bc7663a22d19167e7623b069802.jpg",
+        "table_caption": [
+            "2H "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.8 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td colspan=\"11\">7.1.1 Liraglutide 1.8 mg v/s Insulin</td></tr><tr><td>Guo et al 2020 (Insulin Glargine)</td><td>-5.1</td><td>4.3</td><td>32</td><td>-0.9</td><td>3.6</td><td>32</td><td>7.2%</td><td>-4.20 [-6.14, -2.26]</td><td></td><td></td></tr><tr><td>Helena et al 2014 (Insulin)</td><td>-4.5</td><td>0.5</td><td>26</td><td>0.9</td><td>0.6</td><td>24</td><td>8.7%</td><td>-5.40 [-5.71, -5.09]</td><td></td><td></td></tr><tr><td>Pasquel et al 2021 (Insulin Glargine)</td><td>-4.77</td><td>8</td><td>136</td><td>0.6</td><td>11</td><td>137</td><td>6.7%</td><td>-5.37 [-7.65, -3.09]</td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>194</td><td></td><td></td><td>193</td><td>22.6%</td><td>-5.37 [-5.67, -5.07]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 34.96 (P &lt; 0.00001)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 0.00; Chi2 = 1.43, df = 2 (P = 0.49); I2 = 0%</td></tr><tr><td colspan=\"11\">7.1.2 Liraglutide 1.8 mg vs DPP4i</td></tr><tr><td>Charbonnel et al 2013 (Sitagliptin)</td><td>-2.8</td><td>2.75</td><td>327</td><td>-0.4</td><td>0.4</td><td>326</td><td>8.7%</td><td>-2.40 [-2.70, -2.10]</td><td></td><td></td></tr><tr><td>Webb et al 2020 (Sitagliptin)</td><td>-4.51</td><td>4.51</td><td>38</td><td>-0.63</td><td>1.29</td><td>38</td><td>7.7%</td><td>-3.88 [-5.37, -2.39]</td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>365</td><td></td><td></td><td>364</td><td>16.5%</td><td>-2.95 [-4.36, -1.55]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 4.12 (P &lt; 0.0001)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 0.79; Chi2 = 3.63, df = 1 (P = 0.06); I2 = 72%</td></tr><tr><td colspan=\"11\">7.1.3 Liraglutide 1.8 mg vs Sultfonylureas</td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-2.45</td><td>0.28</td><td>247</td><td>-1.12</td><td>0.27</td><td>248</td><td>8.8%</td><td>-1.33 [-1.38, -1.28]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-2.8</td><td>0.2</td><td>242</td><td>1</td><td>0.2</td><td>242</td><td>8.8%</td><td>-3.80 [-3.84, -3.76]</td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>489</td><td></td><td></td><td>490</td><td>17.6%</td><td>-2.57 [-4.99, -0.14]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 2.08 (P = 0.04)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 3.05; Chi2 = 6476.96, df = 1 (P &lt; 0.00001); I2 = 100%</td></tr><tr><td colspan=\"11\">7.1.4 Liraglutide 1.8 mg vs Other GLP-1RAs</td></tr><tr><td>Buse et al 2013 (Exenatide)</td><td>-3.57</td><td>3.6</td><td>450</td><td>-2.68</td><td>2.67</td><td>461</td><td>8.7%</td><td>-0.89 [-1.30, -0.48]</td><td></td><td></td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>-3.61</td><td>0.22</td><td>300</td><td>-2.9</td><td>0.22</td><td>299</td><td>8.8%</td><td>-0.71 [-0.75, -0.67]</td><td></td><td></td></tr><tr><td>Nauck et al 2016 (Lixisenatide)</td><td>-4.24</td><td>4.27</td><td>202</td><td>-3.69</td><td>4.76</td><td>202</td><td>8.4%</td><td>-0.55 [-1.43, 0.33]</td><td></td><td></td></tr><tr><td>Pratley et al 2014 (Abiglutide)</td><td>-2.19</td><td>0.36</td><td>419</td><td>-0.64</td><td>0.36</td><td>422</td><td>8.8%</td><td>-1.55 [-1.60, -1.50]</td><td></td><td></td></tr><tr><td>Richard et al 2019 (Oral Semaglutide)</td><td>-3.1</td><td>0.2</td><td>284</td><td>-4.4</td><td>0.2</td><td>285</td><td>8.8%</td><td>1.30 [1.27, 1.33]</td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>1655</td><td></td><td></td><td>1669</td><td>42.4%</td><td>-0.48 [-1.78, 0.83]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 0.72 (P = 0.47)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 2.16; Chi2 = 11485.16, df = 4 (P &lt; 0.00001), I2 = 100%</td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>2703</td><td></td><td></td><td>2716</td><td>100.0%</td><td>-2.30 [-3.51, -1.09]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 3.73 (P = 0.0002)</td></tr><tr><td colspan=\"11\">Test for subgroup differences: Chi2 = 64.16, df = 3 (P &lt; 0.00001), I2 = 95.3%</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 4.32; Chi2 = 44279.40, df = 11 (P &lt; 0.00001), I2 = 100%</td></tr></table>",
+        "bbox": [
+            282,
+            357,
+            743,
+            627
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis). Note: Mean difference shown with $95\\%$ CI using random-effects model. ",
+        "bbox": [
+            109,
+            640,
+            915,
+            674
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Abbreviations: GLTs, Glucose-lowering therapies (includes all OADs, insulin, and other GLP-IRAs); OADs, Oral antidiabetic drugs (SU, DPP4i, SGLT2i, Metformin); SU, Sulfonylureas; DPP4i, Dipeptidyl Peptidase-4 inhibitors; SGLT2i, Sodium-glucose cotransporter-2 inhibitors; GLP-IRA, Glucagon-like peptide-I receptor agonist. ",
+        "bbox": [
+            109,
+            674,
+            915,
+            699
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "[0 to 3.7]. The reduction in weight observed with Liraglutide against all comparators in consideration is explained using a forest plot. ",
+        "bbox": [
+            109,
+            724,
+            915,
+            758
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Glycemic Control ",
+        "text_level": 1,
+        "bbox": [
+            109,
+            782,
+            284,
+            801
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "Liraglutide $1.2\\mathrm{mg}$ demonstrated a comparable mean reduction in HbA1c levels relative to GLTs (mean difference: $-0.09\\%$ , [95% CI: $-0.28, 0.11], p = 0.39$ (Figure 4A). Statistically significant mean reductions were observed compared to OADs (mean difference: $-0.24\\%$ , [95% CI: $-0.45, -0.03], p = 0.02$ (Figure 4B) and against the placebo arm, with a (mean difference of $-1.05\\%$ , [95% CI: $-1.15, -0.95], p < 0.00001$ (Figure 4C). In subgroup analyses, liraglutide $1.2\\mathrm{mg}$ demonstrated significantly greater HbA1c reduction compared to DPP-4 inhibitors (mean difference: $-0.27\\%$ ; 95% CI: $-0.32$ to $-0.22; p < 0.00001$ ) and SGLT2 inhibitors (mean difference: $-0.36\\%$ ; 95% CI: $-0.42$ to $-0.30; p <$ ",
+        "bbox": [
+            109,
+            803,
+            916,
+            912
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            34,
+            913,
+            47
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            111,
+            945,
+            395,
+            958
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            945,
+            857,
+            954
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "page_number",
+        "text": "13 ",
+        "bbox": [
+            893,
+            946,
+            911,
+            959
+        ],
+        "page_idx": 12
+    },
+    {
+        "type": "table",
+        "img_path": "images/bee47b64d72e1c7a41e41bfcd1c1c7f482255a7d7a0a7ce2e0fa5aa153c06ef8.jpg",
+        "table_caption": [
+            "3A "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Lirglitide 1.2 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>C J Li et al 2014 (Vildagliptin)</td><td>-1.5</td><td>0.16</td><td>68</td><td>-1.23</td><td>0.12</td><td>68</td><td>20.3%</td><td>-0.27 [-0.32, -0.22]</td><td></td><td></td></tr><tr><td>Capecshorn et al 2020 (Semaglutide)</td><td>-1.1</td><td>1</td><td>287</td><td>-1.7</td><td>0.9</td><td>290</td><td>18.3%</td><td>0.60 [0.44, 0.76]</td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-0.84</td><td>0.08</td><td>251</td><td>-0.51</td><td>0.08</td><td>248</td><td>20.6%</td><td>-0.33 [-0.34, -0.32]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-1</td><td>0.1</td><td>242</td><td>-1</td><td>0.1</td><td>242</td><td>20.6%</td><td>0.00 [-0.02, 0.02]</td><td></td><td></td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-2.14</td><td>0.3</td><td>180</td><td>-1.78</td><td>0.23</td><td>180</td><td>20.3%</td><td>-0.36 [-0.42, -0.30]</td><td></td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>1028</td><td></td><td></td><td>1028</td><td>100.0%</td><td>-0.09 [-0.28, 0.11]</td><td></td><td></td></tr><tr><td>Test for overall effect: Z = 0.86 (P = 0.39)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2(DLb) = 0.05; Chi2= 953.22, df = 4 (P &lt; 0.00001); I2= 100%</td></tr></table>",
+        "bbox": [
+            254,
+            84,
+            717,
+            181
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "table",
+        "img_path": "images/61ea28f294f47b19a6b2ae5fa3f8032e759df096a8c3ff4ae4cf06e4e3d3c096.jpg",
+        "table_caption": [
+            "3B "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Lirglitide 1.2 mg</td><td colspan=\"3\">OAD</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>C J Li et al 2014 (Vildagliptin)</td><td>-1.5</td><td>0.16</td><td>68</td><td>-1.23</td><td>0.12</td><td>68</td><td>24.9%</td><td>-0.27 [-0.32, -0.22]</td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-0.84</td><td>0.08</td><td>251</td><td>-0.51</td><td>0.08</td><td>248</td><td>25.2%</td><td>-0.33 [-0.34, -0.32]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-1</td><td>0.1</td><td>242</td><td>-1</td><td>0.1</td><td>242</td><td>25.2%</td><td>0.00 [-0.02, 0.02]</td><td></td><td></td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-2.14</td><td>0.3</td><td>180</td><td>-1.78</td><td>0.23</td><td>180</td><td>24.8%</td><td>-0.36 [-0.42, -0.30]</td><td></td><td></td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>741</td><td></td><td></td><td>738</td><td>100.0%</td><td>-0.24 [-0.45, -0.03]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 2.27 (P = 0.02)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2(DLb) = 0.04; Chi2= 848.52, df = 3 (P &lt; 0.00001), I2= 100%</td></tr></table>",
+        "bbox": [
+            254,
+            215,
+            717,
+            304
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "table",
+        "img_path": "images/177c6e718eacb83939e8269ef8e73cc2acb07de1dc79974f74ac22af454bd1c8.jpg",
+        "table_caption": [
+            "3C "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.2 mg</td><td colspan=\"3\">Placebo</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td></tr><tr><td colspan=\"10\">4.2.1 Liraglutide 1.2 mg vs Placebo</td></tr><tr><td>Nauck et al 2009 (Placebo)</td><td>-1</td><td>0.1</td><td>242</td><td>0.1</td><td>0.1</td><td>121</td><td>49.9%</td><td>-1.10 [-1.12, -1.08]</td><td></td></tr><tr><td>Zinman et al 2009 (Placebo)</td><td>-1.5</td><td>0.1</td><td>177</td><td>-0.5</td><td>0.1</td><td>177</td><td>50.1%</td><td>-1.00 [-1.02, -0.98]</td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>419</td><td></td><td></td><td>298</td><td>100.0%</td><td>-1.05 [-1.15, -0.95]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 21.00 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2(REMPL) = 0.00; Chi2= 42.20, df = 1 (P &lt; 0.00001); I2= 98%</td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>419</td><td></td><td></td><td>298</td><td>100.0%</td><td>-1.05 [-1.15, -0.95]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 21.00 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Test for subgroup differences: Not applicable</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2(REMPL) = 0.00; Chi2= 42.20, df = 1 (P &lt; 0.00001); I2= 98%</td></tr></table>",
+        "bbox": [
+            254,
+            339,
+            717,
+            446
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "table",
+        "img_path": "images/5046dd7eee757c62321ec07714eacdb3cfa2ea7e292d2456556af2d515097f17.jpg",
+        "table_caption": [
+            "3D "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.2 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td>Weight</td></tr><tr><td colspan=\"10\">4.1.1 Liraglutide 1.2 mg vs DPP4i</td></tr><tr><td>C J Li et al 2014 (Vildagliptin)</td><td>-1.5</td><td>0.16</td><td>68</td><td>-1.23</td><td>0.12</td><td>68</td><td>20.3%</td><td>-0.27 [-0.32, -0.22]</td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>68</td><td></td><td></td><td>68</td><td>20.3%</td><td>-0.27 [-0.32, -0.22]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 11.13 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"10\">4.1.2 Liraglutide 1.2 mg vs Other GLP-1RAs</td></tr><tr><td>Capecshorn et al 2020 (Semaglutide)</td><td>-1.1</td><td>1</td><td>287</td><td>-1.7</td><td>0.9</td><td>290</td><td>18.3%</td><td>0.60 [0.44, 0.76]</td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>287</td><td></td><td></td><td>290</td><td>18.3%</td><td>0.60 [0.44, 0.76]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 7.57 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"10\">4.1.3 Liraglutide 1.2 mg vs Suffonylureas</td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-0.84</td><td>0.08</td><td>251</td><td>-0.51</td><td>0.08</td><td>248</td><td>20.6%</td><td>-0.33 [-0.34, -0.32]</td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-1</td><td>0.1</td><td>242</td><td>-1</td><td>0.1</td><td>242</td><td>20.6%</td><td>0.00 [-0.02, 0.02]</td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>493</td><td></td><td></td><td>490</td><td>41.1%</td><td>-0.17 [-0.49, 0.16]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 1.00 (P = 0.32)</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2 (DLB) = 0.05; Chi2 = 813.00, df = 1 (P &lt; 0.00001); I2 = 100%</td></tr><tr><td colspan=\"10\">4.1.4 Liraglutide 1.2 mg vs SGLT2i</td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-2.14</td><td>0.3</td><td>180</td><td>-1.78</td><td>0.23</td><td>180</td><td>20.3%</td><td>-0.36 [-0.42, -0.30]</td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>180</td><td></td><td></td><td>180</td><td>20.3%</td><td>-0.36 [-0.42, -0.30]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 12.78 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Not applicable</td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>1028</td><td></td><td></td><td>1028</td><td>100.0%</td><td>-0.09 [-0.28, 0.11]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 0.86 (P = 0.39)</td></tr><tr><td colspan=\"10\">Test for subgroup differences: Chi2 = 130.91, df = 3 (P &lt; 0.00001), I2 = 97.7%</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2 (DLB) = 0.05; Chi2 = 953.22, df = 4 (P &lt; 0.00001), I2 = 100%</td></tr></table>",
+        "bbox": [
+            254,
+            465,
+            717,
+            691
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "table",
+        "img_path": "images/4bca88ea24fd2179962737b9b081116de50cafa66719e404c74719581f489381.jpg",
+        "table_caption": [
+            "3E "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.8 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>Buse et al 2013 (Exenatide)</td><td>-1.48</td><td>0.1</td><td>450</td><td>-1.28</td><td>0.1</td><td>461</td><td>11.9%</td><td>-0.20 [-0.21, -0.19]</td><td></td><td></td></tr><tr><td>Charbonnel et al 2013 (Sitagliptin)</td><td>-1.4</td><td>0.1</td><td>327</td><td>-1.3</td><td>0.1</td><td>326</td><td>11.9%</td><td>-0.10 [-0.12, -0.08]</td><td></td><td></td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>-1.36</td><td>0.05</td><td>300</td><td>-1.42</td><td>0.05</td><td>299</td><td>11.9%</td><td>0.06 [0.05, 0.07]</td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glimepiride)</td><td>-1.14</td><td>0.08</td><td>247</td><td>-0.51</td><td>0.08</td><td>248</td><td>11.9%</td><td>-0.63 [-0.64, -0.62]</td><td></td><td></td></tr><tr><td>Guo et al 2020 (Insulin Glargine)</td><td>-0.7</td><td>1.1</td><td>32</td><td>-0.5</td><td>1</td><td>32</td><td>6.4%</td><td>-0.20 [-0.72, 0.32]</td><td></td><td></td></tr><tr><td>Helena et al 2014 (Insulin)</td><td>-0.77</td><td>0.11</td><td>26</td><td>-0.1</td><td>0.12</td><td>24</td><td>11.7%</td><td>-0.67 [-0.73, -0.61]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-1</td><td>0.1</td><td>242</td><td>-1</td><td>0.1</td><td>242</td><td>11.9%</td><td>0.00 [-0.02, 0.02]</td><td></td><td></td></tr><tr><td>Pratley et al 2014 (Albiglutide)</td><td>-0.98</td><td>0.99</td><td>419</td><td>-0.79</td><td>0.78</td><td>422</td><td>11.3%</td><td>-0.19 [-0.31, -0.07]</td><td></td><td></td></tr><tr><td>Webb et al 2020 (Sitagliptin)</td><td>-0.89</td><td>0.29</td><td>38</td><td>-0.48</td><td>0.29</td><td>38</td><td>11.3%</td><td>-0.41 [-0.54, -0.28]</td><td></td><td></td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>2081</td><td></td><td></td><td>2092</td><td>100.0%</td><td>-0.26 [-0.45, -0.07]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 2.69 (P = 0.007)</td></tr></table>",
+        "bbox": [
+            254,
+            722,
+            715,
+            842
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "Figure 4 continued. ",
+        "bbox": [
+            84,
+            866,
+            184,
+            878
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            35,
+            142,
+            46
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "page_number",
+        "text": "14 ",
+        "bbox": [
+            86,
+            946,
+            106,
+            958
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            945,
+            289,
+            954
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            607,
+            944,
+            885,
+            957
+        ],
+        "page_idx": 13
+    },
+    {
+        "type": "table",
+        "img_path": "images/c12e85f4037b5cde97e7b11e6e43e42d4fdc29b5d6306d5685fe06aa3c0029c3.jpg",
+        "table_caption": [
+            "3F "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.8 mg</td><td colspan=\"3\">Placebo</td><td colspan=\"2\">Mean difference</td><td rowspan=\"2\">IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td>Weight</td><td></td></tr><tr><td>Bizino et al 2019 (Placebo)</td><td>-1.1</td><td>1</td><td>22</td><td>-0.7</td><td>0.9</td><td>28</td><td>13.6%</td><td>-0.40 [-0.93, 0.13]</td><td></td><td></td></tr><tr><td>Jinhua et al 2019 (Placebo)</td><td>-1</td><td>0.9</td><td>24</td><td>-0.7</td><td>1.3</td><td>24</td><td>13.0%</td><td>-0.30 [-0.93, 0.33]</td><td></td><td></td></tr><tr><td>Lind et al 2015 (Placebo)</td><td>-1.55</td><td>0.95</td><td>58</td><td>-0.42</td><td>0.89</td><td>55</td><td>14.5%</td><td>-1.13 [-1.47, -0.79]</td><td></td><td></td></tr><tr><td>Melanie et al 2015 (Placebo)</td><td>-1.1</td><td>1</td><td>211</td><td>-0.3</td><td>0.9</td><td>212</td><td>15.0%</td><td>-0.80 [-0.98, -0.62]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Placebo)</td><td>-1</td><td>0.1</td><td>242</td><td>0.1</td><td>1</td><td>121</td><td>15.0%</td><td>-1.10 [-1.28, -0.92]</td><td></td><td></td></tr><tr><td>Van Eyk et al 2019 (Placebo)</td><td>-0.8</td><td>1</td><td>22</td><td>-0.6</td><td>0.8</td><td>25</td><td>13.7%</td><td>-0.20 [-0.72, 0.32]</td><td></td><td></td></tr><tr><td>Zinman et al 2009 (Placebo)</td><td>-1.5</td><td>0.1</td><td>177</td><td>0.5</td><td>0.1</td><td>177</td><td>15.2%</td><td>-2.00 [-2.02, -1.98]</td><td></td><td></td></tr><tr><td>Total (Wald#)</td><td></td><td></td><td>756</td><td></td><td></td><td>642</td><td>100.0%</td><td>-0.87 [-1.48, -0.27]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 2.82 (P = 0.005)</td></tr></table>",
+        "bbox": [
+            279,
+            83,
+            743,
+            194
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "table",
+        "img_path": "images/f1a5863b61527aa08b78a2a99ac739da929997045c2fb335e58e7304ed0a76c8.jpg",
+        "table_caption": [
+            "3G "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.8 mg</td><td colspan=\"3\">OAD</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>Charbonnel et al 2013 (Sitagliptin)</td><td>-1.4</td><td>0.1</td><td>327</td><td>-1.3</td><td>0.1</td><td>326</td><td>25.2%</td><td>-0.10 [-0.12, -0.08]</td><td></td><td></td></tr><tr><td>Garber et al 2009 (Glinipiride)</td><td>-1.14</td><td>0.08</td><td>247</td><td>-0.51</td><td>0.08</td><td>248</td><td>25.2%</td><td>-0.63 [-0.64, -0.62]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glinepiride)</td><td>-1</td><td>0.1</td><td>242</td><td>-1</td><td>0.1</td><td>242</td><td>25.2%</td><td>0.00 [-0.02, 0.02]</td><td></td><td></td></tr><tr><td>Webb et al 2020 (Sitagliptin)</td><td>-0.89</td><td>0.29</td><td>38</td><td>-0.48</td><td>0.29</td><td>38</td><td>24.3%</td><td>-0.41 [-0.54, -0.28]</td><td></td><td></td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>854</td><td></td><td></td><td>854</td><td>100.0%</td><td>-0.28 [-0.63, 0.06]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.62 (P = 0.11)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau (CI) b = 0.12; Chi² = 38.45; df = 3 (P &lt; 0.00001); I² = 100%</td></tr></table>",
+        "bbox": [
+            279,
+            224,
+            743,
+            313
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "table",
+        "img_path": "images/7accf7a82b0717c151d46382eab4b06149dbf16cffdf12ce7db3a1e757e3ab65.jpg",
+        "table_caption": [
+            "3H "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.8 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td colspan=\"11\">5.6.1 Liraglutide 1.8 mg vs DPP4i</td></tr><tr><td>Charbonnel et al 2013 (Sitagliptin)</td><td>-1.4</td><td>0.1</td><td>327</td><td>-1.3</td><td>0.1</td><td>326</td><td>11.9%</td><td>-0.10 [-0.12, -0.08]</td><td></td><td></td></tr><tr><td>Webb et al 2020 (Sitagliptin)</td><td>-0.89</td><td>0.29</td><td>38</td><td>-0.48</td><td>0.29</td><td>38</td><td>-0.41 [-0.54, -0.28]</td><td></td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>365</td><td></td><td></td><td>364</td><td>23.1%</td><td>-0.25 [-0.55, 0.06]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.60 (P= 0.11)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLP) = 0.05; Chi2= 21.41, df = 1 (P&lt; 0.00001); I2= 95%</td></tr><tr><td colspan=\"11\">5.6.2 Liraglutide 1.8 mg vs Sulfonylureas</td></tr><tr><td>Garber et al 2011 (Glimepiride)</td><td>-1.14</td><td>0.08</td><td>247</td><td>-0.51</td><td>0.08</td><td>248</td><td>11.9%</td><td>-0.63 [-0.64, -0.62]</td><td></td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-1</td><td>0.1</td><td>242</td><td>-1</td><td>0.1</td><td>242</td><td>11.9%</td><td>0.00 [-0.02, 0.02]</td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>489</td><td></td><td></td><td>490</td><td>23.7%</td><td>-0.32 [-0.92, 0.30]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.00 (P= 0.32)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLP) = 0.20; Chi2= 2953.96, df = 1 (P&lt; 0.00001); I2= 100%</td></tr><tr><td colspan=\"11\">5.6.3 Liraglutide 1.8 mg vs Other GLP-1RAs</td></tr><tr><td>Buse et al 2009 (Exenatide)</td><td>-1.48</td><td>0.1</td><td>450</td><td>-1.28</td><td>0.1</td><td>461</td><td>11.9%</td><td>-0.20 [-0.21, -0.19]</td><td></td><td></td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>-1.36</td><td>0.05</td><td>300</td><td>-1.42</td><td>0.05</td><td>299</td><td>11.9%</td><td>0.06 [-0.05, 0.07]</td><td></td><td></td></tr><tr><td>Pratley et al 2014 (Albiglutide)</td><td>-0.98</td><td>0.99</td><td>419</td><td>-0.79</td><td>0.78</td><td>422</td><td>11.3%</td><td>-0.19 [-0.31, -0.07]</td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>1169</td><td></td><td></td><td>1182</td><td>35.1%</td><td>-0.11 [-0.32, 0.10]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.00 (P= 0.32)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLP) = 0.03; Chi2= 1123.74, df = 2 (P&lt; 0.00001); I2= 100%</td></tr><tr><td colspan=\"11\">5.6.4 Liraglutide 1.8 mg vs Insulin</td></tr><tr><td>Guo et al 2020 (Insulin Glargine)</td><td>-0.7</td><td>1.1</td><td>32</td><td>-0.5</td><td>1</td><td>32</td><td>6.4%</td><td>-0.20 [-0.72, 0.32]</td><td></td><td></td></tr><tr><td>Helena et al 2014 (Insulin)</td><td>-0.77</td><td>0.11</td><td>26</td><td>-0.1</td><td>0.12</td><td>24</td><td>11.7%</td><td>-0.67 [-0.73, -0.61]</td><td></td><td></td></tr><tr><td>Subtotal (Wald)</td><td></td><td></td><td>58</td><td></td><td></td><td>56</td><td>18.1%</td><td>-0.51 [-0.95, -0.07]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 2.27 (P= 0.02)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLP) = 0.08; Chi2= 3.15, df = 1 (P= 0.08); I2= 68%</td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>2081</td><td></td><td></td><td>2092</td><td>100.0%</td><td>-0.26 [-0.45, -0.07]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 2.69 (P= 0.007)</td></tr><tr><td colspan=\"11\">Test for subgroup differences: Chi2= 2.85, df = 3 (P= 0.42), I2= 0%</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLP) = 0.08; Chi2= 7600.27, df = 8 (P&lt; 0.00001); I2= 100%</td></tr></table>",
+        "bbox": [
+            279,
+            330,
+            715,
+            570
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Figure 4 Liraglutide MA Forest Plots – Glycated Haemoglobin (HbA1c). (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OAD, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg (Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8 mg (Subgroup analysis). ",
+        "bbox": [
+            109,
+            583,
+            915,
+            618
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Note: Mean difference shown with 95% CI using random-effects model. ",
+        "bbox": [
+            109,
+            619,
+            455,
+            628
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Abbreviations: GLTs, Glucose-lowering therapies (includes all OADs, insulin, and other GLP-IRAs); OADs, Oral antidiabetic drugs (SU, DPP4i, SGLT2i, Metformin); SU, Sulfonylureas; DPP4i, Dipeptidyl Peptidase-4 inhibitors; SGLT2i, Sodium-glucose cotransporter-2 inhibitors; GLP-IRA, Glucagon-like peptide-1 receptor agonist. ",
+        "bbox": [
+            109,
+            628,
+            913,
+            652
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "0.00001). However, in Other GLP-1RAs (semaglutide) demonstrated statistically significant HbA1c reduction than liraglutide $1.2\\mathrm{mg}$ (mean difference: $+0.60\\%$ ; 95% CI: 0.44 to 0.76; $p < 0.00001$ ). The difference in HbA1c reduction between liraglutide $1.2\\mathrm{mg}$ and sulfonylureas was not statistically significant (mean difference: $-0.17\\%$ ; 95% CI: $-0.49$ to 0.16; $p = 0.32$ ). (Figure 4D). ",
+        "bbox": [
+            109,
+            680,
+            911,
+            750
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "Liraglutide \\(1.8\\mathrm{mg}\\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87\\%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8\\mathrm{mg}\\) to OADs, exhibited a mean reduction of \\(-0.28\\%\\) (95% CI: \\(-0.63, 0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G). Subgroup analysis demonstrated that Liraglutide \\(1.8\\mathrm{mg}\\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51\\%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25\\%\\) [95% CI: \\(-0.55, 0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32\\%\\) [95% CI: \\(-0.93, 0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11\\%\\) [95% CI: \\(-0.32, 0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100\\%]\\) and \\(\\mathrm{Tau}^2\\) ranging from [0.04 to 0.75]. ",
+        "bbox": [
+            109,
+            752,
+            916,
+            912
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            34,
+            913,
+            47
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            111,
+            945,
+            395,
+            958
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            945,
+            857,
+            954
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "page_number",
+        "text": "15 ",
+        "bbox": [
+            893,
+            946,
+            911,
+            958
+        ],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38, 12.45] (Figure 5A), with a comparable $p$ -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59, 7.64], $p = 0.82$ ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; $p < 0.00001$ ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; $p = 0.04$ ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77, 8.19]; $p < 0.00001$ ) and other GLP-1 RAs (+21.44 [95% CI: 14.65, 28.23]; $p < 0.00001$ ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, $p = 0.18$ ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32.98, 2.10], $P = 0.08$ ). (Figure 5D and E) Furthermore, in subgroup analysis liraglutide 1.8 mg demonstrated a significant reduction in FPG compared to sulfonylureas (mean difference: -10.81 [95% CI: -11.09, -10.53]; $p < 0.00001$ ). However, when compared with other GLP-1 RAs, results were mixed and overall non-significant (mean difference: -4.65 [95% CI: -14.18, 4.88]; $p = 0.34$ ), with high heterogeneity across studies.(Figure 5F) For PPG (mg/dL) analysis due to the availability of only two studies, the data of GLTs and Placebo were combined, Liraglutide 1.8 mg versus GLTs + placebo presented a mean difference of -12.90 ([95% CI: -48.25, 22.44], $p = 0.47$ ) (Figure 5G). High heterogeneity was observed in all comparisons, with $I^2$ values ranging from 78% to 100% and $Tau^2$ values ranging from [57.20 to 557.54] and hence random effects model were used. ",
+        "bbox": [
+            86,
+            63,
+            885,
+            344
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Safety Outcomes ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            364,
+            246,
+            385
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Liraglutide $1.2\\mathrm{mg}$ demonstrated significantly lower odds of nausea compared to other GLP-1RAs with an odds ratio of 0.66 ([95% CI: 0.44, 0.97], $p = 0.03$ ) and with no observed heterogeneity ( $\\mathrm{I}^2 = 0\\%$ ), (Figure 6A) Liraglutide $1.8\\mathrm{mg}$ exhibited numerically lower incidence of nausea relative to other GLP-1RAs, with an odds ratio of 1.37 ([95% CI: 0.87, 2.16], $p = 0.17$ ) with substantial heterogeneity ( $\\mathrm{I}^2 = 87\\%$ ). (Figure 6C) For vomiting, Liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ demonstrated no significant differences compared to other GLP-1RAs (OR 0.71 [95% CI: 0.41, 1.23], $p = 0.23$ and 1.13 [95% CI: 0.67, 1.91], $p = 0.64$ ) respectively. (Figure 6B and D). The safety assessment of Liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ with respect to the GI ADRs, against the comparators, are represented using a forest plot. ",
+        "bbox": [
+            86,
+            386,
+            885,
+            508
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Publication Bias ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            529,
+            233,
+            546
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Funnel Plot for Weight Reduction ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            547,
+            336,
+            563
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "The funnel plot assessing the studies comparing the reduction of weight shows a relatively symmetrical distribution around the combined effect size suggesting no publication bias. The plot shows that most studies are clustered near the top, reflecting larger sample sizes and more precise estimates, with standard errors decreasing as sample sizes increase. The absence of conspicuous asymmetry reinforces the notion that publication bias is minimal for weight reduction (Figure 7A). ",
+        "bbox": [
+            86,
+            566,
+            885,
+            652
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Funnel Plot for Glycemic Endpoints ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            667,
+            349,
+            685
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Similarly, the funnel plot for studies assessing glycemic endpoints shows a symmetrical distribution indicating no substantial publication bias. The presence of a few smaller studies with wider dispersion at the bottom of the funnel plot is typical and does not suggest asymmetry. Consequently, the glycemic outcomes are reliably represented by the available published data (Figure 7B). ",
+        "bbox": [
+            86,
+            686,
+            885,
+            753
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Sensitivity Analysis ",
+        "text_level": 1,
+        "bbox": [
+            86,
+            770,
+            223,
+            787
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "Sensitivity analysis using the LOO approach was conducted for the primary outcome of weight reduction to assess the stability of the pooled estimates for both liraglutide dose groups. For liraglutide $1.2\\mathrm{mg}$ , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: $-1.24\\mathrm{kg}$ , [95% CI -2.93 to 0.46]; $p = 0.15$ ). Following LOO analysis, the effect estimate remained comparable $(-1.50\\mathrm{kg}$ , [95% CI -3.40 to 0.39]; $p = 0.12$ ), indicating that the overall finding was not driven by any individual study (Supplementary Figure 1). Similarly, for liraglutide $1.8\\mathrm{mg}$ , the original pooled analysis demonstrated a significant weight reduction relative to GLTs (mean difference: $-2.30\\mathrm{kg}$ , [95% CI -3.51 to -1.09]; $p = 0.0002$ ). After sequentially removing the study, effect size remained ",
+        "bbox": [
+            86,
+            789,
+            885,
+            910
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            35,
+            142,
+            46
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "page_number",
+        "text": "16 ",
+        "bbox": [
+            88,
+            946,
+            104,
+            958
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            946,
+            289,
+            954
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            609,
+            945,
+            883,
+            955
+        ],
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "robust $(-2.17\\mathrm{kg}$ [95% CI -3.42 to -0.91]; $p = 0.0007$ ), confirming the consistency and reliability of the treatment effect (Supplementary Figure 2). Overall, the LOO sensitivity analyses support the robustness of the primary outcome findings for both liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ ",
+        "bbox": [
+            109,
+            64,
+            915,
+            118
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "table",
+        "img_path": "images/f28ad8656de38b9fd531aa32e06b5014b6bdd0aa0ed33df5ddb4ab146ab19992.jpg",
+        "table_caption": [
+            "4A "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.2 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td></tr><tr><td>C J Li et al 2014 (Vidagliptin)</td><td>-40.18</td><td>3.42</td><td>68</td><td>-32.97</td><td>3.42</td><td>68</td><td>26.0%</td><td>-7.21 [-8.36, -6.06]</td><td></td></tr><tr><td>Cahehorn et al 2020 (Semaglutide)</td><td>-26.3</td><td>43.6</td><td>287</td><td>-47.74</td><td>39.45</td><td>290</td><td>22.4%</td><td>21.44 [14.65, 28.23]</td><td></td></tr><tr><td>Garber et al 2011 (Glimepiride)</td><td>-11.35</td><td>9.72</td><td>251</td><td>-17.83</td><td>9.72</td><td>248</td><td>25.9%</td><td>6.48 [4.77, 8.19]</td><td></td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-53.15</td><td>10.09</td><td>180</td><td>-50.99</td><td>10.27</td><td>180</td><td>25.7%</td><td>-2.16 [-4.26, -0.06]</td><td></td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>786</td><td></td><td></td><td>786</td><td>100.0%</td><td>4.04 [-4.38, 12.45]</td><td></td></tr><tr><td>Test for overall effect: Z = 0.94 (P = 0.35)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2(DF,b) = 70.44; Chi2= 218.82 df = 3 (P &lt; 0.00001); I2= 99%</td></tr></table>",
+        "bbox": [
+            282,
+            196,
+            743,
+            284
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "table",
+        "img_path": "images/d79ab6d22dc0bac10dab4275bc3927501d5a578fe207ac880fd763924c52941c.jpg",
+        "table_caption": [
+            "4B "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.2 mg</td><td colspan=\"3\">OAD</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td></tr><tr><td>C J L et al 2014 (Vildagliptin)</td><td>-40.18</td><td>3.42</td><td>68</td><td>-32.97</td><td>3.42</td><td>68</td><td>33.6%</td><td>-7.21 [-8.36, -6.06]</td><td></td></tr><tr><td>Garber et al 2011 (Glimepiride)</td><td>-11.35</td><td>9.72</td><td>251</td><td>-17.83</td><td>9.72</td><td>248</td><td>33.3%</td><td>6.48 [4.77, 8.19]</td><td></td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-53.15</td><td>10.09</td><td>180</td><td>-50.99</td><td>10.27</td><td>180</td><td>33.1%</td><td>-2.16 [-4.26, -0.06]</td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>499</td><td></td><td></td><td>496</td><td>100.0%</td><td>-0.38 [-9.59, 7.64]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 0.22 (P = 0.82)</td></tr></table>",
+        "bbox": [
+            282,
+            316,
+            743,
+            393
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "table",
+        "img_path": "images/dc1f2d3b25b2ff1e3617ab418dd29dfe40f362561b6cce278c8a713de68dacda.jpg",
+        "table_caption": [
+            "4C "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.2 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td></tr><tr><td colspan=\"10\">2.3.1 Liraglutide 1.2 mg vs DPP4i</td></tr><tr><td>C J Li et al 2014 (Vildagliptin)</td><td>-40.18</td><td>3.42</td><td>68</td><td>-32.97</td><td>3.42</td><td>68</td><td>26.0%</td><td>-7.21 [-8.36, -6.06]</td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>68</td><td></td><td></td><td>68</td><td>26.0%</td><td>-7.21 [-8.36, -6.06]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 12.29 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"10\">2.3.2 Liraglutide 1.2 mg vs Sultonylureas</td></tr><tr><td>Garber et al 2011 (Glimepiride)</td><td>-11.35</td><td>9.72</td><td>251</td><td>-17.83</td><td>9.72</td><td>248</td><td>25.9%</td><td>6.48 [4.77, 8.19]</td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>251</td><td></td><td></td><td>248</td><td>25.9%</td><td>6.48 [4.77, 8.19]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 7.45 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"10\">2.3.3 Liraglutide 1.2 mg vs SGLT2i</td></tr><tr><td>Zhaohu et al 2022 (Dapagliflozin)</td><td>-53.15</td><td>10.09</td><td>180</td><td>-50.99</td><td>10.27</td><td>180</td><td>25.7%</td><td>-2.16 [-4.26, -0.06]</td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>180</td><td></td><td></td><td>180</td><td>25.7%</td><td>-2.16 [-4.26, -0.06]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 2.01 (P = 0.04)</td></tr><tr><td colspan=\"10\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"10\">2.3.4 Liraglutide 1.2 mg vs Other GLP-1RAs</td></tr><tr><td>Capehorm et al 2020 (Semaglutide)</td><td>-26.3</td><td>43.6</td><td>287</td><td>-47.74</td><td>39.45</td><td>290</td><td>22.4%</td><td>21.44 [14.65, 28.23]</td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>287</td><td></td><td></td><td>290</td><td>22.4%</td><td>21.44 [14.65, 28.23]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 6.19 (P &lt; 0.00001)</td></tr><tr><td colspan=\"10\">Heterogeneity: Not applicable</td></tr><tr><td>Total (Wald)</td><td></td><td></td><td>786</td><td></td><td></td><td>786</td><td>100.0%</td><td>4.04 [-4.38, 12.45]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 0.94 (P = 0.35)</td></tr><tr><td colspan=\"10\">Test for subgroup differences: Chia= 218.82, df = 3 (P &lt; 0.00001), I2= 98.6%</td></tr><tr><td colspan=\"10\">Heterogeneity: Taub( \\( DLB \\)) = 70.44; Chia= 218.82, df = 3 (P &lt; 0.00001), I2= 99%</td></tr></table>",
+        "bbox": [
+            282,
+            428,
+            743,
+            643
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "table",
+        "img_path": "images/46409e3ed24f96d751e3ed9e03886a6fdc8779b434bc1d3d05c436625a3902a6.jpg",
+        "table_caption": [
+            "4D "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"4\">Liraglutide 1.8 mg</td><td colspan=\"3\">GLTs</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td><td></td></tr><tr><td>Buse et al 2013 (Exenatide)</td><td>-29.09</td><td>3.6</td><td>232</td><td>-10.81</td><td>3.6</td><td>232</td><td>20.0%</td><td>-18.28 [-18.94, -17.62]</td><td>*</td><td></td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>-34.25</td><td>2.11</td><td>300</td><td>-34.81</td><td>2.13</td><td>299</td><td>20.0%</td><td>0.56 [0.22, 0.90]</td><td>*</td><td></td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-30.63</td><td>1.8</td><td>242</td><td>-19.82</td><td>1.26</td><td>242</td><td>20.0%</td><td>-10.81 [-11.09, -10.53]</td><td>*</td><td></td></tr><tr><td>Pratley et al 2014 (Albiglutide)</td><td>-30.27</td><td>3.96</td><td>419</td><td>-21.98</td><td>4.14</td><td>422</td><td>20.0%</td><td>-8.29 [-8.84, -7.74]</td><td>*</td><td></td></tr><tr><td>Richard et al 2019 (Oral Semaglutide)</td><td>-26.48</td><td>1.8</td><td>284</td><td>-33.87</td><td>1.8</td><td>285</td><td>20.0%</td><td>7.39 [7.09, 7.69]</td><td>*</td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>1477</td><td></td><td></td><td>1480</td><td>100.0%</td><td>-5.88 [-14.51, 2.74]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.34 (P = 0.18)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2(DLb) = 96.69; Chi2= 10664.77 df = 4 (P &lt; 0.00001); I2= 100%</td></tr></table>",
+        "bbox": [
+            282,
+            672,
+            743,
+            763
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "table",
+        "img_path": "images/fd163bd90b64f6ed636607ec68b03eff7101c3c151e6f7976230d20e41ae45d3.jpg",
+        "table_caption": [
+            "4E "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.8 mg</td><td colspan=\"3\">Placebo</td><td rowspan=\"2\">Total Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td></td></tr><tr><td>Jinhua et al 2019 (Placebo)</td><td>-23.42</td><td>30.63</td><td>24</td><td>-7.2</td><td>36</td><td>24</td><td>29.1%</td><td>-16.22 [-35.13, -2.69]</td><td></td></tr><tr><td>Lind et al 2015 (Placebo)</td><td>-35.13</td><td>61.44</td><td>58</td><td>-1.08</td><td>53.69</td><td>55</td><td>26.8%</td><td>-34.05 [-55.30, -12.80]</td><td></td></tr><tr><td>Nauck et al 2009 (Placebo)</td><td>-30.63</td><td>1.8</td><td>242</td><td>-27</td><td>1.8</td><td>121</td><td>44.1%</td><td>-3.63 [-4.02, -3.24]</td><td></td></tr><tr><td>Total (Walda)</td><td></td><td></td><td>324</td><td></td><td></td><td>200</td><td>100.0%</td><td>-15.44 [-32.98, 2.10]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 1.73 (P = 0.08)</td></tr></table>",
+        "bbox": [
+            282,
+            792,
+            743,
+            873
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "Figure 5 Continued. ",
+        "bbox": [
+            111,
+            891,
+            215,
+            902
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            35,
+            911,
+            46
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            112,
+            945,
+            395,
+            958
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            945,
+            857,
+            954
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "page_number",
+        "text": "17 ",
+        "bbox": [
+            893,
+            946,
+            911,
+            958
+        ],
+        "page_idx": 16
+    },
+    {
+        "type": "table",
+        "img_path": "images/8d073d683b26edcedbd500a9a7c3b404bf6e39f83c3a9104d7245019e1ddb919.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.8 mg</td><td rowspan=\"2\">Mean</td><td colspan=\"2\">GLTs</td><td rowspan=\"2\">Total</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>SD</td><td>Total</td></tr><tr><td colspan=\"11\">3.4.1 Liraglutide 1.8 mg vs Sultonylureas</td></tr><tr><td>Nauck et al 2009 (Glimepiride)</td><td>-30.63</td><td>1.8</td><td>242</td><td>-19.82</td><td>1.26</td><td>242</td><td>20.0%</td><td>-10.81 [-11.09, -10.53]</td><td></td><td></td></tr><tr><td>Subtotal</td><td></td><td></td><td>242</td><td></td><td></td><td>242</td><td>20.0%</td><td>-10.81 [-11.09, -10.53]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 76.54 (P &lt; 0.00001)</td></tr><tr><td colspan=\"11\">Heterogeneity: Not applicable</td></tr><tr><td colspan=\"11\">3.4.2 Liraglutide 1.8 mg vs Other GLP-1RAs</td></tr><tr><td>Buse et al 2013 (Exenatide)</td><td>-29.09</td><td>3.6</td><td>232</td><td>-10.81</td><td>3.6</td><td>232</td><td>20.0%</td><td>-18.28 [-18.94, -17.62]</td><td></td><td></td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>-34.25</td><td>2.11</td><td>300</td><td>-34.81</td><td>2.13</td><td>299</td><td>20.0%</td><td>0.56 [0.22, 0.90]</td><td></td><td></td></tr><tr><td>Pratley et al 2014 (Albiglutide)</td><td>-30.27</td><td>3.96</td><td>419</td><td>-21.98</td><td>4.14</td><td>422</td><td>20.0%</td><td>-8.29 [-8.84, -7.74]</td><td></td><td></td></tr><tr><td>Richard et al 2019 (Oral Semaglutide)</td><td>-26.48</td><td>1.8</td><td>284</td><td>-33.87</td><td>1.8</td><td>285</td><td>20.0%</td><td>7.39 [7.09, 7.69]</td><td></td><td></td></tr><tr><td>Subtotal (Wald#)</td><td></td><td></td><td>1235</td><td></td><td></td><td>1238</td><td>80.0%</td><td>-4.65 [-14.18, 4.88]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 0.96 (P = 0.34)</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 94.52; Chi2= 6225.45, df = 3 (P &lt; 0.00001); I2= 100%</td></tr><tr><td>Total (Wald#)</td><td></td><td></td><td>1477</td><td></td><td></td><td>1480</td><td>100.0%</td><td>-5.88 [-14.51, 2.74]</td><td></td><td></td></tr><tr><td colspan=\"11\">Test for overall effect: Z = 1.34 (P = 0.18)</td></tr><tr><td colspan=\"11\">Test for subgroup differences: Chi2= 1.60, df = 1 (P = 0.21), I2= 37.6%</td></tr><tr><td colspan=\"11\">Heterogeneity: Tau2 (DLb) = 96.69; Chi2= 10664.77, df = 4 (P &lt; 0.00001), I2= 100%</td></tr></table>",
+        "bbox": [
+            254,
+            66,
+            715,
+            231
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "table",
+        "img_path": "images/9a4a9c88eb9be71bf1c515fe11feb6c9d7733555e39d68bc497953e42486e587.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"3\">Liraglutide 1.8 mg</td><td colspan=\"3\">Anti-diabetic agents + placebo</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td><td rowspan=\"2\">Mean difference IV, Random, 95% CI</td></tr><tr><td>Mean</td><td>SD</td><td>Total</td><td>Mean</td><td>SD</td><td>Total</td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>-43.78</td><td>1.62</td><td>300</td><td>-46.12</td><td>1.62</td><td>299</td><td>58.3%</td><td>2.34 [2.08, 2.60]</td><td></td></tr><tr><td>Jinhua et al 2019 (Placebo)</td><td>-39.64</td><td>45.04</td><td>24</td><td>-5.4</td><td>57.65</td><td>24</td><td>41.7%</td><td>-34.24 [-63.51, -4.97]</td><td></td></tr><tr><td>Total (Wald#)</td><td></td><td></td><td>324</td><td></td><td></td><td>323</td><td>100.0%</td><td>-12.90 [-48.25, 22.44]</td><td></td></tr><tr><td colspan=\"10\">Test for overall effect: Z = 0.72 (P= 0.47)</td></tr><tr><td colspan=\"10\">Heterogeneity: Tau2 (DLB) = 557.54; Chi2 = 6.00, df = 1 (P= 0.01), I2= 83%</td></tr></table>",
+        "bbox": [
+            254,
+            236,
+            715,
+            315
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "Figure 5 Liraglutide MA Forest Plots - Fasting Plasma Glucose (FPG) and Post Prandial Glucose (PPG). (A) Liraglutide $1.2\\mathrm{mg}$ v/s GLTs, (B) Liraglutide $1.2\\mathrm{mg}$ v/s OAD, (C) Liraglutide $1.2\\mathrm{mg}$ (Subgroup analysis), (D) Liraglutide $1.8\\mathrm{mg}$ v/s GLTs, (E) Liraglutide $1.8\\mathrm{mg}$ vs Placebo, (F) Liraglutide $1.8\\mathrm{mg}$ (Subgroup analysis), (G) Liraglutide $1.8\\mathrm{mg}$ v/s GLT + Placebo. ",
+        "bbox": [
+            81,
+            328,
+            885,
+            362
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "Note: Mean difference shown with 95% CI using random-effects model. ",
+        "bbox": [
+            81,
+            363,
+            429,
+            375
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "Abbreviations: GLTs, Glucose-lowering therapies (includes all OADs, insulin, and other GLP-IRAs); OADs, Oral antidiabetic drugs (SU, DPP4i, SGLT2i, Metformin); SU, Sulfonylureas; DPP4i, Dipeptidyl Peptidase-4 inhibitors; SGLT2i, Sodium-glucose cotransporter-2 inhibitors; GLP-IRA, Glucagon-like peptide-I receptor agonist. ",
+        "bbox": [
+            81,
+            375,
+            885,
+            398
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "Discussion ",
+        "text_level": 1,
+        "bbox": [
+            83,
+            428,
+            200,
+            444
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "This systematic review and meta-analysis demonstrates that low dose liraglutide at $1.2\\mathrm{mg}$ leads to statistically significant reduction in weight $-1.24\\mathrm{kg}$ , $2.46\\mathrm{kg}$ and $-0.75\\mathrm{kg}$ compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide $1.2\\mathrm{mg}$ was most evident in comparison with DPP-4 inhibitors, with a mean reduction of $-5.10\\mathrm{kg}$ , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas $(-2.27\\mathrm{kg})$ and SGLT2 inhibitors $(-0.19\\mathrm{kg})$ did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide $1.8\\mathrm{mg}$ showed a comparable reduction in weight (emphasizing its effectiveness in weight management within this class of medications. However, in several placebo studies, participants received concomitant GLTs, which may have attenuated the observed weight differences and led to an underestimation of the intervention's true effect. In terms of glycemic endpoints, Liraglutide $1.8\\mathrm{mg}$ demonstrated significant reductions in HbA1c levels compared to GLTs $(p = 0.007)$ , and placebo $(p = 0.005)$ , respectively. Notably sub-group analysis revealed, a significant advantage was observed over insulin (mean difference: $-0.51\\%$ ; $95\\%$ CI: $-0.95$ to $-0.07$ ), and numerically greater reductions were seen compared to DPP-4 inhibitors, sulfonylureas, and other GLP-1 RAs, although these did not reach statistical significance individually. In addition, Liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ exhibited numerically lower incidence of nausea. For vomiting, Liraglutide $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ demonstrated no significant differences compared to other GLP-1RAs. ",
+        "bbox": [
+            81,
+            448,
+            888,
+            750
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide $3\\mathrm{mg}$ on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of $3\\mathrm{mg}$ Liraglutide for weight management.[39,40] ",
+        "bbox": [
+            81,
+            752,
+            888,
+            857
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "In our meta-analysis, Liraglutide $1.8\\mathrm{mg}$ resulted in a mean weight reduction of $-2.81\\mathrm{kg}$ compared to OADs, which is more substantial than the $-2.56\\mathrm{kg}$ reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weight reduction observed with the lower doses of Liraglutide in Indian cohorts, where ",
+        "bbox": [
+            81,
+            859,
+            887,
+            911
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            34,
+            142,
+            46
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "page_number",
+        "text": "18 ",
+        "bbox": [
+            86,
+            946,
+            106,
+            958
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            945,
+            290,
+            954
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            607,
+            944,
+            885,
+            957
+        ],
+        "page_idx": 17
+    },
+    {
+        "type": "table",
+        "img_path": "images/9d4ebbdd5aa25bd7568d5c6122ffe8c7a0b155792372eaabd608c3a4e2392d38.jpg",
+        "table_caption": [
+            "5A "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Liraglutide 1.2 mg</td><td colspan=\"2\">other GLP-1RA</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds ratio M-H, Fixed, 95% CI</td><td rowspan=\"2\">Odds ratio M-H, Fixed, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Capehorn et al 2020 (Semaglutide)</td><td>45</td><td>287</td><td>62</td><td>290</td><td>82.8%</td><td>0.68 [0.45, 1.05]</td><td></td></tr><tr><td>Desouza et al 2018 (Semaglutide)</td><td>7</td><td>64</td><td>12</td><td>63</td><td>17.2%</td><td>0.52 [0.19, 1.43]</td><td></td></tr><tr><td>Total</td><td></td><td>351</td><td></td><td>353</td><td>100.0%</td><td>0.66 [0.44, 0.97]</td><td></td></tr><tr><td>Total events:</td><td>52</td><td></td><td>74</td><td></td><td></td><td></td><td></td></tr><tr><td>Test for overall effect: Z = 2.12 (P = 0.03)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Chi² = 0.24, df = 1 (P = 0.63), I² = 0%</td></tr></table>",
+        "bbox": [
+            184,
+            90,
+            841,
+            210
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "table",
+        "img_path": "images/b9e18a05fb4b397fb780aec381588e13f655ec6be770fdacbce2c5d7ca357627.jpg",
+        "table_caption": [
+            "5B "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Liraglutide 1.2 mg</td><td colspan=\"2\">other GLP-1RA</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds ratio M-H, Fixed, 95% CI</td><td rowspan=\"2\">Odds ratio M-H, Fixed, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Capehorn et al 2020 (Semaglutide)</td><td>23</td><td>287</td><td>29</td><td>290</td><td>87.0%</td><td>0.78 [0.44, 1.39]</td><td></td></tr><tr><td>Desouza et al 2018 (Semaglutide)</td><td>1</td><td>64</td><td>4</td><td>63</td><td>13.0%</td><td>0.23 [0.03, 2.16]</td><td></td></tr><tr><td>Total</td><td></td><td>351</td><td></td><td>353</td><td>100.0%</td><td>0.71 [0.41, 1.23]</td><td></td></tr><tr><td>Total events:</td><td>24</td><td></td><td>33</td><td></td><td></td><td></td><td></td></tr><tr><td>Test for overall effect: Z = 1.21 (P = 0.23)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Chi² = 1.07, df = 1 (P = 0.30); I² = 7%</td></tr></table>",
+        "bbox": [
+            184,
+            260,
+            841,
+            380
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "table",
+        "img_path": "images/f661d0f26fc2d9920a8f1c71e3e9a352a51b42d540a4412fbf2fa8100f8e2c9f.jpg",
+        "table_caption": [
+            "5C "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Liraglutide 1.8 mg</td><td colspan=\"2\">other GLP-1RA</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds ratio IV, Random, 95% CI</td><td rowspan=\"2\">Odds ratio IV, Random, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Buse et al 2009 (Exenatide)</td><td>60</td><td>232</td><td>65</td><td>232</td><td>14.9%</td><td>0.90 [0.59, 1.35]</td><td></td></tr><tr><td>Buse et al 2013 (Exenatide)</td><td>93</td><td>450</td><td>43</td><td>461</td><td>15.1%</td><td>2.53 [1.72, 3.73]</td><td></td></tr><tr><td>Desouza et al 2018 (Semaglutide)</td><td>13</td><td>64</td><td>12</td><td>63</td><td>10.4%</td><td>1.08 [0.45, 2.60]</td><td></td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>54</td><td>300</td><td>61</td><td>299</td><td>14.9%</td><td>0.86 [0.57, 1.29]</td><td></td></tr><tr><td>Nauck et al 2016 (Lixisenatide)</td><td>67</td><td>202</td><td>60</td><td>202</td><td>14.8%</td><td>1.17 [0.77, 1.79]</td><td></td></tr><tr><td>Pratley et al 2014 (Albiglutide)</td><td>119</td><td>419</td><td>40</td><td>422</td><td>15.1%</td><td>3.79 [2.57, 5.59]</td><td></td></tr><tr><td>Richard et al 2019 (Oral Semaglutide)</td><td>51</td><td>284</td><td>56</td><td>285</td><td>14.8%</td><td>0.90 [0.59, 1.36]</td><td></td></tr><tr><td>Total (Walda)</td><td></td><td>1951</td><td></td><td>1964</td><td>100.0%</td><td>1.37 [0.87, 2.16]</td><td></td></tr><tr><td>Total events:</td><td>457</td><td></td><td>337</td><td></td><td></td><td></td><td></td></tr><tr><td>Test for overall effect: Z = 1.37 (P = 0.17)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Tau2(REMLb) = 0.32; Chi2= 49.49, df = 6 (P &lt; 0.00001); I2= 87%</td></tr></table>",
+        "bbox": [
+            184,
+            436,
+            841,
+            601
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "table",
+        "img_path": "images/9a7e52845788a0dbdf62fd712a5d91ae434b41518de5d145e932e46d7fee81ef.jpg",
+        "table_caption": [
+            "5D "
+        ],
+        "table_footnote": [],
+        "table_body": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Liraglutide 1.8 mg</td><td colspan=\"2\">other GLP-1RA</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds ratio IV, Random, 95% CI</td><td rowspan=\"2\">Odds ratio IV, Random, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Buse et al 2009 (Exenatide)</td><td>14</td><td>232</td><td>23</td><td>232</td><td>14.6%</td><td>0.58 [0.29, 1.16]</td><td></td></tr><tr><td>Buse et al 2013 (Exenatide)</td><td>48</td><td>450</td><td>17</td><td>461</td><td>15.9%</td><td>3.12 [1.76, 5.51]</td><td></td></tr><tr><td>Desouza et al 2018 (Semaglutide)</td><td>5</td><td>64</td><td>4</td><td>63</td><td>8.4%</td><td>1.25 [0.32, 4.89]</td><td></td></tr><tr><td>Dungan et al 2014 (Dulaglutide)</td><td>25</td><td>300</td><td>21</td><td>299</td><td>15.5%</td><td>1.20 [0.66, 2.20]</td><td></td></tr><tr><td>Nauck et al 2016 (Lixisenatide)</td><td>18</td><td>202</td><td>22</td><td>202</td><td>15.0%</td><td>0.80 [0.42, 1.54]</td><td></td></tr><tr><td>Pratley et al 2014 (Albiglutide)</td><td>38</td><td>419</td><td>20</td><td>422</td><td>16.0%</td><td>2.00 [1.15, 3.51]</td><td></td></tr><tr><td>Richard et al 2019 (Oral Semaglutide)</td><td>13</td><td>284</td><td>25</td><td>285</td><td>14.6%</td><td>0.50 [0.25, 1.00]</td><td></td></tr><tr><td>Total (Walda)</td><td></td><td>1951</td><td></td><td>1964</td><td>100.0%</td><td>1.13 [0.67, 1.91]</td><td></td></tr><tr><td>Total events:</td><td>161</td><td></td><td>132</td><td></td><td></td><td></td><td></td></tr><tr><td>Test for overall effect: Z = 0.47 (P = 0.64)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Tau2(REMLb) = 0.36; Chi2= 25.85, df = 6 (P = 0.0002); I2= 76%</td></tr></table>",
+        "bbox": [
+            184,
+            650,
+            841,
+            820
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "Figure 6 Liraglutide MA Forest Plots – Adverse Drug Reactions (ADR's). (A) Nausea – Liraglutide 1.2 mg v/s other GLP-IRA, (B) Vomiting – Liraglutide 1.2 mg v/s other GLP-IRA, (C) Nausea – Liraglutide 1.8 mg v/s other GLP-IRA, (D) Vomiting – Liraglutide 1.8 mg v/s other GLP-IRA. Note: Mean difference shown with 95% CI using random-effects model. ",
+        "bbox": [
+            109,
+            833,
+            915,
+            867
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "Abbreviations: GLTs, Glucose-lowering therapies (includes all OADs, insulin, and other GLP-IRAs); OADs, Oral antidiabetic drugs (SU, DPP4i, SGLT2i, Metformin); SU, Sulfonylureas; DPP4i, Dipeptidyl Peptidase-4 inhibitors; SGLT2i, Sodium-glucose cotransporter-2 inhibitors; GLP-IRA, Glucagon-like peptide-1 receptor agonist. ",
+        "bbox": [
+            109,
+            868,
+            913,
+            891
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            34,
+            911,
+            47
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            112,
+            945,
+            393,
+            958
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            945,
+            857,
+            954
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "page_number",
+        "text": "19 ",
+        "bbox": [
+            893,
+            946,
+            911,
+            958
+        ],
+        "page_idx": 18
+    },
+    {
+        "type": "image",
+        "img_path": "images/e89d59a6b8d1fbcac2962ed7aad63fdb9a0652d0abe15a29381420da7ede24df.jpg",
+        "image_caption": [],
+        "image_footnote": [],
+        "bbox": [
+            254,
+            68,
+            718,
+            333
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "image",
+        "img_path": "images/efe214f96cc78ae817e9a6cff3234ab924e55b275ea5d124e3155b907e41b7dc.jpg",
+        "image_caption": [
+            "Figure 7 Liraglutide MA Forest Plots - Funnel plots. (A) Funnel plot for studies comparing Weight reduction, (B) Funnel plot for studies comparing HbA1c reduction. Notes: Funnel plot assessing publication bias for studies comparing weight reduction with liraglutide versus glucose-lowering therapies (GLTs). Each circle represents an individual study. The vertical dashed line indicates the pooled mean difference (MD), and the y-axis shows the standard error [SE(MD)]. Symmetry suggests low risk of publication bias; asymmetry may indicate potential bias. "
+        ],
+        "image_footnote": [],
+        "bbox": [
+            250,
+            344,
+            712,
+            601
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "a $10.46\\%$ weight (kg) over nine months was reported. $^{42}$ Moreover, the SCALE trial indicated a mean weight loss of $4.7\\%$ with the $1.8\\mathrm{mg}$ dose of Liraglutide, compared to $6.0\\%$ with the $3.0\\mathrm{mg}$ dose, suggesting that the lower dose achieves nearly equivalent efficacy. $^{1}$ Collectively, these findings highlight the compelling evidence for the effectiveness of Liraglutide $1.8\\mathrm{mg}$ in achieving sustained weight reduction in the South Asian demographic. ",
+        "bbox": [
+            86,
+            688,
+            885,
+            758
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "In the context of the ethnic minority phenotype of T2DM, a unique challenge arises due to the prevalence of lean fat body mass with abdominal obesity or adiposity in this population.[43-47] This distinctive body composition, characterized by a higher prevalence of subcutaneous abdominal fat despite a leaner overall body mass, presents a complex scenario for managing T2DM in Asian-Indian individuals.[48-51] The use of $3\\mathrm{mg}$ Liraglutide has been widely beneficial and commonly employed in Western and Latin American populations with T2DM, who typically have higher baseline weights compared to their Asian-Indian counterparts.[52] Its efficacy in these phenotypes is well-established, demonstrating effectiveness in managing T2DM and promoting weight reduction.[53] Asians generally exhibit lower muscle mass compared to other ethnic groups. Consequently, significant weight loss in this population may result in a disproportionate reduction in ",
+        "bbox": [
+            86,
+            761,
+            885,
+            905
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            36,
+            140,
+            46
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "page_number",
+        "text": "20 ",
+        "bbox": [
+            86,
+            946,
+            104,
+            957
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            946,
+            289,
+            954
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            609,
+            945,
+            883,
+            955
+        ],
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "muscle mass, highlighting the risk of sarcopenia and related functional impairments.[54] Therefore, it is crucial to tailor weight loss interventions to preserve muscle mass in Asian population. Furthermore, if the higher dose of liraglutide (3 mg) were to be utilized in the Asian-Indian population, there is a notable concern regarding the potential for an increased incidence and severity of ADRs.[42,55,56] This risk is further compounded by the differences in drug metabolism and response patterns observed in Asian populations compared to Western populations, emphasizing the importance of tailoring treatment strategies to specific ethnic phenotypes to optimize efficacy and safety outcomes.[57-60] ",
+        "bbox": [
+            114,
+            63,
+            916,
+            167
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "Gastro Intestinal adverse effects with Liraglutide are transient and consistent with those typically associated with other GLP-1RAs, during the initial days of treatment. Nausea and vomiting associated with Liraglutide are dose dependent. The adherence with GLP1RAs is low, possibly due to the adverse events and costs. Similarly, liraglutide is considered a more reasonable option over other GLP1RAs. Therefore, it is plausible that utilizing lower doses and lower cost biosimilars GLP1RAs. However, it is important to contextualize these AEs within the broader clinical benefits of Liraglutide. Despite the higher incidence of nausea and vomiting, the significant weight reduction and improvements in glycemic control offered by Liraglutide $1.8\\mathrm{mg}$ provide a favorable overall benefit-risk profile. ",
+        "bbox": [
+            114,
+            170,
+            916,
+            292
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "The meta-analysis on the efficacy and safety of lower doses of Liraglutide provides substantial evidence for its use in weight reduction and glycemic control, particularly in people who are overweight or slightly obese such as Asian population where abdominal adiposity poses a significant challenge. By incorporating data from RCTs with varying durations and patient profiles, our study offers a unique and comprehensive analysis that sets it apart from existing meta-analyses and pooled analyses available. This meta-analysis suggests that clinicians may consider lower doses of liraglutide as pragmatic options to optimize both glycemic control and weight reduction, particularly in Asian and lean-fat phenotypes. This fills a critical gap, as no previous meta-analysis comprehensively covered the glycemic control and weight reduction properties of Liraglutide $1.2\\mathrm{mg}$ compared to $1.8\\mathrm{mg}$ in T2DM patients. The strength of our study lies in the rigorous methodology employed for selecting and evaluating eligible studies, ensuring a robust analysis of low dose Liraglutide's effects over time. Limitations include high heterogeneity and the lack of meta-regression. Additionally, our search strategy did not include major databases such as Embase, Scopus, and Web of Science, which may have resulted in the omission of relevant studies and contributed to potential publication bias. Although we performed leave-one-out sensitivity analysis for key findings; however, this could not be applied to outcomes with fewer than five studies, which limited our ability to fully evaluate the robustness of those pooled estimates. However, our meta-analysis complements existing literature on the importance of using tailored diabetic management strategies in this specific demographic. This suggests that with proper management strategies, the therapeutic advantages of Liraglutide $1.8\\mathrm{mg}$ can be maximized. ",
+        "bbox": [
+            114,
+            294,
+            916,
+            575
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "Conclusion ",
+        "text_level": 1,
+        "bbox": [
+            114,
+            590,
+            233,
+            608
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "Liraglutide $1.8\\mathrm{mg}$ consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide $1.2\\mathrm{mg}$ also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at $1.2\\mathrm{mg}$ and $1.8\\mathrm{mg}$ , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations. ",
+        "bbox": [
+            114,
+            612,
+            916,
+            751
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "Data Sharing Statement ",
+        "text_level": 1,
+        "bbox": [
+            114,
+            768,
+            379,
+            787
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "The data supporting the findings of this meta-analysis are derived from studies available in the public domain. All data extracted and analyzed during this study are included in the paper. The original datasets can be accessed from the respective publications cited in the reference list. ",
+        "bbox": [
+            114,
+            789,
+            916,
+            839
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "Acknowledgments ",
+        "text_level": 1,
+        "bbox": [
+            114,
+            857,
+            313,
+            875
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "KK is supported by the National Institute for Health Research (NIHR) Applied Research Collaboration East Midlands (ARC EM) and the NIHR Leicester Biomedical Research Centre (BRC). ",
+        "bbox": [
+            114,
+            877,
+            916,
+            910
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            35,
+            913,
+            46
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            112,
+            946,
+            393,
+            957
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            946,
+            856,
+            954
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "page_number",
+        "text": "21 ",
+        "bbox": [
+            892,
+            946,
+            908,
+            958
+        ],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "Author Contributions ",
+        "text_level": 1,
+        "bbox": [
+            83,
+            64,
+            325,
+            82
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "Conceptualization: S.J., A.K.D., K.K., S.K., S.Y.C., Methodology: S.J., A.K.D., S.Y.C., Investigation: S.J., A.K.D., S.Y. C., Data Curation: S.J., A.K.D., S.Y.C., Validation: S.K., Formal Analysis: S.J., S.Y.C., Software: S.J., S.Y.C., Resources: K.K., S.K., Project Administration: S.J., A.K.D., S.K., S.Y.C., Supervision: S.J., A.K.D., S.K., Visualization: S.J., S.Y.C., Writing - Original Draft: A.K.D., S.K., S.J., S.Y.C., Writing - Review & Editing: K.K., S.Y.C. All authors gave final approval of the version to be published; have agreed on the journal to which the article has been submitted; and agree to be accountable for all aspects of the work. ",
+        "bbox": [
+            81,
+            84,
+            888,
+            189
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "Funding ",
+        "text_level": 1,
+        "bbox": [
+            83,
+            209,
+            176,
+            228
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "The authors received no funding for this study. ",
+        "bbox": [
+            83,
+            229,
+            403,
+            246
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "Disclosure ",
+        "text_level": 1,
+        "bbox": [
+            83,
+            266,
+            200,
+            282
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "Author S.J. reports receiving grants, consultancy fees, advisory roles, or speaker honoraria from USV, Marico, Glenmark, Franco Indian, Twin Health, Zydus Lifesciences, Abbott, Novo Nordisk, Sanofi, Eli Lilly, Lupin, Bayer Zydus, Alkem, Alembic, Dr. Reddy's Laboratories, Meyer Organics, and UNS. ",
+        "bbox": [
+            81,
+            286,
+            887,
+            338
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "K.K. has acted as a consultant, speaker or received grants or personal fees for investigator-initiated studies for Astra Zeneca, Bayer, Novo Nordisk, Sanofi-Aventis, Servier, Lilly and Merck Sharp & Dohme, Boehringer Ingelheim, Oramed Pharmaceuticals, Pfizer, Roche, Daiichi-Sankyo, Applied Therapeutics, Amgen, Bristol Myers Squibb, Embecta and Nestle Health Science during the conduct of the study. A.K.D. reports serving on advisory boards for Glenmark, Novo Nordisk, Dr. Reddy's Laboratories, USV, and Sanofi India, and reports personal fees from Glenmark, Novo Nordisk and USV. S.K. declares no conflicts of interest. S.C. is an employee of Glenmark Pharmaceuticals. The authors declare no other conflicts of interest. ",
+        "bbox": [
+            81,
+            339,
+            888,
+            460
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "References ",
+        "text_level": 1,
+        "bbox": [
+            84,
+            479,
+            207,
+            497
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "list",
+        "sub_type": "ref_text",
+        "list_items": [
+            "1. Davies MJ, Bergenstal R, Bode B, et al. Efficacy of Liraglutide for Weight Loss Among Patients With Type 2 Diabetes: the SCALE Diabetes Randomized Clinical Trial. JAMA. 2015;314(7):687-699. doi:10.1001/JAMA.2015.9676 ",
+            "2. Elsayed NA, Aleppo G, Aroda VR, et al. 9. Pharmacologic Approaches to Glycemic Treatment: standards of Care in Diabetes-2023. Diabetes Care. 2023;46(Suppl 1):S140-S157. doi:10.2337/DC23-S009 ",
+            "3. Marx N, Federici M, Schutt K, et al. ESC Guidelines for the management of cardiovascular disease in patients with diabetes. Eur Heart J. 2023;44 (39):4043-4140. doi:10.1093/EURHEARTJ/EHAD192 ",
+            "4. PBRC. The Lancet Diabetes & Endocrinology: global Commission Proposes Major Overhaul of Obesity Diagnosis. Available from: https://www.pbrc.edu/news/media/2025/lancetcommission.aspx. Accessed April 2, 2025. ",
+            "5. Mehta A, Marso SP, Neeland IJ. Liraglutide for weight management: a critical review of the evidence. *Obes Sci Pract.* 2017;3(1):3-14. doi:10.1002/OSP4.84 ",
+            "6. Hunt B, Ye Q, Valentine WJ, Ashley D. Evaluating the Long-Term Cost-Effectiveness of Daily Administered GLP-1 Receptor Agonists for the Treatment of Type 2 Diabetes in the United Kingdom. Diabetes Ther. 2017;8(1):129-147. doi:10.1007/S13300-016-0219-2 ",
+            "7. Kunutsor SK, Khunti K, Seidu S. Racial, ethnic and regional differences in the effect of sodium-glucose co-transporter 2 inhibitors and glucagon-like peptide 1 receptor agonists on cardiovascular and renal outcomes: a systematic review and meta-analysis of cardiovascular outcome trials. J R Soc Med. 2023. 117(8):267-283. doi:10.1177/01410768231198442/SUPPL FILE/SJ-PDF-2-JRS-10.1177 01410768231198442.PDF ",
+            "8. Anoop S, Misra A, Bhatt SP, Gulati S, Mahajan H, Prabakaran G. High Plasma Glucagon Levels Correlate with Waist-to-Hip Ratio, Suprailiac Skinfold Thickness, and Deep Subcutaneous Abdominal and Intraperitoneal Adipose Tissue Depots in Nonobese Asian Indian Males with Type 2 Diabetes in North India. J Diabetes Res. 2017;2017:2376016. doi:10.1155/2017/2376016. ",
+            "9. Shah AD, Kandula NR, Lin F, et al. Less Favorable Body Composition and Adipokines in South Asians Compared to Other U.S. Ethnic Groups: results from the MASALA and Mesa Studies. Int J Obes Lond. 2015;40(4):639. doi:10.1038/IJO.2015.219 ",
+            "10. Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. Syst Rev. 2021;10 (1). doi:10.1186/S13643-021-01626-4 ",
+            "11. Van Eyk HJ, Paiman EHM, Bizino MB, et al. A double-blind, placebo-controlled, randomised trial to assess the effect of liraglutide on ectopic fat accumulation in South Asian type 2 diabetes patients. Cardiovasc Diabetol. 2019;18(1). doi:10.1186/S12933-019-0890-5 ",
+            "12. Lingvay I, Desouza CV, Lalic KS, et al. A 26-Week Randomized Controlled Trial of Semaglutide Once Daily Versus Liraglutide and Placebo in Patients With Type 2 Diabetes Suboptimally Controlled on Diet and Exercise With or Without Metformin. Diabetes Care. 2018;41(9):1926-1937. doi:10.2337/DC17-2381 ",
+            "13. Guo W, Tian W, Lin L, Xu X. Liraglutide or insulin glargine treatments improves hepatic fat in obese patients with type 2 diabetes and nonalcoholic fatty liver disease in twenty-six weeks: a randomized placebo-controlled trial. Diabet Res Clin Pract. 2020;170. doi:10.1016/J.DIABRES.2020.108487 ",
+            "14. Bizino MB, Jazet IM, de Heer P, et al. Placebo-controlled randomised trial with liraglutide on magnetic resonance endpoints in individuals with type 2 diabetes: a pre-specified secondary study on ectopic fat accumulation. Diabetologia. 2020;63(1):65-74. doi:10.1007/S00125-019-05021-6 "
+        ],
+        "bbox": [
+            86,
+            505,
+            885,
+            910
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            34,
+            142,
+            46
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "page_number",
+        "text": "22 ",
+        "bbox": [
+            86,
+            946,
+            106,
+            958
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            143,
+            945,
+            290,
+            954
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            607,
+            944,
+            885,
+            955
+        ],
+        "page_idx": 21
+    },
+    {
+        "type": "list",
+        "sub_type": "ref_text",
+        "list_items": [
+            "15. Yan J, Yao B, Kuang H, et al. Liraglutide, Sitagliptin, and Insulin Glargine Added to Metformin: the Effect on Body Weight and Intrahepatic Lipid in Patients With Type 2 Diabetes Mellitus and Nonalcoholic Fatty Liver Disease. Hepatology. 2019;69(6):2414-2426. doi:10.1002/HEP.30320 ",
+            "16. Nauck M, Rizzo M, Johnson A, Bosch-Traberg H, Madsen J, Cariou B. Once-Daily Liraglutide Versus Lixisenatide as Add-on to Metformin in Type 2 Diabetes: a 26-Week Randomized Controlled Clinical Trial. Diabetes Care. 2016;39(9):1501-1509. doi:10.2337/DC15-2479 ",
+            "17. Pasquel FJ, Urrutia MA, Cardona S, et al. Liraglutide hospital discharge trial: a randomized controlled trial comparing the safety and efficacy of liraglutide versus insulin glargine for the management of patients with type 2 diabetes after hospital discharge. Diabetes Obes Metab. 2021;23 (6):1351. doi:10.1111/DOM.14347 ",
+            "18. Zhaohu H, Xiao H, Hailin S, Feng H. Efficacy and Safety of Dapagliflozin versus Liraglutide in Patients with Overweight or Obesity and Type 2 Diabetes Mellitus: a Randomised Controlled Clinical Trial in Tianjin, China. J Diabetes Res. 2022;2022. doi:10.1155/2022/4126995. ",
+            "19. Ahmann A, Rodbard HW, Rosenstock J, et al. Efficacy and safety of liraglutide versus placebo added to basal insulin analogues (with or without metformin) in patients with type 2 diabetes: a randomized, placebo-controlled trial. Diabetes Obes Metab. 2015;17(11):1056-1064. doi:10.1111/ DOM.12539 ",
+            "20. Buse JB, Rosenstock J, Sesti G, et al. Liraglutide once a day versus exenatide twice a day for type 2 diabetes: a 26-week randomised, parallel-group, multinational, open-label trial (LEAD-6). Lancet. 2009;374(9683):39-47. doi:10.1016/S0140-6736(09)60659-0 ",
+            "21. Buse JB, Nauck M, Forst T, et al. Exenatide once weekly versus liraglutide once daily in patients with type 2 diabetes (DURATION-6): a randomised, open-label study. Lancet. 2013;381(9861):117-124. doi:10.1016/S0140-6736(12)61267-7 ",
+            "22. Capehorn MS, Catarig AM, Furberg JK, et al. Efficacy and safety of once-weekly semaglutide $1.0\\mathrm{mg}$ vs once-daily liraglutide $1.2\\mathrm{mg}$ as add-on to 1-3 oral antidiabetic drugs in subjects with type 2 diabetes (SUSTAIN 10). Diabetes Metab. 2020;46(2):100-109. doi:10.1016/J.DIABET.2019.101117 ",
+            "23. Charbonnel B, Steinberg H, Eymard E, et al. Efficacy and safety over 26 weeks of an oral treatment strategy including sitagliptin compared with an injectable treatment strategy with liraglutide in patients with type 2 diabetes mellitus inadequately controlled on metformin: a randomised clinical trial. Diabetologia. 2013;56(7):1503-1511. doi:10.1007/S00125-013-2905-1 ",
+            "24. Dungan KM, Povedano ST, Forst T, et al. Once-weekly dulaglutide versus once-daily liraglutide in metformin-treated patients with type 2 diabetes (AWARD-6): a randomised, open-label, phase 3, non-inferiority trial. Lancet. 2014;384(9951):1349-1357. doi:10.1016/S0140-6736(14)60976-4 ",
+            "25. Garber A, Henry R, Ratner R, et al. Liraglutide versus glimepiride monotherapy for type 2 diabetes (LEAD-3 Mono): a randomised, 52-week, Phase III, double-blind, parallel-treatment trial. Lancet. 2009;373(9662):473-481. doi:10.1016/S0140-6736(08)61246-5 ",
+            "26. Garber A, Henry RR, Ratner R, Hale P, Chang CT, Bode B. Liraglutide, a once-daily human glucagon-like peptide 1 analogue, provides sustained improvements in glycaemic control and weight for 2 years as monotherapy compared with glimepiride in patients with type 2 diabetes. Diabetes Obes Metab. 2011;13(4):348-356. doi:10.1111/J.1463-1326.2010.01356.X ",
+            "27. Nauck M, Frid A, Hermansen K, et al. Efficacy and safety comparison of liraglutide, glimepiride, and placebo, all in combination with metformin, in type 2 diabetes: the LEAD (liraglutide effect and action in diabetes)-2 study. Diabetes Care. 2009;32(1):84-90. doi:10.2337/DC08-1355 ",
+            "28. Pratley RE, Nauck MA, Barnett AH, et al. Once-weekly albiglutide versus once-daily liraglutide in patients with type 2 diabetes inadequately controlled on oral drugs (HARMONY 7): a randomised, open-label, multicentre, non-inferiority phase 3 study. Lancet Diabetes Endocrinol. 2014;2(4):289-297. doi:10.1016/S2213-8587(13)70214-6 ",
+            "29. Pratley R, Amod A, Hoff ST, et al. Oral semaglutide versus subcutaneous liraglutide and placebo in type 2 diabetes (PIONEER 4): a randomised, double-blind, phase 3a trial. Lancet. 2019;394(10192):39-50. doi:10.1016/S0140-6736(19)31271-1 ",
+            "30. Webb DR, Htike ZZ, Swarbrick DJ, et al. A randomized, open-label, active comparator trial assessing the effects of 26 weeks of liraglutide or sitagliptin on cardiovascular function in young obese adults with type 2 diabetes. Diabetes Obes Metab. 2020;22(7):1187-1196. doi:10.1111/ DOM.14023 ",
+            "31. Zinman B, Gerich J, Buse JB, et al. Efficacy and safety of the human glucagon-like peptide-1 analog liraglutide in combination with metformin and thiazolidinedione in patients with type 2 diabetes (LEAD-4 Met+TZD). Diabetes Care. 2009;32(7):1224-1230. doi:10.2337/DC08-2124 ",
+            "32. Lind M, Hirsch IB, Tuomilehto J, et al. Liraglutide in people treated for type 2 diabetes with multiple daily insulin injections: randomised clinical trial (MDI Liraglutide trial). BMJ. 2015;2015:351. doi:10.1136/BMJ.H5364. ",
+            "33. Li CJ, Yu Q, Yu P, et al. Efficacy and safety comparison of add-on therapy with liraglutide, saxagliptin and vildagliptin, all in combination with current conventional oral hypoglycemic agents therapy in poorly controlled Chinese type 2 diabetes. Exp Clin Endocrinol Diabetes. 2014;122 (8):469-476. doi:10.1055/S-0034-1374586 ",
+            "34. De Wit HM, Vervoort GMM, Jansen HJ, De Grauw WJC, De Galan BE, Tack CJ. Liraglutide reverses pronounced insulin-associated weight gain, improves glycaemic control and decreases insulin dose in patients with type 2 diabetes: a 26 week, randomised clinical trial (ELEGANT). Diabetologia. 2014;57(9):1812-1819. doi:10.1007/S00125-014-3302-0 ",
+            "35. Aguilar-Salinas CA, Viveros-Ruiz T. Recent advances in managing/understanding the metabolic syndrome. F1000Res. 2019;8. doi:10.12688/F1000RESEARCH.17122.1/DOI ",
+            "36. Sunil B, Ashraf AP. Dyslipidemia in Pediatric Type 2 Diabetes Mellitus. Curr Diab Rep. 2020;20(10). doi:10.1007/S11892-020-01336-6 ",
+            "37. Yumuk V, Frühbeck G, Oppert JM, Woodward E, Toplak H. An EASO position statement on multidisciplinary obesity management in adults. Obes Facts. 2014;7(2):96-101. doi:10.1159/000362191 ",
+            "38. Almarshad F. Short-term monotherapy with Liraglutide for weight management: a case study. J Family Med Prim Care. 2019;8(5):1804. doi:10.4103/JFMPC.JFMPC 213 19 ",
+            "39. Konwar M, Bose D, Jaiswal SK, Maurya MK, Ravi R. Efficacy and Safety of Liraglutide $3.0\\mathrm{mg}$ in Patients with Overweight and Obese with or without Diabetes: a Systematic Review and Meta-Analysis. Int J Clin Pract. 2022;2022. doi:10.1155/2022/1201977. ",
+            "40. Alkhezi OS, Alahmed AA, Alfayez OM, Alzuman OA, Almutairi AR, Almohammed OA. Comparative effectiveness of glucagon-like peptide-1 receptor agonists for the management of obesity in adults without diabetes: a network meta-analysis of randomized clinical trials. *Obes Rev.* 2023;24(3). doi:10.1111/OBR.13543 ",
+            "41. Katout M, Zhu H, Rutsky J, et al. Effect of GLP-1 mimetics on blood pressure and relationship to weight loss and glycemia lowering: results of a systematic meta-analysis and meta-regression. Am J Hypertens. 2014;27(1):130-139. doi:10.1093/AJH/HPT196 ",
+            "42. Anirban M, Soumyabrata RC, Debmalya S, Bhattacharjee K. Liraglutide - Indian Experience. Indian J Endocrinol Metab. 2018;22(6):818-826. doi:10.4103/IJEM.IJEM_187_18 "
+        ],
+        "bbox": [
+            114,
+            66,
+            913,
+            890
+        ],
+        "page_idx": 22
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            854,
+            35,
+            911,
+            46
+        ],
+        "page_idx": 22
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            112,
+            945,
+            393,
+            958
+        ],
+        "page_idx": 22
+    },
+    {
+        "type": "footer",
+        "text": "https://doi.org/10.2147/DMSO.S570273 ",
+        "bbox": [
+            709,
+            945,
+            856,
+            953
+        ],
+        "page_idx": 22
+    },
+    {
+        "type": "page_number",
+        "text": "23 ",
+        "bbox": [
+            892,
+            946,
+            911,
+            958
+        ],
+        "page_idx": 22
+    },
+    {
+        "type": "list",
+        "sub_type": "ref_text",
+        "list_items": [
+            "43. Jabbar PK, Nair A, Chellamma J, et al. Type 2 Diabetes and Precursors in Community Dwelling Asian Indian Adult Youth. Indian J Endocrinol Metab. 2023;27(4):307-314. doi:10.4103/IJEM.IJEM.331_22 ",
+            "44. Meena VP, Seenu V, Sharma MC, et al. Relationship of Adipocyte Size with Adiposity and Metabolic Risk Factors in Asian Indians. PLoS One. 2014;9(9):e108421. doi:10.1371/JOURNAL.PONE.0108421 ",
+            "45. Bhardwaj S, Misra A, Misra R, et al. High prevalence of abdominal, intra-abdominal and subcutaneous adiposity and clustering of risk factors among urban Asian Indians in North India. PLoS One. 2011;6(9). doi:10.1371/JOURNAL.PONE.0024362 ",
+            "46. Jadhav RA, Maiya GA, Shivashankara KN, Umakanth S. Measurement of visceral fat for early prediction of prediabetes-Cross-sectional study from Southern India. J Taibah Univ Med Sci. 2022;17(6):983-990. doi:10.1016/J.JTUMED.2022.05.006 ",
+            "47. Misra A, Soares MJ, Mohan V, et al. Body fat, metabolic syndrome and hyperglycemia in South Asians. J Diabetes Complications. 2018;32 (11):1068-1075. doi:10.1016/J.JDIACOMP.2018.08.001 ",
+            "48. Vikram NK, Bhatt SP, Bhushan B, et al. Associations of $-308\\mathrm{G / A}$ polymorphism of tumor necrosis factor (TNF)- $\\alpha$ gene and serum TNF- $\\alpha$ levels with measures of obesity, intra-abdominal and subcutaneous abdominal fat, subclinical inflammation and insulin resistance in Asian Indians in north India. Dis Markers. 2011;31(1):39-46. doi:10.3233/DMA-2011-0802 ",
+            "49. Shah A, Kanaya AM. Diabetes and associated complications in the South Asian population. Curr Cardiol Rep. 2014;16(5). doi:10.1007/S11886-014-0476-5 ",
+            "50. Prabu P, Rome S, Sathishkumar C, et al. Circulating MiRNAs of \"Asian Indian Phenotype\" Identified in Subjects with Impaired Glucose Tolerance and Patients with Type 2 Diabetes. PLoS One. 2015;10(5). doi:10.1371/JOURNAL.PONE.0128372 ",
+            "51. Anoop S, Krakauer J, Krakauer N, Misra A. A Body shape index significantly predicts MRI-defined abdominal adipose tissue depots in non-obese Asian Indians with type 2 diabetes mellitus. BMJ Open Diabetes Res Care. 2020;8(1). doi:10.1136/BMJDRC-2020-001324 ",
+            "52. Chan JCN, Malik V, Jia W, et al. Diabetes in Asia: epidemiology, risk factors, and pathophysiology. JAMA. 2009;301(20):2129-2140. doi:10.1001/ JAMA.2009.726 ",
+            "53. Ingwersen SH, Petri KC, Tandon N, et al. Liraglutide pharmacokinetics and dose-exposure response in Asian subjects with Type 2 diabetes from China, India and South Korea. Diabet Res Clin Pract. 2015;108(1):113-119. doi:10.1016/j.diabres.2015.01.001 ",
+            "54. Liu C, Cheng KYK, Tong X, et al. The role of obesity in sarcopenia and the optimal body composition to prevent against sarcopenia and obesity. Front Endocrinol. 2023;14:1077255. doi:10.3389/FENDO.2023.1077255/FULL ",
+            "55. Roy Chaudhuri S, Majumder A, Sanyal D, Bhattacharjee K. LIRA 365 Plus-a real world experience of 19 months use of liraglutide in the obese Indian type 2 diabetic subjects. Adv Obes Weight Manag Control. 2016;5(4):136. doi:10.15406/aowmc.2016.05.00136 ",
+            "56. Scott D, Park MS, Kim TN, et al. Associations of low muscle mass and the metabolic syndrome in Caucasian and Asian middle-aged and older adults. J Nutr Health Aging. 2016;20(3):248-255. doi:10.1007/S12603-015-0559-Z/METRICS ",
+            "57. Biswas M, Jinda P, Sukasem C. Pharmacogenomics in Asians: differences and similarities with other human populations. Expert Opin Drug Metab Toxicol. 2023;19(1):27-41. doi:10.1080/17425255.2023.2178895 ",
+            "58. Bjornsson TD, Wagner JA, Donahue SR, et al. A review and assessment of potential sources of ethnic differences in drug responsiveness. J Clin Pharmacol. 2003;43(9):943-967. doi:10.1177/009127003256065 ",
+            "59. Lo C, Nguyen S, Yang C, et al. Pharmacogenomics in Asian Subpopulations and Impacts on Commonly Prescribed Medications. Clin Transl Sci. 2020;13(5):861-870. doi:10.1111/CTS.12771 ",
+            "60. Yasuda SU, Zhang L, Huang SM. The role of ethnicity in variability in response to drugs: focus on clinical pharmacology studies. Clin Pharmacol Ther. 2008;84(3):417-423. doi:10.1038/CLPT.2008.141 ",
+            "61. Marino AB, Cole SW, Nuzum DS. Alternative dosing strategies for liraglutide in patients with type 2 diabetes mellitus. Am J Health Syst Pharm. 2014;71(3):223-226. doi:10.2146/AJHP130301 ",
+            "62. Guerci B, Charbonnel B, Gourdy P, et al. Efficacy and adherence of glucagon-like peptide-1 receptor agonist treatment in patients with type 2 diabetes mellitus in real-life settings. Diabetes Metab. 2019;45(6):528-535. doi:10.1016/J.DIABET.2019.01.006 "
+        ],
+        "bbox": [
+            84,
+            66,
+            885,
+            583
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "text",
+        "text": "Diabetes, Metabolic Syndrome and Obesity ",
+        "bbox": [
+            107,
+            787,
+            393,
+            803
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "text",
+        "text": "Publish your work in this journal ",
+        "text_level": 1,
+        "bbox": [
+            107,
+            811,
+            413,
+            829
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "text",
+        "text": "Diabetes, Metabolic Syndrome and Obesity is an international, peer-reviewed open-access journal committed to the rapid publication of the latest laboratory and clinical findings in the fields of diabetes, metabolic syndrome and obesity research. Original research, review, case reports, hypothesis formation, expert opinion and commentaries are all considered for publication. The manuscript management system is completely online and includes a very quick and fair peer-review system, which is all easy to use. Visit http://www.dovepress.com/testimonials.php to read real quotes from published authors. ",
+        "bbox": [
+            107,
+            837,
+            867,
+            890
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "text",
+        "text": "Submit your manuscript here: https://www.dovepress.com/diabetes-metabolic-syndrome-and-obesity-journal ",
+        "bbox": [
+            107,
+            898,
+            568,
+            910
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "text",
+        "text": "Dovepress ",
+        "bbox": [
+            736,
+            780,
+            851,
+            800
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "text",
+        "text": "Taylor & Francis Group ",
+        "bbox": [
+            736,
+            801,
+            864,
+            813
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "header",
+        "text": "Joshi et al ",
+        "bbox": [
+            84,
+            35,
+            142,
+            46
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "page_number",
+        "text": "24 ",
+        "bbox": [
+            86,
+            948,
+            107,
+            960
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "footer",
+        "text": "in ",
+        "bbox": [
+            138,
+            948,
+            238,
+            965
+        ],
+        "page_idx": 23
+    },
+    {
+        "type": "footer",
+        "text": "Diabetes, Metabolic Syndrome and Obesity 2026:19 ",
+        "bbox": [
+            602,
+            944,
+            885,
+            957
+        ],
+        "page_idx": 23
+    }
+]

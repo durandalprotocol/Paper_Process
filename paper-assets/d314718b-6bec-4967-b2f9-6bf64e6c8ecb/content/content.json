@@ -1,0 +1,39 @@
+{
+  "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+  "source_basis": "full_text",
+  "abstract_text": "HBM9378 (SKB378/WIN378) is a novel monoclonal antibody targeting thymic stromal lymphopoietin (TSLP), characterized by an extended half-life and developed to address the unmet medical need for a more durable and convenient biologic therapy for asthma. This first-in-human (FIH) study was conducted to evaluate the safety, tolerability, pharmacokinetics (PK) and immunogenicity of HBM9378 in healthy subjects, providing essential human data to support further clinical development.\nThis Phase I study utilized a single ascending dose (SAD) design with randomization, double-blinding, and placebo control. Five dose-escalation cohorts were included: 20 mg, 60 mg, 200 mg, 600 mg, and 900 mg. Each cohort comprised ten healthy subjects, of whom eight received HBM9378 at the assigned dose and two received placebo. Safety was evaluated through monitoring of adverse events and laboratory assessments. Pharmacokinetics (PK) were characterized by calculating and comparison of key PK parameters. Immunogenicity was assessed by determining the incidence of anti-drug antibody (ADA) following administration.\nThe safety profiles of the HBM9378 dose groups were comparable to those of the placebo group with respect to treatment-emergent adverse events (TEAEs), and no dose-dependent increase in safety risk was observed. The median T max was 4.05-14.1 days and the mean T 1/2 was 55.0-65.8 days. HBM9378 exposure (C max and AUC) increased dose-proportionally across the 20-900 mg dose range, and the ADA incidence during the study was 5% (2/40).\nHBM9378 was well-tolerated and exhibited a prolonged half-life in healthy subjects. These results support further investigation of HBM9378 in patients with severe immunological disorders.\nThis trial was registered on ClinicalTrials.gov (NCT05790694) and on the China Center for Drug Evaluation (CDE) platform (CTR20221961).",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13005975/",
+  "pdf_object_key": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/content/content.pdf",
+  "xml_object_key": null,
+  "fetch_status": "full_text_ready",
+  "provider": "pmc",
+  "provider_payload_ref": {
+    "pmcid": "PMC13005975",
+    "mapping": {
+      "status": "ok",
+      "response-date": "2026-03-26 05:44:46",
+      "request": {
+        "warnings": [],
+        "format": "json",
+        "ids": [
+          "41873335"
+        ],
+        "email": "porter@example.com",
+        "tool": "opencode",
+        "echo": "ids=41873335&format=json&tool=opencode&email=porter%40example.com",
+        "versions": "no",
+        "showaiid": "no",
+        "idtype": "pmid"
+      },
+      "records": [
+        {
+          "doi": "10.2147/DDDT.S538649",
+          "pmcid": "PMC13005975",
+          "pmid": 41873335,
+          "requested-id": "41873335"
+        }
+      ]
+    },
+    "fallback_reason": null
+  }
+}

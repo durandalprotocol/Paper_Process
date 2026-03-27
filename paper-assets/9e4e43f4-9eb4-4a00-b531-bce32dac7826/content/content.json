@@ -1,0 +1,39 @@
+{
+  "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+  "source_basis": "full_text",
+  "abstract_text": "Patients with chronic kidney disease (CKD) are frequently hospitalized for heart failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors improve cardiorenal outcomes in CKD and heart failure, at least in estimated glomerular filtration rate (eGFR) ranges 20-60 ml/min/1.73 m 2 , possibly through direct cardiac effects. In the cardiac imaging sub-studies of the Renal Lifecycle Trial, we aim to establish the effects of SGLT2-inhibition on cardiac structure and function in patients with advanced CKD, kidney failure and in kidney transplant recipients.\nIn the Renal Lifecycle Trial, patients with advanced CKD (eGFR ≤25 ml/min/1.73 m 2 ), those treated with hemodialysis or peritoneal dialysis (PD) or kidney transplant recipients (eGFR ≤45 ml/min/1.73 m 2 ), are randomized to receive either dapagliflozin or placebo. The echocardiography sub-study (acronym: STOP-HF-in-PD) will enroll 100 PD-treated patients, who undergo echocardiography at baseline, and at 6 and 12 months post-randomization. In the cardiac magnetic resonance imaging (MRI) sub-study, 250 Renal Lifecycle Trial participants across all three groups (i.e. advanced CKD, dialysis, kidney transplant recipients), including a subset of STOP-HF-in-PD participants, will undergo cardiac MRI at baseline, and at 12 months post-randomization. The primary endpoint of STOP-HF-in-PD is the difference in left ventricular global longitudinal strain, a measure of cardiac function, after 6-months of dapagliflozin compared to placebo. For the cardiac MRI sub-study, the primary endpoint is the difference of indexed left ventricular mass after 12 months of dapagliflozin compared to placebo.\nThe Renal Lifecycle Trial cardiac imaging sub-studies will generate novel data on the effects of SGLT2-inhibition on cardiac structure and function in a population with advanced CKD, in whom SGLT2-inhibitor induced cardiovascular protection remains to be established.\nThe Renal Lifecycle Trial and its sub-studies are registered at ClinicalTrials.gov under registration number NCT05374291.",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12805250/",
+  "pdf_object_key": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/content/content.pdf",
+  "xml_object_key": null,
+  "fetch_status": "full_text_ready",
+  "provider": "pmc",
+  "provider_payload_ref": {
+    "pmcid": "PMC12805250",
+    "mapping": {
+      "status": "ok",
+      "response-date": "2026-03-26 05:43:12",
+      "request": {
+        "warnings": [],
+        "format": "json",
+        "ids": [
+          "41551843"
+        ],
+        "email": "porter@example.com",
+        "tool": "opencode",
+        "echo": "ids=41551843&format=json&tool=opencode&email=porter%40example.com",
+        "versions": "no",
+        "showaiid": "no",
+        "idtype": "pmid"
+      },
+      "records": [
+        {
+          "doi": "10.1093/ckj/sfaf376",
+          "pmcid": "PMC12805250",
+          "pmid": 41551843,
+          "requested-id": "41551843"
+        }
+      ]
+    },
+    "fallback_reason": null
+  }
+}

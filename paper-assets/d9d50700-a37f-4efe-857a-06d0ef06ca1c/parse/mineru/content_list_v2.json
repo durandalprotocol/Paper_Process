@@ -1,0 +1,3469 @@
+[
+    [
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Effect of insulin resistance on ticagrelor- versus clopidogrel-based dual antiplatelet therapy for secondary prevention of stroke in carriers of CYP2C19 loss-of-function mutations "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                113,
+                929,
+                256
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Jianhua Zhao MD, Xue Tian PhD, Xiao Yang MS, Qin Xu PhD, Xue Xia PhD, Yijun Zhang PhD, Xuewei Xie MD PhD, Philip M. Bath DSc FMedSci, Jing Jing MD PhD, Yongjun Wang MD, Xia Meng MD, Anxin Wang PhD "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                278,
+                926,
+                316
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "n Cite as: CMAJ 2026 January 19;198:E36-43. doi: 10.1503/cmaj.241581 "
+                    }
+                ]
+            },
+            "bbox": [
+                64,
+                343,
+                572,
+                360
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Abstract "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                83,
+                399,
+                194,
+                418
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Background: Insulin resistance is associated with increased platelet reactivity. We sought to investigate the effects of insulin resistance on dual antiplatelet therapy in CYP2C19 loss-of-function carriers with minor stroke or transient ischemic attack (TIA). "
+                    }
+                ]
+            },
+            "bbox": [
+                83,
+                430,
+                348,
+                528
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Methods: We conducted a post hoc analysis of the Clopidogrel in High-Risk Patients with Acute Nondisabling Cerebrovascular Events II (CHANCE-2) trial, in which we randomized patients with minor stroke or TIA who carried CYP2C19 loss-of-function mutations to receive ticagrelor–acetylsalicylic acid (ASA) or clopidogrel–ASA. We categorized patients by insulin resistance status using a cut-off of 8 mg/kg/min in the estimated glucose disposal rate. "
+                    }
+                ]
+            },
+            "bbox": [
+                83,
+                542,
+                348,
+                712
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The primary efficacy outcome was recurrent stroke. The primary safety outcome was severe or moderate bleeding within 90 days of starting the intervention. "
+                    }
+                ]
+            },
+            "bbox": [
+                365,
+                430,
+                630,
+                501
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Results: Among 4954 patients included, 3122 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 6 3 . 0 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "had high insulin resistance and 1832 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 3 7 . 0 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "had low insulin resistance. Compared with clopidogrel– ASA, ticagrelor–ASA reduced the risk of recurrent stroke in the low–insulin resistance group (71 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "[ 7 . 8 \\% ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "] v. 36 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\left[ 3 . 9 \\% \\right]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "; hazard ratio [HR]  0.52, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "confidence interval [CI] 0.34 to 0.79), but not in the high–insulin resistance group (120 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "[ 7 . 7 \\% ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "v. 120 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "[ 7 . 7 \\% ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "; HR  0.96, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "CI 0.74 to 1.24) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( p = 0 . 0 1"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for interaction). Results were similar among patients with and without diabetes "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( p"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for inter-"
+                    }
+                ]
+            },
+            "bbox": [
+                365,
+                514,
+                632,
+                712
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "action "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "= 0 . 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "). The benefit of ticagrelor– ASA versus clopidogrel–ASA for recurrent stroke increased continuously as insulin resistance decreased "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( p"
+                    },
+                    {
+                        "type": "text",
+                        "content": "f o r interaction "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "= 0 . 0 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "). Rates of severe or moderate bleeding were similar regardless of treatment or insulin resistance group (p for interaction "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "= 0 . 8"
+                    },
+                    {
+                        "type": "text",
+                        "content": "). "
+                    }
+                ]
+            },
+            "bbox": [
+                647,
+                430,
+                914,
+                544
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Interpretation: In CYP2C19 loss-offunction carriers with minor stroke or TIA, ticagrelor–ASA use was associated with reduced future stroke risk compared with clopidogrel–ASA among patients with low insulin resistance. Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy. Trial registration: ClinicalTrials.gov, NCT04078737 "
+                    }
+                ]
+            },
+            "bbox": [
+                647,
+                556,
+                914,
+                699
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Dual antiplatelet therapy with "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { P } 2 \\mathsf { Y } _ { 1 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "inhibitors and acetylsalicylic acid (ASA) is the cornerstone therapy for the prevention of recurrent stroke among patients with an acute minor stroke or transient ischemic attack (TIA).1–4 However, patients with poor response to antiplatelet therapy are at high risk of recurrent stroke.5,6 Early recognition and management of these high-risk patients is of paramount importance and emphasizes the need for individualized antiplatelet treatment regimens in the secondary prevention of stroke. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                757,
+                488,
+                895
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Insulin antagonizes the effect of platelet agonists such as collagen, adenosine diphosphate, epinephrine, and platelet-"
+                    }
+                ]
+            },
+            "bbox": [
+                64,
+                896,
+                488,
+                925
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "activating factor.7 This antagonism is mediated by activation of an inhibitory G protein by insulin receptor substrate 1.8 Insulin resistance reflects impaired insulin signalling, predominantly mediated by insulin receptor substrate. Platelet resistance to the effects of insulin attenuates insulinmediated antagonism of platelet activation, thereby leading to increased platelet reactivity.9 "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                757,
+                933,
+                865
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Clinical data have shown insulin resistance to be an independent predictor for development of antiplatelet drug resistance among patients with recent minor ischemic stroke or TIA.10,11 Specifically, reduced insulin sensitivity has been shown "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                865,
+                933,
+                925
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Research "
+                    }
+                ]
+            },
+            "bbox": [
+                64,
+                61,
+                170,
+                80
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E36 "
+                    }
+                ]
+            },
+            "bbox": [
+                66,
+                962,
+                92,
+                974
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                659,
+                975
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "© 2026 CMA Impact Inc. or its licensors "
+                    }
+                ]
+            },
+            "bbox": [
+                723,
+                962,
+                931,
+                975
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "to upregulate the "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { P } 2 \\mathsf { Y } _ { 1 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "signalling pathway, potentially compromising the therapeutic efficacy of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { P } 2 \\mathsf { Y } _ { 1 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "receptor antagonists, including clopidogrel and ticagrelor.12–15 "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                68,
+                487,
+                113
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Clopidogrel is a prodrug requiring hepatic cytochrome P450– mediated conversion into its active metabolite, whereas ticagrelor is a reversible oral "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { P } 2 \\mathsf { Y } _ { 1 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "antagonist that directly inhibits platelet activation without requiring metabolic activation. Therefore, clopidogrel is less effective for the secondary prevention of stroke in carriers of CYP2C19 loss-of-function alleles, which are present in "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "2 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "of White patients and in "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "5 8 . 8 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "of Chinese patients (Appendix  1, Figure  S1, available at www.cmaj.ca/ lookup/doi/10.1503/cmaj.241581/tab-related-content). The Clopidogrel in High-Risk Patients with Acute Nondisabling Cerebrovascular Events II (CHANCE-2) trial showed that ticagrelor– ASA was more effective than clopidogrel–ASA for secondary prevention after minor ischemic stroke or TIA among carriers of CYP2C19 loss-of-function alleles.4 However, whether the benefit of ticagrelor–ASA differs by insulin resistance status is unclear. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                114,
+                488,
+                343
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We aimed to investigate the effect of insulin resistance status on the efficacy and safety of ticagrelor–ASA versus clopidogrel– ASA among patients with minor ischemic stroke or TIA who carried CYP2C19 loss-of-function alleles. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                344,
+                488,
+                404
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Methods "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                418,
+                148,
+                434
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Study design and patients "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                450,
+                266,
+                464
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We conducted a post hoc analysis of the CHANCE-2 trial, which was an investigator-initiated, multicentre, randomized, doubleblind, placebo-controlled trial designed to assess the efficacy and safety of dual antiplatelet therapy with ticagrelor–ASA versus clopidogrel–ASA among patients with minor stroke or TIA who carried CYP2C19 loss-of-function mutations, identified by the rapid point-of-care genotyping system. We enrolled patients aged 40  years or older who had either an acute nondisabling stroke (National Institutes of Health Stroke Scale score ≤ 3) or a high-risk TIA (ABCD2 [age, blood pressure, clinical features, duration, diabetes] score "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\geq 4"
+                    },
+                    {
+                        "type": "text",
+                        "content": ") and who could start the trial within 24 hours after symptom onset. Patients who met the inclusion criteria were enrolled at 202  centres in China from Sept. 23, 2019, to Mar. 22, 2021. For the current analysis, we excluded patients with missing data on parameters for the calculation of insulin resistance. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                466,
+                488,
+                710
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Randomization and treatment "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                727,
+                297,
+                740
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Within 24  hours after symptom onset, we randomly assigned patients in a 1:1 ratio to either the ticagrelor or the clopidogrel treatment group in a double-blind active-controlled design. Patients were randomly assigned a number corresponding to a medication kit, and then the medication in the kit was administered to the patient. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                742,
+                488,
+                833
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Patients received either 90 days of ticagrelor "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { 1 8 0 ~ m g }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "loading dose on day 1, followed by "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 0 ~ \\mathsf { m g }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "twice daily on days 2 to 90, plus placebo clopidogrel) or clopidogrel "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 3 0 0 ~ \\mathsf { m g }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "loading dose on day  1, followed by "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 5 { \\mathrm { ~ m g } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "daily on days  2 to 90, plus placebo ticagrelor). All patients received 21  days of ASA (75 to 300  mg loading dose on day 1, followed by 75 mg daily for 21 d). "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                833,
+                488,
+                925
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Assessment of insulin resistance "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                68,
+                755,
+                81
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic– euglycemic clamp studies of 24  study participants chosen to represent the full spectrum of insulin resistance.16 We calculated eGDR using body mass index (BMI), presence of hypertension "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathbf { \\nabla } _ { 1 } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "yes, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "0 = { \\mathsf { n o } } _ { . } ^ { \\prime }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "), and glycated hemoglobin "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( \\mathsf { H b A } _ { \\mathrm { 1 c } } )"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", as collected on admission: "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                83,
+                931,
+                189
+            ]
+        },
+        {
+            "type": "equation_interline",
+            "content": {
+                "math_content": "\\mathrm {e G D R} = 1 9. 0 2 - (0. 2 2 \\times \\mathrm {B M I}) - (3. 2 6 \\times \\text {h y p e r t e n s i o n}) - (0. 6 1 \\times \\mathrm {H b A} _ {1 c})",
+                "math_type": "latex",
+                "image_source": {
+                    "path": "images/6efa9d6c3f33d85aee292f8c6ea0d88391695fe8b9d3a77336776c5d3fc8fb90.jpg"
+                }
+            },
+            "bbox": [
+                507,
+                206,
+                921,
+                220
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "A lower eGDR indicates greater insulin resistance. We used an eGDR cut-off value of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\boldsymbol { 8 } \\ : \\mathrm { m g / k g / m i n }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "to define high insulin resistance, as values below this cut-off have been associated with several adverse outcomes.17–19 "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                237,
+                931,
+                297
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Outcomes "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                312,
+                589,
+                326
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The primary efficacy outcome was new ischemic or hemorrhagic stroke within 90  days of intervention. The secondary efficacy outcomes included new stroke within 30 days, a vascular event (a composite of stroke, TIA, myocardial infarction, or vascular death) within 90 days, and ischemic stroke within 90 days. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                329,
+                931,
+                418
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The primary safety outcome was severe or moderate bleeding within 90  days, which we defined using the Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries (GUSTO) criteria.20 Secondary safety outcomes were any bleeding and death within 90 days of follow-up. All efficacy and safety outcomes were confirmed by an independent clinical event adjudication committee whose members were unaware of the trial group assignments. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                421,
+                931,
+                558
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Statistical analysis "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                574,
+                656,
+                588
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We presented descriptive data as medians with interquartile ranges (IQRs) for continuous variables and frequencies with percentages for categorical variables. We compared baseline characteristics between patients in the ticagrelor–ASA and clopidogrel–ASA in different insulin resistance categories using the Wilcoxon test for continuous variables and the "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\chi ^ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "test for categorical variables. We generated Kaplan–Meier survival plots of the primary efficacy outcome. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                588,
+                931,
+                711
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We assessed differences in the primary outcome and other survival outcomes during the 90-day follow-up period using a Cox proportional hazards regression model with study centre set as a random effect. We reported hazard ratios (HRs) with "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "confidence intervals (CIs). When patients had multiple vascular events of the same type, we used the time to the first event in the model. We censored patients who had no event during 90-day follow-up at termination of the trial or nonvascular death. We assessed the proportional hazard assumption by evaluating the Schoenfeld residuals, and observed no violations "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( p > 0 . 0 5 )"
+                    },
+                    {
+                        "type": "text",
+                        "content": ". We evaluated interactions of treatment assignment and insulin resistance category in the model. We also evaluated eGDR as a continuous variable on the effect of dual antiplatelet therapy with a Cox model. To visualize the "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                712,
+                931,
+                925
+            ]
+        },
+        {
+            "type": "page_aside_text",
+            "content": {
+                "page_aside_text_content": [
+                    {
+                        "type": "text",
+                        "content": "Research "
+                    }
+                ]
+            },
+            "bbox": [
+                965,
+                107,
+                982,
+                176
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                656,
+                975
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E37 "
+                    }
+                ]
+            },
+            "bbox": [
+                904,
+                962,
+                929,
+                974
+            ]
+        }
+    ],
+    [
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b.jpg"
+                },
+                "image_caption": [
+                    {
+                        "type": "text",
+                        "content": "Figure 1: Study flowchart. Note: ASA "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "="
+                    },
+                    {
+                        "type": "text",
+                        "content": "acetylsalicylic acid, eGDR "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "="
+                    },
+                    {
+                        "type": "text",
+                        "content": "estimated glucose disposal rate. See Related Content tab for accessible version. "
+                    }
+                ],
+                "image_footnote": []
+            },
+            "bbox": [
+                85,
+                65,
+                914,
+                409
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "association, we plotted the HR for the treatment effect across the range of eGDR values under the assumption of a linear relationship, as previously described.21,22 "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                467,
+                488,
+                513
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In the sensitivity analysis, we imputed missing "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "data with multiple imputation by chained equations, assuming data were missing at random. We applied Rubin’s rule to pool results over the 10  imputed data sets and recalculated eGDR values for the primary efficacy analysis. We also performed a competing risk model by considering nonstroke death as a competing event in the analysis of the primary outcome. Finally, we performed a subgroup analysis stratified by patients with and without diabetes. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                513,
+                488,
+                634
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We performed all statistical analyses with SAS statistical software, version 9.4. All tests were 2-sided, and we considered "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p"
+                    },
+                    {
+                        "type": "text",
+                        "content": "values less than 0.05 as statistically significant. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                634,
+                488,
+                681
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Ethics approval "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                696,
+                188,
+                711
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The study was approved by the ethics committee at Beijing Tiantan Hospital (no. KY2019-035-02) and all participating centres. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                711,
+                487,
+                742
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Results "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                756,
+                136,
+                770
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Baseline characteristics "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                787,
+                249,
+                802
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Of 6412 patients randomized, we included 4954 patients with data on "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "(Figure 1). Baseline characteristics between excluded and included patients were well balanced, except that included patients were more likely to be older and female, and to have diabetes, TIA as the qualifying event, and symptomatic intracranial artery stenosis. However, the rate of recurrent stroke within 90 days did not differ significantly between the 2 groups of patients (Appendix 1, Table S1). "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                804,
+                488,
+                925
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The median age for the included patients was 65.0 (IQR 57.1 to 71.7) years, and 1706 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\left( 3 4 . 4 \\% \\right)"
+                    },
+                    {
+                        "type": "text",
+                        "content": "were female. A total of 3122 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 6 3 . 0 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "patients were categorized into the high–insulin resistance group "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( \\mathsf { e G D R < 8 \\ m g / k g / m i n } )"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", and 1832 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 3 7 . 0 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "patients were in the low–insulin resistance group (eGDR "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\geq 8 \\mathrm { \\ m g / k g / m i n } \\}"
+                    },
+                    {
+                        "type": "text",
+                        "content": ". Baseline characteristics were not significantly different between the ticagrelor–ASA and clopidogrel–ASA groups within insulin resistance categories (Table 1). "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                467,
+                933,
+                590
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Efficacy "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                604,
+                572,
+                619
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Overall, ticagrelor–ASA was associated with a "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "2 0 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "reduced risk of recurrent stroke among included patients, compared with clopidogrel–ASA (HR  0.80, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "CI  0.65 to 0.99; Appendix  1, Table  S2). Compared with clopidogrel–ASA, ticagrelor–ASA significantly reduced the risk of recurrent stroke within 90  days in the low–insulin resistance group (71 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "[ 7 . 8 \\% ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "v. 36 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\left[ 3 . 9 \\% \\right]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "; HR  0.52, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "CI  0.34 to 0.79), while there was no apparent difference in the high–insulin resistance group (120 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "[ 7 . 7 \\% ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "v. 120 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "[ 7 . 7 \\% ]"
+                    },
+                    {
+                        "type": "text",
+                        "content": "]; HR  0.96, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "CI 0.74 to 1.24; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p = 0 . 0 1"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for interaction) (Table 2, Figure 2, and Appendix 1, Figure S2). "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                620,
+                931,
+                772
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Similarly, after adjustment for baseline characteristics, ticagrelor–ASA reduced the risk of recurrent stroke compared with clopidogrel–ASA in the low–insulin resistance group (HR 0.67, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "CI 0.46 to 0.97), but not in the high–insulin resistance group (HR 0.86, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "CI 0.67 to 1.11) (Appendix 1, Table S3). When considered as a continuous variable (Figure 3A), eGDR significantly modulated the effect of ticagrelor–ASA on the primary outcome when the relationship was evaluated assuming linearity. Each 1-unit increase in eGDR was associated with an "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "8 . 3 0 \\%"
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "CI "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "8 . 3 0 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "to "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "8 . 4 0 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": ") decrease in the HR of 90-day "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                773,
+                933,
+                925
+            ]
+        },
+        {
+            "type": "page_aside_text",
+            "content": {
+                "page_aside_text_content": [
+                    {
+                        "type": "text",
+                        "content": "Research "
+                    }
+                ]
+            },
+            "bbox": [
+                8,
+                109,
+                30,
+                177
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E38 "
+                    }
+                ]
+            },
+            "bbox": [
+                66,
+                962,
+                90,
+                974
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                656,
+                975
+            ]
+        }
+    ],
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/edd4e1d5fa0644389ab7ab52b9a624c2737d7e4b3c3310221d347ec7ddd21303.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 1: Baseline characteristics according to insulin resistance status and treatment group "
+                    }
+                ],
+                "table_footnote": [
+                    {
+                        "type": "text",
+                        "content": "Note: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "A B C D ^ { 2 } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "age, blood pressure, clinical features, duration of symptoms, diabetes; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { A S A } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "acetylsalicylic acid; BMI "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "="
+                    },
+                    {
+                        "type": "text",
+                        "content": "body mass index; eGDR "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "="
+                    },
+                    {
+                        "type": "text",
+                        "content": "estimated glucose disposal rate; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { E C A S = }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "extracranial artery stenosis; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { H b A } } _ { 1 \\mathrm { c } } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "glycated hemoglobin; ICAS "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "="
+                    },
+                    {
+                        "type": "text",
+                        "content": "intracranial artery stenosis; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { I Q R } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "interquartile range; NIHSS "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ } , = { }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "National Institutes of Health Stroke Scale; TIA = transient ischemic attack. "
+                    },
+                    {
+                        "type": "text",
+                        "content": "*NIHSS scores range from 0 to 42, with higher scores indicating more severe stroke. "
+                    },
+                    {
+                        "type": "text",
+                        "content": "†The "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { A B C D } ^ { 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "score assesses the risk of stroke on the basis of age, blood pressure, clinical features, duration of TIA, and presence or absence of diabetes, with scores ranging from 0 to 7 and higher scores indicating greater risk. "
+                    },
+                    {
+                        "type": "text",
+                        "content": "‡Medication within 1 month before symptom onset. "
+                    }
+                ],
+                "html": "<table><tr><td rowspan=\"2\">Characteristic</td><td colspan=\"2\">High insulin resistance (eGDR &lt; 8 mg/kg/min)</td><td colspan=\"2\">Low insulin resistance (eGDR ≥ 8 mg/kg/min)</td></tr><tr><td>No. (%) of patients on ticagrelor-ASA n = 1568</td><td>No. (%) of patients on clopidogrel-ASA n = 1554</td><td>No. (%) of patients on ticagrelor-ASA n = 925</td><td>No. (%) of patients on clopidogrel-ASA n = 907</td></tr><tr><td>Age, yr, median (IQR)</td><td>65.4 (57.3–71.7)</td><td>65.1 (57.1–71.4)</td><td>64.4 (56.9–72.4)</td><td>64.4 (56.7–71.8)</td></tr><tr><td>Sex, female</td><td>584 (37.2)</td><td>585 (37.6)</td><td>279 (30.2)</td><td>258 (28.4)</td></tr><tr><td>Ethnicity, Han</td><td>1538 (98.1)</td><td>1525 (98.1)</td><td>906 (97.9)</td><td>883 (97.4)</td></tr><tr><td>Blood pressure, mm Hg, median (IQR)</td><td></td><td></td><td></td><td></td></tr><tr><td>Systolic</td><td>150 (140–165)</td><td>150 (138–164)</td><td>141 (130–157)</td><td>143 (130–158)</td></tr><tr><td>Diastolic</td><td>89 (80–96)</td><td>87.5 (80–96)</td><td>83.5 (78–91.5)</td><td>84.5 (78–92.5)</td></tr><tr><td>BMI</td><td>25.1 (23.4–27.2)</td><td>24.8 (23.1–27.2)</td><td>23.5 (21.5–25.5)</td><td>23.7 (21.5–25.4)</td></tr><tr><td>HbA1c, %</td><td>6.1 (5.6–7.7)</td><td>6.1 (5.6–7.5)</td><td>5.7 (5.4–6.3)</td><td>5.7 (5.4–6.3)</td></tr><tr><td>Medical history</td><td></td><td></td><td></td><td></td></tr><tr><td>Hypertension</td><td>1478 (94.3)</td><td>1463 (94.1)</td><td>60 (6.5)</td><td>61 (6.7)</td></tr><tr><td>Diabetes mellitus</td><td>529 (33.7)</td><td>478 (30.8)</td><td>141 (15.2)</td><td>133 (14.7)</td></tr><tr><td>Dyslipidemia</td><td>196 (12.5)</td><td>180 (11.6)</td><td>47 (5.1)</td><td>52 (5.7)</td></tr><tr><td>Previous ischemic stroke</td><td>390 (24.9)</td><td>392 (25.2)</td><td>131 (14.2)</td><td>145 (16.0)</td></tr><tr><td>Previous TIA</td><td>23 (1.5)</td><td>19 (1.2)</td><td>10 (1.1)</td><td>12 (1.3)</td></tr><tr><td>Myocardial infarction</td><td>30 (1.9)</td><td>23 (1.5)</td><td>11 (1.2)</td><td>8 (0.9)</td></tr><tr><td>Current smoker</td><td>416 (26.5)</td><td>437 (28.1)</td><td>354 (38.3)</td><td>326 (35.9)</td></tr><tr><td>CYP2C19 loss-of-function allele carrier type</td><td></td><td></td><td></td><td></td></tr><tr><td>Intermediate metabolizers</td><td>1207 (77.0)</td><td>1204 (77.5)</td><td>716 (77.4)</td><td>713 (78.6)</td></tr><tr><td>Poor metabolizers</td><td>361 (23.0)</td><td>350 (22.5)</td><td>209 (22.6)</td><td>194 (21.4)</td></tr><tr><td>Median time from symptom onset to randomization, h</td><td></td><td></td><td></td><td></td></tr><tr><td>&lt; 12</td><td>635 (40.5)</td><td>642 (41.3)</td><td>385 (41.6)</td><td>358 (39.5)</td></tr><tr><td>≥ 12</td><td>933 (59.5)</td><td>912 (58.7)</td><td>540 (58.4)</td><td>549 (60.5)</td></tr><tr><td>Qualifying event</td><td></td><td></td><td></td><td></td></tr><tr><td>Ischemic stroke</td><td>1241 (79.1)</td><td>1231 (79.2)</td><td>751 (81.2)</td><td>734 (80.9)</td></tr><tr><td>TIA</td><td>327 (20.9)</td><td>323 (20.8)</td><td>174 (18.8)</td><td>173 (19.1)</td></tr><tr><td>NIHSS score in patients with qualifying ischemic stroke, median (IQR)*</td><td>2 (1–3)</td><td>2 (1–3)</td><td>2 (1–3)</td><td>2 (1–3)</td></tr><tr><td>ABCD2score in patients with qualifying TIA, median (IQR)†</td><td>5 (4–5)</td><td>4 (4–5)</td><td>4 (4–5)</td><td>4 (4–5)</td></tr><tr><td>Previous antiplatelet therapy‡</td><td>230 (14.7)</td><td>222 (14.3)</td><td>67 (7.2)</td><td>65 (7.2)</td></tr><tr><td>Previous lipid-lowering therapy‡</td><td>161 (10.3)</td><td>151 (9.7)</td><td>33 (3.6)</td><td>44 (4.9)</td></tr><tr><td>Symptomatic ICAS</td><td>674 (46.0)</td><td>647 (44.9)</td><td>293 (33.8)</td><td>282 (33.2)</td></tr><tr><td>Symptomatic ECAS</td><td>134 (9.1)</td><td>129 (9.0)</td><td>85 (9.8)</td><td>67 (7.9)</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                70,
+                90,
+                929,
+                765
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "stroke with ticagrelor–ASA, compared with clopidogrel–ASA "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( p"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for interaction "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "= 0 . 0 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "; Figure  3B). Secondary outcomes yielded similar trends as those observed for the primary outcome (Table 2). "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                865,
+                488,
+                925
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Safety "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                865,
+                562,
+                879
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The primary safety outcome of severe or moderate bleeding occurred with similar frequency in the ticagrelor–ASA and clopidogrel–ASA groups, independent of eGDR levels "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 0 . 3 \\% \\lor"
+                    },
+                    {
+                        "type": "text",
+                        "content": ". "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                881,
+                931,
+                925
+            ]
+        },
+        {
+            "type": "page_aside_text",
+            "content": {
+                "page_aside_text_content": [
+                    {
+                        "type": "text",
+                        "content": "Research "
+                    }
+                ]
+            },
+            "bbox": [
+                965,
+                107,
+                982,
+                176
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                656,
+                975
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E39 "
+                    }
+                ]
+            },
+            "bbox": [
+                904,
+                962,
+                929,
+                974
+            ]
+        }
+    ],
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/428c120c664747756897db53e3bafc781e30442a58226e0d2618fab748a29d3c.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 2: Efficacy and safety outcomes of patients with different antiplatelet therapies stratified by insulin resistance status measured by estimated glucose disposal rate "
+                    }
+                ],
+                "table_footnote": [
+                    {
+                        "type": "text",
+                        "content": "Note: ASA = acetylsalicylic acid, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { C l } } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "confidence interval, eGDR "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "="
+                    },
+                    {
+                        "type": "text",
+                        "content": "estimated glucose disposal rate, HR = hazard ratio, TIA = transient ischemic attack. "
+                    },
+                    {
+                        "type": "text",
+                        "content": "*Event rates for ordinal stroke or TIA are raw estimates (proportions), whereas event rates for other outcomes are Kaplan–Meier estimates of the percentage of patients with events at 90 or 30 days. "
+                    },
+                    {
+                        "type": "text",
+                        "content": "†Composite vascular events include ischemic stroke, hemorrhagic stroke, TIA, myocardial infarction, and vascular death. "
+                    },
+                    {
+                        "type": "text",
+                        "content": "‡Severe or moderate bleeding and mild bleeding were defined according to Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries criteria. "
+                    }
+                ],
+                "html": "<table><tr><td rowspan=\"2\">Outcome</td><td colspan=\"3\">High insulin resistance (eGDR &lt; 8 mg/kg/min) n = 3122</td><td colspan=\"3\">Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832</td><td rowspan=\"2\">pinteration</td></tr><tr><td>No. (%) of patients on ticagrelor-ASA with event* n = 1568</td><td>No. (%) of patients on clopidogrel-ASA with event* n = 1554</td><td>HR (95% CI)</td><td>No. (%) of patients on ticagrelor-ASA with event* n = 925</td><td>No. (%) of patients on clopidogrel-ASA with event* n = 907</td><td>HR (95% CI)</td></tr><tr><td colspan=\"8\">Primary outcome</td></tr><tr><td>Stroke</td><td>120 (7.7)</td><td>120 (7.7)</td><td>0.96 (0.74–1.24)</td><td>36 (3.9)</td><td>71 (7.8)</td><td>0.52 (0.34–0.79)</td><td>0.01</td></tr><tr><td colspan=\"8\">Secondary outcome</td></tr><tr><td>Stroke within 30 d</td><td>94 (6.0)</td><td>94 (6.0)</td><td>0.97 (0.73–1.30)</td><td>31 (3.4)</td><td>65 (7.2)</td><td>0.49 (0.31–0.76)</td><td>0.01</td></tr><tr><td>Composite vascular events†</td><td>138 (8.8)</td><td>149 (9.6)</td><td>0.90 (0.71–1.14)</td><td>51 (5.5)</td><td>83 (9.2)</td><td>0.62 (0.43–0.89)</td><td>0.08</td></tr><tr><td>Ischemic stroke</td><td>119 (7.6)</td><td>117 (7.5)</td><td>0.97 (0.75–1.26)</td><td>35 (3.8)</td><td>69 (7.6)</td><td>0.52 (0.34–0.79)</td><td>0.01</td></tr><tr><td colspan=\"8\">Primary safety outcome</td></tr><tr><td>Severe or moderate bleeding‡</td><td>5 (0.3)</td><td>6 (0.4)</td><td>0.88 (0.27–2.87)</td><td>2 (0.2)</td><td>3 (0.3)</td><td>0.69 (0.11–4.27)</td><td>0.8</td></tr><tr><td colspan=\"8\">Secondary safety outcome</td></tr><tr><td>Any bleeding</td><td>94 (6.0)</td><td>47 (3.0)</td><td>1.98 (1.38–2.85)</td><td>45 (4.9)</td><td>18 (2.0)</td><td>2.61 (1.45–4.68)</td><td>0.5</td></tr><tr><td>Death</td><td>6 (0.4)</td><td>7 (0.5)</td><td>0.90 (0.30–2.69)</td><td>2 (0.2)</td><td>4 (0.4)</td><td>0.57 (0.10–3.30)</td><td>0.6</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                68,
+                107,
+                929,
+                458
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/d8842cbe327f625f337f5ae36272e4a26066e571072adabcd5c26fd269f15d4e.jpg"
+                },
+                "image_caption": [
+                    {
+                        "type": "text",
+                        "content": "A High insulin resistance (eGDR < 8 mg/kg/min) "
+                    }
+                ],
+                "image_footnote": [
+                    {
+                        "type": "text",
+                        "content": "No. at risk "
+                    },
+                    {
+                        "type": "text",
+                        "content": "1: 1554 "
+                    },
+                    {
+                        "type": "text",
+                        "content": "2: 1568 "
+                    }
+                ]
+            },
+            "bbox": [
+                85,
+                590,
+                485,
+                770
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1456 "
+                    }
+                ]
+            },
+            "bbox": [
+                239,
+                784,
+                266,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1471 "
+                    }
+                ]
+            },
+            "bbox": [
+                239,
+                796,
+                266,
+                805
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1442 "
+                    }
+                ]
+            },
+            "bbox": [
+                345,
+                784,
+                372,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1462 "
+                    }
+                ]
+            },
+            "bbox": [
+                345,
+                796,
+                372,
+                805
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1217 "
+                    }
+                ]
+            },
+            "bbox": [
+                449,
+                784,
+                476,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1233 "
+                    }
+                ]
+            },
+            "bbox": [
+                449,
+                796,
+                476,
+                805
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "B Low insulin resistance (eGDR ≥ 8 mg/kg/min) "
+                    }
+                ]
+            },
+            "bbox": [
+                517,
+                565,
+                829,
+                581
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/33cedb047674c7c080d1c331c4b7425cb9ebbe915e0679ca3c9c78f8c8a1c136.jpg"
+                },
+                "image_caption": [
+                    {
+                        "type": "text",
+                        "content": "Figure 2: Cumulative incidence of stroke according to insulin resistance status as measured by estimated glucose disposal rate (eGDR) and dual antiplatelet treatment group. Note: ASA "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ } . = { }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "acetylsalicylic acid, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { C l } } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "confidence interval, HR = hazard ratio. "
+                    }
+                ],
+                "image_footnote": [
+                    {
+                        "type": "text",
+                        "content": "No. at risk "
+                    },
+                    {
+                        "type": "text",
+                        "content": "907 1: "
+                    },
+                    {
+                        "type": "text",
+                        "content": "925 2: "
+                    }
+                ]
+            },
+            "bbox": [
+                516,
+                591,
+                914,
+                770
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "841 841 "
+                    }
+                ]
+            },
+            "bbox": [
+                670,
+                784,
+                690,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                670,
+                784,
+                690,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "836 836 836 836 836 836 836 836 836 836 "
+                    }
+                ]
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "712 712 712 712 712 712 "
+                    }
+                ]
+            },
+            "bbox": [
+                880,
+                784,
+                902,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                880,
+                784,
+                902,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                880,
+                784,
+                902,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                880,
+                784,
+                902,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                880,
+                784,
+                902,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                779,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                880,
+                784,
+                902,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": []
+            },
+            "bbox": [
+                776,
+                784,
+                796,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "equation_inline",
+                        "content": "0 . 4 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in the high–insulin resistance group; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "0 . 2 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "v. "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "0 . 3 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in the low–insulin resistance group; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for interaction "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "= 0 . 7 6"
+                    },
+                    {
+                        "type": "text",
+                        "content": "). Similarly, insulin resistance status did not alter the risk of other safety outcomes (Table 2). "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                865,
+                488,
+                925
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Sensitivity and subgroup analysis "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                865,
+                765,
+                879
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Sensitivity analysis with recalculated eGDR values after multiple imputation of missing "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "data and the competing risk analysis yielded similar results as the primary analysis, showing that "
+                    }
+                ]
+            },
+            "bbox": [
+                507,
+                881,
+                931,
+                925
+            ]
+        },
+        {
+            "type": "page_aside_text",
+            "content": {
+                "page_aside_text_content": [
+                    {
+                        "type": "text",
+                        "content": "Research "
+                    }
+                ]
+            },
+            "bbox": [
+                8,
+                109,
+                30,
+                177
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E40 "
+                    }
+                ]
+            },
+            "bbox": [
+                66,
+                962,
+                92,
+                973
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                656,
+                975
+            ]
+        }
+    ],
+    [
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/9b43131bf34cf1f79f01954903e58c5aadb46ca9cf5a2d5e4e3070a17875db47.jpg"
+                },
+                "image_caption": [
+                    {
+                        "type": "text",
+                        "content": "A "
+                    }
+                ],
+                "image_footnote": []
+            },
+            "bbox": [
+                100,
+                94,
+                488,
+                351
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/e368cb2af8c62b411c8e3114b2ac9466cfefc7f554c96ac793e8df65730affbd.jpg"
+                },
+                "image_caption": [
+                    {
+                        "type": "text",
+                        "content": "B "
+                    },
+                    {
+                        "type": "text",
+                        "content": "Figure 3: (A) Distribution of estimated glucose disposal rate (eGDR). (B) Effects of ticagrelor–acetylsalicylic acid (ASA) versus clopidogrel–ASA on the primary efficacy outcome by eGDR as a continuous variable, showing the linear association between eGDR and the hazard ratio (HR) for recurrent stroke. The significant interaction test indicated that the slope is significantly different from 0. Note: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { C l } } ="
+                    },
+                    {
+                        "type": "text",
+                        "content": "confidence interval. "
+                    }
+                ],
+                "image_footnote": []
+            },
+            "bbox": [
+                512,
+                94,
+                905,
+                351
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "ticagrelor–ASA significantly reduced the risk of recurrent stroke within 90 days in the low–insulin resistance group only "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( p"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for interaction "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "= 0 . 0 0 3"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and 0.04, respectively; Appendix 1, Tables S4 and S5). Subgroup analysis showed that the benefit of ticagrelor–ASA versus clopidogrel–ASA in reducing recurrent stroke within 90 days was consistent in the low–insulin resistance group among patients with and without diabetes (Appendix 1, Tables S6 to S8 and Figure S3). "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                420,
+                488,
+                528
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Interpretation "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                64,
+                541,
+                200,
+                558
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We found that, among CYP2C19 loss-of-function carriers with minor stroke or TIA, the benefit of ticagrelor–ASA versus clopidogrel–ASA differed by insulin resistance status. Specifically, ticagrelor–ASA significantly reduced the risk of recurrent stroke within 90  days without an increase in bleeding events among patients with low insulin resistance. The findings generated the hypothesis that insulin resistance may need to be considered in the selection of dual antiplatelet therapy in clinical practice, but further proof is required. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                573,
+                488,
+                711
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The measurement of insulin resistance requires sophisticated methodologies that are not available for use in daily clinical practice. The gold-standard test for the evaluation of insulin resistance, the hyperinsulinemic–euglycemic clamp, is an invasive and slow procedure.23 Insulin concentration is not routinely measured in clinical practice, leading to use of an insulin-based surrogate, such as the homeostasis model assessment of insulin resistance, which is also inappropriate for study on a large scale. Therefore, we used eGDR, which we calculated using routine clinical measures, as the surrogate of insulin resistance. Previous studies have validated eGDR as a measure of insulin sensitivity, and it has shown good correlation with GDR values from hyperinsulinemic–euglycemic clamp measures of insulin resistance.16,24 This simple marker of insulin resistance could enhance the reproducibility of our findings. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                712,
+                488,
+                925
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Previous eGDR studies have involved type 1 diabetes; our findings extend the role of eGDR in a different clinical context. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                420,
+                931,
+                450
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Increased platelet reactivity has been widely described in patients with glucose metabolism disorders. For instance, the Effect of Empagliflozin on Platelet Function Profiles in Diabetic Patients (EFFECT) pilot study showed that empagliflozin significantly attenuated platelet reactivity among patients with stable coronary artery disease and diabetes on dual antiplatelet therapy.25 Data from the Platelet Function and Genotype-Related Long-Term Prognosis in Drug Eluting Stent-Treated Patients (PTRG-DES) consortium showed that the platelet reactivity was related to insulin treatment among patients treated with clopidogrel after percutaneous cutaneous intervention.26 Additionally, the Insulin Resistance Intervention after Stroke (IRIS) trial found that, among patients without diabetes who had insulin resistance along with a recent history of ischemic stroke or TIA, the risk of stroke or myocardial infarction was lower among patients who received pioglitazone than among those who received placebo.27 "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                450,
+                933,
+                696
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Insulin resistance escalates platelet reactivity via several mechanisms. Human platelets are targets of insulin, which interacts with its own receptor on the surface of the platelet, leading to loss of G protein activity.12 Insulin resistance increases platelet reactivity through direct effects and by promoting glycation of platelet proteins on the platelet surface.28 A study suggested that insulin resistance was apparent in pathways independent of insulin receptor substrate.29 Consistently, platelets from people with insulin resistance showed diminished sensitivity to nitric oxide and prostacyclin, which are produced by the intact endothelium and slow platelet activation by increasing intraplatelet concentrations of cyclic nucleotides, cyclic guanosine monophosphate, and cyclic adenosine monophosphate.30 This attenuation of tonic antagonism of platelet activation by insulin resistance thereby increases platelet reactivity. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                697,
+                933,
+                925
+            ]
+        },
+        {
+            "type": "page_aside_text",
+            "content": {
+                "page_aside_text_content": [
+                    {
+                        "type": "text",
+                        "content": "Research "
+                    }
+                ]
+            },
+            "bbox": [
+                965,
+                107,
+                984,
+                176
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                659,
+                975
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E41 "
+                    }
+                ]
+            },
+            "bbox": [
+                904,
+                962,
+                929,
+                974
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Given the effects of insulin resistance on platelet reactivity, the response to antiplatelet therapy may differ by insulin resistance status. This hypothesis is increasingly supported by ex vivo and clinical trial data indicating failed antiplatelet responses to clopidogrel in association with insulin resistance. Clopidogrel nonresponsiveness was shown to be more prevalent among patients with diabetes than among those without diabetes, and was highest among patients requiring insulin therapy.31–33 One clinical study showed that insulin resistance was an independent predictor for development of antiplatelet drug resistance among patients with ischemic stroke or TIA treated with ASA, clopidogrel, or clopidogrel–ASA.11 Another study showed that insulin resistance was associated with low response to clopidogrel therapy among patients after stroke.34 "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                68,
+                490,
+                282
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Ticagrelor has been shown to inhibit platelet aggregation effectively among patients nonresponsive to clopidogrel, especially CYP2C19 loss-of-function carriers. We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor–ASA and clopidogrel–ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor–ASA. The findings indicated that the effect of insulin resistance may be stronger than the relative effectiveness of ticagrelor over clopidogrel among CYP2C19 carriers and that the advantage of ticagrelor may be lost when insulin resistance is high. However, given that we conducted a post hoc analysis, our findings needed to be further validated. Our findings suggested that insulin resistance, as easily measured with available clinical data, may be a potential biomarker to help identify patients who would benefit most from different antiplatelet therapy. "
+                    }
+                ]
+            },
+            "bbox": [
+                66,
+                284,
+                490,
+                527
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "A potential mechanism underlying our findings may be a synergistic relationship between the thrombotic effects of insulin resistance and the antithrombotic effects of dual antiplatelet treatments. Insulin resistance leads to chronic inflammation and endothelium dysfunction, facilitating the formation of foam cells in the initiation of atherosclerosis and promoting the vulnerable plaque, which is associated with increased arterial stiffness and the occurrence of recurrent stroke.35–37 Furthermore, insulin resistance affects platelet adhesion, activation, and aggregation, which are associated with artery stenosis or occlusion and are involved in stroke recurrence.38,39 The reduced response to clopidogrel induced by insulin resistance could be explained by a few mechanisms. First, insulin reduces platelet aggregation by inhibition of the "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { P 2 } \\mathsf { Y } _ { 1 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "pathway, so patients with insulin resistance tend to have upregulation of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { P } 2 \\mathsf { Y } _ { 1 2 }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "with subsequent high platelet reactivity. Insulin resistance upregulates "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { P } 2 \\mathsf { Y } _ { 1 2 } ,"
+                    },
+                    {
+                        "type": "text",
+                        "content": ", thereby causing resistance to the inhibitory effect of clopidogrel. Other mechanisms linked to clopidogrel nonresponsiveness in patients with insulin resistance include increased exposure to adenosine diphosphate, increased cytosolic levels of calcium, and increased platelet turnover, which are associated with clopidogrel resistance.40,41 "
+                    }
+                ]
+            },
+            "bbox": [
+                66,
+                528,
+                488,
+                849
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Therefore, high levels of platelet inhibition may not be sufficient for adequate protection against ischemic events among patients with insulin resistance, and the benefit of ticagrelor over clopidogrel may not be evident in these patients. The precise mechanisms underlying our results need further investigation. "
+                    }
+                ]
+            },
+            "bbox": [
+                63,
+                850,
+                488,
+                925
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Limitations "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                68,
+                601,
+                81
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "We were unable to use the homeostasis model assessment of insulin resistance or clamp test for hyperinsulinemia to measure insulin resistance. However, the eGDR has been reported to be highly correlated with the homeostasis model assessment and was a good surrogate measure of insulin resistance. We excluded about "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "2 0 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "of patients with missing data for the calculation of eGDR; however, most baseline characteristics and the primary efficacy outcome did not differ significantly between those excluded and included in the study. This was a post hoc analysis; therefore, our findings should be considered hypothesis generating and should be confirmed by other studies. Finally, the exclusion of patients with missing data may have led to potential selection bias; thus, the results needed to be further validated. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                83,
+                933,
+                282
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Conclusion "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                296,
+                613,
+                311
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor–ASA compared with clopidogrel–ASA therapy. Insulin resistance, as calculated using several convenient parameters, may be used to guide individualized antiplatelet therapy in clinical practice. Further research is needed to confirm this hypothesis. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                329,
+                933,
+                467
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "References "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                509,
+                482,
+                596,
+                494
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "1. Wang Y, Wang Y, Zhao X, et al.; CHANCE Investigators. Clopidogrel with aspirin in acute minor stroke or transient ischemic attack. N Engl J Med 2013;369:11-9. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "2. Johnston SC, Easton JD, Farrant M, et al.; Clinical Research Collaboration, Neurological Emergencies Treatment Trials Network, and the POINT Investigators. Clopidogrel and aspirin in acute ischemic stroke and high-risk TIA. N Engl J Med 2018;379:215-25. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "3. Kaushik A, Deora S, Choudhary R. Ticagrelor and aspirin or aspirin alone in acute ischemic stroke or TIA. N Engl J Med 2020;383:1692-3. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "4. Wang Y, Meng X, Wang A, et al.; CHANCE-2 Investigators. Ticagrelor versus clopidogrel in CYP2C19 loss-of-function carriers with stroke or TIA. N Engl J Med 2021;385:2520-30. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "5. Shahjouei S, Sadighi A, Chaudhary D, et al. A 5-decade analysis of incidence trends of ischemic stroke after transient ischemic attack: a systematic review and meta-analysis. JAMA Neurol 2021;78:77-87. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "6. Pan Y, Elm JJ, Li H, et al. Outcomes associated with clopidogrel-aspirin use in minor stroke or transient ischemic attack: a pooled analysis of Clopidogrel in High-Risk Patients With Acute Non-Disabling Cerebrovascular Events (CHANCE) and Platelet-Oriented Inhibition in New TIA and Minor Ischemic Stroke (POINT) trials. JAMA Neurol 2019;76:1466-73. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "7. Westerbacka J, Yki-Järvinen H, Turpeinen A, et al. Inhibition of plateletcollagen interaction: an in vivo action of insulin abolished by insulin resistance in obesity. Arterioscler Thromb Vasc Biol 2002;22:167-72. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "8. Ferreira IA, Eybrechts KL, Mocking AIM, et al. IRS-1 mediates inhibition of Ca2+ mobilization by insulin via the inhibitory G-protein Gi. J Biol Chem 2004; 279:3254-64. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "9. Schneider DJ. Factors contributing to increased platelet reactivity in people with diabetes. Diabetes Care 2009;32:525-7. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "10. Deng XL, Liu Z, Wang C, et al. Insulin resistance in ischemic stroke. Metab Brain Dis 2017;32:1323-34. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "11. Jia W, Jia Q, Zhang Y, et al. Association between insulin resistance and aspirin or clopidogrel resistance in Chinese patients with recent ischemic stroke/TIA. Neurol Res 2021;43:406-11. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "12. Angiolillo DJ. Antiplatelet therapy in diabetes: efficacy and limitations of current treatment strategies and future directions. Diabetes Care 2009;32:531-40. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "13. Suryadevara S, Ueno M, Tello-Montoliu A, et al. Effects of pioglitazone on platelet P2Y12-mediated signalling in clopidogrel-treated patients with type 2 diabetes mellitus. Thromb Haemost 2012;108:930-6. "
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                509,
+                500,
+                933,
+                925
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Research\r\n "
+                    }
+                ]
+            },
+            "bbox": [
+                0,
+                0,
+                46,
+                187
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E42 "
+                    }
+                ]
+            },
+            "bbox": [
+                66,
+                962,
+                90,
+                973
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                656,
+                975
+            ]
+        }
+    ],
+    [
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "14. Patti G, Cavallari I, Andreotti F, et al.; Working Group on Thrombosis of the Italian Society of Cardiology. Prevention of atherothrombotic events in patients with diabetes mellitus: from antithrombotic therapies to new-generation glucose-lowering drugs. Nat Rev Cardiol 2019;16:113-30. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "15. Alexopoulos D, Vogiatzi C, Stavrou K, et al. Diabetes mellitus and platelet reactivity in patients under prasugrel or ticagrelor treatment: an observational study. Cardiovasc Diabetol 2015;14:68. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "16. Williams KV, Erbey JR, Becker D, et al. Can clinical factors estimate insulin resistance in type 1 diabetes? Diabetes 2000;49:626-32. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "17. Kietsiriroje N, Pearson S, Campbell M, et al. Double diabetes: A distinct highrisk group? Diabetes Obes Metab 2019;21:2609-18. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "18. Nyström T, Holzmann MJ, Eliasson B, et al. Estimated glucose disposal rate predicts mortality in adults with type 1 diabetes. Diabetes Obes Metab 2018;20:556-63. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "19. Epstein EJ, Osman JL, Cohen HW, et al. Use of the estimated glucose disposal rate as a measure of insulin resistance in an urban multiethnic population with type 1 diabetes. Diabetes Care 2013;36:2280-5. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "20. GUSTO investigators. An international randomized trial comparing four thrombolytic strategies for acute myocardial infarction. N Engl J Med 1993;329:673-82. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "21. Zhang J, Wang A, Tian X, et al. Impact of body mass index on efficacy and safety of ticagrelor versus clopidogrel in patients with minor stroke or transient ischemic attack. CMAJ 2023;195:E897-904. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "22. Wang A, Tian X, Xie X, et al. Effects of remnant cholesterol on the efficacy of genotype-guided dual antiplatelet in CYP2C19 loss-of -function carriers with minor stroke or transient ischaemic attack: a post-hoc analysis of the CHANCE-2 trial. EClinicalMedicine 2023;67:102357. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "23. Kang ES, Yun YS, Park SW, et al. Limitation of the validity of the homeostasis model assessment as an index of insulin resistance in Korea. Metabolism 2005;54:206-11. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "24. Chillarón JJ, Goday A, Flores-Le-Roux JA, et al. Estimated glucose disposal rate in assessment of the metabolic syndrome and microvascular complications in patients with type 1 diabetes. J Clin Endocrinol Metab 2009;94:3530-4. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "25. Seecheran N, Ramdeen A, Debideen N, et al. The effect of empagliflozin on platelet function profiles in patients with stable coronary artery disease in Trinidad: the EFFECT pilot study. Cardiol Ther 2021;10:189-99. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "26. Jeon K-H, Jeong Y-H, Chae I-H, et al.; PTRG-DES Consortium Investigators. Implication of diabetic status on platelet reactivity and clinical outcomes after drug-eluting stent implantation: results from the PTRG-DES consortium. Cardiovasc Diabetol 2023;22:245. "
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                66,
+                68,
+                488,
+                517
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "27. Kernan WN, Viscoli CM, Furie KL, et al.; IRIS Trial Investigators. Pioglitazone after ischemic stroke or transient ischemic attack. N Engl J Med 2016;374:1321-31. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "28. Kaur R, Kaur M, Singh J. Endothelial dysfunction and platelet hyperactivity in type 2 diabetes mellitus: molecular insights and therapeutic strategies. Cardiovasc Diabetol 2018;17:121. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "29. Hoehn KL, Hohnen-Behrens C, Cederberg A, et al. IRS1-independent defects define major nodes of insulin resistance. Cell Metab 2008;7:421-33. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "30. Betteridge DJ, El Tahir KE, Reckless JP, et al. Platelets from diabetic subjects show diminished sensitivity to prostacyclin. Eur J Clin Invest 1982;12:395-8. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "31. Angiolillo DJ, Bernardo E, Ramírez C, et al. Insulin therapy is associated with platelet dysfunction in patients with type 2 diabetes mellitus on dual oral antiplatelet treatment. J Am Coll Cardiol 2006;48:298-304. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "32. Angiolillo DJ, Fernandez-Ortiz A, Bernardo E, et al. Platelet function profiles in patients with type 2 diabetes and coronary artery disease on combined aspirin and clopidogrel treatment. Diabetes 2005;54:2430-5. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "33. Geisler T, Anders N, Paterok M, et al. Platelet response to clopidogrel is attenuated in diabetic patients undergoing coronary stent implantation. Diabetes Care 2007;30:372-4. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "34. Lundström A, Laska AC, Von Arbin M, et al. Glucose intolerance and insulin resistance as predictors of low platelet response to clopidogrel in patients with minor ischemic stroke or TIA. Platelets 2014;25:102-10. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "35. Bloomgarden ZT. Inflammation and insulin resistance. Diabetes Care 2003;26:1619-23. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "36. Lteif AA, Han K, Mather KJ. Obesity, insulin resistance, and the metabolic syndrome: determinants of endothelial dysfunction in whites and blacks. Circulation 2005;112:32-8. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "37. Oh J, Riek AE, Darwech I, et al. Deletion of macrophage vitamin D receptor promotes insulin resistance and monocyte cholesterol transport to accelerate atherosclerosis in mice. Cell Rep 2015;10:1872-86. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "38. Moore SF, Williams CM, Brown E, et al. Loss of the insulin receptor in murine megakaryocytes/platelets causes thrombocytosis and alterations in IGF signalling. Cardiovasc Res 2015;107:9-19. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "39. Randriamboavonjy V, Fleming I. Insulin, insulin resistance, and platelet signaling in diabetes. Diabetes Care 2009;32:528-30. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "40. Angiolillo DJ, Fernandez-Ortiz A, Bernardo E, et al. Variability in individual responsiveness to clopidogrel: clinical implications, management, and future perspectives. J Am Coll Cardiol 2007;49:1505-16. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "41. Angiolillo DJ. Antiplatelet therapy in type 2 diabetes mellitus. Curr Opin Endocrinol Diabetes Obes 2007;14:124-31. "
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                509,
+                68,
+                931,
+                517
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Competing interests: Philip Bath reports funding from the National Institute for Health and Care Research Health Technology Assessment and Alzheimer’s Society, equipment from Phagenesis, and stock options with CoMind and DiaMedica. Dr. Bath was formerly chair of the industry committee with the World Stroke Organization. No other competing interests were declared. "
+                    }
+                ]
+            },
+            "bbox": [
+                80,
+                565,
+                345,
+                679
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "This article has been peer reviewed. "
+                    }
+                ]
+            },
+            "bbox": [
+                80,
+                687,
+                283,
+                699
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Affiliations: Department of Neurology (Zhao), and Henan Joint International Laboratory of Neurorestoratology for Senile Dementia (Zhao), and Henan Key Laboratory of Neurorestoratology and Protein Modification (Zhao), First Affiliated Hospital of Henan Medical University, Xinxiang, Henan, China; Department of Neurology (Tian, Yang, Xu, Xia, Zhang, Xie, Jing, Y. Wang, Meng, A. Wang), Beijing Tiantan Hospital, Capital Medical University; China National Clinical Research Center for Neurological Diseases (Tian, Yang, Xu, Xia, Zhang, Xie, Jing, Y. Wang, Meng, A. Wang), Beijing, China; Department of Epidemiology (Tian, Xu, Xia, A. Wang), Beijing Neurosurgical Institute, Beijing "
+                    }
+                ]
+            },
+            "bbox": [
+                80,
+                706,
+                345,
+                897
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Tiantan Hospital, and Department of Clinical Epidemiology and Clinical Trial (Tian, Yang, Xu, Xia, Zhang, A. Wang), Capital Medical University, Beijing, China; Stroke Trials Unit (Bath), Mental Health & Clinical Neuroscience, University of Nottingham, Nottingham, UK. "
+                    }
+                ]
+            },
+            "bbox": [
+                364,
+                565,
+                630,
+                642
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Contributors: Jianhua Zhao, Xue Tian, Xia Meng, and Anxin Wang contributed to the conception and design of this work. All of the authors contributed to the acquisition, analysis, and interpretation of data. Jianhua Zhao, Xue Tian, Xia Meng, and Anxin Wang drafted the manuscript. All of the authors revised the manuscript critically for important intellectual content, gave final approval of the version to be published, and agreed to be accountable for all aspects of the work. Jianhua Zhao and Xue Tian contributed equally to this work. Xia Meng and Anxin Wang are co–corresponding authors. "
+                    }
+                ]
+            },
+            "bbox": [
+                364,
+                648,
+                630,
+                814
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Content licence: This is an Open Access article distributed in accordance with the terms of the Creative Commons Attribution (CC BY-NC-ND 4.0) licence, which permits use, distribution and reproduction in any medium, provided that the original publication is properly cited, "
+                    }
+                ]
+            },
+            "bbox": [
+                364,
+                821,
+                630,
+                897
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "the use is noncommercial (i.e., research or educational use), and no modifications or adaptations are made. See: https://creativecommons. org/licenses/by-nc-nd/4.0/ "
+                    }
+                ]
+            },
+            "bbox": [
+                649,
+                565,
+                914,
+                616
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Funding: Salubris contributed ticagrelor, clopidogrel, and a placebo at no cost and with no restrictions. Chongqing Jingyin Bioscience provided a GMEX point-of-care genotyping system and technical support for CHANCE-2 at no cost and with no restrictions. "
+                    }
+                ]
+            },
+            "bbox": [
+                649,
+                623,
+                914,
+                699
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Data sharing: Data are available to researchers on request to the corresponding author for the purposes of reproducing the results or replicating the procedure. "
+                    }
+                ]
+            },
+            "bbox": [
+                649,
+                706,
+                914,
+                757
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Acknowledgements: The authors thank all study participants, their relatives, and the members of the survey teams at the 202 centres of the CHANCE-2 study. "
+                    }
+                ]
+            },
+            "bbox": [
+                649,
+                763,
+                914,
+                814
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Accepted: Nov. 11, 2025 "
+                    }
+                ]
+            },
+            "bbox": [
+                651,
+                821,
+                789,
+                833
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Correspondence to: Anxin Wang, wanganxin@bjtth.org; Xia Meng, mengxia45@163.com "
+                    }
+                ]
+            },
+            "bbox": [
+                649,
+                841,
+                842,
+                879
+            ]
+        },
+        {
+            "type": "page_aside_text",
+            "content": {
+                "page_aside_text_content": [
+                    {
+                        "type": "text",
+                        "content": "Research "
+                    }
+                ]
+            },
+            "bbox": [
+                964,
+                107,
+                982,
+                176
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "CMAJ | January 19, 2026 | Volume 198 | Issue 2 "
+                    }
+                ]
+            },
+            "bbox": [
+                335,
+                962,
+                656,
+                975
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "E43 "
+                    }
+                ]
+            },
+            "bbox": [
+                904,
+                962,
+                929,
+                974
+            ]
+        }
+    ]
+]

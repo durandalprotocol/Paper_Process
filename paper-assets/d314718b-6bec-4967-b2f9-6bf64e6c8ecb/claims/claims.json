@@ -1,0 +1,76 @@
+{
+  "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+  "items": [
+    {
+      "claim_id": "5eb4a144-28a7-47e6-8d7a-bb2664f1b71f",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "claim_text": "HBM9378 (SKB378/WIN378) is a novel monoclonal antibody targeting thymic stromal lymphopoietin (TSLP), characterized by an extended half-life and developed to address the unmet medical need for a more durable and convenient biologic therapy for asthma.",
+      "claim_type": "observation",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.98
+    },
+    {
+      "claim_id": "6271e902-6762-4b61-90dd-f558a5d030e8",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "claim_text": "This first-in-human (FIH) study was conducted to evaluate the safety, tolerability, pharmacokinetics (PK) and immunogenicity of HBM9378 in healthy subjects, providing essential human data to support further clinical development.",
+      "claim_type": "harm",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.93
+    },
+    {
+      "claim_id": "18fe6d85-af1e-46e9-8594-ace90db9c145",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "claim_text": "This Phase I study utilized a single ascending dose (SAD) design with randomization, double-blinding, and placebo control.",
+      "claim_type": "method",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.88
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "1ffaa9d3-1159-4542-a9af-5d5c122faddc",
+      "claim_id": "5eb4a144-28a7-47e6-8d7a-bb2664f1b71f",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "source_basis": "full_text",
+      "text_span": "HBM9378 (SKB378/WIN378) is a novel monoclonal antibody targeting thymic stromal lymphopoietin (TSLP), characterized by an extended half-life and developed to address the unmet medical need for a more durable and convenient biologic therapy for asthma.",
+      "location_hint": "abstract:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    },
+    {
+      "span_id": "d9ec6edc-59ec-46d2-a3ec-711eed19b595",
+      "claim_id": "6271e902-6762-4b61-90dd-f558a5d030e8",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "source_basis": "full_text",
+      "text_span": "This first-in-human (FIH) study was conducted to evaluate the safety, tolerability, pharmacokinetics (PK) and immunogenicity of HBM9378 in healthy subjects, providing essential human data to support further clinical development.",
+      "location_hint": "abstract:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    },
+    {
+      "span_id": "00b560da-8448-4b34-b170-5e46766a7736",
+      "claim_id": "18fe6d85-af1e-46e9-8594-ace90db9c145",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "source_basis": "full_text",
+      "text_span": "This Phase I study utilized a single ascending dose (SAD) design with randomization, double-blinding, and placebo control.",
+      "location_hint": "abstract:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    }
+  ]
+}

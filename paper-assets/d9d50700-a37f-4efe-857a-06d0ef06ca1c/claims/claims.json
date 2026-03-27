@@ -1,0 +1,76 @@
+{
+  "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+  "items": [
+    {
+      "claim_id": "ded88227-dc6a-495f-a5df-4686c37573a2",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "claim_text": "# Effect of insulin resistance on ticagrelor- versus clopidogrel-based dual antiplatelet therapy for secondary prevention of stroke in carriers of CYP2C19 loss-of-function mutations\n\nJianhua Zhao MD, Xue Tian PhD, Xiao Yang MS, Qin Xu PhD, Xue Xia PhD, Yijun Zhang PhD, Xuewei Xie MD PhD, Philip M.",
+      "claim_type": "observation",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.7
+    },
+    {
+      "claim_id": "a03bcb66-f252-4f8e-b0a8-592b0aa7e866",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "claim_text": "Bath DSc FMedSci, Jing Jing MD PhD, Yongjun Wang MD, Xia Meng MD, Anxin Wang PhD\n\nn Cite as: CMAJ 2026 January 19;198:E36-43.",
+      "claim_type": "observation",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.65
+    },
+    {
+      "claim_id": "fc956b77-9d92-4ea4-b5f2-df00870baef0",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "claim_text": "doi: 10.1503/cmaj.241581\n\n# Abstract\n\nBackground: Insulin resistance is associated with increased platelet reactivity.",
+      "claim_type": "observation",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.6
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "8c0e58b9-d5da-4c55-92b3-6cb8543c91aa",
+      "claim_id": "ded88227-dc6a-495f-a5df-4686c37573a2",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "source_basis": "full_text",
+      "text_span": "# Effect of insulin resistance on ticagrelor- versus clopidogrel-based dual antiplatelet therapy for secondary prevention of stroke in carriers of CYP2C19 loss-of-function mutations\n\nJianhua Zhao MD, Xue Tian PhD, Xiao Yang MS, Qin Xu PhD, Xue Xia PhD, Yijun Zhang PhD, Xuewei Xie MD PhD, Philip M.",
+      "location_hint": "full.md:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "5aca1f04-fa33-4007-98e5-6043f3499257",
+      "claim_id": "a03bcb66-f252-4f8e-b0a8-592b0aa7e866",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "source_basis": "full_text",
+      "text_span": "Bath DSc FMedSci, Jing Jing MD PhD, Yongjun Wang MD, Xia Meng MD, Anxin Wang PhD\n\nn Cite as: CMAJ 2026 January 19;198:E36-43.",
+      "location_hint": "full.md:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "6a1b59c1-4001-4c25-81b7-f65bf2658dd4",
+      "claim_id": "fc956b77-9d92-4ea4-b5f2-df00870baef0",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "source_basis": "full_text",
+      "text_span": "doi: 10.1503/cmaj.241581\n\n# Abstract\n\nBackground: Insulin resistance is associated with increased platelet reactivity.",
+      "location_hint": "full.md:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    }
+  ]
+}

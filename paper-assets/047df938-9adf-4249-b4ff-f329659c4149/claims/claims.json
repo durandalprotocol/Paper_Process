@@ -1,0 +1,76 @@
+{
+  "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+  "items": [
+    {
+      "claim_id": "f12220b8-68b2-4dff-b52a-adb7d0921dbd",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "claim_text": "# Joint TOS/OMA/OAC expert guidance statement on the pharmacological management of United States adults with overweight or obesity using the GRADE approach☆\n\n![](images/376e22e29ff8f55304d4259fb017e3eaae4df4a67d2df97aed5ebe5ade2fb2b3.jpg)\n\nLydia Alexander a,1 , Jonathan Q.",
+      "claim_type": "harm",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.945
+    },
+    {
+      "claim_id": "6c8e977d-8152-4d3f-b987-386e408a3741",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "claim_text": "Purnell b,*,1 , Karlijn Burridge c , Marc-Andr´e Cornier d , Angela Golden e , Deborah Bade Horn f , Michelle Look g , Joe Nadglowski h , $\\mathrm { h } _ { \\oplus }$ Camila Avila-Oliver ´ i,j , Francisco Novillo j,k , Ana María Rojas-Gomez ´ j , Brad Hussey l , Ximena Ramos Salas $^ 1 \\textcircled { \\circ }$\n\na Enara Health, Inc., San Mateo, CA, USA   \nb Oregon Health & Science University, Portland, OR, USA   \nc Healthy4Life, Naperville, IL, USA   \nd Medical University of South Carolina, Charleston, SC, USA   \ne The Obesity Society, Rockville, MD, USA   \nf Obesity Medicine Association, Centennial, Colorado, USA   \ng San Diego Sports Medicine Weight and Wellness, San Diego, CA, USA   \nh Obesity Action Coalition, Tampa, FL, USA   \ni Facultad de Medicina Clínica Alemana, Universidad del Desarrollo, Santiago, Chile   \nj Epistemonikos Foundation, Santiago, Chile   \nk School of Dentistry, Faculty of Health and Dentistry, Universidad Diego Portales, Santiago, Chile   \nl Replica Communications, Hamilton, Ontario, Canada\n\n# A B S T R A C T\n\nBackground: Obesity affects over $4 0 \\%$ of US adults, with severe obesity on the rise.",
+      "claim_type": "observation",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.895
+    },
+    {
+      "claim_id": "9a35a5b3-7628-4467-8ebe-ed782aaaa4b8",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "claim_text": "Despite recognition of obesity as a chronic disease, it remains underdiagnosed and undertreated.",
+      "claim_type": "observation",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.845
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "22153e90-72f2-410f-94c8-27c956e0f363",
+      "claim_id": "f12220b8-68b2-4dff-b52a-adb7d0921dbd",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "source_basis": "full_text",
+      "text_span": "# Joint TOS/OMA/OAC expert guidance statement on the pharmacological management of United States adults with overweight or obesity using the GRADE approach☆\n\n![](images/376e22e29ff8f55304d4259fb017e3eaae4df4a67d2df97aed5ebe5ade2fb2b3.jpg)\n\nLydia Alexander a,1 , Jonathan Q.",
+      "location_hint": "full.md:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "a1b550d8-32d7-484d-a651-588443eec6ac",
+      "claim_id": "6c8e977d-8152-4d3f-b987-386e408a3741",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "source_basis": "full_text",
+      "text_span": "Purnell b,*,1 , Karlijn Burridge c , Marc-Andr´e Cornier d , Angela Golden e , Deborah Bade Horn f , Michelle Look g , Joe Nadglowski h , $\\mathrm { h } _ { \\oplus }$ Camila Avila-Oliver ´ i,j , Francisco Novillo j,k , Ana María Rojas-Gomez ´ j , Brad Hussey l , Ximena Ramos Salas $^ 1 \\textcircled { \\circ }$\n\na Enara Health, Inc., San Mateo, CA, USA   \nb Oregon Health & Science University, Portland, OR, USA   \nc Healthy4Life, Naperville, IL, USA   \nd Medical University of South Carolina, Charleston, SC, USA   \ne The Obesity Society, Rockville, MD, USA   \nf Obesity Medicine Association, Centennial, Colorado, USA   \ng San Diego Sports Medicine Weight and Wellness, San Diego, CA, USA   \nh Obesity Action Coalition, Tampa, FL, USA   \ni Facultad de Medicina Clínica Alemana, Universidad del Desarrollo, Santiago, Chile   \nj Epistemonikos Foundation, Santiago, Chile   \nk School of Dentistry, Faculty of Health and Dentistry, Universidad Diego Portales, Santiago, Chile   \nl Replica Communications, Hamilton, Ontario, Canada\n\n# A B S T R A C T\n\nBackground: Obesity affects over $4 0 \\%$ of US adults, with severe obesity on the rise.",
+      "location_hint": "full.md:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    },
+    {
+      "span_id": "8e045a26-6e8d-4427-92ca-cca5af64830d",
+      "claim_id": "9a35a5b3-7628-4467-8ebe-ed782aaaa4b8",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "source_basis": "full_text",
+      "text_span": "Despite recognition of obesity as a chronic disease, it remains underdiagnosed and undertreated.",
+      "location_hint": "full.md:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": "mineru"
+      }
+    }
+  ]
+}

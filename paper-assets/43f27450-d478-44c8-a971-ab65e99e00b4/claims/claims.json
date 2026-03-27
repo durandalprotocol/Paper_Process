@@ -1,0 +1,76 @@
+{
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "items": [
+    {
+      "claim_id": "bb094aed-7fa2-4fca-949f-55e49adfd174",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "claim_text": "As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target.",
+      "claim_type": "observation",
+      "claim_rank": 1,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.77
+    },
+    {
+      "claim_id": "dabab9ae-d8a9-4fb6-8af6-82e5e77c89e6",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "claim_text": "Current evidence supports bariatric surgery and low-calorie diets with meal replacements.",
+      "claim_type": "observation",
+      "claim_rank": 2,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.72
+    },
+    {
+      "claim_id": "5c3ba664-cc0e-4438-acf6-65f20dbe67d5",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "claim_text": "No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease.",
+      "claim_type": "method",
+      "claim_rank": 3,
+      "normalization_version": "rule-v1",
+      "extraction_method": "rule_based",
+      "score": 0.67
+    }
+  ],
+  "evidence_spans": [
+    {
+      "span_id": "3a08ebd3-4815-4639-addf-72eff7340117",
+      "claim_id": "bb094aed-7fa2-4fca-949f-55e49adfd174",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "source_basis": "full_text",
+      "text_span": "As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target.",
+      "location_hint": "abstract:1",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    },
+    {
+      "span_id": "dd66c33d-e6b2-4152-9758-08943b200144",
+      "claim_id": "dabab9ae-d8a9-4fb6-8af6-82e5e77c89e6",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "source_basis": "full_text",
+      "text_span": "Current evidence supports bariatric surgery and low-calorie diets with meal replacements.",
+      "location_hint": "abstract:2",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    },
+    {
+      "span_id": "9822004b-d2b7-4c9a-abac-678787a5b120",
+      "claim_id": "5c3ba664-cc0e-4438-acf6-65f20dbe67d5",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "source_basis": "full_text",
+      "text_span": "No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease.",
+      "location_hint": "abstract:3",
+      "confidence": 0.6,
+      "provider_ref": {
+        "source_basis": "full_text",
+        "parse_provider": null
+      }
+    }
+  ]
+}
