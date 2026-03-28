@@ -148,6 +148,45 @@ BACKGROUND_PATTERNS = [
         r"\bno previous synthesis\b",
         r"\bclinical relevance\b",
         r"\bnovelty\b",
+        r"\bunique opportunity\b",
+    ]
+]
+PRIORITY_SKIP_HEADING_PATTERNS = [
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in [
+        r"^graphical abstract$",
+        r"^key learning points$",
+        r"^what was known:?$",
+        r"^this study adds:?$",
+        r"^potential impact:?$",
+        r"\btrial design\b",
+        r"\bstudy population(?:, randomization, and enrollment)?\b",
+        r"\brandomization\b",
+        r"\benrollment\b",
+        r"\bstudy procedures\b",
+        r"\bechocardiography(?: and body composition measurement)?\b",
+        r"\bsix-minute walking test\b",
+        r"\bkansas city cardiomyopathy questionnaire\b",
+        r"\bbiobank\b",
+        r"\bcardiac mri\b",
+        r"\btrial organization\b",
+        r"\bethical considerations\b",
+    ]
+]
+PROTOCOL_SENTENCE_PATTERNS = [
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in [
+        r"\bclinical trial registration\b",
+        r"\bregistered at clinicaltrials\.gov\b",
+        r"\bwill enroll\b",
+        r"\bwill recruit\b",
+        r"\bwill (?:generate|assess|evaluate|determine|investigate|provide|establish|undergo)\b",
+        r"\baim(?:s)? to\b",
+        r"\bare randomized to receive\b",
+        r"\bparticipants? are recruited\b",
+        r"\bthis is a unique opportunity\b",
+        r"\bnovel (?:data|insights?|clinical knowledge)\b",
+        r"\bremains to be established\b",
     ]
 ]
 DRUG_PATTERNS = {
@@ -294,6 +333,8 @@ def _collect_priority_chunks(
         section = section_lookup.get(chunk.get("section_id") or "")
         if not section or section.get("priority", 0) <= 0:
             continue
+        if _should_skip_priority_section(section):
+            continue
         heading_norm = str(section.get("heading_norm") or "")
         normalized_text = re.sub(r"\s+", " ", chunk["text"]).strip()
         if len(normalized_text) < 40:
@@ -304,9 +345,19 @@ def _collect_priority_chunks(
         has_summary_findings_candidates = bool(
             _summary_findings_candidate_quotes(chunk["text"], section)
         )
+        has_high_value_signal = any(
+            _has_high_value_signal(sentence, section)
+            for sentence in _split_sentences(normalized_text)
+        )
         if (
             any(pattern.search(heading_norm) for pattern in REJECT_HEADING_PATTERNS)
             and not has_summary_findings_candidates
+        ):
+            continue
+        if (
+            section_type in {"ABSTRACT", "DISCUSSION", "OTHER", "INTRO"}
+            and not has_summary_findings_candidates
+            and not has_high_value_signal
         ):
             continue
         score = _claim_salience(normalized_text, section, stats=stats, drugs=drugs)
@@ -396,6 +447,137 @@ def _summary_findings_candidate_quotes(text: str, section: dict[str, Any]) -> li
             if quote and quote not in candidates:
                 candidates.append(quote)
     return candidates
+
+
+def _should_skip_priority_section(section: dict[str, Any]) -> bool:
+    heading_norm = str(section.get("heading_norm") or "")
+    return any(
+        pattern.search(heading_norm) for pattern in PRIORITY_SKIP_HEADING_PATTERNS
+    )
+
+
+def _is_protocol_style_sentence(text: str, section: dict[str, Any]) -> bool:
+    section_type = str(section.get("section_type") or "OTHER").upper()
+    if section_type not in {"ABSTRACT", "OTHER", "DISCUSSION"}:
+        return False
+    if _should_skip_priority_section(section):
+        return True
+    return any(pattern.search(text) for pattern in PROTOCOL_SENTENCE_PATTERNS)
+
+
+def _is_design_protocol_context(
+    section: dict[str, Any], text: str, paper_title: str
+) -> bool:
+    normalized_title = re.sub(r"\s+", " ", paper_title).strip().lower()
+    heading_norm = str(section.get("heading_norm") or "")
+    normalized_text = re.sub(r"\s+", " ", text).strip().lower()
+    if any(
+        token in normalized_title
+        for token in [
+            "rationale and design",
+            "study protocol",
+            "trial design",
+            "design of the",
+        ]
+    ):
+        return True
+    if any(
+        token in heading_norm
+        for token in [
+            "objective",
+            "outcome",
+            "endpoint",
+            "trial design",
+            "study population",
+            "randomization",
+            "study procedures",
+            "trial organization",
+            "statistical considerations",
+        ]
+    ):
+        return True
+    return any(
+        token in normalized_text
+        for token in [
+            "clinical trial registration",
+            "registered at clinicaltrials.gov",
+            "will enroll",
+            "will recruit",
+            "will generate",
+            "primary endpoint",
+            "primary objective",
+            "secondary objective",
+            "secondary objectives",
+            "secondary outcome",
+            "secondary outcomes",
+            "trial design",
+            "randomized to receive",
+            "protocol",
+            "rationale and design",
+        ]
+    )
+
+
+def _should_record_rejection(
+    reason: str, section: dict[str, Any], paper_title: str, text: str
+) -> bool:
+    # Protocol/design papers naturally contain many objective/method sentences.
+    # Treat them as filtered background rather than hard extraction misses so the
+    # rejected-claim ratio reflects extraction quality instead of paper genre.
+    if reason not in {"background_low_salience", "too_short"}:
+        return True
+    if not _is_design_protocol_context(section, text, paper_title):
+        return True
+    section_type = str(section.get("section_type") or "OTHER").upper()
+    return section_type not in {"ABSTRACT", "OTHER", "DISCUSSION"}
+
+
+def _is_objective_outcome_heading(section: dict[str, Any]) -> bool:
+    heading_norm = str(section.get("heading_norm") or "")
+    return any(token in heading_norm for token in ["objective", "outcome", "endpoint"])
+
+
+def _has_high_value_signal(text: str, section: dict[str, Any] | None = None) -> bool:
+    lower = text.lower()
+    stats = _extract_stats(text)
+    has_comparator = any(
+        token in lower for token in ["compared", "versus", "than ", "relative to"]
+    )
+    has_objective_outcome_signal = (
+        section is not None
+        and _is_objective_outcome_heading(section)
+        and any(
+            token in lower
+            for token in [
+                "primary endpoint",
+                "secondary outcome",
+                "secondary outcomes",
+                "primary objective",
+                "secondary objective",
+                "secondary objectives",
+                "difference in",
+                "difference of",
+            ]
+        )
+    )
+    has_limitation = any(
+        token in lower
+        for token in [
+            "remain unknown",
+            "remains unknown",
+            "unclear",
+            "not significant",
+            "no significant",
+            "limited by",
+            "limitation",
+            "limitations",
+            "mixed results",
+            "no apparent difference",
+        ]
+    )
+    return bool(
+        stats or has_comparator or has_objective_outcome_signal or has_limitation
+    )
 
 
 def _infer_claim_type(text: str) -> str:
@@ -503,6 +685,10 @@ def _infer_strength(sig_flag: str, stats: list[str], claim_type: str) -> str:
 
 
 def _section_claim_limit(section: dict[str, Any]) -> int:
+    if str(
+        section.get("section_type") or "OTHER"
+    ).upper() == "OTHER" and _is_objective_outcome_heading(section):
+        return 2
     return SECTION_CLAIM_LIMITS.get(section.get("section_type", "OTHER"), 1)
 
 
@@ -585,6 +771,8 @@ def _reject_reason(text: str, section: dict[str, Any], paper_title: str) -> str 
         return "paper_title"
     if any(pattern.search(normalized) for pattern in REJECT_PATTERNS):
         return "negative_filter"
+    if _is_protocol_style_sentence(normalized, section):
+        return "background_low_salience"
     stats = _extract_stats(normalized)
     drugs = _extract_drugs(normalized)
     if _is_background_like(normalized, section, stats=stats, drugs=drugs):
@@ -656,6 +844,13 @@ def _select_live_candidate_sentences(
         reason = _reject_reason(sentence, section, section.get("paper_title", ""))
         if reason:
             continue
+        if section_type in {
+            "ABSTRACT",
+            "DISCUSSION",
+            "OTHER",
+            "INTRO",
+        } and not _has_high_value_signal(sentence, section):
+            continue
         stats = _extract_stats(sentence)
         drugs = _extract_drugs(sentence)
         score = _claim_salience(sentence, section, stats=stats, drugs=drugs)
@@ -686,7 +881,10 @@ def _heuristic_chunk_claims(
     for sentence in sentences:
         reason = _reject_reason(sentence, section, section.get("paper_title", ""))
         if reason:
-            rejected.append({"quote": sentence[:160], "reason": reason})
+            if _should_record_rejection(
+                reason, section, section.get("paper_title", ""), sentence
+            ):
+                rejected.append({"quote": sentence[:160], "reason": reason})
             continue
         score = 1
         stats = _extract_stats(sentence)
@@ -905,9 +1103,15 @@ def _normalize_live_chunk_claims(
             exact_quote or claim_text, section, section.get("paper_title", "")
         )
         if reason:
-            rejected.append(
-                {"quote": (exact_quote or claim_text)[:160], "reason": reason}
-            )
+            if _should_record_rejection(
+                reason,
+                section,
+                section.get("paper_title", ""),
+                exact_quote or claim_text,
+            ):
+                rejected.append(
+                    {"quote": (exact_quote or claim_text)[:160], "reason": reason}
+                )
             continue
         claim_type = (
             str(claim.get("claim_type") or _infer_claim_type(claim_text))

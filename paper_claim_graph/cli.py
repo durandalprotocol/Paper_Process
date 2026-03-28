@@ -693,9 +693,13 @@ def _evaluate_phase1_gate(
         for item in claims["items"]
     ):
         failures.append("P1-G04")
-    rejected_count = len(claims.get("rejected_claims", []))
-    total_claims = len(claims["items"]) + rejected_count
-    if total_claims and rejected_count / total_claims > 0.5:
+    meaningful_rejected_count = sum(
+        1
+        for item in claims.get("rejected_claims", [])
+        if item.get("reason") not in {"background_low_salience", "too_short"}
+    )
+    total_claims = len(claims["items"]) + meaningful_rejected_count
+    if total_claims and meaningful_rejected_count / total_claims > 0.5:
         failures.append("P1-G06")
     if any(
         item.get("sig_flag") == "not_significant" and item.get("strength") == "strong"
