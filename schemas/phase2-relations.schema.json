@@ -48,7 +48,7 @@
     },
     "route": {
       "type": "object",
-      "required": ["provider_tier", "mode", "degraded", "attempted_live_calls", "successful_live_calls", "failed_live_calls", "attempted_l3_calls", "successful_l3_calls", "provider_tiers_used", "quality_flags"],
+      "required": ["provider_tier", "mode", "degraded", "attempted_live_calls", "successful_live_calls", "failed_live_calls", "attempted_feedback_calls", "successful_feedback_calls", "provider_tiers_used", "quality_flags"],
       "properties": {
         "provider_tier": {"type": "string"},
         "mode": {"type": "string"},
@@ -56,10 +56,12 @@
         "attempted_live_calls": {"type": "integer", "minimum": 0},
         "successful_live_calls": {"type": "integer", "minimum": 0},
         "failed_live_calls": {"type": "integer", "minimum": 0},
-        "attempted_l3_calls": {"type": "integer", "minimum": 0},
-        "successful_l3_calls": {"type": "integer", "minimum": 0},
+        "attempted_feedback_calls": {"type": "integer", "minimum": 0},
+        "successful_feedback_calls": {"type": "integer", "minimum": 0},
         "provider_tiers_used": {"type": "array", "items": {"type": "string"}},
-        "quality_flags": {"type": "array", "items": {"type": "string"}}
+        "quality_flags": {"type": "array", "items": {"type": "string"}},
+        "relation_timeout_sec": {"type": "integer", "minimum": 1},
+        "feedback_timeout_sec": {"type": "integer", "minimum": 1}
       }
     },
     "summary": {

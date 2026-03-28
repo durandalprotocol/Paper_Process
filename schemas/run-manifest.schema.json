@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "run-manifest.schema.json",
   "type": "object",
-  "required": ["run_id", "created_at", "updated_at", "workspace_root", "input_root", "paper_manifest_path", "provider_summary", "papers", "run_phases", "logs", "phase_stats", "concurrency_stats", "llm_stats", "embedding_stats"],
+  "required": ["run_id", "created_at", "updated_at", "workspace_root", "input_root", "paper_manifest_path", "provider_summary", "papers", "run_phases", "logs", "phase_stats", "concurrency_stats", "llm_stats", "embedding_stats", "execution_controls", "invalid_run", "gate_failures"],
   "properties": {
     "run_id": {"type": "string"},
     "created_at": {"type": "string"},
@@ -11,7 +11,21 @@
     "input_root": {"type": "string"},
     "paper_manifest_path": {"type": "string"},
     "provider_summary": {"type": "object"},
+    "invalid_run": {"type": "boolean"},
+    "blocked_after_phase": {"type": ["string", "null"]},
+    "gate_failures": {"type": "array", "items": {"type": "string"}},
+    "gate_message": {"type": "string"},
     "logs": {"type": "object"},
+    "execution_controls": {
+      "type": "object",
+      "required": ["phase0", "phase1", "phase2", "phase3"],
+      "properties": {
+        "phase0": {"type": "object"},
+        "phase1": {"type": "object"},
+        "phase2": {"type": "object"},
+        "phase3": {"type": "object"}
+      }
+    },
     "phase_stats": {
       "type": "object",
       "required": ["phase0", "phase1", "phase2", "phase3"],

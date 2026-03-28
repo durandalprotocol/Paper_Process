@@ -31,7 +31,11 @@ def _report_prompt(cluster: dict[str, Any]) -> str:
 
 
 def _call_live_report_json(
-    route: dict[str, Any], provider_group: dict[str, Any], prompt: str
+    route: dict[str, Any],
+    provider_group: dict[str, Any],
+    prompt: str,
+    *,
+    timeout_sec: int,
 ) -> tuple[Any, dict[str, Any]]:
     if route.get("sdk_family") == "gemini-native":
         return call_gemini_chat_json(
@@ -41,7 +45,7 @@ def _call_live_report_json(
             json_mode=True,
             temperature=0.0,
             max_tokens=900,
-            timeout=120,
+            timeout=timeout_sec,
         )
     return call_openai_chat_json(
         provider_group,
@@ -57,7 +61,7 @@ def _call_live_report_json(
         json_mode=True,
         temperature=0.0,
         max_tokens=900,
-        timeout=120,
+        timeout=timeout_sec,
     )
 
 
@@ -110,6 +114,7 @@ def build_report(
     generated_at: str,
     clusters: dict[str, Any],
     config_groups: dict[str, dict[str, Any]] | None = None,
+    report_timeout_sec: int = 90,
 ) -> dict[str, Any]:
     route = {
         "provider_tier": "heuristic",
@@ -119,7 +124,7 @@ def build_report(
         "successful_live_calls": 0,
         "failed_live_calls": 0,
     }
-    live_l3 = (config_groups or {}).get("L3", {})
+    live_l2 = (config_groups or {}).get("L2", {})
     controversies = []
     for cluster in clusters.get("clusters", []):
         if not cluster.get("cross_paper_stats", {}).get("is_controversial"):
@@ -127,12 +132,15 @@ def build_report(
         controversy = _heuristic_controversy(cluster)
         if not controversy:
             continue
-        if live_l3.get("live_ready"):
-            live_route = build_llm_tier_route("L3", live_l3)
+        if live_l2.get("live_ready"):
+            live_route = build_llm_tier_route("L2", live_l2)
             route["attempted_live_calls"] += 1
             try:
                 payload, _meta = _call_live_report_json(
-                    live_route, live_l3, _report_prompt(cluster)
+                    live_route,
+                    live_l2,
+                    _report_prompt(cluster),
+                    timeout_sec=report_timeout_sec,
                 )
                 controversy = {
                     "topic": re.sub(
@@ -150,7 +158,7 @@ def build_report(
                     "degraded": False,
                 }
                 route["successful_live_calls"] += 1
-                route["provider_tier"] = "L3"
+                route["provider_tier"] = "L2"
                 route["mode"] = "live-llm"
             except Exception:
                 route["failed_live_calls"] += 1

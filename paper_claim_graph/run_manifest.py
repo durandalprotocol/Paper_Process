@@ -79,6 +79,10 @@ def _default_embedding_stats() -> dict[str, Any]:
     }
 
 
+def _default_execution_controls() -> dict[str, dict[str, Any]]:
+    return {phase: {} for phase in PHASE_NAMES}
+
+
 def ensure_manifest_telemetry(manifest: dict[str, Any]) -> dict[str, Any]:
     phase_stats = manifest.get("phase_stats")
     if not isinstance(phase_stats, dict):
@@ -114,6 +118,18 @@ def ensure_manifest_telemetry(manifest: dict[str, Any]) -> dict[str, Any]:
         for key, value in _default_embedding_stats().items():
             embedding_stats.setdefault(key, value)
 
+    execution_controls = manifest.get("execution_controls")
+    if not isinstance(execution_controls, dict):
+        manifest["execution_controls"] = _default_execution_controls()
+    else:
+        for phase, payload in _default_execution_controls().items():
+            execution_controls.setdefault(phase, payload)
+
+    manifest.setdefault("invalid_run", False)
+    manifest.setdefault("blocked_after_phase", None)
+    manifest.setdefault("gate_failures", [])
+    manifest.setdefault("gate_message", "")
+
     return manifest
 
 
@@ -145,6 +161,14 @@ def merge_manifest_telemetry(
     return manifest
 
 
+def update_execution_controls(
+    manifest: dict[str, Any], phase: str, controls: dict[str, Any]
+) -> dict[str, Any]:
+    ensure_manifest_telemetry(manifest)
+    manifest.setdefault("execution_controls", {}).setdefault(phase, {}).update(controls)
+    return manifest
+
+
 def create_manifest(
     run_id: str,
     input_root: str,
@@ -172,6 +196,7 @@ def create_manifest(
             for paper in papers
         ],
         "run_phases": {},
+        "execution_controls": _default_execution_controls(),
         "logs": {
             "flow": str((run_dir / "logs" / run_id / "flow.log").as_posix()),
             "data": str((run_dir / "logs" / run_id / "data.log").as_posix()),

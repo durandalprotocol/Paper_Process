@@ -106,5 +106,32 @@ def validate_file(
     return validate_input(data, schema_name, strict=strict)
 
 
+def validate_prepared_markdown(markdown_text: str, strict: bool = False) -> bool:
+    errors: list[str] = []
+    text = str(markdown_text or "")
+    required_tokens = ["<paper>", "</paper>", "<meta>", "</meta>"]
+    for token in required_tokens:
+        if token not in text:
+            errors.append(f"missing token: {token}")
+    if "<section" not in text or "</section>" not in text:
+        errors.append("missing section tags")
+    if text.count("<paper>") != text.count("</paper>"):
+        errors.append("paper tags are unbalanced")
+    if text.count("<section") != text.count("</section>"):
+        errors.append("section tags are unbalanced")
+    if errors:
+        if strict:
+            raise ValueError(
+                "Prepared markdown validation failed:\n" + "\n".join(errors)
+            )
+        log_warning(
+            "Prepared markdown validation failed",
+            error_count=len(errors),
+            sample=errors[:3],
+        )
+        return False
+    return True
+
+
 if __name__ == "__main__":
     print(",".join(list_schemas()))

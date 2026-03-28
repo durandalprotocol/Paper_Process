@@ -214,7 +214,12 @@ def _build_live_user_content(
 
 
 def _call_live_figure_json(
-    route: dict[str, Any], ocr_group: dict[str, Any], caption: str, image_path: str
+    route: dict[str, Any],
+    ocr_group: dict[str, Any],
+    caption: str,
+    image_path: str,
+    *,
+    timeout_sec: int | None = None,
 ) -> tuple[Any, dict[str, Any]]:
     user_content = _build_live_user_content(route, caption, image_path)
     if route.get("sdk_family") == "gemini-native":
@@ -228,6 +233,7 @@ def _call_live_figure_json(
             json_mode=True,
             temperature=0.0,
             max_tokens=500,
+            timeout=max(1, int(timeout_sec)) if timeout_sec is not None else 90,
         )
     return call_openai_chat_json(
         ocr_group,
@@ -239,6 +245,7 @@ def _call_live_figure_json(
         json_mode=True,
         temperature=0.0,
         max_tokens=500,
+        timeout=max(1, int(timeout_sec)) if timeout_sec is not None else 90,
     )
 
 
@@ -251,6 +258,7 @@ def extract_figures(
     generated_at: str,
     route: dict[str, Any],
     ocr_group: dict[str, Any] | None = None,
+    visual_timeout_sec: int | None = None,
 ) -> dict[str, Any]:
     items = _seed_figure_items(clean_text, image_paths, sections, paper_id)
     attempted_live_calls = 0
@@ -271,7 +279,11 @@ def extract_figures(
         attempted_live_calls += 1
         try:
             payload, _meta = _call_live_figure_json(
-                route, ocr_group, item.get("caption", ""), item["image_paths"][0]
+                route,
+                ocr_group,
+                item.get("caption", ""),
+                item["image_paths"][0],
+                timeout_sec=visual_timeout_sec,
             )
             item.update(_normalize_figure_payload(payload))
             item["figure_type"] = _infer_figure_type(

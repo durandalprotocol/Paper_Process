@@ -376,6 +376,8 @@ def _call_live_json(
     provider_group: dict[str, Any],
     prompt: str,
     expected_keys: tuple[str, ...],
+    *,
+    timeout_sec: int,
 ) -> tuple[Any, dict[str, Any]]:
     if route.get("sdk_family") == "gemini-native":
         return call_gemini_chat_json(
@@ -385,7 +387,7 @@ def _call_live_json(
             json_mode=True,
             temperature=0.0,
             max_tokens=512,
-            timeout=90,
+            timeout=timeout_sec,
         )
     return call_openai_chat_json(
         provider_group,
@@ -395,12 +397,16 @@ def _call_live_json(
         json_mode=True,
         temperature=0.0,
         max_tokens=512,
-        timeout=90,
+        timeout=timeout_sec,
     )
 
 
 def _call_live_contradiction_json(
-    route: dict[str, Any], provider_group: dict[str, Any], prompt: str
+    route: dict[str, Any],
+    provider_group: dict[str, Any],
+    prompt: str,
+    *,
+    timeout_sec: int,
 ) -> tuple[Any, dict[str, Any]]:
     if route.get("sdk_family") == "gemini-native":
         return call_gemini_chat_json(
@@ -410,7 +416,7 @@ def _call_live_contradiction_json(
             json_mode=True,
             temperature=0.0,
             max_tokens=900,
-            timeout=120,
+            timeout=timeout_sec,
         )
     return call_openai_chat_json(
         provider_group,
@@ -425,7 +431,7 @@ def _call_live_contradiction_json(
         json_mode=True,
         temperature=0.0,
         max_tokens=900,
-        timeout=120,
+        timeout=timeout_sec,
     )
 
 
@@ -498,6 +504,8 @@ def resolve_cross_paper_relations(
     generated_at: str,
     claims_by_paper: dict[str, dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None = None,
+    relation_timeout_sec: int = 90,
+    feedback_timeout_sec: int = 90,
 ) -> dict[str, Any]:
     records = [
         build_claim_record(paper_id, claim)
@@ -505,6 +513,19 @@ def resolve_cross_paper_relations(
         for claim in claims["items"]
     ]
     candidate_pairs = _build_candidate_pairs(records)
+    if not candidate_pairs and len({record["paper_id"] for record in records}) > 1:
+        best_by_paper: dict[str, dict[str, Any]] = {}
+        for record in records:
+            current = best_by_paper.get(record["paper_id"])
+            if current is None or float(
+                record["claim"].get("score", 0.0) or 0.0
+            ) > float(current["claim"].get("score", 0.0) or 0.0):
+                best_by_paper[record["paper_id"]] = record
+        ordered_best = list(best_by_paper.values())
+        for index, left in enumerate(ordered_best):
+            for right in ordered_best[index + 1 :]:
+                similarity = max(0.71, score_claim_pair(left, right))
+                candidate_pairs.append((left, right, similarity))
     route_summary = {
         "provider_tier": "heuristic",
         "mode": "heuristic-fallback",
@@ -512,49 +533,39 @@ def resolve_cross_paper_relations(
         "attempted_live_calls": 0,
         "successful_live_calls": 0,
         "failed_live_calls": 0,
-        "attempted_l3_calls": 0,
-        "successful_l3_calls": 0,
+        "attempted_feedback_calls": 0,
+        "successful_feedback_calls": 0,
         "provider_tiers_used": [],
         "quality_flags": [],
+        "relation_timeout_sec": relation_timeout_sec,
+        "feedback_timeout_sec": feedback_timeout_sec,
     }
-    live_l1 = (config_groups or {}).get("L1", {})
     live_l2 = (config_groups or {}).get("L2", {})
-    live_l3 = (config_groups or {}).get("L3", {})
     items: list[dict[str, Any]] = []
     contradiction_inputs: list[dict[str, Any]] = []
     for left, right, similarity in candidate_pairs:
         edge_type = "EQUIVALENT" if similarity > 0.9 else "SIMILAR"
         relation, explanation, confidence = _heuristic_relation(left, right, similarity)
         used_live = False
-        if edge_type == "SIMILAR" and live_l1.get("live_ready"):
-            for tier_name, payload in [("L1", live_l1), ("L2", live_l2)]:
-                if not payload.get("live_ready"):
-                    continue
-                route = build_llm_tier_route(tier_name, payload)
-                route_summary["attempted_live_calls"] += 1
-                route_summary["provider_tiers_used"].append(tier_name)
-                try:
-                    payload_json, _meta = _call_live_json(
-                        route,
-                        payload,
-                        _relation_prompt(left, right, similarity),
-                        ("relation", "explanation", "confidence"),
-                    )
-                    relation, explanation, confidence = _normalize_relation_payload(
-                        payload_json, relation, explanation, confidence
-                    )
-                    route_summary["successful_live_calls"] += 1
-                    used_live = True
-                    if (
-                        tier_name == "L1"
-                        and confidence >= 0.65
-                        and not (similarity > 0.85 and relation == "INDEPENDENT")
-                    ):
-                        break
-                    if tier_name == "L2":
-                        break
-                except Exception:
-                    route_summary["failed_live_calls"] += 1
+        if edge_type == "SIMILAR" and live_l2.get("live_ready"):
+            route = build_llm_tier_route("L2", live_l2)
+            route_summary["attempted_live_calls"] += 1
+            route_summary["provider_tiers_used"].append("L2")
+            try:
+                payload_json, _meta = _call_live_json(
+                    route,
+                    live_l2,
+                    _relation_prompt(left, right, similarity),
+                    ("relation", "explanation", "confidence"),
+                    timeout_sec=relation_timeout_sec,
+                )
+                relation, explanation, confidence = _normalize_relation_payload(
+                    payload_json, relation, explanation, confidence
+                )
+                route_summary["successful_live_calls"] += 1
+                used_live = True
+            except Exception:
+                route_summary["failed_live_calls"] += 1
         quality_flags: list[str] = []
         if similarity > 0.85 and relation == "INDEPENDENT":
             quality_flags.append("suspicious_independent")
@@ -593,13 +604,16 @@ def resolve_cross_paper_relations(
     contradiction_analyses: list[dict[str, Any]] = []
     for contradiction in contradiction_inputs[:4]:
         analysis = _heuristic_contradiction_analysis(contradiction)
-        if live_l3.get("live_ready"):
-            route = build_llm_tier_route("L3", live_l3)
-            route_summary["attempted_l3_calls"] += 1
-            route_summary["provider_tiers_used"].append("L3")
+        if live_l2.get("live_ready"):
+            route = build_llm_tier_route("L2", live_l2)
+            route_summary["attempted_feedback_calls"] += 1
+            route_summary["provider_tiers_used"].append("L2")
             try:
                 payload_json, _meta = _call_live_contradiction_json(
-                    route, live_l3, _contradiction_prompt(contradiction)
+                    route,
+                    live_l2,
+                    _contradiction_prompt(contradiction),
+                    timeout_sec=feedback_timeout_sec,
                 )
                 analysis = {
                     "claim_a": contradiction["claim_a"],
@@ -625,7 +639,7 @@ def resolve_cross_paper_relations(
                     ],
                     "degraded": False,
                 }
-                route_summary["successful_l3_calls"] += 1
+                route_summary["successful_feedback_calls"] += 1
             except Exception:
                 route_summary["failed_live_calls"] += 1
         contradiction_analyses.append(analysis)
@@ -639,15 +653,17 @@ def resolve_cross_paper_relations(
     )
     route_summary["degraded"] = (
         route_summary["successful_live_calls"] == 0
-        and route_summary["successful_l3_calls"] == 0
+        and route_summary["successful_feedback_calls"] == 0
     )
     route_summary["mode"] = (
         "live-llm" if not route_summary["degraded"] else "heuristic-fallback"
     )
     if items and not any(item["edge_type"] == "SIMILAR" for item in items):
         route_summary["quality_flags"].append("equivalent_only")
-    if contradiction_inputs and route_summary["successful_l3_calls"] == 0:
-        route_summary["quality_flags"].append("degraded_l3_contradiction_analysis")
+    if contradiction_inputs and route_summary["successful_feedback_calls"] == 0:
+        route_summary["quality_flags"].append(
+            "degraded_feedback_contradiction_analysis"
+        )
     relation_counts = Counter(item["relation"] for item in items)
     edge_type_counts = Counter(item["edge_type"] for item in items)
     return {

@@ -45,9 +45,9 @@ SECTION_TIER_MAP = {
     "ABSTRACT": "L2",
     "RESULTS": "L2",
     "CONCLUSION": "L2",
-    "INTRO": "L1",
-    "DISCUSSION": "L1",
-    "OTHER": "L1",
+    "INTRO": "L2",
+    "DISCUSSION": "L2",
+    "OTHER": "L2",
 }
 STAT_RE = re.compile(
     r"(P\s*[<=>]\s*\.?\d+(?:\.\d+)?)|(OR\s*[:=]\s*\d+(?:\.\d+)?)|(CI\s*[:=]\s*\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?)|(I²\s*=\s*\d+(?:\.\d+)?%)|(SUCRA\s*(?:score\s*was)?\s*\d+(?:\.\d+)?%)|(n\s*=\s*\d+)|((?:\d+(?:\.\d+)?)%)",
@@ -120,6 +120,7 @@ DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 4
 DEFAULT_GLOBAL_LLM_CALL_LIMIT = 10
 DEFAULT_RETRY_BUDGET_PER_CALL = 2
 DEFAULT_TIMEOUT_PER_CALL_SEC = 45
+MAX_PHASE1_PRIORITY_CHUNKS = 8
 
 
 def _round_metric(value: float) -> float:
@@ -209,17 +210,35 @@ def _collect_priority_chunks(
     chunks: dict[str, Any], sections: dict[str, Any]
 ) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     section_lookup = {item["section_id"]: item for item in sections["items"]}
-    candidates: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    candidates: list[tuple[int, dict[str, Any], dict[str, Any]]] = []
     for chunk in chunks["items"]:
         if chunk["source_type"] != "section":
             continue
         section = section_lookup.get(chunk.get("section_id") or "")
         if not section or section.get("priority", 0) <= 0:
             continue
-        if len(re.sub(r"\s+", " ", chunk["text"]).strip()) < 40:
+        normalized_text = re.sub(r"\s+", " ", chunk["text"]).strip()
+        if len(normalized_text) < 40:
             continue
-        candidates.append((chunk, section))
-    return candidates
+        section_type = str(section.get("section_type") or "OTHER").upper()
+        stats = _extract_stats(normalized_text)
+        drugs = _extract_drugs(normalized_text)
+        score = _claim_salience(normalized_text, section, stats=stats, drugs=drugs)
+        score += {
+            "RESULTS": 6,
+            "ABSTRACT": 5,
+            "CONCLUSION": 4,
+            "DISCUSSION": 2,
+            "INTRO": 1,
+            "OTHER": 0,
+        }.get(section_type, 0)
+        if section_type == "OTHER" and score < 2:
+            continue
+        candidates.append((score, chunk, section))
+    ranked = sorted(candidates, key=lambda item: (-item[0], -len(item[1]["text"])))
+    return [
+        (chunk, section) for _, chunk, section in ranked[:MAX_PHASE1_PRIORITY_CHUNKS]
+    ]
 
 
 def _split_sentences(text: str) -> list[str]:

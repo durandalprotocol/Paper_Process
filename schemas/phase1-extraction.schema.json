@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase1-extraction.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "paper_id",
+    "phase",
+    "generated_at",
+    "prepared_input_path",
+    "route",
+    "claims",
+    "evidences",
+    "entities",
+    "summary"
+  ],
+  "properties": {
+    "run_id": {"type": "string"},
+    "paper_id": {"type": "string"},
+    "phase": {"const": "phase1"},
+    "generated_at": {"type": "string"},
+    "prepared_input_path": {"type": "string"},
+    "route": {"type": "object"},
+    "claims": {"type": "array", "items": {"type": "object"}},
+    "evidences": {"type": "array", "items": {"type": "object"}},
+    "entities": {"type": "array", "items": {"type": "object"}},
+    "summary": {"type": "object"}
+  }
+}
