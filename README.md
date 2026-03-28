@@ -25,6 +25,7 @@
 
 ```powershell
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 5 --paper-concurrency-limit 1
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase3 --run-id <run_id>
@@ -34,6 +35,7 @@
 说明：
 
 - `phase0` 直接消费真实 `paper-assets/<paper_id>/content/content.json`、`parse/mineru/full.md`、`layout.json`、`images/*` 与 `parse-artifact-manifest.json`
+- `phase0` 默认启用 paper-level 并发（当前默认上限为 `min(5, paper_count)`）；如需回退到串行基线，可显式传 `--paper-concurrency-limit 1`
 - `phase1~3` 只消费上游 validated artifacts，不直接回读原始输入目录
 - `run-all` 负责在同一 `run_id` 下串联 Phase0→3
 - 若 live provider / OCR 已通过环境变量，或通过仓库内 `credentials/credentials.json`（正式默认源）启用，`phase0/figures.json` 与 `phase1/claims.json` 必须写出脱敏 route 摘要，证明 live 路径被触发
@@ -85,6 +87,7 @@ runs/<run_id>/
 - run_id
 - paper 集合与输入来源
 - 每阶段状态
+- `phase_stats` / `concurrency_stats` / `llm_stats` / `embedding_stats`
 - provider tier 摘要
 - degraded 标记
 - 关键 artifact 路径

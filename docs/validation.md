@@ -62,6 +62,7 @@
    - `uncovered_priority_headings`
 3. 上述字段属于**诊断 / 反作弊证据**，用于证明 pass 不是靠 gate 放水、静默跳过 chunk 或减少 `priority>0` coverage 换来的。
 4. `run-manifest` 现要求正式落盘 `phase_stats` / `concurrency_stats` / `llm_stats` / `embedding_stats`；即便只跑 `phase0`，也必须写出真实 `phase0.duration_sec` 与当前 run 的串行 / 并发基线。
+5. `phase0` 的 paper-level 并发必须由真实产物证明：`manifest.concurrency_stats.paper_max > 1`，且 `logs/*/index.json` 中至少存在多个 `phase0:paper_start` / `phase0:paper` 事件显示重叠活跃论文数。
 
 ### 最小审计命令（5-paper phase0）
 
@@ -91,6 +92,12 @@ print(json.dumps({
     'embedding_stats': manifest['embedding_stats'],
 }, ensure_ascii=False, indent=2))
 PY
+```
+
+若需要强制回退到串行基线，可使用：
+
+```powershell
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 5 --paper-concurrency-limit 1
 ```
 
 ## 真实命令回归基线

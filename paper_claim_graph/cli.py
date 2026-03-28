@@ -3,7 +3,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from threading import Lock
 from time import perf_counter
 from typing import Any
 
@@ -102,6 +104,35 @@ def _mark_invalid_run(
 
 def _round_metric(value: float) -> float:
     return round(float(value), 3)
+
+
+def _resolve_paper_concurrency_limit(
+    requested_limit: int | None, paper_count: int
+) -> int:
+    if paper_count <= 0:
+        return 0
+    if requested_limit is None:
+        return min(5, paper_count)
+    return max(1, min(requested_limit, paper_count))
+
+
+def _average_concurrency(
+    transitions: list[tuple[float, int]], *, started_at: float, ended_at: float
+) -> float:
+    if ended_at <= started_at:
+        return 0.0
+    total_weighted_concurrency = 0.0
+    previous_time = started_at
+    previous_level = 0
+    for timestamp, level in sorted(transitions, key=lambda item: item[0]):
+        bounded_timestamp = min(max(timestamp, started_at), ended_at)
+        total_weighted_concurrency += (
+            max(0.0, bounded_timestamp - previous_time) * previous_level
+        )
+        previous_time = bounded_timestamp
+        previous_level = level
+    total_weighted_concurrency += max(0.0, ended_at - previous_time) * previous_level
+    return _round_metric(total_weighted_concurrency / max(ended_at - started_at, 0.001))
 
 
 def _phase0_coverage_metrics(
@@ -651,12 +682,19 @@ def build_paper_manifest(
 
 
 def run_phase0(
-    run_id: str | None, input_root: str, paper_limit: int | None, paper_id: str | None
+    run_id: str | None,
+    input_root: str,
+    paper_limit: int | None,
+    paper_id: str | None,
+    paper_concurrency_limit: int | None = None,
 ) -> str:
     run_id = run_id or new_run_id()
     phase_started_perf = perf_counter()
     config = load_config()
     papers = discover_papers(input_root, paper_limit=paper_limit, paper_id=paper_id)
+    resolved_paper_concurrency_limit = _resolve_paper_concurrency_limit(
+        paper_concurrency_limit, len(papers)
+    )
     run_dir = ensure_run_workspace(run_id)
     setup_loggers(
         run_dir=str(run_dir),
@@ -670,6 +708,7 @@ def run_phase0(
         paper_limit=paper_limit,
         paper_id=paper_id,
         paper_count=len(papers),
+        paper_concurrency_limit=resolved_paper_concurrency_limit,
     )
     paper_manifest = build_paper_manifest(run_id, input_root, papers)
     paper_manifest_path = run_dir / "paper-manifest.json"
@@ -699,97 +738,155 @@ def run_phase0(
     phase_artifacts: list[str] = []
     paper_routes: list[dict[str, Any]] = []
     paper_durations_sec: list[float] = []
-    for paper in papers:
+    paper_concurrency_transitions: list[tuple[float, int]] = [(phase_started_perf, 0)]
+    concurrency_lock = Lock()
+    active_papers = 0
+    completed_papers = 0
+
+    def _mark_paper_started() -> dict[str, int]:
+        nonlocal active_papers
+        with concurrency_lock:
+            active_papers += 1
+            paper_concurrency_transitions.append((perf_counter(), active_papers))
+            return {
+                "active_papers": active_papers,
+                "queued_papers": max(0, len(papers) - active_papers - completed_papers),
+            }
+
+    def _mark_paper_finished() -> dict[str, int]:
+        nonlocal active_papers, completed_papers
+        with concurrency_lock:
+            active_papers = max(0, active_papers - 1)
+            completed_papers += 1
+            paper_concurrency_transitions.append((perf_counter(), active_papers))
+            return {
+                "active_papers": active_papers,
+                "queued_papers": max(0, len(papers) - active_papers - completed_papers),
+            }
+
+    def _run_phase0_for_paper(paper: dict[str, Any]) -> dict[str, Any]:
         paper_started_perf = perf_counter()
         generated_at = now_iso()
-        log_step("phase0:paper_start", run_id=run_id, paper_id=paper["paper_id"])
-        paper_dir = run_dir / "papers" / paper["paper_id"] / "phase0"
-        content = _load_json(Path(paper["input_paths"]["content_path"]))
-        clean_text = normalize_markdown(
-            Path(paper["input_paths"]["markdown_path"]).read_text(encoding="utf-8")
-        )
-        parse_manifest = _load_json(Path(paper["input_paths"]["parse_manifest_path"]))
-        image_paths = [
-            item
-            for item in parse_manifest.get("files", [])
-            if item.startswith("images/")
-        ]
-        image_paths = [
-            f"{Path(paper['input_paths']['images_dir']).as_posix()}/{Path(item).name}"
-            for item in image_paths
-        ]
-
-        sections = extract_sections(clean_text, paper["paper_id"], run_id, generated_at)
-        tables = extract_tables(
-            clean_text, sections, paper["paper_id"], run_id, generated_at
-        )
-        figures = extract_figures(
-            clean_text,
-            image_paths,
-            sections,
-            paper["paper_id"],
-            run_id,
-            generated_at,
-            route=ocr_route,
-            ocr_group=config["groups"]["OCR"],
-        )
-        paper_route = figures["route"]
-        paper_routes.append(paper_route)
-        chunks = build_chunks(
-            paper["paper_id"], run_id, generated_at, sections, tables, figures
-        )
-
-        sections_path = paper_dir / "sections.json"
-        chunks_path = paper_dir / "chunks.json"
-        tables_path = paper_dir / "tables.json"
-        figures_path = paper_dir / "figures.json"
-        _write_validated_json(sections_path, sections, "phase0-sections")
-        _write_validated_json(chunks_path, chunks, "phase0-chunks")
-        _write_validated_json(tables_path, tables, "phase0-tables")
-        _write_validated_json(figures_path, figures, "phase0-figures")
-        phase0_gate = _evaluate_phase0_gate(sections, chunks, tables, figures)
-        artifact_paths = [
-            _as_posix(sections_path),
-            _as_posix(chunks_path),
-            _as_posix(tables_path),
-            _as_posix(figures_path),
-        ]
-        phase_artifacts.extend(artifact_paths)
-        _log_artifact_writes(
-            "phase0:artifact",
-            artifact_paths,
+        start_snapshot = _mark_paper_started()
+        log_step(
+            "phase0:paper_start",
+            run_id=run_id,
             paper_id=paper["paper_id"],
-            provider_tier=paper_route["provider_tier"],
-            degraded=paper_route["degraded"],
+            active_papers=start_snapshot["active_papers"],
+            queued_papers=start_snapshot["queued_papers"],
+            paper_concurrency_limit=resolved_paper_concurrency_limit,
         )
-        update_paper_phase(
-            manifest,
-            paper["paper_id"],
-            "phase0",
-            status="completed",
-            artifact_paths=artifact_paths,
-            degraded=paper_route["degraded"],
-            provider_tier=paper_route["provider_tier"],
-            message=(
-                f"content provider={content.get('provider', 'unknown')} figure_mode={paper_route['mode']} "
+        artifact_paths: list[str] = []
+        phase0_gate: dict[str, Any] = {
+            "passed": False,
+            "failures": ["P0-RUNTIME"],
+            "warnings": [],
+            "metrics": {},
+        }
+        content_provider = "unknown"
+        figures_summary = {"figure_count": 0, "live_figure_count": 0}
+        paper_route = {
+            "provider_tier": ocr_route["provider_tier"],
+            "degraded": True,
+            "mode": "phase0-runtime-failure",
+            "sdk_family": ocr_route.get("sdk_family", "none"),
+            "request_mode": ocr_route.get("request_mode", "none"),
+            "config_source": ocr_route.get("config_source", "none"),
+        }
+        paper_status = "failed"
+        paper_error = ""
+        paper_message = "Phase0 runtime failed before per-paper gate completion."
+        try:
+            paper_dir = run_dir / "papers" / paper["paper_id"] / "phase0"
+            content = _load_json(Path(paper["input_paths"]["content_path"]))
+            content_provider = str(content.get("provider", "unknown"))
+            clean_text = normalize_markdown(
+                Path(paper["input_paths"]["markdown_path"]).read_text(encoding="utf-8")
+            )
+            parse_manifest = _load_json(
+                Path(paper["input_paths"]["parse_manifest_path"])
+            )
+            image_paths = [
+                item
+                for item in parse_manifest.get("files", [])
+                if item.startswith("images/")
+            ]
+            image_paths = [
+                f"{Path(paper['input_paths']['images_dir']).as_posix()}/{Path(item).name}"
+                for item in image_paths
+            ]
+
+            sections = extract_sections(
+                clean_text, paper["paper_id"], run_id, generated_at
+            )
+            tables = extract_tables(
+                clean_text, sections, paper["paper_id"], run_id, generated_at
+            )
+            figures = extract_figures(
+                clean_text,
+                image_paths,
+                sections,
+                paper["paper_id"],
+                run_id,
+                generated_at,
+                route=ocr_route,
+                ocr_group=config["groups"]["OCR"],
+            )
+            figures_summary = figures["summary"]
+            paper_route = figures["route"]
+            chunks = build_chunks(
+                paper["paper_id"], run_id, generated_at, sections, tables, figures
+            )
+
+            sections_path = paper_dir / "sections.json"
+            chunks_path = paper_dir / "chunks.json"
+            tables_path = paper_dir / "tables.json"
+            figures_path = paper_dir / "figures.json"
+            _write_validated_json(sections_path, sections, "phase0-sections")
+            _write_validated_json(chunks_path, chunks, "phase0-chunks")
+            _write_validated_json(tables_path, tables, "phase0-tables")
+            _write_validated_json(figures_path, figures, "phase0-figures")
+            phase0_gate = _evaluate_phase0_gate(sections, chunks, tables, figures)
+            artifact_paths = [
+                _as_posix(sections_path),
+                _as_posix(chunks_path),
+                _as_posix(tables_path),
+                _as_posix(figures_path),
+            ]
+            _log_artifact_writes(
+                "phase0:artifact",
+                artifact_paths,
+                paper_id=paper["paper_id"],
+                provider_tier=paper_route["provider_tier"],
+                degraded=paper_route["degraded"],
+            )
+            paper_status = "completed"
+            paper_message = (
+                f"content provider={content_provider} figure_mode={paper_route['mode']} "
                 f"sdk_family={paper_route.get('sdk_family', 'none')} "
-                f"live_figures={figures['summary'].get('live_figure_count', 0)}"
-            ),
-        )
-        _paper_phase_entry(manifest, paper["paper_id"], "phase0")["gate"] = phase0_gate
+                f"live_figures={figures_summary.get('live_figure_count', 0)}"
+            )
+        except Exception as exc:
+            paper_error = f"{type(exc).__name__}: {exc}"
+
         paper_duration_sec = _round_metric(perf_counter() - paper_started_perf)
-        paper_durations_sec.append(paper_duration_sec)
+        finish_snapshot = _mark_paper_finished()
         log_data(
             "phase0:paper",
             {
+                "status": paper_status,
                 "duration_sec": paper_duration_sec,
                 "artifact_count": len(artifact_paths),
                 "image_count": paper["image_count"],
-                "figure_count": figures["summary"]["figure_count"],
-                "live_figure_count": figures["summary"].get("live_figure_count", 0),
+                "figure_count": figures_summary.get("figure_count", 0),
+                "live_figure_count": figures_summary.get("live_figure_count", 0),
                 "sdk_family": paper_route.get("sdk_family", "none"),
                 "request_mode": paper_route.get("request_mode", "none"),
                 "config_source": paper_route.get("config_source", "none"),
+                "paper_concurrency_limit": resolved_paper_concurrency_limit,
+                "active_papers_at_start": start_snapshot["active_papers"],
+                "active_papers_after_finish": finish_snapshot["active_papers"],
+                "queued_papers_after_finish": finish_snapshot["queued_papers"],
                 "section_chunk_count": phase0_gate["metrics"].get(
                     "section_chunk_count", 0
                 ),
@@ -808,10 +905,56 @@ def run_phase0(
                 "short_chunk_count": phase0_gate["metrics"].get("short_chunk_count", 0),
                 "long_chunk_count": phase0_gate["metrics"].get("long_chunk_count", 0),
                 "gate_failures": phase0_gate.get("failures", []),
+                "error": paper_error,
             },
             paper_id=paper["paper_id"],
             provider_tier=paper_route["provider_tier"],
             degraded=paper_route["degraded"],
+        )
+        return {
+            "paper": paper,
+            "artifact_paths": artifact_paths,
+            "phase0_gate": phase0_gate,
+            "paper_route": paper_route,
+            "paper_duration_sec": paper_duration_sec,
+            "status": paper_status,
+            "message": paper_message
+            if not paper_error
+            else f"{paper_message} error={paper_error}",
+        }
+
+    paper_results: list[tuple[int, dict[str, Any]]] = []
+    if resolved_paper_concurrency_limit <= 1:
+        for index, paper in enumerate(papers):
+            paper_results.append((index, _run_phase0_for_paper(paper)))
+    else:
+        with ThreadPoolExecutor(
+            max_workers=resolved_paper_concurrency_limit
+        ) as executor:
+            future_map = {
+                executor.submit(_run_phase0_for_paper, paper): index
+                for index, paper in enumerate(papers)
+            }
+            for future in as_completed(future_map):
+                paper_results.append((future_map[future], future.result()))
+
+    for _, paper_result in sorted(paper_results, key=lambda item: item[0]):
+        paper = paper_result["paper"]
+        paper_routes.append(paper_result["paper_route"])
+        paper_durations_sec.append(paper_result["paper_duration_sec"])
+        phase_artifacts.extend(paper_result["artifact_paths"])
+        update_paper_phase(
+            manifest,
+            paper["paper_id"],
+            "phase0",
+            status=paper_result["status"],
+            artifact_paths=paper_result["artifact_paths"],
+            degraded=paper_result["paper_route"]["degraded"],
+            provider_tier=paper_result["paper_route"]["provider_tier"],
+            message=paper_result["message"],
+        )
+        _paper_phase_entry(manifest, paper["paper_id"], "phase0")["gate"] = (
+            paper_result["phase0_gate"]
         )
 
     phase0_failures = [
@@ -848,7 +991,14 @@ def run_phase0(
         for paper in manifest["papers"]
         if paper.get("phases", {}).get("phase0", {}).get("gate", {}).get("failures")
     )
-    phase0_duration_sec = _round_metric(perf_counter() - phase_started_perf)
+    phase_finished_perf = perf_counter()
+    phase0_duration_sec = _round_metric(phase_finished_perf - phase_started_perf)
+    paper_max = max((level for _, level in paper_concurrency_transitions), default=0)
+    paper_avg = _average_concurrency(
+        paper_concurrency_transitions,
+        started_at=phase_started_perf,
+        ended_at=phase_finished_perf,
+    )
     merge_manifest_telemetry(
         manifest,
         phase_stats={
@@ -860,8 +1010,8 @@ def run_phase0(
             }
         },
         concurrency_stats={
-            "paper_max": 1 if papers else 0,
-            "paper_avg": _round_metric(1.0 if papers else 0.0),
+            "paper_max": paper_max,
+            "paper_avg": paper_avg,
             "chunk_max": 0,
             "chunk_avg": 0.0,
             "llm_peak_inflight": 0,
@@ -887,6 +1037,7 @@ def run_phase0(
             "llm_stats": manifest["llm_stats"],
             "embedding_stats": manifest["embedding_stats"],
             "paper_durations_sec": paper_durations_sec,
+            "paper_concurrency_limit": resolved_paper_concurrency_limit,
         },
         provider_tier=ocr_route["provider_tier"],
         degraded=any(route["degraded"] for route in paper_routes)
@@ -1330,10 +1481,18 @@ def run_phase3(run_id: str) -> str:
 
 
 def run_all(
-    run_id: str | None, input_root: str, paper_limit: int | None, paper_id: str | None
+    run_id: str | None,
+    input_root: str,
+    paper_limit: int | None,
+    paper_id: str | None,
+    paper_concurrency_limit: int | None = None,
 ) -> str:
     run_id = run_phase0(
-        run_id=run_id, input_root=input_root, paper_limit=paper_limit, paper_id=paper_id
+        run_id=run_id,
+        input_root=input_root,
+        paper_limit=paper_limit,
+        paper_id=paper_id,
+        paper_concurrency_limit=paper_concurrency_limit,
     )
     run_phase1(run_id)
     run_phase2(run_id)
@@ -1356,6 +1515,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser_phase0.add_argument("--paper-limit", type=int, default=None)
     parser_phase0.add_argument("--paper-id", default=None)
     parser_phase0.add_argument("--run-id", default=None)
+    parser_phase0.add_argument("--paper-concurrency-limit", type=int, default=None)
 
     parser_phase1 = subparsers.add_parser("phase1")
     parser_phase1.add_argument("--run-id", required=True)
@@ -1375,6 +1535,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser_run_all.add_argument("--paper-limit", type=int, default=None)
     parser_run_all.add_argument("--paper-id", default=None)
     parser_run_all.add_argument("--run-id", default=None)
+    parser_run_all.add_argument("--paper-concurrency-limit", type=int, default=None)
 
     return parser
 
@@ -1383,7 +1544,13 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     if args.command == "phase0":
-        run_phase0(args.run_id, args.input_root, args.paper_limit, args.paper_id)
+        run_phase0(
+            args.run_id,
+            args.input_root,
+            args.paper_limit,
+            args.paper_id,
+            args.paper_concurrency_limit,
+        )
     elif args.command == "phase1":
         run_phase1(args.run_id)
     elif args.command == "phase2":
@@ -1393,7 +1560,13 @@ def main() -> int:
     elif args.command == "private-config-bridge":
         run_private_config_bridge(args.source, args.target)
     elif args.command == "run-all":
-        run_all(args.run_id, args.input_root, args.paper_limit, args.paper_id)
+        run_all(
+            args.run_id,
+            args.input_root,
+            args.paper_limit,
+            args.paper_id,
+            args.paper_concurrency_limit,
+        )
     return 0
 
 

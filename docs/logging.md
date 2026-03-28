@@ -40,7 +40,7 @@ Paper claim graph 的日志必须同时服务：
 | 场景 | 最低日志要求 |
 |------|--------------|
 | CLI 启动 | 记录 run_id、phase、paper_limit / run_id 参数 |
-| Phase0 paper lifecycle | 记录 `phase0:paper_start` 与 `phase0:paper` 摘要，至少包含 `duration_sec`、`section_chunk_count`、`priority_char_coverage_ratio`、`short_chunk_count`、`long_chunk_count` |
+| Phase0 paper lifecycle | 记录 `phase0:paper_start` 与 `phase0:paper` 摘要，至少包含 `duration_sec`、`section_chunk_count`、`priority_char_coverage_ratio`、`short_chunk_count`、`long_chunk_count`、`active_papers`/`paper_concurrency_limit` |
 | Phase0 写文件 | 记录 sections/chunks/tables/figures 产物路径 |
 | Phase0 live OCR | 记录 provider_tier、sdk_family、request_mode、request_path、config_source、degraded、attempted_live_calls、successful_live_calls、reason |
 | Phase1 provider 路由 | 记录 provider_tier、sdk_family、request_mode、request_path、config_source、degraded、reason |
@@ -56,6 +56,7 @@ Paper claim graph 的日志必须同时服务：
 - `flow.log`：阶段启动、provider 路由、聚合摘要、warning/failure。
 - `data.log`：per-paper 摘要、artifact 写入、关键统计。
 - `index.json`：至少镜像 `step` / `data` / `warning` 级事件，并保留 `run_id`、`phase`、`paper_id`（若适用）、`provider_tier`、`degraded`、`artifact_path`（若适用）；当落盘 `run:telemetry` 时，必须可回读四类 telemetry 对象。
+- 当 `phase0` 开启 paper-level 并发时，`index.json` 中的 `phase0:paper_start` / `phase0:paper` 必须能回读 `active_papers`、`queued_papers` 或等价字段，用于证明真实并发发生而非仅修改 telemetry 汇总值。
 
 ## 约束
 

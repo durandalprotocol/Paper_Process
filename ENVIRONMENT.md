@@ -104,6 +104,13 @@ if (Test-Path schemas) { 'schemas ready' } else { 'missing schemas' }
 if (Test-Path .opencode\runtime\current-phase.json) { 'phase runtime ready' } else { 'missing current-phase.json' }
 ```
 
+## Phase0 并发运行边界
+
+- `phase0` 默认启用 paper-level 并发，默认上限为 `min(5, paper_count)`。
+- 可通过 CLI 参数 `--paper-concurrency-limit <N>` 覆盖；`1` 表示显式回退到串行基线。
+- `manifest.concurrency_stats.paper_max` / `paper_avg` 与 `logs/*/index.json` 中的 `phase0:paper_start` / `phase0:paper` 共同作为真实并发证据。
+- 任何并发提速都不得减少 `priority>0` coverage，也不得把 full paper 冒充 abstract-only。
+
 ## 真实命令入口
 
 | 场景 | 命令 | 期望 |

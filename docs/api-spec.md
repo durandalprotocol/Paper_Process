@@ -9,11 +9,11 @@
 | 命令 | 输入 | 输出 | 错误语义 |
 |------|------|------|----------|
 | `private-config-bridge` | `--source` `--target?` | 输出一个 **repo 外** JSON 路径；仅作兼容导出/调试辅助，不再是正式运行前提 | source 不存在、source/target 非法、target 位于 repo 内时非零退出 |
-| `phase0` | `--input-root` `--paper-limit` / `--paper-id` | `runs/<run_id>/papers/<paper_id>/phase0/*.json`；`figures.json` 需带脱敏 `route`、`sdk_family`、`request_mode` 与 figure 结构化摘要 | 输入文件缺失、schema 校验失败、live OCR 调用失败时非零退出或安全降级 |
+| `phase0` | `--input-root` `--paper-limit` / `--paper-id` / `--paper-concurrency-limit?` | `runs/<run_id>/papers/<paper_id>/phase0/*.json`；`figures.json` 需带脱敏 `route`、`sdk_family`、`request_mode` 与 figure 结构化摘要 | 输入文件缺失、schema 校验失败、live OCR 调用失败时非零退出或安全降级 |
 | `phase1` | `--run-id` | `runs/<run_id>/papers/<paper_id>/phase1/*.json`；`claims.json` 需带脱敏 `route`、`sdk_family`、`request_mode` | 上游 phase0 artifacts 缺失、不合法或未通过 hard gate 时非零退出；live LLM 调用失败时安全降级 |
 | `phase2` | `--run-id` | `runs/<run_id>/graph/phase2/{graph,relations,confidence}.json` | phase1 artifacts 缺失、不合法或未通过 hard gate 时非零退出，并把 manifest 标记为 `invalid_run=true` |
 | `phase3` | `--run-id` | `runs/<run_id>/reports/phase3/{clusters,matrix,controversy-report}.json` | phase2 artifacts 缺失、不合法或未通过 hard gate 时非零退出，并把 manifest 标记为 `invalid_run=true` |
-| `run-all` | `--input-root` `--paper-limit` | 同一 `run_id` 下 phase0~3 全部产物 | 任一阶段失败或 gate 阻断即非零退出；manifest 需记录 `blocked_after_phase` 与 `gate_failures[]` |
+| `run-all` | `--input-root` `--paper-limit` / `--paper-concurrency-limit?` | 同一 `run_id` 下 phase0~3 全部产物 | 任一阶段失败或 gate 阻断即非零退出；manifest 需记录 `blocked_after_phase` 与 `gate_failures[]` |
 
 ## 文件合同
 
@@ -32,6 +32,7 @@
 - runtime 默认可直接读取仓库内 `credentials/credentials.json`；环境变量可覆盖；`PAPER_CLAIM_GRAPH_PRIVATE_CONFIG` 仅作可选兼容补充
 - `manifest.json` 可额外记录 `invalid_run`、`blocked_after_phase`、`gate_failures[]` 等质量门禁状态
 - `manifest.json` 现正式要求落盘 `phase_stats` / `concurrency_stats` / `llm_stats` / `embedding_stats`
+- `phase0` 默认以 `min(5, paper_count)` 启用 paper-level 并发；可通过 `--paper-concurrency-limit 1` 回退到串行基线
 - `papers[*].phases.phase0.gate.metrics` 必须包含 `section_chunk_count`、`priority_section_count`、`covered_priority_section_count`、`covered_priority_char_count`、`priority_char_coverage_ratio`、`short_chunk_count`、`long_chunk_count` 等反作弊审计字段；这些字段用于解释历史 fail / 当前 pass 的差异，不改变原有 hard gate 的通过门槛
 
 ## Phase2 / Phase3 合同补充
