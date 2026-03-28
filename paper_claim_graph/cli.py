@@ -467,7 +467,17 @@ def _phase0_coverage_metrics(
     priority_sections = [
         item for item in sections["items"] if item.get("priority", 0) > 0
     ]
-    covered_section_ids = {item.get("section_id") for item in section_chunks}
+    covered_section_ids: set[str] = set()
+    for item in section_chunks:
+        section_id = item.get("section_id")
+        if section_id:
+            covered_section_ids.add(str(section_id))
+        source_ref = item.get("source_ref") or {}
+        covered_section_ids.update(
+            str(section_id)
+            for section_id in source_ref.get("merged_section_ids") or []
+            if section_id
+        )
     uncovered_priority_sections = [
         item
         for item in priority_sections

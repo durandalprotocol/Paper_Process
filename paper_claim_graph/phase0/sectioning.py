@@ -261,6 +261,22 @@ SUPPORTING_INFO_HEADING_RE = re.compile(
     r"other potential sources of bias|control group:|study start and end dates:)",
     re.IGNORECASE,
 )
+PLAIN_LANGUAGE_START_RE = re.compile(r"^plainlanguagesummary$", re.IGNORECASE)
+PLAIN_LANGUAGE_END_RE = re.compile(
+    r"(?:summary of findings|background)",
+    re.IGNORECASE,
+)
+EMPTY_CONTAINER_HEADINGS = {
+    "intervention review",
+    "abstract",
+    "results",
+    "secondary outcomes",
+    "blood pressure for antihypertensive drugs",
+    "discussion",
+}
+LOW_SIGNAL_DISCUSSION_HEADINGS = {
+    "summary of main results",
+}
 
 
 def _looks_like_reference_heading(heading: str, heading_norm: str) -> bool:
@@ -374,8 +390,35 @@ def _previous_content_section_type(
 
 def _contextualize_sections(sections: list[dict[str, Any]]):
     supporting_info_mode = False
+    plain_language_mode = False
     for index, section in enumerate(sections):
         heading_norm = str(section.get("heading_norm") or "")
+        section_text = str(section.get("text") or "").strip()
+        if PLAIN_LANGUAGE_END_RE.search(heading_norm):
+            plain_language_mode = False
+        if PLAIN_LANGUAGE_START_RE.fullmatch(heading_norm):
+            plain_language_mode = True
+        elif _is_plain_language_heading(heading_norm):
+            plain_language_mode = True
+        if (
+            plain_language_mode
+            and section.get("section_type") != "METADATA"
+            and not PLAIN_LANGUAGE_END_RE.search(heading_norm)
+        ):
+            section["section_type"] = "METADATA"
+            section["priority"] = 0
+            section["skip_reason"] = "plain-language duplicate section"
+            continue
+        if not section_text and heading_norm in EMPTY_CONTAINER_HEADINGS:
+            section["section_type"] = "METADATA"
+            section["priority"] = 0
+            section["skip_reason"] = "empty container heading"
+            continue
+        if heading_norm in LOW_SIGNAL_DISCUSSION_HEADINGS:
+            section["section_type"] = "METADATA"
+            section["priority"] = 0
+            section["skip_reason"] = "duplicate discussion summary"
+            continue
         if SUPPORTING_INFO_START_RE.search(heading_norm):
             supporting_info_mode = True
         if OUTCOME_HEADING_RE.fullmatch(heading_norm):
