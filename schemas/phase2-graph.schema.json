@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase2-graph.schema.json",
+  "type": "object",
+  "required": ["run_id", "phase", "generated_at", "papers", "nodes", "edges", "summary"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "phase": {"const": "phase2"},
+    "generated_at": {"type": "string"},
+    "papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["paper_id", "paper_weight", "is_abstract_only", "claim_count", "evidence_count"],
+        "properties": {
+          "paper_id": {"type": "string"},
+          "paper_weight": {"type": "number", "minimum": 0, "maximum": 1},
+          "is_abstract_only": {"type": "boolean"},
+          "claim_count": {"type": "integer", "minimum": 0},
+          "evidence_count": {"type": "integer", "minimum": 0},
+          "entity_count": {"type": "integer", "minimum": 0},
+          "dominant_topics": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "node_type", "label"],
+        "properties": {
+          "node_id": {"type": "string"},
+          "node_type": {"type": "string", "enum": ["paper", "claim", "evidence", "drug"]},
+          "label": {"type": "string"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["edge_id", "source", "target", "edge_type", "weight"],
+        "properties": {
+          "edge_id": {"type": "string"},
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "edge_type": {"type": "string", "enum": ["CONTAINS", "SUPPORTS", "CONTRADICTS", "ABOUT_DRUG", "EQUIVALENT", "SIMILAR"]},
+          "relation": {"type": ["string", "null"]},
+          "weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["node_count", "edge_count", "paper_count", "claim_count", "evidence_count", "drug_count", "relation_counts", "cross_paper_edge_count"],
+      "properties": {
+        "node_count": {"type": "integer", "minimum": 0},
+        "edge_count": {"type": "integer", "minimum": 0},
+        "paper_count": {"type": "integer", "minimum": 0},
+        "claim_count": {"type": "integer", "minimum": 0},
+        "evidence_count": {"type": "integer", "minimum": 0},
+        "drug_count": {"type": "integer", "minimum": 0},
+        "relation_counts": {"type": "object"},
+        "cross_paper_edge_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

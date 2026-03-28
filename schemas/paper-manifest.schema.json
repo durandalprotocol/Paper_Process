@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "paper-manifest.schema.json",
+  "type": "object",
+  "required": ["run_id", "input_root", "paper_count", "papers"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "input_root": {"type": "string"},
+    "paper_count": {"type": "integer", "minimum": 1},
+    "papers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["paper_id", "content_path", "markdown_path", "layout_path", "parse_manifest_path", "image_count"],
+        "properties": {
+          "paper_id": {"type": "string"},
+          "content_path": {"type": "string"},
+          "markdown_path": {"type": "string"},
+          "layout_path": {"type": "string"},
+          "parse_manifest_path": {"type": "string"},
+          "image_count": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

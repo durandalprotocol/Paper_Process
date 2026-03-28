@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase0-chunks.schema.json",
+  "type": "object",
+  "required": ["run_id", "paper_id", "phase", "items", "summary"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "paper_id": {"type": "string"},
+    "phase": {"const": "phase0"},
+    "generated_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chunk_id", "source_type", "chunk_type", "text", "word_count", "source_ref"],
+        "properties": {
+          "chunk_id": {"type": "string"},
+          "section_id": {"type": ["string", "null"]},
+          "source_type": {"enum": ["section", "table", "figure"]},
+          "chunk_type": {"enum": ["section", "table", "figure"]},
+          "text": {"type": "string"},
+          "char_start": {"type": ["integer", "null"], "minimum": 0},
+          "char_end": {"type": ["integer", "null"], "minimum": 0},
+          "word_count": {"type": "integer", "minimum": 0},
+          "source_ref": {"type": "object"}
+        }
+      }
+    },
+    "summary": {"type": "object"}
+  }
+}

@@ -1,67 +1,63 @@
-# Python 单仓库模板
+# Paper Claim Graph
 
 ## 项目定位
 
-这是一个 **docs-first、card-first、Python-only** 的单仓库模板。
+本仓库当前承载一个 **docs-first、card-first、Python-only** 的 paper claim graph MVP。
 
-它的目标不是提供某个固定业务，而是提供一套可复用的工程骨架，让后续项目在以下方面保持高一致性：
-- 文档先行
-- 多文档职责清晰
-- 计划先锁定后执行
-- 主 / 子 agent 分工明确
-- phase 负责流程控制，card 目录负责业务产物沉淀
-- 真实命令测试优先
-- Schema / 日志 / 校验闭环
+目标是在不引入 HTTP 服务的前提下，围绕真实 `paper-assets/` 输入建立统一 CLI 与 typed artifacts 流水线：
 
-## 核心原则
+- Phase0：清洗 / 章节切分 / 表格 / 图注 / chunk 输出
+- Phase1：claims / evidences / entities 抽取
+- Phase2：claim graph / relations / confidence 构建
+- Phase3：clusters / matrix / controversy report 聚合
 
-1. **文档优先**：README / ENVIRONMENT / docs/* / AGENTS.md 为一等资产
-2. **Card 优先**：Feature / Debug 都必须沉淀到 `docs/cards/YYYY-MM-DD-[topic]/` 下的版本化产物
-3. **锁定后执行**：只有 `PLAN_LOCKED=true` 的最新 `card-vN.md` 才能进入 execute / test
-4. **主 / 子 agent 分工**：主 agent 负责 phase 流转、审查和决策；子 agent 负责正式产物
-5. **原生委派可见**：scan / draft / replay_build 由主 agent 显式委派给子 agent，不再隐藏在插件内部
-6. **真实命令测试**：禁止用 pytest 代替主验证路径
-7. **Compact 可恢复**：compact 后优先依赖 phase 指针与 card 目录产物恢复主线，而不是依赖长对话记忆
-8. **Replay 真实来源**：execute 允许基于真实来源 replay 做高频回归；test 必须使用非 replay 真实数据做正式验收
+本次 MVP 基线面向当前 **10 篇**真实 paper-assets，但 CLI、manifest、schema 与目录结构必须保持对 **15+ papers** 可扩展。
 
-## Bootstrap
+## 核心边界
 
-首次进入仓库后，先补齐本地依赖，再运行基线检查：
+1. `paper-assets/` 是 immutable real inputs。
+2. `runs/<run_id>/` 是 canonical runtime outputs。
+3. 旧的 `paper-assets/*/claims/claims.json` 只可做参考样本，不是本系统 canonical 输出。
+4. 对外接口以 **CLI + 文件契约** 为主；`openapi/openapi.yaml` 维持最小 health baseline。
+5. 明文 API key / 私有 endpoint 不得落盘到 repo、docs、cards、artifacts 或运行产物。
+
+## 统一 CLI
 
 ```powershell
-python -m pip install -r requirements.txt
-if (Get-Command bun -ErrorAction SilentlyContinue) { 'bun ready' } else { 'missing bun' }
-Push-Location .opencode
-bun install
-Pop-Location
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id>
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id>
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase3 --run-id <run_id>
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 10
 ```
 
 说明：
-- `requirements.txt` 负责 Python 侧依赖（如 `jsonschema`）
-- `.opencode/package.json` 负责本地 OpenCode 插件依赖
-- 手动运行插件导入检查前，必须先满足 `bun` 可用且 `.opencode` 依赖已安装
-- 若仓库内存在 `.venv\Scripts\python.exe`，真实命令验证优先使用该解释器，避免 PATH 上其他 Python 环境缺少依赖
+
+- `phase0` 直接消费真实 `paper-assets/<paper_id>/content/content.json`、`parse/mineru/full.md`、`layout.json`、`images/*` 与 `parse-artifact-manifest.json`
+- `phase1~3` 只消费上游 validated artifacts，不直接回读原始输入目录
+- `run-all` 负责在同一 `run_id` 下串联 Phase0→3
+- 若 live provider / OCR 已通过环境变量，或通过仓库内 `credentials/credentials.json`（正式默认源）启用，`phase0/figures.json` 与 `phase1/claims.json` 必须写出脱敏 route 摘要，证明 live 路径被触发
+- 若 live provider / OCR 未配置，命令必须安全降级或明确失败，不能伪造 live 结论
 
 ## 仓库结构
 
 ```text
 .
 ├── AGENTS.md
-├── .opencode/
-│   ├── agents/
-│   ├── plugins/
-│   ├── runtime/
-│   ├── skills/
-│   └── package.json
-├── README.md
 ├── ENVIRONMENT.md
-├── opencode.json
-├── config/
+├── README.md
 ├── docs/
-│   ├── cards/
-│   └── *.md
 ├── openapi/
 ├── paper-assets/
+├── paper_claim_graph/
+│   ├── cli.py
+│   ├── config.py
+│   ├── run_manifest.py
+│   ├── phase0/
+│   ├── phase1/
+│   ├── phase2/
+│   ├── phase3/
+│   └── providers/
 ├── runs/
 ├── schemas/
 ├── logs.py
@@ -69,118 +65,109 @@ Pop-Location
 └── requirements.txt
 ```
 
-## 多文档职责
+## 运行产物约定
 
-| 文档 | 职责 |
-|------|------|
-| README.md | 项目目标、范围边界、结构、主流程、真实命令入口 |
-| AGENTS.md | 项目级 agent / phase / plugin 约束与恢复规则 |
-| ENVIRONMENT.md | 环境拓扑、变量、配置来源、前置检查、排障入口 |
-| docs/index.md | 文档索引与阅读顺序 |
-| docs/workflows.md | init / feature-plan / debug_plan / execute / test 工作流 |
-| docs/contracts.md | phase / card / docs / Schema / OpenAPI / 代码之间的契约关系 |
-| docs/module-dependencies.md | 模块与依赖关系说明 |
-| docs/domain-models.md | 领域对象与数据模型约定 |
-| docs/openapi.md / docs/api-spec.md | OpenAPI 合同与接口说明 |
-| docs/json-schema.md | Schema 约束与命名规则 |
-| docs/error-semantics.md | 错误语义与失败约定 |
-| docs/logging.md | 日志策略与关键字段 |
-| docs/validation.md | 输入 / 输出 / 文件级校验策略 |
-| docs/troubleshooting.md | 常见故障与定位手册 |
-| docs/cards/README.md | card 目录结构、产物类型与锁定规则 |
-
-## Card 规则
-
-计划卡统一放在：
-- `docs/cards/YYYY-MM-DD-[topic]/`
-
-目录下至少允许出现：
-- `card-vN.md`
-- `architecture-scan-vN.md`
-- `architecture-review-vN.md`
-- `ask-notes-vN.md`
-- `replay-plan-vN.md`
-- `replay-sources-vN.md`
-- `replay-report-vN.md`
-- `execute-report-vN.md`
-- `test-report-vN.md`
-- `artifacts/*.json`
-
-规则：
-- 同主题规划必须升级版本号
-- card 目录是唯一业务产物归档中心
-- execute / test 开始前必须检查最新 `card-vN.md` 存在且 `PLAN_LOCKED=true`
-- feature / debug 计划锁定前必须写出 `artifacts/validation-targets.json`
-- replay 相关产物必须和当前 card 目录绑定，不允许散落在 phase 或临时目录
-- `phase` 只保存轻量恢复指针，不保存业务正文
-
-## Agent 分工
-
-| Agent | 职责 |
-|-------|------|
-| python | 接收用户意图、维护 phase、原生委派子 agent、审查结果、决定下一步 |
-| python-ask | 只读回答事实问题；仅在显式允许时提供仓库外补充分析 |
-| python-init | 初始化文档、cards 与真实命令基线 |
-| python-feature-plan | 分别承接 feature 的 scan / draft 两次原生委派，并延续同一 card 工作流 |
-| python-replay-build | 基于真实来源构建 replay 环境、数据来源卡与 regression profile |
-| python-debug-plan | 先复现再输出 debug 计划并写入 card |
-| python-execute | 基于 locked card + replay 资产小步修改、小步回归，并回写 execute-report |
-| python-test | 按锁定 card 做非 replay 真实验证，并回写 test-report |
-
-## Feature 默认路径
+每次运行固定写入：
 
 ```text
-feature_intake
-  -> feature_arch_scan
-  -> feature_arch_review
-  -> feature_plan_draft
-  -> plan_locked
-  -> replay_build
-  -> replay_locked
-  -> executing
-  -> testing
-  -> mcp_review
-  -> done
+runs/<run_id>/
+├── manifest.json
+├── paper-manifest.json
+├── papers/<paper_id>/phase0/{sections,chunks,tables,figures}.json
+├── papers/<paper_id>/phase1/{claims,evidences,entities}.json
+├── graph/phase2/{graph,relations,confidence}.json
+├── reports/phase3/{clusters,matrix,controversy-report}.json
+└── logs/
 ```
 
-约束：
-- `feature_arch_scan` 是 feature 阶段唯一允许全仓扫描的阶段
-- `feature_arch_scan` / `feature_plan_draft` 由主 agent 显式原生委派给 `python-feature-plan`
-- `feature_plan_draft` 禁止 repo-wide rescan，连续性依赖当前 card 目录产物
-- `feature_plan_draft` 锁定前必须写出 `artifacts/validation-targets.json`
-- `plan_locked` 后必须先做 replay build，再进入 execute
-- `replay_build` 由主 agent 显式原生委派给 `python-replay-build`
-- execute 每完成一组强相关改动，必须立即做最小相关真实回归
-- 若涉及 UI / 交互 / CLI 可见行为，必须立刻做对应真实入口验证；MCP 只是其中一种手段
-- test 不能把 replay 结果当最终结论
-- ask 默认不走，只有用户明确要求、scan 后仍无法定夺、或需要仓库外最佳实践时才允许
+`manifest.json` 负责记录：
 
-## OpenCode 项目级配置
+- run_id
+- paper 集合与输入来源
+- 每阶段状态
+- provider tier 摘要
+- degraded 标记
+- 关键 artifact 路径
 
-- 项目根 `opencode.json` 只保留**可移植**配置，不绑定任何机器私有 provider
-- 默认 agent 固定为 `python`
-- 项目内 `.opencode/agents/` 提供 `python` 主 agent 与 `python-*` 子 agent
-- 项目内 `.opencode/skills/` 是唯一权威 workflow skill 目录
-- 项目内 `.opencode/plugins/` 提供 `phase-guard.ts` 与 `compaction.ts`
-- `phase-guard.ts` 只负责 phase guard 与 phase_update，不再负责子会话编排
-- Provider 由使用者机器的全局 OpenCode 配置提供
-- MCP 属于可选增强，不作为项目可运行的前置条件
-- 外部动态裁剪插件当前配置为 `@tarquinen/opencode-dcp@latest`
+`graph/phase2/*.json` 当前合同：
 
-## 真实命令测试入口基线
+- `graph.json`：显式输出 `paper` / `claim` / `evidence` / `drug` 节点，以及 `CONTAINS` / `SUPPORTS|CONTRADICTS` / `ABOUT_DRUG` / `EQUIVALENT|SIMILAR` 边。
+- `relations.json`：显式输出跨论文关系、relation route 摘要、矛盾分析与 quality flags。
+- `confidence.json`：显式输出 claim 级 `base_confidence` / `final_confidence`、传播收敛状态与 feedback checks。
 
-| 场景 | 命令 | 期望结果 |
-|------|------|----------|
-| 最小可运行 | `.venv\Scripts\python.exe -m py_compile logs.py validators.py` | 基础设施文件可通过语法检查 |
-| 关键流程（Schema 列举） | `.venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"` | 输出非空 schema 列表，包含 `error`、`health_response`、`meta` |
-| 异常输入（缺失 Schema） | `.venv\Scripts\python.exe -c "import validators; validators.load_schema('missing_schema')"` | 抛出 `FileNotFoundError`，错误信息包含 `Schema 不存在` |
-| 配置结构检查 | `.venv\Scripts\python.exe -c "import json, pathlib; json.loads(pathlib.Path('opencode.json').read_text(encoding='utf-8')); print('ok')"` | 输出 `ok` |
-| phase 运行态检查 | `.venv\Scripts\python.exe -c "import json, pathlib; print(json.loads(pathlib.Path('.opencode/runtime/current-phase.json').read_text(encoding='utf-8'))['phase'])"` | 输出合法 phase 值（初始化前默认 `idle`） |
-| 插件语法检查 | `Push-Location .opencode; bun -e "await import('./plugins/phase-guard.ts'); await import('./plugins/compaction.ts'); console.log('ok')"; Pop-Location` | 输出 `ok`（前提：已安装 bun 且已执行 `bun install`） |
+`reports/phase3/*.json` 当前合同：
 
-## 工作流入口
+- `clusters.json`：输出 representative、global_confidence、`by_paper[]` 与 `cross_paper_stats`。
+- `matrix.json`：输出 `rows=clusters`、`columns=papers`、单元格 `{stance, confidence}`。
+- `controversy-report.json`：输出结构化争议两侧、原因、severity，并在降级时显式写 `degraded` 与 `quality_flag`。
 
-- 初始化：`python-init`
-- 新功能：`python -> python-feature-plan(scan) -> feature_arch_review -> python-feature-plan(draft) -> python-replay-build -> python-execute -> python-test`
-- 排障：`python-debug-plan -> python-execute -> python-test`
-- 查询：`python-ask`
+## 配置与安全
+
+所有 provider 配置按以下优先级读取：
+
+1. 环境变量：`L1_*`、`L2_*`、`L3_*`、`OCR_*`、`EMBEDDING_*`
+2. 仓库内 `credentials/credentials.json`（正式默认源）
+3. 可选本地私有配置路径：由环境变量 `PAPER_CLAIM_GRAPH_PRIVATE_CONFIG` 指向 JSON 文件（兼容旧流程，不再是正式运行前提）
+
+其中：
+
+- 环境变量始终覆盖其他来源。
+- 若未设置环境变量，runtime 会直接读取仓库内 `credentials/credentials.json`。
+- `private-config-bridge` 仍可保留为可选导出/兼容工具，但正式运行不再依赖 repo 外路径。
+- manifest / logs / docs / cards 仍然只允许记录脱敏 provider 摘要，不记录 secret 原文。
+
+如需把仓库内配置导出到 repo 外临时文件，可选执行：
+
+```powershell
+.venv\Scripts\python.exe -m paper_claim_graph.cli private-config-bridge --source credentials/credentials.json
+```
+
+当前 MVP 默认提供：
+
+- 安全配置读取
+- provider tier 摘要
+- 基于 `provider + base_url + model family` 的 SDK / endpoint 路由判定（不是只看模型名）
+- 无 secret 的 manifest / 日志 / schema 校验
+- live OCR figure enrichment 与最小 live LLM claim extraction
+- 未配置或 live 调用失败时的降级路径
+
+当前已验证的 provider SDK / endpoint 路由约束：
+
+- `Deepseek + deepseek-*` 走 **OpenAI SDK / chat.completions**
+- `Foxcode/newcli codex + gpt-5.4` 走 **直连 `httpx` /responses SSE**：不要依赖顶层 `instructions`，而是把约束放进 `input[]` 内的 `developer/system` message，并从 `response.completed` 提取最终 `output_text`
+- `Foxcode/newcli + https://code.newcli.com/gemini + gemini-*` 走 **Gemini SDK / generateContent**，固定 `apiVersion=v1beta`，并使用 `http2=False` 的自定义 `httpx` client
+- `google/gemini-*` 若经由 `OpenRouter` 暴露，仍走 **OpenAI SDK**，不能因为模型名含 `gemini` 就强制走 Gemini SDK
+- 运行时代码允许为 OpenAI-compatible SDK 推导请求基路径，但**不会回写凭据源文件内容**
+
+当前 MVP **不**在仓库中保存任何明文 key / base URL 快照。
+
+`credentials/credentials.json` 现为正式默认 runtime 配置源；若用户曾在对话、日志或外部渠道暴露过凭据，必须轮换已暴露凭据，但不要在 docs / report / 运行产物中复写这些值。
+
+## 质量门禁与 invalid run 语义
+
+- `phase0` 产物必须满足 LaTeX 清洗、断词修复、section typing / priority / filtering、chunk/table/figure contract，才能放行到 `phase1`
+- `phase1` 产物必须满足 claim / evidence / entity hard gates，才能放行到 `phase2`
+- `phase2` 产物必须满足图节点/边、跨论文关系、边权与置信传播 hard gates，才能放行到 `phase3`
+- `phase3` 产物必须满足 cluster representative / matrix / controversy-report 合同，且不得重新引入 metadata 污染标签
+- `phase2` 或更早阶段若 hard gate 失败，`phase2` / `phase3` / `run-all` 必须把当前 run 标记为 `invalid_run=true`，并记录 `blocked_after_phase` 与 `gate_failures[]`
+- execute 阶段允许用 replay 做高频回归，但 replay 结论不能替代 formal test；formal test 仍必须使用非 replay 真实数据
+
+## 文档与工作流
+
+- `AGENTS.md`：phase / card / replay / execute / test 纪律
+- `ENVIRONMENT.md`：环境与配置边界
+- `docs/index.md`：文档阅读顺序
+- `docs/validation.md`：schema 校验与 replay / test 边界
+- `docs/cards/2026-03-27-paper-claim-graph/card-v2.md`：当前锁定计划卡
+
+## 真实命令回归入口
+
+```powershell
+.venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py
+.venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 10
+```
+
+execute 阶段可结合 replay 做高频回归；formal test 仍必须使用非 replay 真实数据重新验收。

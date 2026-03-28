@@ -38,7 +38,13 @@
    API_KEY=sk-mNO47kKKfV04weXrQZM0joFdOCaFbZxdgLyr7SgLgW3izG8W                  │
 │  成本：高                                                │
 │  速度：慢                                                │
-│  场景：少量、高难度、需要深度推理                         │
+│  场景：少量、高难度、需要深度推理    
+
+    Embedding
+    BaseURL=https://api.bltcy.ai/
+    Model=text-embedding-3-large
+    API_KEY=sk-mNO47kKKfV04weXrQZM0joFdOCaFbZxdgLyr7SgLgW3izG8W
+                     │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
 ```

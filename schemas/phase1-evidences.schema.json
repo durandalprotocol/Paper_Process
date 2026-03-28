@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase1-evidences.schema.json",
+  "type": "object",
+  "required": ["run_id", "paper_id", "phase", "items", "summary"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "paper_id": {"type": "string"},
+    "phase": {"const": "phase1"},
+    "generated_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "claim_id", "chunk_id", "text_span", "exact_quote", "stance", "type", "strength", "char_start", "char_end", "location_hint", "confidence"],
+        "properties": {
+          "evidence_id": {"type": "string"},
+          "claim_id": {"type": "string"},
+          "chunk_id": {"type": "string"},
+          "section_id": {"type": ["string", "null"]},
+          "text_span": {"type": "string"},
+          "exact_quote": {"type": "string"},
+          "stance": {"type": "string"},
+          "type": {"type": "string"},
+          "strength": {"type": "integer", "minimum": 1, "maximum": 5},
+          "char_start": {"type": "integer", "minimum": 0},
+          "char_end": {"type": "integer", "minimum": 1},
+          "location_hint": {"type": "string"},
+          "confidence": {"type": "number"}
+        }
+      }
+    },
+    "summary": {"type": "object"}
+  }
+}

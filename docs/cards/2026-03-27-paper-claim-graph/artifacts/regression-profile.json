@@ -1,0 +1,107 @@
+{
+  "topic": "paper-claim-graph",
+  "workflow": "feature_change",
+  "phase": "replay_build",
+  "card_path": "docs/cards/2026-03-27-paper-claim-graph/card-v2.md",
+  "selected_option": "Artifact-First Batch Pipeline",
+  "mcp_required": false,
+  "run_snapshot_ready": false,
+  "replay_lock_candidate": true,
+  "replay_lock_rationale": "Execute-start replay inputs are now documented from real paper-assets and redacted config structure; Phase1-Phase3 snapshot replay is explicitly deferred until the first execute-generated run exists.",
+  "fast_checks": [
+    {
+      "id": "compile_and_schema_list",
+      "command": ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py && .venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
+      "purpose": "Fast structural check before stage execution",
+      "requires_run_snapshot": false,
+      "replay_assets": [
+        "docs/cards/2026-03-27-paper-claim-graph/artifacts/replay/config/provider-config-structure.json"
+      ]
+    },
+    {
+      "id": "single_paper_phase0",
+      "command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1",
+      "purpose": "Validate real input ingestion and Phase0 entrypoint on one real paper",
+      "requires_run_snapshot": false,
+      "replay_assets": [
+        "docs/cards/2026-03-27-paper-claim-graph/artifacts/replay/paper-assets/corpus-inventory.json"
+      ]
+    },
+    {
+      "id": "representative_multi_paper_run",
+      "command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3",
+      "purpose": "Use a representative 3-paper subset for execute-fast regression before full 10-paper validation",
+      "requires_run_snapshot": false,
+      "replay_assets": [
+        "docs/cards/2026-03-27-paper-claim-graph/artifacts/replay/paper-assets/representative-subset.json"
+      ]
+    }
+  ],
+  "replay_checks": [
+    {
+      "id": "paper_assets_inventory",
+      "status": "ready",
+      "real_entrypoint": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1",
+      "asset": "docs/cards/2026-03-27-paper-claim-graph/artifacts/replay/paper-assets/corpus-inventory.json",
+      "coverage": [
+        "10-paper immutable input inventory",
+        "path-level regression for content/parse/layout/images presence",
+        "Phase0 input boundary"
+      ],
+      "not_covered": [
+        "Generated Phase0 artifacts",
+        "Phase1-Phase3 outputs"
+      ]
+    },
+    {
+      "id": "representative_subset_execute_regression",
+      "status": "ready",
+      "real_entrypoint": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3",
+      "asset": "docs/cards/2026-03-27-paper-claim-graph/artifacts/replay/paper-assets/representative-subset.json",
+      "coverage": [
+        "Three-paper execute-fast corpus selection",
+        "CLI/file-path focused regression",
+        "High/medium/low complexity paper mix"
+      ],
+      "not_covered": [
+        "10-paper full-run formal conclusion",
+        "Live provider quality"
+      ]
+    },
+    {
+      "id": "first_execute_run_snapshot_capture",
+      "status": "pending_first_execute_run",
+      "real_entrypoint": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> && .venv\\Scripts\\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id> && .venv\\Scripts\\python.exe -m paper_claim_graph.cli phase3 --run-id <run_id>",
+      "asset": "docs/cards/2026-03-27-paper-claim-graph/artifacts/replay/runs/pending-run-snapshots.json",
+      "required_real_sources": [
+        "runs/<run_id>/manifest.json",
+        "runs/<run_id>/papers/<paper_id>/phase0/*.json",
+        "runs/<run_id>/papers/<paper_id>/phase1/*.json",
+        "runs/<run_id>/graph/phase2/*.json",
+        "runs/<run_id>/reports/phase3/*.json"
+      ],
+      "coverage_after_capture": [
+        "Phase1 claim/evidence/entity replay",
+        "Phase2 graph/confidence replay",
+        "Phase3 report replay"
+      ],
+      "not_covered": [
+        "Formal test conclusions",
+        "Unseen fresh inputs"
+      ]
+    }
+  ],
+  "real_test_required": [
+    "Live provider and OCR integrations must be re-validated with non-replay real inputs.",
+    "The full 10-paper MVP run must be re-run outside replay to establish formal correctness and robustness.",
+    "15+ paper scalability claims require a larger real corpus, not replay inference.",
+    "Fresh runs, unseen inputs, and degraded paths require non-replay execution evidence.",
+    "Secret handling and configuration failure modes must be confirmed in a real environment."
+  ],
+  "non_replay_acceptance": [
+    "Replay results are execute feedback only and cannot be written as formal test pass/fail.",
+    "Formal test must use non-replay real data and real commands.",
+    "No plaintext API keys or private endpoints may appear in replay assets, docs, cards, or artifacts.",
+    "Paper-assets remains immutable real input and runs/<run_id> remains the canonical runtime output root."
+  ]
+}

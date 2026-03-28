@@ -64,6 +64,30 @@ const DEBUG_PHASES = new Set([
   "done",
 ]);
 
+const FEATURE_PHASE_ORDER = [
+  "idle",
+  "feature_intake",
+  "feature_arch_scan",
+  "feature_arch_review",
+  "feature_plan_draft",
+  "plan_locked",
+  "replay_build",
+  "replay_locked",
+  "executing",
+  "testing",
+  "mcp_review",
+  "done",
+] as const;
+
+const DEBUG_PHASE_ORDER = [
+  "idle",
+  "debug_plan",
+  "executing",
+  "testing",
+  "mcp_review",
+  "done",
+] as const;
+
 function runtimeFile(directory: string) {
   return path.join(directory, ...RUNTIME_PATH);
 }
@@ -90,7 +114,10 @@ function inferWorkflowFromPhase(phase: string | null | undefined) {
   return null;
 }
 
-function isPhaseAllowedForWorkflow(workflow: string | null | undefined, phase: string | null | undefined) {
+function isPhaseAllowedForWorkflow(
+  workflow: string | null | undefined,
+  phase: string | null | undefined,
+) {
   if (!phase || phase === "idle") return true;
   if (workflow === FEATURE_WORKFLOW) return FEATURE_PHASES.has(phase);
   if (workflow === DEBUG_WORKFLOW) return DEBUG_PHASES.has(phase);
@@ -98,7 +125,10 @@ function isPhaseAllowedForWorkflow(workflow: string | null | undefined, phase: s
   return false;
 }
 
-function allowedPhaseTransitions(workflow: string | null | undefined, phase: string | null | undefined) {
+function allowedPhaseTransitions(
+  workflow: string | null | undefined,
+  phase: string | null | undefined,
+) {
   switch (workflow) {
     case FEATURE_WORKFLOW:
       switch (phase) {
@@ -155,6 +185,127 @@ function allowedPhaseTransitions(workflow: string | null | undefined, phase: str
   }
 }
 
+function getPhaseOrder(workflow: string | null | undefined) {
+  if (workflow === FEATURE_WORKFLOW) return FEATURE_PHASE_ORDER;
+  if (workflow === DEBUG_WORKFLOW) return DEBUG_PHASE_ORDER;
+  return ["idle"] as const;
+}
+
+function getPhaseIndex(
+  workflow: string | null | undefined,
+  phase: string | null | undefined,
+) {
+  const order = getPhaseOrder(workflow);
+  const normalized = phase ?? "idle";
+  return order.indexOf(normalized as never);
+}
+
+function isRollback(
+  workflow: string | null | undefined,
+  currentPhase: string | null | undefined,
+  nextPhase: string | null | undefined,
+) {
+  const currentIndex = getPhaseIndex(workflow, currentPhase);
+  const nextIndex = getPhaseIndex(workflow, nextPhase);
+  if (currentIndex === -1 || nextIndex === -1) return false;
+  return nextIndex < currentIndex;
+}
+
+function normalizePhaseForWorkflow(
+  workflow: string | null | undefined,
+  phase: string | null | undefined,
+): string | null {
+  if (!workflow || workflow === IDLE_WORKFLOW) return "idle";
+  if (!phase) return "idle";
+  if (isPhaseAllowedForWorkflow(workflow, phase)) return phase;
+  return "idle";
+}
+
+function normalizeRollbackState(state: RuntimeState): RuntimeState {
+  const workflow = state.workflow ?? inferWorkflowFromPhase(state.phase) ?? IDLE_WORKFLOW;
+  const phase = normalizePhaseForWorkflow(workflow, state.phase);
+
+  const next: RuntimeState = {
+    ...DEFAULT_STATE,
+    ...state,
+    workflow,
+    phase,
+  };
+
+  if (workflow === FEATURE_WORKFLOW) {
+    const idx = getPhaseIndex(workflow, phase);
+
+    if (idx < getPhaseIndex(workflow, "feature_arch_review")) {
+      next.architecture_selected = false;
+      next.selected_option = null;
+    }
+
+    if (idx < getPhaseIndex(workflow, "plan_locked")) {
+      next.plan_locked = false;
+    }
+
+    if (idx < getPhaseIndex(workflow, "replay_locked")) {
+      next.replay_locked = false;
+      next.replay_card_path = null;
+      next.regression_profile_path = null;
+      next.real_data_sources_confirmed = false;
+    }
+
+    if (idx < getPhaseIndex(workflow, "mcp_review")) {
+      next.require_mcp_review = false;
+    }
+
+    if (phase === "idle") {
+      next.plan_locked = false;
+      next.replay_locked = false;
+      next.require_mcp_review = false;
+      next.replay_card_path = null;
+      next.regression_profile_path = null;
+      next.real_data_sources_confirmed = false;
+      next.architecture_selected = false;
+      next.selected_option = null;
+    }
+
+    return next;
+  }
+
+  if (workflow === DEBUG_WORKFLOW) {
+    const idx = getPhaseIndex(workflow, phase);
+
+    next.architecture_selected = false;
+    next.selected_option = null;
+    next.replay_locked = false;
+    next.replay_card_path = null;
+    next.regression_profile_path = null;
+    next.real_data_sources_confirmed = false;
+
+    if (idx < getPhaseIndex(workflow, "mcp_review")) {
+      next.require_mcp_review = false;
+    }
+
+    return next;
+  }
+
+  return { ...DEFAULT_STATE, ...state, workflow: IDLE_WORKFLOW, phase: "idle" };
+}
+
+function isCrossWorkflowRollback(
+  currentWorkflow: string | null | undefined,
+  currentPhase: string | null | undefined,
+  targetWorkflow: string | null | undefined,
+  nextPhase: string | null | undefined,
+) {
+  if (targetWorkflow == null) return false;
+  if (currentWorkflow == null) return false;
+
+  if (currentWorkflow === targetWorkflow) {
+    return isRollback(targetWorkflow, currentPhase, nextPhase);
+  }
+
+  if (nextPhase == null || nextPhase === "idle") return true;
+  return true;
+}
+
 function requireCardPointers(state: RuntimeState, phase: string) {
   if (!state.card_dir || !state.card_path) {
     throw new Error(`${phase} 阶段要求 current-phase.json 中必须存在 card_dir 与 card_path`);
@@ -204,17 +355,27 @@ function assertRequiredFiles(files: string[], required: string[], stage: string)
   }
 }
 
+function ensureGitManagementCard(files: string[], stage: string) {
+  if (!hasVersionedMarkdown(files, "git-management")) {
+    throw new Error(`${stage} 前必须存在 git-management-vN.md`);
+  }
+}
+
 async function ensureScanArtifacts(directory: string, state: RuntimeState, stage: string) {
   requireCardPointers(state, stage);
   const files = await listCardFiles(directory, state);
   if (!hasVersionedMarkdown(files, "architecture-scan")) {
     throw new Error(`${stage} 前必须存在 architecture-scan-vN.md`);
   }
-  assertRequiredFiles(files, [
-    "artifacts/repo-map.json",
-    "artifacts/dependency-map.json",
-    "artifacts/affected-files.json",
-  ], stage);
+  assertRequiredFiles(
+    files,
+    [
+      "artifacts/repo-map.json",
+      "artifacts/dependency-map.json",
+      "artifacts/affected-files.json",
+    ],
+    stage,
+  );
   return files;
 }
 
@@ -256,11 +417,15 @@ async function ensureReplayArtifacts(directory: string, state: RuntimeState, sta
     throw new Error(`${stage} 前必须存在 replay-report-vN.md`);
   }
   assertRequiredFiles(files, ["artifacts/regression-profile.json"], stage);
-  const replayCardExists = await fileExists(state.replay_card_path ? path.join(directory, state.replay_card_path) : null);
+  const replayCardExists = await fileExists(
+    state.replay_card_path ? path.join(directory, state.replay_card_path) : null,
+  );
   if (!replayCardExists) {
     throw new Error(`${stage} 前 replay_card_path 必须指向当前 card 目录中的有效 replay-sources-vN.md`);
   }
-  const regressionExists = await fileExists(state.regression_profile_path ? path.join(directory, state.regression_profile_path) : null);
+  const regressionExists = await fileExists(
+    state.regression_profile_path ? path.join(directory, state.regression_profile_path) : null,
+  );
   if (!regressionExists) {
     throw new Error(`${stage} 前 regression_profile_path 必须指向有效 artifacts/regression-profile.json`);
   }
@@ -269,63 +434,89 @@ async function ensureReplayArtifacts(directory: string, state: RuntimeState, sta
 
 async function validatePhaseUpdate(
   current: RuntimeState,
-  next: RuntimeState,
+  nextInput: RuntimeState,
   args: Record<string, unknown>,
   directory: string,
 ) {
   const requestedWorkflow = args.workflow;
   const requestedPhase = args.phase;
-  const targetWorkflow = next.workflow ?? inferWorkflowFromPhase(next.phase) ?? current.workflow ?? IDLE_WORKFLOW;
 
-  if (!isPhaseAllowedForWorkflow(targetWorkflow, next.phase)) {
-    throw new Error(`phase=${next.phase} 与 workflow=${targetWorkflow} 不匹配`);
+  const targetWorkflow =
+    nextInput.workflow ?? inferWorkflowFromPhase(nextInput.phase) ?? current.workflow ?? IDLE_WORKFLOW;
+
+  if (!isPhaseAllowedForWorkflow(targetWorkflow, nextInput.phase)) {
+    throw new Error(`phase=${nextInput.phase} 与 workflow=${targetWorkflow} 不匹配`);
   }
 
-  if (typeof requestedWorkflow === "string" && !isPhaseAllowedForWorkflow(requestedWorkflow, next.phase)) {
-    throw new Error(`workflow=${requestedWorkflow} 不允许 phase=${next.phase}`);
+  if (
+    typeof requestedWorkflow === "string" &&
+    !isPhaseAllowedForWorkflow(requestedWorkflow, nextInput.phase)
+  ) {
+    throw new Error(`workflow=${requestedWorkflow} 不允许 phase=${nextInput.phase}`);
   }
 
-  if (requestedWorkflow !== undefined && requestedWorkflow !== current.workflow) {
-    const currentPhase = current.phase ?? "idle";
-    const switchingInPlace = currentPhase !== "idle" && currentPhase !== "done" && requestedPhase === undefined;
-    if (switchingInPlace) {
-      throw new Error("切换 workflow 时，当前 phase 必须为 idle/done，或在同一次 phase_update 中显式推进到新 workflow 的起始 phase");
-    }
+  const currentWorkflow =
+    current.workflow ?? inferWorkflowFromPhase(current.phase) ?? IDLE_WORKFLOW;
+  const currentPhase = current.phase ?? "idle";
+  const nextPhase = nextInput.phase ?? "idle";
+
+  let next = { ...nextInput, workflow: targetWorkflow, phase: nextPhase };
+
+  const workflowChanged =
+    requestedWorkflow !== undefined && targetWorkflow !== currentWorkflow;
+  const phaseChanged =
+    requestedPhase !== undefined && nextPhase !== currentPhase;
+
+  const rollbackLike =
+    workflowChanged ||
+    (phaseChanged &&
+      currentWorkflow === targetWorkflow &&
+      isRollback(targetWorkflow, currentPhase, nextPhase)) ||
+    isCrossWorkflowRollback(currentWorkflow, currentPhase, targetWorkflow, nextPhase);
+
+  if (rollbackLike) {
+    next = normalizeRollbackState(next);
+    return next;
   }
 
-  if (typeof requestedPhase === "string" && requestedPhase !== current.phase) {
-    const transitionWorkflow = current.workflow && current.workflow !== IDLE_WORKFLOW
-      ? current.workflow
-      : targetWorkflow;
+  if (phaseChanged) {
+    const transitionWorkflow =
+      current.workflow && current.workflow !== IDLE_WORKFLOW ? current.workflow : targetWorkflow;
     const allowed = allowedPhaseTransitions(transitionWorkflow, current.phase);
-    if (!allowed.includes(requestedPhase)) {
-      throw new Error(`非法 phase 跳转：workflow=${transitionWorkflow}, ${current.phase ?? "idle"} -> ${requestedPhase}; 允许值=${allowed.join(", ") || "(none)"}`);
+    if (!allowed.includes(nextPhase)) {
+      throw new Error(
+        `非法 phase 跳转：workflow=${transitionWorkflow}, ${current.phase ?? "idle"} -> ${nextPhase}; 允许值=${
+          allowed.join(", ") || "(none)"
+        }`,
+      );
     }
   }
 
-  if (requestedPhase === "feature_arch_scan") {
-    requireCardPointers(next, requestedPhase);
+  if (nextPhase === "feature_arch_scan") {
+    requireCardPointers(next, nextPhase);
   }
-  if (requestedPhase === "feature_arch_review") {
-    await ensureScanArtifacts(directory, next, requestedPhase);
+  if (nextPhase === "feature_arch_review") {
+    await ensureScanArtifacts(directory, next, nextPhase);
   }
-  if (requestedPhase === "feature_plan_draft") {
-    await ensureReviewReady(directory, next, requestedPhase);
+  if (nextPhase === "feature_plan_draft") {
+    await ensureReviewReady(directory, next, nextPhase);
   }
-  if (requestedPhase === "plan_locked") {
+  if (nextPhase === "plan_locked") {
     if (next.plan_locked !== true) {
       throw new Error("进入 plan_locked 前必须先满足 PLAN_LOCKED=true");
     }
-    await ensureReviewReady(directory, next, requestedPhase);
-    await ensureLockedPlanArtifacts(directory, next, requestedPhase);
+    await ensureReviewReady(directory, next, nextPhase);
+    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
+    ensureGitManagementCard(files, nextPhase);
   }
-  if (requestedPhase === "replay_build") {
+  if (nextPhase === "replay_build") {
     if (next.plan_locked !== true) {
       throw new Error("进入 replay_build 前必须先满足 PLAN_LOCKED=true");
     }
-    await ensureLockedPlanArtifacts(directory, next, requestedPhase);
+    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
+    ensureGitManagementCard(files, nextPhase);
   }
-  if (requestedPhase === "replay_locked") {
+  if (nextPhase === "replay_locked") {
     if (next.replay_locked !== true) {
       throw new Error("进入 replay_locked 前必须先满足 replay_locked=true");
     }
@@ -335,89 +526,136 @@ async function validatePhaseUpdate(
     if (next.plan_locked !== true) {
       throw new Error("进入 replay_locked 前必须仍保持 PLAN_LOCKED=true");
     }
-    await ensureLockedPlanArtifacts(directory, next, requestedPhase);
-    await ensureReplayArtifacts(directory, next, requestedPhase);
+    await ensureLockedPlanArtifacts(directory, next, nextPhase);
+    await ensureReplayArtifacts(directory, next, nextPhase);
   }
-  if (requestedPhase === "executing") {
+  if (nextPhase === "executing") {
     if (next.plan_locked !== true) {
       throw new Error("进入 executing 前必须仍保持 PLAN_LOCKED=true");
     }
     if (targetWorkflow === FEATURE_WORKFLOW && next.replay_locked !== true) {
       throw new Error("feature workflow 进入 executing 前必须先满足 replay_locked=true");
     }
-    await ensureLockedPlanArtifacts(directory, next, requestedPhase);
+    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
+    ensureGitManagementCard(files, nextPhase);
     if (targetWorkflow === FEATURE_WORKFLOW) {
-      await ensureReplayArtifacts(directory, next, requestedPhase);
+      await ensureReplayArtifacts(directory, next, nextPhase);
     }
   }
-  if (requestedPhase === "testing") {
+  if (nextPhase === "testing") {
     if (next.plan_locked !== true) {
       throw new Error("进入 testing 前必须仍保持 PLAN_LOCKED=true");
     }
-    await ensureLockedPlanArtifacts(directory, next, requestedPhase);
+    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
+    ensureGitManagementCard(files, nextPhase);
   }
+
+  return next;
 }
 
 export default async function phaseGuardPlugin() {
   return {
     tool: {
       phase_update: tool({
-        description: "更新 .opencode/runtime/current-phase.json。仅写入 phase 控制面，不写业务正文；原生 delegation 由主 agent 负责。",
+        description:
+          "更新 .opencode/runtime/current-phase.json。仅写入 phase 控制面，不写业务正文；支持同 workflow 与跨 workflow 任意回退。回退时自动清理不再成立的锁、路径和确认位。",
         args: {
-          workflow: tool.schema.string().nullable().optional().describe("当前 workflow，例如 feature_change / debug_fix / idle"),
-          phase: tool.schema.string().nullable().optional().describe("当前 phase，例如 feature_arch_scan / feature_plan_draft / plan_locked"),
+          workflow: tool.schema
+            .string()
+            .nullable()
+            .optional()
+            .describe("当前 workflow，例如 feature_change / debug_fix / idle"),
+          phase: tool.schema
+            .string()
+            .nullable()
+            .optional()
+            .describe("当前 phase，例如 feature_arch_scan / feature_plan_draft / plan_locked"),
           card_dir: tool.schema.string().nullable().optional().describe("当前 card 目录相对路径"),
           card_path: tool.schema.string().nullable().optional().describe("当前正式 card 路径"),
           architecture_selected: tool.schema.boolean().optional().describe("是否已选定架构"),
-          selected_option: tool.schema.string().nullable().optional().describe("当前选中的方案，例如 option_a"),
+          selected_option: tool.schema
+            .string()
+            .nullable()
+            .optional()
+            .describe("当前选中的方案，例如 option_a"),
           ask_allowed: tool.schema.boolean().optional().describe("当前是否允许 ask"),
-          allowed_next_agents: tool.schema.array(tool.schema.string()).optional().describe("当前允许的下一步 agent 列表"),
+          allowed_next_agents: tool.schema
+            .array(tool.schema.string())
+            .optional()
+            .describe("当前允许的下一步 agent 列表"),
           plan_locked: tool.schema.boolean().optional().describe("当前是否已 PLAN_LOCKED=true"),
           replay_locked: tool.schema.boolean().optional().describe("当前是否已 replay_locked=true"),
           require_mcp_review: tool.schema.boolean().optional().describe("当前是否需要 mcp_review"),
-          replay_card_path: tool.schema.string().nullable().optional().describe("当前 replay-sources 路径"),
-          regression_profile_path: tool.schema.string().nullable().optional().describe("当前 regression-profile 路径"),
-          real_data_sources_confirmed: tool.schema.boolean().optional().describe("当前是否已确认真实数据来源"),
+          replay_card_path: tool.schema
+            .string()
+            .nullable()
+            .optional()
+            .describe("当前 replay-sources 路径"),
+          regression_profile_path: tool.schema
+            .string()
+            .nullable()
+            .optional()
+            .describe("当前 regression-profile 路径"),
+          real_data_sources_confirmed: tool.schema
+            .boolean()
+            .optional()
+            .describe("当前是否已确认真实数据来源"),
         },
         async execute(args, context) {
           const current = await readState(context.directory);
-          const next: RuntimeState = {
+          const nextInput: RuntimeState = {
             ...current,
-            ...Object.fromEntries(Object.entries(args).filter(([, value]) => value !== undefined)),
+            ...Object.fromEntries(
+              Object.entries(args).filter(([, value]) => value !== undefined),
+            ),
           };
-          await validatePhaseUpdate(current, next, args as Record<string, unknown>, context.directory);
+          const next = await validatePhaseUpdate(
+            current,
+            nextInput,
+            args as Record<string, unknown>,
+            context.directory,
+          );
           await writeState(context.directory, next);
           context.metadata({ title: "phase updated", metadata: next });
           return JSON.stringify(next, null, 2);
         },
       }),
     },
-    async "experimental.chat.system.transform"(_: { sessionID?: string; model: unknown }, output: { system: string[] }) {
+    async "experimental.chat.system.transform"(
+      _: { sessionID?: string; model: unknown },
+      output: { system: string[] },
+    ) {
       const state = await readState(process.cwd());
       const nextPhases = allowedPhaseTransitions(state.workflow ?? IDLE_WORKFLOW, state.phase);
-      output.system.push([
-        "## Project Phase Guard",
-        `- workflow=${state.workflow ?? "idle"}`,
-        `- phase=${state.phase ?? "idle"}`,
-        `- card_dir=${state.card_dir ?? "null"}`,
-        `- card_path=${state.card_path ?? "null"}`,
-        `- selected_option=${state.selected_option ?? "null"}`,
-        `- ask_allowed=${String(state.ask_allowed ?? false)}`,
-        `- plan_locked=${String(state.plan_locked ?? false)}`,
-        `- replay_locked=${String(state.replay_locked ?? false)}`,
-        `- replay_card_path=${state.replay_card_path ?? "null"}`,
-        `- regression_profile_path=${state.regression_profile_path ?? "null"}`,
-        `- allowed_phase_transitions=${nextPhases.join(", ") || "(none)"}`,
-        "",
-        "- feature_arch_scan 阶段由主 agent 原生委派给 python-feature-plan；这是 feature 阶段唯一允许全仓扫描的阶段。",
-        "- feature_plan_draft 阶段由主 agent 原生委派给 python-feature-plan；禁止 repo-wide rescan，连续性依赖当前 card 目录产物，而不是 session id。",
-        "- replay_build 阶段由主 agent 原生委派给 python-replay-build，并在推进 replay_locked 前审查 replay 真实来源与 regression profile。",
-        "- plan_locked=false 时，禁止推进 replay_build / execute / test。",
-        "- replay_locked=false 时，禁止推进 execute。",
-        "- ask_allowed=false 时，不要走 python-ask。",
-        "- test 阶段不得把 replay 结果当最终结论，正式测试必须使用非 replay 真实数据。",
-        "- compact 后恢复时，先读 .opencode/runtime/current-phase.json，再读当前 card 目录最新产物。",
-      ].join("\n"));
+      output.system.push(
+        [
+          "## Project Phase Guard",
+          `- workflow=${state.workflow ?? "idle"}`,
+          `- phase=${state.phase ?? "idle"}`,
+          `- card_dir=${state.card_dir ?? "null"}`,
+          `- card_path=${state.card_path ?? "null"}`,
+          `- selected_option=${state.selected_option ?? "null"}`,
+          `- ask_allowed=${String(state.ask_allowed ?? false)}`,
+          `- plan_locked=${String(state.plan_locked ?? false)}`,
+          `- replay_locked=${String(state.replay_locked ?? false)}`,
+          `- replay_card_path=${state.replay_card_path ?? "null"}`,
+          `- regression_profile_path=${state.regression_profile_path ?? "null"}`,
+          `- allowed_phase_transitions=${nextPhases.join(", ") || "(none)"}`,
+          "",
+          "- 支持同 workflow 与跨 workflow 任意回退；回退时自动清理不再成立的锁、路径和确认位。",
+          "- 前进仍按严格 phase transition 与产物校验执行。",
+          "- feature_arch_scan 阶段由主 agent 原生委派给 python-feature-plan；这是 feature 阶段唯一允许全仓扫描的阶段。",
+          "- feature_plan_draft 阶段由主 agent 原生委派给 python-feature-plan；禁止 repo-wide rescan，连续性依赖当前 card 目录产物，而不是 session id。",
+          "- replay_build 阶段由主 agent 原生委派给 python-replay-build，并在推进 replay_locked 前审查 replay 真实来源与 regression profile。",
+          "- plan_locked=false 时，禁止推进 replay_build / execute / test。",
+          "- replay_locked=false 时，禁止推进 execute。",
+          "- plan_locked / replay_build / executing / testing 前，都必须能在当前 card 目录读到最新 git-management-vN.md。",
+          "- execute 阶段必须遵守“每组强相关改动 -> 最小相关回归 -> 全仓 commit”的节奏，不允许只 add 不 commit。",
+          "- ask_allowed=false 时，不要走 python-ask。",
+          "- test 阶段不得把 replay 结果当最终结论，正式测试必须使用非 replay 真实数据。",
+          "- compact 后恢复时，先读 .opencode/runtime/current-phase.json，再读当前 card 目录最新产物。",
+        ].join("\n"),
+      );
     },
   };
 }

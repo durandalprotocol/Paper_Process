@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase2-relations.schema.json",
+  "type": "object",
+  "required": ["run_id", "phase", "generated_at", "items", "contradiction_analyses", "route", "summary", "quality_flags"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "phase": {"const": "phase2"},
+    "generated_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["relation_id", "source_claim_id", "target_claim_id", "source_paper_id", "target_paper_id", "edge_type", "relation", "similarity", "confidence", "explanation", "quality_flags"],
+        "properties": {
+          "relation_id": {"type": "string"},
+          "source_claim_id": {"type": "string"},
+          "target_claim_id": {"type": "string"},
+          "source_paper_id": {"type": "string"},
+          "target_paper_id": {"type": "string"},
+          "edge_type": {"type": "string", "enum": ["EQUIVALENT", "SIMILAR"]},
+          "relation": {"type": "string", "enum": ["AGREE", "CONTRADICT", "REFINE", "INDEPENDENT"]},
+          "similarity": {"type": "number", "minimum": 0, "maximum": 1},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "explanation": {"type": "string"},
+          "quality_flags": {"type": "array", "items": {"type": "string"}},
+          "used_live_route": {"type": "boolean"},
+          "theme_bucket": {"type": "string"}
+        }
+      }
+    },
+    "contradiction_analyses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_a", "claim_b", "contradiction_type", "root_cause", "possible_reasons", "resolution", "conditions", "degraded"],
+        "properties": {
+          "claim_a": {"type": "object"},
+          "claim_b": {"type": "object"},
+          "contradiction_type": {"type": "string"},
+          "root_cause": {"type": "string"},
+          "possible_reasons": {"type": "array", "items": {"type": "string"}},
+          "resolution": {"type": "string"},
+          "conditions": {"type": "array", "items": {"type": "string"}},
+          "degraded": {"type": "boolean"}
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": ["provider_tier", "mode", "degraded", "attempted_live_calls", "successful_live_calls", "failed_live_calls", "attempted_l3_calls", "successful_l3_calls", "provider_tiers_used", "quality_flags"],
+      "properties": {
+        "provider_tier": {"type": "string"},
+        "mode": {"type": "string"},
+        "degraded": {"type": "boolean"},
+        "attempted_live_calls": {"type": "integer", "minimum": 0},
+        "successful_live_calls": {"type": "integer", "minimum": 0},
+        "failed_live_calls": {"type": "integer", "minimum": 0},
+        "attempted_l3_calls": {"type": "integer", "minimum": 0},
+        "successful_l3_calls": {"type": "integer", "minimum": 0},
+        "provider_tiers_used": {"type": "array", "items": {"type": "string"}},
+        "quality_flags": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["relation_count", "relation_counts", "edge_type_counts", "candidate_pair_count", "contradiction_count"],
+      "properties": {
+        "relation_count": {"type": "integer", "minimum": 0},
+        "relation_counts": {"type": "object"},
+        "edge_type_counts": {"type": "object"},
+        "candidate_pair_count": {"type": "integer", "minimum": 0},
+        "contradiction_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "quality_flags": {"type": "array", "items": {"type": "string"}}
+  }
+}

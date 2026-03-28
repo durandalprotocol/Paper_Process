@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "run-manifest.schema.json",
+  "type": "object",
+  "required": ["run_id", "created_at", "updated_at", "workspace_root", "input_root", "paper_manifest_path", "provider_summary", "papers", "run_phases", "logs", "phase_stats", "concurrency_stats", "llm_stats", "embedding_stats"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "workspace_root": {"type": "string"},
+    "input_root": {"type": "string"},
+    "paper_manifest_path": {"type": "string"},
+    "provider_summary": {"type": "object"},
+    "logs": {"type": "object"},
+    "phase_stats": {
+      "type": "object",
+      "required": ["phase0", "phase1", "phase2", "phase3"],
+      "properties": {
+        "phase0": {
+          "type": "object",
+          "required": ["duration_sec", "paper_count", "papers_completed", "papers_failed_gate"],
+          "properties": {
+            "duration_sec": {"type": "number", "minimum": 0},
+            "paper_count": {"type": "integer", "minimum": 0},
+            "papers_completed": {"type": "integer", "minimum": 0},
+            "papers_failed_gate": {"type": "integer", "minimum": 0}
+          }
+        },
+        "phase1": {
+          "type": "object",
+          "required": ["duration_sec", "paper_count", "papers_completed", "papers_failed_gate"],
+          "properties": {
+            "duration_sec": {"type": "number", "minimum": 0},
+            "paper_count": {"type": "integer", "minimum": 0},
+            "papers_completed": {"type": "integer", "minimum": 0},
+            "papers_failed_gate": {"type": "integer", "minimum": 0}
+          }
+        },
+        "phase2": {
+          "type": "object",
+          "required": ["duration_sec", "paper_count", "papers_completed", "papers_failed_gate"],
+          "properties": {
+            "duration_sec": {"type": "number", "minimum": 0},
+            "paper_count": {"type": "integer", "minimum": 0},
+            "papers_completed": {"type": "integer", "minimum": 0},
+            "papers_failed_gate": {"type": "integer", "minimum": 0}
+          }
+        },
+        "phase3": {
+          "type": "object",
+          "required": ["duration_sec", "paper_count", "papers_completed", "papers_failed_gate"],
+          "properties": {
+            "duration_sec": {"type": "number", "minimum": 0},
+            "paper_count": {"type": "integer", "minimum": 0},
+            "papers_completed": {"type": "integer", "minimum": 0},
+            "papers_failed_gate": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "concurrency_stats": {
+      "type": "object",
+      "required": ["paper_max", "paper_avg", "chunk_max", "chunk_avg", "llm_peak_inflight"],
+      "properties": {
+        "paper_max": {"type": "integer", "minimum": 0},
+        "paper_avg": {"type": "number", "minimum": 0},
+        "chunk_max": {"type": "integer", "minimum": 0},
+        "chunk_avg": {"type": "number", "minimum": 0},
+        "llm_peak_inflight": {"type": "integer", "minimum": 0}
+      }
+    },
+    "llm_stats": {
+      "type": "object",
+      "required": ["attempted", "success", "failed", "retried", "p95_latency_ms"],
+      "properties": {
+        "attempted": {"type": "integer", "minimum": 0},
+        "success": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "retried": {"type": "integer", "minimum": 0},
+        "p95_latency_ms": {"type": "integer", "minimum": 0}
+      }
+    },
+    "embedding_stats": {
+      "type": "object",
+      "required": ["attempted", "batched_calls", "single_calls"],
+      "properties": {
+        "attempted": {"type": "integer", "minimum": 0},
+        "batched_calls": {"type": "integer", "minimum": 0},
+        "single_calls": {"type": "integer", "minimum": 0}
+      }
+    },
+    "run_phases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "degraded", "artifact_paths"],
+        "properties": {
+          "status": {"type": "string"},
+          "degraded": {"type": "boolean"},
+          "provider_tier": {"type": ["string", "null"]},
+          "message": {"type": "string"},
+          "artifact_paths": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["paper_id", "input_paths", "phases"],
+        "properties": {
+          "paper_id": {"type": "string"},
+          "input_paths": {"type": "object"},
+          "phases": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["status", "degraded", "artifact_paths"],
+              "properties": {
+                "status": {"type": "string"},
+                "degraded": {"type": "boolean"},
+                "provider_tier": {"type": ["string", "null"]},
+                "message": {"type": "string"},
+                "artifact_paths": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

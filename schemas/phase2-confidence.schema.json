@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase2-confidence.schema.json",
+  "type": "object",
+  "required": ["run_id", "phase", "generated_at", "items", "propagation", "feedback_checks", "summary", "quality_flags"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "phase": {"const": "phase2"},
+    "generated_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "paper_id", "local_score", "base_confidence", "final_confidence", "evidence_weight_avg", "paper_weight", "cross_paper_agree_count", "cross_paper_contradict_count", "cross_paper_refine_count", "degraded", "quality_flags"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "paper_id": {"type": "string"},
+          "local_score": {"type": "number"},
+          "base_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "final_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence_weight_avg": {"type": "number", "minimum": 0, "maximum": 1},
+          "paper_weight": {"type": "number", "minimum": 0, "maximum": 1},
+          "cross_paper_agree_count": {"type": "integer", "minimum": 0},
+          "cross_paper_contradict_count": {"type": "integer", "minimum": 0},
+          "cross_paper_refine_count": {"type": "integer", "minimum": 0},
+          "degraded": {"type": "boolean"},
+          "quality_flags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "propagation": {
+      "type": "object",
+      "required": ["iterations", "converged", "max_delta", "quality_flags"],
+      "properties": {
+        "iterations": {"type": "integer", "minimum": 0},
+        "converged": {"type": "boolean"},
+        "max_delta": {"type": "number", "minimum": 0},
+        "quality_flags": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "feedback_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "checks"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "checks": {"type": "object"}
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["claim_count", "high_confidence_count", "low_confidence_count", "triggered_feedback_count"],
+      "properties": {
+        "claim_count": {"type": "integer", "minimum": 0},
+        "high_confidence_count": {"type": "integer", "minimum": 0},
+        "low_confidence_count": {"type": "integer", "minimum": 0},
+        "triggered_feedback_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "quality_flags": {"type": "array", "items": {"type": "string"}}
+  }
+}

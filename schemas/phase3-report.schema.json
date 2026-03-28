@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase3-report.schema.json",
+  "type": "object",
+  "required": ["run_id", "phase", "generated_at", "route", "degraded", "quality_flag", "controversies", "notes", "summary"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "phase": {"const": "phase3"},
+    "generated_at": {"type": "string"},
+    "route": {"type": "object"},
+    "degraded": {"type": "boolean"},
+    "quality_flag": {"type": ["string", "null"]},
+    "controversies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["controversy_id", "topic", "side_a", "side_b", "possible_reasons", "severity"],
+        "properties": {
+          "controversy_id": {"type": "integer", "minimum": 1},
+          "topic": {"type": "string"},
+          "side_a": {"type": "object"},
+          "side_b": {"type": "object"},
+          "possible_reasons": {"type": "array", "items": {"type": "string"}},
+          "severity": {"type": "string", "enum": ["high", "medium", "low"]},
+          "degraded": {"type": "boolean"}
+        }
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "summary": {
+      "type": "object",
+      "required": ["controversy_count", "degraded_count"],
+      "properties": {
+        "controversy_count": {"type": "integer", "minimum": 0},
+        "degraded_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "workflow": "debug_fix",
+  "selected_option": "Quality Reclaim Loop",
+  "card_path": "docs/cards/2026-03-27-quality-reclaim/card-v3.md",
+  "git_management_path": "docs/cards/2026-03-27-quality-reclaim/git-management-v1.md",
+  "plan_locked": true,
+  "execute_ready": true,
+  "acceptance_authority": {
+    "primary": "human_input_doc/2026.3.27-quality_reclaim/human_standard_20260327.md",
+    "addition": "human_input_doc/2026.3.27-quality_reclaim/human_standard_20260328_addition_v1.md",
+    "diagnosis": "human_input_doc/2026.3.27-quality_reclaim/hunman_review_20260327.md",
+    "supporting_docs": [
+      "README.md",
+      "ENVIRONMENT.md",
+      "AGENTS.md",
+      ".opencode/runtime/current-phase.json",
+      "docs/cards/2026-03-27-quality-reclaim/card-v2.md",
+      "docs/cards/2026-03-27-quality-reclaim/execute-report-v6.md",
+      "runs/15ad4bdb-d828-48f3-8c94-48ab4fbaf4bf/manifest.json",
+      "runs/b04378e1-19c3-4c63-b14f-958d080c14f0/manifest.json",
+      "runs/d770e084-e087-4eb9-9a0f-a6808ba43fe9/manifest.json",
+      "runs/a458d4a4-080e-4ff7-b835-3990753d9e54/manifest.json"
+    ]
+  },
+  "known_facts": {
+    "default_runtime_config_source": "credentials/credentials.json",
+    "provider_blockers_cleared": [
+      "Deepseek/OpenAI route fixed",
+      "Gemini OCR route fixed",
+      "L3 gpt-5.4 responses route fixed"
+    ],
+    "current_quality_blocker": "5-paper P0-G05 historical/current signature drift remains the top execute issue",
+    "acceptance_extension": "performance concurrency telemetry anti-cheat are formal acceptance requirements",
+    "anti_cheat_rule": "never reduce priority>0 chunk coverage to gain performance",
+    "lock_rationale": "card-v2 already contained execute slices, validation commands, and doc plans; this v3 corrects lock semantics instead of inventing new structure"
+  },
+  "fixed_repro": {
+    "workspace_root": "E:/Workspace/LLM_process",
+    "python": ".venv/Scripts/python.exe",
+    "input_root": "paper-assets",
+    "default_config_source": "credentials/credentials.json",
+    "command_signature_audit": ".venv/Scripts/python.exe -c \"...读取四个 run 的 manifest/index 汇总签名...\"",
+    "command_5paper_phase0": "PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 5",
+    "historical_blocker_runs": [
+      "15ad4bdb-d828-48f3-8c94-48ab4fbaf4bf",
+      "b04378e1-19c3-4c63-b14f-958d080c14f0"
+    ],
+    "current_head_reruns": [
+      "d770e084-e087-4eb9-9a0f-a6808ba43fe9",
+      "a458d4a4-080e-4ff7-b835-3990753d9e54"
+    ]
+  },
+  "reproduction_matrix": [
+    {
+      "id": "A-H1",
+      "category": "historical_p0_g05_blocker",
+      "source": "runs/15ad4bdb-d828-48f3-8c94-48ab4fbaf4bf/manifest.json",
+      "result": "failed",
+      "signature": "invalid_run=true + blocked_after_phase=phase0 + gate_failures=[P0-G05]"
+    },
+    {
+      "id": "A-H2",
+      "category": "historical_p0_g05_blocker",
+      "source": "runs/b04378e1-19c3-4c63-b14f-958d080c14f0/manifest.json",
+      "result": "failed",
+      "signature": "invalid_run=true + blocked_after_phase=phase0 + gate_failures=[P0-G05] + section_chunk_count(017e)=90"
+    },
+    {
+      "id": "A-C1",
+      "category": "current_head_signature_drift",
+      "source": "runs/d770e084-e087-4eb9-9a0f-a6808ba43fe9/manifest.json",
+      "result": "pass_with_unresolved_drift",
+      "signature": "invalid_run=false + gate_failures=[] + section_chunk_count(017e)=89"
+    },
+    {
+      "id": "A-C2",
+      "category": "current_head_signature_drift",
+      "source": "runs/a458d4a4-080e-4ff7-b835-3990753d9e54/manifest.json",
+      "result": "pass_with_unresolved_drift",
+      "signature": "invalid_run=false + gate_failures=[] + section_chunk_count(017e)=89"
+    },
+    {
+      "id": "B-1",
+      "category": "performance_telemetry_gap",
+      "source": "runs/d770e084-e087-4eb9-9a0f-a6808ba43fe9/manifest.json + logs/.../index.json",
+      "result": "failed_or_insufficient",
+      "signature": "missing phase_stats/concurrency_stats/llm_stats/embedding_stats + serial_deltas_sec=[19,26,14,25] + phase0_total_sec=122"
+    },
+    {
+      "id": "B-2",
+      "category": "performance_telemetry_gap",
+      "source": "runs/a458d4a4-080e-4ff7-b835-3990753d9e54/manifest.json + logs/.../index.json",
+      "result": "failed_or_insufficient",
+      "signature": "missing phase_stats/concurrency_stats/llm_stats/embedding_stats + serial_deltas_sec=[20,26,14,22] + phase0_total_sec=112"
+    }
+  ],
+  "current_blocker": {
+    "name": "5-paper P0-G05 historical/current signature drift",
+    "execution_role": "highest-priority execute problem, not a pre-execute veto",
+    "historical_evidence": [
+      "runs/15ad4bdb-d828-48f3-8c94-48ab4fbaf4bf/manifest.json",
+      "runs/b04378e1-19c3-4c63-b14f-958d080c14f0/manifest.json"
+    ],
+    "current_head_state": "same command no longer reproduces the historical failure, so execute must first align signatures and prove no anti-cheat coverage regression",
+    "not_current_blockers": [
+      "Deepseek/OpenAI",
+      "Gemini OCR",
+      "L3 gpt-5.4 responses"
+    ]
+  },
+  "performance_gaps": {
+    "paper_level_concurrency": "phase0 currently loops serially over papers in cli.py",
+    "chunk_level_concurrency": "phase1 extract_claims caps ThreadPoolExecutor at 3, below PF-G04 max>=4",
+    "telemetry": "manifest/schema/logs do not expose phase_stats, concurrency_stats, llm_stats, embedding_stats",
+    "anti_cheat": "current artifacts do not prove priority>0 coverage equivalence or skipped-reason accounting"
+  },
+  "execute_focus_order": [
+    "align historical P0-G05 failures with current-head rerun signatures on the 5-paper baseline",
+    "add anti-cheat and telemetry contracts to manifest schema and structured logs",
+    "introduce configurable paper-level concurrency, timeout, backpressure, and failure isolation for phase0",
+    "raise phase1 chunk concurrency to a configurable >=4 path with llm retry/backoff telemetry",
+    "update README ENVIRONMENT docs/validation docs/logging docs/api-spec to the new acceptance authority",
+    "rerun 5-paper then 10-paper then real 15-paper acceptance ladder"
+  ],
+  "execute_issues": {
+    "blockers": [
+      "historical/current P0-G05 signature drift",
+      "PF-G14 telemetry contract missing"
+    ],
+    "risks": [
+      "concurrency improvements may alter output structure if not paired with anti-cheat accounting",
+      "coverage regression may be hidden unless skip reasons and priority>0 equivalence are recorded"
+    ],
+    "unverified_items": [
+      "real 15-paper dataset binding and final throughput metrics",
+      "PF-G15 repeated-run stability under concurrency"
+    ]
+  },
+  "touchpoints": [
+    "paper_claim_graph/cli.py",
+    "paper_claim_graph/phase0/chunking.py",
+    "paper_claim_graph/phase1/extract_claims.py",
+    "paper_claim_graph/run_manifest.py",
+    "schemas/run-manifest.schema.json",
+    "logs.py",
+    "README.md",
+    "ENVIRONMENT.md",
+    "docs/validation.md",
+    "docs/logging.md",
+    "docs/api-spec.md"
+  ],
+  "real_regression_commands": {
+    "phase0_5paper_baseline": [
+      "PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 5"
+    ],
+    "phase0_signature_audit": [
+      ".venv/Scripts/python.exe - <<'PY' # compare historical/current chunk-length and priority>0 coverage for the 5-paper baseline\nPY"
+    ],
+    "telemetry_contract_audit": [
+      ".venv/Scripts/python.exe - <<'PY' # assert manifest contains phase_stats/concurrency_stats/llm_stats/embedding_stats\nPY"
+    ],
+    "phase1_concurrency_audit": [
+      ".venv/Scripts/python.exe -m paper_claim_graph.cli phase1 --run-id <latest-5paper-run-id>",
+      ".venv/Scripts/python.exe - <<'PY' # inspect chunk concurrency, retries, and skipped reasons\nPY"
+    ],
+    "acceptance_ladder": [
+      ".venv/Scripts/python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 5",
+      ".venv/Scripts/python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 10",
+      ".venv/Scripts/python.exe -m paper_claim_graph.cli run-all --input-root <real-15-paper-root> --paper-limit 15"
+    ]
+  },
+  "doc_priority": {
+    "README": "completed_for_planning",
+    "ENVIRONMENT": "completed_for_planning",
+    "docs_troubleshooting": "completed_for_planning"
+  },
+  "phase_rule": {
+    "current_phase": "debug_plan",
+    "recommended_next_phase": "executing",
+    "formal_testing_requires_non_replay_real_data": true,
+    "execute_ready": true,
+    "do_not_enter_execute_until": [],
+    "execute_must_resolve": [
+      "align historical/current P0-G05 signatures on the 5-paper baseline",
+      "land PF-G14 telemetry and anti-cheat accounting",
+      "prove concurrency/performance gains without reducing priority>0 coverage"
+    ]
+  }
+}

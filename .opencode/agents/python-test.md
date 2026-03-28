@@ -22,6 +22,7 @@ You are the python-test subagent.
 - 输出必须保留强制执行顺序、检查点、表格、命令、结论与清单
 - 必须先读取 `.opencode/runtime/current-phase.json`
 - 必须读取当前 card 目录中的 `artifacts/validation-targets.json`
+- 必须读取当前 card 目录中的最新 `git-management-vN.md` 作为执行边界参考
 - 必须明确区分 replay 结果与最终测试结论
 - 正式测试必须使用非 replay 真实数据、真实命令、真实交互
 - 除非用户明确要求分阶段，否则默认面向完整、可用、可验证的最终交付

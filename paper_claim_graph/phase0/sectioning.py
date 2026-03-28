@@ -1,0 +1,352 @@
+from __future__ import annotations
+
+import re
+from difflib import SequenceMatcher
+from typing import Any
+
+
+SECTION_RULES = [
+    ("ABSTRACT", 1, ("abstract", "summary", "key takeaway clinical messages")),
+    (
+        "INTRO",
+        0,
+        (
+            "intro",
+            "background",
+            "study importance",
+            "why it is important to do this review",
+            "description of the condition",
+            "description of the intervention",
+            "how the intervention might work",
+        ),
+    ),
+    (
+        "METHODS",
+        0,
+        (
+            "method",
+            "material",
+            "protocol",
+            "reporting guideline",
+            "selection criteria",
+            "literature selection",
+            "search strategy",
+            "study design",
+            "study selection",
+            "organization, panel composition, planning, and coordination",
+            "formulating clinical questions",
+            "clinical questions and outcomes of interest",
+            "evidence review",
+            "development of recommendations",
+            "interpretation of strong and conditional recommendations",
+            "data collection",
+            "data extraction",
+            "outcome analysis",
+            "outcomes and measurements",
+            "implementation outcomes",
+            "adherence outcomes",
+            "exploratory outcomes",
+            "sample size",
+            "randomisation",
+            "allocation concealment",
+            "blinding",
+            "enrolment",
+            "recruitment",
+            "run-in period",
+            "standard of care",
+            "study physician review",
+            "physical activity intervention",
+            "behavioural support intervention",
+            "publication bias",
+            "statistical analysis",
+            "risk of bias",
+            "bias assessment",
+            "reporting bias",
+            "unit of analysis",
+            "subgroup analysis",
+            "missing data",
+            "measures of treatment effect",
+            "criteria for considering",
+            "types of studies",
+            "types of participants",
+            "types of interventions",
+            "types of outcome measures",
+            "electronic searches",
+            "searching other resources",
+            "funnel plot",
+            "prisma",
+            "flow diagram",
+            "method details",
+            "experimental model",
+            "study participant",
+            "materials availability",
+            "quantification",
+            "key resources table",
+        ),
+    ),
+    (
+        "RESULTS",
+        1,
+        (
+            "result",
+            "literature selection",
+            "weight reduction",
+            "glycemic control",
+            "hba1c reduction",
+            "safety outcome",
+            "efficacy outcome",
+            "publication bias",
+            "funnel plot",
+            "sensitivity analysis",
+            "renal-related",
+            "mash-related",
+            "adverse reaction",
+        ),
+    ),
+    ("DISCUSSION", 2, ("discussion", "limitation")),
+    ("CONCLUSION", 1, ("conclusion",)),
+    ("REFERENCES", 0, ("reference",)),
+    (
+        "METADATA",
+        0,
+        (
+            "author",
+            "acknowledg",
+            "abbreviat",
+            "correspondence",
+            "conflict of interest",
+            "competing interest",
+            "data sharing statement",
+            "data availability statement",
+            "data and code availability",
+            "declaration of interests",
+            "declaration of artificial intelligence",
+            "disclosure",
+            "ethic",
+            "funding",
+            "highlights",
+            "in brief",
+            "included studies",
+            "key words",
+            "plain language summary",
+            "table of contents",
+            "peer review",
+            "priorities for policy",
+            "priorities for research",
+            "supporting information",
+            "supplementary data",
+            "lead contact",
+            "orcid",
+            "publish your work",
+            "resource availability",
+            "star★methods",
+            "supplemental",
+            "appendix",
+            "keyword",
+            "article",
+        ),
+    ),
+    (
+        "REFERENCES",
+        0,
+        (
+            "references",
+            "references to studies",
+            "additional references",
+            "bibliography",
+            "works cited",
+        ),
+    ),
+]
+
+
+def _compact_text(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+def _normalize_heading(heading: str) -> str:
+    normalized = heading.strip().strip("[]")
+    if re.fullmatch(r"(?:[A-Za-z]\s+){2,}[A-Za-z]", normalized):
+        normalized = normalized.replace(" ", "")
+    normalized = re.sub(r"^[•·\-*]+\s*", "", normalized)
+    normalized = re.sub(
+        r"^(?:\d+(?:\.\d+)*|[IVXLCDM]+)\s*(?:[|.)]\s*|\|\s*)",
+        "",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    normalized = re.sub(r"\s+", " ", normalized.lower()).strip()
+    return normalized
+
+
+def _matches_keyword(heading_norm: str, keyword: str) -> bool:
+    keyword_norm = re.sub(r"\s+", " ", keyword.lower()).strip()
+    return keyword_norm in heading_norm or _compact_text(keyword_norm) in _compact_text(
+        heading_norm
+    )
+
+
+REFERENCE_HEADING_RE = re.compile(
+    r"^[A-Z][A-Za-z'’&.-]+(?:\s+[A-Z][A-Za-z'’&.-]+){0,5}\s+\d{4}[a-z]?(?:\b.*)?$"
+)
+REFERENCE_ID_RE = re.compile(
+    r"^(?:NCT|ACTRN|ISRCTN|ChiCTR)[A-Za-z0-9-]+(?:\b.*)?$", re.IGNORECASE
+)
+
+
+def _looks_like_reference_heading(heading: str, heading_norm: str) -> bool:
+    stripped = heading.strip().strip("[]")
+    stripped = re.sub(
+        r"^(?:\d+(?:\.\d+)*|[IVXLCDM]+)\s*(?:[|.)]\s*|\|\s*)",
+        "",
+        stripped,
+        flags=re.IGNORECASE,
+    )
+    if "published data only" in heading_norm:
+        return True
+    if REFERENCE_ID_RE.match(stripped):
+        return True
+    return bool(REFERENCE_HEADING_RE.match(stripped))
+
+
+def _is_plain_language_heading(heading_norm: str) -> bool:
+    return any(
+        _matches_keyword(heading_norm, keyword)
+        for keyword in [
+            "plain language summary",
+            "key messages",
+            "why is this review important",
+            "what did we want to find out",
+            "what did we do",
+            "what did we find",
+            "how up-to-date is this evidence",
+        ]
+    )
+
+
+def _classify_section(heading: str, *, start_line: int) -> tuple[str, int, str | None]:
+    heading_norm = _normalize_heading(heading)
+    if start_line == 1:
+        return "TITLE", 0, "title-and-author-metadata"
+    if _looks_like_reference_heading(heading, heading_norm):
+        return "REFERENCES", 0, "reference-like heading"
+    if _is_plain_language_heading(heading_norm):
+        return "METADATA", 0, "plain-language or reader-summary heading"
+    for section_type, priority, keywords in SECTION_RULES:
+        if any(_matches_keyword(heading_norm, keyword) for keyword in keywords):
+            return (
+                section_type,
+                priority,
+                f"heading matched {section_type.lower()} rule"
+                if priority == 0
+                else None,
+            )
+    return "OTHER", 2, None
+
+
+def _normalized_similarity(left: str, right: str) -> float:
+    left_norm = re.sub(r"[^a-z0-9]+", " ", left.lower()).strip()
+    right_norm = re.sub(r"[^a-z0-9]+", " ", right.lower()).strip()
+    if not left_norm or not right_norm:
+        return 0.0
+    return SequenceMatcher(None, left_norm, right_norm).ratio()
+
+
+def _relabel_title_like_sections(sections: list[dict[str, Any]]):
+    title = next((item for item in sections if item["section_type"] == "TITLE"), None)
+    if not title:
+        return
+    title_heading = title.get("heading", "")
+    for section in sections:
+        if section["section_id"] == title["section_id"]:
+            continue
+        if _normalized_similarity(section.get("heading", ""), title_heading) >= 0.92:
+            section["section_type"] = "METADATA"
+            section["priority"] = 0
+            section["skip_reason"] = "title-like heading"
+
+
+def extract_sections(
+    clean_text: str, paper_id: str, run_id: str, generated_at: str
+) -> dict[str, Any]:
+    lines = clean_text.splitlines()
+    sections: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+
+    def flush(end_line: int):
+        if current is None:
+            return
+        text = "\n".join(current["text_lines"]).strip()
+        section_type, priority, skip_reason = _classify_section(
+            current["heading"], start_line=current["start_line"]
+        )
+        sections.append(
+            {
+                "section_id": current["section_id"],
+                "level": current["level"],
+                "heading": current["heading"],
+                "heading_norm": _normalize_heading(current["heading"]),
+                "section_type": section_type,
+                "priority": priority,
+                "skip_reason": skip_reason,
+                "text": text,
+                "start_line": current["start_line"],
+                "end_line": max(current["start_line"], end_line),
+            }
+        )
+
+    section_idx = 0
+    for idx, line in enumerate(lines, start=1):
+        if line.startswith("#"):
+            if current is not None:
+                flush(idx - 1)
+            hashes = len(line) - len(line.lstrip("#"))
+            section_idx += 1
+            current = {
+                "section_id": f"{paper_id}:section:{section_idx:03d}",
+                "level": hashes,
+                "heading": line.lstrip("#").strip() or f"section-{section_idx}",
+                "start_line": idx,
+                "text_lines": [],
+            }
+        elif current is None:
+            section_idx += 1
+            current = {
+                "section_id": f"{paper_id}:section:{section_idx:03d}",
+                "level": 1,
+                "heading": "Document Start",
+                "start_line": idx,
+                "text_lines": [line],
+            }
+        else:
+            current["text_lines"].append(line)
+
+    if current is not None:
+        flush(len(lines))
+
+    _relabel_title_like_sections(sections)
+
+    section_types = sorted({item["section_type"] for item in sections})
+    return {
+        "run_id": run_id,
+        "paper_id": paper_id,
+        "phase": "phase0",
+        "generated_at": generated_at,
+        "items": sections,
+        "summary": {
+            "section_count": len(sections),
+            "non_empty_sections": sum(1 for item in sections if item["text"]),
+            "priority_counts": {
+                str(priority): sum(
+                    1 for item in sections if item["priority"] == priority
+                )
+                for priority in [0, 1, 2]
+            },
+            "by_type": {
+                section_type: sum(
+                    1 for item in sections if item["section_type"] == section_type
+                )
+                for section_type in section_types
+            },
+        },
+    }

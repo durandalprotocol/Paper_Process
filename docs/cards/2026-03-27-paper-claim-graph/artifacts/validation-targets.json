@@ -1,0 +1,173 @@
+{
+  "topic": "paper-claim-graph",
+  "workflow": "feature_change",
+  "phase": "feature_plan_draft",
+  "mode": "draft",
+  "card_version": 2,
+  "card_path": "docs/cards/2026-03-27-paper-claim-graph/card-v2.md",
+  "selected_option": "Artifact-First Batch Pipeline",
+  "plan_locked": true,
+  "scope": {
+    "mvp_paper_count": 10,
+    "mvp_input_root": "paper-assets",
+    "design_extension_target": "15+ papers",
+    "non_goals": [
+      "No HTTP service expansion in MVP",
+      "Do not treat legacy paper-assets/*/claims/claims.json as canonical target output"
+    ]
+  },
+  "execution_targets": [
+    {
+      "id": "phase0_single_paper",
+      "goal": "Generate schema-valid Phase0 artifacts from one real paper asset",
+      "command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1",
+      "expected_artifacts": [
+        "runs/<run_id>/manifest.json",
+        "runs/<run_id>/papers/<paper_id>/phase0/sections.json",
+        "runs/<run_id>/papers/<paper_id>/phase0/chunks.json",
+        "runs/<run_id>/papers/<paper_id>/phase0/tables.json",
+        "runs/<run_id>/papers/<paper_id>/phase0/figures.json"
+      ]
+    },
+    {
+      "id": "phase1_to_phase3_single_run",
+      "goal": "Produce claims/evidences/entities, graph artifacts, and report artifacts from a real run",
+      "command_chain": [
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id>",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id>",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase3 --run-id <run_id>"
+      ],
+      "expected_artifacts": [
+        "runs/<run_id>/papers/<paper_id>/phase1/claims.json",
+        "runs/<run_id>/papers/<paper_id>/phase1/evidences.json",
+        "runs/<run_id>/papers/<paper_id>/phase1/entities.json",
+        "runs/<run_id>/graph/phase2/graph.json",
+        "runs/<run_id>/graph/phase2/confidence.json",
+        "runs/<run_id>/reports/phase3/clusters.json",
+        "runs/<run_id>/reports/phase3/matrix.json",
+        "runs/<run_id>/reports/phase3/controversy-report.json"
+      ]
+    },
+    {
+      "id": "run_all_ten_papers_mvp",
+      "goal": "Run the current MVP corpus end-to-end without hard-coding the corpus size into core modules",
+      "command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 10",
+      "expected_artifacts": [
+        "runs/<run_id>/manifest.json",
+        "runs/<run_id>/papers/<paper_id>/phase0/*.json",
+        "runs/<run_id>/papers/<paper_id>/phase1/*.json",
+        "runs/<run_id>/graph/phase2/*.json",
+        "runs/<run_id>/reports/phase3/*.json"
+      ]
+    }
+  ],
+  "key_validation_points": [
+    {
+      "id": "secret_boundary",
+      "requirement": "Plaintext API keys and private provider endpoints never enter repo code, docs, cards, artifacts, or committed config files"
+    },
+    {
+      "id": "config_boundary",
+      "requirement": "Provider configuration is loaded only from env vars or local private config structure using L1_*, L2_*, L3_*, OCR_*, and EMBEDDING_* groups"
+    },
+    {
+      "id": "runtime_boundary",
+      "requirement": "paper-assets remains immutable real input, while runs/<run_id> is the canonical runtime output root"
+    },
+    {
+      "id": "schema_validation",
+      "requirement": "Each Phase0-3 artifact and run manifest validates through validators.py against explicit schemas before downstream consumption"
+    },
+    {
+      "id": "logging_contract",
+      "requirement": "Logs must capture run_id, paper_id, phase, provider_tier, degraded flag, and artifact_path without leaking secrets"
+    },
+    {
+      "id": "scale_boundary",
+      "requirement": "MVP uses the current 10 papers, but manifests, schemas, and CLI must remain count-agnostic so the system can scale to 15+ papers"
+    }
+  ],
+  "minimal_real_regression_entrypoints": [
+    {
+      "id": "compile_and_schema_list",
+      "command": ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py && .venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
+      "purpose": "Fast structural check before stage execution"
+    },
+    {
+      "id": "single_paper_phase0",
+      "command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1",
+      "purpose": "Validate real input ingestion and Phase0 artifact generation on one paper"
+    },
+    {
+      "id": "representative_multi_paper_run",
+      "command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3",
+      "purpose": "Support replay-ready execute checks on a representative subset before full 10-paper validation"
+    }
+  ],
+  "replay_build_inputs": {
+    "locked_card": "docs/cards/2026-03-27-paper-claim-graph/card-v2.md",
+    "validation_targets": "docs/cards/2026-03-27-paper-claim-graph/artifacts/validation-targets.json",
+    "real_sources": [
+      {
+        "type": "paper_assets",
+        "required": true,
+        "paths": [
+          "paper-assets/*/content/content.json",
+          "paper-assets/*/parse/parse-artifact-manifest.json",
+          "paper-assets/*/parse/mineru/full.md",
+          "paper-assets/*/parse/mineru/images/*",
+          "paper-assets/*/parse/mineru/layout.json"
+        ]
+      },
+      {
+        "type": "runs",
+        "required": true,
+        "paths": [
+          "runs/<run_id>/manifest.json",
+          "runs/<run_id>/papers/<paper_id>/phase0/*.json",
+          "runs/<run_id>/papers/<paper_id>/phase1/*.json",
+          "runs/<run_id>/graph/phase2/*.json",
+          "runs/<run_id>/reports/phase3/*.json"
+        ],
+        "note": "Replay inputs must come from real execute-generated runs, not fabricated mocks"
+      },
+      {
+        "type": "config_structure",
+        "required": true,
+        "paths": [
+          "L1_*",
+          "L2_*",
+          "L3_*",
+          "OCR_*",
+          "EMBEDDING_*"
+        ],
+        "note": "Only sanitized structure is allowed; no real values are stored in repo artifacts"
+      }
+    ],
+    "forbidden": [
+      "Fake mocks without provenance",
+      "Plaintext API keys in repo/docs/cards/artifacts",
+      "Replay assets detached from the current card directory"
+    ]
+  },
+  "formal_test_only_conclusions": [
+    "Live provider and OCR integrations work correctly with non-replay real inputs",
+    "The full 10-paper MVP run is correct and robust under non-replay real execution",
+    "The design actually extends to 15+ papers under a larger real corpus selection",
+    "Fresh runs, unseen inputs, and degraded paths behave correctly outside replay snapshots",
+    "Secret handling and configuration failure modes are correct in a real environment"
+  ],
+  "real_test_commands": [
+    ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py",
+    ".venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
+    ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1",
+    ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3",
+    ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 10"
+  ],
+  "acceptance_criteria": [
+    "Documentation closure is explicit across README, ENVIRONMENT, and docs",
+    "Validation targets align with the locked card and can bridge replay, execute, and test",
+    "No unresolved decisions remain for MVP execution planning",
+    "Replay scope and formal-test-only scope are explicitly separated"
+  ]
+}

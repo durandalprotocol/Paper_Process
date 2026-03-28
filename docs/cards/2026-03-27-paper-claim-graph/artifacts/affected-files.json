@@ -1,0 +1,183 @@
+{
+  "scan_only": true,
+  "recommended_option": "Artifact-First Batch Pipeline",
+  "cannot_execute_yet": true,
+  "next_required_phase": "feature_arch_review",
+  "existing_files_to_update_in_draft": [
+    {
+      "path": "README.md",
+      "reason": "Document paper-claim-graph goal, directory layout, run model, and real CLI commands.",
+      "priority": "P0"
+    },
+    {
+      "path": "ENVIRONMENT.md",
+      "reason": "Add sanitized env var structure for L1/L2/L3/OCR/embedding and private-config boundary.",
+      "priority": "P0"
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "Keep workflow/card/replay boundaries aligned with feature implementation touchpoints.",
+      "priority": "P0"
+    },
+    {
+      "path": "docs/index.md",
+      "reason": "Add new docs and reading order.",
+      "priority": "P0"
+    },
+    {
+      "path": "docs/module-dependencies.md",
+      "reason": "Add Phase0~3 modules and provider/router dependencies.",
+      "priority": "P0"
+    },
+    {
+      "path": "docs/domain-models.md",
+      "reason": "Add paper/section/chunk/table/figure/claim/evidence/entity/graph cluster models.",
+      "priority": "P0"
+    },
+    {
+      "path": "docs/logging.md",
+      "reason": "Define run_id/paper_id/phase/provider_tier/degraded logging contract.",
+      "priority": "P0"
+    },
+    {
+      "path": "docs/validation.md",
+      "reason": "Define phase artifact validation, future validation-targets bridge, and real command verification path.",
+      "priority": "P0"
+    },
+    {
+      "path": "docs/api-spec.md",
+      "reason": "Clarify CLI/file interface boundary if no HTTP API is added.",
+      "priority": "P0"
+    },
+    {
+      "path": "docs/openapi.md",
+      "reason": "Clarify whether OpenAPI remains minimal health baseline or expands.",
+      "priority": "P1"
+    },
+    {
+      "path": "openapi/openapi.yaml",
+      "reason": "Optional: keep template health contract or reflect any new outward-facing API boundary.",
+      "priority": "P1"
+    },
+    {
+      "path": "requirements.txt",
+      "reason": "Add missing runtime dependencies for config/modeling/graph/provider integration.",
+      "priority": "P1"
+    },
+    {
+      "path": "logs.py",
+      "reason": "Potentially extend helpers for batch pipeline context logging; keep changes minimal.",
+      "priority": "P1"
+    },
+    {
+      "path": "validators.py",
+      "reason": "Potentially add helpers for validating phase artifacts and run manifests.",
+      "priority": "P1"
+    }
+  ],
+  "planned_new_files_or_dirs": [
+    {
+      "path": "paper_claim_graph/",
+      "reason": "New business package root.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/cli.py",
+      "reason": "Real command entrypoint for phase0/phase1/phase2/phase3/run-all.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/config.py",
+      "reason": "Sanitized env/private-config loader for provider settings.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/run_manifest.py",
+      "reason": "Track run_id, paper set, provider tier usage, and stage outputs.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/phase0/*",
+      "reason": "Rules-based clean/section/table/figure/chunk pipeline.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/providers/llm_router.py",
+      "reason": "Implement L1/L2/L3 routing and upgrade/downgrade policy.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/providers/ocr_router.py",
+      "reason": "Implement image + caption OCR/vision flow.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/phase1/*",
+      "reason": "Claims/evidence/entities extraction and dedupe.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/phase2/*",
+      "reason": "Graph build, relation resolution, confidence propagation.",
+      "priority": "P1"
+    },
+    {
+      "path": "paper_claim_graph/phase3/*",
+      "reason": "Cluster, comparison matrix, controversy report outputs.",
+      "priority": "P1"
+    },
+    {
+      "path": "schemas/*.schema.json",
+      "reason": "New contracts for phase artifacts, graph outputs, and manifests.",
+      "priority": "P1"
+    },
+    {
+      "path": "runs/<run_id>/*",
+      "reason": "Canonical runtime outputs and future replay source candidates.",
+      "priority": "P1"
+    }
+  ],
+  "documentation_closure": {
+    "README": "Must describe minimal executable system from template to phase pipeline.",
+    "ENVIRONMENT": "Must document env var structure and secret-handling boundary only, no real values.",
+    "AGENTS": "Must stay aligned with card/phase/replay workflow and no hidden delegation.",
+    "docs": "Must close domain/logging/validation/dependency/api/file-contract loop."
+  },
+  "validation_and_logging_touchpoints": {
+    "existing_reusable_entrypoints": [
+      "logs.setup_loggers",
+      "logs.trace",
+      "logs.log_step",
+      "logs.log_data",
+      "logs.log_warning",
+      "validators.validate_output",
+      "validators.validate_input",
+      "validators.validate_file"
+    ],
+    "future_real_command_validation_targets": [
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id>",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id>",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase3 --run-id <run_id>",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3"
+    ]
+  },
+  "blockers_and_risks": [
+    {
+      "type": "secrets",
+      "detail": "Human input docs contain plaintext provider credentials and private endpoints; must migrate to env/private config."
+    },
+    {
+      "type": "data_gap",
+      "detail": "Requested corpus is 15 papers, but current paper-assets corpus is 10 papers."
+    },
+    {
+      "type": "entrypoint_gap",
+      "detail": "No current business CLI or orchestration entrypoint exists."
+    },
+    {
+      "type": "dependency_gap",
+      "detail": "Current requirements are insufficient for OCR/LLM/embedding/graph implementation."
+    }
+  ]
+}

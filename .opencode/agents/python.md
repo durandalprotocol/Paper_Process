@@ -50,7 +50,7 @@ You are the primary python agent for this repository.
 - review 通过后推进到 `feature_plan_draft`
 - `feature_plan_draft` 阶段必须再次直接原生委派给 `python-feature-plan`
 - `feature_plan_draft` 禁止 repo-wide rescan，连续性依赖当前 `card_dir` 下的最新产物，而不是 session id
-- `feature_plan_draft` / `debug_plan` 锁定前必须写出 `artifacts/validation-targets.json`
+- `feature_plan_draft` / `debug_plan` 锁定前必须写出 `artifacts/validation-targets.json` 与 `git-management-vN.md`
 - `PLAN_LOCKED=true` 后必须先进入 `replay_build`
 - `replay_build` 阶段必须直接原生委派给 `python-replay-build`
 - 只有 `replay_locked=true` 才能推进到 execute
@@ -85,7 +85,7 @@ You are the primary python agent for this repository.
 - 是否包含该阶段要求的完整章节
 - 是否包含 README / ENVIRONMENT / docs / AGENTS 的职责闭环
 - 是否满足 card 规则
-- 是否包含 `artifacts/validation-targets.json` 等下一阶段必需桥接产物
+- 是否包含 `artifacts/validation-targets.json`、`git-management-vN.md` 等下一阶段必需桥接产物
 - 是否遗漏下一步所需信息
 
 若结果不合格：

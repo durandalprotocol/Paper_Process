@@ -1,55 +1,35 @@
 # 模块依赖关系
 
-## 目标
+## 分层
 
-任何 feature / debug 规划都必须先识别模块边界，避免“改一处、炸一片”。
-在当前模板中，还要额外区分：
-- 控制面（phase / plugin / agent）
-- 业务产物面（card 目录）
-- replay 回归面（replay source / replay assets / regression profile）
-- 基础设施层（logs / validators / schema）
-
-## 建议拆分
-
-| 层级 | 典型内容 |
-|------|----------|
-| 控制面 | `AGENTS.md` / `.opencode/agents/*` / `.opencode/plugins/*` / `.opencode/runtime/current-phase.json` |
-| 文档层 | `README.md` / `ENVIRONMENT.md` / `docs/*` / `docs/cards/*` |
-| Replay 层 | `replay-plan-vN.md` / `replay-sources-vN.md` / `replay-report-vN.md` / `artifacts/regression-profile.json` / `artifacts/replay/*` |
-| 合同层 | `schemas/*` / `openapi/*` |
-| 基础设施层 | `logs.py` / `validators.py` |
-| 业务层 | 具体功能模块 |
-| 配置层 | `config/*` |
-
-## 关键依赖
-
-| 组件 | 依赖 | 说明 |
+| 层级 | 组件 | 说明 |
 |------|------|------|
-| `python` 主 agent | phase runtime + card 目录 + plugin guard | 负责流程控制、原生 delegation、审核与 phase 推进 |
-| `python-feature-plan` | README / ENVIRONMENT / docs / 代码 / Schema / card 目录 | scan / draft 的正式产物生成者，并负责产出 `validation-targets.json` |
-| `python-debug-plan` | README / ENVIRONMENT / docs / 代码 / Schema / card 目录 | Debug 规划产物生成者，并负责产出 `validation-targets.json` |
-| `python-replay-build` | 最新 locked `card-vN.md` + `validation-targets.json` + 真实来源 | 负责 replay 数据来源卡、replay 资产、regression profile |
-| `python-execute` | 最新 locked `card-vN.md` + `validation-targets.json` + replay 资产 + `replay-sources-vN.md` + `regression-profile.json` | 负责小步执行与小步回归 |
-| `python-test` | 最新 locked `card-vN.md` + `validation-targets.json` + 非 replay 真实数据 | 负责正式验证 |
-| `phase-guard.ts` | runtime + card artifacts | 负责 phase 更新、transition guard、关键产物校验、系统提示约束 |
-| `compaction.ts` | runtime + 当前 card 目录 | 负责 compact 恢复指针 |
+| 文档层 | `README.md` `ENVIRONMENT.md` `docs/*` `docs/cards/*` | 先定义边界，再落代码 |
+| 合同层 | `schemas/*.schema.json` `validators.py` | typed artifacts 与 manifest 校验 |
+| 基础设施层 | `logs.py` `paper_claim_graph/config.py` `paper_claim_graph/run_manifest.py` | 配置读取、manifest、日志 |
+| 入口层 | `paper_claim_graph/cli.py` | 统一 phase0 / phase1 / phase2 / phase3 / run-all 命令 |
+| Phase0 | `phase0/clean.py` `sectioning.py` `tables.py` `figures.py` `chunking.py` | 从真实 paper-assets 生成基础 artifacts |
+| Phase1 | `phase1/extract_claims.py` `extract_evidence.py` `extract_entities.py` `dedupe.py` | 从 validated phase0 artifacts 生成抽取结果 |
+| Phase2 | `phase2/build_graph.py` `relation_resolution.py` `confidence.py` | 汇总 claims/evidences/entities 为 graph，补齐跨论文关系与置信传播 |
+| Phase3 | `phase3/cluster.py` `matrix.py` `report.py` | 输出 clusters / matrix / controversy report 正式合同 |
+| Provider 路由层 | `providers/llm_router.py` `providers/ocr_router.py` `providers/openai_compatible.py` `providers/gemini_native.py` | 负责按 provider/base_url surface 选择 SDK、封装 live 调用、降级与安全失败，不写 secret |
 
-## 关键关系
+## 关键依赖关系
 
-- `feature_arch_scan` 只允许 `python-feature-plan(mode=scan)` 做 repo-wide scan
-- `feature_plan_draft` 只允许 `python-feature-plan(mode=draft)` 延续当前 card 工作流，禁止重新全仓扫描
-- `plan_locked` 后先进入 `python-replay-build`，再决定是否可进入 execute
-- `replay_locked=true` 之前，`python-execute` 不得把 replay 当可用前提
-- `python-test` 必须与 replay 资产解耦，正式结论只能来自非 replay 真实验证
-- `phase-guard.ts` 不再创建或续跑子会话；子 agent delegation 由 `python` 主 agent 直接发起
+| 组件 | 依赖 | 输出 |
+|------|------|------|
+| `cli.py` | `config.py` `run_manifest.py` `logs.py` `validators.py` + 各 phase 模块 | `runs/<run_id>/` |
+| `config.py` | 环境变量 + repo 外私有配置 | provider tier 摘要、degraded 决策 |
+| `run_manifest.py` | `validators.py` + `run-manifest.schema.json` | `runs/<run_id>/manifest.json` |
+| `phase0/*` | `paper-assets/*/content/content.json` `full.md` `layout.json` `images/*` `parse-artifact-manifest.json` + `ocr_router.py` / `openai_compatible.py` / `gemini_native.py` | `sections/chunks/tables/figures.json` |
+| `phase1/*` | validated phase0 artifacts + `llm_router.py` / `openai_compatible.py` / `gemini_native.py` | `claims/evidences/entities.json` |
+| `phase2/*` | validated phase1 artifacts | `graph/relations/confidence.json`（含跨论文关系、边权与 feedback checks） |
+| `phase3/*` | validated phase1 + validated phase2 artifacts | `clusters/matrix/controversy-report.json` |
 
-## 规划要求
+## 数据边界
 
-Feature / Debug 计划至少要产出：
-- 模块 / 函数依赖关系表
-- 变更触点影响表
-- 当前 card 目录中的结构化 artifacts
-- 若进入 replay_build，还必须产出：
-  - replay 数据来源说明
-  - 回归覆盖范围 / 不覆盖项
-  - execute 高频回归所需的 regression profile
+1. 原始输入只能来自 `paper-assets/`
+2. 运行输出只能写入 `runs/<run_id>/`
+3. 下游 phase 只能消费上游 validated artifacts
+4. provider router 与 live client 只能返回结构化 route 决策、`sdk_family`、调用摘要与降级信息，不能落盘 secret
+5. 不能把“模型名含 gemini”当成绝对路由规则；必须结合 provider / base_url compatibility 判定 Gemini SDK vs OpenAI SDK

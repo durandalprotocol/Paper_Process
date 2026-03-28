@@ -1,0 +1,286 @@
+{
+  "recommended_option": "Artifact-First Batch Pipeline",
+  "current_modules": [
+    {
+      "name": "control_plane",
+      "files": [
+        ".opencode/runtime/current-phase.json",
+        ".opencode/plugins/phase-guard.ts",
+        ".opencode/plugins/compaction.ts",
+        "AGENTS.md"
+      ],
+      "depends_on": [
+        "card_artifacts"
+      ],
+      "notes": "Controls workflow/phase only; not business output."
+    },
+    {
+      "name": "documentation_contracts",
+      "files": [
+        "README.md",
+        "ENVIRONMENT.md",
+        "docs/index.md",
+        "docs/workflows.md",
+        "docs/module-dependencies.md",
+        "docs/contracts.md",
+        "docs/domain-models.md",
+        "docs/logging.md",
+        "docs/validation.md",
+        "docs/openapi.md",
+        "docs/api-spec.md",
+        "docs/cards/README.md"
+      ],
+      "depends_on": [
+        "control_plane",
+        "schemas",
+        "code"
+      ],
+      "notes": "Must stay consistent with card and future implementation."
+    },
+    {
+      "name": "logging_base",
+      "files": [
+        "logs.py"
+      ],
+      "depends_on": [],
+      "notes": "Reusable for run/paper/phase tracing and secret-safe summaries."
+    },
+    {
+      "name": "validation_base",
+      "files": [
+        "validators.py"
+      ],
+      "depends_on": [
+        "logging_base",
+        "schemas"
+      ],
+      "notes": "Reusable for JSON artifact validation."
+    },
+    {
+      "name": "schemas",
+      "files": [
+        "schemas/meta.schema.json",
+        "schemas/error.schema.json",
+        "schemas/health_response.schema.json"
+      ],
+      "depends_on": [],
+      "notes": "Current scope is template-only; feature schemas absent."
+    },
+    {
+      "name": "input_assets",
+      "files": [
+        "paper-assets/*/content/content.json",
+        "paper-assets/*/parse/parse-artifact-manifest.json",
+        "paper-assets/*/parse/mineru/full.md",
+        "paper-assets/*/parse/mineru/images/*",
+        "paper-assets/*/parse/mineru/layout.json"
+      ],
+      "depends_on": [],
+      "notes": "Primary real data source for Phase0+."
+    },
+    {
+      "name": "legacy_claim_outputs",
+      "files": [
+        "paper-assets/*/claims/claims.json"
+      ],
+      "depends_on": [
+        "input_assets"
+      ],
+      "notes": "Useful as prior sample only; insufficient for target architecture."
+    },
+    {
+      "name": "human_input_specs",
+      "files": [
+        "human_input_doc/architecturePRD.md",
+        "human_input_doc/OCR.txt",
+        "human_input_doc/LLM_rules.txt"
+      ],
+      "depends_on": [],
+      "notes": "Contains design intent and secrets that must be sanitized out of implementation artifacts."
+    }
+  ],
+  "planned_modules": [
+    {
+      "name": "config_layer",
+      "planned_files": [
+        "paper_claim_graph/config.py"
+      ],
+      "depends_on": [
+        "human_input_specs"
+      ],
+      "notes": "Loads sanitized provider settings from env/private config; never writes secrets."
+    },
+    {
+      "name": "cli_orchestrator",
+      "planned_files": [
+        "paper_claim_graph/cli.py",
+        "paper_claim_graph/run_manifest.py"
+      ],
+      "depends_on": [
+        "config_layer",
+        "logging_base",
+        "validation_base",
+        "phase0",
+        "phase1",
+        "phase2",
+        "phase3"
+      ],
+      "notes": "Real command entrypoint for phase0/phase1/phase2/phase3/run-all."
+    },
+    {
+      "name": "phase0",
+      "planned_files": [
+        "paper_claim_graph/phase0/clean.py",
+        "paper_claim_graph/phase0/sectioning.py",
+        "paper_claim_graph/phase0/tables.py",
+        "paper_claim_graph/phase0/figures.py",
+        "paper_claim_graph/phase0/chunking.py"
+      ],
+      "depends_on": [
+        "input_assets",
+        "logging_base",
+        "validation_base",
+        "feature_schemas"
+      ],
+      "notes": "Produces per-paper cleaned sections/chunks/tables/figures."
+    },
+    {
+      "name": "ocr_router",
+      "planned_files": [
+        "paper_claim_graph/providers/ocr_router.py"
+      ],
+      "depends_on": [
+        "config_layer",
+        "logging_base"
+      ],
+      "notes": "Vision/OCR processing for image + caption -> structured figure description."
+    },
+    {
+      "name": "llm_router",
+      "planned_files": [
+        "paper_claim_graph/providers/llm_router.py"
+      ],
+      "depends_on": [
+        "config_layer",
+        "logging_base"
+      ],
+      "notes": "Implements L1/L2/L3 selection and upgrade/downgrade policy."
+    },
+    {
+      "name": "phase1",
+      "planned_files": [
+        "paper_claim_graph/phase1/extract_claims.py",
+        "paper_claim_graph/phase1/extract_evidence.py",
+        "paper_claim_graph/phase1/extract_entities.py",
+        "paper_claim_graph/phase1/dedupe_links.py"
+      ],
+      "depends_on": [
+        "phase0",
+        "llm_router",
+        "logging_base",
+        "validation_base",
+        "feature_schemas"
+      ],
+      "notes": "Produces claims/evidences/entities and cross-paper links."
+    },
+    {
+      "name": "phase2",
+      "planned_files": [
+        "paper_claim_graph/phase2/build_graph.py",
+        "paper_claim_graph/phase2/relation_resolution.py",
+        "paper_claim_graph/phase2/confidence.py"
+      ],
+      "depends_on": [
+        "phase1",
+        "llm_router",
+        "logging_base",
+        "validation_base",
+        "feature_schemas"
+      ],
+      "notes": "Builds graph, resolves relations, propagates confidence."
+    },
+    {
+      "name": "phase3",
+      "planned_files": [
+        "paper_claim_graph/phase3/cluster.py",
+        "paper_claim_graph/phase3/matrix.py",
+        "paper_claim_graph/phase3/report.py"
+      ],
+      "depends_on": [
+        "phase2",
+        "llm_router",
+        "logging_base",
+        "validation_base",
+        "feature_schemas"
+      ],
+      "notes": "Produces clusters, comparison matrix, and controversy report."
+    },
+    {
+      "name": "feature_schemas",
+      "planned_files": [
+        "schemas/paper-manifest.schema.json",
+        "schemas/phase0-sections.schema.json",
+        "schemas/phase0-chunks.schema.json",
+        "schemas/phase0-figures.schema.json",
+        "schemas/phase0-tables.schema.json",
+        "schemas/phase1-claims.schema.json",
+        "schemas/phase1-evidences.schema.json",
+        "schemas/phase1-entities.schema.json",
+        "schemas/phase2-graph.schema.json",
+        "schemas/phase3-report.schema.json",
+        "schemas/run-manifest.schema.json"
+      ],
+      "depends_on": [],
+      "notes": "New typed contracts required for validators and replay/test."
+    }
+  ],
+  "critical_edges": [
+    {
+      "from": "cli_orchestrator",
+      "to": "config_layer",
+      "why": "Need safe provider loading before any LLM/OCR calls."
+    },
+    {
+      "from": "phase0",
+      "to": "ocr_router",
+      "why": "Figure description generation depends on image + caption processing."
+    },
+    {
+      "from": "phase1",
+      "to": "llm_router",
+      "why": "Claim/evidence/entity extraction uses tiered model policy."
+    },
+    {
+      "from": "phase2",
+      "to": "phase1",
+      "why": "Graph nodes/edges are derived from claims/evidences/entities."
+    },
+    {
+      "from": "phase3",
+      "to": "phase2",
+      "why": "Cluster/matrix/report require graph and propagated confidence."
+    },
+    {
+      "from": "all_runtime_outputs",
+      "to": "logging_base",
+      "why": "Run-level and phase-level observability must exist for replay/execute/test."
+    },
+    {
+      "from": "all_json_artifacts",
+      "to": "validation_base",
+      "why": "Each phase output must be schema-validated before downstream use."
+    }
+  ],
+  "recommended_runtime_boundary": {
+    "immutable_inputs": "paper-assets/<paper_id>/*",
+    "runtime_outputs": "runs/<run_id>/*",
+    "control_plane": ".opencode/runtime/current-phase.json",
+    "business_plan_artifacts": "docs/cards/2026-03-27-paper-claim-graph/*"
+  },
+  "high_risk_dependencies": [
+    "Provider credentials and private endpoints are not yet safely modeled.",
+    "Current requirements do not include graph/LLM/OCR-related packages.",
+    "Paper corpus count does not yet match requested 15-paper scope.",
+    "Current claims artifacts are too weak to stand in for Phase1 target outputs."
+  ]
+}

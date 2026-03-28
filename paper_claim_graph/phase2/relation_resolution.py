@@ -1,0 +1,671 @@
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+from difflib import SequenceMatcher
+from typing import Any
+
+from paper_claim_graph.providers.gemini_native import (
+    call_chat_json as call_gemini_chat_json,
+)
+from paper_claim_graph.providers.llm_router import build_llm_tier_route
+from paper_claim_graph.providers.openai_compatible import (
+    ProviderCallError,
+    call_chat_json as call_openai_chat_json,
+)
+
+VALID_RELATIONS = {"AGREE", "CONTRADICT", "REFINE", "INDEPENDENT"}
+STOPWORDS = {
+    "a",
+    "an",
+    "and",
+    "are",
+    "as",
+    "at",
+    "be",
+    "been",
+    "by",
+    "for",
+    "from",
+    "has",
+    "have",
+    "in",
+    "into",
+    "is",
+    "it",
+    "its",
+    "of",
+    "on",
+    "or",
+    "than",
+    "that",
+    "the",
+    "their",
+    "these",
+    "this",
+    "those",
+    "to",
+    "vs",
+    "versus",
+    "was",
+    "were",
+    "with",
+}
+GENERIC_TOKENS = {
+    "agent",
+    "agents",
+    "clinical",
+    "compared",
+    "comparison",
+    "confidence",
+    "demonstrated",
+    "drug",
+    "drugs",
+    "effective",
+    "effectiveness",
+    "efficacy",
+    "group",
+    "groups",
+    "higher",
+    "improved",
+    "improves",
+    "improving",
+    "increase",
+    "increased",
+    "increases",
+    "likelihood",
+    "loss",
+    "lower",
+    "management",
+    "medication",
+    "medications",
+    "meta",
+    "odds",
+    "outcome",
+    "participants",
+    "placebo",
+    "positive",
+    "probability",
+    "ratio",
+    "ranked",
+    "receptor",
+    "reduced",
+    "reducing",
+    "reduction",
+    "result",
+    "results",
+    "review",
+    "score",
+    "significant",
+    "significantly",
+    "study",
+    "surface",
+    "systematic",
+    "therapeutic",
+    "therapy",
+    "treatment",
+    "trials",
+    "used",
+    "using",
+    "weight",
+}
+DRUG_ALIASES = {
+    "glp-1": "GLP-1 receptor agonists",
+    "glp-1 agonists": "GLP-1 receptor agonists",
+    "glp-1 based agents": "GLP-1 receptor agonists",
+    "glp-1-based agents": "GLP-1 receptor agonists",
+    "glp-1 ras": "GLP-1 receptor agonists",
+    "glp-1 ra": "GLP-1 receptor agonists",
+    "glp-1 receptor agonist": "GLP-1 receptor agonists",
+    "glp-1 receptor agonists": "GLP-1 receptor agonists",
+}
+THEME_BUCKETS = {
+    "agent_superiority",
+    "glycemic_control",
+    "limitation_signal",
+    "mechanism",
+    "safety_signal",
+    "weight_loss_effect",
+    "weight_loss_vs_placebo",
+}
+
+
+def normalize_drug_name(name: str) -> str:
+    normalized = re.sub(r"\s+", " ", str(name or "")).strip()
+    lowered = normalized.lower()
+    if not lowered:
+        return ""
+    return DRUG_ALIASES.get(lowered, normalized)
+
+
+def _normalize_text(text: str) -> str:
+    cleaned = re.sub(r"[^a-z0-9%]+", " ", str(text or "").lower())
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _tokenize(text: str) -> set[str]:
+    tokens = set(re.findall(r"[a-z0-9][a-z0-9\-]{2,}", _normalize_text(text)))
+    return {
+        token
+        for token in tokens
+        if token not in STOPWORDS
+        and token not in GENERIC_TOKENS
+        and not token.isdigit()
+    }
+
+
+def claim_is_eligible_for_cross_paper(claim: dict[str, Any]) -> bool:
+    section_type = str(claim.get("section_type") or "OTHER").upper()
+    if section_type not in {"ABSTRACT", "RESULTS", "DISCUSSION", "CONCLUSION"}:
+        return False
+    if claim.get("claim_type") not in {
+        "efficacy",
+        "comparison",
+        "safety",
+        "ranking",
+        "limitation",
+        "mechanism",
+        "observation",
+    }:
+        return False
+    if float(claim.get("score", 0.0) or 0.0) < 0.55 and claim.get("degraded"):
+        return False
+    drugs = [normalize_drug_name(item) for item in claim.get("drugs", []) if item]
+    stats = claim.get("stats", [])
+    text = f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')}"
+    return bool(
+        drugs or stats or "weight loss" in text.lower() or "obesity" in text.lower()
+    )
+
+
+def _theme_bucket(claim: dict[str, Any], tokens: set[str], drugs: list[str]) -> str:
+    lower = _normalize_text(
+        f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(drugs)}"
+    )
+    if claim.get("claim_type") == "safety" or any(
+        token in lower for token in ["adverse", "safety", "tolerability", "harm"]
+    ):
+        return "safety_signal"
+    if claim.get("claim_type") == "limitation" or any(
+        token in lower for token in ["heterogeneity", "not significant", "limitation"]
+    ):
+        return "limitation_signal"
+    if claim.get("claim_type") == "mechanism":
+        return "mechanism"
+    if claim.get("claim_type") == "ranking" or any(
+        token in lower for token in ["rank", "ranking", "sucra", "best"]
+    ):
+        return "agent_superiority"
+    if "placebo" in {item.lower() for item in drugs}:
+        return "weight_loss_vs_placebo"
+    if any(token in lower for token in ["hba1c", "glucose", "glycemic"]):
+        return "glycemic_control"
+    if any(
+        token in lower for token in ["weight loss", "obesity", "body weight", "bmi"]
+    ):
+        return "weight_loss_effect"
+    if drugs:
+        return "weight_loss_effect"
+    return next(iter(sorted(tokens)), claim.get("claim_type", "observation"))
+
+
+def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
+    normalized_drugs = sorted(
+        {
+            canonical
+            for canonical in (
+                normalize_drug_name(item) for item in claim.get("drugs", [])
+            )
+            if canonical
+        }
+    )
+    normalized_text = _normalize_text(
+        f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(normalized_drugs)}"
+    )
+    tokens = _tokenize(normalized_text)
+    theme_bucket = _theme_bucket(claim, tokens, normalized_drugs)
+    return {
+        "claim_id": claim["claim_id"],
+        "paper_id": paper_id,
+        "claim": claim,
+        "normalized_drugs": normalized_drugs,
+        "token_set": tokens,
+        "normalized_text": normalized_text,
+        "theme_bucket": theme_bucket,
+        "eligible": claim_is_eligible_for_cross_paper(claim),
+    }
+
+
+def _jaccard(left: set[str], right: set[str]) -> float:
+    if not left and not right:
+        return 0.0
+    union = left | right
+    if not union:
+        return 0.0
+    return len(left & right) / len(union)
+
+
+def _shared_drug_score(left: list[str], right: list[str]) -> float:
+    if not left and not right:
+        return 0.0
+    union = set(left) | set(right)
+    if not union:
+        return 0.0
+    return len(set(left) & set(right)) / len(union)
+
+
+def score_claim_pair(left: dict[str, Any], right: dict[str, Any]) -> float:
+    if left["paper_id"] == right["paper_id"]:
+        return 0.0
+    if not left["eligible"] or not right["eligible"]:
+        return 0.0
+    drug_score = _shared_drug_score(left["normalized_drugs"], right["normalized_drugs"])
+    token_score = _jaccard(left["token_set"], right["token_set"])
+    sequence_score = SequenceMatcher(
+        None, left["normalized_text"], right["normalized_text"]
+    ).ratio()
+    theme_score = 1.0 if left["theme_bucket"] == right["theme_bucket"] else 0.0
+    type_score = (
+        1.0 if left["claim"]["claim_type"] == right["claim"]["claim_type"] else 0.0
+    )
+    direction_adj = (
+        0.05
+        if left["claim"].get("direction") == right["claim"].get("direction")
+        else -0.05
+    )
+    similarity = (
+        0.30 * theme_score
+        + 0.25 * drug_score
+        + 0.20 * token_score
+        + 0.15 * sequence_score
+        + 0.10 * type_score
+        + direction_adj
+    )
+    if drug_score == 0.0 and theme_score == 0.0 and token_score < 0.15:
+        similarity *= 0.5
+    if left["normalized_text"] == right["normalized_text"]:
+        similarity = max(similarity, 0.97)
+    return round(max(0.0, min(1.0, similarity)), 3)
+
+
+def _heuristic_relation(
+    left: dict[str, Any], right: dict[str, Any], similarity: float
+) -> tuple[str, str, float]:
+    left_claim = left["claim"]
+    right_claim = right["claim"]
+    left_direction = str(left_claim.get("direction") or "neutral")
+    right_direction = str(right_claim.get("direction") or "neutral")
+    shared_drugs = sorted(
+        set(left["normalized_drugs"]) & set(right["normalized_drugs"])
+    )
+    same_theme = left["theme_bucket"] == right["theme_bucket"]
+    left_type = left_claim.get("claim_type")
+    right_type = right_claim.get("claim_type")
+    if similarity >= 0.9 and left_direction == right_direction:
+        relation = "AGREE"
+    elif shared_drugs and left_direction != right_direction and same_theme:
+        relation = "CONTRADICT"
+    elif left_type == "ranking" or right_type == "ranking":
+        relation = "REFINE"
+    elif left_type != right_type and same_theme:
+        relation = "REFINE"
+    elif same_theme and left_direction == right_direction:
+        relation = "AGREE"
+    else:
+        relation = "INDEPENDENT"
+    explanation = (
+        f"Shared theme '{left['theme_bucket']}' with drugs {shared_drugs or left['normalized_drugs'] or right['normalized_drugs']} "
+        f"and directions {left_direction}/{right_direction}."
+    )
+    confidence = round(
+        max(
+            0.55,
+            min(
+                0.96,
+                0.52 + similarity * 0.35 + (0.05 if relation != "INDEPENDENT" else 0.0),
+            ),
+        ),
+        3,
+    )
+    return relation, explanation, confidence
+
+
+def _relation_system_prompt() -> str:
+    return (
+        "You compare scientific claims across papers. "
+        "Return exactly one JSON object and no extra text."
+    )
+
+
+def _relation_prompt(
+    left: dict[str, Any], right: dict[str, Any], similarity: float
+) -> str:
+    return (
+        "Decide the cross-paper relation between two claims. "
+        'Return JSON only: {"relation": "AGREE|CONTRADICT|REFINE|INDEPENDENT", "explanation": string, "confidence": float}. '
+        "Use AGREE when the scientific conclusion is materially aligned, CONTRADICT when the claims materially disagree, "
+        "REFINE when one claim narrows, qualifies, or ranks the other, and INDEPENDENT only when they are about different conclusions. "
+        "The explanation must be at least 20 characters.\n\n"
+        f"similarity={similarity}\n"
+        f"claim_a={{paper_id: {left['paper_id']}, claim_type: {left['claim'].get('claim_type')}, direction: {left['claim'].get('direction')}, drugs: {left['normalized_drugs']}, text: {left['claim'].get('claim_text')}, quote: {left['claim'].get('exact_quote')}}}\n"
+        f"claim_b={{paper_id: {right['paper_id']}, claim_type: {right['claim'].get('claim_type')}, direction: {right['claim'].get('direction')}, drugs: {right['normalized_drugs']}, text: {right['claim'].get('claim_text')}, quote: {right['claim'].get('exact_quote')}}}"
+    )
+
+
+def _contradiction_system_prompt() -> str:
+    return (
+        "You analyze contradictions between scientific claims. "
+        "Return exactly one JSON object and no extra text."
+    )
+
+
+def _contradiction_prompt(item: dict[str, Any]) -> str:
+    return (
+        "Return JSON only with keys: contradiction_type, root_cause, possible_reasons, resolution, conditions. "
+        "contradiction_type must be direct, conditional, or methodological. "
+        "resolution must be a_stronger, b_stronger, unresolved, or conditional. "
+        "root_cause length >= 50. possible_reasons must contain at least one item.\n\n"
+        f"claim_a={item['claim_a']}\n"
+        f"claim_b={item['claim_b']}\n"
+        f"explanation={item['explanation']}"
+    )
+
+
+def _call_live_json(
+    route: dict[str, Any],
+    provider_group: dict[str, Any],
+    prompt: str,
+    expected_keys: tuple[str, ...],
+) -> tuple[Any, dict[str, Any]]:
+    if route.get("sdk_family") == "gemini-native":
+        return call_gemini_chat_json(
+            provider_group,
+            system_prompt=_relation_system_prompt(),
+            user_content=prompt,
+            json_mode=True,
+            temperature=0.0,
+            max_tokens=512,
+            timeout=90,
+        )
+    return call_openai_chat_json(
+        provider_group,
+        system_prompt=_relation_system_prompt(),
+        user_content=prompt,
+        expected_json_keys=expected_keys,
+        json_mode=True,
+        temperature=0.0,
+        max_tokens=512,
+        timeout=90,
+    )
+
+
+def _call_live_contradiction_json(
+    route: dict[str, Any], provider_group: dict[str, Any], prompt: str
+) -> tuple[Any, dict[str, Any]]:
+    if route.get("sdk_family") == "gemini-native":
+        return call_gemini_chat_json(
+            provider_group,
+            system_prompt=_contradiction_system_prompt(),
+            user_content=prompt,
+            json_mode=True,
+            temperature=0.0,
+            max_tokens=900,
+            timeout=120,
+        )
+    return call_openai_chat_json(
+        provider_group,
+        system_prompt=_contradiction_system_prompt(),
+        user_content=prompt,
+        expected_json_keys=(
+            "contradiction_type",
+            "root_cause",
+            "possible_reasons",
+            "resolution",
+        ),
+        json_mode=True,
+        temperature=0.0,
+        max_tokens=900,
+        timeout=120,
+    )
+
+
+def _normalize_relation_payload(
+    payload: Any,
+    fallback_relation: str,
+    fallback_explanation: str,
+    fallback_confidence: float,
+) -> tuple[str, str, float]:
+    relation = str((payload or {}).get("relation") or fallback_relation).strip().upper()
+    if relation not in VALID_RELATIONS:
+        relation = fallback_relation
+    explanation = re.sub(
+        r"\s+", " ", str((payload or {}).get("explanation") or fallback_explanation)
+    ).strip()
+    if len(explanation) < 20:
+        explanation = fallback_explanation
+    try:
+        confidence = float((payload or {}).get("confidence", fallback_confidence))
+    except (TypeError, ValueError):
+        confidence = fallback_confidence
+    return relation, explanation, round(max(0.0, min(1.0, confidence)), 3)
+
+
+def _build_candidate_pairs(
+    records: list[dict[str, Any]],
+) -> list[tuple[dict[str, Any], dict[str, Any], float]]:
+    ranked_by_claim: defaultdict[
+        str, list[tuple[float, dict[str, Any], dict[str, Any]]]
+    ] = defaultdict(list)
+    for index, left in enumerate(records):
+        for right in records[index + 1 :]:
+            if left["paper_id"] == right["paper_id"]:
+                continue
+            similarity = score_claim_pair(left, right)
+            if similarity < 0.7:
+                continue
+            ranked_by_claim[left["claim_id"]].append((similarity, left, right))
+            ranked_by_claim[right["claim_id"]].append((similarity, left, right))
+    selected: dict[tuple[str, str], tuple[dict[str, Any], dict[str, Any], float]] = {}
+    for candidates in ranked_by_claim.values():
+        for similarity, left, right in sorted(
+            candidates, key=lambda item: item[0], reverse=True
+        )[:3]:
+            key = tuple(sorted((left["claim_id"], right["claim_id"])))
+            existing = selected.get(key)
+            if existing is None or similarity > existing[2]:
+                selected[key] = (left, right, similarity)
+    return sorted(selected.values(), key=lambda item: item[2], reverse=True)
+
+
+def _heuristic_contradiction_analysis(item: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "claim_a": item["claim_a"],
+        "claim_b": item["claim_b"],
+        "contradiction_type": "direct",
+        "root_cause": "The two claims discuss the same treatment theme with opposing directions or materially conflicting rankings, so the contradiction most likely comes from different study populations, comparator choices, or statistical uncertainty.",
+        "possible_reasons": [
+            "The underlying populations or baseline risk profiles differ across the two source papers.",
+            "The conflicting conclusion may depend on different comparators, effect sizes, or non-significant intervals.",
+        ],
+        "resolution": "unresolved",
+        "conditions": [],
+        "degraded": True,
+    }
+
+
+def resolve_cross_paper_relations(
+    run_id: str,
+    generated_at: str,
+    claims_by_paper: dict[str, dict[str, Any]],
+    config_groups: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    records = [
+        build_claim_record(paper_id, claim)
+        for paper_id, claims in claims_by_paper.items()
+        for claim in claims["items"]
+    ]
+    candidate_pairs = _build_candidate_pairs(records)
+    route_summary = {
+        "provider_tier": "heuristic",
+        "mode": "heuristic-fallback",
+        "degraded": True,
+        "attempted_live_calls": 0,
+        "successful_live_calls": 0,
+        "failed_live_calls": 0,
+        "attempted_l3_calls": 0,
+        "successful_l3_calls": 0,
+        "provider_tiers_used": [],
+        "quality_flags": [],
+    }
+    live_l1 = (config_groups or {}).get("L1", {})
+    live_l2 = (config_groups or {}).get("L2", {})
+    live_l3 = (config_groups or {}).get("L3", {})
+    items: list[dict[str, Any]] = []
+    contradiction_inputs: list[dict[str, Any]] = []
+    for left, right, similarity in candidate_pairs:
+        edge_type = "EQUIVALENT" if similarity > 0.9 else "SIMILAR"
+        relation, explanation, confidence = _heuristic_relation(left, right, similarity)
+        used_live = False
+        if edge_type == "SIMILAR" and live_l1.get("live_ready"):
+            for tier_name, payload in [("L1", live_l1), ("L2", live_l2)]:
+                if not payload.get("live_ready"):
+                    continue
+                route = build_llm_tier_route(tier_name, payload)
+                route_summary["attempted_live_calls"] += 1
+                route_summary["provider_tiers_used"].append(tier_name)
+                try:
+                    payload_json, _meta = _call_live_json(
+                        route,
+                        payload,
+                        _relation_prompt(left, right, similarity),
+                        ("relation", "explanation", "confidence"),
+                    )
+                    relation, explanation, confidence = _normalize_relation_payload(
+                        payload_json, relation, explanation, confidence
+                    )
+                    route_summary["successful_live_calls"] += 1
+                    used_live = True
+                    if (
+                        tier_name == "L1"
+                        and confidence >= 0.65
+                        and not (similarity > 0.85 and relation == "INDEPENDENT")
+                    ):
+                        break
+                    if tier_name == "L2":
+                        break
+                except Exception:
+                    route_summary["failed_live_calls"] += 1
+        quality_flags: list[str] = []
+        if similarity > 0.85 and relation == "INDEPENDENT":
+            quality_flags.append("suspicious_independent")
+        item = {
+            "relation_id": f"relation:{len(items) + 1:03d}",
+            "source_claim_id": left["claim_id"],
+            "target_claim_id": right["claim_id"],
+            "source_paper_id": left["paper_id"],
+            "target_paper_id": right["paper_id"],
+            "edge_type": edge_type,
+            "relation": relation,
+            "similarity": similarity,
+            "confidence": confidence,
+            "explanation": explanation,
+            "quality_flags": quality_flags,
+            "used_live_route": used_live,
+            "theme_bucket": left["theme_bucket"],
+        }
+        items.append(item)
+        if relation == "CONTRADICT":
+            contradiction_inputs.append(
+                {
+                    "claim_a": {
+                        "id": left["claim_id"],
+                        "text": left["claim"].get("claim_text"),
+                        "paper_id": left["paper_id"],
+                    },
+                    "claim_b": {
+                        "id": right["claim_id"],
+                        "text": right["claim"].get("claim_text"),
+                        "paper_id": right["paper_id"],
+                    },
+                    "explanation": explanation,
+                }
+            )
+    contradiction_analyses: list[dict[str, Any]] = []
+    for contradiction in contradiction_inputs[:4]:
+        analysis = _heuristic_contradiction_analysis(contradiction)
+        if live_l3.get("live_ready"):
+            route = build_llm_tier_route("L3", live_l3)
+            route_summary["attempted_l3_calls"] += 1
+            route_summary["provider_tiers_used"].append("L3")
+            try:
+                payload_json, _meta = _call_live_contradiction_json(
+                    route, live_l3, _contradiction_prompt(contradiction)
+                )
+                analysis = {
+                    "claim_a": contradiction["claim_a"],
+                    "claim_b": contradiction["claim_b"],
+                    "contradiction_type": str(
+                        payload_json.get("contradiction_type") or "direct"
+                    ),
+                    "root_cause": re.sub(
+                        r"\s+", " ", str(payload_json.get("root_cause") or "")
+                    ).strip()
+                    or analysis["root_cause"],
+                    "possible_reasons": [
+                        re.sub(r"\s+", " ", str(item)).strip()
+                        for item in payload_json.get("possible_reasons", [])
+                        if str(item).strip()
+                    ]
+                    or analysis["possible_reasons"],
+                    "resolution": str(payload_json.get("resolution") or "unresolved"),
+                    "conditions": [
+                        re.sub(r"\s+", " ", str(item)).strip()
+                        for item in payload_json.get("conditions", [])
+                        if str(item).strip()
+                    ],
+                    "degraded": False,
+                }
+                route_summary["successful_l3_calls"] += 1
+            except Exception:
+                route_summary["failed_live_calls"] += 1
+        contradiction_analyses.append(analysis)
+    route_summary["provider_tiers_used"] = sorted(
+        set(route_summary["provider_tiers_used"])
+    )
+    route_summary["provider_tier"] = (
+        route_summary["provider_tiers_used"][0]
+        if route_summary["provider_tiers_used"]
+        else "heuristic"
+    )
+    route_summary["degraded"] = (
+        route_summary["successful_live_calls"] == 0
+        and route_summary["successful_l3_calls"] == 0
+    )
+    route_summary["mode"] = (
+        "live-llm" if not route_summary["degraded"] else "heuristic-fallback"
+    )
+    if items and not any(item["edge_type"] == "SIMILAR" for item in items):
+        route_summary["quality_flags"].append("equivalent_only")
+    if contradiction_inputs and route_summary["successful_l3_calls"] == 0:
+        route_summary["quality_flags"].append("degraded_l3_contradiction_analysis")
+    relation_counts = Counter(item["relation"] for item in items)
+    edge_type_counts = Counter(item["edge_type"] for item in items)
+    return {
+        "run_id": run_id,
+        "phase": "phase2",
+        "generated_at": generated_at,
+        "items": items,
+        "contradiction_analyses": contradiction_analyses,
+        "route": route_summary,
+        "summary": {
+            "relation_count": len(items),
+            "relation_counts": dict(relation_counts),
+            "edge_type_counts": dict(edge_type_counts),
+            "candidate_pair_count": len(candidate_pairs),
+            "contradiction_count": len(contradiction_inputs),
+        },
+        "quality_flags": sorted(
+            {flag for item in items for flag in item.get("quality_flags", [])}
+            | set(route_summary["quality_flags"])
+        ),
+    }

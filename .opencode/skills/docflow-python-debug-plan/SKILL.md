@@ -31,6 +31,7 @@ description: "为当前 Python 单仓库项目输出完整 Debug 规划，并写
 - [ ] 根因假设验证表存在
 - [ ] 文档优先级表存在且 P0 完整
 - [ ] 已创建或升级 card
+- [ ] 已写入 `git-management-vN.md`
 - [ ] 计划锁定状态（PLAN_LOCKED）存在
 - [ ] 显式执行计划存在
 
@@ -43,6 +44,7 @@ description: "为当前 Python 单仓库项目输出完整 Debug 规划，并写
 - ✅ README / ENVIRONMENT / docs 更新计划为 P0
 - ✅ 测试命令必须为真实程序命令
 - ✅ 必须创建或升级 card
+- ✅ 必须写出 `git-management-vN.md`
 - ❌ 禁止未复现就给修复计划
 - ❌ 禁止只给“可能原因”不提供证据
 - ❌ 禁止直接修改文件（本阶段仅规划）
@@ -110,6 +112,7 @@ rg -n "报错关键词|函数名|模块名|PLAN_LOCKED" *.py schemas README.md E
 
 并且必须写入：
 - `artifacts/validation-targets.json`
+- `git-management-vN.md`
 
 ## 步骤 11：PLAN_LOCKED 锁定校验
 仅当以下全部满足时可设为 `true`：
@@ -119,6 +122,7 @@ rg -n "报错关键词|函数名|模块名|PLAN_LOCKED" *.py schemas README.md E
 - [ ] 根因假设验证表已填写
 - [ ] 修复触点计划已明确
 - [ ] `artifacts/validation-targets.json` 已写入
+- [ ] `git-management-vN.md` 已写入
 - [ ] README / ENVIRONMENT / docs 更新计划已明确
 - [ ] 文档优先级表中 P0 已完成
 - [ ] 真实回归命令已明确

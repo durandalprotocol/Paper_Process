@@ -20,9 +20,9 @@ description: "按已锁定 card 对 Python 单仓库项目做真实命令验证�
 ## ⛔⛔⛔ 强制执行顺序（不可跳过）⛔⛔⛔
 
 ```
-步骤 1: 确认收到的执行报告、phase 与 card
+步骤 1: 确认收到的执行报告、phase、card 与 git 管理卡
 步骤 2: 确认虚拟环境
-步骤 3: 读取 validation-targets 并识别真实数据来源
+步骤 3: 读取 validation-targets / git-management 并识别真实数据来源
 步骤 4: 生成真实程序测试命令（必须来自项目入口）
 步骤 5: 执行真实程序命令测试（禁止 pytest）
 步骤 6: Schema 校验测试（静态）
@@ -36,6 +36,7 @@ description: "按已锁定 card 对 Python 单仓库项目做真实命令验证�
 - [ ] 已输出 card 校验通过
 - [ ] 已读取 `.opencode/runtime/current-phase.json`
 - [ ] 执行报告确认章节存在
+- [ ] git 管理卡确认章节存在
 - [ ] replay 边界确认章节存在
 - [ ] 真实测试命令表存在
 - [ ] 真实命令测试结果表存在
@@ -79,7 +80,7 @@ description: "按已锁定 card 对 Python 单仓库项目做真实命令验证�
 
 ---
 
-## 步骤 1：确认收到的执行报告、phase 与 card
+## 步骤 1：确认收到的执行报告、phase、card 与 git 管理卡
 必须复述：
 - 当前 phase
 - 修改文件
@@ -87,6 +88,8 @@ description: "按已锁定 card 对 Python 单仓库项目做真实命令验证�
 - 日志接入
 - Schema 校验接入
 - card 路径与版本
+- git-management 路径与版本
+- execute 阶段的提交分组与关键回退点
 
 ## 步骤 2：确认虚拟环境
 ```powershell
@@ -98,6 +101,7 @@ python --version
 ## 步骤 3：识别真实数据来源
 识别：
 - 当前 card 目录中的 `artifacts/validation-targets.json`
+- 当前 card 目录中的 `git-management-vN.md`
 - `config/*`
 - `data/*`（如有）
 - `runs/*`（如有）
@@ -161,6 +165,7 @@ python --version
 - card 校验通过
 - phase 确认
 - 执行报告确认
+- git 管理卡确认
 - replay 边界确认
 - 数据来源策略
 - 真实测试命令表

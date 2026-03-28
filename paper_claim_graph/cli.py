@@ -1,0 +1,1401 @@
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+from time import perf_counter
+from typing import Any
+
+from logs import finalize_logs, log_data, log_step, setup_loggers
+from validators import validate_file, validate_input
+
+from paper_claim_graph.config import (
+    bridge_private_config,
+    load_config,
+    manifest_provider_summary,
+)
+from paper_claim_graph.phase0.chunking import build_chunks
+from paper_claim_graph.phase0.clean import normalize_markdown
+from paper_claim_graph.phase0.figures import extract_figures
+from paper_claim_graph.phase0.sectioning import extract_sections
+from paper_claim_graph.phase0.tables import extract_tables
+from paper_claim_graph.phase1.extract_claims import extract_claims
+from paper_claim_graph.phase1.extract_entities import extract_entities
+from paper_claim_graph.phase1.extract_evidence import extract_evidences
+from paper_claim_graph.phase2.build_graph import build_graph
+from paper_claim_graph.phase2.confidence import build_confidence
+from paper_claim_graph.phase2.relation_resolution import resolve_cross_paper_relations
+from paper_claim_graph.phase3.cluster import build_clusters
+from paper_claim_graph.phase3.matrix import build_matrix
+from paper_claim_graph.phase3.report import build_report
+from paper_claim_graph.providers.llm_router import resolve_llm_route
+from paper_claim_graph.providers.ocr_router import resolve_ocr_route
+from paper_claim_graph.run_manifest import (
+    create_manifest,
+    ensure_run_workspace,
+    load_manifest,
+    merge_manifest_telemetry,
+    new_run_id,
+    now_iso,
+    save_json,
+    save_manifest,
+    update_paper_phase,
+    update_run_phase,
+)
+
+
+def _as_posix(path: Path) -> str:
+    return path.as_posix()
+
+
+def _log_artifact_writes(
+    label: str,
+    artifact_paths: list[str],
+    *,
+    paper_id: str | None = None,
+    provider_tier: str,
+    degraded: bool,
+):
+    for artifact_path in artifact_paths:
+        log_data(
+            label,
+            {"artifact_name": Path(artifact_path).name},
+            paper_id=paper_id,
+            provider_tier=provider_tier,
+            degraded=degraded,
+            artifact_path=artifact_path,
+        )
+
+
+def _load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _write_validated_json(path: Path, payload: Any, schema_name: str):
+    validate_input(payload, schema_name, strict=True)
+    save_json(path, payload)
+    validate_file(path, schema_name, strict=True)
+
+
+def _paper_phase_entry(
+    manifest: dict[str, Any], paper_id: str, phase: str
+) -> dict[str, Any]:
+    for paper in manifest["papers"]:
+        if paper["paper_id"] == paper_id:
+            return paper.setdefault("phases", {}).setdefault(phase, {})
+    raise KeyError(f"unknown paper_id: {paper_id}")
+
+
+def _mark_invalid_run(
+    manifest: dict[str, Any],
+    *,
+    blocked_after_phase: str,
+    failures: list[str],
+    message: str,
+):
+    manifest["invalid_run"] = bool(failures)
+    manifest["blocked_after_phase"] = blocked_after_phase if failures else None
+    manifest["gate_failures"] = sorted(set(failures))
+    manifest["gate_message"] = message
+
+
+def _round_metric(value: float) -> float:
+    return round(float(value), 3)
+
+
+def _phase0_coverage_metrics(
+    sections: dict[str, Any], chunks: dict[str, Any]
+) -> dict[str, Any]:
+    section_chunks = [
+        item for item in chunks["items"] if item.get("source_type") == "section"
+    ]
+    priority_sections = [
+        item for item in sections["items"] if item.get("priority", 0) > 0
+    ]
+    covered_section_ids = {item.get("section_id") for item in section_chunks}
+    uncovered_priority_sections = [
+        item
+        for item in priority_sections
+        if item["section_id"] not in covered_section_ids
+    ]
+    total_priority_char_count = sum(
+        len(str(item.get("text") or "").strip()) for item in priority_sections
+    )
+    covered_priority_char_count = sum(
+        len(str(item.get("text") or "").strip())
+        for item in priority_sections
+        if item["section_id"] in covered_section_ids
+    )
+    short_chunks = [
+        item for item in section_chunks if len(item.get("text") or "") < 200
+    ]
+    long_chunks = [
+        item for item in section_chunks if len(item.get("text") or "") > 2500
+    ]
+    lengths = [len(item.get("text") or "") for item in section_chunks]
+    return {
+        "section_chunks": section_chunks,
+        "priority_sections": priority_sections,
+        "short_chunks": short_chunks,
+        "long_chunks": long_chunks,
+        "priority_section_count": len(priority_sections),
+        "covered_priority_section_count": len(priority_sections)
+        - len(uncovered_priority_sections),
+        "uncovered_priority_section_count": len(uncovered_priority_sections),
+        "uncovered_priority_headings": [
+            str(item.get("heading_norm") or "")
+            for item in uncovered_priority_sections[:20]
+        ],
+        "total_priority_char_count": total_priority_char_count,
+        "covered_priority_char_count": covered_priority_char_count,
+        "priority_char_coverage_ratio": _round_metric(
+            covered_priority_char_count / total_priority_char_count
+            if total_priority_char_count
+            else 0.0
+        ),
+        "short_chunk_count": len(short_chunks),
+        "short_chunk_examples": [
+            {
+                "chunk_id": item.get("chunk_id"),
+                "heading_norm": item.get("source_ref", {}).get("heading_norm", ""),
+                "length": len(item.get("text") or ""),
+            }
+            for item in short_chunks[:10]
+        ],
+        "long_chunk_count": len(long_chunks),
+        "long_chunk_examples": [
+            {
+                "chunk_id": item.get("chunk_id"),
+                "heading_norm": item.get("source_ref", {}).get("heading_norm", ""),
+                "length": len(item.get("text") or ""),
+            }
+            for item in long_chunks[:10]
+        ],
+        "min_section_chunk_length": min(lengths) if lengths else 0,
+        "max_section_chunk_length": max(lengths) if lengths else 0,
+    }
+
+
+def _evaluate_phase0_gate(
+    sections: dict[str, Any],
+    chunks: dict[str, Any],
+    tables: dict[str, Any],
+    figures: dict[str, Any],
+) -> dict[str, Any]:
+    failures: list[str] = []
+    coverage_metrics = _phase0_coverage_metrics(sections, chunks)
+    section_chunks = coverage_metrics["section_chunks"]
+    all_texts = [item.get("text", "") for item in chunks["items"]]
+    all_texts.extend(item.get("text_summary", "") for item in tables["items"])
+    all_texts.extend(item.get("caption", "") for item in figures["items"])
+    joined = "\n".join(all_texts)
+    if any(token in joined for token in ["$", "\\math", "\\text", "\\%"]):
+        failures.append("P0-G01")
+    if re.search(r"GLP-\s+1|SGLT-\s+2|HbA-\s+1c", joined, re.IGNORECASE):
+        failures.append("P0-G02")
+    if not all(
+        "section_type" in item and "priority" in item and "heading_norm" in item
+        for item in sections["items"]
+    ):
+        failures.append("P0-G03")
+    if any(item["source_ref"].get("priority", 0) <= 0 for item in section_chunks):
+        failures.append("P0-G04")
+    if coverage_metrics["short_chunk_count"] or coverage_metrics["long_chunk_count"]:
+        failures.append("P0-G05")
+    if sections["summary"]["section_count"] > 3 and len(section_chunks) < 6:
+        failures.append("P0-G05")
+    if tables["items"] and any(
+        not all(
+            key in item and item.get(key) not in [None, ""]
+            for key in [
+                "table_id",
+                "caption",
+                "headers",
+                "rows",
+                "section_id",
+                "text_summary",
+            ]
+        )
+        for item in tables["items"]
+    ):
+        failures.append("P0-G06")
+    if figures["items"] and any(
+        not all(
+            key in item and item.get(key) not in [None, ""]
+            for key in [
+                "figure_id",
+                "image_id",
+                "file",
+                "caption",
+                "section_id",
+                "figure_type",
+            ]
+        )
+        for item in figures["items"]
+    ):
+        failures.append("P0-G07")
+    return {
+        "passed": not failures,
+        "failures": sorted(set(failures)),
+        "metrics": {
+            "section_chunk_count": len(section_chunks),
+            "table_count": len(tables["items"]),
+            "figure_count": len(figures["items"]),
+            "priority_section_count": coverage_metrics["priority_section_count"],
+            "covered_priority_section_count": coverage_metrics[
+                "covered_priority_section_count"
+            ],
+            "uncovered_priority_section_count": coverage_metrics[
+                "uncovered_priority_section_count"
+            ],
+            "uncovered_priority_headings": coverage_metrics[
+                "uncovered_priority_headings"
+            ],
+            "total_priority_char_count": coverage_metrics["total_priority_char_count"],
+            "covered_priority_char_count": coverage_metrics[
+                "covered_priority_char_count"
+            ],
+            "priority_char_coverage_ratio": coverage_metrics[
+                "priority_char_coverage_ratio"
+            ],
+            "short_chunk_count": coverage_metrics["short_chunk_count"],
+            "short_chunk_examples": coverage_metrics["short_chunk_examples"],
+            "long_chunk_count": coverage_metrics["long_chunk_count"],
+            "long_chunk_examples": coverage_metrics["long_chunk_examples"],
+            "min_section_chunk_length": coverage_metrics["min_section_chunk_length"],
+            "max_section_chunk_length": coverage_metrics["max_section_chunk_length"],
+        },
+    }
+
+
+def _evaluate_phase1_gate(
+    sections: dict[str, Any],
+    chunks: dict[str, Any],
+    claims: dict[str, Any],
+    evidences: dict[str, Any],
+    entities: dict[str, Any],
+) -> dict[str, Any]:
+    failures: list[str] = []
+    section_lookup = {item["section_id"]: item for item in sections["items"]}
+    priority_chunks = [
+        item
+        for item in chunks["items"]
+        if item["source_type"] == "section"
+        and section_lookup.get(item.get("section_id") or "", {}).get("priority", 0) > 0
+    ]
+    route = claims.get("route", {})
+    attempted = int(route.get("attempted_live_calls", 0) or 0)
+    successful = int(route.get("successful_live_calls", 0) or 0)
+    if attempted < len(priority_chunks) or (attempted and successful / attempted < 0.9):
+        failures.append("P1-G01")
+    if claims["summary"].get("claim_count", 0) < 8:
+        failures.append("P1-G03")
+    required_claim = {
+        "claim_id",
+        "chunk_id",
+        "section_id",
+        "claim_text",
+        "claim_type",
+        "direction",
+        "exact_quote",
+        "drugs",
+        "stats",
+        "strength",
+        "sig_flag",
+        "extraction_method",
+        "provider_tier",
+        "char_start",
+        "char_end",
+    }
+    if any(required_claim - set(item.keys()) for item in claims["items"]):
+        failures.append("P1-G04")
+    if any(
+        item["char_end"] <= item["char_start"]
+        or item["claim_type"]
+        not in {
+            "efficacy",
+            "comparison",
+            "safety",
+            "ranking",
+            "limitation",
+            "mechanism",
+            "observation",
+        }
+        for item in claims["items"]
+    ):
+        failures.append("P1-G04")
+    rejected_count = len(claims.get("rejected_claims", []))
+    total_claims = len(claims["items"]) + rejected_count
+    if total_claims and rejected_count / total_claims > 0.5:
+        failures.append("P1-G06")
+    if any(
+        item.get("sig_flag") == "not_significant" and item.get("strength") == "strong"
+        for item in claims["items"]
+    ):
+        failures.append("P1-G07")
+    required_evidence = {
+        "evidence_id",
+        "claim_id",
+        "chunk_id",
+        "text_span",
+        "exact_quote",
+        "stance",
+        "type",
+        "strength",
+        "char_start",
+        "char_end",
+        "confidence",
+    }
+    evidence_by_claim = {item["claim_id"]: 0 for item in claims["items"]}
+    for item in evidences["items"]:
+        if required_evidence - set(item.keys()):
+            failures.append("P1-G09")
+            break
+        if any(
+            token in item.get("text_span", "")
+            for token in ["$", "\\math", "\\text", "\\%"]
+        ):
+            failures.append("P1-G09")
+            break
+        if item["claim_id"] in evidence_by_claim:
+            evidence_by_claim[item["claim_id"]] += 1
+    if any(count < 1 for count in evidence_by_claim.values()):
+        failures.append("P1-G10")
+    reject_entities = {
+        "abstract",
+        "1. introduction",
+        "2. materials and methods",
+        "2.1. study design",
+        "2.2. data collection",
+        "2.3. statistical analysis",
+        "2.4. ethics",
+        "glp-",
+        "open access",
+        "highlights",
+        "creative commons",
+        "funding information",
+        "research",
+        "study",
+        "weight",
+        "loss",
+        "lower",
+        "higher",
+    }
+    canonical_seen: set[str] = set()
+    for item in entities["items"]:
+        canonical = str(item.get("canonical_name") or "")
+        if canonical.lower() in reject_entities or canonical.lower() in canonical_seen:
+            failures.append("P1-G12")
+            break
+        canonical_seen.add(canonical.lower())
+    return {
+        "passed": not failures,
+        "failures": sorted(set(failures)),
+        "metrics": {
+            "priority_chunk_count": len(priority_chunks),
+            "claim_count": len(claims["items"]),
+            "evidence_count": len(evidences["items"]),
+            "entity_count": len(entities["items"]),
+        },
+    }
+
+
+def _evaluate_phase2_gate(
+    manifest: dict[str, Any],
+    graph: dict[str, Any],
+    relations: dict[str, Any],
+    confidence: dict[str, Any],
+) -> dict[str, Any]:
+    failures: list[str] = []
+    warnings: list[str] = []
+    expected_paper_count = len(manifest["papers"])
+    expected_claim_count = sum(
+        paper.get("phases", {})
+        .get("phase1", {})
+        .get("gate", {})
+        .get("metrics", {})
+        .get("claim_count", 0)
+        for paper in manifest["papers"]
+    )
+    expected_evidence_count = sum(
+        paper.get("phases", {})
+        .get("phase1", {})
+        .get("gate", {})
+        .get("metrics", {})
+        .get("evidence_count", 0)
+        for paper in manifest["papers"]
+    )
+    if (
+        graph["summary"].get("paper_count") != expected_paper_count
+        or graph["summary"].get("claim_count") != expected_claim_count
+        or graph["summary"].get("evidence_count") != expected_evidence_count
+    ):
+        failures.append("P2-G01")
+    evidence_edges = [
+        edge
+        for edge in graph["edges"]
+        if edge.get("edge_type") in {"SUPPORTS", "CONTRADICTS"}
+    ]
+    claim_evidence_counts: dict[str, int] = {}
+    for edge in evidence_edges:
+        claim_evidence_counts[edge["target"]] = (
+            claim_evidence_counts.get(edge["target"], 0) + 1
+        )
+        if not (0 < float(edge.get("weight") or 0.0) <= 1.0):
+            failures.append("P2-G03")
+        components = edge.get("weight_components") or {}
+        if components:
+            recomputed = (
+                float(components.get("strength") or 0.0)
+                * float(components.get("type_w") or 0.0)
+                * float(components.get("section_w") or 0.0)
+                * float(components.get("sig_modifier") or 0.0)
+            )
+            if abs(recomputed - float(edge.get("weight") or 0.0)) > 0.011:
+                failures.append("P2-G03")
+    if len(evidence_edges) != graph["summary"].get("evidence_count"):
+        failures.append("P2-G02")
+    paper_lookup = {paper["paper_id"]: paper for paper in graph.get("papers", [])}
+    for node in graph["nodes"]:
+        if node.get("node_type") != "claim":
+            continue
+        paper_id = node.get("paper_id")
+        if paper_lookup.get(paper_id, {}).get("is_abstract_only"):
+            continue
+        if claim_evidence_counts.get(node["node_id"], 0) < 1:
+            failures.append("P2-G02")
+            break
+    abstract_only_papers = [
+        paper for paper in graph.get("papers", []) if paper.get("is_abstract_only")
+    ]
+    if any(
+        abs(float(paper.get("paper_weight") or 1.0) - 0.6) > 0.001
+        for paper in abstract_only_papers
+    ):
+        warnings.append("P2-G04")
+    if expected_paper_count > 1:
+        if not relations.get("items"):
+            failures.append("P2-G05")
+        elif any(
+            item.get("edge_type") == "SIMILAR"
+            and item.get("relation")
+            not in {"AGREE", "CONTRADICT", "REFINE", "INDEPENDENT"}
+            for item in relations["items"]
+        ):
+            failures.append("P2-G05")
+    if not confidence.get("propagation", {}).get("converged"):
+        warnings.append("P2-G06")
+    feedback_checks = confidence.get("feedback_checks", [])
+    if len(feedback_checks) != graph["summary"].get("claim_count"):
+        failures.append("P2-G08")
+    else:
+        for item in feedback_checks:
+            checks = item.get("checks", {})
+            if not checks or not all(check.get("checked") for check in checks.values()):
+                failures.append("P2-G08")
+                break
+            if checks.get("contradiction_cluster", {}).get(
+                "triggered"
+            ) and not relations.get("contradiction_analyses"):
+                failures.append("P2-G08")
+                break
+    return {
+        "passed": not failures,
+        "failures": sorted(set(failures)),
+        "warnings": sorted(set(warnings)),
+        "metrics": {
+            "relation_count": len(relations.get("items", [])),
+            "contradiction_count": len(relations.get("contradiction_analyses", [])),
+            "claim_count": graph["summary"].get("claim_count", 0),
+            "converged": bool(confidence.get("propagation", {}).get("converged")),
+        },
+    }
+
+
+def _evaluate_phase3_gate(
+    manifest: dict[str, Any],
+    clusters: dict[str, Any],
+    matrix: dict[str, Any],
+    report: dict[str, Any],
+) -> dict[str, Any]:
+    failures: list[str] = []
+    warnings: list[str] = []
+    paper_count = len(manifest["papers"])
+    cluster_items = clusters.get("clusters", [])
+    if paper_count > 1:
+        multi_paper_clusters = [
+            item for item in cluster_items if len(item.get("paper_ids", [])) >= 2
+        ]
+        if len(cluster_items) >= paper_count or not multi_paper_clusters:
+            failures.append("P3-G01")
+        elif len(multi_paper_clusters) / max(1, len(cluster_items)) < 0.3:
+            failures.append("P3-G01")
+    for item in cluster_items:
+        representative = str(item.get("representative") or "").strip()
+        if len(representative) < 30 or representative.lower() in {
+            "research",
+            "study",
+            "analysis",
+            "results",
+            "methods",
+            "funding information",
+            "star★methods",
+            "highlights",
+            "open access",
+            "primary outcomes",
+            "secondary outcomes",
+            "introduction",
+            "recommendation",
+        }:
+            failures.append("P3-G02")
+            break
+        if not item.get("by_paper") or "cross_paper_stats" not in item:
+            warnings.append("P3-G03")
+    if (
+        matrix.get("summary", {}).get("row_count") != len(cluster_items)
+        or matrix.get("summary", {}).get("column_count") != paper_count
+    ):
+        warnings.append("P3-G04")
+    for row in matrix.get("rows", []):
+        row_values = row.get("values", {})
+        if not any(value.get("stance") == "✓" for value in row_values.values()):
+            warnings.append("P3-G04")
+            break
+    for controversy in report.get("controversies", []):
+        topic = str(controversy.get("topic") or "").strip().lower()
+        if not topic or topic in {"funding information", "research", "study"}:
+            failures.append("P3-G05")
+            break
+        side_a = controversy.get("side_a", {})
+        side_b = controversy.get("side_b", {})
+        overlap = set(side_a.get("papers", [])) & set(side_b.get("papers", []))
+        if overlap or not side_a.get("papers") or not side_b.get("papers"):
+            failures.append("P3-G05")
+            break
+    if report.get("degraded") and report.get("quality_flag") != "degraded_controversy":
+        failures.append("P3-G06")
+    return {
+        "passed": not failures,
+        "failures": sorted(set(failures)),
+        "warnings": sorted(set(warnings)),
+        "metrics": {
+            "cluster_count": len(cluster_items),
+            "controversy_count": len(report.get("controversies", [])),
+        },
+    }
+
+
+def discover_papers(
+    input_root: str, paper_limit: int | None = None, paper_id: str | None = None
+) -> list[dict[str, Any]]:
+    root = Path(input_root)
+    candidate_dirs = sorted(
+        [path for path in root.iterdir() if path.is_dir()], key=lambda item: item.name
+    )
+    if paper_id:
+        candidate_dirs = [path for path in candidate_dirs if path.name == paper_id]
+    papers: list[dict[str, Any]] = []
+    for paper_dir in candidate_dirs:
+        content_path = paper_dir / "content" / "content.json"
+        markdown_path = paper_dir / "parse" / "mineru" / "full.md"
+        layout_path = paper_dir / "parse" / "mineru" / "layout.json"
+        parse_manifest_path = paper_dir / "parse" / "parse-artifact-manifest.json"
+        images_dir = paper_dir / "parse" / "mineru" / "images"
+        required = [content_path, markdown_path, layout_path, parse_manifest_path]
+        if not all(path.exists() for path in required):
+            continue
+        papers.append(
+            {
+                "paper_id": paper_dir.name,
+                "input_paths": {
+                    "content_path": _as_posix(content_path),
+                    "markdown_path": _as_posix(markdown_path),
+                    "layout_path": _as_posix(layout_path),
+                    "parse_manifest_path": _as_posix(parse_manifest_path),
+                    "images_dir": _as_posix(images_dir),
+                },
+                "image_count": len(list(images_dir.glob("*")))
+                if images_dir.exists()
+                else 0,
+            }
+        )
+        if paper_limit and len(papers) >= paper_limit:
+            break
+    if not papers:
+        raise FileNotFoundError(f"No valid papers found under {input_root}")
+    return papers
+
+
+def build_paper_manifest(
+    run_id: str, input_root: str, papers: list[dict[str, Any]]
+) -> dict[str, Any]:
+    payload = {
+        "run_id": run_id,
+        "input_root": input_root,
+        "paper_count": len(papers),
+        "papers": [
+            {
+                "paper_id": paper["paper_id"],
+                "content_path": paper["input_paths"]["content_path"],
+                "markdown_path": paper["input_paths"]["markdown_path"],
+                "layout_path": paper["input_paths"]["layout_path"],
+                "parse_manifest_path": paper["input_paths"]["parse_manifest_path"],
+                "image_count": paper["image_count"],
+            }
+            for paper in papers
+        ],
+    }
+    validate_input(payload, "paper-manifest", strict=True)
+    return payload
+
+
+def run_phase0(
+    run_id: str | None, input_root: str, paper_limit: int | None, paper_id: str | None
+) -> str:
+    run_id = run_id or new_run_id()
+    phase_started_perf = perf_counter()
+    config = load_config()
+    papers = discover_papers(input_root, paper_limit=paper_limit, paper_id=paper_id)
+    run_dir = ensure_run_workspace(run_id)
+    setup_loggers(
+        run_dir=str(run_dir),
+        log_id=run_id,
+        context={"phase": "phase0", "run_id": run_id},
+    )
+    log_step(
+        "phase0:start",
+        run_id=run_id,
+        input_root=input_root,
+        paper_limit=paper_limit,
+        paper_id=paper_id,
+        paper_count=len(papers),
+    )
+    paper_manifest = build_paper_manifest(run_id, input_root, papers)
+    paper_manifest_path = run_dir / "paper-manifest.json"
+    _write_validated_json(paper_manifest_path, paper_manifest, "paper-manifest")
+    manifest = create_manifest(
+        run_id=run_id,
+        input_root=input_root,
+        provider_summary=manifest_provider_summary(config),
+        paper_manifest_path=_as_posix(paper_manifest_path),
+        papers=papers,
+    )
+    ocr_route = resolve_ocr_route(config)
+    log_data(
+        "phase0:route",
+        {
+            "mode": ocr_route["mode"],
+            "sdk_family": ocr_route.get("sdk_family", "none"),
+            "request_mode": ocr_route.get("request_mode", "none"),
+            "request_path": ocr_route.get("request_path", ""),
+            "config_source": ocr_route.get("config_source", "none"),
+            "reason": ocr_route["reason"],
+        },
+        provider_tier=ocr_route["provider_tier"],
+        degraded=ocr_route["degraded"],
+    )
+
+    phase_artifacts: list[str] = []
+    paper_routes: list[dict[str, Any]] = []
+    paper_durations_sec: list[float] = []
+    for paper in papers:
+        paper_started_perf = perf_counter()
+        generated_at = now_iso()
+        log_step("phase0:paper_start", run_id=run_id, paper_id=paper["paper_id"])
+        paper_dir = run_dir / "papers" / paper["paper_id"] / "phase0"
+        content = _load_json(Path(paper["input_paths"]["content_path"]))
+        clean_text = normalize_markdown(
+            Path(paper["input_paths"]["markdown_path"]).read_text(encoding="utf-8")
+        )
+        parse_manifest = _load_json(Path(paper["input_paths"]["parse_manifest_path"]))
+        image_paths = [
+            item
+            for item in parse_manifest.get("files", [])
+            if item.startswith("images/")
+        ]
+        image_paths = [
+            f"{Path(paper['input_paths']['images_dir']).as_posix()}/{Path(item).name}"
+            for item in image_paths
+        ]
+
+        sections = extract_sections(clean_text, paper["paper_id"], run_id, generated_at)
+        tables = extract_tables(
+            clean_text, sections, paper["paper_id"], run_id, generated_at
+        )
+        figures = extract_figures(
+            clean_text,
+            image_paths,
+            sections,
+            paper["paper_id"],
+            run_id,
+            generated_at,
+            route=ocr_route,
+            ocr_group=config["groups"]["OCR"],
+        )
+        paper_route = figures["route"]
+        paper_routes.append(paper_route)
+        chunks = build_chunks(
+            paper["paper_id"], run_id, generated_at, sections, tables, figures
+        )
+
+        sections_path = paper_dir / "sections.json"
+        chunks_path = paper_dir / "chunks.json"
+        tables_path = paper_dir / "tables.json"
+        figures_path = paper_dir / "figures.json"
+        _write_validated_json(sections_path, sections, "phase0-sections")
+        _write_validated_json(chunks_path, chunks, "phase0-chunks")
+        _write_validated_json(tables_path, tables, "phase0-tables")
+        _write_validated_json(figures_path, figures, "phase0-figures")
+        phase0_gate = _evaluate_phase0_gate(sections, chunks, tables, figures)
+        artifact_paths = [
+            _as_posix(sections_path),
+            _as_posix(chunks_path),
+            _as_posix(tables_path),
+            _as_posix(figures_path),
+        ]
+        phase_artifacts.extend(artifact_paths)
+        _log_artifact_writes(
+            "phase0:artifact",
+            artifact_paths,
+            paper_id=paper["paper_id"],
+            provider_tier=paper_route["provider_tier"],
+            degraded=paper_route["degraded"],
+        )
+        update_paper_phase(
+            manifest,
+            paper["paper_id"],
+            "phase0",
+            status="completed",
+            artifact_paths=artifact_paths,
+            degraded=paper_route["degraded"],
+            provider_tier=paper_route["provider_tier"],
+            message=(
+                f"content provider={content.get('provider', 'unknown')} figure_mode={paper_route['mode']} "
+                f"sdk_family={paper_route.get('sdk_family', 'none')} "
+                f"live_figures={figures['summary'].get('live_figure_count', 0)}"
+            ),
+        )
+        _paper_phase_entry(manifest, paper["paper_id"], "phase0")["gate"] = phase0_gate
+        paper_duration_sec = _round_metric(perf_counter() - paper_started_perf)
+        paper_durations_sec.append(paper_duration_sec)
+        log_data(
+            "phase0:paper",
+            {
+                "duration_sec": paper_duration_sec,
+                "artifact_count": len(artifact_paths),
+                "image_count": paper["image_count"],
+                "figure_count": figures["summary"]["figure_count"],
+                "live_figure_count": figures["summary"].get("live_figure_count", 0),
+                "sdk_family": paper_route.get("sdk_family", "none"),
+                "request_mode": paper_route.get("request_mode", "none"),
+                "config_source": paper_route.get("config_source", "none"),
+                "section_chunk_count": phase0_gate["metrics"].get(
+                    "section_chunk_count", 0
+                ),
+                "priority_section_count": phase0_gate["metrics"].get(
+                    "priority_section_count", 0
+                ),
+                "covered_priority_section_count": phase0_gate["metrics"].get(
+                    "covered_priority_section_count", 0
+                ),
+                "covered_priority_char_count": phase0_gate["metrics"].get(
+                    "covered_priority_char_count", 0
+                ),
+                "priority_char_coverage_ratio": phase0_gate["metrics"].get(
+                    "priority_char_coverage_ratio", 0.0
+                ),
+                "short_chunk_count": phase0_gate["metrics"].get("short_chunk_count", 0),
+                "long_chunk_count": phase0_gate["metrics"].get("long_chunk_count", 0),
+                "gate_failures": phase0_gate.get("failures", []),
+            },
+            paper_id=paper["paper_id"],
+            provider_tier=paper_route["provider_tier"],
+            degraded=paper_route["degraded"],
+        )
+
+    phase0_failures = [
+        failure
+        for paper in manifest["papers"]
+        for failure in paper.get("phases", {})
+        .get("phase0", {})
+        .get("gate", {})
+        .get("failures", [])
+    ]
+    _mark_invalid_run(
+        manifest,
+        blocked_after_phase="phase0",
+        failures=phase0_failures,
+        message="Phase0 hard gate evaluation completed.",
+    )
+
+    update_run_phase(
+        manifest,
+        "phase0",
+        status="completed",
+        artifact_paths=phase_artifacts,
+        degraded=any(route["degraded"] for route in paper_routes)
+        if paper_routes
+        else ocr_route["degraded"],
+        provider_tier=ocr_route["provider_tier"],
+        message=(
+            f"{ocr_route['reason']} live_papers="
+            f"{sum(1 for route in paper_routes if route.get('successful_live_calls', 0) > 0)}/{len(paper_routes)}"
+        ),
+    )
+    phase0_failed_papers = sum(
+        1
+        for paper in manifest["papers"]
+        if paper.get("phases", {}).get("phase0", {}).get("gate", {}).get("failures")
+    )
+    phase0_duration_sec = _round_metric(perf_counter() - phase_started_perf)
+    merge_manifest_telemetry(
+        manifest,
+        phase_stats={
+            "phase0": {
+                "duration_sec": phase0_duration_sec,
+                "paper_count": len(papers),
+                "papers_completed": len(papers),
+                "papers_failed_gate": phase0_failed_papers,
+            }
+        },
+        concurrency_stats={
+            "paper_max": 1 if papers else 0,
+            "paper_avg": _round_metric(1.0 if papers else 0.0),
+            "chunk_max": 0,
+            "chunk_avg": 0.0,
+            "llm_peak_inflight": 0,
+        },
+        llm_stats={
+            "attempted": 0,
+            "success": 0,
+            "failed": 0,
+            "retried": 0,
+            "p95_latency_ms": 0,
+        },
+        embedding_stats={
+            "attempted": 0,
+            "batched_calls": 0,
+            "single_calls": 0,
+        },
+    )
+    log_data(
+        "run:telemetry",
+        {
+            "phase_stats": manifest["phase_stats"],
+            "concurrency_stats": manifest["concurrency_stats"],
+            "llm_stats": manifest["llm_stats"],
+            "embedding_stats": manifest["embedding_stats"],
+            "paper_durations_sec": paper_durations_sec,
+        },
+        provider_tier=ocr_route["provider_tier"],
+        degraded=any(route["degraded"] for route in paper_routes)
+        if paper_routes
+        else ocr_route["degraded"],
+    )
+    save_manifest(manifest)
+    finalize_logs()
+    print(run_id)
+    return run_id
+
+
+def _load_phase_artifacts(
+    run_dir: Path, paper_id: str, phase: str, names: list[str], schema_prefix: str
+) -> dict[str, Any]:
+    payloads = {}
+    for name in names:
+        path = run_dir / "papers" / paper_id / phase / f"{name}.json"
+        validate_file(path, f"{schema_prefix}-{name}", strict=True)
+        payloads[name] = _load_json(path)
+    return payloads
+
+
+def run_phase1(run_id: str) -> str:
+    config = load_config()
+    route = resolve_llm_route(config)
+    manifest = load_manifest(run_id)
+    if manifest.get("invalid_run") and manifest.get("blocked_after_phase") == "phase0":
+        raise RuntimeError(
+            "Phase1 blocked because Phase0 hard gates failed: "
+            + ", ".join(manifest.get("gate_failures", []))
+        )
+    run_dir = Path(manifest["workspace_root"])
+    setup_loggers(
+        run_dir=str(run_dir),
+        log_id=run_id,
+        context={"phase": "phase1", "run_id": run_id},
+    )
+    log_step("phase1:start", run_id=run_id, paper_count=len(manifest["papers"]))
+    log_data(
+        "phase1:route",
+        {
+            "mode": route["mode"],
+            "sdk_family": route.get("sdk_family", "none"),
+            "request_mode": route.get("request_mode", "none"),
+            "request_path": route.get("request_path", ""),
+            "config_source": route.get("config_source", "none"),
+            "reason": route["reason"],
+        },
+        provider_tier=route["provider_tier"],
+        degraded=route["degraded"],
+    )
+    phase_artifacts: list[str] = []
+    paper_routes: list[dict[str, Any]] = []
+    for paper in manifest["papers"]:
+        generated_at = now_iso()
+        phase0 = _load_phase_artifacts(
+            run_dir,
+            paper["paper_id"],
+            "phase0",
+            ["sections", "chunks", "tables", "figures"],
+            "phase0",
+        )
+        paper_dir = run_dir / "papers" / paper["paper_id"] / "phase1"
+        claims = extract_claims(
+            phase0["chunks"],
+            phase0["sections"],
+            paper["paper_id"],
+            run_id,
+            generated_at,
+            route,
+            config_groups=config["groups"],
+        )
+        paper_route = claims["route"]
+        paper_routes.append(paper_route)
+        evidences = extract_evidences(
+            claims, phase0["chunks"], paper["paper_id"], run_id, generated_at
+        )
+        entities = extract_entities(
+            claims, phase0["sections"], paper["paper_id"], run_id, generated_at
+        )
+        claims_path = paper_dir / "claims.json"
+        evidences_path = paper_dir / "evidences.json"
+        entities_path = paper_dir / "entities.json"
+        _write_validated_json(claims_path, claims, "phase1-claims")
+        _write_validated_json(evidences_path, evidences, "phase1-evidences")
+        _write_validated_json(entities_path, entities, "phase1-entities")
+        phase1_gate = _evaluate_phase1_gate(
+            phase0["sections"], phase0["chunks"], claims, evidences, entities
+        )
+        artifact_paths = [
+            _as_posix(claims_path),
+            _as_posix(evidences_path),
+            _as_posix(entities_path),
+        ]
+        phase_artifacts.extend(artifact_paths)
+        _log_artifact_writes(
+            "phase1:artifact",
+            artifact_paths,
+            paper_id=paper["paper_id"],
+            provider_tier=paper_route["provider_tier"],
+            degraded=paper_route["degraded"],
+        )
+        update_paper_phase(
+            manifest,
+            paper["paper_id"],
+            "phase1",
+            "completed",
+            artifact_paths,
+            degraded=paper_route["degraded"],
+            provider_tier=paper_route["provider_tier"],
+            message=paper_route["reason"],
+        )
+        _paper_phase_entry(manifest, paper["paper_id"], "phase1")["gate"] = phase1_gate
+        log_data(
+            "phase1:paper",
+            {
+                "claim_count": len(claims["items"]),
+                "successful_live_calls": paper_route.get("successful_live_calls", 0),
+                "sdk_family": paper_route.get("sdk_family", "none"),
+                "request_mode": paper_route.get("request_mode", "none"),
+                "config_source": paper_route.get("config_source", "none"),
+            },
+            paper_id=paper["paper_id"],
+            provider_tier=paper_route["provider_tier"],
+            degraded=paper_route["degraded"],
+        )
+
+    phase1_failures = [
+        failure
+        for paper in manifest["papers"]
+        for failure in paper.get("phases", {})
+        .get("phase1", {})
+        .get("gate", {})
+        .get("failures", [])
+    ]
+    _mark_invalid_run(
+        manifest,
+        blocked_after_phase="phase1",
+        failures=phase1_failures,
+        message="Phase1 hard gate evaluation completed.",
+    )
+
+    update_run_phase(
+        manifest,
+        "phase1",
+        "completed",
+        phase_artifacts,
+        degraded=any(route_result["degraded"] for route_result in paper_routes)
+        if paper_routes
+        else route["degraded"],
+        provider_tier=route["provider_tier"],
+        message=(
+            f"{route['reason']} live_papers="
+            f"{sum(1 for route_result in paper_routes if route_result.get('successful_live_calls', 0) > 0)}/{len(paper_routes)}"
+        ),
+    )
+    save_manifest(manifest)
+    finalize_logs()
+    print(run_id)
+    return run_id
+
+
+def _load_phase1_by_paper(
+    run_dir: Path, manifest: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    claims_by_paper: dict[str, Any] = {}
+    evidences_by_paper: dict[str, Any] = {}
+    entities_by_paper: dict[str, Any] = {}
+    for paper in manifest["papers"]:
+        paper_id = paper["paper_id"]
+        claims_path = run_dir / "papers" / paper_id / "phase1" / "claims.json"
+        evidences_path = run_dir / "papers" / paper_id / "phase1" / "evidences.json"
+        entities_path = run_dir / "papers" / paper_id / "phase1" / "entities.json"
+        validate_file(claims_path, "phase1-claims", strict=True)
+        validate_file(evidences_path, "phase1-evidences", strict=True)
+        validate_file(entities_path, "phase1-entities", strict=True)
+        claims_by_paper[paper_id] = _load_json(claims_path)
+        evidences_by_paper[paper_id] = _load_json(evidences_path)
+        entities_by_paper[paper_id] = _load_json(entities_path)
+    return claims_by_paper, evidences_by_paper, entities_by_paper
+
+
+def _validate_phase1_for_phase2(manifest: dict[str, Any], run_dir: Path):
+    failures: list[str] = []
+    for paper in manifest["papers"]:
+        paper_id = paper["paper_id"]
+        phase0 = _load_phase_artifacts(
+            run_dir,
+            paper_id,
+            "phase0",
+            ["sections", "chunks", "tables", "figures"],
+            "phase0",
+        )
+        phase1 = _load_phase_artifacts(
+            run_dir,
+            paper_id,
+            "phase1",
+            ["claims", "evidences", "entities"],
+            "phase1",
+        )
+        gate = _evaluate_phase1_gate(
+            phase0["sections"],
+            phase0["chunks"],
+            phase1["claims"],
+            phase1["evidences"],
+            phase1["entities"],
+        )
+        _paper_phase_entry(manifest, paper_id, "phase1")["gate"] = gate
+        failures.extend(gate["failures"])
+    if failures:
+        _mark_invalid_run(
+            manifest,
+            blocked_after_phase="phase1",
+            failures=failures,
+            message="Phase2 blocked by Phase1 hard gate failures.",
+        )
+        save_manifest(manifest)
+        raise RuntimeError(
+            "Phase2 blocked because Phase1 hard gates failed: "
+            + ", ".join(sorted(set(failures)))
+        )
+
+
+def run_phase2(run_id: str) -> str:
+    config = load_config()
+    manifest = load_manifest(run_id)
+    run_dir = Path(manifest["workspace_root"])
+    setup_loggers(
+        run_dir=str(run_dir),
+        log_id=run_id,
+        context={"phase": "phase2", "run_id": run_id},
+    )
+    log_step("phase2:start", run_id=run_id, paper_count=len(manifest["papers"]))
+    try:
+        _validate_phase1_for_phase2(manifest, run_dir)
+        claims_by_paper, evidences_by_paper, entities_by_paper = _load_phase1_by_paper(
+            run_dir, manifest
+        )
+    except Exception as exc:
+        _mark_invalid_run(
+            manifest,
+            blocked_after_phase="phase1",
+            failures=manifest.get("gate_failures", []) or ["phase1-artifacts"],
+            message=str(exc),
+        )
+        save_manifest(manifest)
+        raise
+    generated_at = now_iso()
+    relations = resolve_cross_paper_relations(
+        run_id, generated_at, claims_by_paper, config_groups=config["groups"]
+    )
+    graph = build_graph(
+        run_id,
+        generated_at,
+        claims_by_paper,
+        evidences_by_paper,
+        entities_by_paper,
+        relations,
+    )
+    confidence = build_confidence(
+        run_id, generated_at, claims_by_paper, graph, relations
+    )
+    graph_dir = run_dir / "graph" / "phase2"
+    graph_path = graph_dir / "graph.json"
+    relations_path = graph_dir / "relations.json"
+    confidence_path = graph_dir / "confidence.json"
+    _write_validated_json(graph_path, graph, "phase2-graph")
+    _write_validated_json(relations_path, relations, "phase2-relations")
+    _write_validated_json(confidence_path, confidence, "phase2-confidence")
+    artifact_paths = [
+        _as_posix(graph_path),
+        _as_posix(relations_path),
+        _as_posix(confidence_path),
+    ]
+    phase2_gate = _evaluate_phase2_gate(manifest, graph, relations, confidence)
+    degraded = bool(relations.get("route", {}).get("degraded")) or not confidence.get(
+        "propagation", {}
+    ).get("converged", False)
+    _log_artifact_writes(
+        "phase2:artifact",
+        artifact_paths,
+        provider_tier=str(
+            relations.get("route", {}).get("provider_tier") or "aggregated"
+        ),
+        degraded=degraded,
+    )
+    log_data(
+        "phase2:route",
+        relations.get("route", {}),
+        provider_tier=str(
+            relations.get("route", {}).get("provider_tier") or "aggregated"
+        ),
+        degraded=degraded,
+    )
+    update_run_phase(
+        manifest,
+        "phase2",
+        "completed",
+        artifact_paths,
+        degraded=degraded,
+        provider_tier=str(
+            relations.get("route", {}).get("provider_tier") or "aggregated"
+        ),
+        message="Phase2 graph, cross-paper relations, and confidence propagation completed.",
+    )
+    manifest.setdefault("run_phases", {}).setdefault("phase2", {})["gate"] = phase2_gate
+    _mark_invalid_run(
+        manifest,
+        blocked_after_phase="phase2",
+        failures=phase2_gate["failures"],
+        message="Phase2 hard gate evaluation completed.",
+    )
+    save_manifest(manifest)
+    log_data(
+        "phase2:summary",
+        {**graph["summary"], "gate": phase2_gate},
+        provider_tier=str(
+            relations.get("route", {}).get("provider_tier") or "aggregated"
+        ),
+        degraded=degraded,
+        artifact_path=_as_posix(graph_path),
+    )
+    finalize_logs()
+    if phase2_gate["failures"]:
+        raise RuntimeError(
+            "Phase2 hard gates failed: " + ", ".join(phase2_gate["failures"])
+        )
+    print(run_id)
+    return run_id
+
+
+def run_phase3(run_id: str) -> str:
+    config = load_config()
+    manifest = load_manifest(run_id)
+    run_dir = Path(manifest["workspace_root"])
+    setup_loggers(
+        run_dir=str(run_dir),
+        log_id=run_id,
+        context={"phase": "phase3", "run_id": run_id},
+    )
+    log_step("phase3:start", run_id=run_id, paper_count=len(manifest["papers"]))
+    if manifest.get("invalid_run") and manifest.get("blocked_after_phase") in {
+        "phase0",
+        "phase1",
+        "phase2",
+    }:
+        raise RuntimeError(
+            "Phase3 blocked because the run is invalid after "
+            + str(manifest.get("blocked_after_phase"))
+        )
+    claims_by_paper, evidences_by_paper, entities_by_paper = _load_phase1_by_paper(
+        run_dir, manifest
+    )
+    _ = evidences_by_paper
+    graph_path = run_dir / "graph" / "phase2" / "graph.json"
+    relations_path = run_dir / "graph" / "phase2" / "relations.json"
+    confidence_path = run_dir / "graph" / "phase2" / "confidence.json"
+    validate_file(graph_path, "phase2-graph", strict=True)
+    validate_file(relations_path, "phase2-relations", strict=True)
+    validate_file(confidence_path, "phase2-confidence", strict=True)
+    graph = _load_json(graph_path)
+    relations = _load_json(relations_path)
+    confidence = _load_json(confidence_path)
+    generated_at = now_iso()
+    clusters = build_clusters(
+        run_id,
+        generated_at,
+        manifest,
+        claims_by_paper,
+        evidences_by_paper,
+        relations,
+        confidence,
+    )
+    matrix = build_matrix(run_id, generated_at, manifest, clusters)
+    report = build_report(
+        run_id, generated_at, clusters, config_groups=config["groups"]
+    )
+    reports_dir = run_dir / "reports" / "phase3"
+    clusters_path = reports_dir / "clusters.json"
+    matrix_path = reports_dir / "matrix.json"
+    report_path = reports_dir / "controversy-report.json"
+    _write_validated_json(clusters_path, clusters, "phase3-clusters")
+    _write_validated_json(matrix_path, matrix, "phase3-matrix")
+    _write_validated_json(report_path, report, "phase3-report")
+    artifact_paths = [
+        _as_posix(clusters_path),
+        _as_posix(matrix_path),
+        _as_posix(report_path),
+    ]
+    phase3_gate = _evaluate_phase3_gate(manifest, clusters, matrix, report)
+    degraded = bool(report.get("degraded"))
+    _log_artifact_writes(
+        "phase3:artifact",
+        artifact_paths,
+        provider_tier=str(report.get("route", {}).get("provider_tier") or "aggregated"),
+        degraded=degraded,
+    )
+    log_data(
+        "phase3:route",
+        report.get("route", {}),
+        provider_tier=str(report.get("route", {}).get("provider_tier") or "aggregated"),
+        degraded=degraded,
+    )
+    update_run_phase(
+        manifest,
+        "phase3",
+        "completed",
+        artifact_paths,
+        degraded=degraded,
+        provider_tier=str(report.get("route", {}).get("provider_tier") or "aggregated"),
+        message="Phase3 cluster, matrix, and controversy outputs completed.",
+    )
+    manifest.setdefault("run_phases", {}).setdefault("phase3", {})["gate"] = phase3_gate
+    _mark_invalid_run(
+        manifest,
+        blocked_after_phase="phase3",
+        failures=phase3_gate["failures"],
+        message="Phase3 hard gate evaluation completed.",
+    )
+    save_manifest(manifest)
+    log_data(
+        "phase3:summary",
+        {
+            "clusters": clusters["summary"],
+            "matrix": matrix["summary"],
+            "report": report["summary"],
+            "gate": phase3_gate,
+        },
+        provider_tier=str(report.get("route", {}).get("provider_tier") or "aggregated"),
+        degraded=degraded,
+        artifact_path=_as_posix(report_path),
+    )
+    finalize_logs()
+    if phase3_gate["failures"]:
+        raise RuntimeError(
+            "Phase3 hard gates failed: " + ", ".join(phase3_gate["failures"])
+        )
+    print(run_id)
+    return run_id
+
+
+def run_all(
+    run_id: str | None, input_root: str, paper_limit: int | None, paper_id: str | None
+) -> str:
+    run_id = run_phase0(
+        run_id=run_id, input_root=input_root, paper_limit=paper_limit, paper_id=paper_id
+    )
+    run_phase1(run_id)
+    run_phase2(run_id)
+    run_phase3(run_id)
+    return run_id
+
+
+def run_private_config_bridge(source: str, target: str | None = None) -> str:
+    bridged_path = bridge_private_config(source, target)
+    print(_as_posix(bridged_path))
+    return _as_posix(bridged_path)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Paper claim graph CLI")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    parser_phase0 = subparsers.add_parser("phase0")
+    parser_phase0.add_argument("--input-root", default="paper-assets")
+    parser_phase0.add_argument("--paper-limit", type=int, default=None)
+    parser_phase0.add_argument("--paper-id", default=None)
+    parser_phase0.add_argument("--run-id", default=None)
+
+    parser_phase1 = subparsers.add_parser("phase1")
+    parser_phase1.add_argument("--run-id", required=True)
+
+    parser_phase2 = subparsers.add_parser("phase2")
+    parser_phase2.add_argument("--run-id", required=True)
+
+    parser_phase3 = subparsers.add_parser("phase3")
+    parser_phase3.add_argument("--run-id", required=True)
+
+    parser_bridge = subparsers.add_parser("private-config-bridge")
+    parser_bridge.add_argument("--source", required=True)
+    parser_bridge.add_argument("--target", default=None)
+
+    parser_run_all = subparsers.add_parser("run-all")
+    parser_run_all.add_argument("--input-root", default="paper-assets")
+    parser_run_all.add_argument("--paper-limit", type=int, default=None)
+    parser_run_all.add_argument("--paper-id", default=None)
+    parser_run_all.add_argument("--run-id", default=None)
+
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
+    args = parser.parse_args()
+    if args.command == "phase0":
+        run_phase0(args.run_id, args.input_root, args.paper_limit, args.paper_id)
+    elif args.command == "phase1":
+        run_phase1(args.run_id)
+    elif args.command == "phase2":
+        run_phase2(args.run_id)
+    elif args.command == "phase3":
+        run_phase3(args.run_id)
+    elif args.command == "private-config-bridge":
+        run_private_config_bridge(args.source, args.target)
+    elif args.command == "run-all":
+        run_all(args.run_id, args.input_root, args.paper_limit, args.paper_id)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

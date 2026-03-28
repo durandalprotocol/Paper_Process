@@ -41,6 +41,7 @@ description: "为当前 Python 单仓库项目输出完整 Feature 规划，并�
 - [ ] mode=draft 时已填写文档优先级表，且 P0 完整
 - [ ] mode=draft 时已创建或升级正式 card
 - [ ] mode=draft 时已写入 `artifacts/validation-targets.json`
+- [ ] mode=draft 时已写入 `git-management-vN.md`
 - [ ] mode=draft 时已输出计划锁定状态（PLAN_LOCKED）
 
 ---
@@ -54,6 +55,7 @@ description: "为当前 Python 单仓库项目输出完整 Feature 规划，并�
 - ✅ 所有测试命令必须是程序真实命令
 - ✅ 规划产物必须写入当前 card 目录
 - ✅ 正式计划必须写入 `docs/cards/YYYY-MM-DD-[topic]/card-vN.md`
+- ✅ `mode=draft` 必须写出或升级 `git-management-vN.md`
 - ✅ 若同主题已有 card，必须升级到下一个版本号
 - ✅ 输出给用户的计划正文必须与 card 中计划正文一致
 - ❌ 禁止直接改业务代码
@@ -180,6 +182,7 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 - 最新 `architecture-review-vN.md`
 - 最新 `ask-notes-vN.md`（如存在）
 - 最新 `card-vN.md`（如存在）
+- 最新 `git-management-vN.md`（如存在）
 - `artifacts/*.json`
 
 ## 步骤 7B：确认已选架构与范围边界
@@ -221,12 +224,20 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 
 并且必须写入：
 - `artifacts/validation-targets.json`
+- `git-management-vN.md`
 
 `artifacts/validation-targets.json` 至少要覆盖：
 - 执行目标
 - 关键验证点
 - 最小真实回归入口
 - 哪些结论必须留给非 replay 正式 test
+
+`git-management-vN.md` 至少要覆盖：
+- 预期改动分组
+- 每组改动完成后的最小相关回归要求
+- 每次提交必须覆盖整个仓库当前工作区的规则
+- 提交消息模板
+- 关键回退点说明
 
 ## 步骤 10B：PLAN_LOCKED 锁定校验
 仅当以下全部满足时可设为 `true`：
@@ -237,6 +248,7 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 - [ ] README / AGENTS / ENVIRONMENT / docs 更新计划明确
 - [ ] Schema / 日志 / 校验计划明确
 - [ ] `artifacts/validation-targets.json` 已写入且与正式 card 一致
+- [ ] `git-management-vN.md` 已写入且与正式 card 中的提交策略一致
 - [ ] replay 构建输入、真实来源要求、回归路径明确
 - [ ] 执行命令与真实测试命令明确
 - [ ] 文档优先级表中 P0 已完成

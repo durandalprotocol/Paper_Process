@@ -1,0 +1,243 @@
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+from uuid import uuid4
+
+from validators import validate_file, validate_input
+
+
+PHASE_NAMES = ("phase0", "phase1", "phase2", "phase3")
+
+
+def now_iso() -> str:
+    return datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+
+
+def new_run_id() -> str:
+    return str(uuid4())
+
+
+def ensure_run_workspace(run_id: str, base_dir: str = "runs") -> Path:
+    run_dir = Path(base_dir) / run_id
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "papers").mkdir(exist_ok=True)
+    (run_dir / "graph" / "phase2").mkdir(parents=True, exist_ok=True)
+    (run_dir / "reports" / "phase3").mkdir(parents=True, exist_ok=True)
+    (run_dir / "logs").mkdir(parents=True, exist_ok=True)
+    return run_dir
+
+
+def _manifest_path(run_id: str, base_dir: str = "runs") -> Path:
+    return Path(base_dir) / run_id / "manifest.json"
+
+
+def save_json(path: Path, payload: Any):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _default_phase_stats() -> dict[str, dict[str, Any]]:
+    return {
+        phase: {
+            "duration_sec": 0.0,
+            "paper_count": 0,
+            "papers_completed": 0,
+            "papers_failed_gate": 0,
+        }
+        for phase in PHASE_NAMES
+    }
+
+
+def _default_concurrency_stats() -> dict[str, Any]:
+    return {
+        "paper_max": 0,
+        "paper_avg": 0.0,
+        "chunk_max": 0,
+        "chunk_avg": 0.0,
+        "llm_peak_inflight": 0,
+    }
+
+
+def _default_llm_stats() -> dict[str, Any]:
+    return {
+        "attempted": 0,
+        "success": 0,
+        "failed": 0,
+        "retried": 0,
+        "p95_latency_ms": 0,
+    }
+
+
+def _default_embedding_stats() -> dict[str, Any]:
+    return {
+        "attempted": 0,
+        "batched_calls": 0,
+        "single_calls": 0,
+    }
+
+
+def ensure_manifest_telemetry(manifest: dict[str, Any]) -> dict[str, Any]:
+    phase_stats = manifest.get("phase_stats")
+    if not isinstance(phase_stats, dict):
+        manifest["phase_stats"] = _default_phase_stats()
+    else:
+        defaults = _default_phase_stats()
+        for phase, payload in defaults.items():
+            current = phase_stats.get(phase)
+            if not isinstance(current, dict):
+                phase_stats[phase] = payload
+                continue
+            for key, value in payload.items():
+                current.setdefault(key, value)
+
+    concurrency_stats = manifest.get("concurrency_stats")
+    if not isinstance(concurrency_stats, dict):
+        manifest["concurrency_stats"] = _default_concurrency_stats()
+    else:
+        for key, value in _default_concurrency_stats().items():
+            concurrency_stats.setdefault(key, value)
+
+    llm_stats = manifest.get("llm_stats")
+    if not isinstance(llm_stats, dict):
+        manifest["llm_stats"] = _default_llm_stats()
+    else:
+        for key, value in _default_llm_stats().items():
+            llm_stats.setdefault(key, value)
+
+    embedding_stats = manifest.get("embedding_stats")
+    if not isinstance(embedding_stats, dict):
+        manifest["embedding_stats"] = _default_embedding_stats()
+    else:
+        for key, value in _default_embedding_stats().items():
+            embedding_stats.setdefault(key, value)
+
+    return manifest
+
+
+def merge_manifest_telemetry(
+    manifest: dict[str, Any],
+    *,
+    phase_stats: dict[str, dict[str, Any]] | None = None,
+    concurrency_stats: dict[str, Any] | None = None,
+    llm_stats: dict[str, Any] | None = None,
+    embedding_stats: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    ensure_manifest_telemetry(manifest)
+
+    if phase_stats:
+        manifest_phase_stats = manifest["phase_stats"]
+        for phase, payload in phase_stats.items():
+            current = manifest_phase_stats.setdefault(phase, {})
+            current.update(payload)
+
+    if concurrency_stats:
+        manifest["concurrency_stats"].update(concurrency_stats)
+
+    if llm_stats:
+        manifest["llm_stats"].update(llm_stats)
+
+    if embedding_stats:
+        manifest["embedding_stats"].update(embedding_stats)
+
+    return manifest
+
+
+def create_manifest(
+    run_id: str,
+    input_root: str,
+    provider_summary: dict[str, Any],
+    paper_manifest_path: str,
+    papers: list[dict[str, Any]],
+    base_dir: str = "runs",
+) -> dict[str, Any]:
+    run_dir = ensure_run_workspace(run_id, base_dir=base_dir)
+    timestamp = now_iso()
+    manifest = {
+        "run_id": run_id,
+        "created_at": timestamp,
+        "updated_at": timestamp,
+        "workspace_root": str(run_dir).replace("\\", "/"),
+        "input_root": input_root,
+        "paper_manifest_path": paper_manifest_path,
+        "provider_summary": provider_summary,
+        "papers": [
+            {
+                "paper_id": paper["paper_id"],
+                "input_paths": paper["input_paths"],
+                "phases": {},
+            }
+            for paper in papers
+        ],
+        "run_phases": {},
+        "logs": {
+            "flow": str((run_dir / "logs" / run_id / "flow.log").as_posix()),
+            "data": str((run_dir / "logs" / run_id / "data.log").as_posix()),
+            "index": str((run_dir / "logs" / run_id / "index.json").as_posix()),
+        },
+    }
+    ensure_manifest_telemetry(manifest)
+    validate_input(manifest, "run-manifest", strict=True)
+    save_json(_manifest_path(run_id, base_dir=base_dir), manifest)
+    validate_file(
+        _manifest_path(run_id, base_dir=base_dir), "run-manifest", strict=True
+    )
+    return manifest
+
+
+def load_manifest(run_id: str, base_dir: str = "runs") -> dict[str, Any]:
+    path = _manifest_path(run_id, base_dir=base_dir)
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    return ensure_manifest_telemetry(manifest)
+
+
+def save_manifest(manifest: dict[str, Any], base_dir: str = "runs"):
+    manifest["updated_at"] = now_iso()
+    ensure_manifest_telemetry(manifest)
+    path = _manifest_path(manifest["run_id"], base_dir=base_dir)
+    validate_input(manifest, "run-manifest", strict=True)
+    save_json(path, manifest)
+    validate_file(path, "run-manifest", strict=True)
+
+
+def update_run_phase(
+    manifest: dict[str, Any],
+    phase: str,
+    status: str,
+    artifact_paths: list[str] | None = None,
+    degraded: bool = False,
+    provider_tier: str | None = None,
+    message: str = "",
+):
+    manifest.setdefault("run_phases", {})[phase] = {
+        "status": status,
+        "degraded": degraded,
+        "provider_tier": provider_tier,
+        "message": message,
+        "artifact_paths": artifact_paths or [],
+    }
+
+
+def update_paper_phase(
+    manifest: dict[str, Any],
+    paper_id: str,
+    phase: str,
+    status: str,
+    artifact_paths: list[str] | None = None,
+    degraded: bool = False,
+    provider_tier: str | None = None,
+    message: str = "",
+):
+    for paper in manifest["papers"]:
+        if paper["paper_id"] == paper_id:
+            paper.setdefault("phases", {})[phase] = {
+                "status": status,
+                "degraded": degraded,
+                "provider_tier": provider_tier,
+                "message": message,
+                "artifact_paths": artifact_paths or [],
+            }
+            return
+    raise KeyError(f"unknown paper_id: {paper_id}")

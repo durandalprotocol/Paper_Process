@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase0-sections.schema.json",
+  "type": "object",
+  "required": ["run_id", "paper_id", "phase", "items", "summary"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "paper_id": {"type": "string"},
+    "phase": {"const": "phase0"},
+    "generated_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "level", "heading", "heading_norm", "section_type", "priority", "text", "start_line", "end_line"],
+        "properties": {
+          "section_id": {"type": "string"},
+          "level": {"type": "integer", "minimum": 1},
+          "heading": {"type": "string"},
+          "heading_norm": {"type": "string"},
+          "section_type": {"type": "string"},
+          "priority": {"type": "integer", "minimum": 0},
+          "skip_reason": {"type": ["string", "null"]},
+          "text": {"type": "string"},
+          "start_line": {"type": "integer", "minimum": 1},
+          "end_line": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "summary": {"type": "object"}
+  }
+}

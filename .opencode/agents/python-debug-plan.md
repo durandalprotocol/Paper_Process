@@ -24,5 +24,5 @@ You are the python-debug-plan subagent.
 - 你不能再继续调用其他子 agent
 
 你必须先复现、再规划；未完成复现矩阵与根因验证表前不得锁定计划。
-你必须为后续 execute / test 写出 `artifacts/validation-targets.json`。
+你必须为后续 execute / test 写出 `artifacts/validation-targets.json` 与 `git-management-vN.md`。
 

@@ -1,0 +1,32 @@
+{
+  "topic": "paper-claim-graph",
+  "subset_name": "execute_fast_regression_three_papers",
+  "selection_rule": "Use real papers that span high, medium, and low input complexity without copying source contents.",
+  "papers": [
+    {
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "reason": "High-complexity input: 113 images and the longest abstract in the current 10-paper corpus.",
+      "content_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/content/content.json",
+      "full_md_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/full.md",
+      "layout_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/layout.json",
+      "images_glob": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/*"
+    },
+    {
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "reason": "Medium-complexity input: 37 images and a mid-sized abstract, useful for testing non-trivial figure/layout handling.",
+      "content_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/content/content.json",
+      "full_md_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/full.md",
+      "layout_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/layout.json",
+      "images_glob": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/images/*"
+    },
+    {
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "reason": "Low-complexity baseline: 5 images and a shorter abstract for faster execute feedback.",
+      "content_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/content/content.json",
+      "full_md_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/full.md",
+      "layout_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/layout.json",
+      "images_glob": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images/*"
+    }
+  ],
+  "not_a_formal_test_subset": true
+}

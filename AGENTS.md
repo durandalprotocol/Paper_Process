@@ -19,9 +19,10 @@
 
 ### card 目录是业务产物面
 - 路径：`docs/cards/YYYY-MM-DD-[topic]/`
-- 负责沉淀：`card-vN.md`、`architecture-scan-vN.md`、`architecture-review-vN.md`、`ask-notes-vN.md`、`replay-plan-vN.md`、`replay-sources-vN.md`、`replay-report-vN.md`、`execute-report-vN.md`、`test-report-vN.md`、`artifacts/*.json`
+- 负责沉淀：`card-vN.md`、`architecture-scan-vN.md`、`architecture-review-vN.md`、`ask-notes-vN.md`、`replay-plan-vN.md`、`replay-sources-vN.md`、`replay-report-vN.md`、`git-management-vN.md`、`execute-report-vN.md`、`test-report-vN.md`、`artifacts/*.json`
 - execute / test 只认最新且 `PLAN_LOCKED=true` 的 `card-vN.md`
 - 进入 execute / test 前必须存在 `artifacts/validation-targets.json`
+- 进入 execute 前必须存在最新 `git-management-vN.md`，并写明提交分组、全仓提交要求、回退点与提交消息规则
 - replay 资产、数据来源卡、regression profile 必须和当前 card 目录绑定
 
 ## 主 agent：python
@@ -66,6 +67,7 @@ feature_intake
 - ask 默认禁止；只有 `ask_allowed=true` 时才可进入
 - `PLAN_LOCKED=true` 前禁止 replay_build / execute / test
 - `replay_locked=true` 前禁止 execute
+- `git-management-vN.md` 未就绪前禁止 execute
 - test 不得把 replay 结果当最终结论
 
 ## python-feature-plan 的两模式
@@ -82,8 +84,25 @@ feature_intake
 - 禁止 repo-wide rescan
 - 必须基于已选架构与当前 card 目录中已有产物补全或升级正式 `card-vN.md`
 - 必须写出 `artifacts/validation-targets.json`
+- 必须写出或升级 `git-management-vN.md`
 - 必须完成 `PLAN_LOCKED` 校验
-- 必须在正式 card 中写明 replay build 输入、真实来源要求与回归路径
+- 必须在正式 card 中写明 replay build 输入、真实来源要求、回归路径与提交分组 / 回退策略
+
+## Git 管理卡
+
+`git-management-vN.md` 是当前 card 目录中的 Git 正式产物，负责沉淀：
+- 提交分组策略
+- 每组改动完成后的最小相关回归要求
+- 每次提交必须覆盖整个仓库当前工作区的规则
+- 提交消息模板与来源约束
+- commit hash、提交前摘要、回退点说明
+
+规则：
+- feature draft / debug plan 必须先产出 `git-management-vN.md`
+- execute 必须持续更新 `git-management-vN.md`，而不是只在最后补一条提交记录
+- 不允许只 add 不 commit
+- 不允许连续积攒大段未提交改动
+- 每次提交都要服务于“容易回退”
 
 ## python-replay-build
 
@@ -111,6 +130,7 @@ feature_intake
 - `replay_build` 阶段原生委派 `python-replay-build`
 - 每次 phase 推进前后都先读取最新 `current-phase.json`
 - 收到子 agent 结果后，优先读取 card 目录中的最新产物再做审核
+- 推进到 executing 前，必须确认 `git-management-vN.md` 已就绪且与 locked card 一致
 - `phase-guard.ts` 只负责 transition guard 与产物存在性校验，不再负责子会话创建 / 续跑
 
 ## Compact 恢复规则
@@ -154,10 +174,12 @@ feature_intake
 ## Execute / Test 边界
 
 ### execute
-- 必须读取 locked card、replay 资产、replay 数据来源卡、regression profile
-- 每完成一组强相关改动，必须立即做最小相关真实回归
+- 必须读取 locked card、`git-management-vN.md`、replay 资产、replay 数据来源卡、regression profile
+- 每完成一组强相关改动，必须立即做最小相关真实回归并立刻执行一次全仓 commit
+- 每次提交都必须记录 commit hash、提交前摘要、验证命令与回退点说明
 - 若涉及 UI / 交互 / CLI 可见行为，必须立即做对应真实入口验证
 - 不允许连续大段 patch 而无相关最小回归
+- 不允许只 add 不 commit，也不允许只提交部分文件
 
 ### test
 - 必须使用非 replay 真实数据

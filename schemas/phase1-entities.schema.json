@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase1-entities.schema.json",
+  "type": "object",
+  "required": ["run_id", "paper_id", "phase", "items", "summary"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "paper_id": {"type": "string"},
+    "phase": {"const": "phase1"},
+    "generated_at": {"type": "string"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "canonical_name", "entity_type", "surface_forms", "linked_claim_ids", "frequency"],
+        "properties": {
+          "entity_id": {"type": "string"},
+          "canonical_name": {"type": "string"},
+          "entity_type": {"type": "string"},
+          "surface_forms": {"type": "array", "items": {"type": "string"}},
+          "linked_claim_ids": {"type": "array", "items": {"type": "string"}},
+          "frequency": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "summary": {"type": "object"}
+  }
+}

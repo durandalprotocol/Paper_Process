@@ -1,0 +1,148 @@
+{
+  "workflow": "feature_change",
+  "phase": "feature_arch_scan",
+  "mode": "scan",
+  "card_dir": "docs/cards/2026-03-27-paper-claim-graph",
+  "card_path": "docs/cards/2026-03-27-paper-claim-graph/card-v1.md",
+  "summary": {
+    "repo_state": "template_with_real_paper_assets",
+    "business_python_files": 2,
+    "paper_dirs_detected": 10,
+    "full_md_detected": 10,
+    "claims_json_detected": 10,
+    "requested_paper_count": 15,
+    "paper_count_gap": 5,
+    "logs_dir_present": false,
+    "runs_dir_present": false,
+    "secrets_found_in_human_input_docs": true
+  },
+  "root_layers": {
+    "code": [
+      "logs.py",
+      "validators.py"
+    ],
+    "contracts": [
+      "schemas/meta.schema.json",
+      "schemas/error.schema.json",
+      "schemas/health_response.schema.json",
+      "openapi/openapi.yaml"
+    ],
+    "docs": [
+      "README.md",
+      "ENVIRONMENT.md",
+      "AGENTS.md",
+      "docs/index.md",
+      "docs/workflows.md",
+      "docs/module-dependencies.md",
+      "docs/contracts.md",
+      "docs/domain-models.md",
+      "docs/logging.md",
+      "docs/validation.md",
+      "docs/openapi.md",
+      "docs/api-spec.md",
+      "docs/cards/README.md"
+    ],
+    "workflow_assets": [
+      ".opencode/runtime/current-phase.json",
+      ".opencode/plugins/phase-guard.ts",
+      ".opencode/plugins/compaction.ts",
+      ".opencode/skills/*"
+    ],
+    "requirements_and_config": [
+      "requirements.txt",
+      "opencode.json"
+    ],
+    "human_input": [
+      "human_input_doc/architecturePRD.md",
+      "human_input_doc/OCR.txt",
+      "human_input_doc/LLM_rules.txt"
+    ],
+    "real_inputs": [
+      "paper-assets/*/content/content.json",
+      "paper-assets/*/parse/parse-artifact-manifest.json",
+      "paper-assets/*/parse/mineru/full.md",
+      "paper-assets/*/parse/mineru/images/*",
+      "paper-assets/*/parse/mineru/layout.json"
+    ],
+    "legacy_derived_outputs": [
+      "paper-assets/*/claims/claims.json"
+    ]
+  },
+  "python_surface": {
+    "entrypoints": [
+      {
+        "file": "validators.py",
+        "kind": "demo_cli",
+        "status": "existing"
+      }
+    ],
+    "libraries": [
+      {
+        "file": "logs.py",
+        "exports": [
+          "setup_loggers",
+          "get_log_id",
+          "get_log_dir",
+          "get_flow_logger",
+          "get_data_logger",
+          "finalize_logs",
+          "summarize",
+          "trace",
+          "log_step",
+          "log_data",
+          "log_warning"
+        ]
+      },
+      {
+        "file": "validators.py",
+        "exports": [
+          "load_schema",
+          "validate",
+          "validate_output",
+          "validate_input",
+          "list_schemas",
+          "validate_file"
+        ]
+      }
+    ]
+  },
+  "paper_asset_shape": {
+    "current_pattern": "paper-assets/<paper_id>/{content,parse,claims}",
+    "parse_workspace": "paper-assets/<paper_id>/parse/mineru",
+    "observed_manifest_fields": [
+      "parse_provider",
+      "parse_markdown_ready",
+      "parse_structured_ready",
+      "result_zip_path",
+      "workspace_path",
+      "files"
+    ],
+    "observed_claims_fields": [
+      "paper_id",
+      "items",
+      "evidence_spans"
+    ]
+  },
+  "documentation_closure_requirements": {
+    "README": "system goal, repository structure, real command entrypoints, file I/O boundaries",
+    "ENVIRONMENT": "provider env var structure, private config boundary, bootstrap and troubleshooting updates",
+    "AGENTS": "phase/card/replay boundaries remain source of truth; feature-specific touchpoints may need supplementation",
+    "docs": "domain models, module dependencies, logging, validation, api/file contracts must be updated in draft"
+  },
+  "security_notes": {
+    "sanitized_only": true,
+    "required_env_var_groups": [
+      "L1_*",
+      "L2_*",
+      "L3_*",
+      "OCR_*",
+      "EMBEDDING_*"
+    ],
+    "rule": "Do not persist real api keys or private provider values in repo artifacts"
+  },
+  "scan_conclusion": {
+    "current_repo_can_execute_feature": false,
+    "reason": "Business pipeline, schemas, configs, dependencies, and real CLI entrypoints are missing",
+    "next_required_phase": "feature_arch_review"
+  }
+}

@@ -1,53 +1,34 @@
 # 文档索引
 
-## 文档体系目标
+## 推荐阅读顺序
 
-当前模板采用多文档分工，而不是把所有规则塞进 README。
-同时把：
-- `phase` 作为运行态控制面
-- `card` 目录作为业务产物面
-- `replay` 作为 execute 高频真实回归面
-- `AGENTS.md` 作为 agent / plugin 工作约束
+1. `README.md`：项目目标、CLI、输入输出边界
+2. `ENVIRONMENT.md`：环境变量组、私有配置边界、真实命令入口
+3. `AGENTS.md`：phase / card / replay / execute / test 规则
+4. `docs/module-dependencies.md`：模块边界与依赖
+5. `docs/domain-models.md`：paper / section / chunk / figure live 摘要 / claim / graph 领域对象
+6. `docs/logging.md`：run_id / paper_id / phase / provider_tier / degraded / artifact_path 字段
+7. `docs/validation.md`：per-phase schema 校验、live route 验证与 replay / test 边界
+8. `docs/api-spec.md`：CLI / 文件接口合同与 live route 脱敏输出边界
+9. `docs/openapi.md`：OpenAPI 维持最小 health baseline 的规则
+10. `docs/cards/2026-03-27-paper-claim-graph/card-v2.md`：当前锁定执行计划
 
-拆开维护，避免流程控制、回归策略与业务正文混在一起。
+## 本 feature 关键文档职责
 
-## 文档职责清单
+| 文档 | 主要职责 |
+|------|----------|
+| `README.md` | 说明 paper-assets → runs 边界、CLI 入口、10 篇 MVP / 15+ 扩展目标 |
+| `ENVIRONMENT.md` | 说明 `L1/L2/L3/OCR/EMBEDDING` 配置结构与私有配置边界 |
+| `docs/module-dependencies.md` | 说明 CLI、config、manifest、phase0~3、provider router 的依赖关系 |
+| `docs/domain-models.md` | 说明 typed artifacts 与 claim graph 聚合对象 |
+| `docs/logging.md` | 说明 execute 期最小观测字段与落盘位置 |
+| `docs/validation.md` | 说明 validators 与 schemas 在每个 phase 的接入点 |
+| `docs/api-spec.md` | 说明 CLI / 文件型对外接口 |
+| `docs/openapi.md` | 说明 OpenAPI 不是本 MVP 主接口 |
 
-| 文档 | 主要职责 | 什么时候必须更新 |
-|------|----------|------------------|
-| README.md | 项目目标、结构、流程、主命令 | 功能范围、结构、流程变更时 |
-| AGENTS.md | agent / phase / plugin / replay 规则 | workflow、agent、compaction、replay gate 变化时 |
-| ENVIRONMENT.md | 环境、变量、配置、前置检查、排障入口 | 运行前提或命令变化时 |
-| docs/contracts.md | phase / card / replay / docs / Schema / OpenAPI / 代码之间的契约边界 | 契约边界变化时 |
-| docs/domain-models.md | 关键领域对象与关系 | 数据模型变化时 |
-| docs/api-spec.md | 业务级接口说明草案 | 外部接口变化时 |
-| docs/openapi.md | OpenAPI 使用边界与维护规则 | OpenAPI 变更时 |
-| docs/json-schema.md | Schema 维护规则 | Schema 变更时 |
-| docs/logging.md | 日志字段与触点 | 日志策略变化时 |
-| docs/validation.md | 校验策略、replay / real test 边界与入口 | 校验策略变化时 |
-| docs/module-dependencies.md | 模块与依赖关系 | 模块边界变化时 |
-| docs/error-semantics.md | 错误编码与错误语义 | 错误结构变化时 |
-| docs/troubleshooting.md | 排障手册 | 新增已知故障或修复策略时 |
-| docs/workflows.md | agent 工作流、phase 状态机与 card 规则 | 工作流变化时 |
-| docs/cards/README.md | card 目录规范、replay 资产与产物命名 | card 结构变化时 |
+## Card / Replay 绑定提醒
 
-## Card 目录
-
-- `docs/cards/YYYY-MM-DD-[topic]/`
-- card 目录是长期业务产物归档中心
-- `phase` 不是正文源，`phase` 只负责恢复指针与门禁状态
-- 进入 execute / test 前，当前 card 目录必须包含 `artifacts/validation-targets.json`
-- replay 数据来源卡、replay 资产、regression profile 必须和当前 card 目录绑定
-- execute / test 只认最新 `card-vN.md`
-
-## Replay 相关关键产物
-
-- `replay-plan-vN.md`
-- `replay-sources-vN.md`
-- `replay-report-vN.md`
-- `artifacts/validation-targets.json`
-- `artifacts/regression-profile.json`
-- `artifacts/replay/db/*`
-- `artifacts/replay/runs/*`
-- `artifacts/replay/api/*`
-- `artifacts/replay/ui/*`
+- execute / test 只认最新且 `PLAN_LOCKED=true` 的 card
+- 当前 feature card：`docs/cards/2026-03-27-paper-claim-graph/card-v2.md`
+- execute 前必须读取 `artifacts/validation-targets.json`
+- replay 产物、regression profile 与 execute-report 必须与当前 card 目录绑定

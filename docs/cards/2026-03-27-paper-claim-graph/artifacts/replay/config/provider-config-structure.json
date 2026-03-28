@@ -1,0 +1,42 @@
+{
+  "redacted": true,
+  "secrets_included": false,
+  "private_endpoints_included": false,
+  "env_groups": {
+    "L1": [
+      "L1_PROVIDER",
+      "L1_BASE_URL",
+      "L1_MODEL",
+      "L1_API_KEY"
+    ],
+    "L2": [
+      "L2_PROVIDER",
+      "L2_BASE_URL",
+      "L2_MODEL",
+      "L2_API_KEY"
+    ],
+    "L3": [
+      "L3_PROVIDER",
+      "L3_BASE_URL",
+      "L3_MODEL",
+      "L3_API_KEY"
+    ],
+    "OCR": [
+      "OCR_PROVIDER",
+      "OCR_BASE_URL",
+      "OCR_MODEL",
+      "OCR_API_KEY"
+    ],
+    "EMBEDDING": [
+      "EMBEDDING_PROVIDER",
+      "EMBEDDING_BASE_URL",
+      "EMBEDDING_MODEL",
+      "EMBEDDING_API_KEY"
+    ]
+  },
+  "usage_boundary": [
+    "Replay assets may record variable names and structural expectations only.",
+    "Replay assets may not record any real key, token, or private endpoint value.",
+    "Execute and test must load real values from environment variables or local private config only."
+  ]
+}
