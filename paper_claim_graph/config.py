@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 
-ALLOWED_GROUPS = ["L1", "L2", "L3", "OCR", "EMBEDDING"]
+ALLOWED_GROUPS = ["L1", "L2", "OCR", "EMBEDDING"]
 RUNTIME_FIELDS = ["provider", "model", "base_url", "api_key"]
 GEMINI_NATIVE_PROVIDERS = {"bltcy", "google", "gemini", "google-ai-studio"}
 OPENAI_RESPONSES_PROVIDER_HINTS = {"foxcode", "newcli", "codex"}

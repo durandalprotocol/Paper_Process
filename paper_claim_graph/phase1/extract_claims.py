@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import random
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import BoundedSemaphore, Lock
+from time import perf_counter, sleep
 from typing import Any
 
-from logs import log_warning
+from logs import log_data, log_warning
 
 from paper_claim_graph.providers.gemini_native import (
     call_chat_json as call_gemini_chat_json,
@@ -112,6 +115,94 @@ DRUG_PATTERNS = {
     "empagliflozin": re.compile(r"\bempagliflozin\b", re.IGNORECASE),
     "sitagliptin": re.compile(r"\bsitagliptin\b", re.IGNORECASE),
 }
+
+DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 4
+DEFAULT_GLOBAL_LLM_CALL_LIMIT = 10
+DEFAULT_RETRY_BUDGET_PER_CALL = 2
+DEFAULT_TIMEOUT_PER_CALL_SEC = 45
+
+
+def _round_metric(value: float) -> float:
+    return round(float(value), 3)
+
+
+def _percentile_int(values: list[int], percentile: int) -> int:
+    if not values:
+        return 0
+    ordered = sorted(int(value) for value in values)
+    index = max(
+        0,
+        min(
+            len(ordered) - 1,
+            int(round(((percentile / 100) * (len(ordered) - 1)))),
+        ),
+    )
+    return ordered[index]
+
+
+def _average_concurrency(
+    transitions: list[tuple[float, int]], *, started_at: float, ended_at: float
+) -> float:
+    if ended_at <= started_at:
+        return 0.0
+    total_weighted_concurrency = 0.0
+    previous_time = started_at
+    previous_level = 0
+    for timestamp, level in sorted(transitions, key=lambda item: item[0]):
+        bounded_timestamp = min(max(timestamp, started_at), ended_at)
+        total_weighted_concurrency += (
+            max(0.0, bounded_timestamp - previous_time) * previous_level
+        )
+        previous_time = bounded_timestamp
+        previous_level = level
+    total_weighted_concurrency += max(0.0, ended_at - previous_time) * previous_level
+    return _round_metric(total_weighted_concurrency / max(ended_at - started_at, 0.001))
+
+
+def _resolve_chunk_concurrency_limit(
+    requested_limit: int | None, priority_chunk_count: int
+) -> int:
+    if priority_chunk_count <= 0:
+        return 0
+    if requested_limit is None:
+        return min(
+            DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
+            priority_chunk_count,
+        )
+    return max(1, min(int(requested_limit), priority_chunk_count))
+
+
+def _resolve_global_llm_call_limit(
+    requested_limit: int | None, *, chunk_concurrency_limit: int
+) -> int:
+    if chunk_concurrency_limit <= 0:
+        return 0
+    if requested_limit is None:
+        return max(
+            chunk_concurrency_limit,
+            DEFAULT_GLOBAL_LLM_CALL_LIMIT,
+        )
+    return max(1, int(requested_limit))
+
+
+def _resolve_retry_budget(requested_budget: int | None) -> int:
+    if requested_budget is None:
+        return DEFAULT_RETRY_BUDGET_PER_CALL
+    return max(1, int(requested_budget))
+
+
+def _classify_live_error(exc: Exception) -> str:
+    detail = str(exc).lower()
+    if "429" in detail or "rate limit" in detail:
+        return "rate_limit"
+    if "timeout" in detail or "timed out" in detail:
+        return "timeout"
+    return "provider_error"
+
+
+def _retry_backoff_ms(error_type: str, retry_index: int) -> int:
+    base_ms = 1000 if error_type == "rate_limit" else 500
+    return min(base_ms * (2**retry_index), 4000)
 
 
 def _collect_priority_chunks(
@@ -579,15 +670,28 @@ def _claim_max_tokens(route: dict[str, Any]) -> int:
     return 700
 
 
-def _claim_timeout(route: dict[str, Any]) -> int:
+def _claim_timeout(
+    route: dict[str, Any], requested_timeout_sec: int | None = None
+) -> int:
     model_name = str(route.get("model") or "").lower()
+    if requested_timeout_sec is not None:
+        return (
+            max(int(requested_timeout_sec), 75)
+            if route.get("sdk_family") == "openai-compatible"
+            and "reasoner" in model_name
+            else max(1, int(requested_timeout_sec))
+        )
     if route.get("sdk_family") == "openai-compatible" and "reasoner" in model_name:
         return 75
     return 45
 
 
 def _call_live_claim_json(
-    route: dict[str, Any], provider_group: dict[str, Any], prompt: str
+    route: dict[str, Any],
+    provider_group: dict[str, Any],
+    prompt: str,
+    *,
+    timeout_sec: int | None = None,
 ) -> tuple[Any, dict[str, Any]]:
     if route.get("sdk_family") == "gemini-native":
         return call_gemini_chat_json(
@@ -597,7 +701,7 @@ def _call_live_claim_json(
             json_mode=True,
             temperature=0.0,
             max_tokens=_claim_max_tokens(route),
-            timeout=_claim_timeout(route),
+            timeout=_claim_timeout(route, timeout_sec),
         )
     return call_openai_chat_json(
         provider_group,
@@ -607,7 +711,7 @@ def _call_live_claim_json(
         json_mode=True,
         temperature=0.0,
         max_tokens=_claim_max_tokens(route),
-        timeout=_claim_timeout(route),
+        timeout=_claim_timeout(route, timeout_sec),
     )
 
 
@@ -618,8 +722,14 @@ def _extract_chunk_claims(
     paper_id: str,
     route: dict[str, Any],
     config_groups: dict[str, dict[str, Any]] | None,
+    live_call_limiter: BoundedSemaphore | None = None,
+    runtime_controls: dict[str, Any] | None = None,
+    telemetry_observer: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     provider_tier = SECTION_TIER_MAP.get(section.get("section_type", "OTHER"), "L1")
+    controls = runtime_controls or {}
+    retry_budget = _resolve_retry_budget(controls.get("retry_budget_per_call"))
+    timeout_per_call_sec = controls.get("timeout_per_call_sec")
     attempts: list[tuple[str, dict[str, Any], bool]] = []
     primary_group = (config_groups or {}).get(provider_tier, {})
     if primary_group.get("live_ready"):
@@ -645,17 +755,53 @@ def _extract_chunk_claims(
         "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
         "live_success": False,
         "skipped": False,
+        "retry_count": 0,
+        "backoff_ms_total": 0,
+        "jitter_ms_total": 0,
+        "queue_wait_ms": 0,
+        "call_latency_ms_values": [],
+        "queue_wait_ms_values": [],
+        "chunk_duration_ms": 0,
+        "rate_limit_error_count": 0,
+        "timeout_error_count": 0,
+        "provider_error_count": 0,
     }
 
     chunk_items: list[dict[str, Any]] = []
+    chunk_started_perf = perf_counter()
+    if telemetry_observer and telemetry_observer.get("chunk_started"):
+        telemetry_observer["chunk_started"](chunk=chunk, section=section)
     for attempt_tier, provider_group, downgraded in attempts:
         live_route = build_llm_tier_route(attempt_tier, provider_group)
-        for retry_index in range(2):
+        for retry_index in range(retry_budget):
+            slot_acquired = False
+            queue_wait_ms = 0
+            call_started_perf = perf_counter()
+            if live_call_limiter is not None:
+                queue_started_perf = perf_counter()
+                live_call_limiter.acquire()
+                slot_acquired = True
+                queue_wait_ms = int(round((perf_counter() - queue_started_perf) * 1000))
+                result["queue_wait_ms"] = max(result["queue_wait_ms"], queue_wait_ms)
+                result["queue_wait_ms_values"].append(queue_wait_ms)
+                if telemetry_observer and telemetry_observer.get("llm_acquired"):
+                    telemetry_observer["llm_acquired"](
+                        chunk=chunk,
+                        section=section,
+                        attempt_tier=attempt_tier,
+                        queue_wait_ms=queue_wait_ms,
+                    )
             result["api_attempt_count"] += 1
             result["provider_tiers_used"].append(attempt_tier)
             try:
                 payload, meta = _call_live_claim_json(
-                    live_route, provider_group, _live_claim_prompt(chunk, section)
+                    live_route,
+                    provider_group,
+                    _live_claim_prompt(chunk, section),
+                    timeout_sec=timeout_per_call_sec,
+                )
+                result["call_latency_ms_values"].append(
+                    int(round((perf_counter() - call_started_perf) * 1000))
                 )
                 chunk_items, rejected = _normalize_live_chunk_claims(
                     payload,
@@ -677,6 +823,16 @@ def _extract_chunk_claims(
                     continue
                 break
             except Exception as exc:  # pragma: no cover - network dependent
+                result["call_latency_ms_values"].append(
+                    int(round((perf_counter() - call_started_perf) * 1000))
+                )
+                error_type = _classify_live_error(exc)
+                if error_type == "rate_limit":
+                    result["rate_limit_error_count"] += 1
+                elif error_type == "timeout":
+                    result["timeout_error_count"] += 1
+                else:
+                    result["provider_error_count"] += 1
                 result["api_failed_count"] += 1
                 log_warning(
                     "phase1:live_claims_failed",
@@ -684,11 +840,30 @@ def _extract_chunk_claims(
                     chunk_id=chunk["chunk_id"],
                     provider_tier=attempt_tier,
                     degraded=True,
-                    error_code="live_claims_failed",
+                    error_code=error_type,
                     detail=str(exc)[:160],
+                    retry_index=retry_index + 1,
+                    retry_budget=retry_budget,
+                    queue_wait_ms=queue_wait_ms,
                 )
-                if retry_index == 0:
+                if retry_index + 1 < retry_budget:
+                    backoff_ms = _retry_backoff_ms(error_type, retry_index)
+                    jitter_ms = random.randint(0, 250)
+                    result["retry_count"] += 1
+                    result["backoff_ms_total"] += backoff_ms
+                    result["jitter_ms_total"] += jitter_ms
+                    sleep((backoff_ms + jitter_ms) / 1000)
                     continue
+            finally:
+                if slot_acquired:
+                    if telemetry_observer and telemetry_observer.get("llm_released"):
+                        telemetry_observer["llm_released"](
+                            chunk=chunk,
+                            section=section,
+                            attempt_tier=attempt_tier,
+                        )
+                    assert live_call_limiter is not None
+                    live_call_limiter.release()
             break
         if chunk_items:
             break
@@ -709,6 +884,13 @@ def _extract_chunk_claims(
             result["skipped"] = True
 
     result["items"] = chunk_items
+    result["chunk_duration_ms"] = int(
+        round((perf_counter() - chunk_started_perf) * 1000)
+    )
+    if telemetry_observer and telemetry_observer.get("chunk_finished"):
+        telemetry_observer["chunk_finished"](
+            chunk=chunk, section=section, result=result
+        )
     return result
 
 
@@ -720,12 +902,24 @@ def extract_claims(
     generated_at: str,
     route: dict[str, Any],
     config_groups: dict[str, dict[str, Any]] | None = None,
+    chunk_concurrency_limit_per_paper: int | None = None,
+    global_llm_call_limit: int | None = None,
+    retry_budget_per_call: int | None = None,
+    timeout_per_call_sec: int | None = None,
 ) -> dict[str, Any]:
     if sections["items"]:
         title = sections["items"][0].get("heading", "")
         for section in sections["items"]:
             section["paper_title"] = title
     priority_chunks = _collect_priority_chunks(chunks, sections)
+    resolved_chunk_concurrency_limit = _resolve_chunk_concurrency_limit(
+        chunk_concurrency_limit_per_paper, len(priority_chunks)
+    )
+    resolved_global_llm_call_limit = _resolve_global_llm_call_limit(
+        global_llm_call_limit,
+        chunk_concurrency_limit=resolved_chunk_concurrency_limit,
+    )
+    resolved_retry_budget = _resolve_retry_budget(retry_budget_per_call)
     route_result = {
         **route,
         "attempted_live_calls": 0,
@@ -738,14 +932,183 @@ def extract_claims(
         "provider_tiers_used": [],
         "quality_flags": [],
         "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+        "telemetry": {
+            "priority_chunk_count": len(priority_chunks),
+            "chunk_concurrency_limit_per_paper": resolved_chunk_concurrency_limit,
+            "global_llm_call_limit": resolved_global_llm_call_limit,
+            "retry_budget_per_call": resolved_retry_budget,
+            "timeout_per_call_sec": _claim_timeout(route, timeout_per_call_sec),
+            "queue_backpressure_enabled": True,
+        },
     }
     raw_items: list[dict[str, Any]] = []
     rejected_claims: list[dict[str, str]] = []
     live_success = False
+    phase_started_perf = perf_counter()
+    chunk_transitions: list[tuple[float, int]] = [(phase_started_perf, 0)]
+    llm_transitions: list[tuple[float, int]] = [(phase_started_perf, 0)]
+    telemetry_lock = Lock()
+    live_call_limiter = (
+        BoundedSemaphore(resolved_global_llm_call_limit)
+        if resolved_global_llm_call_limit > 0
+        else None
+    )
+    active_chunks = 0
+    completed_chunks = 0
+    active_llm_calls = 0
+    queued_chunk_max = 0
+
+    def _chunk_started(*, chunk: dict[str, Any], section: dict[str, Any]):
+        nonlocal active_chunks, queued_chunk_max
+        with telemetry_lock:
+            active_chunks += 1
+            chunk_transitions.append((perf_counter(), active_chunks))
+            queued_chunk_calls = max(
+                0,
+                len(priority_chunks) - active_chunks - completed_chunks,
+            )
+            queued_chunk_max = max(queued_chunk_max, queued_chunk_calls)
+            snapshot = {
+                "active_chunk_calls": active_chunks,
+                "queued_chunk_calls": queued_chunk_calls,
+                "llm_inflight": active_llm_calls,
+            }
+        log_data(
+            "phase1:chunk_start",
+            {
+                "chunk_id": chunk["chunk_id"],
+                "section_type": section.get("section_type", "OTHER"),
+                "active_chunk_calls": snapshot["active_chunk_calls"],
+                "queued_chunk_calls": snapshot["queued_chunk_calls"],
+                "llm_inflight": snapshot["llm_inflight"],
+                "chunk_concurrency_limit_per_paper": resolved_chunk_concurrency_limit,
+                "global_llm_call_limit": resolved_global_llm_call_limit,
+            },
+            paper_id=paper_id,
+            provider_tier=SECTION_TIER_MAP.get(
+                section.get("section_type", "OTHER"), "L1"
+            ),
+            degraded=False,
+            active_chunk_calls=snapshot["active_chunk_calls"],
+            queued_chunk_calls=snapshot["queued_chunk_calls"],
+            llm_inflight=snapshot["llm_inflight"],
+            chunk_concurrency_limit_per_paper=resolved_chunk_concurrency_limit,
+            global_llm_call_limit=resolved_global_llm_call_limit,
+        )
+
+    def _llm_acquired(
+        *,
+        chunk: dict[str, Any],
+        section: dict[str, Any],
+        attempt_tier: str,
+        queue_wait_ms: int,
+    ):
+        nonlocal active_llm_calls
+        with telemetry_lock:
+            active_llm_calls += 1
+            llm_transitions.append((perf_counter(), active_llm_calls))
+            current_llm_inflight = active_llm_calls
+        log_data(
+            "phase1:chunk_live",
+            {
+                "chunk_id": chunk["chunk_id"],
+                "section_type": section.get("section_type", "OTHER"),
+                "queue_wait_ms": queue_wait_ms,
+                "llm_inflight": current_llm_inflight,
+                "global_llm_call_limit": resolved_global_llm_call_limit,
+            },
+            paper_id=paper_id,
+            provider_tier=attempt_tier,
+            degraded=False,
+            queue_wait_ms=queue_wait_ms,
+            llm_inflight=current_llm_inflight,
+            global_llm_call_limit=resolved_global_llm_call_limit,
+        )
+
+    def _llm_released(
+        *, chunk: dict[str, Any], section: dict[str, Any], attempt_tier: str
+    ):
+        nonlocal active_llm_calls
+        with telemetry_lock:
+            active_llm_calls = max(0, active_llm_calls - 1)
+            llm_transitions.append((perf_counter(), active_llm_calls))
+            current_llm_inflight = active_llm_calls
+        log_data(
+            "phase1:chunk_live_done",
+            {
+                "chunk_id": chunk["chunk_id"],
+                "section_type": section.get("section_type", "OTHER"),
+                "llm_inflight_after": current_llm_inflight,
+            },
+            paper_id=paper_id,
+            provider_tier=attempt_tier,
+            degraded=False,
+            llm_inflight_after=current_llm_inflight,
+        )
+
+    def _chunk_finished(
+        *, chunk: dict[str, Any], section: dict[str, Any], result: dict[str, Any]
+    ):
+        nonlocal active_chunks, completed_chunks, queued_chunk_max
+        with telemetry_lock:
+            active_chunks = max(0, active_chunks - 1)
+            completed_chunks += 1
+            chunk_transitions.append((perf_counter(), active_chunks))
+            queued_chunk_calls = max(
+                0,
+                len(priority_chunks) - active_chunks - completed_chunks,
+            )
+            queued_chunk_max = max(queued_chunk_max, queued_chunk_calls)
+            snapshot = {
+                "active_chunk_calls_after_finish": active_chunks,
+                "queued_chunk_calls_after_finish": queued_chunk_calls,
+                "llm_inflight_after_finish": active_llm_calls,
+            }
+        log_data(
+            "phase1:chunk",
+            {
+                "chunk_id": chunk["chunk_id"],
+                "section_type": section.get("section_type", "OTHER"),
+                "live_success": result.get("live_success", False),
+                "skipped": result.get("skipped", False),
+                "attempted_live_calls": result.get("attempted_live_calls", 0),
+                "successful_live_calls": result.get("successful_live_calls", 0),
+                "api_attempt_count": result.get("api_attempt_count", 0),
+                "retry_count": result.get("retry_count", 0),
+                "queue_wait_ms": result.get("queue_wait_ms", 0),
+                "backoff_ms_total": result.get("backoff_ms_total", 0),
+                "jitter_ms_total": result.get("jitter_ms_total", 0),
+                "chunk_duration_ms": result.get("chunk_duration_ms", 0),
+                "call_latency_ms_p95": _percentile_int(
+                    result.get("call_latency_ms_values", []), 95
+                ),
+                "active_chunk_calls_after_finish": snapshot[
+                    "active_chunk_calls_after_finish"
+                ],
+                "queued_chunk_calls_after_finish": snapshot[
+                    "queued_chunk_calls_after_finish"
+                ],
+                "llm_inflight_after_finish": snapshot["llm_inflight_after_finish"],
+            },
+            paper_id=paper_id,
+            provider_tier=(
+                result.get("provider_tiers_used")
+                or [SECTION_TIER_MAP.get(section.get("section_type", "OTHER"), "L1")]
+            )[-1],
+            degraded=not result.get("live_success", False),
+            queue_wait_ms=result.get("queue_wait_ms", 0),
+            retry_count=result.get("retry_count", 0),
+            chunk_duration_ms=result.get("chunk_duration_ms", 0),
+            active_chunk_calls_after_finish=snapshot["active_chunk_calls_after_finish"],
+            queued_chunk_calls_after_finish=snapshot["queued_chunk_calls_after_finish"],
+            llm_inflight_after_finish=snapshot["llm_inflight_after_finish"],
+        )
 
     chunk_results: list[tuple[int, dict[str, Any]]] = []
-    if priority_chunks:
-        with ThreadPoolExecutor(max_workers=min(3, len(priority_chunks))) as executor:
+    if priority_chunks and resolved_chunk_concurrency_limit > 0:
+        with ThreadPoolExecutor(
+            max_workers=resolved_chunk_concurrency_limit
+        ) as executor:
             future_map = {
                 executor.submit(
                     _extract_chunk_claims,
@@ -754,6 +1117,17 @@ def extract_claims(
                     paper_id=paper_id,
                     route=route,
                     config_groups=config_groups,
+                    live_call_limiter=live_call_limiter,
+                    runtime_controls={
+                        "retry_budget_per_call": resolved_retry_budget,
+                        "timeout_per_call_sec": timeout_per_call_sec,
+                    },
+                    telemetry_observer={
+                        "chunk_started": _chunk_started,
+                        "chunk_finished": _chunk_finished,
+                        "llm_acquired": _llm_acquired,
+                        "llm_released": _llm_released,
+                    },
                 ): index
                 for index, (chunk, section) in enumerate(priority_chunks)
             }
@@ -797,6 +1171,72 @@ def extract_claims(
     route_result["provider_tiers_used"] = sorted(
         set(route_result["provider_tiers_used"])
     )
+    phase_finished_perf = perf_counter()
+    chunk_duration_ms_values = [
+        int(item[1].get("chunk_duration_ms", 0)) for item in chunk_results
+    ]
+    api_latency_ms_values = [
+        latency
+        for _, chunk_result in chunk_results
+        for latency in chunk_result.get("call_latency_ms_values", [])
+    ]
+    queue_wait_ms_values = [
+        latency
+        for _, chunk_result in chunk_results
+        for latency in chunk_result.get("queue_wait_ms_values", [])
+    ]
+    route_result["telemetry"].update(
+        {
+            "chunk_max_inflight": max(
+                (level for _, level in chunk_transitions), default=0
+            ),
+            "chunk_avg_inflight": _average_concurrency(
+                chunk_transitions,
+                started_at=phase_started_perf,
+                ended_at=phase_finished_perf,
+            ),
+            "queued_chunk_max": queued_chunk_max,
+            "llm_peak_inflight": max(
+                (level for _, level in llm_transitions), default=0
+            ),
+            "llm_avg_inflight": _average_concurrency(
+                llm_transitions,
+                started_at=phase_started_perf,
+                ended_at=phase_finished_perf,
+            ),
+            "chunk_duration_ms_p95": _percentile_int(chunk_duration_ms_values, 95),
+            "api_latency_ms_p95": _percentile_int(api_latency_ms_values, 95),
+            "queue_wait_ms_p95": _percentile_int(queue_wait_ms_values, 95),
+            "backpressure_waited_chunk_count": sum(
+                1
+                for _, chunk_result in chunk_results
+                if chunk_result.get("queue_wait_ms", 0)
+            ),
+            "retried_chunk_count": sum(
+                1
+                for _, chunk_result in chunk_results
+                if chunk_result.get("retry_count", 0)
+            ),
+            "retry_count_total": sum(
+                int(chunk_result.get("retry_count", 0))
+                for _, chunk_result in chunk_results
+            ),
+            "rate_limit_error_count": sum(
+                int(chunk_result.get("rate_limit_error_count", 0))
+                for _, chunk_result in chunk_results
+            ),
+            "timeout_error_count": sum(
+                int(chunk_result.get("timeout_error_count", 0))
+                for _, chunk_result in chunk_results
+            ),
+            "provider_error_count": sum(
+                int(chunk_result.get("provider_error_count", 0))
+                for _, chunk_result in chunk_results
+            ),
+            "api_latency_ms_values": api_latency_ms_values,
+            "queue_wait_ms_values": queue_wait_ms_values,
+        }
+    )
     route_result["mode"] = "live-llm" if live_success else "heuristic-fallback"
     route_result["degraded"] = (
         bool(route_result["skipped_chunk_ids"]) or not live_success
@@ -830,6 +1270,12 @@ def extract_claims(
             "priority_chunk_count": len(priority_chunks),
             "skipped_chunk_count": len(route_result["skipped_chunk_ids"]),
             "rejected_claim_count": len(rejected_claims),
+            "attempted_live_calls": route_result["attempted_live_calls"],
+            "successful_live_calls": route_result["successful_live_calls"],
+            "failed_live_calls": route_result["failed_live_calls"],
+            "chunk_concurrency_limit_per_paper": resolved_chunk_concurrency_limit,
+            "global_llm_call_limit": resolved_global_llm_call_limit,
+            "llm_peak_inflight": route_result["telemetry"]["llm_peak_inflight"],
         },
         "rejected_claims": rejected_claims,
     }

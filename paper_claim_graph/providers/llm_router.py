@@ -5,7 +5,7 @@ from typing import Any
 from paper_claim_graph.config import describe_provider_sdk
 
 
-LLM_PRIORITY = ["L2", "L1", "L3"]
+LLM_PRIORITY = ["L2", "L1"]
 
 
 def build_llm_tier_route(provider_tier: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -37,7 +37,7 @@ def resolve_llm_route(config: dict[str, Any]) -> dict[str, Any]:
     missing_reason = (
         f"Incomplete live LLM config for {', '.join(incomplete_tiers)}."
         if incomplete_tiers
-        else "No live LLM provider configured via L1/L2/L3 env or private config."
+        else "No live LLM provider configured via L1/L2 env, repo credentials, or private config."
     )
     return {
         "provider_tier": "heuristic",

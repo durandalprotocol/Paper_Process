@@ -13,7 +13,6 @@ from logs import finalize_logs, log_data, log_step, setup_loggers
 from validators import validate_file, validate_input
 
 from paper_claim_graph.config import (
-    bridge_private_config,
     load_config,
     manifest_provider_summary,
 )
@@ -72,6 +71,12 @@ def _log_artifact_writes(
 
 def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def run_provider_summary() -> dict[str, Any]:
+    payload = manifest_provider_summary(load_config())
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
 
 
 def _write_validated_json(path: Path, payload: Any, schema_name: str):
@@ -133,6 +138,20 @@ def _average_concurrency(
         previous_level = level
     total_weighted_concurrency += max(0.0, ended_at - previous_time) * previous_level
     return _round_metric(total_weighted_concurrency / max(ended_at - started_at, 0.001))
+
+
+def _percentile_int(values: list[int], percentile: int) -> int:
+    if not values:
+        return 0
+    ordered = sorted(int(value) for value in values)
+    index = max(
+        0,
+        min(
+            len(ordered) - 1,
+            int(round(((percentile / 100) * (len(ordered) - 1)))),
+        ),
+    )
+    return ordered[index]
 
 
 def _phase0_coverage_metrics(
@@ -1061,7 +1080,13 @@ def _load_phase_artifacts(
     return payloads
 
 
-def run_phase1(run_id: str) -> str:
+def run_phase1(
+    run_id: str,
+    chunk_concurrency_limit_per_paper: int | None = None,
+    global_llm_call_limit: int | None = None,
+    retry_budget_per_call: int | None = None,
+    timeout_per_call_sec: int | None = None,
+) -> str:
     config = load_config()
     route = resolve_llm_route(config)
     manifest = load_manifest(run_id)
@@ -1070,13 +1095,22 @@ def run_phase1(run_id: str) -> str:
             "Phase1 blocked because Phase0 hard gates failed: "
             + ", ".join(manifest.get("gate_failures", []))
         )
+    phase_started_perf = perf_counter()
     run_dir = Path(manifest["workspace_root"])
     setup_loggers(
         run_dir=str(run_dir),
         log_id=run_id,
         context={"phase": "phase1", "run_id": run_id},
     )
-    log_step("phase1:start", run_id=run_id, paper_count=len(manifest["papers"]))
+    log_step(
+        "phase1:start",
+        run_id=run_id,
+        paper_count=len(manifest["papers"]),
+        chunk_concurrency_limit_per_paper=chunk_concurrency_limit_per_paper,
+        global_llm_call_limit=global_llm_call_limit,
+        retry_budget_per_call=retry_budget_per_call,
+        timeout_per_call_sec=timeout_per_call_sec,
+    )
     log_data(
         "phase1:route",
         {
@@ -1086,13 +1120,21 @@ def run_phase1(run_id: str) -> str:
             "request_path": route.get("request_path", ""),
             "config_source": route.get("config_source", "none"),
             "reason": route["reason"],
+            "chunk_concurrency_limit_per_paper": chunk_concurrency_limit_per_paper,
+            "global_llm_call_limit": global_llm_call_limit,
+            "retry_budget_per_call": retry_budget_per_call,
+            "timeout_per_call_sec": timeout_per_call_sec,
+            "queue_backpressure_enabled": True,
         },
         provider_tier=route["provider_tier"],
         degraded=route["degraded"],
     )
     phase_artifacts: list[str] = []
     paper_routes: list[dict[str, Any]] = []
+    phase1_latency_values_ms: list[int] = []
+    phase1_paper_durations_sec: list[float] = []
     for paper in manifest["papers"]:
+        paper_started_perf = perf_counter()
         generated_at = now_iso()
         phase0 = _load_phase_artifacts(
             run_dir,
@@ -1110,8 +1152,17 @@ def run_phase1(run_id: str) -> str:
             generated_at,
             route,
             config_groups=config["groups"],
+            chunk_concurrency_limit_per_paper=chunk_concurrency_limit_per_paper,
+            global_llm_call_limit=global_llm_call_limit,
+            retry_budget_per_call=retry_budget_per_call,
+            timeout_per_call_sec=timeout_per_call_sec,
         )
         paper_route = claims["route"]
+        paper_telemetry = paper_route.get("telemetry", {})
+        phase1_latency_values_ms.extend(
+            paper_telemetry.pop("api_latency_ms_values", [])
+        )
+        paper_telemetry.pop("queue_wait_ms_values", None)
         paper_routes.append(paper_route)
         evidences = extract_evidences(
             claims, phase0["chunks"], paper["paper_id"], run_id, generated_at
@@ -1134,6 +1185,9 @@ def run_phase1(run_id: str) -> str:
             _as_posix(entities_path),
         ]
         phase_artifacts.extend(artifact_paths)
+        paper_duration_sec = _round_metric(perf_counter() - paper_started_perf)
+        phase1_paper_durations_sec.append(paper_duration_sec)
+        paper_telemetry["paper_duration_sec"] = paper_duration_sec
         _log_artifact_writes(
             "phase1:artifact",
             artifact_paths,
@@ -1156,10 +1210,23 @@ def run_phase1(run_id: str) -> str:
             "phase1:paper",
             {
                 "claim_count": len(claims["items"]),
+                "attempted_live_calls": paper_route.get("attempted_live_calls", 0),
                 "successful_live_calls": paper_route.get("successful_live_calls", 0),
+                "skipped_chunk_count": len(paper_route.get("skipped_chunk_ids", [])),
                 "sdk_family": paper_route.get("sdk_family", "none"),
                 "request_mode": paper_route.get("request_mode", "none"),
                 "config_source": paper_route.get("config_source", "none"),
+                "duration_sec": paper_duration_sec,
+                "chunk_max_inflight": paper_telemetry.get("chunk_max_inflight", 0),
+                "chunk_avg_inflight": paper_telemetry.get("chunk_avg_inflight", 0.0),
+                "queued_chunk_max": paper_telemetry.get("queued_chunk_max", 0),
+                "llm_peak_inflight": paper_telemetry.get("llm_peak_inflight", 0),
+                "queue_wait_ms_p95": paper_telemetry.get("queue_wait_ms_p95", 0),
+                "retried_chunk_count": paper_telemetry.get("retried_chunk_count", 0),
+                "retry_count_total": paper_telemetry.get("retry_count_total", 0),
+                "queue_backpressure_enabled": paper_telemetry.get(
+                    "queue_backpressure_enabled", True
+                ),
             },
             paper_id=paper["paper_id"],
             provider_tier=paper_route["provider_tier"],
@@ -1194,6 +1261,95 @@ def run_phase1(run_id: str) -> str:
             f"{route['reason']} live_papers="
             f"{sum(1 for route_result in paper_routes if route_result.get('successful_live_calls', 0) > 0)}/{len(paper_routes)}"
         ),
+    )
+    phase1_failed_papers = sum(
+        1
+        for paper in manifest["papers"]
+        if paper.get("phases", {}).get("phase1", {}).get("gate", {}).get("failures")
+    )
+    phase_finished_perf = perf_counter()
+    phase1_duration_sec = _round_metric(phase_finished_perf - phase_started_perf)
+    weighted_chunk_avg_numerator = sum(
+        float(route_result.get("telemetry", {}).get("chunk_avg_inflight", 0.0) or 0.0)
+        * float(route_result.get("telemetry", {}).get("paper_duration_sec", 0.0) or 0.0)
+        for route_result in paper_routes
+    )
+    weighted_chunk_avg_denominator = sum(
+        float(route_result.get("telemetry", {}).get("paper_duration_sec", 0.0) or 0.0)
+        for route_result in paper_routes
+    )
+    chunk_avg = _round_metric(
+        weighted_chunk_avg_numerator / weighted_chunk_avg_denominator
+        if weighted_chunk_avg_denominator
+        else 0.0
+    )
+    merge_manifest_telemetry(
+        manifest,
+        phase_stats={
+            "phase1": {
+                "duration_sec": phase1_duration_sec,
+                "paper_count": len(manifest["papers"]),
+                "papers_completed": len(manifest["papers"]),
+                "papers_failed_gate": phase1_failed_papers,
+            }
+        },
+        concurrency_stats={
+            "chunk_max": max(
+                (
+                    int(route_result.get("telemetry", {}).get("chunk_max_inflight", 0))
+                    for route_result in paper_routes
+                ),
+                default=0,
+            ),
+            "chunk_avg": chunk_avg,
+            "llm_peak_inflight": max(
+                (
+                    int(route_result.get("telemetry", {}).get("llm_peak_inflight", 0))
+                    for route_result in paper_routes
+                ),
+                default=0,
+            ),
+        },
+        llm_stats={
+            "attempted": sum(
+                int(route_result.get("attempted_live_calls", 0))
+                for route_result in paper_routes
+            ),
+            "success": sum(
+                int(route_result.get("successful_live_calls", 0))
+                for route_result in paper_routes
+            ),
+            "failed": sum(
+                int(route_result.get("failed_live_calls", 0))
+                for route_result in paper_routes
+            ),
+            "retried": sum(
+                int(route_result.get("telemetry", {}).get("retry_count_total", 0))
+                for route_result in paper_routes
+            ),
+            "p95_latency_ms": _percentile_int(phase1_latency_values_ms, 95),
+        },
+    )
+    log_data(
+        "run:telemetry",
+        {
+            "phase_stats": manifest["phase_stats"],
+            "concurrency_stats": manifest["concurrency_stats"],
+            "llm_stats": manifest["llm_stats"],
+            "embedding_stats": manifest["embedding_stats"],
+            "phase1_paper_durations_sec": phase1_paper_durations_sec,
+            "phase1_controls": {
+                "chunk_concurrency_limit_per_paper": chunk_concurrency_limit_per_paper,
+                "global_llm_call_limit": global_llm_call_limit,
+                "retry_budget_per_call": retry_budget_per_call,
+                "timeout_per_call_sec": timeout_per_call_sec,
+                "queue_backpressure_enabled": True,
+            },
+        },
+        provider_tier=route["provider_tier"],
+        degraded=any(route_result["degraded"] for route_result in paper_routes)
+        if paper_routes
+        else route["degraded"],
     )
     save_manifest(manifest)
     finalize_logs()
@@ -1486,6 +1642,10 @@ def run_all(
     paper_limit: int | None,
     paper_id: str | None,
     paper_concurrency_limit: int | None = None,
+    chunk_concurrency_limit_per_paper: int | None = None,
+    global_llm_call_limit: int | None = None,
+    retry_budget_per_call: int | None = None,
+    timeout_per_call_sec: int | None = None,
 ) -> str:
     run_id = run_phase0(
         run_id=run_id,
@@ -1494,21 +1654,23 @@ def run_all(
         paper_id=paper_id,
         paper_concurrency_limit=paper_concurrency_limit,
     )
-    run_phase1(run_id)
+    run_phase1(
+        run_id,
+        chunk_concurrency_limit_per_paper=chunk_concurrency_limit_per_paper,
+        global_llm_call_limit=global_llm_call_limit,
+        retry_budget_per_call=retry_budget_per_call,
+        timeout_per_call_sec=timeout_per_call_sec,
+    )
     run_phase2(run_id)
     run_phase3(run_id)
     return run_id
 
 
-def run_private_config_bridge(source: str, target: str | None = None) -> str:
-    bridged_path = bridge_private_config(source, target)
-    print(_as_posix(bridged_path))
-    return _as_posix(bridged_path)
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Paper claim graph CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    subparsers.add_parser("provider-summary")
 
     parser_phase0 = subparsers.add_parser("phase0")
     parser_phase0.add_argument("--input-root", default="paper-assets")
@@ -1519,6 +1681,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser_phase1 = subparsers.add_parser("phase1")
     parser_phase1.add_argument("--run-id", required=True)
+    parser_phase1.add_argument(
+        "--chunk-concurrency-limit-per-paper", type=int, default=None
+    )
+    parser_phase1.add_argument("--global-llm-call-limit", type=int, default=None)
+    parser_phase1.add_argument("--retry-budget-per-call", type=int, default=None)
+    parser_phase1.add_argument("--timeout-per-call-sec", type=int, default=None)
 
     parser_phase2 = subparsers.add_parser("phase2")
     parser_phase2.add_argument("--run-id", required=True)
@@ -1526,16 +1694,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser_phase3 = subparsers.add_parser("phase3")
     parser_phase3.add_argument("--run-id", required=True)
 
-    parser_bridge = subparsers.add_parser("private-config-bridge")
-    parser_bridge.add_argument("--source", required=True)
-    parser_bridge.add_argument("--target", default=None)
-
     parser_run_all = subparsers.add_parser("run-all")
     parser_run_all.add_argument("--input-root", default="paper-assets")
     parser_run_all.add_argument("--paper-limit", type=int, default=None)
     parser_run_all.add_argument("--paper-id", default=None)
     parser_run_all.add_argument("--run-id", default=None)
     parser_run_all.add_argument("--paper-concurrency-limit", type=int, default=None)
+    parser_run_all.add_argument(
+        "--chunk-concurrency-limit-per-paper", type=int, default=None
+    )
+    parser_run_all.add_argument("--global-llm-call-limit", type=int, default=None)
+    parser_run_all.add_argument("--retry-budget-per-call", type=int, default=None)
+    parser_run_all.add_argument("--timeout-per-call-sec", type=int, default=None)
 
     return parser
 
@@ -1543,7 +1713,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
-    if args.command == "phase0":
+    if args.command == "provider-summary":
+        run_provider_summary()
+    elif args.command == "phase0":
         run_phase0(
             args.run_id,
             args.input_root,
@@ -1552,13 +1724,17 @@ def main() -> int:
             args.paper_concurrency_limit,
         )
     elif args.command == "phase1":
-        run_phase1(args.run_id)
+        run_phase1(
+            args.run_id,
+            chunk_concurrency_limit_per_paper=args.chunk_concurrency_limit_per_paper,
+            global_llm_call_limit=args.global_llm_call_limit,
+            retry_budget_per_call=args.retry_budget_per_call,
+            timeout_per_call_sec=args.timeout_per_call_sec,
+        )
     elif args.command == "phase2":
         run_phase2(args.run_id)
     elif args.command == "phase3":
         run_phase3(args.run_id)
-    elif args.command == "private-config-bridge":
-        run_private_config_bridge(args.source, args.target)
     elif args.command == "run-all":
         run_all(
             args.run_id,
@@ -1566,6 +1742,10 @@ def main() -> int:
             args.paper_limit,
             args.paper_id,
             args.paper_concurrency_limit,
+            args.chunk_concurrency_limit_per_paper,
+            args.global_llm_call_limit,
+            args.retry_budget_per_call,
+            args.timeout_per_call_sec,
         )
     return 0
 
