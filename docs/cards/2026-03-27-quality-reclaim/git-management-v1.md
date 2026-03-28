@@ -64,9 +64,9 @@ debug(quality-reclaim): <why-focused summary>
 
 | 组 | 状态 | commit hash | 提交前摘要 | 已执行回归 | 回退点说明 |
 |----|------|-------------|------------|------------|------------|
-| G1 | 执行中（用户要求本轮不 commit） |  | 对齐历史/当前 `P0-G05` 签名，确认不是 gate 漂移或 coverage 缩减 | 5-paper `phase0` + chunk/coverage 审计 | 回退到本轮修改前工作区快照 |
-| G2 | 执行中（用户要求本轮不 commit） |  | 落地 PF-G14 telemetry 与 PF-G16 anti-cheat 字段 | 5-paper `phase0` + telemetry 断言 | 回退到本轮修改前工作区快照 |
-| G3 | 待执行 |  | 引入 phase0 论文级并发与资源保护 | 5-paper `phase0` + 并发统计检查 | 回退到 G3 前稳定点 |
+| G1 | 已完成（纳入 locked baseline） | `3c715ce` | 把 Slice A/B 的已落地产物纳入锁定执行基线，结束“只改不 commit”例外 | 以 `execute-report-v7.md` 记录的 `compileall`、5-paper `phase0`、telemetry/coverage 审计为基线 | 回退到 `3c715ce` 前稳定点 |
+| G2 | 已完成（纳入 locked baseline） | `3c715ce` | 同一基线提交同时承接 telemetry / anti-cheat 正式落盘结果 | 同 G1 | 回退到 `3c715ce` 前稳定点 |
+| G3 | 已完成 | `17b123f` | 引入真实 phase0 paper-level concurrency，并用实跑证明确实提速而未削弱 `priority>0` coverage | `.venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py`；`.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 5`；对 `bf503d9a-d102-446d-8297-83fe4fa5e399` 审计 `invalid_run=false`、`gate_failures=[]`、`017e...` coverage 不倒退、`concurrency_stats.paper_max=5`、`paper_avg=3.612` | 如并发或覆盖审计回退，先回退到 `3c715ce` |
 | G4 | 待执行 |  | 提升 phase1 chunk 并发并补齐 retry/backoff 统计 | `phase1 --run-id <latest-5paper-run-id>` + chunk 审计 | 回退到 G4 前稳定点 |
 | G5 | 待执行 |  | 回写 README / ENVIRONMENT / docs 正式说明 | 回读 docs + 受影响命令复核 | 回退到 G5 前稳定点 |
 | G6 | 待执行 |  | 完成 5/10/15 paper acceptance ladder 与 execute 报告 | 5-paper → 10-paper → 15-paper | 回退到最近稳定验收点 |
@@ -75,12 +75,12 @@ debug(quality-reclaim): <why-focused summary>
 
 ## 5. 当前规划阶段结论
 
-1. 本阶段**未执行任何 git commit**；本文件只定义 execute 纪律。
-2. `card-v3.md` 已把计划修正为 `PLAN_LOCKED=true`，因此 execute 阶段必须严格按本文件分组提交。
+1. `card-v3.md` 已把计划修正为 `PLAN_LOCKED=true`，execute 阶段现在恢复按本文件做高频 `git add -A` + 全仓 commit。
+2. 最新 locked baseline 提交为 `3c715ce`；本轮 Slice C 实现提交为 `17b123f`。
 3. 任一组若无法在最小回归下成立，优先小回退，不允许积攒大段未提交改动。
 
 ## 6. 当前 executing 例外记录（2026-03-28）
 
-1. 用户明确要求：**本轮不要 git commit**；因此 G1/G2 仅允许完成真实修改、最小相关回归与文档回写，不执行提交。
-2. 该用户约束与默认“每组改动后立即全仓 commit”纪律冲突；当前已在 execute-report 中显式记录，后续若继续 executing，建议用户解除该限制后再恢复正式提交节奏。
-3. 本轮 git-management 仍需持续回写真实回归结果与阻断说明，避免出现未记录的工作区漂移。
+1. 用户已明确解除“本轮不要 git commit”的旧例外，恢复执行：**每组强相关改动 -> 最小相关真实回归 -> `git add -A` -> 全仓 `git commit`**。
+2. 本轮已按恢复后的纪律完成 G3：实现 commit=`17b123f`，回退点=`3c715ce`，且最新 5-paper `phase0` 真实 run=`bf503d9a-d102-446d-8297-83fe4fa5e399`。
+3. 后续 G4+ 继续沿用同一节奏；不再沿用 `execute-report-v7.md` 中“本轮不要 commit”的例外。
