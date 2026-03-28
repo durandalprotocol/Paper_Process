@@ -1,0 +1,197 @@
+{
+  "generated_at": "2026-03-28",
+  "workflow": "feature_change",
+  "phase": "feature_arch_scan",
+  "mode": "scan",
+  "card_dir": "docs/cards/2026-03-28-prd-refactor",
+  "primary_authority": "human_input_doc/architecturePRD.md",
+  "historical_inputs": [
+    "docs/cards/2026-03-27-quality-reclaim/card-v3.md",
+    "docs/cards/2026-03-27-paper-claim-graph/architecture-scan-v1.md"
+  ],
+  "history_usage_boundary": "Historical cards remain diagnostic input only; they are not implementation authority for this refactor.",
+  "workspace": {
+    "pwd": "/e/Workspace/LLM_process",
+    "venv_dir_present": true,
+    "venv_python_present": true,
+    "virtual_env_active": false
+  },
+  "inventory": {
+    "total_files_excluding_git_and_venv": 2820,
+    "code_file_count": 29,
+    "schema_file_count": 18,
+    "doc_file_count": 50,
+    "workflow_asset_count": 42,
+    "paper_asset_paper_count": 10,
+    "paper_asset_content_json_count": 10,
+    "paper_asset_full_md_count": 10,
+    "paper_asset_parse_manifest_count": 10,
+    "paper_asset_legacy_claims_count": 10,
+    "run_count": 63,
+    "full_pipeline_run_count": 28,
+    "phase0_only_run_count": 20,
+    "invalid_run_count": 10
+  },
+  "categories": {
+    "code": {
+      "count": 29,
+      "sample_paths": [
+        "logs.py",
+        "validators.py",
+        "paper_claim_graph/cli.py",
+        "paper_claim_graph/config.py",
+        "paper_claim_graph/run_manifest.py",
+        "paper_claim_graph/phase0/clean.py",
+        "paper_claim_graph/phase0/sectioning.py",
+        "paper_claim_graph/phase0/figures.py",
+        "paper_claim_graph/phase0/chunking.py",
+        "paper_claim_graph/phase1/extract_claims.py",
+        "paper_claim_graph/phase2/relation_resolution.py",
+        "paper_claim_graph/phase3/report.py"
+      ]
+    },
+    "schemas": {
+      "count": 18,
+      "sample_paths": [
+        "schemas/run-manifest.schema.json",
+        "schemas/paper-manifest.schema.json",
+        "schemas/phase0-sections.schema.json",
+        "schemas/phase0-chunks.schema.json",
+        "schemas/phase0-figures.schema.json",
+        "schemas/phase1-claims.schema.json",
+        "schemas/phase2-relations.schema.json",
+        "schemas/phase2-confidence.schema.json",
+        "schemas/phase3-report.schema.json"
+      ]
+    },
+    "docs": {
+      "count": 50,
+      "sample_paths": [
+        "README.md",
+        "ENVIRONMENT.md",
+        "AGENTS.md",
+        "docs/index.md",
+        "docs/workflows.md",
+        "docs/module-dependencies.md",
+        "docs/domain-models.md",
+        "docs/validation.md",
+        "docs/api-spec.md",
+        "human_input_doc/architecturePRD.md"
+      ]
+    },
+    "inputs": {
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+      ],
+      "canonical_input_shape": [
+        "paper-assets/<paper_id>/content/content.json",
+        "paper-assets/<paper_id>/parse/mineru/full.md",
+        "paper-assets/<paper_id>/parse/mineru/layout.json",
+        "paper-assets/<paper_id>/parse/mineru/images/*",
+        "paper-assets/<paper_id>/parse/parse-artifact-manifest.json"
+      ],
+      "legacy_non_authoritative_input": [
+        "paper-assets/<paper_id>/claims/claims.json"
+      ]
+    },
+    "representative_runs": [
+      {
+        "run_id": "bf503d9a-d102-446d-8297-83fe4fa5e399",
+        "paper_count": 5,
+        "run_phases": [
+          "phase0"
+        ],
+        "finding": "Recent phase0 run proves paper-level concurrency telemetry exists in current code/logs."
+      },
+      {
+        "run_id": "9f94ab67-f25f-4522-a09e-dfaf3a2df073",
+        "paper_count": 5,
+        "run_phases": [
+          "phase0"
+        ],
+        "finding": "Recent serial baseline run proves explicit paper_concurrency_limit=1 path exists."
+      },
+      {
+        "run_id": "0d52e858-37e8-46ca-966a-a3757d6601b9",
+        "paper_count": 1,
+        "run_phases": [
+          "phase0",
+          "phase1",
+          "phase2",
+          "phase3"
+        ],
+        "finding": "Representative full pipeline run proves existing phase0~3 contracts and logs are real, but still shaped by the old multi-tier design."
+      }
+    ]
+  },
+  "current_provider_summary": {
+    "repo_credentials_path_present": true,
+    "configured_groups": [
+      "L1",
+      "L2",
+      "OCR",
+      "EMBEDDING"
+    ],
+    "groups": {
+      "L1": {
+        "configured": true,
+        "live_ready": true,
+        "sdk_family": "gemini-native",
+        "request_mode": "generate_content",
+        "request_path": "/models/*:generateContent",
+        "config_source": "repo_credentials"
+      },
+      "L2": {
+        "configured": true,
+        "live_ready": true,
+        "sdk_family": "openai-compatible",
+        "request_mode": "responses",
+        "request_path": "/responses",
+        "config_source": "repo_credentials"
+      },
+      "L3": {
+        "configured": false,
+        "live_ready": false,
+        "sdk_family": "none",
+        "request_mode": "none",
+        "request_path": "",
+        "config_source": "none"
+      },
+      "OCR": {
+        "configured": true,
+        "live_ready": true,
+        "sdk_family": "gemini-native",
+        "request_mode": "generate_content",
+        "request_path": "/models/*:generateContent",
+        "config_source": "repo_credentials"
+      },
+      "EMBEDDING": {
+        "configured": true,
+        "live_ready": true,
+        "sdk_family": "openai-compatible",
+        "request_mode": "chat.completions",
+        "request_path": "/chat/completions",
+        "config_source": "repo_credentials"
+      }
+    }
+  },
+  "scan_findings": [
+    "Current repo already contains a functioning paper_claim_graph package, schemas, run manifests, logs, and real run evidence; this is not a greenfield scaffold anymore.",
+    "The only authoritative product definition for this track is human_input_doc/architecturePRD.md; the prior quality-reclaim loop is diagnostic history only.",
+    "Current runtime reality removed live L3 credentials, but code and docs still hardcode L3 in config.py, llm_router.py, phase2 relation resolution, phase2 confidence feedback text, phase3 report generation, and multiple docs/runs.",
+    "Current Phase1 implementation is chunk-first and section-tier-routed, which conflicts with the PRD requirement of one prepared.md full-paper L2 extraction call per paper.",
+    "Current Phase0 cleaning is deterministic rule-based normalize_markdown; PRD instead requires L0/Phase0 paragraph-group cleaning on L1 plus multimodal figure understanding running in parallel before pure-code assembly.",
+    "Current CLI still exposes private-config-bridge compatibility behavior and old three-tier narratives in docs; target design must delete obsolete compatibility code instead of preserving dual paths.",
+    "Current concurrency defaults are phase0=min(5,paper_count), phase1 chunk pool default=4, global llm default=10; user target for the refactor is default 32 with mandatory per-call timeouts and optional transport/network worker scaling to 128.",
+    "Existing validators.py, logs.py, run_manifest.py, schema contracts, paper-assets corpus, and run inventory are reusable infrastructure for the refactor, but not authority for the target architecture shape."
+  ]
+}

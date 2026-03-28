@@ -1,0 +1,290 @@
+{
+  "generated_at": "2026-03-28",
+  "workflow": "feature_change",
+  "phase": "feature_arch_scan",
+  "mode": "scan",
+  "change_sets": [
+    {
+      "group": "P0-doc-authority-reset",
+      "priority": "P0",
+      "files": [
+        {
+          "path": "README.md",
+          "change_type": "rewrite",
+          "reason": "Replace quality-reclaim-oriented and L3-oriented narrative with PRD-aligned two-layer architecture, L0/Phase0 cleaning, prepared document assembly, and new concurrency policy."
+        },
+        {
+          "path": "ENVIRONMENT.md",
+          "change_type": "rewrite",
+          "reason": "Align runtime configuration and timeout policy to the new L1/L2-only architecture and current credentials reality; remove obsolete compatibility guidance."
+        },
+        {
+          "path": "docs/index.md",
+          "change_type": "update",
+          "reason": "Reorder docs around the new PRD refactor track and current card directory."
+        },
+        {
+          "path": "docs/module-dependencies.md",
+          "change_type": "rewrite",
+          "reason": "Current dependency narrative describes the old chunk-first multi-tier system; it must be updated to the prepared-document architecture."
+        },
+        {
+          "path": "docs/domain-models.md",
+          "change_type": "rewrite",
+          "reason": "Add PRD entities such as paragraph-group clean output, visuals, prepared document, extraction bundle, and revised L2-only relation/report objects."
+        },
+        {
+          "path": "docs/validation.md",
+          "change_type": "rewrite",
+          "reason": "Validation targets still assume the superseded quality-reclaim loop and L3 route checks."
+        },
+        {
+          "path": "docs/api-spec.md",
+          "change_type": "rewrite",
+          "reason": "CLI contracts need to remove private-config-bridge/L3 expectations and define the PRD-aligned artifact contracts."
+        },
+        {
+          "path": "docs/contracts.md",
+          "change_type": "update",
+          "reason": "Keep workflow rules but ensure docs contract no longer points back to superseded implementation blueprints."
+        }
+      ]
+    },
+    {
+      "group": "config-and-routing-reset",
+      "priority": "P1",
+      "files": [
+        {
+          "path": "paper_claim_graph/config.py",
+          "change_type": "refactor+delete-obsolete-paths",
+          "reason": "Current config still preserves L3 and private-config compatibility semantics that conflict with the new architecture."
+        },
+        {
+          "path": "paper_claim_graph/providers/llm_router.py",
+          "change_type": "refactor",
+          "reason": "LLM priority currently includes L3 and must be collapsed to the new two-layer routing policy."
+        },
+        {
+          "path": "paper_claim_graph/providers/ocr_router.py",
+          "change_type": "refactor",
+          "reason": "OCR/vision routing must be reconciled with the logical L1 model layer and the new prepared-document pipeline."
+        },
+        {
+          "path": "paper_claim_graph/providers/openai_compatible.py",
+          "change_type": "targeted update",
+          "reason": "Keep L2 responses transport support, but remove dead branches that only exist to preserve superseded compatibility behavior."
+        },
+        {
+          "path": "paper_claim_graph/providers/gemini_native.py",
+          "change_type": "targeted update",
+          "reason": "Retain L1 multimodal support where required by the PRD and new timeout/concurrency policy."
+        }
+      ]
+    },
+    {
+      "group": "phase0-l0-refactor",
+      "priority": "P1",
+      "files": [
+        {
+          "path": "paper_claim_graph/cli.py",
+          "change_type": "major refactor",
+          "reason": "Current orchestration still wires the old chunk-first pipeline and private-config bridge command."
+        },
+        {
+          "path": "paper_claim_graph/phase0/clean.py",
+          "change_type": "major refactor",
+          "reason": "Document cleaning must move to PRD-defined L0/Phase0 paragraph-group cleaning instead of pure rule normalization only."
+        },
+        {
+          "path": "paper_claim_graph/phase0/sectioning.py",
+          "change_type": "major refactor",
+          "reason": "Sectioning must support paragraph-group outputs and downstream assembly semantics defined by the PRD."
+        },
+        {
+          "path": "paper_claim_graph/phase0/figures.py",
+          "change_type": "major refactor",
+          "reason": "Figures remain required, but must become part of the PRD L1 parallel preprocessing path and assembly input."
+        },
+        {
+          "path": "paper_claim_graph/phase0/chunking.py",
+          "change_type": "replace-or-shrink",
+          "reason": "Current chunk-first artifact strategy is not the target architecture; retained behavior should be reconsidered against prepared-document output."
+        },
+        {
+          "path": "paper_claim_graph/phase0/tables.py",
+          "change_type": "targeted refactor",
+          "reason": "Tables are still needed, but their output must feed the prepared-document assembler rather than the old chunk-first Phase1 flow."
+        }
+      ]
+    },
+    {
+      "group": "phase1-extraction-redesign",
+      "priority": "P1",
+      "files": [
+        {
+          "path": "paper_claim_graph/phase1/extract_claims.py",
+          "change_type": "rewrite",
+          "reason": "Current per-chunk extraction with section-tier routing conflicts directly with the PRD one-paper-one-L2-call design."
+        },
+        {
+          "path": "paper_claim_graph/phase1/extract_evidence.py",
+          "change_type": "rewrite",
+          "reason": "Evidence extraction must consume the new full-paper extraction bundle rather than reconstructed chunk-local outputs."
+        },
+        {
+          "path": "paper_claim_graph/phase1/extract_entities.py",
+          "change_type": "rewrite",
+          "reason": "Entity extraction must align to the PRD extraction.json bundle."
+        },
+        {
+          "path": "paper_claim_graph/phase1/dedupe.py",
+          "change_type": "refactor",
+          "reason": "Deduping rules should move from chunk-first cleanup to full-paper extraction normalization."
+        }
+      ]
+    },
+    {
+      "group": "phase2-phase3-l2-normalization",
+      "priority": "P1",
+      "files": [
+        {
+          "path": "paper_claim_graph/phase2/relation_resolution.py",
+          "change_type": "major refactor",
+          "reason": "Current relation logic escalates through L1/L2 and reserves contradiction analysis for L3; target design must be L2-only."
+        },
+        {
+          "path": "paper_claim_graph/phase2/confidence.py",
+          "change_type": "targeted refactor",
+          "reason": "Feedback text and escalation semantics still name L3 and should be normalized to the new PRD loop."
+        },
+        {
+          "path": "paper_claim_graph/phase2/build_graph.py",
+          "change_type": "targeted refactor",
+          "reason": "Graph construction survives conceptually but must consume revised Phase1 artifacts and confidence fields."
+        },
+        {
+          "path": "paper_claim_graph/phase3/report.py",
+          "change_type": "major refactor",
+          "reason": "Controversy report generation currently depends on L3 and conflicts with the PRD's L2-only reporting architecture."
+        },
+        {
+          "path": "paper_claim_graph/phase3/cluster.py",
+          "change_type": "targeted refactor",
+          "reason": "Clustering may remain, but output assumptions must match the new extraction and graph semantics."
+        },
+        {
+          "path": "paper_claim_graph/phase3/matrix.py",
+          "change_type": "targeted refactor",
+          "reason": "Matrix output should remain but must reflect the revised cluster semantics and PRD acceptance shape."
+        }
+      ]
+    },
+    {
+      "group": "schemas-and-observability",
+      "priority": "P1",
+      "files": [
+        {
+          "path": "paper_claim_graph/run_manifest.py",
+          "change_type": "refactor",
+          "reason": "Manifest scaffolding is reusable but needs revised phase/artifact naming for the new architecture."
+        },
+        {
+          "path": "logs.py",
+          "change_type": "targeted refactor",
+          "reason": "Logging primitives can remain, but event labels and payloads will need to represent L0/Phase0 cleaning, assembly, and new concurrency targets."
+        },
+        {
+          "path": "validators.py",
+          "change_type": "targeted refactor",
+          "reason": "Validation entrypoints remain reusable but schema names and helper flows must track the new artifact set."
+        },
+        {
+          "path": "schemas/run-manifest.schema.json",
+          "change_type": "update",
+          "reason": "Manifest schema must describe the revised prepared-document architecture and validation chain."
+        },
+        {
+          "path": "schemas/phase0-sections.schema.json",
+          "change_type": "update",
+          "reason": "Phase0 contracts must capture paragraph-group cleaning outputs and assembly inputs."
+        },
+        {
+          "path": "schemas/phase0-chunks.schema.json",
+          "change_type": "replace-or-retire",
+          "reason": "Current chunk contract is tied to the superseded chunk-first pipeline and may no longer be canonical."
+        },
+        {
+          "path": "schemas/phase0-figures.schema.json",
+          "change_type": "update",
+          "reason": "Figure contract should remain but align to PRD visuals output and assembly needs."
+        },
+        {
+          "path": "schemas/phase1-claims.schema.json",
+          "change_type": "rewrite",
+          "reason": "Current phase1 claims schema is chunk-local and must be replaced by the PRD extraction bundle shape."
+        },
+        {
+          "path": "schemas/phase1-evidences.schema.json",
+          "change_type": "rewrite",
+          "reason": "Must align to extraction.json evidence objects rather than current derived shape."
+        },
+        {
+          "path": "schemas/phase1-entities.schema.json",
+          "change_type": "rewrite",
+          "reason": "Must align to PRD entity bundle."
+        },
+        {
+          "path": "schemas/phase2-relations.schema.json",
+          "change_type": "update",
+          "reason": "Remove L3 assumptions and align to L2-only relation analysis."
+        },
+        {
+          "path": "schemas/phase2-confidence.schema.json",
+          "change_type": "update",
+          "reason": "Feedback and confidence propagation outputs must be normalized to the new architecture."
+        },
+        {
+          "path": "schemas/phase3-report.schema.json",
+          "change_type": "update",
+          "reason": "Controversy report schema should align to the PRD report content and L2-only generation."
+        }
+      ]
+    },
+    {
+      "group": "explicit-deletions",
+      "priority": "P1",
+      "files": [
+        {
+          "path": "paper_claim_graph/cli.py::private-config-bridge",
+          "change_type": "delete",
+          "reason": "User requested obsolete compatibility code deletion; this command is a compatibility bridge rather than target architecture."
+        },
+        {
+          "path": "paper_claim_graph/config.py::L3/private_config compatibility branches",
+          "change_type": "delete",
+          "reason": "Current logical architecture must only expose L1 and L2 model layers."
+        },
+        {
+          "path": "all L3 references in docs and runtime code",
+          "change_type": "delete",
+          "reason": "The new architecture must abandon the old three-tier direction instead of preserving a fallback layer."
+        }
+      ]
+    }
+  ],
+  "scan_summary": {
+    "highest_risk_area": "phase0+phase1 structural redesign from chunk-first extraction to PRD prepared-document full-paper extraction",
+    "most_reusable_assets": [
+      "paper-assets corpus",
+      "logs.py",
+      "validators.py",
+      "run_manifest.py",
+      "schemas scaffolding",
+      "current runs/logs as diagnostics"
+    ],
+    "non_authoritative_but_useful_history": [
+      "docs/cards/2026-03-27-quality-reclaim/*",
+      "older runs created under the L3-era design"
+    ]
+  }
+}

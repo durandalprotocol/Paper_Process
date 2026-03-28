@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-03-28",
+  "groups": [
+    {
+      "group": "A",
+      "scope": "P0 authority/doc closure",
+      "fast_checks": [
+        "compile-schema-smoke"
+      ],
+      "replay_checks": [],
+      "formal_test_only": [
+        "All quality thresholds remain formal-test-only."
+      ]
+    },
+    {
+      "group": "B",
+      "scope": "config/router/compatibility deletion",
+      "fast_checks": [
+        "compile-schema-smoke",
+        "provider-summary-surface"
+      ],
+      "replay_checks": [],
+      "formal_test_only": [
+        "Provider-ready acceptance and SLA are formal-test-only."
+      ]
+    },
+    {
+      "group": "C",
+      "scope": "L0/Phase0 cleaning + canonical assembly",
+      "fast_checks": [],
+      "replay_checks": [
+        "phase0-single-paper-canonicity",
+        "phase0-five-paper-baseline"
+      ],
+      "formal_test_only": [
+        "Phase0 quality thresholds in quality.md §1 and prepared.md thresholds in §2."
+      ]
+    },
+    {
+      "group": "D",
+      "scope": "Phase1 full-paper extraction redesign",
+      "fast_checks": [],
+      "replay_checks": [
+        "phase1-single-paper-closure"
+      ],
+      "formal_test_only": [
+        "Phase1 claims/evidences/entities accuracy thresholds in quality.md §3."
+      ]
+    },
+    {
+      "group": "E",
+      "scope": "Phase2/3 L2-only normalization",
+      "fast_checks": [],
+      "replay_checks": [
+        "run-all-three-paper-structure"
+      ],
+      "formal_test_only": [
+        "Phase2/3 conflict/certainty/report consistency thresholds in quality.md §4."
+      ]
+    },
+    {
+      "group": "F",
+      "scope": "schema/logging/validation/release-gate closure",
+      "fast_checks": [
+        "compile-schema-smoke",
+        "telemetry-contract-check"
+      ],
+      "replay_checks": [
+        "run-all-three-paper-structure"
+      ],
+      "formal_test_only": [
+        "SLA/retry/fatal-failure/release-gate conclusions in quality.md §5-§6."
+      ]
+    }
+  ]
+}

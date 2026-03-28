@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-03-28",
+  "goal": "Preserve and extend real manifest/log telemetry for replay-driven execute feedback loops.",
+  "historical_real_references": {
+    "live_single_end_to_end": "runs/0d52e858-37e8-46ca-966a-a3757d6601b9/manifest.json",
+    "live_phase0_batch": "runs/bf503d9a-d102-446d-8297-83fe4fa5e399/manifest.json",
+    "invalid_run": "runs/63aba991-68de-444c-ba3e-fdf0fa74671a/manifest.json"
+  },
+  "required_manifest_fields": [
+    {
+      "path": "run_id",
+      "why": "traceability"
+    },
+    {
+      "path": "paper_manifest_path",
+      "why": "bind run to exact real paper set"
+    },
+    {
+      "path": "papers[].input_paths.content_path",
+      "why": "source binding to real content"
+    },
+    {
+      "path": "papers[].input_paths.markdown_path",
+      "why": "source binding to real parse markdown"
+    },
+    {
+      "path": "provider_summary",
+      "why": "sanitized route/readiness surface"
+    },
+    {
+      "path": "phase_stats",
+      "why": "phase duration evidence"
+    },
+    {
+      "path": "concurrency_stats",
+      "why": "paper/worker concurrency evidence"
+    },
+    {
+      "path": "invalid_run",
+      "why": "formal blocked-path semantics"
+    },
+    {
+      "path": "blocked_after_phase",
+      "why": "explicit stop point after failed gate"
+    },
+    {
+      "path": "gate_failures[]",
+      "why": "auditability of blocking gate"
+    },
+    {
+      "path": "gate_message",
+      "why": "human-readable failure explanation"
+    }
+  ],
+  "new_target_fields_after_refactor": [
+    {
+      "path": "request_policy.phase0.l1_timeout_sec",
+      "status_in_historical_runs": "missing",
+      "why": "locked card requires explicit timeout per call"
+    },
+    {
+      "path": "request_policy.phase0.visual_timeout_sec",
+      "status_in_historical_runs": "missing",
+      "why": "locked card requires explicit timeout per call"
+    },
+    {
+      "path": "request_policy.phase1.phase1_timeout_sec",
+      "status_in_historical_runs": "missing",
+      "why": "phase1 timeout must be explicit"
+    },
+    {
+      "path": "request_policy.phase23.relation_timeout_sec",
+      "status_in_historical_runs": "missing",
+      "why": "phase2 timeout must be explicit"
+    },
+    {
+      "path": "request_policy.phase23.feedback_timeout_sec",
+      "status_in_historical_runs": "missing",
+      "why": "feedback timeout must be explicit"
+    },
+    {
+      "path": "request_policy.phase23.report_timeout_sec",
+      "status_in_historical_runs": "missing",
+      "why": "phase3 timeout must be explicit"
+    },
+    {
+      "path": "concurrency_policy.paper_concurrency_limit",
+      "status_in_historical_runs": "partially present in logs only",
+      "why": "default concurrency target 32 must be auditable"
+    },
+    {
+      "path": "concurrency_policy.network_worker_limit",
+      "status_in_historical_runs": "missing",
+      "why": "network worker limit up to 128 must be auditable"
+    },
+    {
+      "path": "retry_policy or llm_stats.retried with per-phase detail",
+      "status_in_historical_runs": "not evidenced in sampled manifests/logs",
+      "why": "validation targets require retry telemetry"
+    }
+  ],
+  "pass_conditions_for_replay": [
+    "Manifest/logs continue to bind each run to real paper-assets sources.",
+    "Target timeout fields are present and populated after execute refactor lands.",
+    "Concurrency settings are present and auditable.",
+    "invalid_run / blocked_after_phase / gate_failures[] remain available for blocked paths.",
+    "No replay check reintroduces L3/compatibility semantics as authority."
+  ]
+}

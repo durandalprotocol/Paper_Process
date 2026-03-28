@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-03-28",
+  "workflow": "feature_change",
+  "phase": "replay_build",
+  "card_dir": "docs/cards/2026-03-28-prd-refactor",
+  "card": "docs/cards/2026-03-28-prd-refactor/card-v2.md",
+  "selected_option": "Option B — PRD-aligned clean-slate refactor on top of current infra",
+  "mcp_required": false,
+  "replay_goal": "Fast execute-phase regression on real sources only; not formal acceptance.",
+  "source_sets": {
+    "single_paper_live_smoke": {
+      "paper_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "historical_runs": [
+        "runs/0d52e858-37e8-46ca-966a-a3757d6601b9"
+      ],
+      "purpose": "Single-paper phase0/phase1 smoke on real input with real end-to-end historical evidence."
+    },
+    "three_paper_structural": {
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+      ],
+      "historical_runs": [
+        "runs/e5aebae5-c803-4535-a878-0d7bbbfb1c77"
+      ],
+      "purpose": "Minimal multi-paper structural lane aligned with run-all --paper-limit 3."
+    },
+    "phase0_five_paper_baseline": {
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "historical_runs": [
+        "runs/bf503d9a-d102-446d-8297-83fe4fa5e399",
+        "runs/9f94ab67-f25f-4522-a09e-dfaf3a2df073"
+      ],
+      "purpose": "Phase0 concurrency / visual-heavy reference batch."
+    },
+    "invalid_run_reference": {
+      "historical_runs": [
+        "runs/63aba991-68de-444c-ba3e-fdf0fa74671a"
+      ],
+      "purpose": "Manifest/log contract for invalid_run, blocked_after_phase, and gate_failures[]."
+    }
+  },
+  "fast_checks": [
+    {
+      "id": "compile-schema-smoke",
+      "groups": [
+        "A",
+        "B",
+        "F"
+      ],
+      "commands": [
+        ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py",
+        ".venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\""
+      ],
+      "validates_quickly": [
+        "imports still close",
+        "schema registry is enumerable",
+        "docs/runtime refactor did not break basic module loading"
+      ],
+      "cannot_prove": [
+        "business correctness",
+        "quality thresholds",
+        "release gate readiness"
+      ]
+    },
+    {
+      "id": "provider-summary-surface",
+      "groups": [
+        "B"
+      ],
+      "commands": [
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary"
+      ],
+      "validates_quickly": [
+        "sanitized provider surface still works",
+        "target architecture exposes L1/L2-only semantics",
+        "L3 compatibility surface is not reintroduced as authority"
+      ],
+      "cannot_prove": [
+        "live provider acceptance",
+        "latency SLA",
+        "retry success rates"
+      ]
+    },
+    {
+      "id": "telemetry-contract-check",
+      "groups": [
+        "F"
+      ],
+      "commands": [],
+      "validates_quickly": [
+        "manifest/logs preserve source binding",
+        "invalid_run / blocked_after_phase / gate_failures remain representable",
+        "timeout/retry/concurrency fields are present after refactor"
+      ],
+      "cannot_prove": [
+        "timeout rate <= 1%",
+        "success after retry >= 99.5%",
+        "fatal failure <= 0.5%"
+      ]
+    }
+  ],
+  "replay_checks": [
+    {
+      "id": "phase0-single-paper-canonicity",
+      "group": "C",
+      "source_set": "single_paper_live_smoke",
+      "entry_command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128",
+      "real_entry": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0",
+      "expected_target_artifacts": [
+        "runs/<run_id>/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/text.json",
+        "runs/<run_id>/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/visuals.json",
+        "runs/<run_id>/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/prepared.md"
+      ],
+      "structural_assertions": [
+        "text.json exists and binds back to real content/full.md/layout sources",
+        "visuals.json exists and figure ids/captions are traceable to real images",
+        "prepared.md exists and is assembled from text.json + visuals.json",
+        "manifest/logs record explicit timeout and concurrency settings"
+      ],
+      "historical_references": [
+        "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/content/content.json",
+        "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/full.md",
+        "runs/0d52e858-37e8-46ca-966a-a3757d6601b9/manifest.json"
+      ]
+    },
+    {
+      "id": "phase1-single-paper-closure",
+      "group": "D",
+      "source_set": "single_paper_live_smoke",
+      "entry_command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120",
+      "real_entry": "run produced from paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0",
+      "expected_target_artifacts": [
+        "runs/<run_id>/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase1/extraction.json"
+      ],
+      "structural_assertions": [
+        "claims/evidences/entities close without dangling ids",
+        "traceability points back to section/figure/table ids",
+        "manifest/logs record timeout and provider route summary"
+      ],
+      "historical_references": [
+        "runs/0d52e858-37e8-46ca-966a-a3757d6601b9/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase1/claims.json",
+        "runs/0d52e858-37e8-46ca-966a-a3757d6601b9/logs/0d52e858-37e8-46ca-966a-a3757d6601b9/index.json"
+      ]
+    },
+    {
+      "id": "run-all-three-paper-structure",
+      "group": "E",
+      "source_set": "three_paper_structural",
+      "entry_command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --phase1-timeout-sec 120 --relation-timeout-sec 90 --feedback-timeout-sec 90 --report-timeout-sec 90 --network-worker-limit 128",
+      "real_entry": "paper-assets/{017e8499-ef4b-4594-a8b9-41f53cb4e00a,047df938-9adf-4249-b4ff-f329659c4149,421d9bad-3da5-45d1-80d4-fe7358168e7e}",
+      "expected_target_artifacts": [
+        "runs/<run_id>/graph/phase2/graph.json",
+        "runs/<run_id>/graph/phase2/relations.json",
+        "runs/<run_id>/graph/phase2/confidence.json",
+        "runs/<run_id>/reports/phase3/clusters.json",
+        "runs/<run_id>/reports/phase3/matrix.json",
+        "runs/<run_id>/reports/phase3/controversy-report.json"
+      ],
+      "structural_assertions": [
+        "multi-paper path produces graph/report artifacts",
+        "manifest/logs retain per-paper source binding",
+        "invalid_run semantics remain available if gates fail",
+        "route/telemetry does not silently fall back to removed compatibility semantics"
+      ],
+      "historical_references": [
+        "runs/e5aebae5-c803-4535-a878-0d7bbbfb1c77/manifest.json",
+        "runs/e5aebae5-c803-4535-a878-0d7bbbfb1c77/paper-manifest.json"
+      ]
+    },
+    {
+      "id": "phase0-five-paper-baseline",
+      "group": "C",
+      "source_set": "phase0_five_paper_baseline",
+      "entry_command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 5 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128",
+      "real_entry": "five-paper real batch from artifacts/replay/input-corpus.json",
+      "expected_target_artifacts": [],
+      "structural_assertions": [
+        "image-heavy paper still completes",
+        "phase0 manifest exposes concurrency evidence",
+        "visual extraction does not collapse on heavy image sets"
+      ],
+      "historical_references": [
+        "runs/bf503d9a-d102-446d-8297-83fe4fa5e399/manifest.json",
+        "runs/9f94ab67-f25f-4522-a09e-dfaf3a2df073/manifest.json"
+      ]
+    }
+  ],
+  "real_test_required": [
+    {
+      "authority_section": "quality.md §0",
+      "requirements": [
+        "end-to-end success rate >= 99%",
+        "3-run core-conclusion consistency >= 95%",
+        "final reference loop acceptance on non-replay real executions"
+      ],
+      "reason": "Requires repeated non-replay real runs and formal acceptance sampling."
+    },
+    {
+      "authority_section": "quality.md §1",
+      "requirements": [
+        "all Phase0 coverage/corruption/repair/visual thresholds"
+      ],
+      "reason": "Quantitative quality gates cannot be proven by replay smoke on a small curated corpus."
+    },
+    {
+      "authority_section": "quality.md §2",
+      "requirements": [
+        "prepared.md legality/completeness/token-reduction/semantic-equivalence thresholds"
+      ],
+      "reason": "Needs formal measurement and broader non-replay verification."
+    },
+    {
+      "authority_section": "quality.md §3-§4",
+      "requirements": [
+        "claims/evidences/entities quality thresholds",
+        "phase2/3 conflict/certainty/report consistency thresholds"
+      ],
+      "reason": "Replay only proves structural closure, not metric attainment."
+    },
+    {
+      "authority_section": "quality.md §5-§6",
+      "requirements": [
+        "SLA metrics",
+        "retry success rate",
+        "fatal failure rate",
+        "release gate incl. medical hard-sample acceptance"
+      ],
+      "reason": "Must be established by formal non-replay real tests."
+    }
+  ],
+  "non_replay_acceptance": {
+    "policy": "Formal acceptance must use non-replay real data and cannot reuse replay success as final verdict.",
+    "formal_test_commands": [
+      ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py",
+      ".venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --phase1-timeout-sec 120 --relation-timeout-sec 90 --feedback-timeout-sec 90 --report-timeout-sec 90 --network-worker-limit 128",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --phase1-timeout-sec 120 --relation-timeout-sec 90 --feedback-timeout-sec 90 --report-timeout-sec 90 --network-worker-limit 128",
+      ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 10 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --phase1-timeout-sec 120 --relation-timeout-sec 90 --feedback-timeout-sec 90 --report-timeout-sec 90 --network-worker-limit 128"
+    ]
+  },
+  "known_gaps_to_close_during_execute": [
+    "Deterministic replay paper selection should be added if CLI only supports --paper-limit.",
+    "Explicit timeout/retry telemetry fields are required by the locked plan but are not fully present in historical manifests/logs.",
+    "Historical outputs remain old-architecture references only and cannot be used as new canonical goldens."
+  ]
+}

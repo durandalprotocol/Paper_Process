@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-03-28",
+  "runs": [
+    {
+      "run_id": "0d52e858-37e8-46ca-966a-a3757d6601b9",
+      "type": "live_end_to_end_single_paper",
+      "paper_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "phases_present": [
+        "phase0",
+        "phase1",
+        "phase2",
+        "phase3"
+      ],
+      "manifest_path": "runs/0d52e858-37e8-46ca-966a-a3757d6601b9/manifest.json",
+      "paper_manifest_path": "runs/0d52e858-37e8-46ca-966a-a3757d6601b9/paper-manifest.json",
+      "log_index_path": "runs/0d52e858-37e8-46ca-966a-a3757d6601b9/logs/0d52e858-37e8-46ca-966a-a3757d6601b9/index.json",
+      "key_metrics": {
+        "phase0_figure_count": 5,
+        "phase1_claim_count": 34,
+        "phase1_evidence_count": 34,
+        "phase1_entity_count": 19,
+        "phase2_relation_count": 0,
+        "phase3_cluster_count": 2
+      },
+      "use_in_replay": [
+        "single-paper smoke reference",
+        "phase0~3 artifact path reference",
+        "route/log structure reference"
+      ],
+      "limitations": [
+        "Old architecture outputs cannot be treated as target goldens.",
+        "Phase2/3 are heuristic/degraded references, not acceptance baselines."
+      ]
+    },
+    {
+      "run_id": "bf503d9a-d102-446d-8297-83fe4fa5e399",
+      "type": "live_phase0_five_paper_batch",
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "phases_present": [
+        "phase0"
+      ],
+      "manifest_path": "runs/bf503d9a-d102-446d-8297-83fe4fa5e399/manifest.json",
+      "paper_manifest_path": "runs/bf503d9a-d102-446d-8297-83fe4fa5e399/paper-manifest.json",
+      "log_index_path": "runs/bf503d9a-d102-446d-8297-83fe4fa5e399/logs/bf503d9a-d102-446d-8297-83fe4fa5e399/index.json",
+      "key_metrics": {
+        "paper_count": 5,
+        "phase0_duration_sec": 30.627,
+        "paper_max": 5,
+        "paper_avg": 3.612
+      },
+      "use_in_replay": [
+        "Phase0 concurrency baseline",
+        "heavy-image live OCR route reference"
+      ],
+      "limitations": [
+        "No phase1~3 coverage.",
+        "Historical manifest does not yet expose all target timeout/retry fields."
+      ]
+    },
+    {
+      "run_id": "9f94ab67-f25f-4522-a09e-dfaf3a2df073",
+      "type": "live_phase0_five_paper_batch_serialized",
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "phases_present": [
+        "phase0"
+      ],
+      "manifest_path": "runs/9f94ab67-f25f-4522-a09e-dfaf3a2df073/manifest.json",
+      "paper_manifest_path": "runs/9f94ab67-f25f-4522-a09e-dfaf3a2df073/paper-manifest.json",
+      "log_index_path": "runs/9f94ab67-f25f-4522-a09e-dfaf3a2df073/logs/9f94ab67-f25f-4522-a09e-dfaf3a2df073/index.json",
+      "key_metrics": {
+        "paper_count": 5,
+        "phase0_duration_sec": 111.41,
+        "paper_max": 1,
+        "paper_avg": 1.0
+      },
+      "use_in_replay": [
+        "Alternative phase0 timing/concurrency evidence",
+        "Cross-run phase0 structure sanity reference"
+      ],
+      "limitations": [
+        "No phase1~3 coverage.",
+        "Old phase0 artifacts are not new canonical outputs."
+      ]
+    },
+    {
+      "run_id": "e5aebae5-c803-4535-a878-0d7bbbfb1c77",
+      "type": "three_paper_degraded_end_to_end",
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+      ],
+      "phases_present": [
+        "phase0",
+        "phase1",
+        "phase2",
+        "phase3"
+      ],
+      "manifest_path": "runs/e5aebae5-c803-4535-a878-0d7bbbfb1c77/manifest.json",
+      "paper_manifest_path": "runs/e5aebae5-c803-4535-a878-0d7bbbfb1c77/paper-manifest.json",
+      "use_in_replay": [
+        "Three-paper structural lane reference",
+        "Provider-not-ready degraded safe path reference"
+      ],
+      "limitations": [
+        "No configured providers; not a live acceptance reference.",
+        "Still old-architecture outputs."
+      ]
+    },
+    {
+      "run_id": "63aba991-68de-444c-ba3e-fdf0fa74671a",
+      "type": "invalid_run_reference",
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "phases_present": [
+        "phase0",
+        "phase1"
+      ],
+      "manifest_path": "runs/63aba991-68de-444c-ba3e-fdf0fa74671a/manifest.json",
+      "paper_manifest_path": "runs/63aba991-68de-444c-ba3e-fdf0fa74671a/paper-manifest.json",
+      "log_index_path": "runs/63aba991-68de-444c-ba3e-fdf0fa74671a/logs/63aba991-68de-444c-ba3e-fdf0fa74671a/index.json",
+      "invalid_run": true,
+      "blocked_after_phase": "phase1",
+      "gate_failures": [
+        "P1-G06"
+      ],
+      "use_in_replay": [
+        "invalid_run manifest contract reference",
+        "blocked-after-phase semantics reference",
+        "gate_failures[] evidence reference"
+      ],
+      "limitations": [
+        "Failure code is tied to old phase1 gates.",
+        "Useful for contract shape, not new quality thresholds."
+      ]
+    }
+  ]
+}

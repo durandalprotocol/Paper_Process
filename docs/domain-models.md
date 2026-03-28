@@ -1,30 +1,57 @@
-# 领域模型
+# Domain Models
 
-## 核心对象
+## Canonical artifact models
 
-| 对象 | 来源 | 去向 | 校验 | 日志要求 |
-|------|------|------|------|----------|
-| `paper_manifest` | CLI corpus loader | `runs/<run_id>/paper-manifest.json` | `paper-manifest.schema.json` | 记录 run_id、paper_count、paper_ids |
-| `run_manifest` | `run_manifest.py` | `runs/<run_id>/manifest.json` | `run-manifest.schema.json` | 记录阶段状态、provider_tier、degraded |
-| `section` | Phase0 sectioning | Phase1 | `phase0-sections.schema.json` | 记录 paper_id、section_id、heading |
-| `table` | Phase0 tables | Phase1 / test | `phase0-tables.schema.json` | 记录 paper_id、table_id、source_lines |
-| `figure` | Phase0 figures + optional live OCR | Phase1 / test | `phase0-figures.schema.json` | 记录 paper_id、figure_id、image_paths、extraction_method、provider_tier、degraded |
-| `chunk` | Phase0 chunking | Phase1 | `phase0-chunks.schema.json` | 记录 chunk_id、source_type、section_id |
-| `claim` | Phase1 claim extraction（heuristic 或 live LLM） | Phase2 / report | `phase1-claims.schema.json` | 记录 extraction_method、provider_tier、degraded、route |
-| `evidence` | Phase1 evidence extraction | Phase2 / report | `phase1-evidences.schema.json` | 记录 claim_id、chunk_id、location_hint |
-| `entity` | Phase1 entity extraction | Phase2 / report | `phase1-entities.schema.json` | 记录 canonical_name、surface_forms |
-| `graph` | Phase2 graph build | Phase3 | `phase2-graph.schema.json` 等 | 记录 `paper/claim/evidence/drug` 节点、边权与 paper linkage |
-| `relation` | Phase2 relation resolution | Phase2 confidence / Phase3 | `phase2-relations.schema.json` | 记录跨论文 `EQUIVALENT|SIMILAR`、`relation`、`similarity`、`confidence`、矛盾分析 |
-| `claim_confidence` | Phase2 confidence propagation | Phase3 | `phase2-confidence.schema.json` | 记录 `base_confidence`、`final_confidence`、传播收敛与 feedback checks |
-| `cluster` | Phase3 clustering | report consumers | `phase3-clusters.schema.json` | 记录 representative、global_confidence、`by_paper[]`、`cross_paper_stats` |
-| `matrix` | Phase3 matrix build | report consumers | `phase3-matrix.schema.json` | 记录 clusters × papers × `{stance, confidence}` 视图 |
-| `controversy_report` | Phase3 report | report consumers | `phase3-report.schema.json` | 记录跨论文争议两侧、原因、severity 与降级标记 |
+| Artifact | Produced by | Purpose | Required characteristics |
+|---|---|---|---|
+| `paper-manifest.json` | CLI corpus discovery | Fix run input set | real-source paper ids and source paths |
+| `manifest.json` | `run_manifest.py` | Run-level source/telemetry/gate summary | timeout/retry/concurrency/invalid_run/gate_failures evidence |
+| `phase0/text.json` | Phase0 text path | Canonical cleaned text authority | paragraph order, section typing, table binding, source coverage |
+| `phase0/visuals.json` | Phase0 visual path | Canonical visual authority | figure/table understanding, caption binding, source image traceability |
+| `phase0/prepared.md` | Pure-code assembler | Canonical Phase1 input | derived only from `text.json + visuals.json` |
+| `phase1/extraction.json` | Phase1 | Canonical extraction bundle | closed-loop `claims/evidences/entities` with traceability |
+| `phase2/graph.json` | Phase2 | Graph structure | paper/claim/evidence/entity relation closure |
+| `phase2/relations.json` | Phase2 | Cross-paper relation reasoning | L2-only relation / contradiction / refinement evidence |
+| `phase2/confidence.json` | Phase2 | Confidence propagation | confidence, retry/feedback checks, gate evidence |
+| `phase3/clusters.json` | Phase3 | Multi-paper aggregation | representative, by-paper mapping, auditability |
+| `phase3/matrix.json` | Phase3 | Cluster × paper stance matrix | `{stance, confidence}` cells |
+| `phase3/controversy-report.json` | Phase3 | Auditable controversy summary | side A/B evidence, reasons, degraded flag if needed |
 
-## 关系摘要
+## `text.json`
 
-1. 一个 `run_manifest` 绑定一组 `paper_manifest` paper。
-2. 一个 `paper` 会在 Phase0 产出多个 `section`、`table`、`figure` 与 `chunk`；`figure` 可额外携带 live OCR 结构化摘要。
-3. `claim` 必须可追溯到 `chunk` 与 `section`，且 root `route` 需要说明是 live 还是 degraded。
-4. `evidence` 必须回指 `claim` 与原始 `chunk`。
-5. `entity` 由 claims / evidence 聚合而来，并进入 graph。
-6. `graph`、`relation`、`claim_confidence`、`cluster`、`matrix`、`controversy_report` 都必须保持 paper 级可追溯性。
+`text.json` is the cleaned text authority for one paper. It should preserve:
+
+- paper metadata
+- paragraph groups in source order
+- normalized section typing
+- section-level and paragraph-level source references
+- extracted table bindings
+- source coverage / repair summary
+
+## `visuals.json`
+
+`visuals.json` is the visual authority for one paper. It should preserve:
+
+- figure and table identities
+- caption binding
+- image/file references
+- visual type / description / extracted values summary
+- live/degraded route summary with explicit timeout evidence
+
+## `prepared.md`
+
+`prepared.md` is a pure-code assembly. It is not allowed to introduce new semantic content. Its role is to:
+
+1. render cleaned sections in order;
+2. inject bound tables and visuals in-place or at section scope;
+3. keep cross-object IDs traceable;
+4. remain the only canonical Phase1 text input.
+
+## `extraction.json`
+
+`extraction.json` must close the `claims/evidences/entities` loop.
+
+- every claim must have supporting evidence or explicit degraded/gate semantics;
+- every evidence must point to claim plus section/figure/table traceability;
+- every entity must be linked back to claims/evidence context;
+- route and telemetry must expose explicit timeout / retry / provider summary.

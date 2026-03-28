@@ -1,35 +1,36 @@
-# 模块依赖关系
+# Module Dependencies
 
-## 分层
+## Dependency map
 
-| 层级 | 组件 | 说明 |
-|------|------|------|
-| 文档层 | `README.md` `ENVIRONMENT.md` `docs/*` `docs/cards/*` | 先定义边界，再落代码 |
-| 合同层 | `schemas/*.schema.json` `validators.py` | typed artifacts 与 manifest 校验 |
-| 基础设施层 | `logs.py` `paper_claim_graph/config.py` `paper_claim_graph/run_manifest.py` | 配置读取、manifest、日志 |
-| 入口层 | `paper_claim_graph/cli.py` | 统一 phase0 / phase1 / phase2 / phase3 / run-all 命令 |
-| Phase0 | `phase0/clean.py` `sectioning.py` `tables.py` `figures.py` `chunking.py` | 从真实 paper-assets 生成基础 artifacts |
-| Phase1 | `phase1/extract_claims.py` `extract_evidence.py` `extract_entities.py` `dedupe.py` | 从 validated phase0 artifacts 生成抽取结果 |
-| Phase2 | `phase2/build_graph.py` `relation_resolution.py` `confidence.py` | 汇总 claims/evidences/entities 为 graph，补齐跨论文关系与置信传播 |
-| Phase3 | `phase3/cluster.py` `matrix.py` `report.py` | 输出 clusters / matrix / controversy report 正式合同 |
-| Provider 路由层 | `providers/llm_router.py` `providers/ocr_router.py` `providers/openai_compatible.py` `providers/gemini_native.py` | 负责按 provider/base_url surface 选择 SDK、封装 live 调用、降级与安全失败，不写 secret |
+| Layer | Main files | Responsibility |
+|---|---|---|
+| Authority | `human_input_doc/architecturePRD.md`, `human_input_doc/20260328-quality_/20260328-quality.md`, current locked card | Product/quality rules and execute scope |
+| Docs / workflow | `README.md`, `ENVIRONMENT.md`, `AGENTS.md`, `docs/*`, `docs/cards/*` | Human-readable contracts and process discipline |
+| Schema / validation | `schemas/*.json`, `validators.py` | Artifact contracts, schema enumeration, file validation |
+| Runtime infra | `paper_claim_graph/config.py`, `paper_claim_graph/run_manifest.py`, `logs.py` | Config loading, manifest persistence, telemetry, invalid-run visibility |
+| CLI | `paper_claim_graph/cli.py` | `provider-summary`, `phase0`, `phase1`, `phase2`, `phase3`, `run-all` |
+| Phase0 / L1 | `phase0/clean.py`, `phase0/sectioning.py`, `phase0/tables.py`, `phase0/figures.py` | Paragraph cleaning, structure recovery, visual extraction, prepared document assembly |
+| Phase1 / L2 | `phase1/extract_claims.py`, `phase1/extract_evidence.py`, `phase1/extract_entities.py`, `phase1/dedupe.py` | Full-paper extraction bundle (`claims/evidences/entities`) |
+| Phase2 / L2 | `phase2/build_graph.py`, `phase2/relation_resolution.py`, `phase2/confidence.py` | Graph build, relation reasoning, confidence propagation, invalid-run gate evidence |
+| Phase3 / L2 | `phase3/cluster.py`, `phase3/matrix.py`, `phase3/report.py` | Cluster aggregation, matrix rendering, controversy reporting |
+| Provider routing | `providers/llm_router.py`, `providers/ocr_router.py`, `providers/openai_compatible.py`, `providers/gemini_native.py` | L1/L2/OCR routing, explicit timeout wiring, sanitized live/degraded route summaries |
 
-## 关键依赖关系
+## Canonical data flow
 
-| 组件 | 依赖 | 输出 |
-|------|------|------|
-| `cli.py` | `config.py` `run_manifest.py` `logs.py` `validators.py` + 各 phase 模块 | `runs/<run_id>/` |
-| `config.py` | 环境变量 + repo 外私有配置 | provider tier 摘要、degraded 决策 |
-| `run_manifest.py` | `validators.py` + `run-manifest.schema.json` | `runs/<run_id>/manifest.json` |
-| `phase0/*` | `paper-assets/*/content/content.json` `full.md` `layout.json` `images/*` `parse-artifact-manifest.json` + `ocr_router.py` / `openai_compatible.py` / `gemini_native.py` | `sections/chunks/tables/figures.json` |
-| `phase1/*` | validated phase0 artifacts + `llm_router.py` / `openai_compatible.py` / `gemini_native.py` | `claims/evidences/entities.json` |
-| `phase2/*` | validated phase1 artifacts | `graph/relations/confidence.json`（含跨论文关系、边权与 feedback checks） |
-| `phase3/*` | validated phase1 + validated phase2 artifacts | `clusters/matrix/controversy-report.json` |
+```text
+paper-assets/*
+  -> phase0 text.json
+  -> phase0 visuals.json
+  -> phase0 prepared.md
+  -> phase1 extraction.json
+  -> phase2 graph/relations/confidence.json
+  -> phase3 clusters/matrix/controversy-report.json
+```
 
-## 数据边界
+## Key dependency rules
 
-1. 原始输入只能来自 `paper-assets/`
-2. 运行输出只能写入 `runs/<run_id>/`
-3. 下游 phase 只能消费上游 validated artifacts
-4. provider router 与 live client 只能返回结构化 route 决策、`sdk_family`、调用摘要与降级信息，不能落盘 secret
-5. 不能把“模型名含 gemini”当成绝对路由规则；必须结合 provider / base_url compatibility 判定 Gemini SDK vs OpenAI SDK
+1. Downstream phases must consume upstream validated artifacts, not re-read authority docs as runtime inputs.
+2. `prepared.md` is the only canonical Phase1 document input.
+3. `extraction.json` is the only canonical Phase2/3 extraction authority.
+4. Provider routing must stay L1/L2/OCR-only and must not fall back to removed L3/compatibility semantics.
+5. Manifest and logs must preserve timeout, retry, concurrency, invalid-run, and provider-summary evidence.

@@ -12,6 +12,14 @@
 
 ## 关键边界
 
+### 当前仓库实现 authority
+- 产品 authority：`human_input_doc/architecturePRD.md`
+- 质量 authority：`human_input_doc/20260328-quality_/20260328-quality.md`
+- 目标架构：`Option B — PRD-aligned clean-slate refactor on top of current infra`
+- 只允许 `L1/L2`；`L3` 与 compatibility path 不是目标执行面
+- canonical path：`text.json + visuals.json -> prepared.md -> extraction.json -> phase2/3 outputs`
+- 每次 live 调用必须显式 timeout；默认 paper concurrency 目标 `32`，network worker 按需最高 `128`
+
 ### phase 是运行态控制面
 - 文件：`.opencode/runtime/current-phase.json`
 - 只保存轻量状态：workflow、phase、card_dir、card_path、selected_option、plan_locked、replay_locked、allowed_next_agents、replay_card_path、regression_profile_path 等

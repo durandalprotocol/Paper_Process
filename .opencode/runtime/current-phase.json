@@ -1,19 +1,19 @@
 {
-  "workflow": "debug_fix",
+  "workflow": "feature_change",
   "phase": "executing",
-  "card_dir": "docs/cards/2026-03-27-quality-reclaim",
-  "card_path": "docs/cards/2026-03-27-quality-reclaim/card-v3.md",
-  "architecture_selected": false,
-  "selected_option": "Quality Reclaim Loop",
+  "card_dir": "docs/cards/2026-03-28-prd-refactor",
+  "card_path": "docs/cards/2026-03-28-prd-refactor/card-v2.md",
+  "architecture_selected": true,
+  "selected_option": "Option B — PRD-aligned clean-slate refactor on top of current infra",
   "ask_allowed": false,
   "allowed_next_agents": [
     "python",
     "python-execute"
   ],
   "plan_locked": true,
-  "replay_locked": false,
+  "replay_locked": true,
   "require_mcp_review": false,
-  "replay_card_path": null,
-  "regression_profile_path": null,
+  "replay_card_path": "docs/cards/2026-03-28-prd-refactor/replay-sources-v1.md",
+  "regression_profile_path": "docs/cards/2026-03-28-prd-refactor/artifacts/regression-profile.json",
   "real_data_sources_confirmed": true
 }

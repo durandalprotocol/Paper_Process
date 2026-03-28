@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-03-28",
+  "workflow": "feature_change",
+  "phase": "feature_arch_scan",
+  "mode": "scan",
+  "modules": [
+    {
+      "module": "human_input_doc/architecturePRD.md",
+      "role": "primary product and architecture authority",
+      "depends_on": [],
+      "used_by": [
+        "architecture review",
+        "draft card",
+        "execute planning"
+      ],
+      "current_state": "Authoritative only for the new refactor track.",
+      "refactor_implication": "All target decisions must align to PRD: L0/Phase0 cleaning, prepared.md assembly, Phase1 full-paper L2 extraction, Phase2/3 L2-only reasoning, and no compatibility layers."
+    },
+    {
+      "module": "README.md + ENVIRONMENT.md + AGENTS.md + docs/*",
+      "role": "document and workflow contract layer",
+      "depends_on": [
+        "current phase runtime",
+        "code behavior",
+        "schemas"
+      ],
+      "used_by": [
+        "operators",
+        "planning workflow",
+        "execute/test phases"
+      ],
+      "current_state": "Docs still describe L1/L2/L3/OCR/EMBEDDING and private-config compatibility, plus chunk-first and quality-reclaim acceptance language.",
+      "refactor_implication": "P0 docs must be rewritten around the PRD track, with old quality-reclaim materials retained as history only."
+    },
+    {
+      "module": "credentials/credentials.json -> paper_claim_graph/config.py",
+      "role": "runtime configuration loading and provider surface detection",
+      "depends_on": [
+        "repo credentials file",
+        "environment variables",
+        "optional private config path"
+      ],
+      "used_by": [
+        "providers/llm_router.py",
+        "providers/ocr_router.py",
+        "cli.py"
+      ],
+      "current_state": "Credentials currently expose L1/L2/OCR/EMBEDDING only, but config.py still formalizes ALLOWED_GROUPS=['L1','L2','L3','OCR','EMBEDDING'] and private-config bridge behavior.",
+      "refactor_implication": "Delete obsolete L3 and compatibility semantics from the target architecture and align config loading to the new two-layer model policy."
+    },
+    {
+      "module": "paper_claim_graph/providers/llm_router.py + ocr_router.py",
+      "role": "route selection layer",
+      "depends_on": [
+        "config.py",
+        "provider SDK descriptors"
+      ],
+      "used_by": [
+        "phase1 extract_claims",
+        "phase2 relation_resolution",
+        "phase3 report",
+        "cli.py"
+      ],
+      "current_state": "LLM priority is ['L2','L1','L3']; OCR is a parallel route; both are built around the old multi-tier architecture.",
+      "refactor_implication": "Routing must be simplified to a PRD-aligned L1/L2 model architecture without preserving L3 fallback paths."
+    },
+    {
+      "module": "paper_claim_graph/cli.py",
+      "role": "current orchestration entrypoint",
+      "depends_on": [
+        "config.py",
+        "run_manifest.py",
+        "logs.py",
+        "validators.py",
+        "phase0 modules",
+        "phase1 modules",
+        "phase2 modules",
+        "phase3 modules"
+      ],
+      "used_by": [
+        "all real program commands"
+      ],
+      "current_state": "Implements phase0/phase1/phase2/phase3/run-all/private-config-bridge; phase0 fans out per paper; phase1 stays chunk-first; phase2 and phase3 still contain L3-oriented behavior.",
+      "refactor_implication": "CLI stays the canonical entrypoint, but orchestration should be re-centered on PRD stages: L0/Phase0 clean + visual extraction + assembly, Phase1 full-paper extraction, then Phase2/3 L2-only reasoning."
+    },
+    {
+      "module": "paper_claim_graph/phase0/clean.py + sectioning.py + tables.py + figures.py + chunking.py",
+      "role": "current Phase0 preprocessing and artifact generation",
+      "depends_on": [
+        "paper-assets markdown/layout/images",
+        "OCR route",
+        "schemas"
+      ],
+      "used_by": [
+        "cli.run_phase0",
+        "phase1 extraction"
+      ],
+      "current_state": "Current Phase0 is rule-cleaning + sectioning + tables + figures + chunks; no PRD-style paragraph-group L1 cleaner or prepared.md assembler artifact exists.",
+      "refactor_implication": "This area is the main structural rewrite point: document cleaning must move into L0/Phase0, keep table/figure extraction, and add assembled prepared.md (or equivalent canonical prepared artifact) before Phase1."
+    },
+    {
+      "module": "paper_claim_graph/phase1/extract_claims.py + extract_evidence.py + extract_entities.py + dedupe.py",
+      "role": "current claim/evidence/entity extraction",
+      "depends_on": [
+        "phase0 chunks",
+        "section priorities",
+        "llm_router",
+        "provider SDKs"
+      ],
+      "used_by": [
+        "cli.run_phase1",
+        "phase2 graph build"
+      ],
+      "current_state": "Current design extracts per chunk with section-based L1/L2 routing, retries, backpressure, heuristic fallback, and dedupe after chunk fanout.",
+      "refactor_implication": "This is incompatible with the PRD full-paper single L2 extraction model and must be redesigned rather than incrementally patched."
+    },
+    {
+      "module": "paper_claim_graph/phase2/build_graph.py + relation_resolution.py + confidence.py",
+      "role": "graph construction, relation inference, confidence propagation",
+      "depends_on": [
+        "phase1 claims/evidences/entities",
+        "provider routing",
+        "schemas"
+      ],
+      "used_by": [
+        "cli.run_phase2",
+        "phase3 outputs"
+      ],
+      "current_state": "Graph and confidence logic exist, but relation resolution escalates across L1/L2 and contradiction analysis explicitly uses L3.",
+      "refactor_implication": "Phase2 should be retained conceptually, but all live reasoning must be normalized to L2-only semantics and revised against the PRD feedback loop design."
+    },
+    {
+      "module": "paper_claim_graph/phase3/cluster.py + matrix.py + report.py",
+      "role": "final clustering, comparison matrix, controversy reporting",
+      "depends_on": [
+        "phase2 graph",
+        "phase2 relations",
+        "phase2 confidence"
+      ],
+      "used_by": [
+        "cli.run_phase3"
+      ],
+      "current_state": "Cluster and matrix layers exist; controversy report currently escalates to L3 when live generation is available.",
+      "refactor_implication": "Keep output families, but remove L3 usage and align report schema/logic with PRD's L2-only controversy analysis."
+    },
+    {
+      "module": "paper_claim_graph/run_manifest.py + logs.py + validators.py + schemas/*.json",
+      "role": "shared infrastructure for runtime outputs, observability, and schema validation",
+      "depends_on": [
+        "jsonschema",
+        "filesystem"
+      ],
+      "used_by": [
+        "cli.py",
+        "all phases",
+        "runs inventory"
+      ],
+      "current_state": "Infrastructure is real and reusable; telemetry now captures phase_stats/concurrency_stats/llm_stats/embedding_stats in newer runs.",
+      "refactor_implication": "Preserve as the refactor substrate, but update schemas and telemetry names to the new prepared-document architecture and new default concurrency/timeout policy."
+    },
+    {
+      "module": "paper-assets/*",
+      "role": "immutable real corpus inputs",
+      "depends_on": [],
+      "used_by": [
+        "phase0",
+        "future replay/test sourcing"
+      ],
+      "current_state": "10-paper real corpus is present and complete enough for scan, but PRD expects the architecture to scale to 15 papers.",
+      "refactor_implication": "Target design must treat current 10 papers as the available in-repo real corpus while preserving 15-paper scaling semantics."
+    },
+    {
+      "module": "runs/* + logs/*",
+      "role": "historical execution evidence",
+      "depends_on": [
+        "cli.py",
+        "run_manifest.py",
+        "logs.py"
+      ],
+      "used_by": [
+        "scan diagnostics",
+        "future replay planning"
+      ],
+      "current_state": "Run inventory proves current code executes and that newer phase0 concurrency telemetry exists, but most evidence still reflects the superseded multi-tier design.",
+      "refactor_implication": "Keep as historical evidence and possible replay sources only; do not treat old runs as the target design blueprint."
+    }
+  ],
+  "key_dependency_findings": [
+    "config.py and llm_router.py are the root of the current L3 dependency chain.",
+    "cli.py is the single orchestration choke point and therefore the main integration surface for the refactor.",
+    "Phase0 and Phase1 are the largest PRD-vs-current mismatch: current artifacts are chunk-first, while the PRD requires a cleaned prepared document and a one-shot L2 extraction call per paper.",
+    "Phase2 and Phase3 already have usable graph/reporting scaffolds, but both still encode the obsolete L3 path and must be normalized to L2-only reasoning.",
+    "logs.py, validators.py, schemas, run manifests, paper-assets, and runs are the most reusable assets for the refactor."
+  ]
+}

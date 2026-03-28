@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-03-28",
+  "card": "docs/cards/2026-03-28-prd-refactor/card-v2.md",
+  "selection_policy": "Use only real paper-assets inputs. No fake papers. No legacy claims.json as canonical source.",
+  "paper_sets": {
+    "single_paper_live_smoke": {
+      "paper_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "reason": "Has real end-to-end historical run coverage across phase0~3.",
+      "historical_runs": [
+        "runs/0d52e858-37e8-46ca-966a-a3757d6601b9"
+      ]
+    },
+    "three_paper_structural": {
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+      ],
+      "reason": "Matches a real three-paper historical run and gives heavy/medium/guidance-like structural mix.",
+      "historical_runs": [
+        "runs/e5aebae5-c803-4535-a878-0d7bbbfb1c77"
+      ]
+    },
+    "phase0_five_paper_baseline": {
+      "paper_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "047df938-9adf-4249-b4ff-f329659c4149",
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "reason": "Real five-paper live phase0 batch used for concurrency/visual-heavy reference.",
+      "historical_runs": [
+        "runs/bf503d9a-d102-446d-8297-83fe4fa5e399",
+        "runs/9f94ab67-f25f-4522-a09e-dfaf3a2df073"
+      ]
+    }
+  },
+  "papers": [
+    {
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "doi": "10.1097/MD.0000000000047994",
+      "pmcid": "PMC12991648",
+      "image_count": 11,
+      "input_paths": {
+        "content_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/content/content.json",
+        "markdown_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/full.md",
+        "layout_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images"
+      },
+      "roles": [
+        "single_paper_live_smoke",
+        "phase0_five_paper_baseline"
+      ]
+    },
+    {
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "doi": "10.1002/14651858.CD011851.pub3",
+      "pmcid": "PMC10966941",
+      "image_count": 113,
+      "input_paths": {
+        "content_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/content/content.json",
+        "markdown_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/full.md",
+        "layout_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images"
+      },
+      "roles": [
+        "three_paper_structural",
+        "phase0_five_paper_baseline"
+      ]
+    },
+    {
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "doi": "10.1016/j.obpill.2026.100254",
+      "pmcid": "PMC12997229",
+      "image_count": 10,
+      "input_paths": {
+        "content_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/content/content.json",
+        "markdown_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/full.md",
+        "layout_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images"
+      },
+      "roles": [
+        "three_paper_structural",
+        "phase0_five_paper_baseline"
+      ]
+    },
+    {
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "doi": "10.1016/j.xcrm.2026.102614",
+      "pmcid": "PMC13006432",
+      "image_count": 9,
+      "input_paths": {
+        "content_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/content/content.json",
+        "markdown_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/full.md",
+        "layout_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images"
+      },
+      "roles": [
+        "three_paper_structural",
+        "phase0_five_paper_baseline"
+      ]
+    },
+    {
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "image_count": 5,
+      "input_paths": {
+        "content_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/content/content.json",
+        "markdown_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/full.md",
+        "layout_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images"
+      },
+      "roles": [
+        "phase0_five_paper_baseline"
+      ]
+    }
+  ],
+  "notes": [
+    "Current CLI appears to select by input_root/paper_limit. Deterministic replay should add an explicit paper allowlist mechanism during execute if needed.",
+    "Historical runs are selection references only; they are not new-architecture goldens."
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "generated_at": "2026-03-28",
+  "workflow": "feature_change",
+  "phase": "feature_plan_draft",
+  "mode": "draft",
+  "card": "docs/cards/2026-03-28-prd-refactor/card-v2.md",
+  "selected_option": "Option B — PRD-aligned clean-slate refactor on top of current infra",
+  "authorities": {
+    "product": "human_input_doc/architecturePRD.md",
+    "quality": "human_input_doc/20260328-quality_/20260328-quality.md"
+  },
+  "architecture_constraints": {
+    "allowed_model_layers": [
+      "L1",
+      "L2"
+    ],
+    "delete_compatibility_code": true,
+    "phase0_cleaning_required": true,
+    "canonical_assembly": "text.json + visuals.json -> prepared.md",
+    "default_concurrency_target": 32,
+    "mandatory_explicit_timeout": true,
+    "network_worker_limit_when_needed": 128,
+    "quality_reclaim_loop_is_history_only": true
+  },
+  "execution_targets": [
+    {
+      "id": "docs-authority-reset",
+      "scope": "README/ENVIRONMENT/AGENTS/docs closure",
+      "done_when": [
+        "all P0 docs describe the PRD-aligned L1/L2-only pipeline",
+        "old L3/private-config/quality-reclaim blueprint language is removed",
+        "timeout/concurrency/replay/test rules are documented consistently"
+      ]
+    },
+    {
+      "id": "runtime-reset",
+      "scope": "config/router/compatibility deletion",
+      "done_when": [
+        "runtime exposes only L1/L2 logical model layers",
+        "every live call path has explicit timeout wiring",
+        "private-config-bridge and obsolete compatibility branches are removed"
+      ]
+    },
+    {
+      "id": "phase0-canonicalization",
+      "scope": "L0/Phase0 cleaning + visuals + assembly",
+      "done_when": [
+        "phase0 writes canonical text.json",
+        "phase0 writes canonical visuals.json",
+        "prepared.md is assembled from text.json + visuals.json",
+        "chunk-first outputs are no longer canonical authority"
+      ]
+    },
+    {
+      "id": "phase1-full-paper-extraction",
+      "scope": "single-call L2 extraction bundle per paper",
+      "done_when": [
+        "phase1 consumes prepared.md",
+        "phase1 outputs claims/evidences/entities in a closed reference loop",
+        "traceability to section/figure/table is preserved",
+        "phase1 timeout/retry telemetry is visible in manifest and logs"
+      ]
+    },
+    {
+      "id": "phase23-l2-normalization",
+      "scope": "graph/confidence/report without L3",
+      "done_when": [
+        "phase2/3 reasoning is L2-only",
+        "invalid_run semantics are explicit",
+        "report outputs remain auditable back to evidence"
+      ]
+    },
+    {
+      "id": "schema-logging-validation-closure",
+      "scope": "schemas + manifest + logs + validators + release gates",
+      "done_when": [
+        "validators list the new schemas",
+        "quality gates and release gates are encoded in docs and validation flow",
+        "manifest/logs expose timeout/retry/concurrency/invalid-run evidence"
+      ]
+    }
+  ],
+  "key_validation_points": {
+    "global": [
+      "end-to-end success rate >= 99%",
+      "3-run core-conclusion consistency >= 95%",
+      "claims/evidences/entities reference loop has no dangling IDs"
+    ],
+    "phase0_l1": [
+      "paragraph coverage >= 99.5%",
+      "paragraph order reconstruction = 100%",
+      "character corruption <= 0.2%",
+      "statistical-symbol repair accuracy >= 99%",
+      "duplicate/missing paragraphs = 0",
+      "cross-batch schema consistency = 100%",
+      "rerun drift <= 1%",
+      "figure/table recall >= 98%",
+      "key numeric extraction accuracy >= 95%",
+      "caption-number binding >= 99%",
+      "unit/direction accuracy >= 97%"
+    ],
+    "prepared_md": [
+      "tag-structure legality = 100%",
+      "content mapping completeness >= 99.5%",
+      "cross-object reference success = 100%",
+      "token reduction vs raw JSON >= 30%",
+      "semantic-equivalence spot-check accuracy >= 98%"
+    ],
+    "phase1_l2": [
+      "valid deduped claim ratio >= 90%",
+      "claim duplication <= 5%",
+      "direction accuracy >= 95%",
+      "significance accuracy >= 95%",
+      "degraded/undetermined ratio <= 10%",
+      "evidence-to-claim binding >= 98%",
+      "stance distribution cannot collapse to all-support",
+      "key statistical field completeness >= 95%",
+      "traceability back to section/figure/table >= 98%",
+      "entity coverage >= 90%",
+      "normalization accuracy >= 95%",
+      "synonym merge accuracy >= 95%"
+    ],
+    "phase23_l2": [
+      "cross-evidence conflict recall >= 90%",
+      "low-certainty labeling accuracy >= 95%",
+      "literature-summary vs structured-output consistency >= 98%",
+      "final report auditability = 100%"
+    ],
+    "sla_release": [
+      "single-paper end-to-end latency P50 <= 6 min",
+      "single-paper end-to-end latency P95 <= 12 min",
+      "Phase1 full-paper timeout rate <= 1%",
+      "success after automatic retry >= 99.5%",
+      "fatal failure requiring human intervention <= 0.5%",
+      "release requires all 100% hard gates to pass",
+      "release requires all other core indicators >= 95%",
+      "medical hard-sample pass rate >= 95%"
+    ]
+  },
+  "minimum_real_regression_entries": [
+    {
+      "stage": "compile-and-schema-smoke",
+      "commands": [
+        ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py",
+        ".venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\""
+      ],
+      "purpose": "ensure code imports and schema registry close after each relevant group"
+    },
+    {
+      "stage": "provider-summary-smoke",
+      "commands": [
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary"
+      ],
+      "purpose": "verify sanitized provider readiness and L1/L2-only routing surface"
+    },
+    {
+      "stage": "phase0-single-paper",
+      "commands": [
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128"
+      ],
+      "purpose": "verify text.json + visuals.json + prepared.md assembly on real input"
+    },
+    {
+      "stage": "phase1-single-paper",
+      "commands": [
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120"
+      ],
+      "purpose": "verify full-paper extraction bundle and timeout telemetry"
+    },
+    {
+      "stage": "phase23-three-paper",
+      "commands": [
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-all --input-root paper-assets --paper-limit 3 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --phase1-timeout-sec 120 --relation-timeout-sec 90 --feedback-timeout-sec 90 --report-timeout-sec 90 --network-worker-limit 128"
+      ],
+      "purpose": "verify multi-paper graph/confidence/report path on real inputs"
+    }
+  ],
+  "formal_test_only": [
+    "all release-gate conclusions from the quality authority",
+    "3-run consistency measurement on non-replay real executions",
+    "medical hard-sample acceptance set",
+    "final provider-ready live-path acceptance using real credentials and real paper-assets"
+  ],
+  "real_data_requirements": {
+    "required_sources": [
+      "paper-assets/<paper_id>/content/content.json",
+      "paper-assets/<paper_id>/parse/mineru/full.md",
+      "paper-assets/<paper_id>/parse/mineru/layout.json",
+      "paper-assets/<paper_id>/parse/mineru/images/*",
+      "paper-assets/<paper_id>/parse/parse-artifact-manifest.json",
+      "repo credentials or environment variables for real provider readiness"
+    ],
+    "forbidden_sources": [
+      "fake mock papers without provenance",
+      "synthetic provider outputs presented as live results",
+      "legacy paper-assets/*/claims/claims.json as canonical source",
+      "replay outputs used as final test verdict"
+    ]
+  },
+  "replay_inputs": {
+    "card": "docs/cards/2026-03-28-prd-refactor/card-v2.md",
+    "git_management": "docs/cards/2026-03-28-prd-refactor/git-management-v1.md",
+    "historical_diagnostic_runs": [
+      "runs/0d52e858-37e8-46ca-966a-a3757d6601b9",
+      "runs/bf503d9a-d102-446d-8297-83fe4fa5e399",
+      "runs/9f94ab67-f25f-4522-a09e-dfaf3a2df073"
+    ],
+    "coverage_focus": [
+      "phase0 assembly stability",
+      "phase1 schema closure",
+      "phase2/3 structural integrity",
+      "timeout/retry/invalid-run telemetry"
+    ],
+    "must_not_cover_as_final_conclusion": [
+      "release-gate pass/fail",
+      "3-run consistency",
+      "medical hard-sample acceptance",
+      "formal non-replay real-data test verdict"
+    ]
+  },
+  "git_execution_groups": [
+    "Group A — P0 authority/doc closure",
+    "Group B — config/router/compatibility deletion",
+    "Group C — L0/Phase0 refactor + canonical assembly",
+    "Group D — Phase1 full-paper extraction redesign",
+    "Group E — Phase2/3 L2-only normalization",
+    "Group F — schema/logging/validation/release-gate closure"
+  ],
+  "plan_locked": true
+}
