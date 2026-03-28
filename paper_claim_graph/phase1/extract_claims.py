@@ -49,10 +49,42 @@ SECTION_TIER_MAP = {
     "DISCUSSION": "L2",
     "OTHER": "L2",
 }
-STAT_RE = re.compile(
-    r"(P\s*[<=>]\s*\.?\d+(?:\.\d+)?)|(OR\s*[:=]\s*\d+(?:\.\d+)?)|(CI\s*[:=]\s*\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?)|(I²\s*=\s*\d+(?:\.\d+)?%)|(SUCRA\s*(?:score\s*was)?\s*\d+(?:\.\d+)?%)|(n\s*=\s*\d+)|((?:\d+(?:\.\d+)?)%)",
-    re.IGNORECASE,
+STAT_PATTERNS = [
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in [
+        r"P\s*[<=>]\s*\.?\d+(?:\.\d+)?",
+        r"(?:RR|OR|MD|SMD|HR)\s*[:=]?\s*[−\-]?\d+(?:\.\d+)?(?:\s*\([^)]*\))?",
+        r"(?:risk ratio|odds ratio|mean difference|standardized mean difference|hazard ratio)\s*[:=]?\s*[−\-]?\d+(?:\.\d+)?(?:\s*\([^)]*\))?",
+        r"95%\s*(?:confidence interval|CI)\s*(?:\([A-Z]+\))?\s*[−\-]?\d+(?:\.\d+)?\s*(?:to|[-–])\s*[−\-]?\d+(?:\.\d+)?",
+        r"I[²2]\s*=\s*\d+(?:\.\d+)?%",
+        r"SUCRA\s*(?:score\s*was)?\s*\d+(?:\.\d+)?%",
+        r"(?:\d+(?:\.\d+)?)%",
+        r"\b\d+\s+stud(?:y|ies)\b",
+        r"\b\d+\s+participants\b",
+        r"\b\d+\s+RCTs?\b",
+        r"\bn\s*=\s*\d+\b",
+    ]
+]
+OUTCOME_HEADING_TOKENS = (
+    "medication adherence",
+    "fatal cardiovascular events",
+    "non-fatal cardiovascular events",
+    "combined cvd event",
+    "combined cardiovascular event",
+    "low-density lipoprotein",
+    "ldl cholesterol",
+    "blood pressure",
+    "heart rate",
 )
+REJECT_HEADING_PATTERNS = [
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in [
+        r"^results of the search$",
+        r"^selection of studies$",
+        r"^summary of findings(?: and assessment of the certainty of the evidence)?",
+        r"^study flow diagram$",
+    ]
+]
 REJECT_PATTERNS = [
     re.compile(pattern, re.IGNORECASE)
     for pattern in [
@@ -67,7 +99,20 @@ REJECT_PATTERNS = [
         r"\bno conflict\b",
         r"\bfunding\b",
         r"\bafter removing duplicates\b",
+        r"\bsummary of findings table\b",
+        r"\bGRADEpro\b",
+        r"\bpatient or population:\b",
+        r"\bsetting:\b",
+        r"\bintervention:\b",
+        r"\bcomparison:\b",
+        r"\bfollow-up:\b",
+        r"\bcertainty of the evidence\b",
+        r"\bongoing studies\b",
+        r"\bclinical trial registry\b",
+        r"\bresults of the search\b",
+        r"\bstudy flow diagram\b",
         r"\bfull text review\b",
+        r"\bfull texts? of the remaining\b",
         r"\beligible for inclusion\b",
         r"\bfunnel plot\b",
         r"\bforest plot\b",
@@ -120,7 +165,7 @@ DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 4
 DEFAULT_GLOBAL_LLM_CALL_LIMIT = 10
 DEFAULT_RETRY_BUDGET_PER_CALL = 2
 DEFAULT_TIMEOUT_PER_CALL_SEC = 45
-MAX_PHASE1_PRIORITY_CHUNKS = 8
+MAX_PHASE1_PRIORITY_CHUNKS = 12
 
 
 def _round_metric(value: float) -> float:
@@ -217,6 +262,9 @@ def _collect_priority_chunks(
         section = section_lookup.get(chunk.get("section_id") or "")
         if not section or section.get("priority", 0) <= 0:
             continue
+        heading_norm = str(section.get("heading_norm") or "")
+        if any(pattern.search(heading_norm) for pattern in REJECT_HEADING_PATTERNS):
+            continue
         normalized_text = re.sub(r"\s+", " ", chunk["text"]).strip()
         if len(normalized_text) < 40:
             continue
@@ -232,6 +280,8 @@ def _collect_priority_chunks(
             "INTRO": 1,
             "OTHER": 0,
         }.get(section_type, 0)
+        if any(token in heading_norm for token in OUTCOME_HEADING_TOKENS):
+            score += 4
         if section_type == "OTHER" and score < 2:
             continue
         candidates.append((score, chunk, section))
@@ -251,10 +301,11 @@ def _split_sentences(text: str) -> list[str]:
 
 def _extract_stats(text: str) -> list[str]:
     stats = []
-    for match in STAT_RE.finditer(text):
-        value = re.sub(r"\s+", " ", match.group(0)).strip()
-        if value and value not in stats:
-            stats.append(value)
+    for pattern in STAT_PATTERNS:
+        for match in pattern.finditer(text):
+            value = re.sub(r"\s+", " ", match.group(0)).strip(" ,;.")
+            if value and value not in stats:
+                stats.append(value)
     return stats
 
 
@@ -410,6 +461,9 @@ def _reject_reason(text: str, section: dict[str, Any], paper_title: str) -> str 
     if len(normalized) < 20:
         return "too_short"
     lower = normalized.lower()
+    heading_norm = str(section.get("heading_norm") or "")
+    if any(pattern.search(heading_norm) for pattern in REJECT_HEADING_PATTERNS):
+        return "rejected_heading"
     if lower == section.get("heading_norm", ""):
         return "section_heading"
     if paper_title and lower == paper_title.lower():

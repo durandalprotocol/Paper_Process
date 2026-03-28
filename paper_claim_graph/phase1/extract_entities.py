@@ -26,6 +26,7 @@ GENERIC_REJECTS = {
     "2.4. ethics",
 }
 ENTITY_TYPE_MAP = {
+    "text messaging": "Intervention",
     "GLP-1 receptor agonists": "Drug_class",
     "tirzepatide": "Drug",
     "semaglutide": "Drug",
@@ -43,12 +44,60 @@ ENTITY_TYPE_MAP = {
     "HR": "Metric",
     "SUCRA": "Metric",
     "I²": "Metric",
+    "medication adherence": "Outcome",
+    "fatal cardiovascular events": "Outcome",
+    "non-fatal cardiovascular events": "Outcome",
+    "combined cardiovascular events": "Outcome",
+    "low-density lipoprotein cholesterol": "Outcome",
+    "blood pressure": "Outcome",
+    "systolic blood pressure": "Outcome",
+    "diastolic blood pressure": "Outcome",
+    "heart rate": "Outcome",
+    "cardiovascular disease": "Population",
+    "coronary heart disease": "Population",
+    "myocardial infarction": "Population",
+    "stroke": "Population",
+    "angina": "Population",
     "T2D": "Population",
     "obesity": "Population",
     "PCOS": "Population",
     "RCT": "Design",
     "systematic review": "Design",
     "network meta-analysis": "Design",
+}
+ENTITY_PATTERNS = {
+    "text messaging": re.compile(
+        r"\b(?:mobile phone )?text messaging\b", re.IGNORECASE
+    ),
+    "medication adherence": re.compile(r"\bmedication adherence\b", re.IGNORECASE),
+    "fatal cardiovascular events": re.compile(
+        r"\bfatal cardiovascular events?\b", re.IGNORECASE
+    ),
+    "non-fatal cardiovascular events": re.compile(
+        r"\bnon-fatal cardiovascular events?\b", re.IGNORECASE
+    ),
+    "combined cardiovascular events": re.compile(
+        r"\bcombined (?:cvd|cardiovascular) events?\b", re.IGNORECASE
+    ),
+    "low-density lipoprotein cholesterol": re.compile(
+        r"\b(?:low-density lipoprotein|LDL) cholesterol\b", re.IGNORECASE
+    ),
+    "systolic blood pressure": re.compile(
+        r"\bsystolic blood pressure\b|\bSBP\b", re.IGNORECASE
+    ),
+    "diastolic blood pressure": re.compile(
+        r"\bdiastolic blood pressure\b|\bDBP\b", re.IGNORECASE
+    ),
+    "blood pressure": re.compile(r"\bblood pressure\b", re.IGNORECASE),
+    "heart rate": re.compile(r"\bheart rate\b", re.IGNORECASE),
+    "cardiovascular disease": re.compile(
+        r"\b(?:cardiovascular disease|CVDs?|heart disease)\b", re.IGNORECASE
+    ),
+    "coronary heart disease": re.compile(r"\bcoronary heart disease\b", re.IGNORECASE),
+    "myocardial infarction": re.compile(r"\bmyocardial infarction\b", re.IGNORECASE),
+    "stroke": re.compile(r"\bstroke\b", re.IGNORECASE),
+    "angina": re.compile(r"\bangina\b", re.IGNORECASE),
+    "RCT": re.compile(r"\bRCTs?\b|\brandomi[sz]ed controlled trial\b", re.IGNORECASE),
 }
 
 
@@ -89,7 +138,10 @@ def _normalize_entity(name: str) -> str:
 
 def _reject_entity(name: str, headings: set[str], title: str) -> bool:
     lowered = name.lower()
-    if not lowered or lowered in headings or lowered in GENERIC_REJECTS:
+    entity_type = ENTITY_TYPE_MAP.get(name, "Concept")
+    if not lowered or lowered in GENERIC_REJECTS:
+        return True
+    if lowered in headings and entity_type == "Concept":
         return True
     if lowered.endswith("-") or lowered == "glp-":
         return True
@@ -100,7 +152,15 @@ def _reject_entity(name: str, headings: set[str], title: str) -> bool:
 
 def _collect_claim_entities(claim: dict[str, Any]) -> list[str]:
     entities = list(claim.get("drugs", []))
-    text = claim.get("claim_text", "")
+    text = " ".join(
+        [
+            str(claim.get("claim_text") or ""),
+            str(claim.get("exact_quote") or ""),
+        ]
+    )
+    for canonical, pattern in ENTITY_PATTERNS.items():
+        if pattern.search(text):
+            entities.append(canonical)
     if "weight loss" in text.lower():
         entities.append("weight loss")
     if "obesity" in text.lower():
