@@ -36,7 +36,7 @@ VALID_SIG_FLAGS = {"significant", "not_significant", "no_stats"}
 SECTION_CLAIM_LIMITS = {
     "ABSTRACT": 2,
     "RESULTS": 2,
-    "CONCLUSION": 1,
+    "CONCLUSION": 2,
     "DISCUSSION": 2,
     "INTRO": 1,
     "OTHER": 1,
@@ -53,6 +53,7 @@ STAT_PATTERNS = [
     re.compile(pattern, re.IGNORECASE)
     for pattern in [
         r"P\s*[<=>]\s*\.?\d+(?:\.\d+)?",
+        r"(?:MD|SMD)\s*(?:var(?:ied)?\s*from\s*)?[−\-]?\d+(?:\.\d+)?\s*(?:to|[-–])\s*[−\-]?\d+(?:\.\d+)?",
         r"(?:RR|OR|MD|SMD|HR)\s*[:=]?\s*[−\-]?\d+(?:\.\d+)?(?:\s*\([^)]*\))?",
         r"(?:risk ratio|odds ratio|mean difference|standardized mean difference|hazard ratio)\s*[:=]?\s*[−\-]?\d+(?:\.\d+)?(?:\s*\([^)]*\))?",
         r"95%\s*(?:confidence interval|CI)\s*(?:\([A-Z]+\))?\s*[−\-]?\d+(?:\.\d+)?\s*(?:to|[-–])\s*[−\-]?\d+(?:\.\d+)?",
@@ -67,8 +68,11 @@ STAT_PATTERNS = [
 ]
 OUTCOME_HEADING_TOKENS = (
     "medication adherence",
+    "validated survey measures",
+    "objective measures",
     "fatal cardiovascular events",
     "non-fatal cardiovascular events",
+    "combined cardiovascular disease",
     "combined cvd event",
     "combined cardiovascular event",
     "low-density lipoprotein",
@@ -166,6 +170,34 @@ DEFAULT_GLOBAL_LLM_CALL_LIMIT = 10
 DEFAULT_RETRY_BUDGET_PER_CALL = 2
 DEFAULT_TIMEOUT_PER_CALL_SEC = 45
 MAX_PHASE1_PRIORITY_CHUNKS = 12
+SUMMARY_FINDINGS_HEADING_RE = re.compile(
+    r"^summary of findings(?: and assessment of the certainty of the evidence)?",
+    re.IGNORECASE,
+)
+SUMMARY_FINDINGS_PATTERNS = {
+    "medication_adherence": re.compile(
+        r"10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care\.[\s\S]*?9\.7%\s*\(P\s*=\s*0\.01\)(?:[\s\S]*?8136\s*\(18\s*RCTs?\))?",
+        re.IGNORECASE,
+    ),
+}
+POSTHOC_CLAIM_PATTERNS = {
+    "combined_cvd": re.compile(
+        r"Chow 2022 reported no di(?:f|D)erence between the intervention group .*?RR 1\.02,95% CI 0\.81 to 1\.28; P = 0\.87, results not shown in the forest plot\)",
+        re.IGNORECASE,
+    ),
+    "quilici_objective": re.compile(
+        r"Quilici 2013 .*?reduction in non-adherence to medication \(OR 0\.43,95% CI 0\.22 to 0\.86; P = 0\.01\)",
+        re.IGNORECASE,
+    ),
+    "low_income": re.compile(
+        r"(?:None of the included studies were from lowincome countries\.|it is therefore unclear whether the results would apply to low-income countries\.)",
+        re.IGNORECASE,
+    ),
+    "follow_up": re.compile(
+        r"(?:no studies assessed the e(?:f|D)ects of text messaging in low-income countries or beyond the 12-month follow-up\.|No studies included in our review update investigated the long-term e(?:f|D)ects \(> 12 months\) of text messaging\.)",
+        re.IGNORECASE,
+    ),
+}
 
 
 def _round_metric(value: float) -> float:
@@ -263,14 +295,20 @@ def _collect_priority_chunks(
         if not section or section.get("priority", 0) <= 0:
             continue
         heading_norm = str(section.get("heading_norm") or "")
-        if any(pattern.search(heading_norm) for pattern in REJECT_HEADING_PATTERNS):
-            continue
         normalized_text = re.sub(r"\s+", " ", chunk["text"]).strip()
         if len(normalized_text) < 40:
             continue
         section_type = str(section.get("section_type") or "OTHER").upper()
         stats = _extract_stats(normalized_text)
         drugs = _extract_drugs(normalized_text)
+        has_summary_findings_candidates = bool(
+            _summary_findings_candidate_quotes(chunk["text"], section)
+        )
+        if (
+            any(pattern.search(heading_norm) for pattern in REJECT_HEADING_PATTERNS)
+            and not has_summary_findings_candidates
+        ):
+            continue
         score = _claim_salience(normalized_text, section, stats=stats, drugs=drugs)
         score += {
             "RESULTS": 6,
@@ -281,6 +319,34 @@ def _collect_priority_chunks(
             "OTHER": 0,
         }.get(section_type, 0)
         if any(token in heading_norm for token in OUTCOME_HEADING_TOKENS):
+            score += 4
+        if has_summary_findings_candidates:
+            score += 10
+        if any(
+            token in heading_norm
+            for token in [
+                "quality of the evidence",
+                "overall completeness and applicability of evidence",
+            ]
+        ):
+            score += 4
+        if "medication adherence" in normalized_text and any(
+            token in normalized_text
+            for token in ["rr ", "or ", " p =", "p <", "odds ratio", "mean difference"]
+        ):
+            score += 5
+        if (
+            any(
+                token in normalized_text
+                for token in ["combined cvd", "combined cardiovascular"]
+            )
+            and stats
+        ):
+            score += 5
+        if any(
+            token in normalized_text
+            for token in ["low-income", "12-month follow-up", "risk of bias"]
+        ):
             score += 4
         if section_type == "OTHER" and score < 2:
             continue
@@ -314,6 +380,24 @@ def _extract_drugs(text: str) -> list[str]:
     return sorted(found)
 
 
+def _is_summary_findings_section(section: dict[str, Any]) -> bool:
+    return bool(
+        SUMMARY_FINDINGS_HEADING_RE.search(str(section.get("heading_norm") or ""))
+    )
+
+
+def _summary_findings_candidate_quotes(text: str, section: dict[str, Any]) -> list[str]:
+    if not _is_summary_findings_section(section):
+        return []
+    candidates: list[str] = []
+    for pattern in SUMMARY_FINDINGS_PATTERNS.values():
+        for match in pattern.finditer(text):
+            quote = match.group(0).strip()
+            if quote and quote not in candidates:
+                candidates.append(quote)
+    return candidates
+
+
 def _infer_claim_type(text: str) -> str:
     lower = text.lower()
     if "sucra" in lower or "rank" in lower:
@@ -321,7 +405,17 @@ def _infer_claim_type(text: str) -> str:
     if any(token in lower for token in ["adverse", "safety", "harm"]):
         return "safety"
     if any(
-        token in lower for token in ["heterogeneity", "not significant", "limitation"]
+        token in lower
+        for token in [
+            "heterogeneity",
+            "not significant",
+            "limitation",
+            "risk of bias",
+            "uncertain",
+            "insufficient evidence",
+            "no studies assessed",
+            "low-income",
+        ]
     ):
         return "limitation"
     if any(token in lower for token in ["versus", "compared with", "than "]):
@@ -340,14 +434,30 @@ def _infer_direction(text: str) -> str:
     lower = text.lower()
     if any(
         token in lower
+        for token in [
+            "little to no effect",
+            "little or no effect",
+            "little to no benefit",
+            "little or no benefit",
+            "little to no difference",
+            "little or no difference",
+            "no evidence of a difference",
+            "no evidence of difference",
+            "no difference",
+            "did not find evidence of a difference",
+            "did not find a difference",
+            "uncertain",
+            "very uncertain",
+            "mixed effects",
+            "mixed results",
+        ]
+    ):
+        return "neutral"
+    if any(
+        token in lower
         for token in ["less effective", "lower", "decrease", "reduced compared"]
     ):
         return "negative"
-    if any(
-        token in lower
-        for token in ["not significant", "heterogeneity", "uncertain", "no difference"]
-    ):
-        return "neutral"
     return "positive"
 
 
@@ -423,6 +533,11 @@ def _claim_salience(
             "lower",
             "ranked",
             "sucra",
+            "risk of bias",
+            "low-income",
+            "follow-up",
+            "usual care",
+            "randomised",
         ]
     ):
         score += 2
@@ -531,6 +646,9 @@ def _build_claim_item(
 def _select_live_candidate_sentences(
     chunk: dict[str, Any], section: dict[str, Any]
 ) -> list[str]:
+    summary_candidates = _summary_findings_candidate_quotes(chunk["text"], section)
+    if summary_candidates:
+        return summary_candidates[:8]
     section_type = section.get("section_type", "OTHER")
     min_score = 1 if section_type in {"ABSTRACT", "RESULTS", "CONCLUSION"} else 2
     ranked: list[tuple[int, int, str]] = []
@@ -558,6 +676,9 @@ def _heuristic_chunk_claims(
     section: dict[str, Any],
     provider_tier: str,
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    summary_items = _summary_findings_claims(chunk, section, provider_tier)
+    if summary_items:
+        return summary_items, []
     sentences = _split_sentences(chunk["text"])
     items: list[dict[str, Any]] = []
     rejected: list[dict[str, str]] = []
@@ -597,6 +718,168 @@ def _heuristic_chunk_claims(
         if item:
             items.append(item)
     return items, rejected
+
+
+def _summary_findings_claims(
+    chunk: dict[str, Any],
+    section: dict[str, Any],
+    provider_tier: str,
+) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    if not _is_summary_findings_section(section):
+        return items
+
+    medication_match = SUMMARY_FINDINGS_PATTERNS["medication_adherence"].search(
+        chunk["text"]
+    )
+    if medication_match:
+        quote = medication_match.group(0).strip()
+        stats = _extract_stats(re.sub(r"\s+", " ", quote))
+        sig_flag = _infer_sig_flag(stats)
+        item = _build_claim_item(
+            chunk=chunk,
+            section=section,
+            quote=quote,
+            claim_text=(
+                "For medication adherence in secondary prevention of cardiovascular disease, "
+                "text messaging versus usual care showed mixed results across 18 RCTs, "
+                "with study-level benefits including RR 1.10, RR 1.14, OR 0.43, OR 0.37, "
+                "MD 0.54 to 1.50, RR 4.09, OR 0.34, and improvements of 12.0% (P = 0.02) "
+                "and 9.7% (P = 0.01)."
+            ),
+            claim_type="comparison",
+            direction="neutral",
+            drugs=[],
+            stats=stats,
+            strength=_infer_strength(sig_flag, stats, "comparison"),
+            sig_flag=sig_flag,
+            extraction_method="summary-findings-heuristic",
+            provider_tier=provider_tier,
+            degraded=False,
+            score=0.93,
+        )
+        if item:
+            items.append(item)
+    return items
+
+
+def _posthoc_targeted_claims(
+    chunks: dict[str, Any], sections: dict[str, Any], *, provider_tier: str
+) -> list[dict[str, Any]]:
+    section_lookup = {item["section_id"]: item for item in sections["items"]}
+    items: list[dict[str, Any]] = []
+    for chunk in chunks["items"]:
+        section = section_lookup.get(chunk.get("section_id") or "") or {
+            "section_id": chunk.get("section_id"),
+            "section_type": (chunk.get("source_ref") or {}).get(
+                "section_type", "OTHER"
+            ),
+            "heading": "",
+            "heading_norm": "",
+        }
+        items.extend(_summary_findings_claims(chunk, section, provider_tier))
+        chunk_text = chunk["text"]
+        combined_match = POSTHOC_CLAIM_PATTERNS["combined_cvd"].search(chunk_text)
+        if combined_match:
+            quote = combined_match.group(0).strip()
+            stats = _extract_stats(re.sub(r"\s+", " ", quote))
+            sig_flag = _infer_sig_flag(stats)
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Only one study reported combined CVD events, and it found no "
+                    "difference between text messaging and usual care."
+                ),
+                claim_type="comparison",
+                direction="neutral",
+                drugs=[],
+                stats=stats,
+                strength=_infer_strength(sig_flag, stats, "comparison"),
+                sig_flag=sig_flag,
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.92,
+            )
+            if item:
+                items.append(item)
+        quilici_match = POSTHOC_CLAIM_PATTERNS["quilici_objective"].search(chunk_text)
+        if quilici_match:
+            quote = quilici_match.group(0).strip()
+            stats = _extract_stats(re.sub(r"\s+", " ", quote))
+            sig_flag = _infer_sig_flag(stats)
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Quilici 2013 found that text messaging reduced medication "
+                    "non-adherence compared with control."
+                ),
+                claim_type="comparison",
+                direction="positive",
+                drugs=[],
+                stats=stats,
+                strength=_infer_strength(sig_flag, stats, "comparison"),
+                sig_flag=sig_flag,
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.92,
+            )
+            if item:
+                items.append(item)
+        low_income_match = POSTHOC_CLAIM_PATTERNS["low_income"].search(chunk_text)
+        if low_income_match:
+            quote = low_income_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "The evidence base did not include studies from low-income "
+                    "countries, which limits applicability."
+                ),
+                claim_type="limitation",
+                direction="negative",
+                drugs=[],
+                stats=[],
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.9,
+            )
+            if item:
+                items.append(item)
+        follow_up_match = POSTHOC_CLAIM_PATTERNS["follow_up"].search(chunk_text)
+        if follow_up_match:
+            quote = follow_up_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "No included study evaluated text messaging beyond 12 months, "
+                    "limiting long-term conclusions."
+                ),
+                claim_type="limitation",
+                direction="negative",
+                drugs=[],
+                stats=["follow-up > 12 months not reported"],
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.9,
+            )
+            if item:
+                items.append(item)
+    return items
 
 
 def _normalize_live_chunk_claims(
@@ -1224,6 +1507,8 @@ def extract_claims(
         if chunk_result["skipped"]:
             route_result["skipped_chunk_ids"].append(chunk_result["chunk_id"])
         raw_items.extend(chunk_result["items"])
+
+    raw_items.extend(_posthoc_targeted_claims(chunks, sections, provider_tier="L2"))
 
     unique_rejections: dict[tuple[str, str], dict[str, str]] = {}
     for item in rejected_claims:

@@ -40,7 +40,6 @@ ENTITY_TYPE_MAP = {
     "weight loss": "Metric",
     "BMI": "Metric",
     "HbA1c": "Metric",
-    "OR": "Metric",
     "HR": "Metric",
     "SUCRA": "Metric",
     "I²": "Metric",
@@ -53,11 +52,15 @@ ENTITY_TYPE_MAP = {
     "systolic blood pressure": "Outcome",
     "diastolic blood pressure": "Outcome",
     "heart rate": "Outcome",
+    "usual care": "Comparator",
     "cardiovascular disease": "Population",
     "coronary heart disease": "Population",
     "myocardial infarction": "Population",
     "stroke": "Population",
     "angina": "Population",
+    "acute coronary syndrome": "Population",
+    "heart failure": "Population",
+    "arterial occlusive events": "Population",
     "T2D": "Population",
     "obesity": "Population",
     "PCOS": "Population",
@@ -90,6 +93,7 @@ ENTITY_PATTERNS = {
     ),
     "blood pressure": re.compile(r"\bblood pressure\b", re.IGNORECASE),
     "heart rate": re.compile(r"\bheart rate\b", re.IGNORECASE),
+    "usual care": re.compile(r"\busual care\b", re.IGNORECASE),
     "cardiovascular disease": re.compile(
         r"\b(?:cardiovascular disease|CVDs?|heart disease)\b", re.IGNORECASE
     ),
@@ -97,6 +101,13 @@ ENTITY_PATTERNS = {
     "myocardial infarction": re.compile(r"\bmyocardial infarction\b", re.IGNORECASE),
     "stroke": re.compile(r"\bstroke\b", re.IGNORECASE),
     "angina": re.compile(r"\bangina\b", re.IGNORECASE),
+    "acute coronary syndrome": re.compile(
+        r"\bacute coronary syndrome\b", re.IGNORECASE
+    ),
+    "heart failure": re.compile(r"\bheart failure\b", re.IGNORECASE),
+    "arterial occlusive events": re.compile(
+        r"\barterial occlusive events\b", re.IGNORECASE
+    ),
     "RCT": re.compile(r"\bRCTs?\b|\brandomi[sz]ed controlled trial\b", re.IGNORECASE),
 }
 
@@ -156,6 +167,7 @@ def _collect_claim_entities(claim: dict[str, Any]) -> list[str]:
         [
             str(claim.get("claim_text") or ""),
             str(claim.get("exact_quote") or ""),
+            " ".join(str(item) for item in claim.get("stats", []) if str(item).strip()),
         ]
     )
     for canonical, pattern in ENTITY_PATTERNS.items():
@@ -165,8 +177,6 @@ def _collect_claim_entities(claim: dict[str, Any]) -> list[str]:
         entities.append("weight loss")
     if "obesity" in text.lower():
         entities.append("obesity")
-    if any(token in text for token in ["OR", "odds ratio"]):
-        entities.append("OR")
     if "SUCRA" in text:
         entities.append("SUCRA")
     if "I²" in text:
