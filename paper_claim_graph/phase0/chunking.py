@@ -7,8 +7,13 @@ from typing import Any
 SHORT_SECTION_SKIP_HEADINGS = {
     "aim",
     "aims",
+    "consent for publication",
+    "declarations",
     "objective",
     "objectives",
+    "open access",
+    "publisher's note",
+    "publisher’s note",
     "purpose",
     "purposes",
 }
@@ -18,9 +23,27 @@ SHORT_SECTION_SKIP_PREFIXES = (
     "research questions",
     "clinical question",
     "clinical questions",
+    "consent for publication",
+    "copyright",
+    "declaration",
+    "funding",
+    "open access",
+    "publisher",
     "what did we do",
     "what did we want to find out",
 )
+
+
+def _looks_title_like_heading(heading_norm: str, text: str) -> bool:
+    normalized_heading = str(heading_norm or "").strip().lower()
+    normalized_text = str(text or "").strip()
+    if not normalized_heading or not normalized_text:
+        return False
+    if len(normalized_text) >= 200:
+        return False
+    return (
+        len(normalized_heading) >= 80 and normalized_heading in normalized_text.lower()
+    )
 
 
 def _iter_paragraphs(section: dict[str, Any]) -> list[dict[str, Any]]:
@@ -323,6 +346,8 @@ def _should_drop_short_section_chunk(chunk: dict[str, Any], *, min_chars: int) -
     source_ref = chunk.get("source_ref") or {}
     heading_norm = str(source_ref.get("heading_norm") or "").strip().lower()
     if heading_norm in SHORT_SECTION_SKIP_HEADINGS:
+        return True
+    if _looks_title_like_heading(heading_norm, text):
         return True
     return any(
         heading_norm.startswith(prefix) for prefix in SHORT_SECTION_SKIP_PREFIXES

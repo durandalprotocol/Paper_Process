@@ -29,6 +29,7 @@ SECTION_RULES = [
             "protocol",
             "reporting guideline",
             "selection criteria",
+            "inclusion and exclusion criteria",
             "literature selection",
             "search strategy",
             "study design",
@@ -71,6 +72,7 @@ SECTION_RULES = [
             "types of participants",
             "types of interventions",
             "types of outcome measures",
+            "outcome measures",
             "electronic searches",
             "searching other resources",
             "funnel plot",
@@ -119,6 +121,7 @@ SECTION_RULES = [
             "data sharing statement",
             "data availability statement",
             "data and code availability",
+            "declarations",
             "declaration of interests",
             "declaration of artificial intelligence",
             "disclosure",
@@ -137,6 +140,9 @@ SECTION_RULES = [
             "supplementary data",
             "lead contact",
             "orcid",
+            "open access",
+            "publisher's note",
+            "publisher’s note",
             "publish your work",
             "resource availability",
             "star★methods",
@@ -228,6 +234,8 @@ def _classify_section(heading: str, *, start_line: int) -> tuple[str, int, str |
     heading_norm = _normalize_heading(heading)
     if start_line == 1:
         return "TITLE", 0, "title-and-author-metadata"
+    if start_line <= 5 and len(heading_norm) >= 80:
+        return "TITLE", 0, "title-like heading near document start"
     if _looks_like_reference_heading(heading, heading_norm):
         return "REFERENCES", 0, "reference-like heading"
     if _is_plain_language_heading(heading_norm):
