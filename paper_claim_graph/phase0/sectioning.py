@@ -223,7 +223,43 @@ REFERENCE_HEADING_RE = re.compile(
     r"^[A-Z][A-Za-z'’&.-]+(?:\s+[A-Z][A-Za-z'’&.-]+){0,5}\s+\d{4}[a-z]?(?:\b.*)?$"
 )
 REFERENCE_ID_RE = re.compile(
-    r"^(?:NCT|ACTRN|ISRCTN|ChiCTR)[A-Za-z0-9-]+(?:\b.*)?$", re.IGNORECASE
+    r"^(?:NCT|ACTRN|ISRCTN|ChiCTR|IRCT)[A-Za-z0-9-]+(?:\b.*)?$", re.IGNORECASE
+)
+RAW_TABLE_RE = re.compile(r"<table>.*?</table>", re.IGNORECASE | re.DOTALL)
+IMAGE_LINE_RE = re.compile(r"^\s*!\[\]\(images/[^)]+\)\s*$", re.MULTILINE)
+OBJECTIVE_HEADING_RE = re.compile(
+    r"^(?:objective|objectives|aim|aims|purpose|purposes)$", re.IGNORECASE
+)
+OUTCOME_HEADING_RE = re.compile(
+    r"^(?:outcome|outcomes|primary outcome|primary outcomes|secondary outcome|secondary outcomes)$",
+    re.IGNORECASE,
+)
+SUMMARY_FINDINGS_METHOD_RE = re.compile(
+    r"summary of findings and assessment of the certainty of the evidence",
+    re.IGNORECASE,
+)
+SUMMARY_FINDINGS_RE = re.compile(r"\bsummary of findings\b", re.IGNORECASE)
+STUDY_CHARACTERISTICS_RE = re.compile(
+    r"(?:results of the search|included studies|excluded studies|ongoing studies|"
+    r"studies awaiting classification|risk of bias in included studies|"
+    r"characteristics of included studies)",
+    re.IGNORECASE,
+)
+SUMMARY_MAIN_RESULTS_RE = re.compile(r"summary of main results", re.IGNORECASE)
+METHOD_DETAIL_HEADING_RE = re.compile(
+    r"^(?:participants?|interventions?|settings?|selection of studies|description of studies|"
+    r"measures of treatment effect|assessment of heterogeneity|data synthesis)$",
+    re.IGNORECASE,
+)
+SUPPORTING_INFO_START_RE = re.compile(
+    r"(?:characteristics of studies|characteristics of included studies|ongoing studies|"
+    r"studies awaiting classification)",
+    re.IGNORECASE,
+)
+SUPPORTING_INFO_HEADING_RE = re.compile(
+    r"^(?:notes|allocation|incomplete outcome data|selective reporting|"
+    r"other potential sources of bias|control group:|study start and end dates:)",
+    re.IGNORECASE,
 )
 
 
@@ -257,6 +293,13 @@ def _is_plain_language_heading(heading_norm: str) -> bool:
     )
 
 
+def _clean_section_text(text: str) -> str:
+    cleaned = RAW_TABLE_RE.sub("", text)
+    cleaned = IMAGE_LINE_RE.sub("", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
+
+
 def _classify_section(heading: str, *, start_line: int) -> tuple[str, int, str | None]:
     heading_norm = _normalize_heading(heading)
     if start_line == 1:
@@ -267,6 +310,24 @@ def _classify_section(heading: str, *, start_line: int) -> tuple[str, int, str |
         return "REFERENCES", 0, "reference-like heading"
     if _is_plain_language_heading(heading_norm):
         return "METADATA", 0, "plain-language or reader-summary heading"
+    if OBJECTIVE_HEADING_RE.fullmatch(heading_norm):
+        return "METHODS", 0, "objective heading"
+    if METHOD_DETAIL_HEADING_RE.fullmatch(heading_norm):
+        return "METHODS", 0, "method detail heading"
+    if SUMMARY_FINDINGS_METHOD_RE.search(heading_norm):
+        return "METHODS", 0, "summary-findings method heading"
+    if SUMMARY_FINDINGS_RE.search(heading_norm):
+        return "METADATA", 0, "summary-findings heading"
+    if STUDY_CHARACTERISTICS_RE.search(heading_norm):
+        return "METADATA", 0, "study-characteristics heading"
+    if SUPPORTING_INFO_START_RE.search(heading_norm):
+        return "METADATA", 0, "supporting-info heading"
+    if SUPPORTING_INFO_HEADING_RE.search(heading_norm):
+        return "METADATA", 0, "supporting-info detail heading"
+    if "computer program" in heading_norm:
+        return "REFERENCES", 0, "reference-like software heading"
+    if SUMMARY_MAIN_RESULTS_RE.search(heading_norm):
+        return "DISCUSSION", 2, None
     for section_type, priority, keywords in SECTION_RULES:
         if any(_matches_keyword(heading_norm, keyword) for keyword in keywords):
             return (
@@ -301,6 +362,43 @@ def _relabel_title_like_sections(sections: list[dict[str, Any]]):
             section["skip_reason"] = "title-like heading"
 
 
+def _previous_content_section_type(
+    sections: list[dict[str, Any]], current_index: int
+) -> str | None:
+    for section in reversed(sections[:current_index]):
+        section_type = str(section.get("section_type") or "OTHER")
+        if section_type not in {"TITLE", "METADATA", "REFERENCES"}:
+            return section_type
+    return None
+
+
+def _contextualize_sections(sections: list[dict[str, Any]]):
+    supporting_info_mode = False
+    for index, section in enumerate(sections):
+        heading_norm = str(section.get("heading_norm") or "")
+        if SUPPORTING_INFO_START_RE.search(heading_norm):
+            supporting_info_mode = True
+        if OUTCOME_HEADING_RE.fullmatch(heading_norm):
+            previous_type = _previous_content_section_type(sections, index)
+            if previous_type in {"RESULTS", "DISCUSSION", "CONCLUSION"}:
+                section["section_type"] = "RESULTS"
+                section["priority"] = 1
+                section["skip_reason"] = None
+            else:
+                section["section_type"] = "METHODS"
+                section["priority"] = 0
+                section["skip_reason"] = "method outcome heading"
+            continue
+        if (
+            supporting_info_mode
+            and section.get("section_type") == "OTHER"
+            and "effects of interventions" not in heading_norm
+        ):
+            section["section_type"] = "METADATA"
+            section["priority"] = 0
+            section["skip_reason"] = "supporting-info appendix section"
+
+
 def extract_sections(
     clean_text: str, paper_id: str, run_id: str, generated_at: str
 ) -> dict[str, Any]:
@@ -311,7 +409,7 @@ def extract_sections(
     def flush(end_line: int):
         if current is None:
             return
-        text = "\n".join(current["text_lines"]).strip()
+        text = _clean_section_text("\n".join(current["text_lines"]).strip())
         section_type, priority, skip_reason = _classify_section(
             current["heading"], start_line=current["start_line"]
         )
@@ -360,6 +458,7 @@ def extract_sections(
         flush(len(lines))
 
     _relabel_title_like_sections(sections)
+    _contextualize_sections(sections)
 
     section_types = sorted({item["section_type"] for item in sections})
     return {

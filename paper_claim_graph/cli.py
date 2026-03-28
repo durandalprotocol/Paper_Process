@@ -234,6 +234,41 @@ def _render_markdown_table(headers: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
+LOW_SIGNAL_PREPARED_OTHER_TOKENS = (
+    "intervention review",
+    "a b s t r a c t",
+    "r e s u l t s",
+    "measures of treatment",
+    "development of sms",
+)
+
+
+def _should_skip_prepared_section(
+    section: dict[str, Any],
+    *,
+    section_id: str,
+    tables_by_section: dict[str, list[dict[str, Any]]],
+    figures_by_section: dict[str, list[dict[str, Any]]],
+) -> bool:
+    excluded_types = {"TITLE", "METHODS", "REFERENCES", "METADATA"}
+    if (
+        section.get("section_type") in excluded_types
+        or int(section.get("priority", 0) or 0) <= 0
+    ):
+        return True
+    section_text = str(section.get("text") or "").strip()
+    if (
+        not section_text
+        and not tables_by_section.get(section_id)
+        and not figures_by_section.get(section_id)
+    ):
+        return True
+    heading_norm = str(section.get("heading_norm") or "").lower()
+    return section.get("section_type") == "OTHER" and any(
+        token in heading_norm for token in LOW_SIGNAL_PREPARED_OTHER_TOKENS
+    )
+
+
 def _build_prepared_markdown(
     text_payload: dict[str, Any], visuals_payload: dict[str, Any]
 ) -> str:
@@ -257,14 +292,15 @@ def _build_prepared_markdown(
         "</meta>",
         "",
     ]
-    excluded_types = {"TITLE", "METHODS", "REFERENCES", "METADATA"}
     for section in text_payload.get("sections", []):
-        if (
-            section.get("section_type") in excluded_types
-            or int(section.get("priority", 0) or 0) <= 0
+        section_id = str(section.get("section_id") or "")
+        if _should_skip_prepared_section(
+            section,
+            section_id=section_id,
+            tables_by_section=tables_by_section,
+            figures_by_section=figures_by_section,
         ):
             continue
-        section_id = str(section.get("section_id") or "")
         blocks.append(
             f'<section id="{section_id}" type="{section.get("section_type", "OTHER")}">'
         )

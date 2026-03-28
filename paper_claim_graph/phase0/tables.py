@@ -25,6 +25,40 @@ def _resolve_section(
     return None
 
 
+def _looks_like_table_markup(text: str) -> bool:
+    lower = text.lower()
+    return any(
+        token in lower for token in ["<table", "<tr", "<td", "</table", "</tr", "</td"]
+    )
+
+
+def _resolve_caption(
+    *, start_line: int, lines: list[str], section: dict[str, Any] | None
+) -> str:
+    candidates: list[str] = []
+    for probe in range(start_line - 2, -1, -1):
+        candidate = lines[probe].strip()
+        if not candidate:
+            if candidates:
+                break
+            continue
+        if candidate.startswith("#"):
+            break
+        if _looks_like_table_markup(candidate):
+            continue
+        normalized = candidate[:240]
+        candidates.append(normalized)
+        if normalized.lower().startswith(("table ", "summary of findings")):
+            return normalized
+        if len(candidates) >= 2:
+            break
+    if candidates:
+        return candidates[0]
+    if section and section.get("heading"):
+        return str(section["heading"])[:240]
+    return ""
+
+
 def _build_text_summary(caption: str, headers: list[str], rows: list[list[str]]) -> str:
     preview_rows = [row for row in rows[:3] if any(cell for cell in row)]
     parts = []
@@ -55,12 +89,6 @@ def extract_tables(
     for idx, match in enumerate(TABLE_RE.finditer(clean_text), start=1):
         start_line = clean_text[: match.start()].count("\n") + 1
         end_line = clean_text[: match.end()].count("\n") + 1
-        caption = ""
-        for probe in range(start_line - 2, -1, -1):
-            candidate = lines[probe].strip()
-            if candidate and not candidate.startswith("#"):
-                caption = candidate[:240]
-                break
         html_blob = match.group(0)
         raw_rows = [
             [_normalize_cell(cell) for cell in CELL_RE.findall(row)]
@@ -70,6 +98,7 @@ def extract_tables(
         headers = raw_rows[0] if raw_rows else []
         rows = raw_rows[1:] if len(raw_rows) > 1 else []
         section = _resolve_section(start_line, sections)
+        caption = _resolve_caption(start_line=start_line, lines=lines, section=section)
         items.append(
             {
                 "table_id": f"{paper_id}:table:{idx:03d}",
