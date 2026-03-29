@@ -298,25 +298,46 @@ def _heuristic_relation(
     shared_drugs = sorted(
         set(left["normalized_drugs"]) & set(right["normalized_drugs"])
     )
+    shared_tokens = sorted(left["token_set"] & right["token_set"])
+    token_overlap = _jaccard(left["token_set"], right["token_set"])
+    sequence_score = SequenceMatcher(
+        None, left["normalized_text"], right["normalized_text"]
+    ).ratio()
     same_theme = left["theme_bucket"] == right["theme_bucket"]
     left_type = left_claim.get("claim_type")
     right_type = right_claim.get("claim_type")
+    semantic_anchor = (
+        bool(shared_drugs) or token_overlap >= 0.12 or sequence_score >= 0.35
+    )
+    strong_semantic_alignment = (
+        bool(shared_drugs)
+        or token_overlap >= 0.22
+        or sequence_score >= 0.55
+        or similarity >= 0.9
+    )
     if similarity >= 0.9 and left_direction == right_direction:
         relation = "AGREE"
     elif shared_drugs and left_direction != right_direction and same_theme:
         relation = "CONTRADICT"
-    elif left_type == "ranking" or right_type == "ranking":
+    elif (left_type == "ranking" or right_type == "ranking") and semantic_anchor:
         relation = "REFINE"
-    elif left_type != right_type and same_theme:
+    elif left_type != right_type and same_theme and semantic_anchor:
         relation = "REFINE"
-    elif same_theme and left_direction == right_direction:
+    elif same_theme and left_direction == right_direction and strong_semantic_alignment:
         relation = "AGREE"
     else:
         relation = "INDEPENDENT"
-    explanation = (
-        f"Shared theme '{left['theme_bucket']}' with drugs {shared_drugs or left['normalized_drugs'] or right['normalized_drugs']} "
-        f"and directions {left_direction}/{right_direction}."
-    )
+    if relation == "INDEPENDENT" and same_theme and not semantic_anchor:
+        explanation = (
+            f"Theme bucket '{left['theme_bucket']}' matched heuristically, but the claims share no drugs or salient tokens "
+            f"(token_overlap={token_overlap:.3f}, sequence={sequence_score:.3f}) and discuss different outcomes."
+        )
+    else:
+        explanation = (
+            f"Shared theme '{left['theme_bucket']}' with drugs {shared_drugs or left['normalized_drugs'] or right['normalized_drugs']} "
+            f"and shared tokens {shared_tokens[:6]} at token_overlap={token_overlap:.3f}, sequence={sequence_score:.3f}, "
+            f"directions {left_direction}/{right_direction}."
+        )
     confidence = round(
         max(
             0.55,
