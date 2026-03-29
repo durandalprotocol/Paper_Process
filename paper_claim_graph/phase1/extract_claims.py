@@ -87,6 +87,7 @@ REJECT_HEADING_PATTERNS = [
         r"^selection of studies$",
         r"^summary of findings(?: and assessment of the certainty of the evidence)?",
         r"^study flow diagram$",
+        r"^baseline characteristics(?: and comparability)?$",
     ]
 ]
 REJECT_PATTERNS = [
@@ -229,7 +230,7 @@ DRUG_PATTERNS = {
     "dulaglutide": re.compile(r"\bdulaglutide\b", re.IGNORECASE),
     "placebo": re.compile(r"\bplacebo\b", re.IGNORECASE),
     "pioglitazone": re.compile(r"\bpioglitazone\b", re.IGNORECASE),
-    "dapagliflozin": re.compile(r"\bdapagliflo(?:z|l)in\b", re.IGNORECASE),
+    "dapagliflozin": re.compile(r"\bdapaglifl?ozin\b", re.IGNORECASE),
     "empagliflozin": re.compile(r"\bempagliflozin\b", re.IGNORECASE),
     "sitagliptin": re.compile(r"\bsitagliptin\b", re.IGNORECASE),
 }
@@ -478,7 +479,7 @@ def _split_sentences(text: str) -> list[str]:
     normalized = re.sub(r"\s+(?=!?\[\]\(images/)", "\n", normalized)
     sentences = [
         re.sub(r"\s+", " ", item).strip()
-        for item in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9#])|\n+", normalized)
+        for item in re.split(r"(?<=[.!?])\s+(?=[A-Z#])|\n+", normalized)
     ]
     return [sentence for sentence in sentences if sentence]
 
@@ -653,6 +654,22 @@ FORMULA_DEFINITION_RE = re.compile(
     r"\b(?:was calculated using|we calculated eGDR using|cut-off value|lower eGDR indicates|hyperinsulinemic- euglycemic clamp|derived from hyperinsulinemic|\be\s*g\s*d\s*r\s*=)\b",
     re.IGNORECASE,
 )
+MEASUREMENT_INSTRUMENT_RE = re.compile(
+    r"\b(?:MMAS-?8|Morisky Medication Adherence Scale|questionnaire includes \d+ items|items? 1[-–]\d+ are dichotomous|5-point Likert scale|scores? (?:below|of) \d+ (?:indicating|or above indicating)|administered by cardiovascular physicians)\b",
+    re.IGNORECASE,
+)
+PARTICIPANT_FLOW_RE = re.compile(
+    r"\b(?:participants? were excluded from analysis|were lost to follow-up|completed cases|initially randomized|yielding \d+ completed cases)\b",
+    re.IGNORECASE,
+)
+BASELINE_BALANCE_RE = re.compile(
+    r"\b(?:baseline characteristics?|good baseline balance|no statistically significant differences? in baseline characteristics|comparability analysis demonstrated no statistically significant differences?)\b",
+    re.IGNORECASE,
+)
+FUTURE_STUDY_BOILERPLATE_RE = re.compile(
+    r"\b(?:future studies? with extended follow-up durations?|more diverse populations are necessary|establish broader applicability|requires careful consideration)\b",
+    re.IGNORECASE,
+)
 LEADING_NUMERIC_FRAGMENT_RE = re.compile(
     r"^[\d\[\]()%;.,\s]+(?:v\.|vs\.?|hazard ratio|\bHR\b|95%\s*(?:CI|confidence interval))",
     re.IGNORECASE,
@@ -702,6 +719,8 @@ def _is_table_or_caption_noise(text: str) -> bool:
                 "kaplan-meier estimates",
                 "transient ischemic attack. *event rates",
                 "global utilization of streptokinase and tissue plasminogen activator",
+                "represents fisher’s exact probability method",
+                "represents fisher's exact probability method",
             ]
         )
         or "[](images/" in lower
@@ -714,6 +733,42 @@ def _is_methods_or_formula_boilerplate(text: str) -> bool:
         METHODS_ANALYSIS_RE.search(normalized)
         or FORMULA_DEFINITION_RE.search(normalized)
     )
+
+
+def _is_measurement_or_scaffold_boilerplate(text: str) -> bool:
+    normalized = re.sub(r"\s+", " ", text).strip()
+    lower = normalized.lower()
+    if MEASUREMENT_INSTRUMENT_RE.search(normalized) and any(
+        token in lower
+        for token in [
+            "medication adherence was evaluated",
+            "mmas-8 includes",
+            "morisky medication adherence scale",
+            "questionnaire includes",
+            "likert scale",
+            "scores below 6",
+        ]
+    ):
+        return True
+    if PARTICIPANT_FLOW_RE.search(normalized):
+        return True
+    if BASELINE_BALANCE_RE.search(normalized):
+        return True
+    if FUTURE_STUDY_BOILERPLATE_RE.search(normalized):
+        return True
+    if "primary outcomes included" in lower:
+        return True
+    if re.match(r"^\(\d+\)", normalized) and any(
+        token in lower
+        for token in [
+            "guideline-directed medical therapy",
+            "device therapy",
+            "once daily",
+            "heart failure guidelines",
+        ]
+    ):
+        return True
+    return False
 
 
 def _is_malformed_spillover_sentence(text: str) -> bool:
@@ -952,6 +1007,8 @@ def _reject_reason(text: str, section: dict[str, Any], paper_title: str) -> str 
     if TRIAL_FRAGMENT_RE.search(normalized):
         return "background_low_salience"
     if _is_methods_or_formula_boilerplate(normalized):
+        return "background_low_salience"
+    if _is_measurement_or_scaffold_boilerplate(normalized):
         return "background_low_salience"
     if _is_malformed_spillover_sentence(normalized):
         return "background_low_salience"

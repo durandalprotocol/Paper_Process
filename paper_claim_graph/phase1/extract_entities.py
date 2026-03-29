@@ -27,6 +27,7 @@ GENERIC_REJECTS = {
 }
 ENTITY_TYPE_MAP = {
     "text messaging": "Intervention",
+    "external genital cleaning": "Intervention",
     "GLP-1 receptor agonists": "Drug_class",
     "SGLT2 inhibitors": "Drug_class",
     "ticagrelor-ASA": "Drug",
@@ -55,8 +56,12 @@ ENTITY_TYPE_MAP = {
     "LVMi": "Outcome",
     "6MWT": "Outcome",
     "KCCQ-12": "Outcome",
+    "MMAS-8": "Metric",
     "cardiac MRI": "Concept",
     "medication adherence": "Outcome",
+    "medication beliefs": "Outcome",
+    "medication concerns": "Outcome",
+    "genital fungal infections": "Outcome",
     "fatal cardiovascular events": "Outcome",
     "non-fatal cardiovascular events": "Outcome",
     "combined cardiovascular events": "Outcome",
@@ -96,6 +101,10 @@ ENTITY_PATTERNS = {
     "text messaging": re.compile(
         r"\b(?:mobile phone )?text messaging\b", re.IGNORECASE
     ),
+    "external genital cleaning": re.compile(
+        r"\b(?:post-urination )?external genital (?:cleaning|cleansing)\b",
+        re.IGNORECASE,
+    ),
     "ticagrelor-ASA": re.compile(
         r"\bticagrelor(?:-|\s)*(?:acetylsalicylic acid|ASA|aspirin)\b",
         re.IGNORECASE,
@@ -107,8 +116,22 @@ ENTITY_PATTERNS = {
     "ticagrelor": re.compile(r"\bticagrelor\b", re.IGNORECASE),
     "clopidogrel": re.compile(r"\bclopidogrel\b", re.IGNORECASE),
     "medication adherence": re.compile(r"\bmedication adherence\b", re.IGNORECASE),
+    "MMAS-8": re.compile(
+        r"\b(?:MMAS-?8|Morisky Medication Adherence Scale)\b", re.IGNORECASE
+    ),
+    "medication beliefs": re.compile(
+        r"\bmedication beliefs?\b|\bmedication belief-specif\w*\b",
+        re.IGNORECASE,
+    ),
+    "medication concerns": re.compile(
+        r"\bmedication concerns?\b|\bmedication (?:beliefs )?concern(?:edness)?\b|\bside efect apprehension\b|\bside effect apprehension\b",
+        re.IGNORECASE,
+    ),
+    "genital fungal infections": re.compile(
+        r"\bgenital (?:fungal|mycotic) infections?\b", re.IGNORECASE
+    ),
     "SGLT2 inhibitors": re.compile(r"\bSGLT2(?:-|\s)?inhibitors?\b", re.IGNORECASE),
-    "dapagliflozin": re.compile(r"\bdapagliflo(?:z|l)in\b", re.IGNORECASE),
+    "dapagliflozin": re.compile(r"\bdapaglifl?ozin\b", re.IGNORECASE),
     "canagliflozin": re.compile(r"\bcanagliflozin\b", re.IGNORECASE),
     "LV-GLS": re.compile(
         r"\bLV-GLS\b|\bleft ventricular global longitudinal strain\b",
@@ -187,6 +210,17 @@ ENTITY_PATTERNS = {
     "RCT": re.compile(r"\bRCTs?\b|\brandomi[sz]ed controlled trial\b", re.IGNORECASE),
 }
 
+SECTION_ENTITY_PATTERNS = {
+    canonical: ENTITY_PATTERNS[canonical]
+    for canonical in [
+        "external genital cleaning",
+        "MMAS-8",
+        "medication beliefs",
+        "medication concerns",
+        "genital fungal infections",
+    ]
+}
+
 
 def _normalize_entity(name: str) -> str:
     lowered = re.sub(r"\s+", " ", name.strip().lower())
@@ -213,6 +247,41 @@ def _normalize_entity(name: str) -> str:
             return drug
     if lowered == "dapaglifozin":
         return "dapagliflozin"
+    if lowered in {
+        "mmas-8",
+        "8-item morisky medication adherence scale",
+        "morisky medication adherence scale",
+    }:
+        return "MMAS-8"
+    if lowered in {
+        "medication belief",
+        "medication beliefs",
+        "medication belief-specific scale",
+    }:
+        return "medication beliefs"
+    if lowered in {
+        "medication concern",
+        "medication concerns",
+        "medication beliefs concernedness dimension score",
+        "medication taking beliefs concernedness dimension score",
+        "side effect apprehension",
+        "side efect apprehension",
+    }:
+        return "medication concerns"
+    if lowered in {
+        "external genital cleaning",
+        "external genital cleansing",
+        "post-urination external genital cleaning",
+        "post-urination external genital cleansing",
+    }:
+        return "external genital cleaning"
+    if lowered in {
+        "genital fungal infection",
+        "genital fungal infections",
+        "genital mycotic infection",
+        "genital mycotic infections",
+    }:
+        return "genital fungal infections"
     if lowered in {"estimated glucose disposal rate", "egdr"}:
         return "eGDR"
     if lowered in {"transient ischemic attack", "tia"}:
@@ -321,6 +390,65 @@ def _collect_claim_entities(claim: dict[str, Any]) -> list[str]:
     return entities
 
 
+def _fallback_linked_claim_ids(
+    canonical: str, claims: list[dict[str, Any]]
+) -> list[str]:
+    lowered = canonical.lower()
+    keyword_map = {
+        "mmas-8": ["adherence", "mmas", "morisky"],
+        "medication beliefs": ["belief", "necessity", "adherence"],
+        "medication concerns": ["concern", "apprehension", "adherence"],
+        "external genital cleaning": ["external genital", "cleaning", "cleansing"],
+        "genital fungal infections": ["genital", "fungal", "mycotic", "infection"],
+    }
+    keywords = keyword_map.get(lowered, [lowered])
+    linked_ids: list[str] = []
+    for claim in claims:
+        haystack = " ".join(
+            [
+                str(claim.get("claim_text") or ""),
+                str(claim.get("exact_quote") or ""),
+            ]
+        ).lower()
+        if any(keyword in haystack for keyword in keywords):
+            linked_ids.append(str(claim.get("claim_id") or ""))
+    return [claim_id for claim_id in linked_ids if claim_id]
+
+
+def _collect_section_entities(
+    claims: list[dict[str, Any]], sections: dict[str, Any]
+) -> list[tuple[str, list[str]]]:
+    section_claim_ids: defaultdict[str, list[str]] = defaultdict(list)
+    for claim in claims:
+        section_claim_ids[str(claim.get("section_id") or "")].append(
+            str(claim.get("claim_id") or "")
+        )
+
+    derived: list[tuple[str, list[str]]] = []
+    for section in sections["items"]:
+        section_text = " ".join(
+            [
+                str(section.get("heading") or ""),
+                str(section.get("text") or ""),
+            ]
+        )
+        for canonical, pattern in SECTION_ENTITY_PATTERNS.items():
+            if not pattern.search(section_text):
+                continue
+            linked_ids = [
+                claim_id
+                for claim_id in section_claim_ids.get(
+                    str(section.get("section_id") or ""), []
+                )
+                if claim_id
+            ]
+            if not linked_ids:
+                linked_ids = _fallback_linked_claim_ids(canonical, claims)
+            if linked_ids:
+                derived.append((canonical, linked_ids))
+    return derived
+
+
 def extract_entities(
     claims: dict[str, Any],
     sections: dict[str, Any],
@@ -339,6 +467,13 @@ def extract_entities(
                 continue
             linked_claims[canonical].append(claim["claim_id"])
             surface_forms[canonical].add(surface)
+
+    for canonical, claim_ids in _collect_section_entities(claims["items"], sections):
+        normalized = _normalize_entity(canonical)
+        if _reject_entity(normalized, headings, title):
+            continue
+        linked_claims[normalized].extend(claim_ids)
+        surface_forms[normalized].add(canonical)
 
     ordered_entities = sorted(
         surface_forms,
