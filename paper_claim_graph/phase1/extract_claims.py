@@ -157,6 +157,10 @@ BACKGROUND_PATTERNS = [
         r"\bclinical relevance\b",
         r"\bnovelty\b",
         r"\bunique opportunity\b",
+        r"\bclinical data have shown\b",
+        r"\bone clinical study showed\b",
+        r"\banother study showed\b",
+        r"\bdata from the .* consortium showed\b",
     ]
 ]
 PRIORITY_SKIP_HEADING_PATTERNS = [
@@ -193,6 +197,8 @@ PROTOCOL_SENTENCE_PATTERNS = [
         r"\bwill (?:generate|assess|evaluate|determine|investigate|provide|establish|undergo)\b",
         r"\bare evaluating\b",
         r"\baim(?:s)? to\b",
+        r"\baimed to\b",
+        r"\bsought to investigate\b",
         r"\bare randomized to receive\b",
         r"\bparticipants? are recruited\b",
         r"\bthis is a unique opportunity\b",
@@ -201,6 +207,16 @@ PROTOCOL_SENTENCE_PATTERNS = [
     ]
 ]
 DRUG_PATTERNS = {
+    "ticagrelor-ASA": re.compile(
+        r"\bticagrelor(?:-|\s)*(?:acetylsalicylic acid|ASA|aspirin)\b",
+        re.IGNORECASE,
+    ),
+    "clopidogrel-ASA": re.compile(
+        r"\bclopidogrel(?:-|\s)*(?:acetylsalicylic acid|ASA|aspirin)\b",
+        re.IGNORECASE,
+    ),
+    "ticagrelor": re.compile(r"\bticagrelor\b", re.IGNORECASE),
+    "clopidogrel": re.compile(r"\bclopidogrel\b", re.IGNORECASE),
     "GLP-1 receptor agonists": re.compile(
         r"\bGLP-1(?: receptor agonists?| RAs?)?\b", re.IGNORECASE
     ),
@@ -212,6 +228,7 @@ DRUG_PATTERNS = {
     "mazdutide": re.compile(r"\bmazdutide\b", re.IGNORECASE),
     "dulaglutide": re.compile(r"\bdulaglutide\b", re.IGNORECASE),
     "placebo": re.compile(r"\bplacebo\b", re.IGNORECASE),
+    "pioglitazone": re.compile(r"\bpioglitazone\b", re.IGNORECASE),
     "dapagliflozin": re.compile(r"\bdapagliflo(?:z|l)in\b", re.IGNORECASE),
     "empagliflozin": re.compile(r"\bempagliflozin\b", re.IGNORECASE),
     "sitagliptin": re.compile(r"\bsitagliptin\b", re.IGNORECASE),
@@ -267,6 +284,18 @@ POSTHOC_CLAIM_PATTERNS = {
     ),
     "peritoneal_ultrafiltration": re.compile(
         r"Preclinical studies suggest that SGLT2-inhibitors may preserve the peritoneal membrane and enhance ultrafiltration, thereby potentially extending PD technique survival, although these observations are inconsistent and require clinical validation",
+        re.IGNORECASE,
+    ),
+    "chance2_low_insulin_result": re.compile(
+        r"Compared with clopidogrel(?:-|\s)*ASA, ticagrelor(?:-|\s)*ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group .*?HR 0\.52,95%CI 0\.34 to 0\.79.*?high-insulin resistance group .*?HR 0\.96,95%CI 0\.74 to 1\.24.*?p\s*=?\s*0\.01\s*for interaction",
+        re.IGNORECASE,
+    ),
+    "chance2_continuous_interaction": re.compile(
+        r"The benefit of ticagrelor(?:-|\s)*ASA versus clopidogrel(?:-|\s)*ASA for recurrent stroke increased continuously as insulin resistance decreased \( p f o r interaction = 0\.03 \)",
+        re.IGNORECASE,
+    ),
+    "chance2_conclusion_no_bleeding": re.compile(
+        r"In this post hoc analysis of data from the CHANCE-2 trial .*?low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor(?:-|\s)*ASA compared with clopidogrel(?:-|\s)*ASA therapy\.",
         re.IGNORECASE,
     ),
 }
@@ -442,9 +471,14 @@ def _collect_priority_chunks(
 
 
 def _split_sentences(text: str) -> list[str]:
+    normalized = text.replace("\r", "\n")
+    normalized = re.sub(r"\s+(?=#\s*[A-Z])", "\n", normalized)
+    normalized = re.sub(r"\s+(?=(?:Table|Figure)\s+\d+[:.])", "\n", normalized)
+    normalized = re.sub(r"\s+(?=Note:)", "\n", normalized)
+    normalized = re.sub(r"\s+(?=!?\[\]\(images/)", "\n", normalized)
     sentences = [
         re.sub(r"\s+", " ", item).strip()
-        for item in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text)
+        for item in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9#])|\n+", normalized)
     ]
     return [sentence for sentence in sentences if sentence]
 
@@ -606,6 +640,24 @@ TRIAL_FRAGMENT_RE = re.compile(
     r"^[A-Z][A-Za-z0-9-]+\s*\[\d+\],\s*and\s*[A-Z][A-Za-z0-9\-\s]+\[\d+\]\)?\s+found no significant effect\.?$",
     re.IGNORECASE,
 )
+TABLE_FIGURE_LEAD_RE = re.compile(r"^(?:table|figure)\s+\d+[:.]?", re.IGNORECASE)
+TABLE_FIGURE_SPILLOVER_RE = re.compile(
+    r"(?:table|figure)\s+\d+[:.].*?(?:note:|no\. at risk|kaplan-meier estimates|see related content|criteria\.)",
+    re.IGNORECASE,
+)
+METHODS_ANALYSIS_RE = re.compile(
+    r"\b(?:schoenfeld residuals|kaplan-meier survival plots?|cox proportional hazards? regression model|wilcoxon test|rubin.?s rule|multiple imputation|competing risk model|study centre set as a random effect|all tests were 2-sided|statistical software|clinical event adjudication committee|reported hazard ratios?)\b",
+    re.IGNORECASE,
+)
+FORMULA_DEFINITION_RE = re.compile(
+    r"\b(?:was calculated using|we calculated eGDR using|cut-off value|lower eGDR indicates|hyperinsulinemic- euglycemic clamp|derived from hyperinsulinemic|\be\s*g\s*d\s*r\s*=)\b",
+    re.IGNORECASE,
+)
+LEADING_NUMERIC_FRAGMENT_RE = re.compile(
+    r"^[\d\[\]()%;.,\s]+(?:v\.|vs\.?|hazard ratio|\bHR\b|95%\s*(?:CI|confidence interval))",
+    re.IGNORECASE,
+)
+LEADING_CITATION_SPILLOVER_RE = re.compile(r"^\d+\s+Data from\b", re.IGNORECASE)
 
 
 def _is_objective_or_threshold_boilerplate(
@@ -632,6 +684,65 @@ def _is_objective_or_threshold_boilerplate(
             ]
         )
     )
+
+
+def _is_table_or_caption_noise(text: str) -> bool:
+    normalized = re.sub(r"\s+", " ", text).strip()
+    lower = normalized.lower()
+    if TABLE_FIGURE_LEAD_RE.search(normalized):
+        return True
+    if TABLE_FIGURE_SPILLOVER_RE.search(normalized):
+        return True
+    return (
+        any(
+            token in lower
+            for token in [
+                "no. at risk",
+                "see related content",
+                "kaplan-meier estimates",
+                "transient ischemic attack. *event rates",
+                "global utilization of streptokinase and tissue plasminogen activator",
+            ]
+        )
+        or "[](images/" in lower
+    )
+
+
+def _is_methods_or_formula_boilerplate(text: str) -> bool:
+    normalized = re.sub(r"\s+", " ", text).strip()
+    return bool(
+        METHODS_ANALYSIS_RE.search(normalized)
+        or FORMULA_DEFINITION_RE.search(normalized)
+    )
+
+
+def _is_malformed_spillover_sentence(text: str) -> bool:
+    normalized = re.sub(r"\s+", " ", text).strip()
+    lower = normalized.lower()
+    if LEADING_NUMERIC_FRAGMENT_RE.search(normalized):
+        return True
+    if LEADING_CITATION_SPILLOVER_RE.search(normalized):
+        return True
+    if normalized.endswith("v."):
+        return True
+    if normalized.count("(") > normalized.count(")"):
+        return True
+    if "# " in normalized and any(
+        token in lower for token in ["interpretation", "efficacy", "limitations"]
+    ):
+        return True
+    if any(token in lower for token in ["available at www.", "lookup/doi/"]):
+        return True
+    if re.search(r"\btable\s+\d+[:.]", normalized, re.IGNORECASE) and any(
+        token in lower
+        for token in [
+            "decrease in the hr of 90-day",
+            "baseline characteristics according to insulin resistance status",
+            "event rates for ordinal stroke",
+        ]
+    ):
+        return True
+    return False
 
 
 def _infer_claim_type(text: str) -> str:
@@ -823,9 +934,26 @@ def _reject_reason(text: str, section: dict[str, Any], paper_title: str) -> str 
         return "section_heading"
     if paper_title and lower == paper_title.lower():
         return "paper_title"
+    if _is_table_or_caption_noise(normalized):
+        return "background_low_salience"
+    if any(
+        token in lower
+        for token in [
+            "baseline characteristics were not significantly different",
+            "may be used to guide individualized antiplatelet therapy",
+            "further research is needed to confirm this hypothesis",
+            "median age for the included patients",
+            "were female",
+        ]
+    ):
+        return "background_low_salience"
     if any(pattern.search(normalized) for pattern in REJECT_PATTERNS):
         return "negative_filter"
     if TRIAL_FRAGMENT_RE.search(normalized):
+        return "background_low_salience"
+    if _is_methods_or_formula_boilerplate(normalized):
+        return "background_low_salience"
+    if _is_malformed_spillover_sentence(normalized):
         return "background_low_salience"
     if _is_objective_or_threshold_boilerplate(normalized, section, paper_title):
         return "background_low_salience"
@@ -1037,7 +1165,11 @@ def _summary_findings_claims(
 
 
 def _posthoc_targeted_claims(
-    chunks: dict[str, Any], sections: dict[str, Any], *, provider_tier: str
+    chunks: dict[str, Any],
+    sections: dict[str, Any],
+    *,
+    provider_tier: str,
+    degraded: bool,
 ) -> list[dict[str, Any]]:
     section_lookup = {item["section_id"]: item for item in sections["items"]}
     items: list[dict[str, Any]] = []
@@ -1073,7 +1205,7 @@ def _posthoc_targeted_claims(
                 sig_flag=sig_flag,
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.92,
             )
             if item:
@@ -1099,7 +1231,7 @@ def _posthoc_targeted_claims(
                 sig_flag=sig_flag,
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.92,
             )
             if item:
@@ -1123,7 +1255,7 @@ def _posthoc_targeted_claims(
                 sig_flag="no_stats",
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.9,
             )
             if item:
@@ -1147,7 +1279,7 @@ def _posthoc_targeted_claims(
                 sig_flag="no_stats",
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.9,
             )
             if item:
@@ -1173,7 +1305,7 @@ def _posthoc_targeted_claims(
                 sig_flag="no_stats",
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.9,
             )
             if item:
@@ -1199,7 +1331,7 @@ def _posthoc_targeted_claims(
                 sig_flag="no_stats",
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.89,
             )
             if item:
@@ -1226,7 +1358,7 @@ def _posthoc_targeted_claims(
                 sig_flag="no_stats",
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.9,
             )
             if item:
@@ -1253,7 +1385,7 @@ def _posthoc_targeted_claims(
                 sig_flag="no_stats",
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.91,
             )
             if item:
@@ -1280,8 +1412,65 @@ def _posthoc_targeted_claims(
                 sig_flag="no_stats",
                 extraction_method="posthoc-heuristic",
                 provider_tier=provider_tier,
-                degraded=False,
+                degraded=degraded,
                 score=0.88,
+            )
+            if item:
+                items.append(item)
+        chance2_low_insulin_match = POSTHOC_CLAIM_PATTERNS[
+            "chance2_low_insulin_result"
+        ].search(chunk_text)
+        if chance2_low_insulin_match:
+            quote = chance2_low_insulin_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Compared with clopidogrel-ASA, ticagrelor-ASA reduced recurrent "
+                    "stroke risk in patients with low insulin resistance, but not in "
+                    "those with high insulin resistance."
+                ),
+                claim_type="comparison",
+                direction="positive",
+                drugs=_extract_drugs(quote),
+                stats=[
+                    "low insulin resistance: HR 0.52, 95% CI 0.34 to 0.79",
+                    "high insulin resistance: HR 0.96, 95% CI 0.74 to 1.24",
+                    "p for interaction = 0.01",
+                ],
+                strength="strong",
+                sig_flag="significant",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.95,
+            )
+            if item:
+                items.append(item)
+        chance2_continuous_interaction_match = POSTHOC_CLAIM_PATTERNS[
+            "chance2_continuous_interaction"
+        ].search(chunk_text)
+        if chance2_continuous_interaction_match:
+            quote = chance2_continuous_interaction_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "The benefit of ticagrelor-ASA versus clopidogrel-ASA for "
+                    "recurrent stroke increased as insulin resistance decreased."
+                ),
+                claim_type="observation",
+                direction="positive",
+                drugs=_extract_drugs(quote),
+                stats=["p for interaction = 0.03"],
+                strength="moderate",
+                sig_flag="significant",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.92,
             )
             if item:
                 items.append(item)
@@ -1920,7 +2109,14 @@ def extract_claims(
             route_result["skipped_chunk_ids"].append(chunk_result["chunk_id"])
         raw_items.extend(chunk_result["items"])
 
-    raw_items.extend(_posthoc_targeted_claims(chunks, sections, provider_tier="L2"))
+    raw_items.extend(
+        _posthoc_targeted_claims(
+            chunks,
+            sections,
+            provider_tier="L2",
+            degraded=not live_success,
+        )
+    )
 
     unique_rejections: dict[tuple[str, str], dict[str, str]] = {}
     for item in rejected_claims:

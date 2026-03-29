@@ -29,6 +29,10 @@ ENTITY_TYPE_MAP = {
     "text messaging": "Intervention",
     "GLP-1 receptor agonists": "Drug_class",
     "SGLT2 inhibitors": "Drug_class",
+    "ticagrelor-ASA": "Drug",
+    "clopidogrel-ASA": "Drug",
+    "ticagrelor": "Drug",
+    "clopidogrel": "Drug",
     "tirzepatide": "Drug",
     "semaglutide": "Drug",
     "liraglutide": "Drug",
@@ -61,11 +65,17 @@ ENTITY_TYPE_MAP = {
     "systolic blood pressure": "Outcome",
     "diastolic blood pressure": "Outcome",
     "heart rate": "Outcome",
+    "eGDR": "Metric",
+    "recurrent stroke": "Outcome",
+    "bleeding events": "Outcome",
     "usual care": "Comparator",
     "cardiovascular disease": "Population",
     "coronary heart disease": "Population",
     "myocardial infarction": "Population",
     "stroke": "Population",
+    "TIA": "Population",
+    "insulin resistance": "Population",
+    "CYP2C19 loss-of-function": "Concept",
     "angina": "Population",
     "acute coronary syndrome": "Population",
     "heart failure": "Population",
@@ -86,6 +96,16 @@ ENTITY_PATTERNS = {
     "text messaging": re.compile(
         r"\b(?:mobile phone )?text messaging\b", re.IGNORECASE
     ),
+    "ticagrelor-ASA": re.compile(
+        r"\bticagrelor(?:-|\s)*(?:acetylsalicylic acid|ASA|aspirin)\b",
+        re.IGNORECASE,
+    ),
+    "clopidogrel-ASA": re.compile(
+        r"\bclopidogrel(?:-|\s)*(?:acetylsalicylic acid|ASA|aspirin)\b",
+        re.IGNORECASE,
+    ),
+    "ticagrelor": re.compile(r"\bticagrelor\b", re.IGNORECASE),
+    "clopidogrel": re.compile(r"\bclopidogrel\b", re.IGNORECASE),
     "medication adherence": re.compile(r"\bmedication adherence\b", re.IGNORECASE),
     "SGLT2 inhibitors": re.compile(r"\bSGLT2(?:-|\s)?inhibitors?\b", re.IGNORECASE),
     "dapagliflozin": re.compile(r"\bdapagliflo(?:z|l)in\b", re.IGNORECASE),
@@ -125,6 +145,12 @@ ENTITY_PATTERNS = {
     ),
     "blood pressure": re.compile(r"\bblood pressure\b", re.IGNORECASE),
     "heart rate": re.compile(r"\bheart rate\b", re.IGNORECASE),
+    "eGDR": re.compile(r"\beGDR\b|\bestimated glucose disposal rate\b", re.IGNORECASE),
+    "recurrent stroke": re.compile(r"\brecurrent stroke\b", re.IGNORECASE),
+    "bleeding events": re.compile(
+        r"\b(?:bleeding events?|severe or moderate bleeding|mild bleeding)\b",
+        re.IGNORECASE,
+    ),
     "usual care": re.compile(r"\busual care\b", re.IGNORECASE),
     "cardiovascular disease": re.compile(
         r"\b(?:cardiovascular disease|CVDs?|heart disease)\b", re.IGNORECASE
@@ -132,6 +158,12 @@ ENTITY_PATTERNS = {
     "coronary heart disease": re.compile(r"\bcoronary heart disease\b", re.IGNORECASE),
     "myocardial infarction": re.compile(r"\bmyocardial infarction\b", re.IGNORECASE),
     "stroke": re.compile(r"\bstroke\b", re.IGNORECASE),
+    "TIA": re.compile(r"\bTIA\b|\btransient ischemic attack\b", re.IGNORECASE),
+    "insulin resistance": re.compile(r"\binsulin resistance\b", re.IGNORECASE),
+    "CYP2C19 loss-of-function": re.compile(
+        r"\bCYP2C19(?: loss-of-function(?: alleles?| mutations?)?)\b|\bloss-of-function alleles\b",
+        re.IGNORECASE,
+    ),
     "angina": re.compile(r"\bangina\b", re.IGNORECASE),
     "acute coronary syndrome": re.compile(
         r"\bacute coronary syndrome\b", re.IGNORECASE
@@ -161,6 +193,10 @@ def _normalize_entity(name: str) -> str:
     if not lowered:
         return ""
     for drug in [
+        "ticagrelor-asa",
+        "clopidogrel-asa",
+        "ticagrelor",
+        "clopidogrel",
         "tirzepatide",
         "semaglutide",
         "liraglutide",
@@ -177,6 +213,23 @@ def _normalize_entity(name: str) -> str:
             return drug
     if lowered == "dapaglifozin":
         return "dapagliflozin"
+    if lowered in {"estimated glucose disposal rate", "egdr"}:
+        return "eGDR"
+    if lowered in {"transient ischemic attack", "tia"}:
+        return "TIA"
+    if lowered in {
+        "cyp2c19 loss-of-function alleles",
+        "cyp2c19 loss-of-function mutations",
+        "cyp2c19 loss-of-function",
+        "loss-of-function alleles",
+    }:
+        return "CYP2C19 loss-of-function"
+    if lowered in {"insulin resistance"}:
+        return "insulin resistance"
+    if lowered in {"recurrent stroke"}:
+        return "recurrent stroke"
+    if lowered in {"bleeding event", "bleeding events", "severe or moderate bleeding"}:
+        return "bleeding events"
     if lowered in {"sglt2-inhibitor", "sglt2-inhibitors", "sglt2 inhibitor"}:
         return "SGLT2 inhibitors"
     if lowered in {"glp-1", "glp-1 ra", "glp-1 ras", "glp-1 receptor agonist"}:
