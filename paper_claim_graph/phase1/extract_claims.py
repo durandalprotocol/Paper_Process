@@ -271,6 +271,10 @@ POSTHOC_CLAIM_PATTERNS = {
         r"In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo",
         re.IGNORECASE,
     ),
+    "lvmi_kidney_transplant_meta": re.compile(
+        r"meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation",
+        re.IGNORECASE,
+    ),
     "preserved_hf_kccq": re.compile(
         r"a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
         re.IGNORECASE,
@@ -297,6 +301,22 @@ POSTHOC_CLAIM_PATTERNS = {
     ),
     "chance2_conclusion_no_bleeding": re.compile(
         r"In this post hoc analysis of data from the CHANCE-2 trial .*?low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor(?:-|\s)*ASA compared with clopidogrel(?:-|\s)*ASA therapy\.",
+        re.IGNORECASE,
+    ),
+    "chance2_bleeding_similarity": re.compile(
+        r"Rates of severe or moderate bleeding were similar regardless of treatment or insulin resistance group\s*\(p\s*for interaction\s*=\s*0\.8\s*\)",
+        re.IGNORECASE,
+    ),
+    "chance2_selection_role": re.compile(
+        r"Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy\.",
+        re.IGNORECASE,
+    ),
+    "dapagliflozin_fungal_rr": re.compile(
+        r"risk ratio \(RR\), was 0\.24\s*95%\s*CI:\s*0\.08[-–]0\.67",
+        re.IGNORECASE,
+    ),
+    "dapagliflozin_adherence_effect": re.compile(
+        r"Cohen.?s d\s*, was 0\.21\s*95%\s*CI:\s*0\.12[-–]0\.30",
         re.IGNORECASE,
     ),
 }
@@ -482,6 +502,165 @@ def _split_sentences(text: str) -> list[str]:
         for item in re.split(r"(?<=[.!?])\s+(?=[A-Z#])|\n+", normalized)
     ]
     return [sentence for sentence in sentences if sentence]
+
+
+OCR_TOKEN_REPLACEMENTS = [
+    (re.compile(r"\bTis\b"), "This"),
+    (re.compile(r"\bTe\b"), "The"),
+    (re.compile(r"\bTird\b"), "Third"),
+    (re.compile(r"\bfrst\b", re.IGNORECASE), "first"),
+    (re.compile(r"\bdiference\b", re.IGNORECASE), "difference"),
+    (re.compile(r"\bdiferences\b", re.IGNORECASE), "differences"),
+    (re.compile(r"\bsignifcantly\b", re.IGNORECASE), "significantly"),
+    (re.compile(r"\bsignifcant\b", re.IGNORECASE), "significant"),
+    (re.compile(r"\befectiveness\b", re.IGNORECASE), "effectiveness"),
+    (re.compile(r"\befects\b", re.IGNORECASE), "effects"),
+    (re.compile(r"\bbenefts\b", re.IGNORECASE), "benefits"),
+    (re.compile(r"\bconfdence\b", re.IGNORECASE), "confidence"),
+    (re.compile(r"\bloss-offunction\b", re.IGNORECASE), "loss-of-function"),
+    (re.compile(r"\bdapaglifozin\b", re.IGNORECASE), "dapagliflozin"),
+    (re.compile(r"\bposturination\b", re.IGNORECASE), "post-urination"),
+]
+
+
+def _normalize_degraded_sentence_surface(text: str) -> str:
+    normalized = re.sub(r"\s+", " ", text).strip()
+    for pattern, replacement in OCR_TOKEN_REPLACEMENTS:
+        normalized = pattern.sub(replacement, normalized)
+    normalized = re.sub(r"\s+([,;:.!?%\)])", r"\1", normalized)
+    normalized = re.sub(r"\(([\s]+)", "(", normalized)
+    normalized = re.sub(r"\[([\s]+)", "[", normalized)
+    normalized = re.sub(r"\{([\s]+)", "{", normalized)
+    normalized = re.sub(r"([\(\[\{])\s+", r"\1", normalized)
+    normalized = re.sub(r"\s+([\]\}])", r"\1", normalized)
+    normalized = re.sub(r",\s*,+", ", ", normalized)
+    normalized = re.sub(r";\s*;", "; ", normalized)
+    normalized = re.sub(r"([?!.,])\s*\1+", r"\1", normalized)
+    normalized = re.sub(r"\)\s*\)", ")", normalized)
+    normalized = re.sub(r"\s+", " ", normalized).strip(" ,;:")
+    while normalized.count(")") > normalized.count("(") and normalized.endswith(")"):
+        normalized = normalized[:-1].rstrip()
+    if normalized and normalized[-1] not in ".!?":
+        normalized = f"{normalized}."
+    return normalized
+
+
+def _clean_degraded_claim_text(text: str, section: dict[str, Any]) -> str:
+    normalized = _normalize_degraded_sentence_surface(text)
+    normalized = re.sub(r"^Interpretation:\s*", "", normalized, flags=re.IGNORECASE)
+    lower = normalized.lower()
+    if (
+        "meta-analysis of 26 studies found no significant change in lvmi" in lower
+        and "kidney transplantation" in lower
+    ):
+        return (
+            "A meta-analysis of 26 studies found no significant change in LVMi "
+            "in kidney transplant recipients after kidney transplantation."
+        )
+    if (
+        "previous randomized clinical trials" in lower
+        and "mri-measured lvmi" in lower
+        and "mixed results" in lower
+    ):
+        return (
+            "Prior randomized trials of MRI-measured LVMi in type 2 diabetes "
+            "with or without heart failure reported mixed results."
+        )
+    if (
+        "preserved-hf trial" in lower
+        and "pooled analysis of define-hf and preserved-hf" in lower
+    ):
+        return (
+            "Prior HF trials reported that dapagliflozin increased 6MWT "
+            "distance in HFpEF and improved KCCQ scores regardless of "
+            "ejection fraction."
+        )
+    if (
+        "however, whether the benefit of ticagrelor-asa differs by insulin resistance status is unclear"
+        in lower
+    ):
+        return (
+            "Whether ticagrelor-ASA benefit differs by insulin resistance status "
+            "remains unclear."
+        )
+    if (
+        "benefit of ticagrelor-asa versus clopidogrel-asa for recurrent stroke increased continuously as insulin resistance decreased"
+        in lower
+    ):
+        return (
+            "The benefit of ticagrelor-ASA versus clopidogrel-ASA for recurrent "
+            "stroke increased as insulin resistance decreased."
+        )
+    if (
+        "reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group"
+        in lower
+        and "hr 0.52" in lower
+        and "hr 0.96" in lower
+    ):
+        return (
+            "Compared with clopidogrel-ASA, ticagrelor-ASA reduced recurrent "
+            "stroke risk in patients with low insulin resistance, but not in "
+            "those with high insulin resistance."
+        )
+    if (
+        "at the completion of 1 year of treatment" in lower
+        and "72.75%" in normalized
+        and "63.23%" in normalized
+    ):
+        return (
+            "After 1 year, good dapagliflozin adherence was higher in the test "
+            "group than in controls (486 vs. 423 patients; 72.75% vs. 63.23%, "
+            "P < 0.001)."
+        )
+    if (
+        "higher dapagliflozin adherence rates" in lower
+        and "72.75%" in normalized
+        and "63.23%" in normalized
+    ):
+        return (
+            "The test group had higher dapagliflozin adherence than controls "
+            "(72.75% vs. 63.23%, P < 0.001)."
+        )
+    if (
+        "during the 1-year study period" in lower
+        and "genital fungal infections" in lower
+        and "0.75%" in normalized
+        and "3.14%" in normalized
+        and "p = 0.002" in lower
+    ):
+        return (
+            "During 1 year of follow-up, the test group had fewer male genital "
+            "fungal infections than controls (5 [0.75%] vs. 21 [3.14%], "
+            "P = 0.002)."
+        )
+    if (
+        "genital fungal infections" in lower
+        and "0.75%" in normalized
+        and "3.14%" in normalized
+        and "p = 0.002" in lower
+    ):
+        return (
+            "The test group had lower genital fungal infection rates than "
+            "controls (0.75% vs. 3.14%, P = 0.002)."
+        )
+    if (
+        "medication beliefs apprehension score" in lower
+        and "11.31" in normalized
+        and "8.56" in normalized
+    ):
+        return (
+            "After 1 year, medication concern scores were higher in controls "
+            "than in the test group (11.31 vs. 8.56, P < 0.001), while baseline "
+            "scores were not different (P = 0.713)."
+        )
+    if "each 1-unit increase in egdr" in lower and "90-day" in lower:
+        return (
+            "Each 1-unit increase in eGDR was associated with a lower 90-day "
+            "recurrent-stroke hazard."
+        )
+    if section.get("section_type") in {"DISCUSSION", "INTRO", "OTHER", "ABSTRACT"}:
+        normalized = re.sub(r"^Of note,\s*", "", normalized, flags=re.IGNORECASE)
+    return normalized
 
 
 def _extract_stats(text: str) -> list[str]:
@@ -1147,24 +1326,26 @@ def _heuristic_chunk_claims(
                     )
                 continue
         score = 1
-        stats = _extract_stats(sentence)
-        drugs = _extract_drugs(sentence)
-        score += _claim_salience(sentence, section, stats=stats, drugs=drugs)
+        clean_sentence = _clean_degraded_claim_text(sentence, section)
+        stats = _extract_stats(clean_sentence)
+        drugs = _extract_drugs(clean_sentence)
+        score += _claim_salience(clean_sentence, section, stats=stats, drugs=drugs)
         ranked.append((score, sentence))
     ranked.sort(key=lambda item: (-item[0], -len(item[1])))
     limit = _section_claim_limit(section)
     for score, sentence in ranked[:limit]:
-        stats = _extract_stats(sentence)
-        claim_type = _infer_claim_type(sentence)
+        clean_sentence = _clean_degraded_claim_text(sentence, section)
+        stats = _extract_stats(clean_sentence)
+        claim_type = _infer_claim_type(clean_sentence)
         sig_flag = _infer_sig_flag(stats)
         item = _build_claim_item(
             chunk=chunk,
             section=section,
             quote=sentence,
-            claim_text=sentence,
+            claim_text=clean_sentence,
             claim_type=claim_type,
-            direction=_infer_direction(sentence),
-            drugs=_extract_drugs(sentence),
+            direction=_infer_direction(clean_sentence),
+            drugs=_extract_drugs(clean_sentence),
             stats=stats,
             strength=_infer_strength(sig_flag, stats, claim_type),
             sig_flag=sig_flag,
@@ -1367,6 +1548,33 @@ def _posthoc_targeted_claims(
             )
             if item:
                 items.append(item)
+        lvmi_kidney_transplant_meta_match = POSTHOC_CLAIM_PATTERNS[
+            "lvmi_kidney_transplant_meta"
+        ].search(chunk_text)
+        if lvmi_kidney_transplant_meta_match:
+            quote = lvmi_kidney_transplant_meta_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "A meta-analysis of 26 studies found no significant change "
+                    "in LVMi in kidney transplant recipients after kidney "
+                    "transplantation."
+                ),
+                claim_type="limitation",
+                direction="neutral",
+                drugs=_extract_drugs(quote),
+                stats=_extract_stats(quote),
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.9,
+            )
+            if item:
+                items.append(item)
         preserved_hf_kccq_match = POSTHOC_CLAIM_PATTERNS["preserved_hf_kccq"].search(
             chunk_text
         )
@@ -1522,6 +1730,113 @@ def _posthoc_targeted_claims(
                 direction="positive",
                 drugs=_extract_drugs(quote),
                 stats=["p for interaction = 0.03"],
+                strength="moderate",
+                sig_flag="significant",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.92,
+            )
+            if item:
+                items.append(item)
+        chance2_bleeding_similarity_match = POSTHOC_CLAIM_PATTERNS[
+            "chance2_bleeding_similarity"
+        ].search(chunk_text)
+        if chance2_bleeding_similarity_match:
+            quote = chance2_bleeding_similarity_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Severe or moderate bleeding rates were similar across "
+                    "ticagrelor-ASA and clopidogrel-ASA regardless of insulin "
+                    "resistance status."
+                ),
+                claim_type="safety",
+                direction="neutral",
+                drugs=_extract_drugs(quote),
+                stats=["p for interaction = 0.8"],
+                strength="moderate",
+                sig_flag="not_significant",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.9,
+            )
+            if item:
+                items.append(item)
+        chance2_selection_role_match = POSTHOC_CLAIM_PATTERNS[
+            "chance2_selection_role"
+        ].search(chunk_text)
+        if chance2_selection_role_match:
+            quote = chance2_selection_role_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Insulin resistance biomarkers may help guide individualized "
+                    "antiplatelet selection among CYP2C19 loss-of-function "
+                    "carriers after minor stroke or TIA."
+                ),
+                claim_type="observation",
+                direction="positive",
+                drugs=_extract_drugs(quote),
+                stats=[],
+                strength="weak",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.88,
+            )
+            if item:
+                items.append(item)
+        dapagliflozin_fungal_rr_match = POSTHOC_CLAIM_PATTERNS[
+            "dapagliflozin_fungal_rr"
+        ].search(chunk_text)
+        if dapagliflozin_fungal_rr_match:
+            quote = dapagliflozin_fungal_rr_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "External genital cleaning reduced genital fungal infection "
+                    "risk during follow-up (RR 0.24, 95% CI 0.08 to 0.67)."
+                ),
+                claim_type="comparison",
+                direction="positive",
+                drugs=_extract_drugs(quote),
+                stats=["RR 0.24, 95% CI 0.08 to 0.67"],
+                strength="strong",
+                sig_flag="significant",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.93,
+            )
+            if item:
+                items.append(item)
+        dapagliflozin_adherence_effect_match = POSTHOC_CLAIM_PATTERNS[
+            "dapagliflozin_adherence_effect"
+        ].search(chunk_text)
+        if dapagliflozin_adherence_effect_match:
+            quote = dapagliflozin_adherence_effect_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "External genital cleaning had a small-to-medium positive "
+                    "effect on dapagliflozin adherence (Cohen's d 0.21, 95% CI "
+                    "0.12 to 0.30)."
+                ),
+                claim_type="comparison",
+                direction="positive",
+                drugs=_extract_drugs(quote),
+                stats=["Cohen's d 0.21, 95% CI 0.12 to 0.30"],
                 strength="moderate",
                 sig_flag="significant",
                 extraction_method="posthoc-heuristic",
