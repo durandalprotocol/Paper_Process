@@ -28,12 +28,15 @@ GENERIC_REJECTS = {
 ENTITY_TYPE_MAP = {
     "text messaging": "Intervention",
     "GLP-1 receptor agonists": "Drug_class",
+    "SGLT2 inhibitors": "Drug_class",
     "tirzepatide": "Drug",
     "semaglutide": "Drug",
     "liraglutide": "Drug",
     "retatrutide": "Drug",
     "mazdutide": "Drug",
     "dulaglutide": "Drug",
+    "dapagliflozin": "Drug",
+    "canagliflozin": "Drug",
     "empagliflozin": "Drug",
     "sitagliptin": "Drug",
     "placebo": "Drug",
@@ -43,6 +46,12 @@ ENTITY_TYPE_MAP = {
     "HR": "Metric",
     "SUCRA": "Metric",
     "I²": "Metric",
+    "LV-GLS": "Outcome",
+    "LVM": "Outcome",
+    "LVMi": "Outcome",
+    "6MWT": "Outcome",
+    "KCCQ-12": "Outcome",
+    "cardiac MRI": "Concept",
     "medication adherence": "Outcome",
     "fatal cardiovascular events": "Outcome",
     "non-fatal cardiovascular events": "Outcome",
@@ -60,6 +69,11 @@ ENTITY_TYPE_MAP = {
     "angina": "Population",
     "acute coronary syndrome": "Population",
     "heart failure": "Population",
+    "HFpEF": "Population",
+    "CKD": "Population",
+    "kidney failure": "Population",
+    "kidney transplant recipients": "Population",
+    "peritoneal dialysis": "Population",
     "arterial occlusive events": "Population",
     "T2D": "Population",
     "obesity": "Population",
@@ -73,6 +87,24 @@ ENTITY_PATTERNS = {
         r"\b(?:mobile phone )?text messaging\b", re.IGNORECASE
     ),
     "medication adherence": re.compile(r"\bmedication adherence\b", re.IGNORECASE),
+    "SGLT2 inhibitors": re.compile(r"\bSGLT2(?:-|\s)?inhibitors?\b", re.IGNORECASE),
+    "dapagliflozin": re.compile(r"\bdapagliflo(?:z|l)in\b", re.IGNORECASE),
+    "canagliflozin": re.compile(r"\bcanagliflozin\b", re.IGNORECASE),
+    "LV-GLS": re.compile(
+        r"\bLV-GLS\b|\bleft ventricular global longitudinal strain\b",
+        re.IGNORECASE,
+    ),
+    "LVMi": re.compile(r"\bLVMi\b|\bindexed left ventricular mass\b", re.IGNORECASE),
+    "LVM": re.compile(r"\bLVM\b|\bleft ventricular mass\b", re.IGNORECASE),
+    "cardiac MRI": re.compile(
+        r"\bcardiac magnetic resonance imaging\b|\bcardiac MRI\b",
+        re.IGNORECASE,
+    ),
+    "6MWT": re.compile(r"\b6MWT\b|\b6-minute walk(?:ing)? test\b", re.IGNORECASE),
+    "KCCQ-12": re.compile(
+        r"\bKCCQ(?:-12)?\b|\bKansas City Cardiomyopathy Questionnaire(?: 12)?\b",
+        re.IGNORECASE,
+    ),
     "fatal cardiovascular events": re.compile(
         r"\bfatal cardiovascular events?\b", re.IGNORECASE
     ),
@@ -105,6 +137,18 @@ ENTITY_PATTERNS = {
         r"\bacute coronary syndrome\b", re.IGNORECASE
     ),
     "heart failure": re.compile(r"\bheart failure\b", re.IGNORECASE),
+    "HFpEF": re.compile(
+        r"\bHFpEF\b|\bheart failure with (?:a )?preserved ejection fraction\b",
+        re.IGNORECASE,
+    ),
+    "CKD": re.compile(r"\bCKD\b|\bchronic kidney disease\b", re.IGNORECASE),
+    "kidney failure": re.compile(r"\bkidney failure\b", re.IGNORECASE),
+    "kidney transplant recipients": re.compile(
+        r"\bkidney transplant recipients?\b", re.IGNORECASE
+    ),
+    "peritoneal dialysis": re.compile(
+        r"\bperitoneal dialysis\b|\bPD-treated\b|\bPD\b", re.IGNORECASE
+    ),
     "arterial occlusive events": re.compile(
         r"\barterial occlusive events\b", re.IGNORECASE
     ),
@@ -123,12 +167,18 @@ def _normalize_entity(name: str) -> str:
         "retatrutide",
         "mazdutide",
         "dulaglutide",
+        "dapagliflozin",
+        "canagliflozin",
         "empagliflozin",
         "sitagliptin",
         "placebo",
     ]:
         if re.fullmatch(rf"{re.escape(drug)}(?:\s+\d+(?:\.\d+)?\s*mg)?", lowered):
             return drug
+    if lowered == "dapaglifozin":
+        return "dapagliflozin"
+    if lowered in {"sglt2-inhibitor", "sglt2-inhibitors", "sglt2 inhibitor"}:
+        return "SGLT2 inhibitors"
     if lowered in {"glp-1", "glp-1 ra", "glp-1 ras", "glp-1 receptor agonist"}:
         return "GLP-1 receptor agonists"
     if lowered in {"weight reduction", "reduced weight"}:
@@ -137,6 +187,32 @@ def _normalize_entity(name: str) -> str:
         return "BMI"
     if lowered in {"glycated hemoglobin"}:
         return "HbA1c"
+    if lowered in {"left ventricular global longitudinal strain"}:
+        return "LV-GLS"
+    if lowered in {"indexed left ventricular mass"}:
+        return "LVMi"
+    if lowered in {"left ventricular mass"}:
+        return "LVM"
+    if lowered in {"cardiac magnetic resonance imaging", "mri", "cardiac mri"}:
+        return "cardiac MRI"
+    if lowered in {"6-minute walk test", "6-minute walking test", "6mwt"}:
+        return "6MWT"
+    if lowered in {
+        "kccq",
+        "kccq-12",
+        "kansas city cardiomyopathy questionnaire 12",
+        "kansas city cardiomyopathy questionnaire",
+    }:
+        return "KCCQ-12"
+    if lowered in {
+        "heart failure with preserved ejection fraction",
+        "heart failure with a preserved ejection fraction",
+    }:
+        return "HFpEF"
+    if lowered in {"chronic kidney disease"}:
+        return "CKD"
+    if lowered in {"kidney transplant recipient", "kidney transplant recipients"}:
+        return "kidney transplant recipients"
     if lowered in {"type 2 diabetes", "type-2 diabetes"}:
         return "T2D"
     if lowered == "i2":

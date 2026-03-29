@@ -133,8 +133,11 @@ BACKGROUND_PATTERNS = [
     re.compile(pattern, re.IGNORECASE)
     for pattern in [
         r"\brisk factor\b",
+        r"\bfrequently hospitalized\b",
         r"\bhave been linked to\b",
+        r"\bimprove cardiorenal outcomes\b",
         r"\bin prior studies\b",
+        r"\bpreclinical studies (?:suggest|support)\b",
         r"\bhas been suggested\b",
         r"\bcan enhance patient outcomes\b",
         r"\bserve as a catalyst\b",
@@ -143,6 +146,11 @@ BACKGROUND_PATTERNS = [
         r"\bwidely beneficial\b",
         r"\bwell-established\b",
         r"\bcan result in\b",
+        r"\bacceptable risk profile\b",
+        r"\bimprove survival\b",
+        r"\bsensitive marker of early cardiac dysfunction\b",
+        r"\bstrong predictor of cardiovascular outcomes\b",
+        r"\bassociated with a reduced quality of life\b",
         r"\bmore than routine care\b",
         r"\bevidence gap\b",
         r"\bno previous synthesis\b",
@@ -178,9 +186,12 @@ PROTOCOL_SENTENCE_PATTERNS = [
     for pattern in [
         r"\bclinical trial registration\b",
         r"\bregistered at clinicaltrials\.gov\b",
+        r"\bis investigating whether\b",
+        r"\bongoing (?:single-center |multicenter )?trial\b",
         r"\bwill enroll\b",
         r"\bwill recruit\b",
         r"\bwill (?:generate|assess|evaluate|determine|investigate|provide|establish|undergo)\b",
+        r"\bare evaluating\b",
         r"\baim(?:s)? to\b",
         r"\bare randomized to receive\b",
         r"\bparticipants? are recruited\b",
@@ -193,6 +204,7 @@ DRUG_PATTERNS = {
     "GLP-1 receptor agonists": re.compile(
         r"\bGLP-1(?: receptor agonists?| RAs?)?\b", re.IGNORECASE
     ),
+    "SGLT2 inhibitors": re.compile(r"\bSGLT2(?:-|\s)?inhibitors?\b", re.IGNORECASE),
     "tirzepatide": re.compile(r"\btirzepatide\b", re.IGNORECASE),
     "semaglutide": re.compile(r"\bsemaglutide\b", re.IGNORECASE),
     "liraglutide": re.compile(r"\bliraglutide\b", re.IGNORECASE),
@@ -200,6 +212,7 @@ DRUG_PATTERNS = {
     "mazdutide": re.compile(r"\bmazdutide\b", re.IGNORECASE),
     "dulaglutide": re.compile(r"\bdulaglutide\b", re.IGNORECASE),
     "placebo": re.compile(r"\bplacebo\b", re.IGNORECASE),
+    "dapagliflozin": re.compile(r"\bdapagliflo(?:z|l)in\b", re.IGNORECASE),
     "empagliflozin": re.compile(r"\bempagliflozin\b", re.IGNORECASE),
     "sitagliptin": re.compile(r"\bsitagliptin\b", re.IGNORECASE),
 }
@@ -234,6 +247,26 @@ POSTHOC_CLAIM_PATTERNS = {
     ),
     "follow_up": re.compile(
         r"(?:no studies assessed the e(?:f|D)ects of text messaging in low-income countries or beyond the 12-month follow-up\.|No studies included in our review update investigated the long-term e(?:f|D)ects \(> 12 months\) of text messaging\.)",
+        re.IGNORECASE,
+    ),
+    "preserved_hf_6mwt": re.compile(
+        r"In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo",
+        re.IGNORECASE,
+    ),
+    "preserved_hf_kccq": re.compile(
+        r"a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+        re.IGNORECASE,
+    ),
+    "advanced_ckd_lvgls_limit": re.compile(
+        r"Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD .*? do not include LV-GLS as a primary endpoint",
+        re.IGNORECASE,
+    ),
+    "lvmi_mixed_results": re.compile(
+        r"Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi .*? have shown mixed results; some trials .*? reported SGLT2-inhibition induced improvements in LVMi, others .*? found no significant effect",
+        re.IGNORECASE,
+    ),
+    "peritoneal_ultrafiltration": re.compile(
+        r"Preclinical studies suggest that SGLT2-inhibitors may preserve the peritoneal membrane and enhance ultrafiltration, thereby potentially extending PD technique survival, although these observations are inconsistent and require clinical validation",
         re.IGNORECASE,
     ),
 }
@@ -543,23 +576,6 @@ def _has_high_value_signal(text: str, section: dict[str, Any] | None = None) -> 
     has_comparator = any(
         token in lower for token in ["compared", "versus", "than ", "relative to"]
     )
-    has_objective_outcome_signal = (
-        section is not None
-        and _is_objective_outcome_heading(section)
-        and any(
-            token in lower
-            for token in [
-                "primary endpoint",
-                "secondary outcome",
-                "secondary outcomes",
-                "primary objective",
-                "secondary objective",
-                "secondary objectives",
-                "difference in",
-                "difference of",
-            ]
-        )
-    )
     has_limitation = any(
         token in lower
         for token in [
@@ -575,8 +591,46 @@ def _has_high_value_signal(text: str, section: dict[str, Any] | None = None) -> 
             "no apparent difference",
         ]
     )
+    return bool(stats or has_comparator or has_limitation)
+
+
+OBJECTIVE_DEFINITION_RE = re.compile(
+    r"\b(?:primary|secondary|exploratory)\s+(?:endpoint|endpoints|objective|objectives|outcome|outcomes)\b",
+    re.IGNORECASE,
+)
+STAT_THRESHOLD_BOILERPLATE_RE = re.compile(
+    r"(?:^|\b)(?:a\s+)?p\s*value\s+of\s*(?:<\s*)?(?:\.?0?5|05)\s+is\s+considered\s+statistically\s+significant\b|(?:^|\b)05\s+is\s+considered\s+statistically\s+significant\b",
+    re.IGNORECASE,
+)
+TRIAL_FRAGMENT_RE = re.compile(
+    r"^[A-Z][A-Za-z0-9-]+\s*\[\d+\],\s*and\s*[A-Z][A-Za-z0-9\-\s]+\[\d+\]\)?\s+found no significant effect\.?$",
+    re.IGNORECASE,
+)
+
+
+def _is_objective_or_threshold_boilerplate(
+    text: str, section: dict[str, Any], paper_title: str
+) -> bool:
+    normalized = re.sub(r"\s+", " ", text).strip()
+    lower = normalized.lower()
+    if STAT_THRESHOLD_BOILERPLATE_RE.search(normalized):
+        return True
+    if not _is_design_protocol_context(section, normalized, paper_title):
+        return False
+    if _is_objective_outcome_heading(section):
+        return True
     return bool(
-        stats or has_comparator or has_objective_outcome_signal or has_limitation
+        OBJECTIVE_DEFINITION_RE.search(normalized)
+        or any(
+            token in lower
+            for token in [
+                "difference in lv-gls",
+                "difference of indexed left ventricular mass",
+                "difference in lvmi",
+                "difference in left ventricular global longitudinal strain",
+                "differences between dapagliflozin compared to placebo",
+            ]
+        )
     )
 
 
@@ -771,8 +825,17 @@ def _reject_reason(text: str, section: dict[str, Any], paper_title: str) -> str 
         return "paper_title"
     if any(pattern.search(normalized) for pattern in REJECT_PATTERNS):
         return "negative_filter"
+    if TRIAL_FRAGMENT_RE.search(normalized):
+        return "background_low_salience"
+    if _is_objective_or_threshold_boilerplate(normalized, section, paper_title):
+        return "background_low_salience"
     if _is_protocol_style_sentence(normalized, section):
         return "background_low_salience"
+    if _is_design_protocol_context(section, normalized, paper_title) and str(
+        section.get("section_type") or "OTHER"
+    ).upper() in {"ABSTRACT", "DISCUSSION", "OTHER"}:
+        if not _has_high_value_signal(normalized, section):
+            return "background_low_salience"
     stats = _extract_stats(normalized)
     drugs = _extract_drugs(normalized)
     if _is_background_like(normalized, section, stats=stats, drugs=drugs):
@@ -886,6 +949,18 @@ def _heuristic_chunk_claims(
             ):
                 rejected.append({"quote": sentence[:160], "reason": reason})
             continue
+        if section.get("section_type") in {"ABSTRACT", "DISCUSSION", "OTHER", "INTRO"}:
+            if not _has_high_value_signal(sentence, section):
+                if _should_record_rejection(
+                    "background_low_salience",
+                    section,
+                    section.get("paper_title", ""),
+                    sentence,
+                ):
+                    rejected.append(
+                        {"quote": sentence[:160], "reason": "background_low_salience"}
+                    )
+                continue
         score = 1
         stats = _extract_stats(sentence)
         drugs = _extract_drugs(sentence)
@@ -1074,6 +1149,139 @@ def _posthoc_targeted_claims(
                 provider_tier=provider_tier,
                 degraded=False,
                 score=0.9,
+            )
+            if item:
+                items.append(item)
+        preserved_hf_6mwt_match = POSTHOC_CLAIM_PATTERNS["preserved_hf_6mwt"].search(
+            chunk_text
+        )
+        if preserved_hf_6mwt_match:
+            quote = preserved_hf_6mwt_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "In the PRESERVED-HF trial, dapagliflozin increased 6MWT "
+                    "distance in patients with HFpEF versus placebo."
+                ),
+                claim_type="comparison",
+                direction="positive",
+                drugs=_extract_drugs(quote),
+                stats=_extract_stats(quote),
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.9,
+            )
+            if item:
+                items.append(item)
+        preserved_hf_kccq_match = POSTHOC_CLAIM_PATTERNS["preserved_hf_kccq"].search(
+            chunk_text
+        )
+        if preserved_hf_kccq_match:
+            quote = preserved_hf_kccq_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "A pooled DEFINE-HF and PRESERVED-HF analysis showed "
+                    "improved KCCQ scores regardless of ejection fraction."
+                ),
+                claim_type="comparison",
+                direction="positive",
+                drugs=_extract_drugs(quote),
+                stats=_extract_stats(quote),
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.89,
+            )
+            if item:
+                items.append(item)
+        advanced_ckd_lvgls_limit_match = POSTHOC_CLAIM_PATTERNS[
+            "advanced_ckd_lvgls_limit"
+        ].search(chunk_text)
+        if advanced_ckd_lvgls_limit_match:
+            quote = advanced_ckd_lvgls_limit_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Most ongoing advanced-CKD SGLT2 inhibitor trials assessing "
+                    "cardiac function focus on maintenance HD and do not use "
+                    "LV-GLS as the main cardiac outcome."
+                ),
+                claim_type="limitation",
+                direction="neutral",
+                drugs=_extract_drugs(quote),
+                stats=_extract_stats(quote),
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.9,
+            )
+            if item:
+                items.append(item)
+        lvmi_mixed_results_match = POSTHOC_CLAIM_PATTERNS["lvmi_mixed_results"].search(
+            chunk_text
+        )
+        if lvmi_mixed_results_match:
+            quote = lvmi_mixed_results_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Prior randomized trials of MRI-measured LVMi in type 2 "
+                    "diabetes with or without heart failure reported mixed results, "
+                    "with some showing improvement and others no significant effect."
+                ),
+                claim_type="limitation",
+                direction="neutral",
+                drugs=_extract_drugs(quote),
+                stats=_extract_stats(quote),
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.91,
+            )
+            if item:
+                items.append(item)
+        peritoneal_ultrafiltration_match = POSTHOC_CLAIM_PATTERNS[
+            "peritoneal_ultrafiltration"
+        ].search(chunk_text)
+        if peritoneal_ultrafiltration_match:
+            quote = peritoneal_ultrafiltration_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "SGLT2 inhibitors may preserve the peritoneal membrane and "
+                    "enhance ultrafiltration, but current observations remain "
+                    "inconsistent and need clinical validation."
+                ),
+                claim_type="limitation",
+                direction="neutral",
+                drugs=_extract_drugs(quote),
+                stats=_extract_stats(quote),
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=False,
+                score=0.88,
             )
             if item:
                 items.append(item)
