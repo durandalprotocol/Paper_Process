@@ -443,6 +443,13 @@ def _collect_priority_chunks(
             and not has_high_value_signal
         ):
             continue
+        if (
+            section_type == "RESULTS"
+            and _is_measurement_or_scaffold_boilerplate(normalized_text)
+            and not has_summary_findings_candidates
+            and not has_high_value_signal
+        ):
+            continue
         score = _claim_salience(normalized_text, section, stats=stats, drugs=drugs)
         score += {
             "RESULTS": 6,

@@ -64,7 +64,14 @@ def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
 
 
 def _cluster_key(record: dict[str, Any]) -> str:
-    return THEME_TO_CLUSTER.get(record["theme_bucket"], record["theme_bucket"])
+    theme_bucket = str(record.get("theme_bucket") or "observation")
+    if theme_bucket in THEME_TO_CLUSTER:
+        return THEME_TO_CLUSTER[theme_bucket]
+    return theme_bucket
+
+
+def _relation_is_cluster_link(item: dict[str, Any]) -> bool:
+    return item.get("edge_type") == "EQUIVALENT" or item.get("relation") == "AGREE"
 
 
 def _representative_claim(
@@ -104,37 +111,91 @@ def build_clusters(
         for evidence in evidences["items"]:
             evidence_lookup[evidence["claim_id"]].append(evidence)
     relation_lookup: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
+    relation_claim_ids: set[str] = set()
     for item in relations.get("items", []):
         relation_lookup[item["source_claim_id"]].append(item)
         relation_lookup[item["target_claim_id"]].append(item)
+        relation_claim_ids.add(str(item["source_claim_id"]))
+        relation_claim_ids.add(str(item["target_claim_id"]))
 
-    grouped_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
+    eligible_claims: dict[str, dict[str, Any]] = {}
     eligible_count = 0
     for paper_id, claims in claims_by_paper.items():
         for claim in claims["items"]:
             record = build_claim_record(paper_id, claim)
-            if not _include_in_phase3(
-                record, confidence_lookup.get(claim["claim_id"], 0.0)
+            if (
+                not _include_in_phase3(
+                    record, confidence_lookup.get(claim["claim_id"], 0.0)
+                )
+                and claim["claim_id"] not in relation_claim_ids
             ):
                 continue
             eligible_count += 1
-            grouped_claims[_cluster_key(record)].append({**claim, "paper_id": paper_id})
+            eligible_claims[claim["claim_id"]] = {
+                **claim,
+                "paper_id": paper_id,
+                "theme_bucket": record["theme_bucket"],
+                "cluster_key": _cluster_key(record),
+            }
 
-    ordered_groups = sorted(
-        grouped_claims.items(),
-        key=lambda item: (
-            len({claim["paper_id"] for claim in item[1]}),
-            mean(confidence_lookup.get(claim["claim_id"], 0.0) for claim in item[1]),
+    adjacency: defaultdict[str, set[str]] = defaultdict(set)
+    linked_claim_ids: set[str] = set()
+    linked_relation_count = 0
+    independent_relation_count = 0
+    relation_count = 0
+    for item in relations.get("items", []):
+        source_claim_id = item.get("source_claim_id")
+        target_claim_id = item.get("target_claim_id")
+        if (
+            source_claim_id not in eligible_claims
+            or target_claim_id not in eligible_claims
+        ):
+            continue
+        relation_count += 1
+        if item.get("relation") == "INDEPENDENT":
+            independent_relation_count += 1
+        if not _relation_is_cluster_link(item):
+            continue
+        adjacency[source_claim_id].add(target_claim_id)
+        adjacency[target_claim_id].add(source_claim_id)
+        linked_claim_ids.add(source_claim_id)
+        linked_claim_ids.add(target_claim_id)
+        linked_relation_count += 1
+
+    ordered_groups: list[list[dict[str, Any]]] = []
+    visited: set[str] = set()
+    for claim_id in sorted(linked_claim_ids):
+        if claim_id in visited:
+            continue
+        stack = [claim_id]
+        component_ids: list[str] = []
+        visited.add(claim_id)
+        while stack:
+            current = stack.pop()
+            component_ids.append(current)
+            for neighbor in sorted(adjacency.get(current, set())):
+                if neighbor in visited:
+                    continue
+                visited.add(neighbor)
+                stack.append(neighbor)
+        component_claims = [eligible_claims[item] for item in component_ids]
+        if len({claim["paper_id"] for claim in component_claims}) < 2:
+            continue
+        ordered_groups.append(component_claims)
+
+    ordered_groups.sort(
+        key=lambda claims: (
+            len({claim["paper_id"] for claim in claims}),
+            mean(confidence_lookup.get(claim["claim_id"], 0.0) for claim in claims),
         ),
         reverse=True,
     )
-    filtered_singleton_count = 0
+    filtered_singleton_count = eligible_count - sum(
+        len(group) for group in ordered_groups
+    )
     clusters: list[dict[str, Any]] = []
-    for cluster_index, (_group_key, claims) in enumerate(ordered_groups, start=1):
+    for cluster_index, claims in enumerate(ordered_groups, start=1):
         paper_set = sorted({claim["paper_id"] for claim in claims})
-        if len(paper_set) == 1 and len(ordered_groups) > 2:
-            filtered_singleton_count += 1
-            continue
         representative_claim = _representative_claim(claims, confidence_lookup)
         by_paper = []
         evidence_types = []
@@ -145,12 +206,7 @@ def build_clusters(
             if not paper_claims:
                 continue
             best_claim = _representative_claim(paper_claims, confidence_lookup)
-            linked_relations = relation_lookup.get(best_claim["claim_id"], [])
             stance = "AGREE"
-            if any(item.get("relation") == "CONTRADICT" for item in linked_relations):
-                stance = "CONTRADICT"
-            elif any(item.get("relation") == "REFINE" for item in linked_relations):
-                stance = "REFINE"
             paper_stances[paper_id] = stance
             claim_evidences = evidence_lookup.get(best_claim["claim_id"], [])
             evidence_types.extend(
@@ -253,9 +309,6 @@ def build_clusters(
                 },
             }
         )
-
-    if len(clusters) >= len(paper_ids) and len(paper_ids) > 1:
-        clusters = clusters[: max(1, len(paper_ids) - 1)]
     multi_paper_clusters = sum(
         1 for cluster in clusters if len(cluster["paper_ids"]) >= 2
     )
@@ -264,7 +317,7 @@ def build_clusters(
         "phase": "phase3",
         "generated_at": generated_at,
         "route": {
-            "mode": "heuristic-selection",
+            "mode": "relation-connected-components",
             "provider_tier": "heuristic",
             "degraded": False,
         },
@@ -273,6 +326,14 @@ def build_clusters(
             "cluster_count": len(clusters),
             "eligible_claim_count": eligible_count,
             "filtered_singleton_count": filtered_singleton_count,
+            "relation_count": relation_count,
+            "linked_relation_count": linked_relation_count,
+            "independent_relation_count": independent_relation_count,
+            "independent_only": bool(
+                relation_count > 0
+                and linked_relation_count == 0
+                and independent_relation_count == relation_count
+            ),
             "multi_paper_cluster_ratio": round(
                 multi_paper_clusters / max(1, len(clusters)), 3
             ),

@@ -895,11 +895,14 @@ def _evaluate_phase3_gate(
     warnings: list[str] = []
     paper_count = len(manifest["papers"])
     cluster_items = clusters.get("clusters", [])
+    independent_only = bool(clusters.get("summary", {}).get("independent_only"))
     if paper_count > 1:
         multi_paper_clusters = [
             item for item in cluster_items if len(item.get("paper_ids", [])) >= 2
         ]
-        if len(cluster_items) >= paper_count or not multi_paper_clusters:
+        if independent_only and not multi_paper_clusters:
+            warnings.append("P3-G01-independent-only")
+        elif len(cluster_items) >= paper_count or not multi_paper_clusters:
             failures.append("P3-G01")
         elif len(multi_paper_clusters) / max(1, len(cluster_items)) < 0.3:
             failures.append("P3-G01")
