@@ -1,14 +1,13 @@
 {
   "workflow": "feature_change",
-  "phase": "executing",
+  "phase": "mcp_review",
   "card_dir": "docs/cards/2026-03-28-prd-refactor",
   "card_path": "docs/cards/2026-03-28-prd-refactor/card-v2.md",
   "architecture_selected": true,
   "selected_option": "Option B — PRD-aligned clean-slate refactor on top of current infra",
   "ask_allowed": false,
   "allowed_next_agents": [
-    "python",
-    "python-execute"
+    "python"
   ],
   "plan_locked": true,
   "replay_locked": true,

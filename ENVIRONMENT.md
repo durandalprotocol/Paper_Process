@@ -9,6 +9,25 @@
 - Schema root: `schemas/`
 - Active workflow discipline: docs-first, card-first, replay-aware execute
 
+## OpenCode SDK baseline
+
+- Project config: `opencode.json` with `default_agent=python`
+- Project-local runtime controls live under `.opencode/agents/`, `.opencode/plugins/`, `.opencode/runtime/`, `.opencode/skills/`
+- External OpenCode plugins enabled:
+  - `@tarquinen/opencode-dcp@latest`
+  - `opencode-shell-strategy@latest`
+  - `opencode-md-table-formatter@latest`
+- `bun` is required when validating local plugin imports or refreshing `.opencode` dependencies
+- Bootstrap baseline:
+
+```powershell
+python -m pip install -r requirements.txt
+if (Get-Command bun -ErrorAction SilentlyContinue) { 'bun ready' } else { 'missing bun' }
+Push-Location .opencode
+bun install
+Pop-Location
+```
+
 ## Configuration authority
 
 Only these runtime groups are part of the target architecture:

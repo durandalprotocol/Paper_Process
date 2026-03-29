@@ -42,9 +42,13 @@ description: "为当前 Python 单仓库项目输出完整 Debug 规划，并写
 - ✅ 先复现，再规划修复
 - ✅ 同一故障至少复现 2 次，且失败签名一致
 - ✅ README / ENVIRONMENT / docs 更新计划为 P0
+- ✅ 必须显式读取 PRD，并把“对齐 PRD”作为 debug 规划与修复方向的正式主约束
+- ✅ 必须默认追求当前阶段约束下的最优实现，不允许把临时修补或“先能跑”当成合格修复计划
 - ✅ 测试命令必须为真实程序命令
 - ✅ 必须创建或升级 card
 - ✅ 必须写出 `git-management-vN.md`
+- ✅ 若 audit 仍阻断，必须继续补强复现、根因、方案与证据，直到 audit 不再阻断；不是等待人类确认是否继续
+- ✅ 必须写出 PRD 对齐 / 最优实现监督产物
 - ❌ 禁止未复现就给修复计划
 - ❌ 禁止只给“可能原因”不提供证据
 - ❌ 禁止直接修改文件（本阶段仅规划）
@@ -93,7 +97,8 @@ rg -n "报错关键词|函数名|模块名|PLAN_LOCKED" *.py schemas README.md E
 ## 步骤 8：修复触点计划
 必须输出：
 - 修复触点文件 / 函数
-- 最小修复策略
+- 当前阶段最优实现策略
+- 对齐 PRD 说明
 - 回归验证点
 - 风险与回滚方式
 
@@ -113,6 +118,9 @@ rg -n "报错关键词|函数名|模块名|PLAN_LOCKED" *.py schemas README.md E
 并且必须写入：
 - `artifacts/validation-targets.json`
 - `git-management-vN.md`
+- `prd-alignment-review-vN.md`
+- `optimality-review-vN.md`
+- `artifacts/prd-audit-result.json`
 
 ## 步骤 11：PLAN_LOCKED 锁定校验
 仅当以下全部满足时可设为 `true`：
@@ -123,6 +131,9 @@ rg -n "报错关键词|函数名|模块名|PLAN_LOCKED" *.py schemas README.md E
 - [ ] 修复触点计划已明确
 - [ ] `artifacts/validation-targets.json` 已写入
 - [ ] `git-management-vN.md` 已写入
+- [ ] `prd-alignment-review-vN.md` 已写入
+- [ ] `optimality-review-vN.md` 已写入
+- [ ] `artifacts/prd-audit-result.json` 已写入且结论允许推进
 - [ ] README / ENVIRONMENT / docs 更新计划已明确
 - [ ] 文档优先级表中 P0 已完成
 - [ ] 真实回归命令已明确
@@ -140,6 +151,8 @@ rg -n "报错关键词|函数名|模块名|PLAN_LOCKED" *.py schemas README.md E
 - 证据定位
 - 根因假设验证表
 - 修复触点计划
+- PRD 对齐说明
+- 最优实现说明
 - 文档优先级表
 - 计划锁定状态（PLAN_LOCKED）
 - card 路径

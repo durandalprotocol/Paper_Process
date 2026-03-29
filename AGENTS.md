@@ -12,14 +12,6 @@
 
 ## 关键边界
 
-### 当前仓库实现 authority
-- 产品 authority：`human_input_doc/architecturePRD.md`
-- 质量 authority：`human_input_doc/20260328-quality_/20260328-quality.md`
-- 目标架构：`Option B — PRD-aligned clean-slate refactor on top of current infra`
-- 只允许 `L1/L2`；`L3` 与 compatibility path 不是目标执行面
-- canonical path：`text.json + visuals.json -> prepared.md -> extraction.json -> phase2/3 outputs`
-- 每次 live 调用必须显式 timeout；默认 paper concurrency 目标 `32`，network worker 按需最高 `128`
-
 ### phase 是运行态控制面
 - 文件：`.opencode/runtime/current-phase.json`
 - 只保存轻量状态：workflow、phase、card_dir、card_path、selected_option、plan_locked、replay_locked、allowed_next_agents、replay_card_path、regression_profile_path 等
@@ -27,11 +19,21 @@
 
 ### card 目录是业务产物面
 - 路径：`docs/cards/YYYY-MM-DD-[topic]/`
-- 负责沉淀：`card-vN.md`、`architecture-scan-vN.md`、`architecture-review-vN.md`、`ask-notes-vN.md`、`replay-plan-vN.md`、`replay-sources-vN.md`、`replay-report-vN.md`、`git-management-vN.md`、`execute-report-vN.md`、`test-report-vN.md`、`artifacts/*.json`
+- 负责沉淀：`card-vN.md`、`architecture-scan-vN.md`、`architecture-review-vN.md`、`ask-notes-vN.md`、`replay-plan-vN.md`、`replay-sources-vN.md`、`replay-report-vN.md`、`git-management-vN.md`、`execute-report-vN.md`、`test-report-vN.md`、`prd-alignment-review-vN.md`、`optimality-review-vN.md`、`agent-review-vN.md`、`artifacts/*.json`
 - execute / test 只认最新且 `PLAN_LOCKED=true` 的 `card-vN.md`
 - 进入 execute / test 前必须存在 `artifacts/validation-targets.json`
+- 若存在人类输入文档，进入 execute / test 前还应存在 `artifacts/human-acceptance-contract.json`
+- 进入 execute / test 前必须存在最新 `artifacts/prd-audit-result.json`
 - 进入 execute 前必须存在最新 `git-management-vN.md`，并写明提交分组、全仓提交要求、回退点与提交消息规则
 - replay 资产、数据来源卡、regression profile 必须和当前 card 目录绑定
+- 规划、执行、测试都必须显式写出“最优实现”与“对齐 PRD”，不能退化成“先能跑”
+- 默认行为必须是持续推进、持续自审、持续迭代，直到 audit 不再阻断；不是等待人类确认是否继续
+
+### human_input_doc 是人类目标输入面
+- 路径：`human_input_doc/`
+- 只负责描述目标架构、目标结果、验收门槛、PRD、结果 review
+- 默认不写代码细节、patch 分组、命令细节
+- agent 若采用这些输入，必须沉淀为当前 card 目录下的 `artifacts/human-acceptance-contract.json`
 
 ## 主 agent：python
 
@@ -44,6 +46,7 @@
 - 原生委派子 agent
 - 审核正式产物
 - 推进到下一阶段
+- 在 scan 后 / draft 后 / execute 后 / test 后显式调用 PRD/最优实现硬监督子 agent，并且只有 audit 允许推进时才推进 phase
 
 禁止：
 - 不直接代写 feature / debug 的正式计划正文
@@ -75,8 +78,10 @@ feature_intake
 - ask 默认禁止；只有 `ask_allowed=true` 时才可进入
 - `PLAN_LOCKED=true` 前禁止 replay_build / execute / test
 - `replay_locked=true` 前禁止 execute
+- `artifacts/prd-audit-result.json` 未就绪前禁止 plan_locked / execute / test
 - `git-management-vN.md` 未就绪前禁止 execute
 - test 不得把 replay 结果当最终结论
+- feature / debug plan、execute、test 都必须显式强调“最优实现”与“对齐 PRD”
 
 ## python-feature-plan 的两模式
 
@@ -93,8 +98,9 @@ feature_intake
 - 必须基于已选架构与当前 card 目录中已有产物补全或升级正式 `card-vN.md`
 - 必须写出 `artifacts/validation-targets.json`
 - 必须写出或升级 `git-management-vN.md`
+- 必须写出或升级 `prd-alignment-review-vN.md`、`optimality-review-vN.md` 与 `artifacts/prd-audit-result.json`
 - 必须完成 `PLAN_LOCKED` 校验
-- 必须在正式 card 中写明 replay build 输入、真实来源要求、回归路径与提交分组 / 回退策略
+- 必须在正式 card 中显式写明“最优实现”与“对齐 PRD”，并写明 replay build 输入、真实来源要求、回归路径与提交分组 / 回退策略
 
 ## Git 管理卡
 
@@ -132,14 +138,35 @@ feature_intake
 项目级插件提供以下工具：
 - `phase_update`：更新 `.opencode/runtime/current-phase.json`
 
+共享 tools agents：
+- `python-context-tools`
+- `python-regression-tools`
+- `python-git-tools`
+- `python-ui-check-tools`
+- `python-card-tools`
+
+共享硬监督子 agent：
+- `python-prd-audit`
+
 主 agent 使用规则：
 - `feature_arch_scan` 阶段原生委派 `python-feature-plan`
 - `feature_plan_draft` 阶段原生委派 `python-feature-plan`
 - `replay_build` 阶段原生委派 `python-replay-build`
+- 主 agent 与业务子 agent 都可显式调用上述 tools agents 与 `python-prd-audit`
+- 主 agent 在 scan 后 / draft 后 / execute 后 / test 后必须显式调用 `python-prd-audit` 做 PRD、architecture、最优实现与最终原始结果硬监督
+- 若 audit 仍阻断，主 agent 必须继续组织修正、复审与再 audit，直到 audit 不再阻断；只有出现真实业务决策缺口时才允许回问人类
 - 每次 phase 推进前后都先读取最新 `current-phase.json`
 - 收到子 agent 结果后，优先读取 card 目录中的最新产物再做审核
 - 推进到 executing 前，必须确认 `git-management-vN.md` 已就绪且与 locked card 一致
-- `phase-guard.ts` 只负责 transition guard 与产物存在性校验，不再负责子会话创建 / 续跑
+- `phase-guard.ts` 只负责 transition guard，并且只把最新 `artifacts/prd-audit-result.json` 当作硬性产物门槛；其他业务产物仍由主 agent / 业务子 agent / review 自行负责，不再负责子会话创建 / 续跑
+
+tools 调用协议：
+- 调用 tools 前，caller 必须显式提供当前 `workflow` / `phase` / `card_dir` / `card_path`
+- 调用 tools 前，caller 必须显式提供当前 PRD 路径或 PRD 指针，以及本次调用服务的 PRD 缺口
+- 若存在 `artifacts/human-acceptance-contract.json` 与 `artifacts/validation-targets.json`，caller 必须一并传入
+- tools 返回后，caller 必须回读 card / artifacts 实际产物，再自己判断是否满足“最优实现”与“对齐 PRD”
+- `python-prd-audit` 返回后，caller 必须先确认 audit 已逐项说明哪些是原始产物、为什么它们影响后续流程、缺陷是什么；否则不得推进 phase
+- tools 不得替 caller 宣布 phase 推进、锁定、测试通过或任务完成
 
 ## Compact 恢复规则
 
@@ -182,7 +209,9 @@ feature_intake
 ## Execute / Test 边界
 
 ### execute
-- 必须读取 locked card、`git-management-vN.md`、replay 资产、replay 数据来源卡、regression profile
+- 必须读取 locked card、PRD、`git-management-vN.md`、replay 资产、replay 数据来源卡、regression profile
+- 若存在 `artifacts/human-acceptance-contract.json`，必须优先按其中目标结果与验收门槛评估产物质量
+- 必须默认追求当前阶段约束下的最优实现，并且每一轮都显式审查是否对齐 PRD
 - 每完成一组强相关改动，必须立即做最小相关真实回归并立刻执行一次全仓 commit
 - 每次提交都必须记录 commit hash、提交前摘要、验证命令与回退点说明
 - 若涉及 UI / 交互 / CLI 可见行为，必须立即做对应真实入口验证
@@ -192,4 +221,7 @@ feature_intake
 ### test
 - 必须使用非 replay 真实数据
 - 必须运行真实命令与必要的真实交互
+- 若存在 `artifacts/human-acceptance-contract.json`，最终通过/不通过必须优先按其 hard gates 与 release gate 判定
+- 必须先默认完成模型自我审查，并显式判断当前结果是否对齐 PRD、是否达到了当前阶段应有的最优实现
+- 主 agent 在读取 execute / test 关键原始产物后，必须写出或升级 `agent-review-vN.md`，明确记录已覆盖 PRD/architecture、当前缺陷与下一轮迭代方向
 - replay 结果只能作为参考，不得直接视为最终结论

@@ -21,6 +21,24 @@ type RuntimeState = {
   real_data_sources_confirmed?: boolean;
 };
 
+type PrdAuditResult = {
+  card_path?: string | null;
+  review_scope?: string | null;
+  reviewed_artifacts?: unknown[];
+  reviewed_prd_items?: unknown[];
+  reviewed_architecture_items?: unknown[];
+  artifact_judgements?: unknown[];
+  alignment_status?: string | null;
+  architecture_alignment_status?: string | null;
+  optimality_status?: string | null;
+  result_alignment_status?: string | null;
+  blocking_issues?: unknown[];
+  non_blocking_issues?: unknown[];
+  missing_evidence?: unknown[];
+  recommended_next_action?: string | null;
+  can_advance_phase?: boolean;
+};
+
 const FEATURE_WORKFLOW = "feature_change";
 const DEBUG_WORKFLOW = "debug_fix";
 const IDLE_WORKFLOW = "idle";
@@ -33,7 +51,18 @@ const DEFAULT_STATE: RuntimeState = {
   architecture_selected: false,
   selected_option: null,
   ask_allowed: false,
-  allowed_next_agents: ["python", "python-init", "python-debug-plan", "python-feature-plan"],
+  allowed_next_agents: [
+    "python",
+    "python-init",
+    "python-debug-plan",
+    "python-feature-plan",
+    "python-context-tools",
+    "python-card-tools",
+    "python-regression-tools",
+    "python-ui-check-tools",
+    "python-git-tools",
+    "python-prd-audit",
+  ],
   plan_locked: false,
   replay_locked: false,
   require_mcp_review: false,
@@ -56,13 +85,7 @@ const FEATURE_PHASES = new Set([
   "done",
 ]);
 
-const DEBUG_PHASES = new Set([
-  "debug_plan",
-  "executing",
-  "testing",
-  "mcp_review",
-  "done",
-]);
+const DEBUG_PHASES = new Set(["debug_plan", "executing", "testing", "mcp_review", "done"]);
 
 const FEATURE_PHASE_ORDER = [
   "idle",
@@ -312,124 +335,142 @@ function requireCardPointers(state: RuntimeState, phase: string) {
   }
 }
 
-async function listCardFiles(directory: string, state: RuntimeState) {
-  if (!state.card_dir) return [] as string[];
+function normalizeRepoRelative(value: string | null | undefined) {
+  return value ? value.replace(/\\/g, "/") : null;
+}
+
+async function assertPathExists(targetPath: string, message: string) {
   try {
-    const target = path.join(directory, state.card_dir);
-    const entries = await fs.readdir(target, { withFileTypes: true });
-    const files: string[] = [];
-    for (const entry of entries) {
-      if (entry.isFile()) files.push(entry.name);
-      if (entry.isDirectory() && entry.name === "artifacts") {
-        const artifacts = await fs.readdir(path.join(target, entry.name), { withFileTypes: true });
-        for (const artifact of artifacts) {
-          if (artifact.isFile()) files.push(`artifacts/${artifact.name}`);
-        }
-      }
-    }
-    return files.sort();
+    await fs.access(targetPath);
   } catch {
-    return [] as string[];
+    throw new Error(message);
   }
 }
 
-async function fileExists(file: string | null | undefined) {
-  if (!file) return false;
+function cardDirectoryPath(directory: string, state: RuntimeState) {
+  requireCardPointers(state, state.phase ?? "unknown");
+  return path.join(directory, state.card_dir!);
+}
+
+async function ensureCardContext(directory: string, state: RuntimeState, stage: string) {
+  requireCardPointers(state, stage);
+  await assertPathExists(
+    cardDirectoryPath(directory, state),
+    `${stage} 前 card_dir 指向的目录不存在: ${state.card_dir}`,
+  );
+  await assertPathExists(
+    path.join(directory, state.card_path!),
+    `${stage} 前 card_path 指向的文件不存在: ${state.card_path}`,
+  );
+}
+
+function ensureNonEmptyArray(value: unknown, message: string) {
+  if (!Array.isArray(value) || value.length === 0) {
+    throw new Error(message);
+  }
+}
+
+function ensurePresentString(value: unknown, message: string) {
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new Error(message);
+  }
+}
+
+async function readAuditResult(
+  directory: string,
+  state: RuntimeState,
+  stage: string,
+): Promise<PrdAuditResult> {
+  requireCardPointers(state, stage);
+  const auditPath = path.join(cardDirectoryPath(directory, state), "artifacts", "prd-audit-result.json");
+  let raw: string;
   try {
-    await fs.access(file);
-    return true;
+    raw = await fs.readFile(auditPath, "utf-8");
   } catch {
-    return false;
+    throw new Error(
+      `${stage} 前必须存在 artifacts/prd-audit-result.json；phase-guard 只把 audit 作为硬性产物门槛。`,
+    );
+  }
+
+  try {
+    return JSON.parse(raw) as PrdAuditResult;
+  } catch (error) {
+    throw new Error(
+      `${stage} 前 artifacts/prd-audit-result.json 必须是合法 JSON: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
+    );
   }
 }
 
-function hasVersionedMarkdown(files: string[], prefix: string) {
-  const pattern = new RegExp(`^${prefix}-v\\d+\\.md$`);
-  return files.some((name) => pattern.test(name));
-}
+async function ensureAuditGate(
+  directory: string,
+  state: RuntimeState,
+  stage: string,
+  expectedScopes: string[],
+) {
+  await ensureCardContext(directory, state, stage);
+  const audit = await readAuditResult(directory, state, stage);
 
-function assertRequiredFiles(files: string[], required: string[], stage: string) {
-  const missing = required.filter((name) => !files.includes(name));
-  if (missing.length > 0) {
-    throw new Error(`${stage} 缺少必需产物: ${missing.join(", ")}`);
-  }
-}
-
-function ensureGitManagementCard(files: string[], stage: string) {
-  if (!hasVersionedMarkdown(files, "git-management")) {
-    throw new Error(`${stage} 前必须存在 git-management-vN.md`);
-  }
-}
-
-async function ensureScanArtifacts(directory: string, state: RuntimeState, stage: string) {
-  requireCardPointers(state, stage);
-  const files = await listCardFiles(directory, state);
-  if (!hasVersionedMarkdown(files, "architecture-scan")) {
-    throw new Error(`${stage} 前必须存在 architecture-scan-vN.md`);
-  }
-  assertRequiredFiles(
-    files,
-    [
-      "artifacts/repo-map.json",
-      "artifacts/dependency-map.json",
-      "artifacts/affected-files.json",
-    ],
-    stage,
+  ensurePresentString(
+    audit.review_scope,
+    `${stage} 前 audit 必须显式写出 review_scope，并标明本轮是 scan / draft / execute / test 中的哪一类审查。`,
   );
-  return files;
-}
+  if (!expectedScopes.includes(audit.review_scope!)) {
+    throw new Error(
+      `${stage} 前 audit.review_scope=${audit.review_scope} 不满足要求；当前阶段要求 scope ∈ ${expectedScopes.join(
+        ", ",
+      )}。`,
+    );
+  }
 
-async function ensureReviewReady(directory: string, state: RuntimeState, stage: string) {
-  const files = await ensureScanArtifacts(directory, state, stage);
-  if (!state.architecture_selected || !state.selected_option) {
-    throw new Error(`${stage} 前必须已确认 architecture_selected=true 且 selected_option 非空`);
+  if (audit.can_advance_phase !== true) {
+    throw new Error(`${stage} 前 audit.can_advance_phase 必须为 true，否则 phase-guard 不允许推进。`);
   }
-  if (!hasVersionedMarkdown(files, "architecture-review")) {
-    throw new Error(`${stage} 前必须存在 architecture-review-vN.md`);
-  }
-  return files;
-}
 
-async function ensureLockedPlanArtifacts(directory: string, state: RuntimeState, stage: string) {
-  requireCardPointers(state, stage);
-  const files = await listCardFiles(directory, state);
-  if (!hasVersionedMarkdown(files, "card")) {
-    throw new Error(`${stage} 前必须存在 card-vN.md`);
-  }
-  assertRequiredFiles(files, ["artifacts/validation-targets.json"], stage);
-  const cardExists = await fileExists(path.join(directory, state.card_path!));
-  if (!cardExists) {
-    throw new Error(`${stage} 前 card_path 指向的文件不存在: ${state.card_path}`);
-  }
-  return files;
-}
-
-async function ensureReplayArtifacts(directory: string, state: RuntimeState, stage: string) {
-  requireCardPointers(state, stage);
-  const files = await listCardFiles(directory, state);
-  if (!hasVersionedMarkdown(files, "replay-plan")) {
-    throw new Error(`${stage} 前必须存在 replay-plan-vN.md`);
-  }
-  if (!hasVersionedMarkdown(files, "replay-sources")) {
-    throw new Error(`${stage} 前必须存在 replay-sources-vN.md`);
-  }
-  if (!hasVersionedMarkdown(files, "replay-report")) {
-    throw new Error(`${stage} 前必须存在 replay-report-vN.md`);
-  }
-  assertRequiredFiles(files, ["artifacts/regression-profile.json"], stage);
-  const replayCardExists = await fileExists(
-    state.replay_card_path ? path.join(directory, state.replay_card_path) : null,
+  ensureNonEmptyArray(
+    audit.reviewed_prd_items,
+    `${stage} 前 audit 必须显式写出 reviewed_prd_items，不能只给过程结论。`,
   );
-  if (!replayCardExists) {
-    throw new Error(`${stage} 前 replay_card_path 必须指向当前 card 目录中的有效 replay-sources-vN.md`);
-  }
-  const regressionExists = await fileExists(
-    state.regression_profile_path ? path.join(directory, state.regression_profile_path) : null,
+  ensureNonEmptyArray(
+    audit.reviewed_architecture_items,
+    `${stage} 前 audit 必须显式写出 reviewed_architecture_items，不能跳过 architecture 对齐审查。`,
   );
-  if (!regressionExists) {
-    throw new Error(`${stage} 前 regression_profile_path 必须指向有效 artifacts/regression-profile.json`);
+  ensureNonEmptyArray(
+    audit.reviewed_artifacts,
+    `${stage} 前 audit 必须显式写出 reviewed_artifacts，并说明实际读过哪些产物。`,
+  );
+  ensureNonEmptyArray(
+    audit.artifact_judgements,
+    `${stage} 前 audit 必须显式写出 artifact_judgements，说明哪些是原始产物、为什么它们会影响后续流程、以及它们的具体缺陷。`,
+  );
+
+  ensurePresentString(audit.alignment_status, `${stage} 前 audit 必须显式写出 alignment_status。`);
+  ensurePresentString(
+    audit.architecture_alignment_status,
+    `${stage} 前 audit 必须显式写出 architecture_alignment_status。`,
+  );
+  ensurePresentString(audit.optimality_status, `${stage} 前 audit 必须显式写出 optimality_status。`);
+  ensurePresentString(
+    audit.result_alignment_status,
+    `${stage} 前 audit 必须显式写出 result_alignment_status。`,
+  );
+
+  if (Array.isArray(audit.blocking_issues) && audit.blocking_issues.length > 0) {
+    throw new Error(`${stage} 前 audit.blocking_issues 不能为空；存在阻断项时不允许推进 phase。`);
   }
-  return files;
+
+  if (
+    normalizeRepoRelative(audit.card_path) &&
+    normalizeRepoRelative(state.card_path) &&
+    normalizeRepoRelative(audit.card_path) !== normalizeRepoRelative(state.card_path)
+  ) {
+    throw new Error(
+      `${stage} 前 audit.card_path=${audit.card_path} 与当前 state.card_path=${state.card_path} 不一致；必须先对当前 card 重新审查。`,
+    );
+  }
+
+  return audit;
 }
 
 async function validatePhaseUpdate(
@@ -455,17 +496,14 @@ async function validatePhaseUpdate(
     throw new Error(`workflow=${requestedWorkflow} 不允许 phase=${nextInput.phase}`);
   }
 
-  const currentWorkflow =
-    current.workflow ?? inferWorkflowFromPhase(current.phase) ?? IDLE_WORKFLOW;
+  const currentWorkflow = current.workflow ?? inferWorkflowFromPhase(current.phase) ?? IDLE_WORKFLOW;
   const currentPhase = current.phase ?? "idle";
   const nextPhase = nextInput.phase ?? "idle";
 
   let next = { ...nextInput, workflow: targetWorkflow, phase: nextPhase };
 
-  const workflowChanged =
-    requestedWorkflow !== undefined && targetWorkflow !== currentWorkflow;
-  const phaseChanged =
-    requestedPhase !== undefined && nextPhase !== currentPhase;
+  const workflowChanged = requestedWorkflow !== undefined && targetWorkflow !== currentWorkflow;
+  const phaseChanged = requestedPhase !== undefined && nextPhase !== currentPhase;
 
   const rollbackLike =
     workflowChanged ||
@@ -495,27 +533,34 @@ async function validatePhaseUpdate(
   if (nextPhase === "feature_arch_scan") {
     requireCardPointers(next, nextPhase);
   }
+
   if (nextPhase === "feature_arch_review") {
-    await ensureScanArtifacts(directory, next, nextPhase);
+    requireCardPointers(next, nextPhase);
+    await ensureAuditGate(directory, next, nextPhase, ["scan"]);
   }
+
   if (nextPhase === "feature_plan_draft") {
-    await ensureReviewReady(directory, next, nextPhase);
+    requireCardPointers(next, nextPhase);
+    if (!next.architecture_selected || !next.selected_option) {
+      throw new Error(`${nextPhase} 前必须已确认 architecture_selected=true 且 selected_option 非空`);
+    }
   }
+
   if (nextPhase === "plan_locked") {
     if (next.plan_locked !== true) {
       throw new Error("进入 plan_locked 前必须先满足 PLAN_LOCKED=true");
     }
-    await ensureReviewReady(directory, next, nextPhase);
-    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
-    ensureGitManagementCard(files, nextPhase);
+    await ensureCardContext(directory, next, nextPhase);
+    await ensureAuditGate(directory, next, nextPhase, ["draft"]);
   }
+
   if (nextPhase === "replay_build") {
     if (next.plan_locked !== true) {
       throw new Error("进入 replay_build 前必须先满足 PLAN_LOCKED=true");
     }
-    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
-    ensureGitManagementCard(files, nextPhase);
+    await ensureCardContext(directory, next, nextPhase);
   }
+
   if (nextPhase === "replay_locked") {
     if (next.replay_locked !== true) {
       throw new Error("进入 replay_locked 前必须先满足 replay_locked=true");
@@ -526,9 +571,12 @@ async function validatePhaseUpdate(
     if (next.plan_locked !== true) {
       throw new Error("进入 replay_locked 前必须仍保持 PLAN_LOCKED=true");
     }
-    await ensureLockedPlanArtifacts(directory, next, nextPhase);
-    await ensureReplayArtifacts(directory, next, nextPhase);
+    if (!next.replay_card_path || !next.regression_profile_path) {
+      throw new Error("进入 replay_locked 前必须写入 replay_card_path 与 regression_profile_path");
+    }
+    await ensureCardContext(directory, next, nextPhase);
   }
+
   if (nextPhase === "executing") {
     if (next.plan_locked !== true) {
       throw new Error("进入 executing 前必须仍保持 PLAN_LOCKED=true");
@@ -536,18 +584,22 @@ async function validatePhaseUpdate(
     if (targetWorkflow === FEATURE_WORKFLOW && next.replay_locked !== true) {
       throw new Error("feature workflow 进入 executing 前必须先满足 replay_locked=true");
     }
-    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
-    ensureGitManagementCard(files, nextPhase);
-    if (targetWorkflow === FEATURE_WORKFLOW) {
-      await ensureReplayArtifacts(directory, next, nextPhase);
+    if (targetWorkflow === DEBUG_WORKFLOW && currentPhase === "debug_plan") {
+      await ensureAuditGate(directory, next, nextPhase, ["draft"]);
+    } else {
+      await ensureCardContext(directory, next, nextPhase);
     }
   }
+
   if (nextPhase === "testing") {
     if (next.plan_locked !== true) {
       throw new Error("进入 testing 前必须仍保持 PLAN_LOCKED=true");
     }
-    const files = await ensureLockedPlanArtifacts(directory, next, nextPhase);
-    ensureGitManagementCard(files, nextPhase);
+    await ensureAuditGate(directory, next, nextPhase, ["execute"]);
+  }
+
+  if (currentPhase === "testing" && (nextPhase === "mcp_review" || nextPhase === "done")) {
+    await ensureAuditGate(directory, next, nextPhase, ["test"]);
   }
 
   return next;
@@ -605,9 +657,7 @@ export default async function phaseGuardPlugin() {
           const current = await readState(context.directory);
           const nextInput: RuntimeState = {
             ...current,
-            ...Object.fromEntries(
-              Object.entries(args).filter(([, value]) => value !== undefined),
-            ),
+            ...Object.fromEntries(Object.entries(args).filter(([, value]) => value !== undefined)),
           };
           const next = await validatePhaseUpdate(
             current,
@@ -643,16 +693,22 @@ export default async function phaseGuardPlugin() {
           `- allowed_phase_transitions=${nextPhases.join(", ") || "(none)"}`,
           "",
           "- 支持同 workflow 与跨 workflow 任意回退；回退时自动清理不再成立的锁、路径和确认位。",
-          "- 前进仍按严格 phase transition 与产物校验执行。",
+          "- 前进仍按严格 phase transition 与状态位校验执行。",
           "- feature_arch_scan 阶段由主 agent 原生委派给 python-feature-plan；这是 feature 阶段唯一允许全仓扫描的阶段。",
           "- feature_plan_draft 阶段由主 agent 原生委派给 python-feature-plan；禁止 repo-wide rescan，连续性依赖当前 card 目录产物，而不是 session id。",
           "- replay_build 阶段由主 agent 原生委派给 python-replay-build，并在推进 replay_locked 前审查 replay 真实来源与 regression profile。",
           "- plan_locked=false 时，禁止推进 replay_build / execute / test。",
           "- replay_locked=false 时，禁止推进 execute。",
-          "- plan_locked / replay_build / executing / testing 前，都必须能在当前 card 目录读到最新 git-management-vN.md。",
-          "- execute 阶段必须遵守“每组强相关改动 -> 最小相关回归 -> 全仓 commit”的节奏，不允许只 add 不 commit。",
+          "- phase-guard.ts 只把 artifacts/prd-audit-result.json 当作唯一硬性产物门槛；其他 card 产物由主 agent、业务子 agent 与审查流程自行负责。",
+          "- feature_arch_scan -> feature_arch_review 前必须先有 scope=scan 且 can_advance_phase=true 的 audit。",
+          "- feature_plan_draft -> plan_locked，以及 debug_plan -> executing 前必须先有 scope=draft 且 can_advance_phase=true 的 audit。",
+          "- executing -> testing 前必须先有 scope=execute 且 can_advance_phase=true 的 audit。",
+          "- testing -> mcp_review / done 前必须先有 scope=test 且 can_advance_phase=true 的 audit。",
+          "- audit 必须默认高怀疑，并显式写出 reviewed_artifacts、reviewed_prd_items、reviewed_architecture_items 与 artifact_judgements；否则视为证据不足。",
+          "- python-prd-audit 是公开可见的硬监督子 agent；主 agent 与业务子 agent 都可以显式调用它，但推进 phase 的决定仍由 caller 完成。",
+          "- execute 阶段必须围绕 PRD 推进当前阶段最优实现，并遵守“每组强相关改动 -> 最小相关回归 -> 全仓 commit”的节奏；小步的是验证与提交粒度，不是实现质量标准。",
           "- ask_allowed=false 时，不要走 python-ask。",
-          "- test 阶段不得把 replay 结果当最终结论，正式测试必须使用非 replay 真实数据。",
+          "- test 阶段不得把 replay 结果当最终结论，正式测试必须使用非 replay 真实数据，并默认先自行审查是否对齐 PRD、是否达到当前阶段最优实现。",
           "- compact 后恢复时，先读 .opencode/runtime/current-phase.json，再读当前 card 目录最新产物。",
         ].join("\n"),
       );

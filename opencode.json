@@ -3,7 +3,9 @@
   "share": "disabled",
   "default_agent": "python",
   "plugin": [
-    "@tarquinen/opencode-dcp@latest"
+    "@tarquinen/opencode-dcp@latest",
+    "opencode-shell-strategy@latest",
+    "opencode-md-table-formatter@latest"
   ],
   "experimental": {
     "rmcp_client": true,

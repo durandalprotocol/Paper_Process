@@ -24,8 +24,9 @@ description: "为当前 Python 单仓库项目输出完整 Feature 规划，并�
 步骤 7B: mode=draft 时确认已选架构与范围边界（必须）
 步骤 8B: mode=draft 时填写文档优先级表（必须）
 步骤 9B: mode=draft 时补全或升级正式 card
-步骤 10B: mode=draft 时执行 PLAN_LOCKED 锁定校验
-步骤 11B: mode=draft 时按完整格式输出计划
+步骤 10B: mode=draft 时写入 PRD 对齐 / 最优实现监督产物
+步骤 11B: mode=draft 时执行 PLAN_LOCKED 锁定校验
+步骤 12B: mode=draft 时按完整格式输出计划
 ```
 
 **检查点**：
@@ -42,6 +43,9 @@ description: "为当前 Python 单仓库项目输出完整 Feature 规划，并�
 - [ ] mode=draft 时已创建或升级正式 card
 - [ ] mode=draft 时已写入 `artifacts/validation-targets.json`
 - [ ] mode=draft 时已写入 `git-management-vN.md`
+- [ ] mode=draft 时已写入 `prd-alignment-review-vN.md`
+- [ ] mode=draft 时已写入 `optimality-review-vN.md`
+- [ ] mode=draft 时已写入 `artifacts/prd-audit-result.json`
 - [ ] mode=draft 时已输出计划锁定状态（PLAN_LOCKED）
 
 ---
@@ -52,12 +56,15 @@ description: "为当前 Python 单仓库项目输出完整 Feature 规划，并�
 - ✅ `mode=scan` 是 feature 阶段唯一允许全仓扫描的阶段
 - ✅ `mode=draft` 禁止 repo-wide rescan
 - ✅ 文档（README / ENVIRONMENT / AGENTS / docs）优先级为 P0
+- ✅ 必须显式读取 PRD，并把“对齐 PRD”作为正式规划主约束
+- ✅ 必须默认追求当前阶段约束下的最优实现，并在正式计划中论证为什么当前方案是最优实现
 - ✅ 所有测试命令必须是程序真实命令
 - ✅ 规划产物必须写入当前 card 目录
 - ✅ 正式计划必须写入 `docs/cards/YYYY-MM-DD-[topic]/card-vN.md`
 - ✅ `mode=draft` 必须写出或升级 `git-management-vN.md`
 - ✅ 若同主题已有 card，必须升级到下一个版本号
 - ✅ 输出给用户的计划正文必须与 card 中计划正文一致
+- ✅ 若 audit 仍阻断，必须继续补强方案、补齐证据并再次审查，直到 audit 不再阻断；不是等待人类确认是否继续
 - ❌ 禁止直接改业务代码
 - ❌ 禁止把 chat 摘要当作 card 正文
 - ❌ 禁止用 pytest 或 tests 脚本替代真实命令
@@ -103,6 +110,7 @@ Write-Output "VIRTUAL_ENV=$env:VIRTUAL_ENV"
 - phase / card 边界
 - 文档职责
 - 当前 workflow 约束
+- 当前 PRD 约束
 
 ## 步骤 5：判定 mode
 - 若 `phase=feature_arch_scan` → `mode=scan`
@@ -213,6 +221,8 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 - 标题与主题
 - 当前版本与上一版本关系
 - 计划正文
+- 显式的 PRD 对齐说明
+- 显式的最优实现说明
 - 触点文件 / 函数
 - 文档更新项
 - Schema / 日志 / 校验计划
@@ -225,6 +235,9 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 并且必须写入：
 - `artifacts/validation-targets.json`
 - `git-management-vN.md`
+- `prd-alignment-review-vN.md`
+- `optimality-review-vN.md`
+- `artifacts/prd-audit-result.json`
 
 `artifacts/validation-targets.json` 至少要覆盖：
 - 执行目标
@@ -239,7 +252,17 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 - 提交消息模板
 - 关键回退点说明
 
-## 步骤 10B：PLAN_LOCKED 锁定校验
+## 步骤 10B：写入 PRD 对齐 / 最优实现监督产物
+必须写清：
+- 当前计划如何对齐 PRD
+- 为什么当前方案属于当前阶段约束下的最优实现
+- 明确拒绝的次优方案 / 临时方案 / 低标准方案
+- 当前阻断项、缺失证据、是否允许推进到 plan_locked
+
+在 scan 完成后，必须显式调用 `python-prd-audit`；若 audit 阻断，继续修正 scan 产物后再审。
+在 draft 完成后，必须再次显式调用 `python-prd-audit`；若 audit 阻断，继续修正 draft 产物后再审。
+
+## 步骤 11B：PLAN_LOCKED 锁定校验
 仅当以下全部满足时可设为 `true`：
 - [ ] `mode=scan` 已完成并存在 scan 产物
 - [ ] 依赖关系表与变更触点影响表完成
@@ -249,6 +272,9 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 - [ ] Schema / 日志 / 校验计划明确
 - [ ] `artifacts/validation-targets.json` 已写入且与正式 card 一致
 - [ ] `git-management-vN.md` 已写入且与正式 card 中的提交策略一致
+- [ ] `prd-alignment-review-vN.md` 已写入且与正式 card 一致
+- [ ] `optimality-review-vN.md` 已写入且与正式 card 一致
+- [ ] `artifacts/prd-audit-result.json` 已写入且结论允许推进
 - [ ] replay 构建输入、真实来源要求、回归路径明确
 - [ ] 执行命令与真实测试命令明确
 - [ ] 文档优先级表中 P0 已完成
@@ -256,7 +282,7 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 
 否则：`PLAN_LOCKED=false`，禁止进入 execute。
 
-## 步骤 11B：输出完整计划
+## 步骤 12B：输出完整计划
 必须输出：
 - 工作目录
 - 虚拟环境
@@ -264,6 +290,8 @@ rg -n "validate_input|validate_output|validate_file|setup_loggers|log_step|log_d
 - 已读文件
 - 当前 card 目录读取结果
 - Feature 目标与范围
+- PRD 对齐说明
+- 最优实现说明
 - 文档优先级表
 - 显式执行计划
 - 计划锁定状态（PLAN_LOCKED）
