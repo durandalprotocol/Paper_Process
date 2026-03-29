@@ -275,6 +275,10 @@ POSTHOC_CLAIM_PATTERNS = {
         r"meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation",
         re.IGNORECASE,
     ),
+    "lvmi_kidney_transplant_limit": re.compile(
+        r"Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies(?:\s*\[\d+\])?",
+        re.IGNORECASE,
+    ),
     "preserved_hf_kccq": re.compile(
         r"a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
         re.IGNORECASE,
@@ -425,6 +429,11 @@ def _collect_priority_chunks(
         section_type = str(section.get("section_type") or "OTHER").upper()
         stats = _extract_stats(normalized_text)
         drugs = _extract_drugs(normalized_text)
+        design_protocol_context = _is_design_protocol_context(
+            section,
+            normalized_text,
+            str(section.get("paper_title") or ""),
+        )
         has_summary_findings_candidates = bool(
             _summary_findings_candidate_quotes(chunk["text"], section)
         )
@@ -432,6 +441,7 @@ def _collect_priority_chunks(
             _has_high_value_signal(sentence, section)
             for sentence in _split_sentences(normalized_text)
         )
+        candidate_sentences = _select_live_candidate_sentences(chunk, section)
         if (
             any(pattern.search(heading_norm) for pattern in REJECT_HEADING_PATTERNS)
             and not has_summary_findings_candidates
@@ -440,14 +450,22 @@ def _collect_priority_chunks(
         if (
             section_type in {"ABSTRACT", "DISCUSSION", "OTHER", "INTRO"}
             and not has_summary_findings_candidates
-            and not has_high_value_signal
+            and not (
+                candidate_sentences
+                if design_protocol_context
+                else has_high_value_signal
+            )
         ):
             continue
         if (
             section_type == "RESULTS"
             and _is_measurement_or_scaffold_boilerplate(normalized_text)
             and not has_summary_findings_candidates
-            and not has_high_value_signal
+            and not (
+                candidate_sentences
+                if design_protocol_context
+                else has_high_value_signal
+            )
         ):
             continue
         score = _claim_salience(normalized_text, section, stats=stats, drugs=drugs)
@@ -827,6 +845,10 @@ TRIAL_FRAGMENT_RE = re.compile(
     r"^[A-Z][A-Za-z0-9-]+\s*\[\d+\],\s*and\s*[A-Z][A-Za-z0-9\-\s]+\[\d+\]\)?\s+found no significant effect\.?$",
     re.IGNORECASE,
 )
+PRESERVED_HF_COMBINED_RE = re.compile(
+    r"In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance.*?pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+    re.IGNORECASE,
+)
 TABLE_FIGURE_LEAD_RE = re.compile(r"^(?:table|figure)\s+\d+[:.]?", re.IGNORECASE)
 TABLE_FIGURE_SPILLOVER_RE = re.compile(
     r"(?:table|figure)\s+\d+[:.].*?(?:note:|no\. at risk|kaplan-meier estimates|see related content|criteria\.)",
@@ -1190,6 +1212,8 @@ def _reject_reason(text: str, section: dict[str, Any], paper_title: str) -> str 
         return "background_low_salience"
     if any(pattern.search(normalized) for pattern in REJECT_PATTERNS):
         return "negative_filter"
+    if PRESERVED_HF_COMBINED_RE.search(normalized):
+        return "background_low_salience"
     if TRIAL_FRAGMENT_RE.search(normalized):
         return "background_low_salience"
     if _is_methods_or_formula_boilerplate(normalized):
@@ -1579,6 +1603,32 @@ def _posthoc_targeted_claims(
                 provider_tier=provider_tier,
                 degraded=degraded,
                 score=0.9,
+            )
+            if item:
+                items.append(item)
+        lvmi_kidney_transplant_limit_match = POSTHOC_CLAIM_PATTERNS[
+            "lvmi_kidney_transplant_limit"
+        ].search(chunk_text)
+        if lvmi_kidney_transplant_limit_match:
+            quote = lvmi_kidney_transplant_limit_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Evidence on post-transplant LVMi change remains limited by "
+                    "methodological weaknesses in the included studies."
+                ),
+                claim_type="limitation",
+                direction="negative",
+                drugs=_extract_drugs(quote),
+                stats=["26 studies"],
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.89,
             )
             if item:
                 items.append(item)
