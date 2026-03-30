@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse, urlunparse
 
@@ -13,6 +15,7 @@ DATABASE_URL_ENV_KEYS = (
 DEFAULT_CONNECT_TIMEOUT_SEC = 5
 DEFAULT_STATEMENT_TIMEOUT_MS = 30000
 DEFAULT_DB_APP_NAME = "paper-claim-graph"
+REPO_CREDENTIALS_RELATIVE_PATH = Path("credentials") / "credentials.json"
 
 
 @dataclass(frozen=True)
@@ -38,6 +41,19 @@ def _get_first_env(keys: tuple[str, ...]) -> tuple[str, str]:
         if value:
             return key, value
     return "none", ""
+
+
+def _repo_credentials_database_url() -> str:
+    credentials_path = (
+        Path(__file__).resolve().parent.parent.parent / REPO_CREDENTIALS_RELATIVE_PATH
+    ).resolve()
+    if not credentials_path.exists():
+        return ""
+    payload = json.loads(credentials_path.read_text(encoding="utf-8"))
+    database_payload = payload.get("DATABASE")
+    if not isinstance(database_payload, dict):
+        return ""
+    return str(database_payload.get("access_key") or "").strip()
 
 
 def _to_int(raw: str | None, default: int) -> int:
@@ -70,6 +86,10 @@ def redact_database_url(url: str) -> str:
 
 def load_database_runtime_config(*, strict: bool = False) -> DatabaseRuntimeConfig:
     source, url = _get_first_env(DATABASE_URL_ENV_KEYS)
+    if not url:
+        url = _repo_credentials_database_url()
+        if url:
+            source = "repo_credentials"
     if not url:
         if strict:
             raise ValueError("DATABASE_URL 未配置")

@@ -31,6 +31,7 @@ def call_chat_json(
     *,
     system_prompt: str,
     user_content: str | list[Any],
+    expected_json_keys: tuple[str, ...] = (),
     json_mode: bool = False,
     temperature: float = 0.1,
     max_tokens: int = 900,
@@ -47,6 +48,7 @@ def call_chat_json(
         temperature=temperature,
         max_output_tokens=max_tokens,
         response_mime_type="application/json" if json_mode else None,
+        thinking_config=types.ThinkingConfig(thinking_budget=0),
     )
     last_exc: Exception | None = None
     with httpx.Client(http2=False, timeout=timeout) as httpx_client:
@@ -73,7 +75,9 @@ def call_chat_json(
                         raise ProviderCallError(
                             "Provider response did not contain text content."
                         )
-                    parsed = extract_json_payload(raw_text)
+                    parsed = extract_json_payload(
+                        raw_text, expected_keys=expected_json_keys
+                    )
                 return parsed, {
                     "response_id": str(
                         getattr(response_payload, "response_id", "") or ""

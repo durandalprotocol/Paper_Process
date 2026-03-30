@@ -42,12 +42,12 @@ SECTION_CLAIM_LIMITS = {
     "OTHER": 1,
 }
 SECTION_TIER_MAP = {
-    "ABSTRACT": "L2",
-    "RESULTS": "L2",
-    "CONCLUSION": "L2",
-    "INTRO": "L2",
-    "DISCUSSION": "L2",
-    "OTHER": "L2",
+    "ABSTRACT": "L1",
+    "RESULTS": "L1",
+    "CONCLUSION": "L1",
+    "INTRO": "L1",
+    "DISCUSSION": "L1",
+    "OTHER": "L1",
 }
 STAT_PATTERNS = [
     re.compile(pattern, re.IGNORECASE)
@@ -237,6 +237,8 @@ DRUG_PATTERNS = {
 
 DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 4
 DEFAULT_GLOBAL_LLM_CALL_LIMIT = 10
+SAME_VENDOR_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 164
+SAME_VENDOR_GLOBAL_LLM_CALL_LIMIT = 164
 DEFAULT_RETRY_BUDGET_PER_CALL = 2
 DEFAULT_TIMEOUT_PER_CALL_SEC = 45
 MAX_PHASE1_PRIORITY_CHUNKS = 12
@@ -363,28 +365,93 @@ def _average_concurrency(
     return _round_metric(total_weighted_concurrency / max(ended_at - started_at, 0.001))
 
 
+def _shares_live_provider_family(
+    config_groups: dict[str, dict[str, Any]] | None,
+    *,
+    tiers: tuple[str, ...] = ("L1", "L2"),
+) -> bool:
+    groups = config_groups or {}
+    ready_tiers = [tier for tier in tiers if (groups.get(tier) or {}).get("live_ready")]
+    normalized_providers = {
+        str((groups.get(tier) or {}).get("provider") or "").strip().lower()
+        for tier in ready_tiers
+    }
+    return len(ready_tiers) == len(tiers) and len(normalized_providers) == 1
+
+
+def _preferred_route_tier(route_result: dict[str, Any]) -> str:
+    tiers_used = {
+        str(item).strip().upper()
+        for item in route_result.get("provider_tiers_used", [])
+    }
+    if "L1" in tiers_used:
+        return "L1"
+    return str(route_result.get("provider_tier") or "L1").strip().upper() or "L1"
+
+
+def _refresh_route_identity(
+    route_result: dict[str, Any],
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> dict[str, Any]:
+    selected_tier = _preferred_route_tier(route_result)
+    group_payload = (config_groups or {}).get(selected_tier, {})
+    if not group_payload.get("live_ready"):
+        route_result["provider_tier"] = selected_tier
+        return route_result
+    selected_route = build_llm_tier_route(selected_tier, group_payload)
+    for key in [
+        "provider_tier",
+        "provider",
+        "model",
+        "config_source",
+        "configured",
+        "sdk_family",
+        "sdk_reason",
+        "request_mode",
+        "request_path",
+    ]:
+        route_result[key] = selected_route[key]
+    return route_result
+
+
 def _resolve_chunk_concurrency_limit(
-    requested_limit: int | None, priority_chunk_count: int
+    requested_limit: int | None,
+    priority_chunk_count: int,
+    *,
+    config_groups: dict[str, dict[str, Any]] | None = None,
 ) -> int:
     if priority_chunk_count <= 0:
         return 0
     if requested_limit is None:
+        default_limit = (
+            SAME_VENDOR_CHUNK_CONCURRENCY_LIMIT_PER_PAPER
+            if _shares_live_provider_family(config_groups)
+            else DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER
+        )
         return min(
-            DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
+            default_limit,
             priority_chunk_count,
         )
     return max(1, min(int(requested_limit), priority_chunk_count))
 
 
 def _resolve_global_llm_call_limit(
-    requested_limit: int | None, *, chunk_concurrency_limit: int
+    requested_limit: int | None,
+    *,
+    chunk_concurrency_limit: int,
+    config_groups: dict[str, dict[str, Any]] | None = None,
 ) -> int:
     if chunk_concurrency_limit <= 0:
         return 0
     if requested_limit is None:
+        default_limit = (
+            SAME_VENDOR_GLOBAL_LLM_CALL_LIMIT
+            if _shares_live_provider_family(config_groups)
+            else DEFAULT_GLOBAL_LLM_CALL_LIMIT
+        )
         return max(
             chunk_concurrency_limit,
-            DEFAULT_GLOBAL_LLM_CALL_LIMIT,
+            default_limit,
         )
     return max(1, int(requested_limit))
 
@@ -397,7 +464,13 @@ def _resolve_retry_budget(requested_budget: int | None) -> int:
 
 def _classify_live_error(exc: Exception) -> str:
     detail = str(exc).lower()
-    if "429" in detail or "rate limit" in detail:
+    if (
+        "429" in detail
+        or "rate limit" in detail
+        or "官方算力限制" in str(exc)
+        or "算力限制" in str(exc)
+        or "wait a while" in detail
+    ):
         return "rate_limit"
     if "timeout" in detail or "timed out" in detail:
         return "timeout"
@@ -2084,6 +2157,7 @@ def _call_live_claim_json(
             provider_group,
             system_prompt=_claim_system_prompt(),
             user_content=prompt,
+            expected_json_keys=("claims",),
             json_mode=True,
             temperature=0.0,
             max_tokens=_claim_max_tokens(route),
@@ -2299,11 +2373,14 @@ def extract_claims(
             section["paper_title"] = title
     priority_chunks = _collect_priority_chunks(chunks, sections)
     resolved_chunk_concurrency_limit = _resolve_chunk_concurrency_limit(
-        chunk_concurrency_limit_per_paper, len(priority_chunks)
+        chunk_concurrency_limit_per_paper,
+        len(priority_chunks),
+        config_groups=config_groups,
     )
     resolved_global_llm_call_limit = _resolve_global_llm_call_limit(
         global_llm_call_limit,
         chunk_concurrency_limit=resolved_chunk_concurrency_limit,
+        config_groups=config_groups,
     )
     resolved_retry_budget = _resolve_retry_budget(retry_budget_per_call)
     route_result = {
@@ -2566,6 +2643,7 @@ def extract_claims(
     route_result["provider_tiers_used"] = sorted(
         set(route_result["provider_tiers_used"])
     )
+    route_result = _refresh_route_identity(route_result, config_groups)
     phase_finished_perf = perf_counter()
     chunk_duration_ms_values = [
         int(item[1].get("chunk_duration_ms", 0)) for item in chunk_results

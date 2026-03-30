@@ -12,6 +12,7 @@ ALLOWED_GROUPS = ["L1", "L2", "OCR", "EMBEDDING"]
 RUNTIME_FIELDS = ["provider", "model", "base_url", "api_key"]
 GEMINI_NATIVE_PROVIDERS = {"bltcy", "google", "gemini", "google-ai-studio"}
 OPENAI_RESPONSES_PROVIDER_HINTS = {"foxcode", "newcli", "codex"}
+OPENAI_COMPATIBLE_PROVIDER_HINTS = {"foxcode", "newcli", "codex"}
 REPO_CREDENTIALS_RELATIVE_PATH = Path("credentials") / "credentials.json"
 
 
@@ -208,6 +209,7 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
     host = parsed.netloc.lower()
     path = parsed.path.rstrip("/").lower()
     provider_lower = provider.strip().lower()
+    group_name = str(group_payload.get("name") or "").upper()
     model_lower = model.strip().lower()
     model_is_gemini = model_lower.startswith("gemini") or "/gemini" in model_lower
 
@@ -217,6 +219,21 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
             "sdk_reason": "OpenRouter stays on the OpenAI-compatible SDK even when the model name is Gemini-branded.",
             "request_mode": "chat.completions",
             "request_path": "/chat/completions",
+        }
+
+    if provider_lower in OPENAI_COMPATIBLE_PROVIDER_HINTS and group_name in {
+        "L2",
+        "EMBEDDING",
+    }:
+        request_mode = "chat.completions" if group_name == "EMBEDDING" else "responses"
+        request_path = (
+            "/responses" if request_mode == "responses" else "/chat/completions"
+        )
+        return {
+            "sdk_family": "openai-compatible",
+            "sdk_reason": "Provider family is pinned to the OpenAI-compatible SDK for L1/L2/embedding runtime unification.",
+            "request_mode": request_mode,
+            "request_path": request_path,
         }
 
     if (
@@ -268,6 +285,43 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
         "request_mode": request_mode,
         "request_path": request_path,
     }
+
+
+def _bridge_same_vendor_l1_runtime(groups: dict[str, Any]) -> dict[str, Any]:
+    l1 = groups.get("L1")
+    l2 = groups.get("L2")
+    if not isinstance(l1, dict) or not isinstance(l2, dict):
+        return groups
+    if not l1.get("live_ready") or not l2.get("live_ready"):
+        return groups
+    l1_provider = str(l1.get("provider") or "").strip().lower()
+    l2_provider = str(l2.get("provider") or "").strip().lower()
+    if not l1_provider or l1_provider != l2_provider:
+        return groups
+    l1_runtime = dict(l1.get("runtime") or {})
+    l2_runtime = dict(l2.get("runtime") or {})
+    l1_parsed = urllib.parse.urlparse(str(l1_runtime.get("base_url") or "").strip())
+    l2_parsed = urllib.parse.urlparse(str(l2_runtime.get("base_url") or "").strip())
+    if not l1_parsed.netloc or l1_parsed.netloc.lower() != l2_parsed.netloc.lower():
+        return groups
+    if not l1_parsed.path.rstrip("/").lower().startswith("/gemini"):
+        return groups
+    if not l2_parsed.path.rstrip("/").lower().endswith("/v1"):
+        return groups
+    bridged_l1 = {**l1}
+    bridged_l1_runtime = {
+        **l1_runtime,
+        "base_url": str(l2_runtime.get("base_url") or ""),
+    }
+    bridged_l1["runtime"] = bridged_l1_runtime
+    bridged_l1["base_url_present"] = bool(bridged_l1_runtime.get("base_url"))
+    bridged_l1["config_source"] = (
+        f"{l1.get('config_source', 'none')}+l2_base_url_bridge"
+    )
+    field_sources = dict(bridged_l1.get("field_sources") or {})
+    field_sources["base_url"] = "l2_runtime_bridge"
+    bridged_l1["field_sources"] = field_sources
+    return {**groups, "L1": bridged_l1}
 
 
 def load_config() -> dict[str, Any]:
