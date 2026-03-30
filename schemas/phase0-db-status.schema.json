@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase0-db-status.schema.json",
+  "type": "object",
+  "required": [
+    "group",
+    "run_id",
+    "authority_mode",
+    "authority_reason",
+    "db_runtime",
+    "manifest_runtime",
+    "phase0_db",
+    "remaining_truth_boundary"
+  ],
+  "properties": {
+    "group": {"type": "string"},
+    "run_id": {"type": "string"},
+    "authority_mode": {"type": "string"},
+    "authority_reason": {"type": "string"},
+    "db_runtime": {
+      "type": "object",
+      "required": ["configured", "source", "url_redacted", "scheme", "host", "port", "database", "user_present", "password_present", "connect_timeout_sec", "statement_timeout_ms", "app_name", "sslmode", "reachable", "last_error"],
+      "properties": {
+        "configured": {"type": "boolean"},
+        "source": {"type": "string"},
+        "url_redacted": {"type": "string"},
+        "scheme": {"type": "string"},
+        "host": {"type": "string"},
+        "port": {"type": ["integer", "null"]},
+        "database": {"type": "string"},
+        "user_present": {"type": "boolean"},
+        "password_present": {"type": "boolean"},
+        "connect_timeout_sec": {"type": "integer"},
+        "statement_timeout_ms": {"type": "integer"},
+        "app_name": {"type": "string"},
+        "sslmode": {"type": ["string", "null"]},
+        "reachable": {"type": "boolean"},
+        "last_error": {"type": "string"}
+      }
+    },
+    "manifest_runtime": {
+      "type": "object",
+      "required": ["present", "path", "phase0_artifact_paths"],
+      "properties": {
+        "present": {"type": "boolean"},
+        "path": {"type": "string"},
+        "phase0_artifact_paths": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "phase0_db": {
+      "type": "object",
+      "required": ["row_counts", "snapshot_names", "paper_count", "snapshot_paper_count", "legacy_file_paper_count", "snapshot_coverage_ratio", "artifact_path_mismatch_papers", "papers"],
+      "properties": {
+        "row_counts": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "snapshot_names": {"type": "array", "items": {"type": "string"}},
+        "paper_count": {"type": "integer", "minimum": 0},
+        "snapshot_paper_count": {"type": "integer", "minimum": 0},
+        "legacy_file_paper_count": {"type": "integer", "minimum": 0},
+        "snapshot_coverage_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "artifact_path_mismatch_papers": {"type": "array", "items": {"type": "string"}},
+        "papers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["paper_id", "authority_mode", "snapshot_present", "projected_artifact_paths", "file_artifact_paths", "artifact_paths_match"],
+            "properties": {
+              "paper_id": {"type": "string"},
+              "authority_mode": {"type": "string"},
+              "snapshot_present": {"type": "boolean"},
+              "snapshot_name": {"type": ["string", "null"]},
+              "projected_artifact_paths": {"type": "array", "items": {"type": "string"}},
+              "file_artifact_paths": {"type": "array", "items": {"type": "string"}},
+              "artifact_paths_match": {"type": ["boolean", "null"]},
+              "phase0_gate_failures": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "remaining_truth_boundary": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": false
+}

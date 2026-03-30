@@ -22,10 +22,11 @@ Hard architectural rules:
 
 ## Current repo reality vs target authority
 
-- The repository runtime is **not migrated yet**; it still contains the older file-first implementation.
-- `G0` completed the docs/authority reset, `G1` adds a **truthful DB foundation scaffold**, and `G2` now adds a **runner/control cutover surface** for run creation, status inspection, and resume planning.
+- The repository runtime is **mid-migration**; large parts still remain on the older file-first implementation.
+- `G0` completed the docs/authority reset, `G1` adds a **truthful DB foundation scaffold**, `G2` adds a **runner/control cutover surface**, and `G3` adds a **Phase0 DB-write + snapshot-projection path for the current scope**.
 - `G2` truth boundary: if `DATABASE_URL` is absent or still unreachable, status/resume must explicitly remain in `legacy_manifest` mode instead of faking live DB cutover.
-- Do **not** read the current scaffold as proof that PostgreSQL is already the live authority, that pgvector is enabled, or that Phase1A~1D / `final_claims` / `review_report` / `final_output` are implemented.
+- `G3` truth boundary: `phase0` can now write the current-scope Phase0 payloads into `phase0.*` tables and project `runs/<run_id>/papers/<paper_id>/phase0/*` from those rows **when DB runtime is actually available**; if DB runtime is absent or unproven, the command must stay honest about using legacy file artifacts only.
+- Do **not** read the current scaffold as proof that PostgreSQL is already the global live authority, that pgvector is enabled, or that Phase1A~1D / `final_claims` / `review_report` / `final_output` are implemented.
 
 ## Target canonical pipeline
 
@@ -111,6 +112,7 @@ All execute/test commands must use explicit timeout parameters on live-path comm
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase0-status --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id <run_id> --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli run-status --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli run-resume-plan --run-id <run_id>

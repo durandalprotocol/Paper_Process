@@ -1,5 +1,0 @@
-version: 1
-agent:
-  display_name: "Python 查询"
-  short_description: "只读回答当前 Python 项目问题"
-  default_prompt: "使用 $docflow-python-ask，严格遵守强制执行顺序与结构化回答格式。"

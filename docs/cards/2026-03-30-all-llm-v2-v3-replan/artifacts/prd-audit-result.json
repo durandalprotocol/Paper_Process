@@ -10,8 +10,8 @@
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/git-management-v1.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/execute-report-v6.md",
-    "docs/cards/2026-03-30-all-llm-v2-v3-replan/prd-alignment-review-v16.md",
-    "docs/cards/2026-03-30-all-llm-v2-v3-replan/optimality-review-v16.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/prd-alignment-review-v17.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/optimality-review-v17.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-plan-v1.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-sources-v1.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-report-v1.md",
@@ -31,7 +31,8 @@
     "G2 must explicitly distinguish `db_progress` versus `legacy_manifest` and must not falsely claim live DB cutover when `DATABASE_URL` is absent or unreadable.",
     "G2 must stay inside runner/resume/control scope and must not broaden into G3 phase/business-path migration.",
     "Execute discipline requires minimal real regressions plus a truthful full-tree commit; this is now present for G2 at commit `25c90fb70897d31cbd75cfe72b60e918bb1a4898`.",
-    "quality-v3 final-result acceptance remains outside G2 and is still unproved, so workflow-wide execute completion is not yet established."
+    "quality-v3 final-result acceptance remains outside G2 and is still unproved, so workflow-wide execute completion is not yet established.",
+    "The follow-up formal artifact commit `55f9b10e6b96a99359c2c62b3c7b6adacf4ef94c` is now verifiable and records the G2 execute audit boundary in formal workflow artifacts."
   ],
   "reviewed_architecture_items": [
     "Option M2 remains a staged migration toward PostgreSQL-only runtime SoT with runs/ as snapshot/debug projection only after cutover.",
@@ -46,11 +47,12 @@
   "optimality_status": "g2_commit_boundary_is_current_stage_optimal_and_execute_complete_inside_scope",
   "result_alignment_status": "original_g2_artifacts_and_real_commit_now_support_execute_complete_inside_scope_but_not_workflow_phase_advance",
   "blocking_issues": [
-    "Executing->testing remains blocked because this commit only completes G2 runner/control scope; later execute groups (G3+ business-path migration) and live DB-backed business runtime proof are still missing.",
+    "Executing->testing remains blocked because the verified product boundary only completes G2 runner/control scope; later execute groups (G3+ business-path migration) and live DB-backed business runtime proof are still missing.",
     "Current environment still cannot prove live DB progress authority because `DATABASE_URL` is unconfigured, so this result cannot be read as full DB cutover completion."
   ],
   "non_blocking_issues": [
-    "`git status --short` still shows post-commit formal-artifact churn (`git-management-v1.md`, `execute-report-v6.md`, `prd-alignment-review-v16.md`, `optimality-review-v16.md`), but this does not negate the already-verified G2 commit boundary.",
+    "The follow-up formal artifact commit `55f9b10e6b96a99359c2c62b3c7b6adacf4ef94c` is docs-only boundary recording, not new product-surface proof beyond the already-verified G2 product commit.",
+    "`git status --short` was clean before this audit rewrite; the audit rewrite itself updates `artifacts/prd-audit-result.json`.",
     "The current environment proves only the truthful `legacy_manifest` fallback path because `db-check-config` reports `configured=false`.",
     "G2 still does not prove live PostgreSQL business writes, pgvector, Phase0/1A/1B/1C/1D migration, Phase2 final-claim graph migration, or Phase3 final-output migration; this is correct for scope and not a G2 truthfulness defect."
   ],
@@ -76,8 +78,8 @@
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/git-management-v1.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/execute-report-v6.md",
-    "docs/cards/2026-03-30-all-llm-v2-v3-replan/prd-alignment-review-v16.md",
-    "docs/cards/2026-03-30-all-llm-v2-v3-replan/optimality-review-v16.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/prd-alignment-review-v17.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/optimality-review-v17.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-plan-v1.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-sources-v1.md",
     "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-report-v1.md",
@@ -93,6 +95,7 @@
     "runs/00000000-0000-0000-0000-0000000000a2/manifest.json",
     "git:status",
     "git:show/25c90fb70897d31cbd75cfe72b60e918bb1a4898",
+    "git:show/55f9b10e6b96a99359c2c62b3c7b6adacf4ef94c",
     "command:.venv/Scripts/python.exe -m compileall paper_claim_graph logs.py validators.py",
     "command:.venv/Scripts/python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
     "command:.venv/Scripts/python.exe -m paper_claim_graph.cli provider-summary",
@@ -104,6 +107,15 @@
     "command:.venv/Scripts/python.exe -m paper_claim_graph.cli run-resume-plan --run-id 00000000-0000-0000-0000-0000000000a2"
   ],
   "artifact_judgements": [
+    {
+      "path": "git:show/55f9b10e6b96a99359c2c62b3c7b6adacf4ef94c",
+      "why_original_artifact": "This commit object is direct evidence for the follow-up formal workflow boundary recording, not a chat claim.",
+      "downstream_phase_impact": "It proves the latest formal artifacts were captured in a rollback-safe docs commit, which strengthens traceability for later execute groups but does not itself unlock testing.",
+      "concrete_defects": [
+        "No blocking defect found: commit `55f9b10e6b96a99359c2c62b3c7b6adacf4ef94c` exists and records the G2 audit boundary in formal artifacts.",
+        "No product-scope broadening defect found: the diff is limited to card/formal-record updates rather than new runtime business behavior."
+      ]
+    },
     {
       "path": "git:show/25c90fb70897d31cbd75cfe72b60e918bb1a4898",
       "why_original_artifact": "The commit object itself is the real execute boundary evidence, not a process summary. It proves rollback safety, exact message, and actual scoped payload.",
@@ -173,7 +185,7 @@
       "downstream_phase_impact": "Without a real G2 commit hash and rollback point here, the caller cannot treat the group as execute-complete or advance phases safely.",
       "concrete_defects": [
         "No blocking defect found: G2 now records commit hash `25c90fb70897d31cbd75cfe72b60e918bb1a4898` and a matching rollback point.",
-        "Current `git status --short` still shows post-commit formal-artifact changes, but they do not erase the already-verified G2 boundary."
+        "No pre-audit dirty-tree defect found: the repository was clean before this audit rewrite updated the audit JSON."
       ]
     },
     {

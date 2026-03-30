@@ -32,6 +32,7 @@ This authority stack binds the repository to Option M2 and explicitly forbids re
 - Replay may not be used to claim PostgreSQL readiness, pgvector readiness, or final-output readiness.
 - G1 DB foundation artifacts may exist in-repo before live DB cutover; their presence only proves scaffold truthfulness, not production readiness.
 - G2 run-control artifacts may distinguish `db_progress` from `legacy_manifest`, but they still must not claim live DB authority when the environment is unconfigured or unreachable.
+- G3 Phase0 artifacts may write current-scope phase0 payloads into `phase0.*` and project per-paper snapshots back to `runs/`, but they still must not claim DB-projected proof unless the snapshot is actually readable from PostgreSQL.
 
 ## Docs-first rule
 
@@ -49,6 +50,7 @@ Before code changes land, README / AGENTS / ENVIRONMENT / docs must already desc
 - Docs may point to the new target authority immediately, but must not claim the migration is already implemented.
 - New `migrations/*` and `paper_claim_graph/db/*` files must be described as foundation scaffolding until runner and phase writes truly use them.
 - `run-create` / `run-status` / `run-resume-plan` may expose the cutover skeleton now, but DB-progress mode is only truthful when `meta.runs` / `meta.run_papers` are actually readable or writable.
+- `phase0` / `phase0-status` may expose current-scope DB-first Phase0 surfaces now, but DB-projected Phase0 proof is only truthful when `phase0.*` rows and matching `meta.run_snapshots` entries are actually readable.
 
 ## Execute / test split
 

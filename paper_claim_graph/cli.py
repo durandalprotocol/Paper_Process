@@ -31,7 +31,10 @@ from paper_claim_graph.db.run_control import (
     get_run_resume_plan,
     sync_manifest_run_control,
 )
-from paper_claim_graph.db.snapshot import build_legacy_manifest_snapshot_metadata
+from paper_claim_graph.db.snapshot import (
+    build_legacy_manifest_snapshot_metadata,
+    build_phase0_paper_snapshot_projection,
+)
 from paper_claim_graph.db.vector_repo import VectorRepository
 from paper_claim_graph.phase0.chunking import build_chunks
 from paper_claim_graph.phase0.clean import normalize_markdown
@@ -141,6 +144,260 @@ def run_db_foundation_status() -> dict[str, Any]:
         },
     }
     validate_input(payload, "db-foundation-status", strict=True)
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def _write_phase0_artifacts(
+    *,
+    paper_dir: Path,
+    text_payload: dict[str, Any],
+    visuals_payload: dict[str, Any],
+    prepared_markdown: str,
+) -> list[str]:
+    text_path = paper_dir / "text.json"
+    visuals_path = paper_dir / "visuals.json"
+    prepared_path = paper_dir / "prepared.md"
+    _write_validated_json(text_path, text_payload, "phase0-text")
+    _write_validated_json(visuals_path, visuals_payload, "phase0-visuals")
+    _write_validated_markdown(prepared_path, prepared_markdown)
+    return [_as_posix(text_path), _as_posix(visuals_path), _as_posix(prepared_path)]
+
+
+def _persist_phase0_db_projection(
+    *,
+    text_payload: dict[str, Any],
+    visuals_payload: dict[str, Any],
+    chunk_payload: dict[str, Any],
+    prepared_markdown: str,
+    phase0_gate: dict[str, Any],
+    artifact_paths: list[str],
+) -> dict[str, Any]:
+    with connect_database() as connection:
+        Phase0Repository.store_phase0_paper(
+            connection,
+            text_payload=text_payload,
+            visuals_payload=visuals_payload,
+            chunk_payload=chunk_payload,
+            prepared_markdown=prepared_markdown,
+            phase0_gate=phase0_gate,
+            artifact_paths=artifact_paths,
+        )
+        projection = Phase0Repository.load_phase0_projection(
+            connection,
+            run_id=text_payload["run_id"],
+            paper_id=text_payload["paper_id"],
+        )
+        if projection is None:
+            raise RuntimeError(
+                f"Phase0 DB projection missing after write for paper_id={text_payload['paper_id']}"
+            )
+        snapshot_payload = build_phase0_paper_snapshot_projection(
+            run_id=text_payload["run_id"],
+            paper_id=text_payload["paper_id"],
+            generated_at=str(text_payload.get("generated_at") or ""),
+            artifact_paths=artifact_paths,
+            text_payload=projection["text_payload"],
+            visuals_payload=projection["visuals_payload"],
+            prepared_markdown=str(projection.get("prepared_markdown") or ""),
+            phase0_gate=projection.get("phase0_gate") or {},
+            chunk_summary=(projection.get("chunk_payload") or {}).get("summary") or {},
+        )
+        with connection.cursor() as cursor:
+            cursor.execute(
+                MetaRepository.record_snapshot_sql(),
+                {
+                    "run_id": text_payload["run_id"],
+                    "snapshot_name": f"phase0/{text_payload['paper_id']}",
+                    "snapshot_root": str(Path(artifact_paths[0]).parents[2].as_posix())
+                    if artifact_paths
+                    else f"runs/{text_payload['run_id']}",
+                    "authority_mode": "snapshot_only",
+                    "projection_source": "phase0_tables",
+                    "payload": json.dumps(snapshot_payload, ensure_ascii=False),
+                },
+            )
+        connection.commit()
+        return projection
+
+
+def _phase0_authority_summary(
+    *,
+    paper_count: int,
+    snapshot_paper_count: int,
+    db_configured: bool,
+) -> tuple[str, str]:
+    if snapshot_paper_count <= 0:
+        if not db_configured:
+            return (
+                "legacy_phase0_files",
+                "DATABASE_URL is not configured; only legacy phase0 file artifacts are currently available.",
+            )
+        return (
+            "legacy_phase0_files",
+            "Database is configured but phase0 DB rows/snapshots were not proven for this run; keep treating runs/ files as legacy outputs.",
+        )
+    if paper_count > 0 and snapshot_paper_count == paper_count:
+        return (
+            "db_projected_snapshot",
+            "Phase0 rows and per-paper snapshots are present in PostgreSQL for every paper in this run; the listed runs/ phase0 files can be treated as DB-projected snapshots.",
+        )
+    return (
+        "mixed_phase0_authority",
+        "Only part of this run is backed by PostgreSQL phase0 snapshots; treat only the papers marked as snapshot-backed as DB-projected and keep the remaining papers on legacy file authority.",
+    )
+
+
+def run_phase0_status(run_id: str) -> dict[str, Any]:
+    manifest_path = Path("runs") / run_id / "manifest.json"
+    manifest = load_manifest(run_id) if manifest_path.exists() else None
+    manifest_phase0_artifacts = []
+    if manifest is not None:
+        manifest_phase0_artifacts = [
+            str(path)
+            for paper in manifest.get("papers", [])
+            for path in ((paper.get("phases") or {}).get("phase0") or {}).get(
+                "artifact_paths", []
+            )
+        ]
+    db_runtime = {
+        **summarize_database_runtime_config(),
+        "reachable": False,
+        "last_error": "",
+    }
+    row_counts = {
+        "text_blocks": 0,
+        "raw_tables": 0,
+        "raw_images": 0,
+        "block_index": 0,
+        "clean_texts": 0,
+        "clean_images": 0,
+        "clean_tables": 0,
+        "fused_chunks": 0,
+    }
+    snapshot_names: list[str] = []
+    paper_payloads: dict[str, dict[str, Any]] = {}
+    if db_runtime["configured"]:
+        try:
+            with connect_database() as connection:
+                db_runtime["reachable"] = True
+                row_counts = Phase0Repository.count_rows_by_table(
+                    connection, run_id=run_id
+                )
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        MetaRepository.load_run_snapshots_sql(), {"run_id": run_id}
+                    )
+                    for (
+                        snapshot_name,
+                        _snapshot_root,
+                        _authority_mode,
+                        _projection_source,
+                        payload,
+                        _created_at,
+                    ) in cursor.fetchall():
+                        snapshot_names.append(str(snapshot_name))
+                        if str(snapshot_name).startswith("phase0/"):
+                            snapshot_payload = json.loads(str(payload))
+                            paper_payloads[
+                                str(snapshot_payload.get("paper_id") or "")
+                            ] = snapshot_payload
+        except Exception as exc:  # pragma: no cover - local DB dependent
+            db_runtime["last_error"] = str(exc)
+    paper_ids = sorted(
+        {
+            *[
+                str(paper.get("paper_id") or "")
+                for paper in (manifest or {}).get("papers", [])
+            ],
+            *[paper_id for paper_id in paper_payloads if paper_id],
+        }
+    )
+    papers = []
+    artifact_path_mismatch_papers: list[str] = []
+    for paper_id in paper_ids:
+        manifest_entry = next(
+            (
+                paper
+                for paper in (manifest or {}).get("papers", [])
+                if str(paper.get("paper_id") or "") == paper_id
+            ),
+            {},
+        )
+        file_artifact_paths = [
+            str(path)
+            for path in ((manifest_entry.get("phases") or {}).get("phase0") or {}).get(
+                "artifact_paths", []
+            )
+        ]
+        snapshot_payload = paper_payloads.get(paper_id, {})
+        projected_artifact_paths = [
+            str(item) for item in snapshot_payload.get("artifact_paths", [])
+        ]
+        artifact_paths_match = (
+            sorted(projected_artifact_paths) == sorted(file_artifact_paths)
+            if snapshot_payload
+            else None
+        )
+        if artifact_paths_match is False:
+            artifact_path_mismatch_papers.append(paper_id)
+        papers.append(
+            {
+                "paper_id": paper_id,
+                "authority_mode": (
+                    "db_projected_snapshot"
+                    if snapshot_payload
+                    else "legacy_phase0_files"
+                ),
+                "snapshot_present": bool(snapshot_payload),
+                "snapshot_name": f"phase0/{paper_id}" if snapshot_payload else None,
+                "projected_artifact_paths": projected_artifact_paths,
+                "file_artifact_paths": file_artifact_paths,
+                "artifact_paths_match": artifact_paths_match,
+                "phase0_gate_failures": [
+                    str(item)
+                    for item in (snapshot_payload.get("phase0_gate") or {}).get(
+                        "failures", []
+                    )
+                ],
+            }
+        )
+    snapshot_paper_count = sum(1 for paper in papers if paper["snapshot_present"])
+    authority_mode, authority_reason = _phase0_authority_summary(
+        paper_count=len(papers),
+        snapshot_paper_count=snapshot_paper_count,
+        db_configured=bool(db_runtime["configured"]),
+    )
+    payload = {
+        "group": "G3 phase0-db-first",
+        "run_id": run_id,
+        "authority_mode": authority_mode,
+        "authority_reason": authority_reason,
+        "db_runtime": db_runtime,
+        "manifest_runtime": {
+            "present": manifest is not None,
+            "path": manifest_path.as_posix(),
+            "phase0_artifact_paths": manifest_phase0_artifacts,
+        },
+        "phase0_db": {
+            "row_counts": row_counts,
+            "snapshot_names": snapshot_names,
+            "paper_count": len(papers),
+            "snapshot_paper_count": snapshot_paper_count,
+            "legacy_file_paper_count": len(papers) - snapshot_paper_count,
+            "snapshot_coverage_ratio": (
+                snapshot_paper_count / len(papers) if papers else 0.0
+            ),
+            "artifact_path_mismatch_papers": artifact_path_mismatch_papers,
+            "papers": papers,
+        },
+        "remaining_truth_boundary": [
+            "G3 only covers the current phase0 DB-first write/projection surface.",
+            "This does not prove pgvector, phase1a~1d, phase2, phase3, or quality-v3 acceptance.",
+            "If no DB snapshot is present, do not claim runs/ phase0 files are already DB-projected proof.",
+        ],
+    }
+    validate_input(payload, "phase0-db-status", strict=True)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
@@ -1363,19 +1620,43 @@ def run_phase0(
                 figures=figures,
             )
             prepared_markdown = _build_prepared_markdown(text_payload, visuals_payload)
-
-            text_path = paper_dir / "text.json"
-            visuals_path = paper_dir / "visuals.json"
-            prepared_path = paper_dir / "prepared.md"
-            _write_validated_json(text_path, text_payload, "phase0-text")
-            _write_validated_json(visuals_path, visuals_payload, "phase0-visuals")
-            _write_validated_markdown(prepared_path, prepared_markdown)
             phase0_gate = _evaluate_phase0_gate(sections, chunks, tables, figures)
+            chunk_payload = {
+                "run_id": run_id,
+                "paper_id": paper["paper_id"],
+                "phase": "phase0",
+                "generated_at": generated_at,
+                "items": chunks["items"],
+                "summary": chunks["summary"],
+            }
             artifact_paths = [
-                _as_posix(text_path),
-                _as_posix(visuals_path),
-                _as_posix(prepared_path),
+                _as_posix(paper_dir / "text.json"),
+                _as_posix(paper_dir / "visuals.json"),
+                _as_posix(paper_dir / "prepared.md"),
             ]
+            if (
+                (manifest.get("run_control") or {})
+                .get("db_runtime", {})
+                .get("configured")
+            ):
+                projection = _persist_phase0_db_projection(
+                    text_payload=text_payload,
+                    visuals_payload=visuals_payload,
+                    chunk_payload=chunk_payload,
+                    prepared_markdown=prepared_markdown,
+                    phase0_gate=phase0_gate,
+                    artifact_paths=artifact_paths,
+                )
+                text_payload = projection["text_payload"]
+                visuals_payload = projection["visuals_payload"]
+                prepared_markdown = str(projection.get("prepared_markdown") or "")
+                phase0_gate = dict(projection.get("phase0_gate") or phase0_gate)
+            artifact_paths = _write_phase0_artifacts(
+                paper_dir=paper_dir,
+                text_payload=text_payload,
+                visuals_payload=visuals_payload,
+                prepared_markdown=prepared_markdown,
+            )
             log_data(
                 "phase0:visual_extract",
                 {
@@ -1397,7 +1678,7 @@ def run_phase0(
                 paper_id=paper["paper_id"],
                 provider_tier="phase0-assembler",
                 degraded=False,
-                artifact_path=_as_posix(prepared_path),
+                artifact_path=artifact_paths[2] if len(artifact_paths) > 2 else "",
             )
             _log_artifact_writes(
                 "phase0:artifact",
@@ -1410,7 +1691,8 @@ def run_phase0(
             paper_message = (
                 f"content provider={content_provider} figure_mode={paper_route['mode']} "
                 f"sdk_family={paper_route.get('sdk_family', 'none')} "
-                f"live_figures={figures_summary.get('live_figure_count', 0)}"
+                f"live_figures={figures_summary.get('live_figure_count', 0)} "
+                f"phase0_authority={'db_projection' if (manifest.get('run_control') or {}).get('db_runtime', {}).get('configured') else 'legacy_files'}"
             )
         except Exception as exc:
             paper_error = f"{type(exc).__name__}: {exc}"
@@ -2381,6 +2663,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser_db_migrations = subparsers.add_parser("db-migrations")
     parser_db_migrations.add_argument("--apply", action="store_true")
     subparsers.add_parser("db-foundation-status")
+    parser_phase0_status = subparsers.add_parser("phase0-status")
+    parser_phase0_status.add_argument("--run-id", required=True)
     parser_run_create = subparsers.add_parser("run-create")
     parser_run_create.add_argument("--input-root", default="paper-assets")
     parser_run_create.add_argument("--paper-limit", type=int, default=None)
@@ -2461,6 +2745,8 @@ def main() -> int:
         run_db_migrations(apply=args.apply)
     elif args.command == "db-foundation-status":
         run_db_foundation_status()
+    elif args.command == "phase0-status":
+        run_phase0_status(args.run_id)
     elif args.command == "run-create":
         run_create(
             args.run_id,

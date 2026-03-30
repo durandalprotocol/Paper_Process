@@ -1,5 +1,0 @@
-version: 1
-agent:
-  display_name: "Python Feature 规划"
-  short_description: "输出完整 Feature 计划并写入 card"
-  default_prompt: "使用 $docflow-python-feature-plan，生成完整计划并同步写入最新 card。"

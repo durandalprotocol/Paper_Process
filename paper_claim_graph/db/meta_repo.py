@@ -75,3 +75,19 @@ class MetaRepository(BaseRepository):
             "created_at::text AS created_at, updated_at::text AS updated_at "
             "FROM meta.run_papers WHERE run_id = %(run_id)s ORDER BY paper_id"
         )
+
+    @staticmethod
+    def load_run_snapshots_sql() -> str:
+        return (
+            "SELECT snapshot_name, snapshot_root, authority_mode, projection_source, payload, "
+            "created_at::text AS created_at "
+            "FROM meta.run_snapshots WHERE run_id = %(run_id)s ORDER BY snapshot_name"
+        )
+
+    @staticmethod
+    def load_snapshot_sql() -> str:
+        return (
+            "SELECT snapshot_name, snapshot_root, authority_mode, projection_source, payload, "
+            "created_at::text AS created_at "
+            "FROM meta.run_snapshots WHERE run_id = %(run_id)s AND snapshot_name = %(snapshot_name)s"
+        )

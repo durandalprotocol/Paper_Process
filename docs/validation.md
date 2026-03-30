@@ -12,7 +12,8 @@
 - G0 proved docs/contracts/authority reset.
 - G1 adds truthful DB foundation proof only: migrations scaffold, sanitized DB config checks, repository surfaces, and snapshot inversion helpers.
 - G2 adds truthful runner/control proof: `run-create`, `run-status`, and `run-resume-plan` can now show whether progress authority is `db_progress` or `legacy_manifest` and emit a concrete next-phase resume command.
-- G2 still does **not** prove live PostgreSQL writes when `DATABASE_URL` is absent, and it does **not** prove pgvector, Phase1A~1D, final-claim graph, or final outputs.
+- G3 adds truthful Phase0 proof only: `phase0` can write current-scope Phase0 payloads into `phase0.*` and `phase0-status` can report whether per-paper snapshots are actually DB-projected or still legacy files.
+- G2/G3 still do **not** prove global live PostgreSQL business cutover when `DATABASE_URL` is absent, and they do **not** prove pgvector, Phase1A~1D, final-claim graph, or final outputs.
 
 ## Schema validation entry points
 
@@ -41,6 +42,7 @@ Current callable schema set includes:
 - `db-runtime-config`
 - `db-migration-plan`
 - `db-foundation-status`
+- `phase0-db-status`
 - `db-snapshot-manifest`
 - `run-control-status`
 - `run-resume-plan`
@@ -72,6 +74,7 @@ If a hard gate fails:
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
+.venv\Scripts\python.exe -m paper_claim_graph.cli phase0-status --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id <run_id> --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli run-status --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli run-resume-plan --run-id <run_id>

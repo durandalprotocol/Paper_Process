@@ -1,5 +1,0 @@
-version: 1
-agent:
-  display_name: "Python 测试"
-  short_description: "按已锁定 card 做真实命令验证"
-  default_prompt: "使用 $docflow-python-test，先完成 card 校验，再执行真实命令测试。"

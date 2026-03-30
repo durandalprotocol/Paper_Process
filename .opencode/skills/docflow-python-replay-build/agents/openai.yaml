@@ -1,5 +1,0 @@
-version: 1
-agent:
-  display_name: "Python Replay 构建"
-  short_description: "基于真实来源构建 replay 环境与 regression profile"
-  default_prompt: "使用 $docflow-python-replay-build，基于真实来源构建 replay 资产并写入当前 card 目录。"

@@ -73,3 +73,36 @@ def build_legacy_manifest_snapshot_metadata(
     }
     validate_input(payload, "db-snapshot-manifest", strict=True)
     return payload
+
+
+def build_phase0_paper_snapshot_projection(
+    *,
+    run_id: str,
+    paper_id: str,
+    generated_at: str,
+    artifact_paths: list[str],
+    text_payload: Mapping[str, Any],
+    visuals_payload: Mapping[str, Any],
+    prepared_markdown: str,
+    phase0_gate: Mapping[str, Any],
+    chunk_summary: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    return {
+        "run_id": run_id,
+        "paper_id": paper_id,
+        "phase": "phase0",
+        "authority_mode": "db_projection",
+        "projection_source": "phase0_tables",
+        "generated_at": generated_at or _now_iso(),
+        "artifact_paths": [str(item) for item in artifact_paths],
+        "text_payload": dict(text_payload),
+        "visuals_payload": dict(visuals_payload),
+        "prepared_markdown": prepared_markdown,
+        "phase0_gate": dict(phase0_gate),
+        "chunk_summary": dict(chunk_summary or {}),
+        "truth_boundary": [
+            "Current G3 snapshot is projected from phase0.* rows for the current scope.",
+            "This does not claim pgvector, phase1a~1d, phase2, or phase3 cutovers.",
+            "If DATABASE_URL is absent or phase0 rows are missing, runs/ artifacts remain legacy file outputs rather than DB-projected proof.",
+        ],
+    }

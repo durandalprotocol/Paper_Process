@@ -1,19 +1,18 @@
 {
-  "workflow": "feature_change",
+  "workflow": "execute-audit",
   "phase": "executing",
-  "card_dir": "docs/cards/2026-03-30-all-llm-v2-v3-replan",
-  "card_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md",
-  "architecture_selected": true,
-  "selected_option": "Option M2 — Staged hybrid migration to DB-first all-LLM architecture",
-  "ask_allowed": false,
-  "allowed_next_agents": [
-    "python-execute",
-    "python"
+  "task_topic": "quality",
+  "prd_paths": [
+    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\20260328-quality-v3.md",
+    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\20260328-quality.md",
+    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\architecturePRD-v2.md"
   ],
-  "plan_locked": true,
-  "replay_locked": true,
-  "require_mcp_review": false,
-  "replay_card_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-plan-v1.md",
-  "regression_profile_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/regression-profile.json",
-  "real_data_sources_confirmed": true
+  "execute_report_path": null,
+  "audit_report_path": null,
+  "latest_blocking_issues": [],
+  "last_commit_hash": null,
+  "allowed_next_agents": [
+    "python",
+    "python-execute"
+  ]
 }

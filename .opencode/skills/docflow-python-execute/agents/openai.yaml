@@ -1,5 +1,0 @@
-version: 1
-agent:
-  display_name: "Python 执行"
-  short_description: "按已锁定 card 执行变更"
-  default_prompt: "使用 $docflow-python-execute，先完成 card 校验，再严格按计划执行。"
