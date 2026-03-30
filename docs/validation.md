@@ -11,7 +11,8 @@
 
 - G0 proved docs/contracts/authority reset.
 - G1 adds truthful DB foundation proof only: migrations scaffold, sanitized DB config checks, repository surfaces, and snapshot inversion helpers.
-- G1 does **not** yet prove live PostgreSQL writes, runner cutover, pgvector, Phase1A~1D, final-claim graph, or final outputs.
+- G2 adds truthful runner/control proof: `run-create`, `run-status`, and `run-resume-plan` can now show whether progress authority is `db_progress` or `legacy_manifest` and emit a concrete next-phase resume command.
+- G2 still does **not** prove live PostgreSQL writes when `DATABASE_URL` is absent, and it does **not** prove pgvector, Phase1A~1D, final-claim graph, or final outputs.
 
 ## Schema validation entry points
 
@@ -41,6 +42,8 @@ Current callable schema set includes:
 - `db-migration-plan`
 - `db-foundation-status`
 - `db-snapshot-manifest`
+- `run-control-status`
+- `run-resume-plan`
 
 Target validation authority will later expand to DB-first contracts; that migration has not landed in G0.
 
@@ -69,6 +72,9 @@ If a hard gate fails:
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id <run_id> --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-status --run-id <run_id>
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-resume-plan --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id> --relation-timeout-sec 90 --feedback-timeout-sec 90

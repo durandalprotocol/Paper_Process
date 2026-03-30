@@ -96,6 +96,35 @@ def _default_execution_controls() -> dict[str, dict[str, Any]]:
     return {phase: {} for phase in PHASE_NAMES}
 
 
+def _default_run_control() -> dict[str, Any]:
+    return {
+        "authority_mode": "legacy_manifest",
+        "authority_source": "manifest.json",
+        "authority_reason": "DATABASE_URL 未配置；legacy manifest remains current runtime evidence.",
+        "db_runtime": {
+            "configured": False,
+            "source": "none",
+            "url_redacted": "",
+            "scheme": "",
+            "host": "",
+            "port": None,
+            "database": "",
+            "user_present": False,
+            "password_present": False,
+            "connect_timeout_sec": 5,
+            "statement_timeout_ms": 30000,
+            "app_name": "paper-claim-graph",
+            "sslmode": None,
+            "reachable": False,
+            "progress_readable": False,
+            "progress_writable": False,
+            "last_error": "",
+        },
+        "legacy_role": LEGACY_MANIFEST_ROLE,
+        "target_role": TARGET_MANIFEST_ROLE,
+    }
+
+
 def ensure_manifest_telemetry(manifest: dict[str, Any]) -> dict[str, Any]:
     phase_stats = manifest.get("phase_stats")
     if not isinstance(phase_stats, dict):
@@ -142,6 +171,18 @@ def ensure_manifest_telemetry(manifest: dict[str, Any]) -> dict[str, Any]:
     manifest.setdefault("blocked_after_phase", None)
     manifest.setdefault("gate_failures", [])
     manifest.setdefault("gate_message", "")
+    run_control = manifest.get("run_control")
+    if not isinstance(run_control, dict):
+        manifest["run_control"] = _default_run_control()
+    else:
+        defaults = _default_run_control()
+        for key, value in defaults.items():
+            if key == "db_runtime":
+                current = run_control.setdefault("db_runtime", {})
+                for child_key, child_value in value.items():
+                    current.setdefault(child_key, child_value)
+                continue
+            run_control.setdefault(key, value)
 
     return manifest
 

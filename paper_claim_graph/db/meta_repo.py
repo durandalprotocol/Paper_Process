@@ -24,10 +24,30 @@ class MetaRepository(BaseRepository):
         return (
             "INSERT INTO meta.runs "
             "(run_id, status, input_root, source_of_truth, snapshot_status, config_summary, runtime_summary) "
-            "VALUES (%(run_id)s, %(status)s, %(input_root)s, %(source_of_truth)s, %(snapshot_status)s, %(config_summary)s, %(runtime_summary)s) "
+            "VALUES (%(run_id)s, %(status)s, %(input_root)s, %(source_of_truth)s, %(snapshot_status)s, %(config_summary)s::jsonb, %(runtime_summary)s::jsonb) "
             "ON CONFLICT (run_id) DO UPDATE SET "
             "status = EXCLUDED.status, input_root = EXCLUDED.input_root, source_of_truth = EXCLUDED.source_of_truth, "
             "snapshot_status = EXCLUDED.snapshot_status, config_summary = EXCLUDED.config_summary, runtime_summary = EXCLUDED.runtime_summary, updated_at = NOW()"
+        )
+
+    @staticmethod
+    def upsert_paper_sql() -> str:
+        return (
+            "INSERT INTO meta.papers "
+            "(paper_id, source_path, content_manifest) "
+            "VALUES (%(paper_id)s, %(source_path)s, %(content_manifest)s::jsonb) "
+            "ON CONFLICT (paper_id) DO UPDATE SET "
+            "source_path = EXCLUDED.source_path, content_manifest = EXCLUDED.content_manifest, updated_at = NOW()"
+        )
+
+    @staticmethod
+    def upsert_run_paper_sql() -> str:
+        return (
+            "INSERT INTO meta.run_papers "
+            "(run_id, paper_id, status, last_completed_phase, snapshot_state) "
+            "VALUES (%(run_id)s, %(paper_id)s, %(status)s, %(last_completed_phase)s, %(snapshot_state)s) "
+            "ON CONFLICT (run_id, paper_id) DO UPDATE SET "
+            "status = EXCLUDED.status, last_completed_phase = EXCLUDED.last_completed_phase, snapshot_state = EXCLUDED.snapshot_state, updated_at = NOW()"
         )
 
     @staticmethod
@@ -35,7 +55,23 @@ class MetaRepository(BaseRepository):
         return (
             "INSERT INTO meta.run_snapshots "
             "(run_id, snapshot_name, snapshot_root, authority_mode, projection_source, payload) "
-            "VALUES (%(run_id)s, %(snapshot_name)s, %(snapshot_root)s, %(authority_mode)s, %(projection_source)s, %(payload)s) "
+            "VALUES (%(run_id)s, %(snapshot_name)s, %(snapshot_root)s, %(authority_mode)s, %(projection_source)s, %(payload)s::jsonb) "
             "ON CONFLICT (run_id, snapshot_name) DO UPDATE SET "
             "snapshot_root = EXCLUDED.snapshot_root, authority_mode = EXCLUDED.authority_mode, projection_source = EXCLUDED.projection_source, payload = EXCLUDED.payload, created_at = NOW()"
+        )
+
+    @staticmethod
+    def load_run_sql() -> str:
+        return (
+            "SELECT run_id::text AS run_id, status::text AS status, input_root, source_of_truth, snapshot_status, "
+            "config_summary, runtime_summary, created_at::text AS created_at, updated_at::text AS updated_at "
+            "FROM meta.runs WHERE run_id = %(run_id)s"
+        )
+
+    @staticmethod
+    def load_run_papers_sql() -> str:
+        return (
+            "SELECT paper_id, status, last_completed_phase, snapshot_state, "
+            "created_at::text AS created_at, updated_at::text AS updated_at "
+            "FROM meta.run_papers WHERE run_id = %(run_id)s ORDER BY paper_id"
         )

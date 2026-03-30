@@ -27,6 +27,6 @@
 - Quality authority: `human_input_doc/20260328-quality_/20260328-quality-v3.md`
 - Storage authority: `human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md`
 - Target runtime SoT: PostgreSQL only
-- Current repo reality: legacy file-first runtime still present; G1 DB foundation scaffold exists but runner/business-phase cutover is not yet implemented
+- Current repo reality: legacy file-first runtime still present; G1 DB foundation scaffold exists and G2 run-control/status surfaces now exist, but live DB progress authority is not yet proven in the current environment
 - Target phase chain: `Phase0 -> Phase1A -> Phase1B -> Phase1C -> Phase1D -> Phase2 -> Phase3`
 - Execute replay boundary: replay for fast regression only, never final acceptance

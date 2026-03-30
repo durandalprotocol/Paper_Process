@@ -26,6 +26,11 @@ from paper_claim_graph.db.phase0_repo import Phase0Repository
 from paper_claim_graph.db.phase1_repo import Phase1Repository
 from paper_claim_graph.db.phase2_repo import Phase2Repository
 from paper_claim_graph.db.phase3_repo import Phase3Repository
+from paper_claim_graph.db.run_control import (
+    get_run_control_status,
+    get_run_resume_plan,
+    sync_manifest_run_control,
+)
 from paper_claim_graph.db.snapshot import build_legacy_manifest_snapshot_metadata
 from paper_claim_graph.db.vector_repo import VectorRepository
 from paper_claim_graph.phase0.chunking import build_chunks
@@ -136,6 +141,66 @@ def run_db_foundation_status() -> dict[str, Any]:
         },
     }
     validate_input(payload, "db-foundation-status", strict=True)
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def run_create(
+    run_id: str | None,
+    input_root: str,
+    paper_limit: int | None,
+    paper_id: str | None,
+    paper_ids_file: str | None = None,
+    paper_concurrency_limit: int | None = None,
+    l1_timeout_sec: int | None = None,
+    visual_timeout_sec: int | None = None,
+    network_worker_limit: int | None = None,
+) -> dict[str, Any]:
+    run_id = run_id or new_run_id()
+    papers = discover_papers(
+        input_root,
+        paper_limit=paper_limit,
+        paper_id=paper_id,
+        paper_ids=_load_paper_ids_file(paper_ids_file),
+    )
+    config = load_config()
+    run_dir = ensure_run_workspace(run_id)
+    paper_manifest = build_paper_manifest(run_id, input_root, papers)
+    paper_manifest_path = run_dir / "paper-manifest.json"
+    _write_validated_json(paper_manifest_path, paper_manifest, "paper-manifest")
+    manifest = create_manifest(
+        run_id=run_id,
+        input_root=input_root,
+        provider_summary=manifest_provider_summary(config),
+        paper_manifest_path=_as_posix(paper_manifest_path),
+        papers=papers,
+    )
+    update_execution_controls(
+        manifest,
+        "phase0",
+        {
+            "paper_concurrency_limit": paper_concurrency_limit,
+            "paper_ids_file": paper_ids_file,
+            "l1_timeout_sec": l1_timeout_sec,
+            "visual_timeout_sec": visual_timeout_sec,
+            "network_worker_limit": network_worker_limit,
+        },
+    )
+    sync_manifest_run_control(manifest)
+    save_manifest(manifest)
+    payload = get_run_control_status(run_id)
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def run_status(run_id: str) -> dict[str, Any]:
+    payload = get_run_control_status(run_id)
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def run_resume_plan(run_id: str) -> dict[str, Any]:
+    payload = get_run_resume_plan(run_id)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
@@ -1154,6 +1219,7 @@ def run_phase0(
             "network_worker_limit": network_worker_limit,
         },
     )
+    sync_manifest_run_control(manifest)
     ocr_route = resolve_ocr_route(config)
     log_data(
         "phase0:route",
@@ -1524,6 +1590,7 @@ def run_phase0(
         if paper_routes
         else ocr_route["degraded"],
     )
+    sync_manifest_run_control(manifest)
     save_manifest(manifest)
     finalize_logs()
     print(run_id)
@@ -1864,6 +1931,7 @@ def run_phase1(
         if paper_routes
         else route["degraded"],
     )
+    sync_manifest_run_control(manifest)
     save_manifest(manifest)
     finalize_logs()
     print(run_id)
@@ -1955,6 +2023,7 @@ def _validate_phase1_for_phase2(manifest: dict[str, Any], run_dir: Path):
             failures=failures,
             message="Phase2 blocked by Phase1 hard gate failures.",
         )
+        sync_manifest_run_control(manifest)
         save_manifest(manifest)
         raise RuntimeError(
             "Phase2 blocked because Phase1 hard gates failed: "
@@ -2002,6 +2071,7 @@ def run_phase2(
             failures=manifest.get("gate_failures", []) or ["phase1-artifacts"],
             message=str(exc),
         )
+        sync_manifest_run_control(manifest)
         save_manifest(manifest)
         raise
     generated_at = now_iso()
@@ -2101,6 +2171,7 @@ def run_phase2(
         failures=phase2_gate["failures"],
         message="Phase2 hard gate evaluation completed.",
     )
+    sync_manifest_run_control(manifest)
     save_manifest(manifest)
     log_data(
         "phase2:summary",
@@ -2231,6 +2302,7 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
         failures=phase3_gate["failures"],
         message="Phase3 hard gate evaluation completed.",
     )
+    sync_manifest_run_control(manifest)
     save_manifest(manifest)
     log_data(
         "phase3:summary",
@@ -2309,6 +2381,20 @@ def build_parser() -> argparse.ArgumentParser:
     parser_db_migrations = subparsers.add_parser("db-migrations")
     parser_db_migrations.add_argument("--apply", action="store_true")
     subparsers.add_parser("db-foundation-status")
+    parser_run_create = subparsers.add_parser("run-create")
+    parser_run_create.add_argument("--input-root", default="paper-assets")
+    parser_run_create.add_argument("--paper-limit", type=int, default=None)
+    parser_run_create.add_argument("--paper-id", default=None)
+    parser_run_create.add_argument("--paper-ids-file", default=None)
+    parser_run_create.add_argument("--run-id", default=None)
+    parser_run_create.add_argument("--paper-concurrency-limit", type=int, default=None)
+    parser_run_create.add_argument("--l1-timeout-sec", type=int, default=None)
+    parser_run_create.add_argument("--visual-timeout-sec", type=int, default=None)
+    parser_run_create.add_argument("--network-worker-limit", type=int, default=None)
+    parser_run_status = subparsers.add_parser("run-status")
+    parser_run_status.add_argument("--run-id", required=True)
+    parser_run_resume_plan = subparsers.add_parser("run-resume-plan")
+    parser_run_resume_plan.add_argument("--run-id", required=True)
 
     parser_phase0 = subparsers.add_parser("phase0")
     parser_phase0.add_argument("--input-root", default="paper-assets")
@@ -2375,6 +2461,22 @@ def main() -> int:
         run_db_migrations(apply=args.apply)
     elif args.command == "db-foundation-status":
         run_db_foundation_status()
+    elif args.command == "run-create":
+        run_create(
+            args.run_id,
+            args.input_root,
+            args.paper_limit,
+            args.paper_id,
+            args.paper_ids_file,
+            args.paper_concurrency_limit,
+            args.l1_timeout_sec,
+            args.visual_timeout_sec,
+            args.network_worker_limit,
+        )
+    elif args.command == "run-status":
+        run_status(args.run_id)
+    elif args.command == "run-resume-plan":
+        run_resume_plan(args.run_id)
     elif args.command == "phase0":
         run_phase0(
             args.run_id,

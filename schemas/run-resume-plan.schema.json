@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "run-resume-plan.schema.json",
+  "type": "object",
+  "required": ["group", "run_id", "authority_mode", "authority_source", "authority_reason", "db_runtime", "manifest_runtime", "completed_phases", "pending_phases", "next_phase", "resume_supported", "blocked", "blocked_reason", "resume_command"],
+  "properties": {
+    "group": {"type": "string"},
+    "run_id": {"type": "string"},
+    "authority_mode": {"type": "string", "enum": ["db_progress", "legacy_manifest"]},
+    "authority_source": {"type": "string"},
+    "authority_reason": {"type": "string"},
+    "db_runtime": {"type": "object"},
+    "manifest_runtime": {"type": "object"},
+    "completed_phases": {"type": "array", "items": {"type": "string"}},
+    "pending_phases": {"type": "array", "items": {"type": "string"}},
+    "next_phase": {"type": ["string", "null"]},
+    "resume_supported": {"type": "boolean"},
+    "blocked": {"type": "boolean"},
+    "blocked_reason": {"type": "string"},
+    "resume_command": {"type": "string"}
+  }
+}

@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "run-manifest.schema.json",
   "type": "object",
-  "required": ["run_id", "created_at", "updated_at", "workspace_root", "input_root", "paper_manifest_path", "provider_summary", "papers", "run_phases", "logs", "phase_stats", "concurrency_stats", "llm_stats", "embedding_stats", "execution_controls", "invalid_run", "gate_failures"],
+  "required": ["run_id", "created_at", "updated_at", "workspace_root", "input_root", "paper_manifest_path", "provider_summary", "papers", "run_phases", "logs", "phase_stats", "concurrency_stats", "llm_stats", "embedding_stats", "execution_controls", "run_control", "invalid_run", "gate_failures"],
   "properties": {
     "run_id": {"type": "string"},
     "created_at": {"type": "string"},
@@ -68,6 +68,40 @@
             "paper_count": {"type": "integer", "minimum": 0},
             "papers_completed": {"type": "integer", "minimum": 0},
             "papers_failed_gate": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "run_control": {
+      "type": "object",
+      "required": ["authority_mode", "authority_source", "authority_reason", "db_runtime", "legacy_role", "target_role"],
+      "properties": {
+        "authority_mode": {"type": "string"},
+        "authority_source": {"type": "string"},
+        "authority_reason": {"type": "string"},
+        "legacy_role": {"type": "string"},
+        "target_role": {"type": "string"},
+        "db_runtime": {
+          "type": "object",
+          "required": ["configured", "source", "url_redacted", "scheme", "host", "port", "database", "user_present", "password_present", "connect_timeout_sec", "statement_timeout_ms", "app_name", "sslmode", "reachable", "progress_readable", "progress_writable", "last_error"],
+          "properties": {
+            "configured": {"type": "boolean"},
+            "source": {"type": "string"},
+            "url_redacted": {"type": "string"},
+            "scheme": {"type": "string"},
+            "host": {"type": "string"},
+            "port": {"type": ["integer", "null"]},
+            "database": {"type": "string"},
+            "user_present": {"type": "boolean"},
+            "password_present": {"type": "boolean"},
+            "connect_timeout_sec": {"type": "integer", "minimum": 0},
+            "statement_timeout_ms": {"type": "integer", "minimum": 0},
+            "app_name": {"type": "string"},
+            "sslmode": {"type": ["string", "null"]},
+            "reachable": {"type": "boolean"},
+            "progress_readable": {"type": "boolean"},
+            "progress_writable": {"type": "boolean"},
+            "last_error": {"type": "string"}
           }
         }
       }

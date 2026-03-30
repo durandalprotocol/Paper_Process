@@ -23,8 +23,9 @@ Hard architectural rules:
 ## Current repo reality vs target authority
 
 - The repository runtime is **not migrated yet**; it still contains the older file-first implementation.
-- `G0` completed the docs/authority reset, and `G1` now adds a **truthful DB foundation scaffold**: migration entrypoint, DB config safety layer, repository surfaces, and snapshot-projection helpers.
-- Do **not** read the new G1 scaffold as proof that PostgreSQL is already the live authority, that pgvector is enabled, or that Phase1A~1D / `final_claims` / `review_report` / `final_output` are implemented.
+- `G0` completed the docs/authority reset, `G1` adds a **truthful DB foundation scaffold**, and `G2` now adds a **runner/control cutover surface** for run creation, status inspection, and resume planning.
+- `G2` truth boundary: if `DATABASE_URL` is absent or still unreachable, status/resume must explicitly remain in `legacy_manifest` mode instead of faking live DB cutover.
+- Do **not** read the current scaffold as proof that PostgreSQL is already the live authority, that pgvector is enabled, or that Phase1A~1D / `final_claims` / `review_report` / `final_output` are implemented.
 
 ## Target canonical pipeline
 
@@ -84,6 +85,7 @@ Target rule:
 - `runs/<run_id>/` is a DB-projected snapshot/debug surface only.
 - The current repository has **not** completed this cutover yet.
 - G1 now includes `paper_claim_graph.db.snapshot` helpers and `meta.run_snapshots` migration scaffolding so later groups can invert `runs/` into DB projections truthfully.
+- G2 now includes `run-create`, `run-status`, and `run-resume-plan` so operators can see whether run control is using `db_progress` or falling back to `legacy_manifest`.
 
 ```text
 PostgreSQL (target SoT)
@@ -109,6 +111,9 @@ All execute/test commands must use explicit timeout parameters on live-path comm
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id <run_id> --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-status --run-id <run_id>
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-resume-plan --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id> --relation-timeout-sec 90 --feedback-timeout-sec 90

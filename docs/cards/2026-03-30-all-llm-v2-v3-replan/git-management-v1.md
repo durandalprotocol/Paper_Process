@@ -5,9 +5,9 @@
 | 项目 | 值 |
 |------|----|
 | card_path | `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md` |
-| scope | `locked execute authority; no implementation yet` |
-| current_commit_status | `G0 docs-authority-reset committed with isolated full-tree boundary` |
-| truthfulness_note | `G0 先用可逆 stash 隔离无关脏改动，再仅恢复 G0 文件集与 redacted storage authority，从而建立 truthful、可回退、无 secrets 的提交边界` |
+| scope | `locked execute authority; G0 docs reset + G1 db-foundation committed` |
+| current_commit_status | `G1 db-foundation committed with full-tree boundary on top of G0 baseline` |
+| truthfulness_note | `G1 仅提交当前 2026-03-30 workflow 的 docs/schema/code/artifact 变化：migration scaffold、DB safety/config、repository surfaces、snapshot helpers 与对应 formal records；未宣称 runner cutover、pgvector ready 或 final outputs ready` |
 
 ## 1. 全仓提交规则
 
@@ -87,3 +87,27 @@ Examples:
 | commit_hash | `e37bcc11c1371f4c13d6f2e9e69b9ba0a267b98c` |
 | rollback_point | `e37bcc11c1371f4c13d6f2e9e69b9ba0a267b98c (G0 safe rollback point)` |
 | notes | `Used reversible isolation via stash@{0} ("temp isolate unrelated dirty paths before G0 docs-authority-reset boundary") to remove unrelated dirty paths from the G0 tree; rewired committed storage authority to human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md so no PostgreSQL password-bearing file entered the commit.` |
+
+## 8. G1 本轮执行记录（已提交）
+
+| 字段 | 结果 |
+|---|---|
+| group_id | `G1` |
+| pre_commit_summary | `add truthful DB foundation scaffold for Option M2: migration entrypoint, sanitized DB config safety layer, repository surface package, snapshot inversion helpers, schema contracts, and matching repo/card docs` |
+| commands_run | `.venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py`；`.venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"`；`.venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status`；`.venv\Scripts\python.exe -c "import json; from paper_claim_graph.db.snapshot import build_run_snapshot_projection, build_legacy_manifest_snapshot_metadata; payload={'run_id':'00000000-0000-0000-0000-000000000001','status':'created'}; print(json.dumps({'db_projection': build_run_snapshot_projection(payload, {'phase0': {'status': 'pending', 'artifact_paths': []}}), 'legacy_bridge': build_legacy_manifest_snapshot_metadata({'run_id': 'legacy-demo', 'workspace_root': 'runs/legacy-demo', 'updated_at': '2026-03-30T00:00:00Z', 'run_phases': {'phase0': {'status': 'completed', 'artifact_paths': ['runs/legacy-demo/papers/demo/phase0/text.json']}}})}, ensure_ascii=False, indent=2))"` |
+| regression_result | `pass` |
+| commit_hash | `1fa3a76762364e1665084154caaf2b638f00a0d8` |
+| rollback_point | `1fa3a76762364e1665084154caaf2b638f00a0d8 (G1 db-foundation rollback point)` |
+| notes | `Commit stays inside G1: migration scaffold + DB safety/config + repository substrate + snapshot inversion skeleton + matching docs/schema/card updates. It does not prove live PostgreSQL writes, pgvector ANN, runner cutover, or final outputs.` |
+
+## 9. G2 本轮计划内真实回归（进行中，尚未提交）
+
+| 字段 | 结果 |
+|---|---|
+| group_id | `G2` |
+| pre_commit_summary | `add truthful runner/control cutover surfaces: run-create, run-status, run-resume-plan, manifest authority-mode metadata, and DB-progress fallback semantics without faking live DB cutover` |
+| commands_run | `.venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py`；`.venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"`；`.venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status`；`.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id 00000000-0000-0000-0000-0000000000a2 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128`；`.venv\Scripts\python.exe -m paper_claim_graph.cli run-status --run-id 00000000-0000-0000-0000-0000000000a2`；`.venv\Scripts\python.exe -m paper_claim_graph.cli run-resume-plan --run-id 00000000-0000-0000-0000-0000000000a2` |
+| regression_result | `pass (truthful legacy fallback path only)` |
+| commit_hash | `pending` |
+| rollback_point | `1fa3a76762364e1665084154caaf2b638f00a0d8 (current safe rollback before G2 commit)` |
+| notes | `Current environment still reports DATABASE_URL configured=false, so G2 remains a truthful cutover skeleton: CLI can distinguish authority modes and produce concrete next-phase resume commands, but live DB progress authority is not yet proven.` |

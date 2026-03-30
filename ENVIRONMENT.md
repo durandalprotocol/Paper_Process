@@ -62,7 +62,9 @@ Compatibility paths are not product/runtime authority. They may only exist as la
 - `runs/` JSON is target snapshot/debug output only, not business authority.
 - This cutover is **not implemented yet** in the repository runtime.
 - G0 resets docs/contracts/pointers.
-- G1 now adds migration scaffolding, DB config safety helpers, repository surfaces, and snapshot-projection helpers, but still does **not** claim PostgreSQL live readiness, pgvector readiness, or runner cutover.
+- G1 now adds migration scaffolding, DB config safety helpers, repository surfaces, and snapshot-projection helpers.
+- G2 adds non-interactive run-control CLI surfaces (`run-create`, `run-status`, `run-resume-plan`) and manifest metadata needed to distinguish `db_progress` from `legacy_manifest` truthfully.
+- If `DATABASE_URL` is absent or unreachable, G2 must report fallback-to-legacy explicitly; it may not pretend that live DB progress is authoritative.
 
 ## Security boundaries
 
@@ -96,6 +98,9 @@ Get-Location
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
 .venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id <run_id> --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-status --run-id <run_id>
+.venv\Scripts\python.exe -m paper_claim_graph.cli run-resume-plan --run-id <run_id>
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id> --relation-timeout-sec 90 --feedback-timeout-sec 90

@@ -18,6 +18,11 @@ from paper_claim_graph.db.snapshot import (
     build_legacy_manifest_snapshot_metadata,
     build_run_snapshot_projection,
 )
+from paper_claim_graph.db.run_control import (
+    get_run_control_status,
+    get_run_resume_plan,
+    sync_manifest_run_control,
+)
 from paper_claim_graph.db.vector_repo import VectorRepository
 
 __all__ = [
@@ -34,6 +39,9 @@ __all__ = [
     "build_run_snapshot_projection",
     "connect_database",
     "discover_migrations",
+    "get_run_control_status",
+    "get_run_resume_plan",
     "load_database_runtime_config",
     "summarize_database_runtime_config",
+    "sync_manifest_run_control",
 ]

@@ -118,6 +118,7 @@ feature_intake
 - 每完成一组强相关改动，必须立即做最小相关真实回归
 - 若涉及 UI / 交互 / CLI 可见行为，必须立即做对应真实入口验证
 - 若 execute 新增 DB foundation CLI，可用非交互命令必须立即写回 validation-targets / git-management / execute-report
+- 若 execute 新增 runner/control CLI，必须显式写明 authority mode（`db_progress` vs `legacy_manifest`）与 truth boundary
 
 #### testing
 - 允许 `python-test`

@@ -4,7 +4,7 @@
   "phase": "executing",
   "card_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md",
   "selected_option": "Option M2 — Staged hybrid migration to DB-first all-LLM architecture",
-  "implementation_state": "g1_db_foundation_scaffold_present_but_runner_and_phase_cutovers_not_started",
+  "implementation_state": "g2_runner_control_surface_present_but_live_db_progress_cutover_and_business_phase_cutovers_not_proven",
   "prd_sources": [
     "human_input_doc/20260328-quality_/architecturePRD-v2.md",
     "human_input_doc/20260328-quality_/20260328-quality-v3.md",
@@ -81,9 +81,12 @@
         ".venv\\Scripts\\python.exe -m paper_claim_graph.cli db-check-config",
         ".venv\\Scripts\\python.exe -m paper_claim_graph.cli db-migrations",
         ".venv\\Scripts\\python.exe -m paper_claim_graph.cli db-foundation-status",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-create --run-id 00000000-0000-0000-0000-0000000000a2 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-status --run-id 00000000-0000-0000-0000-0000000000a2",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli run-resume-plan --run-id 00000000-0000-0000-0000-0000000000a2",
         ".venv\\Scripts\\python.exe -c \"import json; from paper_claim_graph.db.snapshot import build_run_snapshot_projection, build_legacy_manifest_snapshot_metadata; payload={'run_id':'00000000-0000-0000-0000-000000000001','status':'created'}; print(json.dumps({'db_projection': build_run_snapshot_projection(payload, {'phase0': {'status': 'pending', 'artifact_paths': []}}), 'legacy_bridge': build_legacy_manifest_snapshot_metadata({'run_id': 'legacy-demo', 'workspace_root': 'runs/legacy-demo', 'updated_at': '2026-03-30T00:00:00Z', 'run_phases': {'phase0': {'status': 'completed', 'artifact_paths': ['runs/legacy-demo/papers/demo/phase0/text.json']}}})}, ensure_ascii=False, indent=2))\""
       ],
-      "proof_goal": "G1 now has real non-interactive DB-foundation checks for migration discovery, sanitized DB config inspection, repository surface status, and snapshot-projection helper validation; this still does not prove live PostgreSQL writes or runner cutover"
+      "proof_goal": "G1/G2 now have real non-interactive checks for migration discovery, sanitized DB config inspection, repository surface status, snapshot-projection helper validation, and run-control authority-mode status/resume reporting; this still does not prove live PostgreSQL writes or full DB-progress cutover"
     },
     {
       "group": "phase-cutovers",

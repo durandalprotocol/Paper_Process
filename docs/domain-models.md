@@ -12,7 +12,7 @@
 | `phase3.claim_clusters` / `phase3.comparison_matrix` / `phase3.review_report` / `phase3.final_output` | target DB phase3 | final result surfaces | quality-v3-facing final outputs |
 | `runs/<run_id>/*` | snapshot/debug projection | DB-projected readable artifacts | snapshot-only after migration; not business authority |
 
-Current repo note: the live codebase still emits older file-first artifacts such as `manifest.json`, `prepared.md`, `extraction.json`, and phase2/phase3 JSON files. Those remain legacy implementation evidence, not the new target authority contract. G1 now adds DB-facing model scaffolding (`meta.runs`, `meta.run_papers`, `meta.run_snapshots`, repository surfaces, snapshot helpers) without yet cutting runtime authority over.
+Current repo note: the live codebase still emits older file-first artifacts such as `manifest.json`, `prepared.md`, `extraction.json`, and phase2/phase3 JSON files. Those remain legacy implementation evidence, not the new target authority contract. G1 adds DB-facing model scaffolding (`meta.runs`, `meta.run_papers`, `meta.run_snapshots`, repository surfaces, snapshot helpers), and G2 adds run-control metadata plus CLI status/resume planning so authority mode can be reported truthfully before full live cutover.
 
 ## Target DB-first model notes
 
@@ -28,3 +28,4 @@ The new authority contract requires DB-backed stage outputs first and JSON snaps
 
 - Do not claim that PostgreSQL, pgvector, Phase1A~1D, `final_claims`, `review_report`, or `final_output` already exist unless backed by implemented runtime evidence.
 - Do not treat legacy `prepared.md` / `extraction.json` as the final authority contract for the new workflow.
+- Do not treat `db_progress` as active unless `meta.runs` / `meta.run_papers` are actually readable; otherwise status/resume must stay in `legacy_manifest` mode.
