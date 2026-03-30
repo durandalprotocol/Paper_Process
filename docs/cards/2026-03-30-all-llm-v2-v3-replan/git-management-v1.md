@@ -100,7 +100,7 @@ Examples:
 | rollback_point | `1fa3a76762364e1665084154caaf2b638f00a0d8 (G1 db-foundation rollback point)` |
 | notes | `Commit stays inside G1: migration scaffold + DB safety/config + repository substrate + snapshot inversion skeleton + matching docs/schema/card updates. It does not prove live PostgreSQL writes, pgvector ANN, runner cutover, or final outputs.` |
 
-## 9. G2 本轮计划内真实回归（进行中，尚未提交）
+## 9. G2 本轮执行记录（已提交）
 
 | 字段 | 结果 |
 |---|---|
@@ -108,6 +108,6 @@ Examples:
 | pre_commit_summary | `add truthful runner/control cutover surfaces: run-create, run-status, run-resume-plan, manifest authority-mode metadata, and DB-progress fallback semantics without faking live DB cutover` |
 | commands_run | `.venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py`；`.venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"`；`.venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status`；`.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id 00000000-0000-0000-0000-0000000000a2 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128`；`.venv\Scripts\python.exe -m paper_claim_graph.cli run-status --run-id 00000000-0000-0000-0000-0000000000a2`；`.venv\Scripts\python.exe -m paper_claim_graph.cli run-resume-plan --run-id 00000000-0000-0000-0000-0000000000a2` |
 | regression_result | `pass (truthful legacy fallback path only)` |
-| commit_hash | `pending` |
-| rollback_point | `1fa3a76762364e1665084154caaf2b638f00a0d8 (current safe rollback before G2 commit)` |
-| notes | `Current environment still reports DATABASE_URL configured=false, so G2 remains a truthful cutover skeleton: CLI can distinguish authority modes and produce concrete next-phase resume commands, but live DB progress authority is not yet proven.` |
+| commit_hash | `25c90fb70897d31cbd75cfe72b60e918bb1a4898` |
+| rollback_point | `25c90fb70897d31cbd75cfe72b60e918bb1a4898 (G2 run-control rollback point)` |
+| notes | `This commit adds run-create/run-status/run-resume-plan, manifest authority-mode metadata, meta-table SQL for run-control sync, and schema/doc updates. Current environment still reports DATABASE_URL configured=false, so G2 remains a truthful cutover skeleton: CLI distinguishes authority modes and produces concrete next-phase resume commands, but live DB progress authority is not yet proven.` |
