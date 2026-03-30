@@ -23,8 +23,8 @@ Hard architectural rules:
 ## Current repo reality vs target authority
 
 - The repository runtime is **not migrated yet**; it still contains the older file-first implementation.
-- This G0 wave resets documentation and authority pointers only.
-- Do **not** read current repo code shape as proof that PostgreSQL, pgvector, Phase1A~1D, `final_claims`, `review_report`, or `final_output` already exist.
+- `G0` completed the docs/authority reset, and `G1` now adds a **truthful DB foundation scaffold**: migration entrypoint, DB config safety layer, repository surfaces, and snapshot-projection helpers.
+- Do **not** read the new G1 scaffold as proof that PostgreSQL is already the live authority, that pgvector is enabled, or that Phase1A~1D / `final_claims` / `review_report` / `final_output` are implemented.
 
 ## Target canonical pipeline
 
@@ -83,6 +83,7 @@ Target rule:
 - PostgreSQL is the only business authority.
 - `runs/<run_id>/` is a DB-projected snapshot/debug surface only.
 - The current repository has **not** completed this cutover yet.
+- G1 now includes `paper_claim_graph.db.snapshot` helpers and `meta.run_snapshots` migration scaffolding so later groups can invert `runs/` into DB projections truthfully.
 
 ```text
 PostgreSQL (target SoT)
@@ -105,6 +106,9 @@ All execute/test commands must use explicit timeout parameters on live-path comm
 .venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py
 .venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"
 .venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id> --relation-timeout-sec 90 --feedback-timeout-sec 90

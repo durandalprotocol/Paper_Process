@@ -1,0 +1,75 @@
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Any, Mapping
+
+from validators import validate_input
+
+
+def _now_iso() -> str:
+    return (
+        datetime.now(timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z")
+    )
+
+
+def build_run_snapshot_projection(
+    run_row: Mapping[str, Any],
+    phase_rows: Mapping[str, Mapping[str, Any]] | None = None,
+    *,
+    snapshot_root: str = "runs",
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    payload = {
+        "run_id": str(run_row.get("run_id") or ""),
+        "authority_mode": "snapshot_only",
+        "projection_source": "db_projection",
+        "snapshot_root": snapshot_root,
+        "generated_at": generated_at or _now_iso(),
+        "run_status": str(run_row.get("status") or "created"),
+        "phases": {
+            str(name): {
+                "status": str((phase_payload or {}).get("status") or "pending"),
+                "artifact_paths": [
+                    str(item)
+                    for item in ((phase_payload or {}).get("artifact_paths") or [])
+                ],
+                "note": str((phase_payload or {}).get("note") or ""),
+            }
+            for name, phase_payload in (phase_rows or {}).items()
+        },
+    }
+    validate_input(payload, "db-snapshot-manifest", strict=True)
+    return payload
+
+
+def build_legacy_manifest_snapshot_metadata(
+    manifest: Mapping[str, Any],
+) -> dict[str, Any]:
+    phase_payload = manifest.get("run_phases") if isinstance(manifest, Mapping) else {}
+    payload = {
+        "run_id": str(manifest.get("run_id") or ""),
+        "authority_mode": "legacy_metadata_only",
+        "projection_source": "legacy_manifest_bridge",
+        "snapshot_root": str(manifest.get("workspace_root") or "runs"),
+        "generated_at": str(
+            manifest.get("updated_at") or manifest.get("created_at") or _now_iso()
+        ),
+        "run_status": "legacy_runtime_pending_cutover",
+        "phases": {
+            str(name): {
+                "status": str((item or {}).get("status") or "unknown"),
+                "artifact_paths": [
+                    str(path) for path in ((item or {}).get("artifact_paths") or [])
+                ],
+                "note": "legacy manifest metadata bridge only; not DB authority",
+            }
+            for name, item in (
+                phase_payload.items() if isinstance(phase_payload, Mapping) else []
+            )
+        },
+    }
+    validate_input(payload, "db-snapshot-manifest", strict=True)
+    return payload

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "db-snapshot-manifest.schema.json",
+  "type": "object",
+  "required": [
+    "run_id",
+    "authority_mode",
+    "projection_source",
+    "snapshot_root",
+    "generated_at",
+    "run_status",
+    "phases"
+  ],
+  "properties": {
+    "run_id": {"type": "string"},
+    "authority_mode": {"type": "string"},
+    "projection_source": {"type": "string"},
+    "snapshot_root": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "run_status": {"type": "string"},
+    "phases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "artifact_paths"],
+        "properties": {
+          "status": {"type": "string"},
+          "artifact_paths": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

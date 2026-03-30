@@ -9,9 +9,9 @@
 
 ## Current execute contract focus
 
-- G0 only requires docs/contracts/authority reset to be truthful and aligned to the new locked card.
-- G0 regression only proves docs/validator/provider-summary shell continuity.
-- DB foundation, runner cutover, pgvector, Phase1A~1D, final-claim graph, and final outputs remain future execute proof items.
+- G0 proved docs/contracts/authority reset.
+- G1 adds truthful DB foundation proof only: migrations scaffold, sanitized DB config checks, repository surfaces, and snapshot inversion helpers.
+- G1 does **not** yet prove live PostgreSQL writes, runner cutover, pgvector, Phase1A~1D, final-claim graph, or final outputs.
 
 ## Schema validation entry points
 
@@ -37,6 +37,10 @@ Current callable schema set includes:
 - `phase3-clusters`
 - `phase3-matrix`
 - `phase3-report`
+- `db-runtime-config`
+- `db-migration-plan`
+- `db-foundation-status`
+- `db-snapshot-manifest`
 
 Target validation authority will later expand to DB-first contracts; that migration has not landed in G0.
 
@@ -62,6 +66,9 @@ If a hard gate fails:
 .venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py
 .venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"
 .venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id> --relation-timeout-sec 90 --feedback-timeout-sec 90

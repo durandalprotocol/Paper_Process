@@ -12,7 +12,7 @@
 | `phase3.claim_clusters` / `phase3.comparison_matrix` / `phase3.review_report` / `phase3.final_output` | target DB phase3 | final result surfaces | quality-v3-facing final outputs |
 | `runs/<run_id>/*` | snapshot/debug projection | DB-projected readable artifacts | snapshot-only after migration; not business authority |
 
-Current repo note: the live codebase still emits older file-first artifacts such as `manifest.json`, `prepared.md`, `extraction.json`, and phase2/phase3 JSON files. Those remain legacy implementation evidence, not the new target authority contract.
+Current repo note: the live codebase still emits older file-first artifacts such as `manifest.json`, `prepared.md`, `extraction.json`, and phase2/phase3 JSON files. Those remain legacy implementation evidence, not the new target authority contract. G1 now adds DB-facing model scaffolding (`meta.runs`, `meta.run_papers`, `meta.run_snapshots`, repository surfaces, snapshot helpers) without yet cutting runtime authority over.
 
 ## Target DB-first model notes
 
@@ -22,6 +22,7 @@ The new authority contract requires DB-backed stage outputs first and JSON snaps
 - Phase1 must preserve claim/evidence/entity lineage through 1A/1B/1C/1D to final outputs.
 - Phase2 must preserve cross-paper relation provenance and confidence reasoning over final claims.
 - Phase3 must preserve auditable final result surfaces including `review_report` and `final_output`.
+- `meta.run_snapshots` + `paper_claim_graph.db.snapshot` define the future snapshot inversion boundary: write DB first, then project readable JSON.
 
 ## Truthfulness boundary
 

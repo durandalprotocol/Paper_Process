@@ -10,6 +10,8 @@ from validators import validate_file, validate_input
 
 
 PHASE_NAMES = ("phase0", "phase1", "phase2", "phase3")
+LEGACY_MANIFEST_ROLE = "legacy_runtime_authority_pending_db_runner_cutover"
+TARGET_MANIFEST_ROLE = "snapshot_metadata_projection_only"
 
 
 def now_iso() -> str:
@@ -37,6 +39,17 @@ def _manifest_path(run_id: str, base_dir: str = "runs") -> Path:
 def save_json(path: Path, payload: Any):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def build_manifest_snapshot_metadata(manifest: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "run_id": manifest.get("run_id", ""),
+        "legacy_role": LEGACY_MANIFEST_ROLE,
+        "target_role": TARGET_MANIFEST_ROLE,
+        "workspace_root": manifest.get("workspace_root", ""),
+        "updated_at": manifest.get("updated_at", ""),
+        "run_phases": manifest.get("run_phases", {}),
+    }
 
 
 def _default_phase_stats() -> dict[str, dict[str, Any]]:

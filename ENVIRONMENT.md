@@ -61,7 +61,8 @@ Compatibility paths are not product/runtime authority. They may only exist as la
 - Target SoT: PostgreSQL only.
 - `runs/` JSON is target snapshot/debug output only, not business authority.
 - This cutover is **not implemented yet** in the repository runtime.
-- G0 only resets docs/contracts/pointers and does not claim PostgreSQL or pgvector readiness.
+- G0 resets docs/contracts/pointers.
+- G1 now adds migration scaffolding, DB config safety helpers, repository surfaces, and snapshot-projection helpers, but still does **not** claim PostgreSQL live readiness, pgvector readiness, or runner cutover.
 
 ## Security boundaries
 
@@ -92,6 +93,9 @@ Get-Location
 .venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py
 .venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"
 .venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations
+.venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --input-root paper-assets --paper-limit 1 --paper-concurrency-limit 32 --l1-timeout-sec 30 --visual-timeout-sec 45 --network-worker-limit 128
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id <run_id> --phase1-timeout-sec 120
 .venv\Scripts\python.exe -m paper_claim_graph.cli phase2 --run-id <run_id> --relation-timeout-sec 90 --feedback-timeout-sec 90

@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "db-foundation-status.schema.json",
+  "type": "object",
+  "required": [
+    "group",
+    "database_config",
+    "migration_plan",
+    "repository_surfaces",
+    "snapshot_inversion"
+  ],
+  "properties": {
+    "group": {"type": "string"},
+    "database_config": {
+      "type": "object",
+      "required": [
+        "configured",
+        "source",
+        "url_redacted",
+        "scheme",
+        "host",
+        "port",
+        "database",
+        "user_present",
+        "password_present",
+        "connect_timeout_sec",
+        "statement_timeout_ms",
+        "app_name",
+        "sslmode"
+      ],
+      "properties": {
+        "configured": {"type": "boolean"},
+        "source": {"type": "string"},
+        "url_redacted": {"type": "string"},
+        "scheme": {"type": "string"},
+        "host": {"type": "string"},
+        "port": {"type": ["integer", "null"]},
+        "database": {"type": "string"},
+        "user_present": {"type": "boolean"},
+        "password_present": {"type": "boolean"},
+        "connect_timeout_sec": {"type": "integer", "minimum": 0},
+        "statement_timeout_ms": {"type": "integer", "minimum": 0},
+        "app_name": {"type": "string"},
+        "sslmode": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "migration_plan": {
+      "type": "object",
+      "required": ["entrypoint", "migration_root", "migration_count", "migrations"],
+      "properties": {
+        "entrypoint": {"type": "string"},
+        "migration_root": {"type": "string"},
+        "migration_count": {"type": "integer", "minimum": 0},
+        "migrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["version", "name", "path"],
+            "properties": {
+              "version": {"type": "string"},
+              "name": {"type": "string"},
+              "path": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "repository_surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repository", "tables", "notes"],
+        "properties": {
+          "repository": {"type": "string"},
+          "tables": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "notes": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "snapshot_inversion": {
+      "type": "object",
+      "required": [
+        "runtime_source_of_truth_target",
+        "current_run_manifest_role",
+        "db_projection_helper",
+        "legacy_bridge_helper"
+      ],
+      "properties": {
+        "runtime_source_of_truth_target": {"type": "string"},
+        "current_run_manifest_role": {"type": "string"},
+        "db_projection_helper": {"type": "string"},
+        "legacy_bridge_helper": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

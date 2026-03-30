@@ -30,6 +30,7 @@ This authority stack binds the repository to Option M2 and explicitly forbids re
 - Target phase chain is `Phase0 -> Phase1A -> Phase1B -> Phase1C -> Phase1D -> Phase2 -> Phase3`.
 - `final_claims`, `final_evidences`, `final_entities`, `cross_paper_relations`, `comparison_matrix`, `controversy_report`, `review_report`, and `final_output` are required target result surfaces.
 - Replay may not be used to claim PostgreSQL readiness, pgvector readiness, or final-output readiness.
+- G1 DB foundation artifacts may exist in-repo before live DB cutover; their presence only proves scaffold truthfulness, not production readiness.
 
 ## Docs-first rule
 
@@ -45,6 +46,7 @@ Before code changes land, README / AGENTS / ENVIRONMENT / docs must already desc
 
 - Current repo code remains legacy file-first implementation evidence.
 - Docs may point to the new target authority immediately, but must not claim the migration is already implemented.
+- New `migrations/*` and `paper_claim_graph/db/*` files must be described as foundation scaffolding until runner and phase writes truly use them.
 
 ## Execute / test split
 

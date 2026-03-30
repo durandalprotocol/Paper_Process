@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "db-runtime-config.schema.json",
+  "type": "object",
+  "required": [
+    "configured",
+    "source",
+    "url_redacted",
+    "scheme",
+    "host",
+    "port",
+    "database",
+    "user_present",
+    "password_present",
+    "connect_timeout_sec",
+    "statement_timeout_ms",
+    "app_name",
+    "sslmode"
+  ],
+  "properties": {
+    "configured": {"type": "boolean"},
+    "source": {"type": "string"},
+    "url_redacted": {"type": "string"},
+    "scheme": {"type": "string"},
+    "host": {"type": "string"},
+    "port": {"type": ["integer", "null"]},
+    "database": {"type": "string"},
+    "user_present": {"type": "boolean"},
+    "password_present": {"type": "boolean"},
+    "connect_timeout_sec": {"type": "integer", "minimum": 0},
+    "statement_timeout_ms": {"type": "integer", "minimum": 0},
+    "app_name": {"type": "string"},
+    "sslmode": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

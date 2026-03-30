@@ -16,6 +16,18 @@ from paper_claim_graph.config import (
     load_config,
     manifest_provider_summary,
 )
+from paper_claim_graph.db.connection import (
+    connect_database,
+    summarize_database_runtime_config,
+)
+from paper_claim_graph.db.meta_repo import MetaRepository
+from paper_claim_graph.db.migrations import apply_migrations, build_migration_plan
+from paper_claim_graph.db.phase0_repo import Phase0Repository
+from paper_claim_graph.db.phase1_repo import Phase1Repository
+from paper_claim_graph.db.phase2_repo import Phase2Repository
+from paper_claim_graph.db.phase3_repo import Phase3Repository
+from paper_claim_graph.db.snapshot import build_legacy_manifest_snapshot_metadata
+from paper_claim_graph.db.vector_repo import VectorRepository
 from paper_claim_graph.phase0.chunking import build_chunks
 from paper_claim_graph.phase0.clean import normalize_markdown
 from paper_claim_graph.phase0.figures import extract_figures
@@ -76,6 +88,54 @@ def _load_json(path: Path) -> Any:
 
 def run_provider_summary() -> dict[str, Any]:
     payload = manifest_provider_summary(load_config())
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def run_db_check_config() -> dict[str, Any]:
+    payload = summarize_database_runtime_config()
+    validate_input(payload, "db-runtime-config", strict=True)
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def run_db_migrations(*, apply: bool = False) -> dict[str, Any]:
+    payload = build_migration_plan()
+    if apply:
+        with connect_database() as connection:
+            payload = {**payload, "applied_versions": apply_migrations(connection)}
+    validate_input(
+        {key: value for key, value in payload.items() if key != "applied_versions"},
+        "db-migration-plan",
+        strict=True,
+    )
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def run_db_foundation_status() -> dict[str, Any]:
+    migration_plan = build_migration_plan()
+    validate_input(migration_plan, "db-migration-plan", strict=True)
+    payload = {
+        "group": "G1 db-foundation",
+        "database_config": summarize_database_runtime_config(),
+        "migration_plan": migration_plan,
+        "repository_surfaces": [
+            MetaRepository.describe_surface(),
+            Phase0Repository.describe_surface(),
+            Phase1Repository.describe_surface(),
+            VectorRepository.describe_surface(),
+            Phase2Repository.describe_surface(),
+            Phase3Repository.describe_surface(),
+        ],
+        "snapshot_inversion": {
+            "runtime_source_of_truth_target": "PostgreSQL only",
+            "current_run_manifest_role": "legacy manifest remains current runtime evidence until runner cutover; G1 re-labels it as future snapshot metadata only",
+            "db_projection_helper": "paper_claim_graph.db.snapshot.build_run_snapshot_projection",
+            "legacy_bridge_helper": "paper_claim_graph.db.snapshot.build_legacy_manifest_snapshot_metadata",
+        },
+    }
+    validate_input(payload, "db-foundation-status", strict=True)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
@@ -2245,6 +2305,10 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     subparsers.add_parser("provider-summary")
+    subparsers.add_parser("db-check-config")
+    parser_db_migrations = subparsers.add_parser("db-migrations")
+    parser_db_migrations.add_argument("--apply", action="store_true")
+    subparsers.add_parser("db-foundation-status")
 
     parser_phase0 = subparsers.add_parser("phase0")
     parser_phase0.add_argument("--input-root", default="paper-assets")
@@ -2305,6 +2369,12 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "provider-summary":
         run_provider_summary()
+    elif args.command == "db-check-config":
+        run_db_check_config()
+    elif args.command == "db-migrations":
+        run_db_migrations(apply=args.apply)
+    elif args.command == "db-foundation-status":
+        run_db_foundation_status()
     elif args.command == "phase0":
         run_phase0(
             args.run_id,

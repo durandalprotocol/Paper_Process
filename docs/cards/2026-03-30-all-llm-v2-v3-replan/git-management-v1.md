@@ -6,8 +6,8 @@
 |------|----|
 | card_path | `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md` |
 | scope | `locked execute authority; no implementation yet` |
-| current_commit_status | `G0 docs-authority-reset executed without commit; no coherent full-tree commit boundary yet` |
-| truthfulness_note | `本文件只定义后续 execute 的提交分组、最小相关回归、回退点与提交消息规则；当前不伪造 commit hash` |
+| current_commit_status | `G0 docs-authority-reset committed with isolated full-tree boundary` |
+| truthfulness_note | `G0 先用可逆 stash 隔离无关脏改动，再仅恢复 G0 文件集与 redacted storage authority，从而建立 truthful、可回退、无 secrets 的提交边界` |
 
 ## 1. 全仓提交规则
 
@@ -22,7 +22,7 @@
 | 组号 | 组名 | 主要目标 | 预期触点 | 最小相关真实回归 | 预期回退点 |
 |---|---|---|---|---|---|
 | G0 | docs-authority-reset | 把 repo authority 从旧 file-first 重置到新 PRD stack | `README.md`、`ENVIRONMENT.md`、`docs/*`、必要 schema/docs 指针 | `.venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py`；`.venv\\Scripts\\python.exe -c "import validators; print(','.join(validators.list_schemas()))"`；`.venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary` | 回退到 docs reset 前的旧 authority 文档基线 |
-| G1 | db-foundation | 建立 migrations、DB connection、repositories、snapshot inversion 骨架 | `migrations/*`、`paper_claim_graph/db/*`、`config.py`、`run_manifest.py` | execute 时必须补写真实 migration/connection 命令；占位命令禁止 | 回退到仅 docs reset、未引入 DB substrate 的状态 |
+| G1 | db-foundation | 建立 migrations、DB connection、repositories、snapshot inversion 骨架 | `migrations/*`、`paper_claim_graph/db/*`、`cli.py`、`run_manifest.py`、repo-level docs | `.venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py`；`.venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"`；`.venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-check-config`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-migrations`；`.venv\Scripts\python.exe -m paper_claim_graph.cli db-foundation-status`；snapshot helper smoke command | 回退到仅 docs reset、未引入 DB substrate 的状态 |
 | G2 | runner-and-resume-cutover | 让 runner/cli 改为 DB progress 驱动，并作为后续所有 phase cutover 的统一控制面 | `paper_claim_graph/cli.py`、`run_manifest.py`、新 orchestrator/runner 模块 | execute 时必须补写真实 run create/resume 命令与最小 paper run 命令 | 回退到 DB substrate 已在，但 runner 仍未切换的状态 |
 | G3 | phase0-db-first | 完成 0A/0B/0C/0D/0E DB-first 化 | `paper_claim_graph/phase0/*`、phase0 repo/snapshots | execute 时必须跑真实 phase0 最小 paper run，并验证 snapshot 来自 DB | 回退到 runner 已切换但 phase0 尚未 DB-first 的状态 |
 | G4 | phase1a-1b | 建立 raw claims、embeddings、clusters、coverage、ANN recall | `phase1a/*`、`phase1b/*`、`vector_repo.py` | execute 时必须跑真实 1A/1B 最小 run，并验证 pgvector Top10 recall | 回退到 phase0 DB-first 已稳定，但 1A/1B 未切换的状态 |
@@ -76,7 +76,7 @@ Examples:
 
 本 Git 管理卡已满足 draft 阶段要求；真实 commit 记录将由 execute 阶段持续回写。
 
-## 7. G0 本轮执行记录（未提交）
+## 7. G0 本轮执行记录（已提交）
 
 | 字段 | 结果 |
 |---|---|
@@ -84,6 +84,6 @@ Examples:
 | pre_commit_summary | `repo-level docs/authority pointers reset from old 2026-03-29 card to 2026-03-30 DB-first replan` |
 | commands_run | `.venv\Scripts\python.exe -m compileall paper_claim_graph logs.py validators.py`；`.venv\Scripts\python.exe -c "import validators; print(','.join(validators.list_schemas()))"`；`.venv\Scripts\python.exe -m paper_claim_graph.cli provider-summary` |
 | regression_result | `pass` |
-| commit_hash | `none` |
-| rollback_point | `none recorded because no commit was created` |
-| notes | `No truthful full-tree commit boundary exists yet because the worktree contains many unrelated pre-existing modifications outside G0 scope.` |
+| commit_hash | `e37bcc11c1371f4c13d6f2e9e69b9ba0a267b98c` |
+| rollback_point | `e37bcc11c1371f4c13d6f2e9e69b9ba0a267b98c (G0 safe rollback point)` |
+| notes | `Used reversible isolation via stash@{0} ("temp isolate unrelated dirty paths before G0 docs-authority-reset boundary") to remove unrelated dirty paths from the G0 tree; rewired committed storage authority to human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md so no PostgreSQL password-bearing file entered the commit.` |

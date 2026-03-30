@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "db-migration-plan.schema.json",
+  "type": "object",
+  "required": ["entrypoint", "migration_root", "migration_count", "migrations"],
+  "properties": {
+    "entrypoint": {"type": "string"},
+    "migration_root": {"type": "string"},
+    "migration_count": {"type": "integer", "minimum": 0},
+    "migrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["version", "name", "path"],
+        "properties": {
+          "version": {"type": "string"},
+          "name": {"type": "string"},
+          "path": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
