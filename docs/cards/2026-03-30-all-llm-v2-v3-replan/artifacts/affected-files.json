@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-03-30",
+  "workflow": "feature_change",
+  "phase": "feature_arch_scan",
+  "mode": "scan",
+  "change_sets": [
+    {
+      "group": "P0-doc-authority-reset",
+      "priority": "P0",
+      "files": [
+        {"path": "README.md", "change_type": "rewrite", "reason": "Reset product/runtime authority from old file-first chain to new architecturePRD-v2 + StorgePRD-v1 + quality-v3 stack."},
+        {"path": "ENVIRONMENT.md", "change_type": "rewrite", "reason": "Document PostgreSQL/pgvector runtime baseline, DB-first phase boundaries, and snapshot policy."},
+        {"path": "docs/index.md", "change_type": "update", "reason": "Point current card/review chain to this new workflow instance."},
+        {"path": "docs/module-dependencies.md", "change_type": "rewrite", "reason": "Reflect DB repositories, vectors, phase1A/1B/1C/1D, and final outputs."},
+        {"path": "docs/domain-models.md", "change_type": "rewrite", "reason": "Add FinalClaims/Evidences/Entities/review_report/final_output and DB snapshot role."},
+        {"path": "docs/contracts.md", "change_type": "rewrite", "reason": "Reset contract stack to new authorities and DB-first runtime truth."},
+        {"path": "docs/validation.md", "change_type": "rewrite", "reason": "Shift validation focus from extraction bundle only to final outputs and DB-backed snapshots."},
+        {"path": "docs/workflows.md", "change_type": "targeted update", "reason": "Workflow discipline remains, but downstream draft/execute/test docs must acknowledge new architecture option."}
+      ]
+    },
+    {
+      "group": "P1-db-foundation",
+      "priority": "P1",
+      "files": [
+        {"path": "migrations/001_create_schemas.sql", "change_type": "new", "reason": "Create meta/phase0/phase1/vectors/phase2/phase3 schemas."},
+        {"path": "migrations/005_vector_tables.sql", "change_type": "new", "reason": "Enable pgvector and persistent ANN tables/indexes."},
+        {"path": "paper_claim_graph/db/connection.py", "change_type": "new", "reason": "Introduce DB connection pool authority."},
+        {"path": "paper_claim_graph/db/repositories/meta_repo.py", "change_type": "new", "reason": "Run registry and progress authority."},
+        {"path": "paper_claim_graph/db/repositories/phase0_repo.py", "change_type": "new", "reason": "Persist phase0 block/table/image/chunk outputs."},
+        {"path": "paper_claim_graph/db/repositories/phase1_repo.py", "change_type": "new", "reason": "Persist raw/merged/final claim families and review notes."},
+        {"path": "paper_claim_graph/db/repositories/vector_repo.py", "change_type": "new", "reason": "Persist embeddings and implement ANN recall."},
+        {"path": "paper_claim_graph/db/snapshot.py", "change_type": "new", "reason": "Dump DB state to JSON snapshots after phase commit."}
+      ]
+    },
+    {
+      "group": "P1-runner-and-runtime-cutover",
+      "priority": "P1",
+      "files": [
+        {"path": "paper_claim_graph/cli.py", "change_type": "major refactor", "reason": "Replace direct file orchestration with DB-first phase/subphase orchestration and snapshot emission."},
+        {"path": "paper_claim_graph/run_manifest.py", "change_type": "major refactor", "reason": "Downgrade manifest from runtime authority to summary/snapshot metadata layer."},
+        {"path": "paper_claim_graph/config.py", "change_type": "targeted refactor", "reason": "Add DB configuration authority and pgvector-related runtime config."},
+        {"path": "logs.py", "change_type": "targeted refactor", "reason": "Emit DB-phase/subphase-aware telemetry and snapshot events."}
+      ]
+    },
+    {
+      "group": "P1-phase0-redesign",
+      "priority": "P1",
+      "files": [
+        {"path": "paper_claim_graph/phase0/sectioning.py", "change_type": "refactor", "reason": "Align to block-oriented phase0 outputs and block index semantics."},
+        {"path": "paper_claim_graph/phase0/tables.py", "change_type": "refactor", "reason": "Produce clean table structures compatible with DB persistence and downstream recall."},
+        {"path": "paper_claim_graph/phase0/figures.py", "change_type": "refactor", "reason": "Produce clean image structures compatible with OCR+L1 and DB persistence."},
+        {"path": "paper_claim_graph/phase0/chunking.py", "change_type": "replace-or-shrink", "reason": "Current chunking contract must evolve to fused_chunks authority instead of current file-first role."}
+      ]
+    },
+    {
+      "group": "P1-phase1A-1D-redesign",
+      "priority": "P1",
+      "files": [
+        {"path": "paper_claim_graph/phase1/extract_claims.py", "change_type": "split-or-rewrite", "reason": "Current single extraction layer must be decomposed into raw claim extraction and later-stage claim processing."},
+        {"path": "paper_claim_graph/phase1/extract_evidence.py", "change_type": "split-or-rewrite", "reason": "Evidence must become merged/final-claim-centric rather than direct claim-derived."},
+        {"path": "paper_claim_graph/phase1/extract_entities.py", "change_type": "split-or-rewrite", "reason": "Entities must align to final claim quality-v3 requirements."},
+        {"path": "paper_claim_graph/phase1/dedupe.py", "change_type": "refactor", "reason": "Current dedupe logic is insufficient for cluster-based merge/review flow."},
+        {"path": "paper_claim_graph/phase1a/*", "change_type": "new module family", "reason": "RawClaims generation."},
+        {"path": "paper_claim_graph/phase1b/*", "change_type": "new module family", "reason": "Embedding/ANN clustering/coverage/recall layer."},
+        {"path": "paper_claim_graph/phase1c/*", "change_type": "new module family", "reason": "MergedClaims/Evidences/Entities layer."},
+        {"path": "paper_claim_graph/phase1d/*", "change_type": "new module family", "reason": "ReviewResults/ReviewNotes/FinalClaims layer."}
+      ]
+    },
+    {
+      "group": "P1-phase2-phase3-contract-upgrade",
+      "priority": "P1",
+      "files": [
+        {"path": "paper_claim_graph/phase2/build_graph.py", "change_type": "refactor", "reason": "Graph should consume final claims/evidences/entities rather than extraction bundle only."},
+        {"path": "paper_claim_graph/phase2/relation_resolution.py", "change_type": "refactor", "reason": "Cross-paper relation judgement must align to final-claim semantics and DB-backed recall context."},
+        {"path": "paper_claim_graph/phase2/confidence.py", "change_type": "refactor", "reason": "Confidence should operate on final-claim-level evidence and contradictions."},
+        {"path": "paper_claim_graph/phase3/cluster.py", "change_type": "refactor", "reason": "Cluster output must align to quality-v3 final outputs."},
+        {"path": "paper_claim_graph/phase3/matrix.py", "change_type": "refactor", "reason": "Matrix must become FinalClaim-centric."},
+        {"path": "paper_claim_graph/phase3/report.py", "change_type": "refactor", "reason": "Controversy report must coexist with review_report and final_output surfaces."}
+      ]
+    },
+    {
+      "group": "P1-schemas-and-validation",
+      "priority": "P1",
+      "files": [
+        {"path": "validators.py", "change_type": "refactor", "reason": "Add validation entrypoints for new snapshot and final output contracts."},
+        {"path": "schemas/run-manifest.schema.json", "change_type": "update", "reason": "Reflect DB-first manifest semantics."},
+        {"path": "schemas/phase1-extraction.schema.json", "change_type": "replace-or-retire", "reason": "Single extraction bundle can no longer be the only phase1 contract."},
+        {"path": "schemas/phase3-clusters.schema.json", "change_type": "update", "reason": "Align cluster fields to FinalClaims and review-linked outputs."},
+        {"path": "schemas/phase3-report.schema.json", "change_type": "update", "reason": "Controversy report is no longer the only phase3 summary surface."},
+        {"path": "schemas/final-claims.schema.json", "change_type": "new", "reason": "Formalize FinalClaims contract."},
+        {"path": "schemas/review-report.schema.json", "change_type": "new", "reason": "Formalize Phase1D review report contract."},
+        {"path": "schemas/final-output.schema.json", "change_type": "new", "reason": "Formalize final aggregation contract."}
+      ]
+    }
+  ],
+  "non_scope_boundaries": [
+    "Scan does not authorize direct business-code implementation.",
+    "Old cards may inform diagnostics only and must not be copied as binding architecture.",
+    "No plan lock is implied by this affected-files inventory."
+  ]
+}

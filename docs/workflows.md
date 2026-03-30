@@ -147,6 +147,14 @@ ask 默认不调用。
 4. 最新 `card-vN.md` 必须包含 `PLAN_LOCKED=true`
 5. execute / test 必须先做 card 校验，并确认 `artifacts/validation-targets.json` 已存在
 
+## 当前绑定 authority 指针（2026-03-30 replan）
+
+- 当前 execute authority: `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md`
+- 当前 validation bridge: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json`
+- 当前 acceptance contract: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json`
+- 当前 git management: `docs/cards/2026-03-30-all-llm-v2-v3-replan/git-management-v1.md`
+- 旧 `2026-03-29-phase0-2-quality-upgrade` card 不再是当前执行 authority
+
 ## 文档优先规则
 
 所有变更统一遵循：

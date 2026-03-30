@@ -1,0 +1,85 @@
+{
+  "version": "v3",
+  "goal": "基于 architecturePRD-v2、StorgePRD-v1 与 quality-v3，把当前仓库规划为 PostgreSQL SoT + pgvector + Phase0/1A/1B/1C/1D/2/3 的全 LLM 论文论点抽取系统，并使最终 FinalClaims/Evidences/Entities/cross-paper/final outputs 可按 v3 做正式验收。",
+  "target_architecture_summary": "目标架构是 DB-first phase boundaries：原始输入进入 PostgreSQL；各 phase 从 DB 读上游、向 DB 写下游；每个 phase 完成后再从 DB dump JSON 到 runs/ 作为只读快照；向量存储使用 pgvector；Phase1 明确拆为 1A 宽口径粗提取、1B embedding+ANN 聚类与召回、1C L2 合并精炼、1D L2 审核，随后进入 Phase2 图构建/跨论文判定/置信度传播与 Phase3 最终聚合输出。",
+  "desired_outcomes": [
+    "PostgreSQL 成为唯一业务权威数据源，runs/ 仅保留 JSON 快照用于调试和回溯。",
+    "Phase1 具备 RawClaims、ClaimClusters、MergedClaims、FinalClaims 与 ReviewNotes 的完整链路。",
+    "系统能够基于 pgvector 实现 claim/chunk/table/image 的持久化向量索引与 ANN 召回。",
+    "最终产物明确包含 FinalClaims、Evidences、Entities、cross-paper relations、comparison matrix、controversy report、review report、final output。",
+    "最终结果可按 quality-v3 对真实性、完整性、数值精确性、限定条件、归属、去重、分类、evidence 完备性、entity 归一化、跨论文关系、置信度与最终输出做正式验收。"
+  ],
+  "non_acceptable_outcomes": [
+    "继续把 runs/JSON 文件当作业务 Single Source of Truth。",
+    "缺少 pgvector/ANN，但仍声称符合 architecturePRD-v2。",
+    "没有 Phase1D 审核与 ReviewNotes，却声称 FinalClaims 已具备质量-v3 验收资格。",
+    "只有 extraction/graph/clusters/report 旧 contracts，却没有 FinalClaims/review_report/final_output 正式合同。",
+    "把旧 2026-03-29 card 的 scoped quality-upgrade 架构继续当作本轮 binding architecture。"
+  ],
+  "hard_gates": [
+    "业务运行权威必须迁移到 PostgreSQL，JSON 快照只能是 DB 投影。",
+    "必须存在 pgvector 持久化向量层，支撑 Phase1B 和 Phase1D 的 ANN 召回。",
+    "必须存在 Phase1A/1B/1C/1D 的正式产物链，而不是只有单一 extraction bundle。",
+    "最终输出必须存在 FinalClaims、Evidences、Entities、comparison matrix、controversy report、review report、final output。",
+    "任何 FinalClaim 都必须能追溯到原文依据与 source_papers。",
+    "任何 quality-v3 的逐条否决项若出现实例失败，则正式测试不通过。"
+  ],
+  "scored_dimensions": [
+    {
+      "name": "Architecture Alignment",
+      "minimum_pass": "DB-first boundaries, pgvector, and Phase1A/1B/1C/1D are all structurally present",
+      "target": "No residual file-first runtime authority remains in the primary business path",
+      "notes": "对应 architecturePRD-v2 + StorgePRD-v1 的核心结构要求"
+    },
+    {
+      "name": "Final Claim Quality",
+      "minimum_pass": "FinalClaims/Evidences/Entities are formally emitted and auditable",
+      "target": "Quality-v3 final-claim/evidence/entity criteria pass on real runs",
+      "notes": "对应 quality-v3 第一到第三部分"
+    },
+    {
+      "name": "Cross-Paper Reasoning",
+      "minimum_pass": "AGREE/CONTRADICT/REFINE/INDEPENDENT outputs and supporting evidence are formally emitted",
+      "target": "Quality-v3 cross-paper, confidence, and final-output criteria pass on real runs",
+      "notes": "对应 quality-v3 第四到第六部分"
+    }
+  ],
+  "metric_targets": [
+    {
+      "name": "Runtime source of truth",
+      "target": "PostgreSQL only",
+      "floor": "PostgreSQL only",
+      "notes": "runs/ JSON is snapshot, not authority"
+    },
+    {
+      "name": "Vector retrieval substrate",
+      "target": "pgvector-backed ANN available for Phase1B and Phase1D",
+      "floor": "pgvector-backed ANN available for Phase1B and Phase1D",
+      "notes": "cluster recall and review recall must both exist"
+    },
+    {
+      "name": "Phase1 decomposition",
+      "target": "1A/1B/1C/1D all emitted as formal stage outputs",
+      "floor": "1A/1B/1C/1D all emitted as formal stage outputs",
+      "notes": "single extraction bundle is insufficient"
+    },
+    {
+      "name": "Final output contract presence",
+      "target": "FinalClaims/Evidences/Entities/review_report/final_output all present",
+      "floor": "FinalClaims/Evidences/Entities/review_report/final_output all present",
+      "notes": "required before quality-v3 style acceptance is even meaningful"
+    }
+  ],
+  "release_gate": [
+    "Quality-v3 的全部逐条否决项必须通过。",
+    "不得把 replay 结果当作最终结论。",
+    "必须用真实非 replay 数据证明 FinalClaims/Evidences/Entities/cross-paper/final outputs 的正式质量。",
+    "DB-first runtime、resume、snapshot、pgvector、final output contracts 均需在真实运行中证明可用。"
+  ],
+  "human_review_status": "unknown",
+  "source_human_docs": [
+    "human_input_doc/20260328-quality_/architecturePRD-v2.md",
+    "human_input_doc/20260328-quality_/20260328-quality-v3.md",
+    "human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md"
+  ]
+}

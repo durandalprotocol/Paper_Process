@@ -5,9 +5,18 @@
 - Platform: Windows PowerShell / Python 3.11+
 - Python entry: `.venv\Scripts\python.exe`
 - Immutable real inputs: `paper-assets/`
-- Runtime outputs: `runs/`
+- Runtime outputs today: `runs/` (legacy file-first runtime still present)
 - Schema root: `schemas/`
 - Active workflow discipline: docs-first, card-first, replay-aware execute
+
+## Current authority stack
+
+- Locked execute authority: `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md`
+- Architecture authority: `human_input_doc/20260328-quality_/architecturePRD-v2.md`
+- Quality authority: `human_input_doc/20260328-quality_/20260328-quality-v3.md`
+- Storage authority: `human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md`
+- Acceptance contract: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json`
+- Validation bridge: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json`
 
 ## OpenCode SDK baseline
 
@@ -30,14 +39,14 @@ Pop-Location
 
 ## Configuration authority
 
-Only these runtime groups are part of the target architecture:
+Current model groups still in use during migration:
 
 - `L1_*`
 - `L2_*`
 - `OCR_*`
 - `EMBEDDING_*`
 
-`L3_*` is **not part of the supported architecture** for this PRD-aligned refactor.
+Target architecture additionally requires DB-first storage semantics and `EMBEDDING_*` support for pgvector-backed ANN.
 
 Resolution order:
 
@@ -46,6 +55,13 @@ Resolution order:
 3. Optional `PAPER_CLAIM_GRAPH_PRIVATE_CONFIG`
 
 Compatibility paths are not product/runtime authority. They may only exist as last-resort local config sources and may not reintroduce dual-path behavior.
+
+## Storage/runtime truthfulness boundary
+
+- Target SoT: PostgreSQL only.
+- `runs/` JSON is target snapshot/debug output only, not business authority.
+- This cutover is **not implemented yet** in the repository runtime.
+- G0 only resets docs/contracts/pointers and does not claim PostgreSQL or pgvector readiness.
 
 ## Security boundaries
 
@@ -87,3 +103,4 @@ Get-Location
 - Execute: may use replay-backed fast regression on real-source corpora.
 - Formal test: must use non-replay real runs and may not reuse replay success as final acceptance.
 - If providers are not live-ready, runtime may only report safe failure or degraded behavior; it may not claim release-gate success.
+- No execute/test/release claim may state that Phase1A~1D, `final_claims`, `review_report`, or `final_output` already exist unless real implementation evidence exists.

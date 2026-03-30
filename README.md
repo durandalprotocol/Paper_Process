@@ -2,24 +2,31 @@
 
 ## Project position
 
-This repository implements the **PRD-aligned paper analysis pipeline** defined by:
+This repository is now governed by the **DB-first all-LLM migration authority stack** defined by:
 
-- Product authority: `human_input_doc/architecturePRD.md`
-- Quality authority: `human_input_doc/20260328-quality_/20260328-quality.md`
+- Architecture authority: `human_input_doc/20260328-quality_/architecturePRD-v2.md`
+- Quality authority: `human_input_doc/20260328-quality_/20260328-quality-v3.md`
+- Storage authority: `human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md`
+- Locked execute card: `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md`
 
-The active target architecture is **Option B — PRD-aligned clean-slate refactor on top of current infra**.
+The active target architecture is **Option M2 — Staged hybrid migration to DB-first all-LLM architecture**.
 
 Hard architectural rules:
 
-1. Only **L1** and **L2** model layers are allowed.
-2. **L3 and compatibility paths are removed**; there is no compatibility layer.
-3. Phase0 canonical outputs are **`text.json` + `visuals.json` -> `prepared.md`**.
-4. Phase1 canonical output is **`extraction.json`**.
+1. Runtime source of truth must migrate to **PostgreSQL only**; `runs/` JSON remains snapshot-only.
+2. Target phase chain is **Phase0 -> Phase1A -> Phase1B -> Phase1C -> Phase1D -> Phase2 -> Phase3**.
+3. pgvector-backed ANN is required for **Phase1B** and **Phase1D**; no fake ANN substitute is acceptable.
+4. Final required result surfaces are **`final_claims` / `final_evidences` / `final_entities` / `cross_paper_relations` / `comparison_matrix` / `controversy_report` / `review_report` / `final_output`**.
 5. Every live call must carry an **explicit timeout**.
-6. Default paper concurrency target is **32**; network worker limit may be raised to **128** when needed.
-7. Replay is only for execute-phase fast regression; **formal test conclusions must be non-replay real-data only**.
+6. Replay is only for execute-phase fast regression; **formal test conclusions must be non-replay real-data only**.
 
-## Canonical pipeline
+## Current repo reality vs target authority
+
+- The repository runtime is **not migrated yet**; it still contains the older file-first implementation.
+- This G0 wave resets documentation and authority pointers only.
+- Do **not** read current repo code shape as proof that PostgreSQL, pgvector, Phase1A~1D, `final_claims`, `review_report`, or `final_output` already exist.
+
+## Target canonical pipeline
 
 ```text
 paper-assets/<paper_id>/
@@ -31,51 +38,63 @@ paper-assets/<paper_id>/
 
           │
           ▼
-L0 / Phase0 (L1)
-  ├─ paragraph-group cleaning
-  ├─ table extraction + binding
-  ├─ figure/visual extraction + caption binding
-  └─ pure-code assembly => prepared.md
+Phase0
+  ├─ 0A text_blocks / raw_tables / raw_images / block_index
+  ├─ 0B clean_texts
+  ├─ 0C clean_images
+  ├─ 0D clean_tables
+  └─ 0E fused_chunks
 
           │
           ▼
-Phase1 (L2)
-  └─ single full-paper extraction => extraction.json
+Phase1A
+  └─ raw_claims
 
           │
           ▼
-Phase2 (L2)
-  └─ relation resolution / graph / confidence / invalid-run gate
+Phase1B
+  └─ embeddings / clusters / recalls / coverage_gaps
 
           │
           ▼
-Phase3 (L2)
-  └─ clusters / matrix / controversy report
+Phase1C
+  └─ merged_claims / evidences / entities
+
+          │
+          ▼
+Phase1D
+  └─ review_notes / final_claims / final_evidences / final_entities
+
+          │
+          ▼
+Phase2
+  └─ final-claim graph / cross-paper relations / confidence
+
+          │
+          ▼
+Phase3
+  └─ claim_clusters / comparison_matrix / controversy_report / review_report / final_output
 ```
 
-## Canonical runtime outputs
+## Authority and snapshot policy
 
-Each run writes to `runs/<run_id>/` and treats that directory as the only runtime output authority.
+Target rule:
+
+- PostgreSQL is the only business authority.
+- `runs/<run_id>/` is a DB-projected snapshot/debug surface only.
+- The current repository has **not** completed this cutover yet.
 
 ```text
-runs/<run_id>/
-├── manifest.json
-├── paper-manifest.json
-├── papers/<paper_id>/phase0/
-│   ├── text.json
-│   ├── visuals.json
-│   └── prepared.md
-├── papers/<paper_id>/phase1/
-│   └── extraction.json
-├── graph/phase2/
-│   ├── graph.json
-│   ├── relations.json
-│   └── confidence.json
-├── reports/phase3/
-│   ├── clusters.json
-│   ├── matrix.json
-│   └── controversy-report.json
-└── logs/
+PostgreSQL (target SoT)
+├── meta.*
+├── phase0.*
+├── phase1.*
+├── vectors.*
+├── phase2.*
+└── phase3.*
+
+runs/<run_id>/ (snapshot only; projected from DB after cutover)
+└── phase snapshots / logs / debug surfaces
 ```
 
 ## CLI contract
@@ -104,13 +123,16 @@ All execute/test commands must use explicit timeout parameters on live-path comm
 
 - Execute may use replay for fast structural regression.
 - Replay **cannot** prove quality gates, SLA gates, three-run consistency, medical hard-sample acceptance, or release readiness.
-- Formal test must re-run with **non-replay real inputs** and evaluate against `20260328-quality.md`.
-- Invalid runs must set `invalid_run=true`, `blocked_after_phase`, and `gate_failures[]` in `manifest.json`.
+- Formal test must re-run with **non-replay real inputs** and evaluate against `20260328-quality-v3.md`.
+- No release-readiness claim is allowed until real PostgreSQL, real pgvector, Phase1D outputs, `review_report`, and `final_output` exist.
 
 ## Working docs
 
 - `AGENTS.md`: workflow, phase, replay, execute, test discipline
 - `ENVIRONMENT.md`: runtime boundaries and credential policy
 - `docs/index.md`: reading order and current card pointer
-- Current locked card: `docs/cards/2026-03-28-prd-refactor/card-v2.md`
-- Validation bridge: `docs/cards/2026-03-28-prd-refactor/artifacts/validation-targets.json`
+- Current locked card: `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md`
+- Validation bridge: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json`
+- Acceptance contract: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json`
+- Git execution plan: `docs/cards/2026-03-30-all-llm-v2-v3-replan/git-management-v1.md`
+- Replay sources: `docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-sources-v1.md`

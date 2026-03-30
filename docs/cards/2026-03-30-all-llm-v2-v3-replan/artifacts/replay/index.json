@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "card_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v2.md",
+  "replay_assets": [
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/authority/authority-reset-surfaces.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/corpus/current-corpus-manifest.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/runs/historical-run-baselines.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/api/provider-surface-summary.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/db/db-foundation-status.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/ui/ui-surface-status.json"
+  ],
+  "notes": [
+    "All replay assets are grounded in current real corpus, current real runs, current provider/config surfaces, and current repo/runtime reality.",
+    "Historical runs are diagnostic baselines only and must not be misread as DB-first correctness proof."
+  ]
+}

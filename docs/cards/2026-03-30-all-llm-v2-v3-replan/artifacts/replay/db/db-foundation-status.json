@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "source_kind": "repo_runtime_reality_baseline",
+  "repo_checks": {
+    "migrations_dir_present": false,
+    "paper_claim_graph_db_dir_present": false,
+    "grep_hits_for_database_or_vector_runtime": false
+  },
+  "checked_patterns": [
+    "DATABASE_URL",
+    "pgvector",
+    "psycopg",
+    "sqlalchemy",
+    "postgres",
+    "vector_repo",
+    "phase1a",
+    "phase1b",
+    "phase1c",
+    "phase1d",
+    "final_claims",
+    "review_report",
+    "final_output"
+  ],
+  "interpretation": {
+    "db_foundation": "not_implemented_yet",
+    "snapshot_inversion": "not_implemented_yet",
+    "pgvector_substrate": "not_implemented_yet",
+    "phase1_staged_outputs": "not_implemented_yet",
+    "phase3_final_surfaces": "not_implemented_yet"
+  },
+  "notes": [
+    "This file is intentionally a real-source absence baseline.",
+    "It must not be replaced by mocks or hypothetical DB artifacts."
+  ]
+}

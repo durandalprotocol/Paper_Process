@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-03-30",
+  "workflow": "feature_change",
+  "phase": "feature_arch_scan",
+  "mode": "scan",
+  "card_dir": "docs/cards/2026-03-30-all-llm-v2-v3-replan",
+  "authority_stack": [
+    "human_input_doc/20260328-quality_/architecturePRD-v2.md",
+    "human_input_doc/20260328-quality_/20260328-quality-v3.md",
+    "human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md"
+  ],
+  "history_usage_boundary": "Prior cards may be used as diagnostics only and are not binding architecture for this workflow instance.",
+  "workspace": {
+    "pwd": "/e/Workspace/LLM_process",
+    "venv_dir_present": true,
+    "venv_python_present": true,
+    "virtual_env_active": false
+  },
+  "inventory": {
+    "total_files_excluding_git_and_venv": 4405,
+    "python_file_count": 29,
+    "json_file_count": 2608,
+    "markdown_file_count": 438,
+    "paper_asset_paper_count": 10,
+    "run_count": 152,
+    "full_pipeline_run_count": 58,
+    "phase0_only_run_count": 35,
+    "invalid_run_count": 21
+  },
+  "paper_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "047df938-9adf-4249-b4ff-f329659c4149",
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+  ],
+  "current_architecture": {
+    "runtime_authority": "filesystem-first under runs/<run_id>",
+    "current_canonical_chain": [
+      "paper-assets/<paper_id>/content/content.json",
+      "paper-assets/<paper_id>/parse/mineru/full.md",
+      "phase0/text.json",
+      "phase0/visuals.json",
+      "phase0/prepared.md",
+      "phase1/extraction.json",
+      "graph/phase2/graph.json",
+      "graph/phase2/relations.json",
+      "graph/phase2/confidence.json",
+      "reports/phase3/clusters.json",
+      "reports/phase3/matrix.json",
+      "reports/phase3/controversy-report.json"
+    ],
+    "current_phase_model": [
+      "phase0",
+      "phase1",
+      "phase2",
+      "phase3"
+    ],
+    "missing_from_current_repo": [
+      "PostgreSQL single source of truth",
+      "pgvector ANN layer",
+      "phase1A raw claims stage",
+      "phase1B embeddings/intra-cluster/cross-cluster/recall stage",
+      "phase1C merged claims stage",
+      "phase1D final review/final claims/review notes stage",
+      "DB-backed restart and phase status tables",
+      "review_report/final_output artifacts"
+    ]
+  },
+  "reusable_assets": [
+    "paper_claim_graph/cli.py as current operator entrypoint shell",
+    "paper_claim_graph/run_manifest.py as telemetry/status design reference",
+    "logs.py",
+    "validators.py",
+    "schemas/*.json as naming/style baseline",
+    "paper-assets/* real corpus",
+    "runs/* historical execution evidence",
+    "docs/cards/* workflow discipline"
+  ],
+  "recommended_option": {
+    "name": "Option M2 — Staged hybrid migration to DB-first all-LLM architecture",
+    "migration_class": "staged_hybrid_migration",
+    "best_current_stage_implementation_judgement": "This is the current-stage optimal implementation because it is the smallest execution strategy that still fully acknowledges the architectural delta introduced by architecturePRD-v2 + StorgePRD-v1 + quality-v3."
+  },
+  "top_gap_summary": [
+    "Current repo is file-first while the new authority requires PostgreSQL as SoT and JSON as read-only snapshots.",
+    "Current repo has no embedding or ANN substrate, but the new authority makes embedding clustering and ANN recall a core phase boundary.",
+    "Current repo does not have Phase1A/1B/1C/1D or FinalClaims/ReviewNotes surfaces.",
+    "Current repo output contracts are insufficient for quality-v3 final-output acceptance."
+  ]
+}

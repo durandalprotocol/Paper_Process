@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "source_kind": "docs_authority_surfaces",
+  "targets": [
+    "README.md",
+    "ENVIRONMENT.md",
+    "docs/index.md",
+    "docs/module-dependencies.md",
+    "docs/domain-models.md",
+    "docs/contracts.md",
+    "docs/validation.md",
+    "docs/workflows.md"
+  ],
+  "binding_inputs": [
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v2.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json"
+  ],
+  "replay_intent": "Track authority-reset surfaces for execute-stage docs/contract cutover without claiming the rewrite is already complete.",
+  "non_coverage": [
+    "Does not contain rewritten docs bodies.",
+    "Does not prove DB-first runtime adoption."
+  ]
+}

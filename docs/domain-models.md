@@ -1,57 +1,29 @@
 # Domain Models
 
-## Canonical artifact models
+## Current vs target artifact models
 
 | Artifact | Produced by | Purpose | Required characteristics |
 |---|---|---|---|
-| `paper-manifest.json` | CLI corpus discovery | Fix run input set | real-source paper ids and source paths |
-| `manifest.json` | `run_manifest.py` | Run-level source/telemetry/gate summary | timeout/retry/concurrency/invalid_run/gate_failures evidence |
-| `phase0/text.json` | Phase0 text path | Canonical cleaned text authority | paragraph order, section typing, table binding, source coverage |
-| `phase0/visuals.json` | Phase0 visual path | Canonical visual authority | figure/table understanding, caption binding, source image traceability |
-| `phase0/prepared.md` | Pure-code assembler | Canonical Phase1 input | derived only from `text.json + visuals.json` |
-| `phase1/extraction.json` | Phase1 | Canonical extraction bundle | closed-loop `claims/evidences/entities` with traceability |
-| `phase2/graph.json` | Phase2 | Graph structure | paper/claim/evidence/entity relation closure |
-| `phase2/relations.json` | Phase2 | Cross-paper relation reasoning | L2-only relation / contradiction / refinement evidence |
-| `phase2/confidence.json` | Phase2 | Confidence propagation | confidence, retry/feedback checks, gate evidence |
-| `phase3/clusters.json` | Phase3 | Multi-paper aggregation | representative, by-paper mapping, auditability |
-| `phase3/matrix.json` | Phase3 | Cluster × paper stance matrix | `{stance, confidence}` cells |
-| `phase3/controversy-report.json` | Phase3 | Auditable controversy summary | side A/B evidence, reasons, degraded flag if needed |
+| `meta.runs` / `meta.papers` / `meta.run_papers` | target DB foundation | Runtime authority and resume state | PostgreSQL-only business authority, deterministic IDs, status-driven resume |
+| `phase0.*` | target DB phase0 | 0A/0B/0C/0D/0E structured outputs | `text_blocks`, `raw_tables`, `raw_images`, `block_index`, `clean_texts`, `clean_images`, `clean_tables`, `fused_chunks` |
+| `phase1.raw_claims` ... `phase1.final_entities` | target DB phase1 | 1A/1B/1C/1D staged claim pipeline | raw -> clustered -> merged -> reviewed -> final result chain |
+| `vectors.*` | target pgvector layer | ANN substrate for Phase1B/1D | persistent embeddings and DB-backed recall |
+| `phase2.cross_paper_relations` / `phase2.confidence_scores` | target DB phase2 | final-claim graph reasoning | relation typing, contradiction detection, confidence propagation |
+| `phase3.claim_clusters` / `phase3.comparison_matrix` / `phase3.review_report` / `phase3.final_output` | target DB phase3 | final result surfaces | quality-v3-facing final outputs |
+| `runs/<run_id>/*` | snapshot/debug projection | DB-projected readable artifacts | snapshot-only after migration; not business authority |
 
-## `text.json`
+Current repo note: the live codebase still emits older file-first artifacts such as `manifest.json`, `prepared.md`, `extraction.json`, and phase2/phase3 JSON files. Those remain legacy implementation evidence, not the new target authority contract.
 
-`text.json` is the cleaned text authority for one paper. It should preserve:
+## Target DB-first model notes
 
-- paper metadata
-- paragraph groups in source order
-- normalized section typing
-- section-level and paragraph-level source references
-- extracted table bindings
-- source coverage / repair summary
+The new authority contract requires DB-backed stage outputs first and JSON snapshots second. Until migration lands, legacy file artifacts may still exist, but they must not be described as the target end-state.
 
-## `visuals.json`
+- Phase0 must preserve source structure, ordering, bindings, and fused chunk provenance.
+- Phase1 must preserve claim/evidence/entity lineage through 1A/1B/1C/1D to final outputs.
+- Phase2 must preserve cross-paper relation provenance and confidence reasoning over final claims.
+- Phase3 must preserve auditable final result surfaces including `review_report` and `final_output`.
 
-`visuals.json` is the visual authority for one paper. It should preserve:
+## Truthfulness boundary
 
-- figure and table identities
-- caption binding
-- image/file references
-- visual type / description / extracted values summary
-- live/degraded route summary with explicit timeout evidence
-
-## `prepared.md`
-
-`prepared.md` is a pure-code assembly. It is not allowed to introduce new semantic content. Its role is to:
-
-1. render cleaned sections in order;
-2. inject bound tables and visuals in-place or at section scope;
-3. keep cross-object IDs traceable;
-4. remain the only canonical Phase1 text input.
-
-## `extraction.json`
-
-`extraction.json` must close the `claims/evidences/entities` loop.
-
-- every claim must have supporting evidence or explicit degraded/gate semantics;
-- every evidence must point to claim plus section/figure/table traceability;
-- every entity must be linked back to claims/evidence context;
-- route and telemetry must expose explicit timeout / retry / provider summary.
+- Do not claim that PostgreSQL, pgvector, Phase1A~1D, `final_claims`, `review_report`, or `final_output` already exist unless backed by implemented runtime evidence.
+- Do not treat legacy `prepared.md` / `extraction.json` as the final authority contract for the new workflow.

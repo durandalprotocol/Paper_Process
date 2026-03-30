@@ -2,32 +2,49 @@
 
 ## Contract layers
 
-1. Product authority: `human_input_doc/architecturePRD.md`
-2. Quality authority: `human_input_doc/20260328-quality_/20260328-quality.md`
-3. Workflow authority: `AGENTS.md` + `.opencode/runtime/current-phase.json`
-4. Card authority: current locked card directory
-5. Replay authority: replay plan / replay sources / regression profile bound to the current card
-6. Schema authority: `schemas/*.json` + `validators.py`
-7. Runtime behavior: `paper_claim_graph/*`
+1. Architecture authority: `human_input_doc/20260328-quality_/architecturePRD-v2.md`
+2. Quality authority: `human_input_doc/20260328-quality_/20260328-quality-v3.md`
+3. Storage authority: `human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md`
+4. Workflow authority: `AGENTS.md` + `.opencode/runtime/current-phase.json`
+5. Card authority: current locked card directory
+6. Replay authority: replay plan / replay sources / regression profile bound to the current card
+7. Schema authority: `schemas/*.json` + `validators.py`
+8. Runtime behavior: `paper_claim_graph/*`
+
+## Current locked execution authority
+
+- Locked execute authority: `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md`
+- Validation bridge: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json`
+- Acceptance contract: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json`
+- Replay plan: `docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-plan-v1.md`
+- Regression profile: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/regression-profile.json`
+
+This authority stack binds the repository to Option M2 and explicitly forbids reading the older 2026-03-29 file-first quality-upgrade card as the current execution authority.
 
 ## Non-negotiable rules
 
 - Only the latest `PLAN_LOCKED=true` card may drive execute/test.
 - Only real-source replay assets may drive execute fast regression.
 - Replay may not replace non-replay formal testing.
-- Canonical runtime path is `text.json + visuals.json -> prepared.md -> extraction.json -> phase2/phase3 outputs`.
-- `L3` and compatibility paths are not authority surfaces.
+- Target runtime source of truth is PostgreSQL only; `runs/` JSON is snapshot-only.
+- Target phase chain is `Phase0 -> Phase1A -> Phase1B -> Phase1C -> Phase1D -> Phase2 -> Phase3`.
+- `final_claims`, `final_evidences`, `final_entities`, `cross_paper_relations`, `comparison_matrix`, `controversy_report`, `review_report`, and `final_output` are required target result surfaces.
+- Replay may not be used to claim PostgreSQL readiness, pgvector readiness, or final-output readiness.
 
 ## Docs-first rule
 
 Before code changes land, README / AGENTS / ENVIRONMENT / docs must already describe:
 
-- product authority
-- quality authority
-- L1/L2-only architecture
+- architecture / quality / storage authority
+- current locked card and acceptance contract
+- DB-first target architecture and snapshot-only role of `runs/`
 - explicit timeout policy
-- concurrency target 32 / network worker 128 rule
 - replay vs formal-test boundary
+
+## Truthfulness boundary
+
+- Current repo code remains legacy file-first implementation evidence.
+- Docs may point to the new target authority immediately, but must not claim the migration is already implemented.
 
 ## Execute / test split
 

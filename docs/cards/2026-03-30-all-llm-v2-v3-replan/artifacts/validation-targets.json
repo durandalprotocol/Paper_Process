@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "workflow": "feature_change",
+  "phase": "replay_locked",
+  "card_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md",
+  "selected_option": "Option M2 — Staged hybrid migration to DB-first all-LLM architecture",
+  "implementation_state": "locked_plan_only_nothing_implemented_yet",
+  "prd_sources": [
+    "human_input_doc/20260328-quality_/architecturePRD-v2.md",
+    "human_input_doc/20260328-quality_/20260328-quality-v3.md",
+    "human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json"
+  ],
+  "architecture_target": {
+    "runtime_source_of_truth": "PostgreSQL only",
+    "snapshot_role": "runs/ JSON is DB snapshot projection only",
+    "phase_model": [
+      "phase0",
+      "phase1a",
+      "phase1b",
+      "phase1c",
+      "phase1d",
+      "phase2",
+      "phase3"
+    ],
+    "required_final_surfaces": [
+      "final_claims",
+      "final_evidences",
+      "final_entities",
+      "cross_paper_relations",
+      "comparison_matrix",
+      "controversy_report",
+      "review_report",
+      "final_output"
+    ],
+    "required_vector_substrate": "pgvector-backed ANN for phase1b and phase1d"
+  },
+  "execute_scope_proof": [
+    "DB migrations exist and can initialize meta/phase0/phase1/vectors/phase2/phase3 schemas",
+    "Repository layer exists and all new runtime writes go to PostgreSQL before snapshot",
+    "Runner/resume uses DB progress rather than file existence",
+    "Phase0 emits DB-backed 0A/0B/0C/0D/0E outputs and snapshot projection",
+    "Phase1A/1B/1C/1D produce formal stage outputs including final_claims and review_notes",
+    "Phase2 consumes final_claims/final_evidences/final_entities instead of extraction.json",
+    "Phase3 emits review_report and final_output surfaces",
+    "Minimal real-source run can execute against real PostgreSQL and real pgvector",
+    "JSON snapshot files are demonstrably projected from DB state"
+  ],
+  "formal_test_only_proof": [
+    "Every FinalClaim is traceable, complete, numerically exact, properly qualified, correctly attributed, deduplicated, and correctly classified per quality-v3",
+    "Every FinalClaim has complete evidence coverage with correct support/contradict/partial stance",
+    "Entity extraction is complete, normalized, and correctly typed",
+    "Cross-paper AGREE/CONTRADICT/REFINE/INDEPENDENT judgements are correct and contradictions are not missed",
+    "Confidence ranking and values are logically consistent with evidence and contradictions",
+    "comparison_matrix, controversy_report, review_report, and final_output satisfy quality-v3 hard gates on non-replay real data",
+    "Global no-miss and no-hallucination acceptance holds on real non-replay runs"
+  ],
+  "blocked_until_real": [
+    "No release-readiness conclusion before real PostgreSQL is wired",
+    "No ANN readiness conclusion before real pgvector-backed recall exists",
+    "No final-claim quality conclusion before real phase1d outputs exist",
+    "No final-output acceptance conclusion before review_report and final_output are real",
+    "No formal quality-v3 pass conclusion from replay data"
+  ],
+  "minimal_execute_regressions": [
+    {
+      "group": "docs-and-contract-reset",
+      "commands": [
+        ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py",
+        ".venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary"
+      ],
+      "proof_goal": "Existing operator shell and validators still load after authority-doc/contract changes"
+    },
+    {
+      "group": "db-foundation-and-runner",
+      "commands": [],
+      "proof_goal": "Must be filled with real non-interactive migration/connection/run commands during execute once implemented; placeholder commands are forbidden"
+    },
+    {
+      "group": "phase-cutovers",
+      "commands": [],
+      "proof_goal": "Must be filled with real CLI entry commands for phase0/1a/1b/1c/1d/2/3 as those commands become real"
+    }
+  ],
+  "replay_build_inputs": {
+    "real_sources_required": [
+      "paper-assets/* real corpus",
+      "real PostgreSQL database",
+      "real pgvector extension",
+      "DB-projected runs/ snapshots"
+    ],
+    "regression_targets": [
+      "snapshot correctness",
+      "resume idempotency",
+      "phase boundary integrity",
+      "vector recall plumbing",
+      "final output structure stability"
+    ],
+    "non_coverage": [
+      "quality-v3 release gate",
+      "formal final claim completeness",
+      "formal evidence completeness",
+      "formal entity normalization accuracy",
+      "final_output acceptance quality"
+    ]
+  },
+  "authority_reset_targets": [
+    "README.md",
+    "ENVIRONMENT.md",
+    "docs/index.md",
+    "docs/module-dependencies.md",
+    "docs/domain-models.md",
+    "docs/contracts.md",
+    "docs/validation.md",
+    "docs/workflows.md"
+  ],
+  "migration_order": [
+    "docs-authority-reset",
+    "db-foundation-and-snapshot-inversion",
+    "runner-resume-cutover",
+    "pgvector-and-vector-repo",
+    "phase0-db-first-decomposition",
+    "phase1a-1d-migration",
+    "phase2-final-claim-graph-migration",
+    "phase3-review-report-final-output-migration",
+    "dual-write-removal-and-final-db-first-cutover"
+  ]
+}

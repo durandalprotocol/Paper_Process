@@ -2,9 +2,16 @@
 
 ## Validation authority
 
-- Locked card: `docs/cards/2026-03-28-prd-refactor/card-v2.md`
-- Validation bridge: `docs/cards/2026-03-28-prd-refactor/artifacts/validation-targets.json`
-- Quality authority: `human_input_doc/20260328-quality_/20260328-quality.md`
+- Locked card: `docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md`
+- Validation bridge: `docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json`
+- Quality authority: `human_input_doc/20260328-quality_/20260328-quality-v3.md`
+- Storage authority: `human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md`
+
+## Current execute contract focus
+
+- G0 only requires docs/contracts/authority reset to be truthful and aligned to the new locked card.
+- G0 regression only proves docs/validator/provider-summary shell continuity.
+- DB foundation, runner cutover, pgvector, Phase1A~1D, final-claim graph, and final outputs remain future execute proof items.
 
 ## Schema validation entry points
 
@@ -15,7 +22,9 @@
 
 ## Canonical schema set
 
-The runtime must validate at least:
+The current schema registry still validates the legacy runtime surfaces that exist today. This is continuity evidence only, not proof that the target DB-first schema family already exists.
+
+Current callable schema set includes:
 
 - `paper-manifest`
 - `run-manifest`
@@ -29,13 +38,13 @@ The runtime must validate at least:
 - `phase3-matrix`
 - `phase3-report`
 
-Legacy chunk-first canonical schemas are retired from authority use.
+Target validation authority will later expand to DB-first contracts; that migration has not landed in G0.
 
 ## Gate semantics
 
 If a hard gate fails:
 
-- `manifest.json` must set `invalid_run=true`
+- legacy `manifest.json` must set `invalid_run=true`
 - `blocked_after_phase` must name the stopping phase
 - `gate_failures[]` must enumerate failing gates
 - downstream phases must stop instead of silently degrading into success
@@ -44,7 +53,7 @@ If a hard gate fails:
 
 1. Execute may run fast replay-backed regression using real-source corpora.
 2. Replay success only proves structural/path/telemetry continuity.
-3. Replay does **not** prove release-gate success, SLA success, three-run consistency, or non-replay acceptance.
+3. Replay does **not** prove PostgreSQL readiness, pgvector readiness, Phase1D readiness, final-output readiness, release-gate success, SLA success, three-run consistency, or non-replay acceptance.
 4. Formal test must use non-replay real runs.
 
 ## Required real commands
@@ -64,7 +73,7 @@ If a hard gate fails:
 
 The following remain formal-test-only:
 
-- release-gate verdicts from `20260328-quality.md`
+- release-gate verdicts from `20260328-quality-v3.md`
 - three-run consistency
 - medical hard-sample acceptance
 - large-sample non-replay provider-ready acceptance

@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-03-30",
+  "workflow": "feature_change",
+  "phase": "feature_arch_scan",
+  "mode": "scan",
+  "modules": [
+    {
+      "module": "human_input_doc/20260328-quality_/architecturePRD-v2.md",
+      "role": "primary architecture authority",
+      "depends_on": [],
+      "used_by": ["architecture review", "draft card", "execute planning"],
+      "current_state": "Requires all-LLM multi-stage design with Phase0, 1A, 1B, 1C, 1D, 2, 3 and embedding/ANN-backed recall.",
+      "refactor_implication": "Current repo phase structure is materially insufficient and must be redesigned."
+    },
+    {
+      "module": "human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md",
+      "role": "storage and restart authority",
+      "depends_on": [],
+      "used_by": ["runtime architecture", "runner design", "snapshot strategy"],
+      "current_state": "Requires PostgreSQL SoT, JSON snapshots as read-only DB projections, DB-driven restart, and pgvector ANN.",
+      "refactor_implication": "Current filesystem-first runtime authority is incompatible and must be inverted."
+    },
+    {
+      "module": "human_input_doc/20260328-quality_/20260328-quality-v3.md",
+      "role": "output-level acceptance authority",
+      "depends_on": ["FinalClaims", "Evidences", "Entities", "cross-paper relation outputs", "review report", "final output"],
+      "used_by": ["draft acceptance targets", "execute review", "formal test"],
+      "current_state": "Requires final claim traceability/completeness/deduplication, evidence completeness, entity normalization, cross-paper correctness, confidence coherence, and final outputs reviewability.",
+      "refactor_implication": "Current repo needs final-claim-level contracts rather than only extraction bundle contracts."
+    },
+    {
+      "module": "README.md + ENVIRONMENT.md + AGENTS.md + docs/*",
+      "role": "operator and workflow contract layer",
+      "depends_on": ["current phase runtime", "schemas", "code behavior"],
+      "used_by": ["operators", "planning workflow", "execute/test phases"],
+      "current_state": "Still describes old file-first canonical chain and old authority stack.",
+      "refactor_implication": "Needs full authority reset if M2 is selected."
+    },
+    {
+      "module": "paper_claim_graph/cli.py",
+      "role": "current orchestration choke point",
+      "depends_on": ["config.py", "run_manifest.py", "phase modules", "validators.py", "logs.py"],
+      "used_by": ["all current real commands"],
+      "current_state": "Orchestrates phase0/1/2/3 directly against filesystem artifacts.",
+      "refactor_implication": "Must be re-centered on DB-backed phase/subphase orchestration or delegate to new orchestrator module."
+    },
+    {
+      "module": "paper_claim_graph/run_manifest.py + logs.py + validators.py",
+      "role": "runtime telemetry and validation substrate",
+      "depends_on": ["filesystem", "jsonschema"],
+      "used_by": ["cli", "all phases", "run evidence"],
+      "current_state": "Real and reusable, but assumes file artifacts are runtime truth.",
+      "refactor_implication": "Can be retained, but manifest semantics and validation targets must change around DB snapshots and final outputs."
+    },
+    {
+      "module": "paper_claim_graph/phase0/*",
+      "role": "current preprocessing and prepared assembly",
+      "depends_on": ["full.md", "images", "OCR route", "schemas"],
+      "used_by": ["cli.run_phase0", "phase1"],
+      "current_state": "Produces text.json, visuals.json, prepared.md rather than the authority's explicit block/table/image/fused chunk DB surfaces.",
+      "refactor_implication": "Needs subphase-aware outputs and DB persistence contracts."
+    },
+    {
+      "module": "paper_claim_graph/phase1/*",
+      "role": "current extraction bundle generation",
+      "depends_on": ["prepared.md reconstructed to chunks", "routing", "heuristics"],
+      "used_by": ["phase2"],
+      "current_state": "Single bundle extraction without 1A/1B/1C/1D or embedding recall.",
+      "refactor_implication": "Main structural rewrite point."
+    },
+    {
+      "module": "paper_claim_graph/phase2/* + phase3/*",
+      "role": "cross-paper reasoning and reporting scaffold",
+      "depends_on": ["extraction.json", "relations", "confidence"],
+      "used_by": ["final reports"],
+      "current_state": "Conceptually reusable, but inputs and output contracts are weaker than the new authorities require.",
+      "refactor_implication": "Should be preserved conceptually but retargeted to FinalClaims/final evidences/final entities and review-report/final-output surfaces."
+    },
+    {
+      "module": "paper-assets/* + runs/*",
+      "role": "real corpus and historical execution evidence",
+      "depends_on": [],
+      "used_by": ["scan diagnostics", "future replay/test sourcing"],
+      "current_state": "Provides real data and migration diagnostics only.",
+      "refactor_implication": "Keep as real-source evidence; do not reuse old runs as architecture authority."
+    }
+  ],
+  "key_dependency_findings": [
+    "The strongest reusable layer is workflow/validation/logging, not current phase1 business logic.",
+    "The strongest architectural mismatch is storage authority and phase1 decomposition.",
+    "Phase2/3 are partially reusable concept scaffolds but not directly authority-compliant implementations.",
+    "DB repositories and vector search become new root dependencies for most downstream phases once M2 is chosen."
+  ]
+}

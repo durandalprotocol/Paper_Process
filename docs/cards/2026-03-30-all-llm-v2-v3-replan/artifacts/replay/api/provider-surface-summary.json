@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "source_kind": "provider_summary_and_config_surface",
+  "command": ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary",
+  "config_source_file": "paper_claim_graph/config.py",
+  "run_root": "runs",
+  "input_root": "paper-assets",
+  "groups": {
+    "L1": {
+      "configured": true,
+      "live_ready": true,
+      "provider": "Foxcode",
+      "model": "gemini-3-flash-preview",
+      "config_source": "repo_credentials",
+      "sdk_family": "gemini-native",
+      "request_mode": "generate_content"
+    },
+    "L2": {
+      "configured": true,
+      "live_ready": true,
+      "provider": "Foxcode",
+      "model": "gpt-5.4",
+      "config_source": "repo_credentials",
+      "sdk_family": "openai-compatible",
+      "request_mode": "responses"
+    },
+    "OCR": {
+      "configured": true,
+      "live_ready": true,
+      "provider": "Foxcode",
+      "model": "gemini-2.5-flash-lite",
+      "config_source": "repo_credentials",
+      "sdk_family": "gemini-native",
+      "request_mode": "generate_content"
+    },
+    "EMBEDDING": {
+      "configured": true,
+      "live_ready": true,
+      "provider": "Openrouter",
+      "model": "openai/text-embedding-3-large",
+      "config_source": "repo_credentials",
+      "sdk_family": "openai-compatible",
+      "request_mode": "chat.completions"
+    }
+  },
+  "notes": [
+    "This is a current real provider/config surface, suitable for execute-stage smoke continuity checks.",
+    "It does not prove any DB-first or pgvector CLI has been implemented."
+  ]
+}

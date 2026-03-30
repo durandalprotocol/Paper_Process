@@ -1,0 +1,180 @@
+{
+  "card_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md",
+  "review_scope": "execute",
+  "prd_sources": [
+    "human_input_doc/20260328-quality_/architecturePRD-v2.md",
+    "human_input_doc/20260328-quality_/20260328-quality-v3.md",
+    "human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/git-management-v1.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-plan-v1.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-sources-v1.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-report-v1.md",
+    "AGENTS.md",
+    "README.md",
+    "docs/workflows.md",
+    "docs/contracts.md"
+  ],
+  "reviewed_prd_items": [
+    "architecturePRD-v2 requires the target architecture to move to Phase0 -> Phase1A -> Phase1B -> Phase1C -> Phase1D -> Phase2 -> Phase3 rather than the legacy file-first single-bundle path.",
+    "StorgePRD-v1 requires PostgreSQL to be the single source of truth, runs/ JSON to be snapshot-only, and pgvector-backed ANN to exist only when really implemented.",
+    "quality-v3 and the human-acceptance contract require final result surfaces such as final_claims, review_report, and final_output, but forbid claiming they already exist without real runtime evidence.",
+    "The locked execute scope for G0 is docs-authority-reset only, so this wave must reset repo-level authority pointers truthfully without claiming DB foundation or code migration work.",
+    "Execute discipline from AGENTS.md and git-management-v1.md requires each change group to end with minimal relevant regression plus a full working-tree commit and rollback point."
+  ],
+  "reviewed_architecture_items": [
+    "The current repository runtime is still legacy file-first and has not implemented PostgreSQL SoT, pgvector, or staged Phase1A/1B/1C/1D outputs.",
+    "The changed repo-level docs now point to Option M2, the 2026-03-30 card directory, and the DB-first authority stack instead of the older 2026-03-29/file-first authority chain.",
+    "The changed docs explicitly preserve the truthfulness boundary that current code shape is not proof of PostgreSQL, pgvector, final_claims, review_report, or final_output existence.",
+    "The execute wave remains inside G0 scope because the reviewed changed-result body is documentation and execution-governance only, not DB foundation or runtime migration.",
+    "The execute wave is still operationally incomplete because no truthful full-tree commit boundary has been established for G0."
+  ],
+  "contract_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json",
+  "alignment_status": "g0_docs_reset_content_pass_but_execute_group_not_complete",
+  "architecture_alignment_status": "repo_level_authority_reset_aligned_but_execute_boundary_blocked",
+  "optimality_status": "g0_scope_choice_optimal_but_commit_discipline_not_satisfied",
+  "result_alignment_status": "original_docs_artifacts_are_truthful_but_wave_cannot_be_certified_complete",
+  "blocking_issues": [
+    "G0 has no truthful execute completion boundary yet: git-management-v1.md records current_commit_status='G0 docs-authority-reset executed without commit; no coherent full-tree commit boundary yet' and its G0 table records commit_hash='none' and rollback_point='none recorded because no commit was created'.",
+    "execute-report-v1.md line 60-61 explicitly admits no commit was created because the worktree contains many unrelated pre-existing modifications, so this wave cannot currently satisfy the required 'group regression -> full working tree commit' execute discipline.",
+    "Direct git status evidence shows many unrelated dirty files outside the claimed G0 file set, so the caller cannot truthfully treat the present worktree as an auditable, rollback-safe completion of G0."
+  ],
+  "non_blocking_issues": [
+    "README.md, ENVIRONMENT.md, docs/index.md, docs/module-dependencies.md, docs/domain-models.md, docs/contracts.md, docs/validation.md, and docs/workflows.md now truthfully point at the current 2026-03-30 DB-first M2 authority stack.",
+    "The reviewed docs consistently warn that PostgreSQL, pgvector, Phase1A~1D, final_claims, review_report, and final_output are target surfaces only and are not yet implemented.",
+    "The three required G0 smoke regressions were re-run during this audit and currently pass, so CLI/schema/provider shell continuity is directly observed rather than only reported."
+  ],
+  "missing_evidence": [
+    "No commit hash or rollback point proving a completed G0 execute group exists.",
+    "No truthful full working-tree snapshot that isolates G0 from unrelated dirty changes.",
+    "No evidence that the caller has resolved the unrelated worktree modifications enough to create the required full-tree commit for this group."
+  ],
+  "recommended_next_action": "Do not advance to testing yet. First create a truthful G0 completion boundary: either isolate or resolve unrelated dirty changes, then perform the required full working-tree commit for the docs-authority-reset group, record commit_hash/rollback_point in git-management-v1.md, and re-run an execute-scope audit. No G1+ implementation work is required to clear this blocker; only G0 execute-boundary discipline must be fixed.",
+  "can_advance_phase": false,
+  "reviewed_artifacts": [
+    ".opencode/runtime/current-phase.json",
+    "AGENTS.md",
+    "README.md",
+    "ENVIRONMENT.md",
+    "docs/index.md",
+    "docs/module-dependencies.md",
+    "docs/domain-models.md",
+    "docs/contracts.md",
+    "docs/validation.md",
+    "docs/workflows.md",
+    "human_input_doc/20260328-quality_/architecturePRD-v2.md",
+    "human_input_doc/20260328-quality_/20260328-quality-v3.md",
+    "human_input_doc/20260328-quality_/StorgePRD-v1-redacted.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/human-acceptance-contract.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/validation-targets.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/git-management-v1.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-plan-v1.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-sources-v1.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/replay-report-v1.md",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/regression-profile.json",
+    "docs/cards/2026-03-30-all-llm-v2-v3-replan/execute-report-v1.md"
+  ],
+  "artifact_judgements": [
+    {
+      "path": "README.md",
+      "why_original_artifact": "This is a repo-level public authority surface that operators and later agents will read directly. For G0, it is part of the actual result body, not a process report.",
+      "downstream_phase_impact": "If README still pointed at the old file-first authority stack or falsely claimed DB-first migration already exists, later execute/test judgement would start from the wrong contract.",
+      "concrete_defects": [
+        "No content-level blocker found for G0: it now points to architecturePRD-v2, quality-v3, StorgePRD-v1, and card-v3.",
+        "It intentionally describes PostgreSQL/pgvector/final outputs as target-state only, so it does not over-claim implementation readiness."
+      ]
+    },
+    {
+      "path": "ENVIRONMENT.md",
+      "why_original_artifact": "This file is a direct runtime-boundary authority surface for operators. In G0 it is part of the released documentation result body, not merely commentary.",
+      "downstream_phase_impact": "It controls whether later execute/test work treats runs/ as authority or correctly preserves the DB-first truthfulness boundary during migration.",
+      "concrete_defects": [
+        "No G0 content blocker found: it now states that runs/ is legacy today and target PostgreSQL cutover is not implemented yet.",
+        "It properly forbids claiming Phase1A~1D, final_claims, review_report, or final_output already exist without real evidence."
+      ]
+    },
+    {
+      "path": "docs/contracts.md",
+      "why_original_artifact": "This is the repository's contract-layer authority file. It is a first-order contract surface that later workflow decisions consume directly.",
+      "downstream_phase_impact": "If this file kept the old authority chain or omitted the current locked card and replay bindings, later phases could validate against the wrong contract stack.",
+      "concrete_defects": [
+        "No G0 content blocker found: it now binds the repo to Option M2 and explicitly rejects the older 2026-03-29 card as current execution authority.",
+        "It truthfully says docs may point to the new target authority before implementation lands."
+      ]
+    },
+    {
+      "path": "docs/index.md",
+      "why_original_artifact": "This is the navigation entrypoint that readers use to discover the active card and supporting artifacts. In G0 that makes it part of the shipped authority-reset result body.",
+      "downstream_phase_impact": "If it still indexed the old card directory, subsequent readers could follow stale execution authority even if other docs were updated.",
+      "concrete_defects": [
+        "No G0 content blocker found: it now points to card-v3, the current validation bridge, git-management file, replay sources, and regression profile.",
+        "It also keeps the truthfulness note that the legacy file-first runtime still exists."
+      ]
+    },
+    {
+      "path": "docs/module-dependencies.md",
+      "why_original_artifact": "This file is a direct architecture map for repository layers. It is part of the result body because it redefines the public dependency understanding for future work.",
+      "downstream_phase_impact": "If it described the legacy phase0/phase1/extraction path as still canonical, later execute groups could incorrectly preserve the old architecture as authority.",
+      "concrete_defects": [
+        "No G0 content blocker found: it now distinguishes current legacy runtime from target DB-first layers and explicitly labels DB/vectors as not implemented yet.",
+        "Its target data flow is aspirational by design, but it is paired with explicit notes that the current runtime is still file-first, so it is not falsely promotional."
+      ]
+    },
+    {
+      "path": "docs/domain-models.md",
+      "why_original_artifact": "This file defines the target artifact model vocabulary that later code, tests, and audits will use. That makes it a true result artifact for G0.",
+      "downstream_phase_impact": "If it kept treating manifest/prepared/extraction outputs as the canonical end-state, later migration waves could be judged against obsolete artifacts.",
+      "concrete_defects": [
+        "No G0 content blocker found: it now reframes legacy file artifacts as current implementation evidence only, not the new authority contract.",
+        "It correctly warns not to claim PostgreSQL, pgvector, final_claims, review_report, or final_output already exist."
+      ]
+    },
+    {
+      "path": "docs/validation.md",
+      "why_original_artifact": "This is the public validation-contract surface for the workflow. It directly governs how later execute/test evidence is interpreted.",
+      "downstream_phase_impact": "If this file blurred replay and formal-test boundaries or claimed DB-first proof too early, later gates could be approved on insufficient evidence.",
+      "concrete_defects": [
+        "No G0 content blocker found: it correctly limits G0 proof to docs/validator/provider-summary continuity and reserves DB foundation, pgvector, and final outputs for later execute groups.",
+        "It still documents legacy schema registry continuity rather than target DB schema reality, but for G0 that is an honest limitation, not a blocker."
+      ]
+    },
+    {
+      "path": "docs/workflows.md",
+      "why_original_artifact": "This file is the repo-level workflow authority pointer. In this wave it is part of the actual authority-reset output rather than a retrospective note.",
+      "downstream_phase_impact": "If it failed to point to the new 2026-03-30 card directory, later readers could continue executing against the superseded workflow branch.",
+      "concrete_defects": [
+        "No G0 content blocker found: it now names the 2026-03-30 replan as the current execute authority and explicitly de-authorizes the old 2026-03-29 card.",
+        "No false claim of completed DB migration is made."
+      ]
+    },
+    {
+      "path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/git-management-v1.md",
+      "why_original_artifact": "This is a formal execution-control artifact, not a summary memo. It directly governs commit cadence, rollback, and minimal regressions for execute.",
+      "downstream_phase_impact": "This file is decisive for whether the caller may treat G0 as an actually completed execute group. Without a real commit record here, advancing to testing would violate the locked execute discipline.",
+      "concrete_defects": [
+        "It explicitly records that G0 was executed without commit and therefore has no coherent full-tree commit boundary yet.",
+        "Its G0 record shows commit_hash='none' and rollback_point='none recorded because no commit was created', which is a direct execute-scope blocker."
+      ]
+    },
+    {
+      "path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/execute-report-v1.md",
+      "why_original_artifact": "This is the formal ledger for the reviewed execute wave. It is not the business result body, but it is the canonical execution record for this group.",
+      "downstream_phase_impact": "Its admission of missing commit boundary prevents this audit from certifying G0 as complete even though the documentation result body itself is largely correct.",
+      "concrete_defects": [
+        "It confirms G0 stayed within docs-authority-reset scope and did not falsely claim DB/pgvector/final outputs exist.",
+        "It also confirms no commit was created, which leaves the wave incomplete for execute-phase advancement."
+      ]
+    },
+    {
+      "path": ".opencode/runtime/current-phase.json",
+      "why_original_artifact": "This is the live control-plane truth, not a conversation summary. It is the authoritative workflow state that this audit is bound to.",
+      "downstream_phase_impact": "Because it shows workflow=feature_change and phase=executing, the only acceptable positive conclusion would be an execute-scope result strong enough for advancing to testing. The missing G0 commit boundary prevents that conclusion.",
+      "concrete_defects": [
+        "No state mismatch blocker found: it points to card-v3 with plan_locked=true and replay_locked=true.",
+        "The blocker comes from wave completeness, not from control-plane drift."
+      ]
+    }
+  ]
+}

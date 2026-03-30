@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "workflow": "feature_change",
+  "phase": "replay_locked",
+  "card_path": "docs/cards/2026-03-30-all-llm-v2-v3-replan/card-v3.md",
+  "selected_option": "Option M2 — Staged hybrid migration to DB-first all-LLM architecture",
+  "source_policy": "real_sources_only",
+  "mcp_required": false,
+  "entry_commands": [
+    ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py",
+    ".venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
+    ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary"
+  ],
+  "fast_checks": [
+    {
+      "id": "docs-validator-cli-smoke",
+      "commands": [
+        ".venv\\Scripts\\python.exe -m compileall paper_claim_graph logs.py validators.py",
+        ".venv\\Scripts\\python.exe -c \"import validators; print(','.join(validators.list_schemas()))\"",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary"
+      ],
+      "proof_goal": "Keep existing operator shell, schema registry, and provider-summary alive while docs/contracts are reset for M2."
+    }
+  ],
+  "replay_checks": [
+    {
+      "id": "docs-authority-reset",
+      "status": "ready_for_baseline_replay",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/authority/authority-reset-surfaces.json",
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/api/provider-surface-summary.json"
+      ],
+      "real_entrypoints": [
+        "README.md",
+        "ENVIRONMENT.md",
+        "docs/index.md",
+        "docs/module-dependencies.md",
+        "docs/domain-models.md",
+        "docs/contracts.md",
+        "docs/validation.md",
+        "docs/workflows.md",
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary"
+      ],
+      "coverage": "authority reset surfaces and CLI/config continuity only",
+      "non_coverage": "does not prove docs are already rewritten or architecture already cut over"
+    },
+    {
+      "id": "db-foundation-snapshot-inversion",
+      "status": "baseline_only_blocked_until_execute",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/db/db-foundation-status.json"
+      ],
+      "real_entrypoints": [
+        "migrations/**/*",
+        "paper_claim_graph/db/**/*",
+        "repo grep for DATABASE_URL/pgvector/postgres/vector_repo"
+      ],
+      "coverage": "current absence baseline for DB substrate and snapshot inversion",
+      "non_coverage": "no real PostgreSQL, no real DB snapshot, no migration execution"
+    },
+    {
+      "id": "runner-resume-cutover",
+      "status": "baseline_only_blocked_until_execute",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/runs/historical-run-baselines.json"
+      ],
+      "real_entrypoints": [
+        "paper_claim_graph/run_manifest.py",
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/manifest.json",
+        "runs/15ad4bdb-d828-48f3-8c94-48ab4fbaf4bf/manifest.json"
+      ],
+      "coverage": "historical file-manifest authority baseline and failure/complete run references",
+      "non_coverage": "does not prove DB-progress runner/resume exists"
+    },
+    {
+      "id": "pgvector-vector-repo-plumbing",
+      "status": "baseline_only_blocked_until_execute",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/db/db-foundation-status.json",
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/api/provider-surface-summary.json"
+      ],
+      "real_entrypoints": [
+        ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary",
+        "repo grep for pgvector/vector_repo/phase1b/phase1d"
+      ],
+      "coverage": "embedding provider surface is real; pgvector/vector repo absence is recorded honestly",
+      "non_coverage": "does not prove ANN recall or vector persistence"
+    },
+    {
+      "id": "phase0-db-first-decomposition",
+      "status": "baseline_ready_for_migration_diff",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/corpus/current-corpus-manifest.json",
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/runs/historical-run-baselines.json"
+      ],
+      "real_entrypoints": [
+        "paper-assets/*",
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/papers/*/phase0/*",
+        "runs/15ad4bdb-d828-48f3-8c94-48ab4fbaf4bf/papers/*/phase0/*"
+      ],
+      "coverage": "real corpus continuity and old phase0 artifact/gate baselines for later 0A/0B/0C/0D/0E diffing",
+      "non_coverage": "does not prove DB-first 0A/0B/0C/0D/0E exist"
+    },
+    {
+      "id": "phase1a-1b-1c-1d-staged-outputs",
+      "status": "future_execute_verification_only",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/runs/historical-run-baselines.json"
+      ],
+      "real_entrypoints": [
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/papers/*/phase1/extraction.json"
+      ],
+      "coverage": "old single-bundle phase1 baseline only",
+      "non_coverage": "no real raw_claims, merged_claims, final_claims, review_notes, final_evidences, or final_entities yet"
+    },
+    {
+      "id": "phase2-final-claim-graph",
+      "status": "baseline_only_blocked_until_execute",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/runs/historical-run-baselines.json"
+      ],
+      "real_entrypoints": [
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/graph/phase2/graph.json",
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/graph/phase2/relations.json",
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/graph/phase2/confidence.json"
+      ],
+      "coverage": "historical old phase2 graph surfaces for migration diff",
+      "non_coverage": "does not prove final-claim graph or new cross-paper judgement pipeline"
+    },
+    {
+      "id": "phase3-review-report-final-output",
+      "status": "baseline_only_blocked_until_execute",
+      "source_assets": [
+        "docs/cards/2026-03-30-all-llm-v2-v3-replan/artifacts/replay/runs/historical-run-baselines.json"
+      ],
+      "real_entrypoints": [
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/reports/phase3/clusters.json",
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/reports/phase3/matrix.json",
+        "runs/059605c5-e5e3-4f1b-a624-22c90d17a16b/reports/phase3/controversy-report.json"
+      ],
+      "coverage": "historical old phase3 terminal surfaces for migration diff",
+      "non_coverage": "does not prove review_report/final_output exist or pass acceptance"
+    }
+  ],
+  "real_test_required": [
+    "real PostgreSQL migrations, repositories, and snapshot inversion",
+    "real DB-progress runner/resume",
+    "real pgvector-backed ANN for phase1b and phase1d",
+    "real phase0 DB-first 0A/0B/0C/0D/0E outputs",
+    "real phase1a/1b/1c/1d formal outputs including final_claims and review_notes",
+    "real phase2 final-claim graph and cross-paper judgements",
+    "real phase3 review_report and final_output",
+    "real non-replay quality-v3 acceptance"
+  ],
+  "non_replay_acceptance": [
+    "Every FinalClaim is traceable, complete, numerically exact, properly qualified, correctly attributed, deduplicated, and correctly classified per quality-v3.",
+    "Every FinalClaim has complete evidence coverage with correct support/contradict/partial stance.",
+    "Entity extraction is complete, normalized, and correctly typed.",
+    "Cross-paper AGREE/CONTRADICT/REFINE/INDEPENDENT judgements are correct and contradictions are not missed.",
+    "comparison_matrix, controversy_report, review_report, and final_output satisfy quality-v3 hard gates on real non-replay data.",
+    "PostgreSQL remains the only runtime source of truth and runs/ JSON remains snapshot-only.",
+    "Replay success must never be treated as release readiness."
+  ]
+}

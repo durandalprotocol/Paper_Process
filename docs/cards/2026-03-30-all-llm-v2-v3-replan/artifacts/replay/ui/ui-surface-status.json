@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "source_kind": "ui_surface_boundary",
+  "mcp_required": false,
+  "ui_product_surface_present": false,
+  "current_visible_entrypoints": [
+    ".venv\\Scripts\\python.exe -m paper_claim_graph.cli provider-summary"
+  ],
+  "notes": [
+    "Current replay scope is CLI/docs/config/runs based.",
+    "No dedicated UI/web app surface was identified for this replay_build.",
+    "If execute later adds UI-visible behavior, that validation still belongs to execute/test real interaction, not this replay baseline."
+  ]
+}
