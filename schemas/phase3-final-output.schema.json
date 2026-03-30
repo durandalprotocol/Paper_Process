@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase3-final-output.schema.json",
+  "type": "object",
+  "required": ["run_id", "phase", "generated_at", "claims", "evidences", "entities", "cross_paper_relations", "claim_clusters", "comparison_matrix", "controversy_report", "review_report", "summary", "reference_gaps", "notes"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "phase": {"const": "phase3"},
+    "generated_at": {"type": "string"},
+    "claims": {"type": "array", "items": {"type": "object"}},
+    "evidences": {"type": "array", "items": {"type": "object"}},
+    "entities": {"type": "array", "items": {"type": "object"}},
+    "cross_paper_relations": {"type": "array", "items": {"type": "object"}},
+    "claim_clusters": {"type": "array", "items": {"type": "object"}},
+    "comparison_matrix": {"type": "object"},
+    "controversy_report": {"type": "object"},
+    "review_report": {"type": "object"},
+    "summary": {
+      "type": "object",
+      "required": ["paper_count", "claim_count", "evidence_count", "entity_count", "relation_count", "cluster_count", "closed_loop_passed", "dangling_evidence_count", "dangling_entity_link_count", "dangling_relation_count", "dangling_cluster_claim_count", "dangling_cluster_paper_count", "dangling_matrix_cluster_count"],
+      "properties": {
+        "paper_count": {"type": "integer", "minimum": 0},
+        "claim_count": {"type": "integer", "minimum": 0},
+        "evidence_count": {"type": "integer", "minimum": 0},
+        "entity_count": {"type": "integer", "minimum": 0},
+        "relation_count": {"type": "integer", "minimum": 0},
+        "cluster_count": {"type": "integer", "minimum": 0},
+        "closed_loop_passed": {"type": "boolean"},
+        "dangling_evidence_count": {"type": "integer", "minimum": 0},
+        "dangling_entity_link_count": {"type": "integer", "minimum": 0},
+        "dangling_relation_count": {"type": "integer", "minimum": 0},
+        "dangling_cluster_claim_count": {"type": "integer", "minimum": 0},
+        "dangling_cluster_paper_count": {"type": "integer", "minimum": 0},
+        "dangling_matrix_cluster_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "reference_gaps": {
+      "type": "object",
+      "required": ["dangling_evidence_ids", "dangling_entity_links", "dangling_relation_ids", "dangling_cluster_claim_ids", "dangling_cluster_paper_ids", "dangling_matrix_cluster_ids"],
+      "properties": {
+        "dangling_evidence_ids": {"type": "array", "items": {"type": "string"}},
+        "dangling_entity_links": {"type": "array", "items": {"type": "string"}},
+        "dangling_relation_ids": {"type": "array", "items": {"type": "string"}},
+        "dangling_cluster_claim_ids": {"type": "array", "items": {"type": "string"}},
+        "dangling_cluster_paper_ids": {"type": "array", "items": {"type": "string"}},
+        "dangling_matrix_cluster_ids": {"type": "array", "items": {"type": "integer"}}
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,182 @@
+from __future__ import annotations
+
+from collections import defaultdict
+from typing import Any
+
+
+def build_final_output(
+    run_id: str,
+    generated_at: str,
+    manifest: dict[str, Any],
+    claims_by_paper: dict[str, dict[str, Any]],
+    evidences_by_paper: dict[str, dict[str, Any]],
+    entities_by_paper: dict[str, dict[str, Any]],
+    relations: dict[str, Any],
+    confidence: dict[str, Any],
+    clusters: dict[str, Any],
+    matrix: dict[str, Any],
+    report: dict[str, Any],
+    review_report: dict[str, Any],
+) -> dict[str, Any]:
+    claim_confidence = {
+        str(item.get("claim_id") or ""): float(item.get("final_confidence") or 0.0)
+        for item in confidence.get("items", [])
+    }
+    evidence_ids_by_claim: defaultdict[str, list[str]] = defaultdict(list)
+    entity_ids_by_claim: defaultdict[str, list[str]] = defaultdict(list)
+    cluster_ids_by_claim: defaultdict[str, list[int]] = defaultdict(list)
+
+    claims: list[dict[str, Any]] = []
+    evidences: list[dict[str, Any]] = []
+    entities: list[dict[str, Any]] = []
+
+    for paper in manifest["papers"]:
+        paper_id = paper["paper_id"]
+        for item in evidences_by_paper[paper_id].get("items", []):
+            evidence = {**item, "paper_id": paper_id}
+            evidences.append(evidence)
+            claim_id = str(item.get("claim_id") or "")
+            if claim_id:
+                evidence_ids_by_claim[claim_id].append(
+                    str(item.get("evidence_id") or "")
+                )
+        for item in entities_by_paper[paper_id].get("items", []):
+            entity = {**item, "paper_id": paper_id}
+            entities.append(entity)
+            for claim_id in item.get("linked_claim_ids", []) or []:
+                claim_id_text = str(claim_id or "")
+                if claim_id_text:
+                    entity_ids_by_claim[claim_id_text].append(
+                        str(item.get("entity_id") or "")
+                    )
+        for item in claims_by_paper[paper_id].get("items", []):
+            claim_id = str(item.get("claim_id") or "")
+            claims.append(
+                {
+                    **item,
+                    "paper_id": paper_id,
+                    "final_confidence": round(claim_confidence.get(claim_id, 0.0), 3),
+                    "evidence_ids": [
+                        evidence_id
+                        for evidence_id in evidence_ids_by_claim.get(claim_id, [])
+                        if evidence_id
+                    ],
+                    "entity_ids": [
+                        entity_id
+                        for entity_id in entity_ids_by_claim.get(claim_id, [])
+                        if entity_id
+                    ],
+                }
+            )
+
+    for cluster in clusters.get("clusters", []):
+        cluster_id = int(cluster.get("cluster_id") or 0)
+        for claim_id in cluster.get("claim_ids", []) or []:
+            claim_id_text = str(claim_id or "")
+            if claim_id_text and cluster_id > 0:
+                cluster_ids_by_claim[claim_id_text].append(cluster_id)
+    for claim in claims:
+        claim["cluster_ids"] = cluster_ids_by_claim.get(claim["claim_id"], [])
+
+    claim_ids = {
+        str(item.get("claim_id") or "") for item in claims if item.get("claim_id")
+    }
+    paper_ids = {paper["paper_id"] for paper in manifest["papers"]}
+    cluster_id_set = {
+        int(item.get("cluster_id") or 0)
+        for item in clusters.get("clusters", [])
+        if int(item.get("cluster_id") or 0) > 0
+    }
+    dangling_evidence_ids = [
+        str(item.get("evidence_id") or "")
+        for item in evidences
+        if str(item.get("claim_id") or "") not in claim_ids
+    ]
+    dangling_entity_links = sorted(
+        {
+            str(claim_id)
+            for item in entities
+            for claim_id in item.get("linked_claim_ids", []) or []
+            if str(claim_id or "") and str(claim_id or "") not in claim_ids
+        }
+    )
+    dangling_relation_ids = [
+        str(item.get("relation_id") or "")
+        for item in relations.get("items", [])
+        if str(item.get("source_claim_id") or "") not in claim_ids
+        or str(item.get("target_claim_id") or "") not in claim_ids
+    ]
+    dangling_cluster_claim_ids = sorted(
+        {
+            str(claim_id)
+            for item in clusters.get("clusters", [])
+            for claim_id in item.get("claim_ids", []) or []
+            if str(claim_id or "") and str(claim_id or "") not in claim_ids
+        }
+    )
+    dangling_cluster_paper_ids = sorted(
+        {
+            str(paper_id)
+            for item in clusters.get("clusters", [])
+            for paper_id in item.get("paper_ids", []) or []
+            if str(paper_id or "") and str(paper_id or "") not in paper_ids
+        }
+    )
+    dangling_matrix_cluster_ids = sorted(
+        {
+            int(item.get("cluster_id") or 0)
+            for item in matrix.get("rows", [])
+            if int(item.get("cluster_id") or 0) not in cluster_id_set
+        }
+    )
+    closed_loop_passed = not any(
+        [
+            dangling_evidence_ids,
+            dangling_entity_links,
+            dangling_relation_ids,
+            dangling_cluster_claim_ids,
+            dangling_cluster_paper_ids,
+            dangling_matrix_cluster_ids,
+        ]
+    )
+
+    return {
+        "run_id": run_id,
+        "phase": "phase3",
+        "generated_at": generated_at,
+        "claims": claims,
+        "evidences": evidences,
+        "entities": entities,
+        "cross_paper_relations": relations.get("items", []),
+        "claim_clusters": clusters.get("clusters", []),
+        "comparison_matrix": matrix,
+        "controversy_report": report,
+        "review_report": review_report,
+        "summary": {
+            "paper_count": len(manifest["papers"]),
+            "claim_count": len(claims),
+            "evidence_count": len(evidences),
+            "entity_count": len(entities),
+            "relation_count": len(relations.get("items", [])),
+            "cluster_count": len(clusters.get("clusters", [])),
+            "closed_loop_passed": closed_loop_passed,
+            "dangling_evidence_count": len(dangling_evidence_ids),
+            "dangling_entity_link_count": len(dangling_entity_links),
+            "dangling_relation_count": len(dangling_relation_ids),
+            "dangling_cluster_claim_count": len(dangling_cluster_claim_ids),
+            "dangling_cluster_paper_count": len(dangling_cluster_paper_ids),
+            "dangling_matrix_cluster_count": len(dangling_matrix_cluster_ids),
+        },
+        "reference_gaps": {
+            "dangling_evidence_ids": dangling_evidence_ids,
+            "dangling_entity_links": dangling_entity_links,
+            "dangling_relation_ids": dangling_relation_ids,
+            "dangling_cluster_claim_ids": dangling_cluster_claim_ids,
+            "dangling_cluster_paper_ids": dangling_cluster_paper_ids,
+            "dangling_matrix_cluster_ids": dangling_matrix_cluster_ids,
+        },
+        "notes": [
+            "final_output aggregates the current-scope claims/evidences/entities with Phase2/Phase3 cross-paper outputs.",
+            "It enforces closed-loop reference accounting but does not claim full quality-v3 acceptance on its own.",
+        ],
+    }

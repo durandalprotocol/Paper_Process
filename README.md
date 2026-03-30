@@ -26,7 +26,8 @@ Hard architectural rules:
 - `G0` completed the docs/authority reset, `G1` adds a **truthful DB foundation scaffold**, `G2` adds a **runner/control cutover surface**, and `G3` adds a **Phase0 DB-write + snapshot-projection path for the current scope**.
 - `G2` truth boundary: if `DATABASE_URL` is absent or still unreachable, status/resume must explicitly remain in `legacy_manifest` mode instead of faking live DB cutover.
 - `G3` truth boundary: `phase0` can now write the current-scope Phase0 payloads into `phase0.*` tables and project `runs/<run_id>/papers/<paper_id>/phase0/*` from those rows **when DB runtime is actually available**; if DB runtime is absent or unproven, the command must stay honest about using legacy file artifacts only.
-- Do **not** read the current scaffold as proof that PostgreSQL is already the global live authority, that pgvector is enabled, or that Phase1A~1D / `final_claims` / `review_report` / `final_output` are implemented.
+- Do **not** read the current scaffold as proof that PostgreSQL is already the global live authority or that pgvector is enabled.
+- The repo now emits current-scope `review-report.json` and `final-output.json` during Phase3 aggregation, but this still does **not** prove full Phase1D cutover or quality-v3 release readiness.
 
 ## Target canonical pipeline
 

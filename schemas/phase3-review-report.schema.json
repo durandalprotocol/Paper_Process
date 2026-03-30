@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "phase3-review-report.schema.json",
+  "type": "object",
+  "required": ["run_id", "phase", "generated_at", "papers", "notes", "summary"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "phase": {"const": "phase3"},
+    "generated_at": {"type": "string"},
+    "papers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["paper_id", "route_degraded", "quality_flags", "claim_count", "evidence_count", "entity_count", "claims_without_evidence", "entities_without_links", "rejected_claims"],
+        "properties": {
+          "paper_id": {"type": "string"},
+          "route_degraded": {"type": "boolean"},
+          "quality_flags": {"type": "array", "items": {"type": "string"}},
+          "claim_count": {"type": "integer", "minimum": 0},
+          "evidence_count": {"type": "integer", "minimum": 0},
+          "entity_count": {"type": "integer", "minimum": 0},
+          "claims_without_evidence": {"type": "array", "items": {"type": "string"}},
+          "entities_without_links": {"type": "array", "items": {"type": "string"}},
+          "rejected_claims": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "summary": {
+      "type": "object",
+      "required": ["paper_count", "degraded_paper_count", "rejected_claim_count", "claims_without_evidence_count", "entities_without_links_count"],
+      "properties": {
+        "paper_count": {"type": "integer", "minimum": 0},
+        "degraded_paper_count": {"type": "integer", "minimum": 0},
+        "rejected_claim_count": {"type": "integer", "minimum": 0},
+        "claims_without_evidence_count": {"type": "integer", "minimum": 0},
+        "entities_without_links_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

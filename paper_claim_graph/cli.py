@@ -48,8 +48,10 @@ from paper_claim_graph.phase2.build_graph import build_graph
 from paper_claim_graph.phase2.confidence import build_confidence
 from paper_claim_graph.phase2.relation_resolution import resolve_cross_paper_relations
 from paper_claim_graph.phase3.cluster import build_clusters
+from paper_claim_graph.phase3.final_output import build_final_output
 from paper_claim_graph.phase3.matrix import build_matrix
 from paper_claim_graph.phase3.report import build_report
+from paper_claim_graph.phase3.review_report import build_review_report
 from paper_claim_graph.providers.llm_router import resolve_llm_route
 from paper_claim_graph.providers.ocr_router import resolve_ocr_route
 from paper_claim_graph.run_manifest import (
@@ -1272,6 +1274,8 @@ def _evaluate_phase3_gate(
     clusters: dict[str, Any],
     matrix: dict[str, Any],
     report: dict[str, Any],
+    review_report: dict[str, Any],
+    final_output: dict[str, Any],
 ) -> dict[str, Any]:
     failures: list[str] = []
     warnings: list[str] = []
@@ -1332,6 +1336,12 @@ def _evaluate_phase3_gate(
             break
     if report.get("degraded") and report.get("quality_flag") != "degraded_controversy":
         failures.append("P3-G06")
+    if review_report.get("summary", {}).get("claims_without_evidence_count", 0) > 0:
+        failures.append("P3-G07")
+    if not final_output.get("summary", {}).get("closed_loop_passed"):
+        failures.append("P3-G08")
+    if final_output.get("summary", {}).get("claim_count", 0) <= 0:
+        failures.append("P3-G09")
     return {
         "passed": not failures,
         "failures": sorted(set(failures)),
@@ -1339,6 +1349,15 @@ def _evaluate_phase3_gate(
         "metrics": {
             "cluster_count": len(cluster_items),
             "controversy_count": len(report.get("controversies", [])),
+            "review_rejected_claim_count": review_report.get("summary", {}).get(
+                "rejected_claim_count", 0
+            ),
+            "final_output_claim_count": final_output.get("summary", {}).get(
+                "claim_count", 0
+            ),
+            "closed_loop_passed": bool(
+                final_output.get("summary", {}).get("closed_loop_passed")
+            ),
         },
     }
 
@@ -2533,19 +2552,49 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
         config_groups=config["groups"],
         report_timeout_sec=report_timeout_sec or 90,
     )
+    review_report = build_review_report(
+        run_id,
+        generated_at,
+        manifest,
+        claims_by_paper,
+        evidences_by_paper,
+        entities_by_paper,
+    )
+    final_output = build_final_output(
+        run_id,
+        generated_at,
+        manifest,
+        claims_by_paper,
+        evidences_by_paper,
+        entities_by_paper,
+        relations,
+        confidence,
+        clusters,
+        matrix,
+        report,
+        review_report,
+    )
     reports_dir = run_dir / "reports" / "phase3"
     clusters_path = reports_dir / "clusters.json"
     matrix_path = reports_dir / "matrix.json"
     report_path = reports_dir / "controversy-report.json"
+    review_report_path = reports_dir / "review-report.json"
+    final_output_path = reports_dir / "final-output.json"
     _write_validated_json(clusters_path, clusters, "phase3-clusters")
     _write_validated_json(matrix_path, matrix, "phase3-matrix")
     _write_validated_json(report_path, report, "phase3-report")
+    _write_validated_json(review_report_path, review_report, "phase3-review-report")
+    _write_validated_json(final_output_path, final_output, "phase3-final-output")
     artifact_paths = [
         _as_posix(clusters_path),
         _as_posix(matrix_path),
         _as_posix(report_path),
+        _as_posix(review_report_path),
+        _as_posix(final_output_path),
     ]
-    phase3_gate = _evaluate_phase3_gate(manifest, clusters, matrix, report)
+    phase3_gate = _evaluate_phase3_gate(
+        manifest, clusters, matrix, report, review_report, final_output
+    )
     degraded = bool(report.get("degraded"))
     _log_artifact_writes(
         "phase3:artifact",
@@ -2592,6 +2641,8 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
             "clusters": clusters["summary"],
             "matrix": matrix["summary"],
             "report": report["summary"],
+            "review_report": review_report["summary"],
+            "final_output": final_output["summary"],
             "gate": phase3_gate,
         },
         provider_tier=str(report.get("route", {}).get("provider_tier") or "aggregated"),
