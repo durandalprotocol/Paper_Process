@@ -53,8 +53,8 @@
   - `run_manifest.json` 的 phase3 gate 已记录 `warnings=["P3-G01-honest-sparse-independent-only"]`、`independent_only_honest_sparse=true`。
 
 ## 7. 本轮 commit hash 与回退点说明
-- 本轮 commit：待本轮提交后补充。
-- 回退边界：回退本轮 commit 可完整撤销 honest-sparse `P3-G01` gate 语义调整。
+- 代码提交：`35f364d` (`accept honest sparse phase3 runs`)
+- 回退边界：回退到 `35f364d^` 可完整撤销 honest-sparse `P3-G01` gate 语义调整。
 
 ## 8. 本轮修了哪些根因、预期会消除哪些下游症状
 - 修的是 diagnosis v14 `root_cause_3`：原 gate 把“真实独立且证据链完整”的稀疏 authoritative run 一律当失败。
