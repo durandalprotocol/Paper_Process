@@ -159,6 +159,11 @@ THEME_BUCKETS = {
     "weight_loss_vs_placebo",
 }
 GENERIC_THEME_BUCKETS = {"among", "after", "according", "analysis", "study", "results"}
+GENERIC_REVIEW_TOPICS = {
+    "heart_failure",
+    "diabetes",
+    "chronic_kidney_disease",
+}
 OUTCOME_ANCHOR_PATTERNS = {
     "adherence": re.compile(r"\badherence\b", re.IGNORECASE),
     "medication_beliefs": re.compile(
@@ -372,6 +377,8 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
 def claim_is_eligible_for_cross_paper(
     claim: dict[str, Any], semantics: dict[str, Any] | None = None
 ) -> bool:
+    if claim.get("relation_authority_included") is False:
+        return False
     section_type = str(claim.get("section_type") or "OTHER").upper()
     semantics = semantics or extract_relation_semantics(claim)
     section_is_relation_facing = section_type in {
@@ -470,6 +477,10 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "topic_terms": sorted(topic_terms),
         "normalized_text": normalized_text,
         "theme_bucket": theme_bucket,
+        "relation_authority_included": bool(
+            claim.get("relation_authority_included", True)
+        ),
+        "relation_authority_reason": str(claim.get("relation_authority_reason") or ""),
         "eligible": claim_is_eligible_for_cross_paper(claim, semantics),
     }
 
@@ -578,6 +589,9 @@ def explain_candidate_seed(
         None, left["normalized_text"], right["normalized_text"]
     ).ratio()
     same_theme = left["theme_bucket"] == right["theme_bucket"]
+    specific_shared_topics = [
+        topic for topic in shared_topics if topic not in GENERIC_REVIEW_TOPICS
+    ]
     blocked_reason = ""
     if left["paper_id"] == right["paper_id"]:
         blocked_reason = "same_paper"
@@ -587,7 +601,7 @@ def explain_candidate_seed(
         blocked_reason = ""
     elif shared_anchors:
         blocked_reason = ""
-    elif shared_drugs and shared_topics:
+    elif shared_drugs and specific_shared_topics:
         blocked_reason = ""
     elif (
         shared_drugs
@@ -595,12 +609,12 @@ def explain_candidate_seed(
         and (token_overlap >= 0.08 or sequence_score >= 0.28)
     ):
         blocked_reason = ""
-    elif shared_topics and (
+    elif specific_shared_topics and (
         same_theme or token_overlap >= 0.12 or sequence_score >= 0.3
     ):
         blocked_reason = ""
     elif shared_drugs:
-        blocked_reason = "shared_drug_without_shared_topic"
+        blocked_reason = "shared_drug_without_comparable_outcome"
     else:
         blocked_reason = "no_reviewable_domain_overlap"
     return (
@@ -609,12 +623,60 @@ def explain_candidate_seed(
             "shared_drugs": shared_drugs,
             "shared_anchors": shared_anchors,
             "shared_topics": shared_topics,
+            "specific_shared_topics": specific_shared_topics,
             "token_overlap": round(token_overlap, 3),
             "sequence_score": round(sequence_score, 3),
             "same_theme": same_theme,
             "blocked_reason": blocked_reason,
         },
     )
+
+
+def _pair_audit_surface(
+    left: dict[str, Any],
+    right: dict[str, Any],
+    *,
+    similarity: float,
+    seed_detail: dict[str, Any],
+    viability_detail: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    return {
+        "pair_id": " <-> ".join(sorted((left["claim_id"], right["claim_id"]))),
+        "paper_pair": _paper_pair_key(left["paper_id"], right["paper_id"]),
+        "source": {
+            "claim_id": left["claim_id"],
+            "paper_id": left["paper_id"],
+            "claim_type": left["claim"].get("claim_type"),
+            "direction": left["claim"].get("direction"),
+            "text": left["claim"].get("claim_text"),
+            "normalized_drugs": left["normalized_drugs"],
+            "outcome_anchors": left["outcome_anchors"],
+            "topic_terms": left.get("topic_terms", []),
+            "theme_bucket": left["theme_bucket"],
+        },
+        "target": {
+            "claim_id": right["claim_id"],
+            "paper_id": right["paper_id"],
+            "claim_type": right["claim"].get("claim_type"),
+            "direction": right["claim"].get("direction"),
+            "text": right["claim"].get("claim_text"),
+            "normalized_drugs": right["normalized_drugs"],
+            "outcome_anchors": right["outcome_anchors"],
+            "topic_terms": right.get("topic_terms", []),
+            "theme_bucket": right["theme_bucket"],
+        },
+        "shared_surface": {
+            "shared_drugs": seed_detail.get("shared_drugs", []),
+            "shared_anchors": seed_detail.get("shared_anchors", []),
+            "shared_topics": seed_detail.get("shared_topics", []),
+            "specific_shared_topics": seed_detail.get("specific_shared_topics", []),
+            "same_theme": bool(seed_detail.get("same_theme")),
+            "token_overlap": float(seed_detail.get("token_overlap") or 0.0),
+            "sequence_score": float(seed_detail.get("sequence_score") or 0.0),
+            "similarity": round(similarity, 3),
+        },
+        "viability": viability_detail or {},
+    }
 
 
 def relation_supports_cluster_link(
@@ -911,11 +973,52 @@ def _build_candidate_pairs(
     selected_counts: Counter[str] = Counter()
     blocked_reasons: defaultdict[str, Counter[str]] = defaultdict(Counter)
     target_claim_counts: Counter[str] = Counter()
+    blocked_examples: defaultdict[str, dict[str, list[dict[str, Any]]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    selected_examples: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     for index, left in enumerate(records):
         for right in records[index + 1 :]:
             if left["paper_id"] == right["paper_id"]:
                 continue
             paper_pair_key = _paper_pair_key(left["paper_id"], right["paper_id"])
+            if not left.get("eligible") or not right.get("eligible"):
+                blocked_reason = "relation_authority_excluded"
+                blocked_reasons[paper_pair_key][blocked_reason] += 1
+                examples = blocked_examples[paper_pair_key][blocked_reason]
+                if len(examples) < 3:
+                    examples.append(
+                        {
+                            **_pair_audit_surface(
+                                left,
+                                right,
+                                similarity=0.0,
+                                seed_detail={
+                                    "shared_drugs": [],
+                                    "shared_anchors": [],
+                                    "shared_topics": [],
+                                    "specific_shared_topics": [],
+                                    "token_overlap": 0.0,
+                                    "sequence_score": 0.0,
+                                    "same_theme": left["theme_bucket"]
+                                    == right["theme_bucket"],
+                                },
+                            ),
+                            "eligibility": {
+                                "source": {
+                                    "included": bool(left.get("eligible")),
+                                    "reason": left.get("relation_authority_reason", ""),
+                                },
+                                "target": {
+                                    "included": bool(right.get("eligible")),
+                                    "reason": right.get(
+                                        "relation_authority_reason", ""
+                                    ),
+                                },
+                            },
+                        }
+                    )
+                continue
             if left.get("phase1b_cluster_id") and left.get(
                 "phase1b_cluster_id"
             ) == right.get("phase1b_cluster_id"):
@@ -941,9 +1044,18 @@ def _build_candidate_pairs(
             similarity = score_claim_pair(left, right)
             reviewable, detail = explain_candidate_seed(left, right)
             if not reviewable:
-                blocked_reasons[paper_pair_key][
-                    str(detail.get("blocked_reason") or "unreviewable")
-                ] += 1
+                blocked_reason = str(detail.get("blocked_reason") or "unreviewable")
+                blocked_reasons[paper_pair_key][blocked_reason] += 1
+                examples = blocked_examples[paper_pair_key][blocked_reason]
+                if len(examples) < 3:
+                    examples.append(
+                        _pair_audit_surface(
+                            left,
+                            right,
+                            similarity=similarity,
+                            seed_detail=detail,
+                        )
+                    )
                 continue
             relaxed_candidate = bool(detail["shared_anchors"]) or (
                 bool(detail["shared_drugs"])
@@ -985,6 +1097,15 @@ def _build_candidate_pairs(
         selected_counts[paper_pair_key] += 1
         target_claim_counts[right["claim_id"]] += 1
         target_claim_counts[left["claim_id"]] += 1
+        if len(selected_examples[paper_pair_key]) < 5:
+            selected_examples[paper_pair_key].append(
+                _pair_audit_surface(
+                    left,
+                    right,
+                    similarity=_similarity,
+                    seed_detail=_detail,
+                )
+            )
     coverage = {
         "paper_pairs": [
             {
@@ -994,6 +1115,13 @@ def _build_candidate_pairs(
                 "blocked_reasons": dict(
                     sorted(blocked_reasons.get(paper_pair, {}).items())
                 ),
+                "blocked_examples": {
+                    reason: examples
+                    for reason, examples in sorted(
+                        blocked_examples.get(paper_pair, {}).items()
+                    )
+                },
+                "selected_examples": selected_examples.get(paper_pair, []),
             }
             for paper_pair in sorted(
                 set(reviewable_counts) | set(selected_counts) | set(blocked_reasons)
@@ -1057,8 +1185,13 @@ def resolve_cross_paper_relations(
     contradiction_inputs: list[dict[str, Any]] = []
     for left, right, similarity in candidate_pairs:
         edge_type = "EQUIVALENT" if similarity > 0.9 else "SIMILAR"
+        viability_passed, viability_detail = explain_relation_viability(left, right)
         relation, explanation, confidence = _heuristic_relation(left, right, similarity)
+        heuristic_relation = relation
+        heuristic_explanation = explanation
+        heuristic_confidence = confidence
         used_live = False
+        live_relation_payload: dict[str, Any] | None = None
         if edge_type == "SIMILAR" and live_l2.get("live_ready"):
             route = build_llm_tier_route("L2", live_l2)
             route_summary["attempted_live_calls"] += 1
@@ -1071,9 +1204,16 @@ def resolve_cross_paper_relations(
                     ("relation", "explanation", "confidence"),
                     timeout_sec=relation_timeout_sec,
                 )
-                relation, explanation, confidence = _normalize_relation_payload(
-                    payload_json, relation, explanation, confidence
+                live_relation, live_explanation, live_confidence = (
+                    _normalize_relation_payload(
+                        payload_json, relation, explanation, confidence
+                    )
                 )
+                live_relation_payload = {
+                    "relation": live_relation,
+                    "explanation": live_explanation,
+                    "confidence": live_confidence,
+                }
                 route_summary["successful_live_calls"] += 1
                 used_live = True
             except Exception:
@@ -1095,6 +1235,23 @@ def resolve_cross_paper_relations(
             "quality_flags": quality_flags,
             "used_live_route": used_live,
             "theme_bucket": left["theme_bucket"],
+            "authoritative_relation_source": "heuristic",
+            "classification_basis": {
+                "seed": _pair_audit_surface(
+                    left,
+                    right,
+                    similarity=similarity,
+                    seed_detail=explain_candidate_seed(left, right)[1],
+                    viability_detail=viability_detail,
+                ),
+                "heuristic": {
+                    "relation": heuristic_relation,
+                    "explanation": heuristic_explanation,
+                    "confidence": heuristic_confidence,
+                    "viability_passed": viability_passed,
+                },
+                "live_suggestion": live_relation_payload,
+            },
         }
         items.append(item)
         if relation == "CONTRADICT":

@@ -138,6 +138,18 @@ def _singleton_cluster(
     claim_datapoints = [
         str(item) for item in claim.get("stats", []) if str(item).strip()
     ]
+    supporting_paper = {
+        "paper_id": paper_id,
+        "stance": "AGREE",
+        "claim_text": claim.get("claim_text"),
+        "exact_quote": claim.get("exact_quote"),
+        "datapoints": claim_datapoints,
+        "provenance": _build_provenance_payload(claim),
+        "evidences": [
+            _build_evidence_entry(evidence, claim_datapoints)
+            for evidence in claim_evidences[:3]
+        ],
+    }
     return {
         "cluster_id": cluster_index,
         "representative": claim.get("claim_text"),
@@ -149,22 +161,27 @@ def _singleton_cluster(
         "singleton": True,
         "by_paper": [
             {
-                "paper_id": paper_id,
+                **supporting_paper,
                 "is_full_text": True,
-                "claim_text": claim.get("claim_text"),
-                "exact_quote": claim.get("exact_quote"),
-                "datapoints": claim_datapoints,
-                "provenance": _build_provenance_payload(claim),
                 "local_confidence": round(
                     confidence_lookup.get(claim["claim_id"], 0.0), 3
                 ),
-                "stance": "AGREE",
-                "evidences": [
-                    _build_evidence_entry(evidence, claim_datapoints)
-                    for evidence in claim_evidences[:3]
-                ],
             }
         ],
+        "section_contract": {
+            "core_claim": claim.get("claim_text"),
+            "supporting_papers": [supporting_paper],
+            "opposing_papers": [],
+            "unrelated_or_absent_papers": [
+                {
+                    "paper_id": other_paper_id,
+                    "stance": "ABSENT",
+                    "reason": "No authoritative AGREE/REFINE/CONTRADICT relation links this paper to the current claim cluster.",
+                }
+                for other_paper_id in paper_ids
+                if other_paper_id != paper_id
+            ],
+        },
         "cross_paper_stats": {
             "papers_agree": 1,
             "papers_contradict": 0,
@@ -382,6 +399,27 @@ def build_clusters(
             "efficacy",
         )
         direction_counter = Counter(claim.get("direction") for claim in claims)
+        supporting_papers = [
+            {
+                "paper_id": item["paper_id"],
+                "stance": item["stance"],
+                "claim_text": item.get("claim_text"),
+                "exact_quote": item.get("exact_quote"),
+                "datapoints": item.get("datapoints", []),
+                "provenance": item.get("provenance", {}),
+                "evidences": item.get("evidences", []),
+            }
+            for item in by_paper
+        ]
+        absent_papers = [
+            {
+                "paper_id": paper_id,
+                "stance": "ABSENT",
+                "reason": "This paper has no authoritative claim linked into the current cross-paper cluster.",
+            }
+            for paper_id in paper_ids
+            if paper_id not in paper_stances
+        ]
         clusters.append(
             {
                 "cluster_id": cluster_index,
@@ -400,6 +438,12 @@ def build_clusters(
                 "claim_ids": sorted(claim["claim_id"] for claim in claims),
                 "paper_ids": paper_set,
                 "by_paper": by_paper,
+                "section_contract": {
+                    "core_claim": representative_claim.get("claim_text"),
+                    "supporting_papers": supporting_papers,
+                    "opposing_papers": [],
+                    "unrelated_or_absent_papers": absent_papers,
+                },
                 "cross_paper_stats": {
                     "papers_agree": papers_agree,
                     "papers_contradict": papers_contradict,

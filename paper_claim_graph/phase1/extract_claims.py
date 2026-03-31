@@ -2947,7 +2947,6 @@ def extract_claims(
             degraded=not live_success,
         )
     )
-
     unique_rejections: dict[tuple[str, str], dict[str, str]] = {}
     for item in rejected_claims:
         key = (

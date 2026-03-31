@@ -26,6 +26,7 @@ def _render_matrix(matrix: dict[str, Any], paper_order: list[str]) -> str:
 def render_cluster_section_text(
     cluster: dict[str, Any], relation_lookup: dict[str, list[dict[str, Any]]]
 ) -> str:
+    section_contract = cluster.get("section_contract") or {}
     lines = [
         f"## Claim Cluster {cluster.get('cluster_id')}",
         f"Core claim: {cluster.get('representative')}",
@@ -33,9 +34,11 @@ def render_cluster_section_text(
         f"Direction: {cluster.get('direction')}",
         f"Global confidence: {cluster.get('global_confidence')}",
         "",
-        "Per-paper statements:",
+        "Supporting papers:",
     ]
-    for item in cluster.get("by_paper", []):
+    for item in section_contract.get("supporting_papers", []) or cluster.get(
+        "by_paper", []
+    ):
         provenance = item.get("provenance") or {}
         lines.extend(
             [
@@ -65,8 +68,34 @@ def render_cluster_section_text(
                     f"source_id={evidence_provenance.get('source_id')}; "
                     f"precise_location={evidence_provenance.get('precise_location')}"
                 )
+    opposing = section_contract.get("opposing_papers", []) or []
+    lines.extend(["", "Opposing papers:"])
+    if opposing:
+        for item in opposing:
+            provenance = item.get("provenance") or {}
+            lines.extend(
+                [
+                    f"- Paper: {item.get('paper_id')}",
+                    f"  - Stance: {item.get('stance')}",
+                    f"  - Claim: {item.get('claim_text')}",
+                    f"  - Quote: {item.get('exact_quote')}",
+                    f"  - Data points: {', '.join(item.get('datapoints', []) or ['none'])}",
+                    f"  - Provenance: source_type={provenance.get('source_type')}; source_id={provenance.get('source_id')}; precise_location={provenance.get('precise_location')}",
+                ]
+            )
+    else:
+        lines.append("- No opposing paper claims were linked for this cluster.")
+    unrelated = section_contract.get("unrelated_or_absent_papers", []) or []
+    lines.extend(["", "Papers without linked support/opposition:"])
+    if unrelated:
+        for item in unrelated:
+            lines.append(
+                f"- Paper: {item.get('paper_id')} :: {item.get('stance')} :: {item.get('reason')}"
+            )
+    else:
+        lines.append("- Every paper in this run participates in the current cluster.")
     relations = relation_lookup.get(str(cluster.get("cluster_id")), [])
-    lines.extend(["", "Cross-paper relations:"])
+    lines.extend(["", "Cross-paper relation narrative:"])
     if relations:
         for relation in relations:
             lines.append(
@@ -74,8 +103,20 @@ def render_cluster_section_text(
             )
             if relation.get("explanation"):
                 lines.append(f"  - Explanation: {relation.get('explanation')}")
+            basis = relation.get("classification_basis") or {}
+            seed = basis.get("seed") or {}
+            shared_surface = seed.get("shared_surface") or {}
+            lines.append(
+                "  - Shared surface: "
+                f"drugs={shared_surface.get('shared_drugs', [])}; "
+                f"anchors={shared_surface.get('shared_anchors', [])}; "
+                f"topics={shared_surface.get('shared_topics', [])}; "
+                f"similarity={shared_surface.get('similarity')}"
+            )
     else:
-        lines.append("- No linked cross-paper relation for this cluster.")
+        lines.append(
+            "- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local."
+        )
     return "\n".join(lines).strip()
 
 

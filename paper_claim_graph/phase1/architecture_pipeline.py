@@ -198,6 +198,19 @@ def _project_final_claim(
     decision: str,
     cluster_relation_semantics: dict[str, Any],
 ) -> dict[str, Any]:
+    supplementary_methods = {
+        "posthoc-heuristic",
+        "summary-findings-heuristic",
+        "auditable-empty-live-fallback",
+    }
+    ordered_member_claims = sorted(
+        member_claims,
+        key=lambda item: (
+            item["paper_id"],
+            str(item["claim"].get("claim_id") or ""),
+            str(item["claim"].get("extraction_method") or ""),
+        ),
+    )
     projected_claim = {
         **member_claim,
         "claim_id": final_claim_id,
@@ -212,7 +225,7 @@ def _project_final_claim(
         "global_claim_id": merged_claim_id,
         "l1_raw_claim_ids": [
             item["claim"]["claim_id"]
-            for item in member_claims
+            for item in ordered_member_claims
             if item["paper_id"] == paper_id
         ],
         "score": merged_claim["score"],
@@ -221,6 +234,13 @@ def _project_final_claim(
         "strength": merged_claim["strength"],
         "sig_flag": merged_claim["sig_flag"],
         "relation_semantics": cluster_relation_semantics,
+        "relation_authority_included": str(member_claim.get("extraction_method") or "")
+        not in supplementary_methods,
+        "relation_authority_reason": (
+            "supplementary_extraction_method"
+            if str(member_claim.get("extraction_method") or "") in supplementary_methods
+            else "authoritative_live_or_reviewed_claim"
+        ),
     }
     projected_claim = normalize_claim_enums(projected_claim)
     relation_semantics = extract_relation_semantics(projected_claim)
@@ -238,6 +258,25 @@ def _build_cluster_relation_semantics(
     member_claims: list[dict[str, Any]],
     final_claim_text: str,
 ) -> dict[str, Any]:
+    supplementary_methods = {
+        "posthoc-heuristic",
+        "summary-findings-heuristic",
+        "auditable-empty-live-fallback",
+    }
+    authoritative_member_claims = [
+        item
+        for item in member_claims
+        if str(item["claim"].get("extraction_method") or "")
+        not in supplementary_methods
+    ]
+    ordered_member_claims = sorted(
+        authoritative_member_claims or member_claims,
+        key=lambda item: (
+            item["paper_id"],
+            str(item["claim"].get("claim_id") or ""),
+            str(item["claim"].get("extraction_method") or ""),
+        ),
+    )
     canonical_drugs: set[str] = set()
     therapy_classes: set[str] = set()
     outcome_anchors: set[str] = set()
@@ -248,7 +287,7 @@ def _build_cluster_relation_semantics(
         merged_claim.get("exact_quote") or "",
         final_claim_text,
     ]
-    for member in member_claims:
+    for member in ordered_member_claims:
         claim = member["claim"]
         semantics = extract_relation_semantics(claim)
         canonical_drugs.update(semantics.get("canonical_drugs", []))
@@ -267,11 +306,20 @@ def _build_cluster_relation_semantics(
     preferred_theme = next(
         (
             theme
-            for theme, _count in theme_counter.most_common()
+            for theme, _count in sorted(
+                theme_counter.items(), key=lambda item: (-item[1], item[0])
+            )
             if theme
             not in {"among", "after", "according", "analysis", "study", "results"}
         ),
         "",
+    )
+    semantic_context_fragments = list(
+        dict.fromkeys(
+            fragment.strip()
+            for fragment in context_fragments
+            if fragment and fragment.strip()
+        )
     )
     aggregate_claim = {
         "claim_text": final_claim_text,
@@ -287,11 +335,7 @@ def _build_cluster_relation_semantics(
             "outcome_anchors": sorted(outcome_anchors),
             "topic_terms": sorted(topic_terms),
             "theme_bucket": preferred_theme,
-            "semantic_context_text": " ".join(
-                fragment.strip()
-                for fragment in context_fragments
-                if fragment and fragment.strip()
-            ),
+            "semantic_context_text": " ".join(semantic_context_fragments),
         },
     }
     return extract_relation_semantics(aggregate_claim)
