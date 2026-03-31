@@ -13,6 +13,7 @@ from logs import finalize_logs, log_data, log_step, setup_loggers
 from validators import validate_file, validate_input, validate_prepared_markdown
 
 from paper_claim_graph.config import (
+    describe_runtime_binding,
     load_config,
     manifest_provider_summary,
 )
@@ -41,7 +42,11 @@ from paper_claim_graph.phase0.clean import normalize_markdown
 from paper_claim_graph.phase0.figures import extract_figures
 from paper_claim_graph.phase0.sectioning import extract_sections
 from paper_claim_graph.phase0.tables import extract_tables
-from paper_claim_graph.phase1.architecture_pipeline import run_architecture_pipeline
+from paper_claim_graph.phase1.architecture_pipeline import (
+    EmbeddingQualityError,
+    embed_texts,
+    run_architecture_pipeline,
+)
 from paper_claim_graph.phase1.extract_claims import extract_claims
 from paper_claim_graph.phase1.extract_entities import extract_entities
 from paper_claim_graph.phase1.extract_evidence import extract_evidences
@@ -100,6 +105,44 @@ def _load_json(path: Path) -> Any:
 
 def run_provider_summary() -> dict[str, Any]:
     payload = manifest_provider_summary(load_config())
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return payload
+
+
+def run_embedding_live_probe(
+    sample_text: str = "embedding live probe",
+) -> dict[str, Any]:
+    config = load_config()
+    group_payload = config.get("groups", {}).get("EMBEDDING", {})
+    payload = {
+        "group": "EMBEDDING",
+        "binding": describe_runtime_binding(group_payload),
+    }
+    try:
+        vectors, route, stats = embed_texts(
+            [sample_text],
+            config_groups=config.get("groups"),
+            timeout_sec=30,
+            batch_size=1,
+            allow_hash_fallback=False,
+        )
+        payload.update(
+            {
+                "ok": True,
+                "route": route,
+                "stats": stats,
+                "vector_dimensions": len(vectors[0]) if vectors else 0,
+            }
+        )
+    except EmbeddingQualityError as exc:
+        payload.update(
+            {
+                "ok": False,
+                "error": str(exc),
+                "route": exc.route,
+                "stats": exc.stats,
+            }
+        )
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
@@ -2836,6 +2879,10 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     subparsers.add_parser("provider-summary")
+    parser_embedding_probe = subparsers.add_parser("embedding-live-probe")
+    parser_embedding_probe.add_argument(
+        "--text", default="embedding live probe", help="Probe text payload"
+    )
     subparsers.add_parser("db-check-config")
     parser_db_migrations = subparsers.add_parser("db-migrations")
     parser_db_migrations.add_argument("--apply", action="store_true")
@@ -2916,6 +2963,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "provider-summary":
         run_provider_summary()
+    elif args.command == "embedding-live-probe":
+        run_embedding_live_probe(args.text)
     elif args.command == "db-check-config":
         run_db_check_config()
     elif args.command == "db-migrations":

@@ -14,6 +14,7 @@ GEMINI_NATIVE_PROVIDERS = {"bltcy", "google", "gemini", "google-ai-studio"}
 OPENAI_RESPONSES_PROVIDER_HINTS = {"foxcode", "newcli", "codex"}
 OPENAI_COMPATIBLE_PROVIDER_HINTS = {"foxcode", "newcli", "codex"}
 REPO_CREDENTIALS_RELATIVE_PATH = Path("credentials") / "credentials.json"
+OPENROUTER_API_BASE_URL = "https://openrouter.ai/api/v1"
 
 
 def _repo_root() -> Path:
@@ -338,6 +339,65 @@ def _bridge_same_vendor_l1_runtime(groups: dict[str, Any]) -> dict[str, Any]:
     return {**groups, "L1": bridged_l1}
 
 
+def _apply_provider_runtime_binding_fixes(groups: dict[str, Any]) -> dict[str, Any]:
+    embedding = groups.get("EMBEDDING")
+    if not isinstance(embedding, dict):
+        return groups
+
+    normalized_embedding = {**embedding}
+    runtime = dict(normalized_embedding.get("runtime") or {})
+    field_sources = dict(normalized_embedding.get("field_sources") or {})
+    binding_adjustments = list(normalized_embedding.get("binding_adjustments") or [])
+
+    provider = str(
+        runtime.get("provider") or normalized_embedding.get("provider") or ""
+    )
+    base_url = str(runtime.get("base_url") or "").strip()
+    api_key = str(runtime.get("api_key") or "").strip()
+    parsed = urllib.parse.urlparse(base_url)
+    host = parsed.netloc.lower()
+
+    if (
+        provider.strip().lower() == "openrouter"
+        and api_key.startswith("sk-or-")
+        and host != "openrouter.ai"
+    ):
+        runtime["base_url"] = OPENROUTER_API_BASE_URL
+        normalized_embedding["runtime"] = runtime
+        normalized_embedding["base_url_present"] = True
+        binding_adjustments.append(
+            "normalized EMBEDDING base_url to https://openrouter.ai/api/v1 for openrouter provider + sk-or-* key"
+        )
+        normalized_embedding["binding_adjustments"] = binding_adjustments
+        field_sources["base_url"] = "provider_binding_fix"
+        normalized_embedding["field_sources"] = field_sources
+        normalized_embedding["config_source"] = (
+            f"{normalized_embedding.get('config_source', 'none')}+provider_binding_fix"
+        )
+
+    return {**groups, "EMBEDDING": normalized_embedding}
+
+
+def describe_runtime_binding(group_payload: dict[str, Any]) -> dict[str, Any]:
+    runtime = group_payload.get("runtime", {})
+    base_url = str(runtime.get("base_url") or "").strip()
+    parsed = urllib.parse.urlparse(base_url)
+    return {
+        "provider": str(group_payload.get("provider") or runtime.get("provider") or ""),
+        "model": str(group_payload.get("model") or runtime.get("model") or ""),
+        "base_url": base_url,
+        "base_url_host": parsed.netloc.lower(),
+        "base_url_path": parsed.path.rstrip("/"),
+        "config_source": group_payload.get("config_source", "none"),
+        "field_sources": dict(group_payload.get("field_sources") or {}),
+        "binding_adjustments": list(group_payload.get("binding_adjustments") or []),
+        "api_key_present": bool(runtime.get("api_key")),
+        "api_key_source": str(
+            (group_payload.get("field_sources") or {}).get("api_key") or "none"
+        ),
+    }
+
+
 def load_config() -> dict[str, Any]:
     repo_config = _load_repo_credentials_config()
     private_config = _load_private_config()
@@ -346,6 +406,7 @@ def load_config() -> dict[str, Any]:
         for group in ALLOWED_GROUPS
     }
     groups = _bridge_same_vendor_l1_runtime(groups)
+    groups = _apply_provider_runtime_binding_fixes(groups)
     return {
         "repo_credentials_path_present": _repo_credentials_path().exists(),
         "private_config_path_present": bool(
@@ -384,6 +445,12 @@ def manifest_provider_summary(config: dict[str, Any]) -> dict[str, Any]:
                 "model_role": name,
                 "base_url_present": payload["base_url_present"],
                 "api_key_present": payload["api_key_present"],
+                "base_url_host": describe_runtime_binding(payload)["base_url_host"],
+                "base_url_path": describe_runtime_binding(payload)["base_url_path"],
+                "api_key_source": describe_runtime_binding(payload)["api_key_source"],
+                "binding_adjustments": describe_runtime_binding(payload)[
+                    "binding_adjustments"
+                ],
             }
             for name, payload in groups.items()
         },
