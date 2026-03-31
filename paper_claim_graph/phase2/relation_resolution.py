@@ -6,6 +6,7 @@ from difflib import SequenceMatcher
 import os
 from typing import Any
 
+from paper_claim_graph.controlled_enums import ALLOWED_CLAIM_TYPES
 from paper_claim_graph.providers.gemini_native import (
     call_chat_json as call_gemini_chat_json,
 )
@@ -380,15 +381,7 @@ def claim_is_eligible_for_cross_paper(
         semantics.get("normalized_drugs") or semantics.get("outcome_anchors")
     ):
         return False
-    if claim.get("claim_type") not in {
-        "efficacy",
-        "comparison",
-        "safety",
-        "ranking",
-        "limitation",
-        "mechanism",
-        "observation",
-    }:
+    if claim.get("claim_type") not in ALLOWED_CLAIM_TYPES:
         return False
     if float(claim.get("score", 0.0) or 0.0) < 0.55 and claim.get("degraded"):
         return False
@@ -428,7 +421,7 @@ def _theme_bucket(
         return "limitation_signal"
     if claim.get("claim_type") == "mechanism":
         return "mechanism"
-    if claim.get("claim_type") == "ranking" or any(
+    if claim.get("claim_type") == "comparison" or any(
         token in lower for token in ["rank", "ranking", "sucra", "best"]
     ):
         return "agent_superiority"
@@ -443,9 +436,11 @@ def _theme_bucket(
     for topic in topic_terms:
         if topic in THEME_BUCKETS:
             return topic
-    fallback_token = next(iter(sorted(tokens)), claim.get("claim_type", "observation"))
+    fallback_token = next(
+        iter(sorted(tokens)), claim.get("claim_type", "epidemiological")
+    )
     if fallback_token in GENERIC_THEME_BUCKETS:
-        return claim.get("claim_type", "observation")
+        return claim.get("claim_type", "epidemiological")
     return fallback_token
 
 

@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 from openai import OpenAI
 
+from paper_claim_graph.controlled_enums import normalize_claim_enums
 from paper_claim_graph.phase1.extract_entities import extract_entities
 from paper_claim_graph.phase2.relation_resolution import (
     build_claim_record,
@@ -221,6 +222,7 @@ def _project_final_claim(
         "sig_flag": merged_claim["sig_flag"],
         "relation_semantics": cluster_relation_semantics,
     }
+    projected_claim = normalize_claim_enums(projected_claim)
     relation_semantics = extract_relation_semantics(projected_claim)
     projected_claim["drugs"] = relation_semantics["canonical_drugs"]
     projected_claim["outcomes"] = relation_semantics["outcome_anchors"]
@@ -506,6 +508,19 @@ def _heuristic_merge(
     )
     if not entities:
         entities = [recall["type"] for recall in recalls[:2] if recall.get("type")]
+    representative_claim = normalize_claim_enums(
+        {
+            "claim_text": representative["claim"].get("claim_text") or "",
+            "exact_quote": representative["claim"].get("exact_quote")
+            or representative["claim"].get("claim_text")
+            or "",
+            "claim_type": representative["claim"].get("claim_type") or "",
+            "direction": representative["claim"].get("direction") or "",
+            "strength": representative["claim"].get("strength") or "",
+            "sig_flag": representative["claim"].get("sig_flag") or "",
+            "stats": representative["claim"].get("stats") or [],
+        }
+    )
     return {
         "merged_claim": {
             "cluster_id": cluster_id,
@@ -513,10 +528,10 @@ def _heuristic_merge(
             "exact_quote": representative["claim"].get("exact_quote")
             or representative["claim"].get("claim_text")
             or "",
-            "claim_type": representative["claim"].get("claim_type") or "observation",
-            "direction": representative["claim"].get("direction") or "neutral",
-            "strength": representative["claim"].get("strength") or "moderate",
-            "sig_flag": representative["claim"].get("sig_flag") or "unknown",
+            "claim_type": representative_claim["claim_type"],
+            "direction": representative_claim["direction"],
+            "strength": representative_claim["strength"],
+            "sig_flag": representative_claim["sig_flag"],
             "score": float(representative["claim"].get("score", 0.6) or 0.6),
             "source_papers": sorted({item["paper_id"] for item in member_claims}),
             "evidence_quotes": evidence_quotes,
@@ -631,7 +646,7 @@ def _run_cluster_l2_pass(
     merged_payload, merge_meta = _merge_cluster_with_l2(
         cluster_id, member_claims, ann_top10, config_groups
     )
-    merged = merged_payload["merged_claim"]
+    merged = normalize_claim_enums(merged_payload["merged_claim"])
     merged_claim_id = f"merged:{cluster_number:03d}"
     merged_claim = {
         "merged_claim_id": merged_claim_id,
@@ -640,10 +655,10 @@ def _run_cluster_l2_pass(
         "exact_quote": _normalize_text(
             merged.get("exact_quote") or merged.get("claim_text") or ""
         ),
-        "claim_type": str(merged.get("claim_type") or "observation"),
+        "claim_type": str(merged.get("claim_type") or "epidemiological"),
         "direction": str(merged.get("direction") or "neutral"),
-        "strength": str(merged.get("strength") or "moderate"),
-        "sig_flag": str(merged.get("sig_flag") or "unknown"),
+        "strength": str(merged.get("strength") or "preliminary"),
+        "sig_flag": str(merged.get("sig_flag") or "not_reported"),
         "score": float(merged.get("score", 0.6) or 0.6),
         "source_papers": sorted(
             {str(item) for item in (merged.get("source_papers") or [])}

@@ -7,11 +7,31 @@
     "run_id": {"type": "string"},
     "phase": {"const": "phase3"},
     "generated_at": {"type": "string"},
-    "claims": {"type": "array", "items": {"type": "object"}},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_type": {"type": "string", "enum": ["efficacy", "safety", "mechanism", "comparison", "prognostic", "epidemiological", "limitation", "gap", "methodological"]},
+          "direction": {"type": "string", "enum": ["positive", "negative", "neutral", "mixed"]},
+          "strength": {"type": "string", "enum": ["strong", "moderate", "weak", "mixed", "preliminary"]},
+          "sig_flag": {"type": "string", "enum": ["significant", "non_significant", "not_reported", "not_applicable", "mixed"]}
+        }
+      }
+    },
     "evidences": {"type": "array", "items": {"type": "object"}},
     "entities": {"type": "array", "items": {"type": "object"}},
     "cross_paper_relations": {"type": "array", "items": {"type": "object"}},
-    "claim_clusters": {"type": "array", "items": {"type": "object"}},
+    "claim_clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"type": "string", "enum": ["efficacy", "safety", "mechanism", "comparison", "prognostic", "epidemiological", "limitation", "gap", "methodological"]},
+          "direction": {"type": "string", "enum": ["positive", "negative", "neutral", "mixed"]}
+        }
+      }
+    },
     "comparison_matrix": {"type": "object"},
     "controversy_report": {"type": "object"},
     "review_report": {"type": "object"},

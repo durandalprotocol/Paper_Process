@@ -18,22 +18,22 @@ from paper_claim_graph.providers.openai_compatible import (
     ProviderCallError,
     call_chat_json as call_openai_chat_json,
 )
+from paper_claim_graph.controlled_enums import (
+    ALLOWED_CLAIM_TYPES,
+    ALLOWED_DIRECTIONS,
+    ALLOWED_SIG_FLAGS,
+    ALLOWED_STRENGTHS,
+    normalize_claim_enums,
+    normalize_claim_type,
+)
 
 from .dedupe import dedupe_claim_items
 
 
-CLAIM_TYPES = {
-    "efficacy",
-    "comparison",
-    "safety",
-    "ranking",
-    "limitation",
-    "mechanism",
-    "observation",
-}
-VALID_DIRECTIONS = {"positive", "negative", "neutral"}
-VALID_STRENGTHS = {"strong", "moderate", "weak"}
-VALID_SIG_FLAGS = {"significant", "not_significant", "no_stats"}
+CLAIM_TYPES = ALLOWED_CLAIM_TYPES
+VALID_DIRECTIONS = ALLOWED_DIRECTIONS
+VALID_STRENGTHS = ALLOWED_STRENGTHS
+VALID_SIG_FLAGS = ALLOWED_SIG_FLAGS
 SECTION_CLAIM_LIMITS = {
     "ABSTRACT": 2,
     "RESULTS": 2,
@@ -1277,7 +1277,7 @@ def _is_malformed_spillover_sentence(text: str) -> bool:
 def _infer_claim_type(text: str) -> str:
     lower = text.lower()
     if "sucra" in lower or "rank" in lower:
-        return "ranking"
+        return "comparison"
     if any(token in lower for token in ["adverse", "safety", "harm"]):
         return "safety"
     if any(
@@ -1298,12 +1298,16 @@ def _infer_claim_type(text: str) -> str:
         return "comparison"
     if any(token in lower for token in ["mechanism", "receptor", "pathway"]):
         return "mechanism"
+    if any(token in lower for token in ["post hoc", "post-hoc", "subgroup analysis"]):
+        return "methodological"
+    if any(token in lower for token in ["predict", "risk of", "mortality", "survival"]):
+        return "prognostic"
     if any(
         token in lower
         for token in ["effective", "increase", "reduced", "higher", "weight loss"]
     ):
         return "efficacy"
-    return "observation"
+    return "epidemiological"
 
 
 def _infer_direction(text: str) -> str:
@@ -1339,7 +1343,7 @@ def _infer_direction(text: str) -> str:
 
 def _infer_sig_flag(stats: list[str]) -> str:
     if not stats:
-        return "no_stats"
+        return "not_reported"
     joined = " ".join(stats)
     p_match = re.search(r"P\s*[<=>]\s*(\.?\d+(?:\.\d+)?)", joined, re.IGNORECASE)
     if p_match:
@@ -1355,27 +1359,30 @@ def _infer_sig_flag(stats: list[str]) -> str:
         except ValueError:
             value = None
         if value is not None:
-            return "significant" if value < 0.05 else "not_significant"
+            return "significant" if value < 0.05 else "non_significant"
     return (
         "significant"
         if any(token in joined for token in ["OR", "CI", "%", "n="])
-        else "no_stats"
+        else "not_reported"
     )
 
 
 def _infer_strength(sig_flag: str, stats: list[str], claim_type: str) -> str:
     joined = " ".join(stats)
-    if sig_flag == "not_significant":
+    if sig_flag == "non_significant":
         return "weak"
     if re.search(r"P\s*[<]\s*\.?(?:0001|001|01)", joined, re.IGNORECASE):
         return "strong"
     if sig_flag == "significant" and claim_type in {
         "efficacy",
         "comparison",
-        "ranking",
+        "safety",
+        "prognostic",
     }:
         return "moderate"
-    return "weak" if sig_flag == "no_stats" else "moderate"
+    return (
+        "preliminary" if sig_flag in {"not_reported", "not_applicable"} else "moderate"
+    )
 
 
 def _section_claim_limit(section: dict[str, Any]) -> int:
@@ -1521,6 +1528,21 @@ def _build_claim_item(
     degraded: bool,
     score: float,
 ) -> dict[str, Any] | None:
+    normalized = normalize_claim_enums(
+        {
+            "claim_text": claim_text,
+            "exact_quote": quote,
+            "claim_type": claim_type,
+            "direction": direction,
+            "stats": stats,
+            "strength": strength,
+            "sig_flag": sig_flag,
+        }
+    )
+    claim_type = normalized["claim_type"]
+    direction = normalized["direction"]
+    strength = normalized["strength"]
+    sig_flag = normalized["sig_flag"]
     if claim_type not in CLAIM_TYPES or direction not in VALID_DIRECTIONS:
         return None
     if strength not in VALID_STRENGTHS or sig_flag not in VALID_SIG_FLAGS:
@@ -2282,7 +2304,7 @@ def _normalize_live_chunk_claims(
             claim_text=claim_text or exact_quote,
             claim_type=claim_type
             if claim_type in CLAIM_TYPES
-            else _infer_claim_type(claim_text),
+            else normalize_claim_type(_infer_claim_type(claim_text), text=claim_text),
             direction=direction
             if direction in VALID_DIRECTIONS
             else _infer_direction(claim_text),
@@ -2329,9 +2351,9 @@ def _live_claim_prompt(chunk: dict[str, Any], section: dict[str, Any]) -> str:
     return (
         "Extract scientific claims from the single chunk below. "
         'Return JSON only in the form {"claims": [{"claim_text": ..., "exact_quote": ..., "claim_type": ..., "direction": ..., "drugs": [...], "stats": [...], "strength": ..., "sig_flag": ..., "score": ...}]}. '
-        "claim_type must be one of efficacy, comparison, safety, ranking, limitation, mechanism, observation. "
-        "direction must be positive, negative, or neutral. strength must be strong, moderate, or weak. "
-        "sig_flag must be significant, not_significant, or no_stats. "
+        "claim_type must be one of efficacy, safety, mechanism, comparison, prognostic, epidemiological, limitation, gap, methodological. "
+        "direction must be positive, negative, neutral, or mixed. strength must be strong, moderate, weak, mixed, or preliminary. "
+        "sig_flag must be significant, non_significant, not_reported, not_applicable, or mixed. "
         "Reject method descriptions, ethics, metadata, headings, title-like text, disease background, prevalence statements, or generic prior-knowledge claims. "
         "Only use the candidate sentences below; do not invent claims from omitted context. "
         'If the candidate list is empty or weak, return {"claims": []}. '

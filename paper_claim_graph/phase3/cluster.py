@@ -28,11 +28,14 @@ TYPE_PRIORITY = [
     "efficacy",
     "comparison",
     "safety",
-    "ranking",
+    "prognostic",
+    "epidemiological",
     "limitation",
+    "gap",
+    "methodological",
     "mechanism",
 ]
-ALLOWED_SINGLETON_TYPES = set(TYPE_PRIORITY) | {"observation"}
+ALLOWED_SINGLETON_TYPES = set(TYPE_PRIORITY)
 THEME_TO_CLUSTER = {
     "agent_superiority": "agent_superiority",
     "weight_loss_vs_placebo": "weight_loss_efficacy",
@@ -54,12 +57,12 @@ def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
 
 
 def _phase3_claim_type(claim: dict[str, Any]) -> str:
-    claim_type = str(claim.get("claim_type") or "observation")
-    return claim_type if claim_type in ALLOWED_SINGLETON_TYPES else "observation"
+    claim_type = str(claim.get("claim_type") or "epidemiological")
+    return claim_type if claim_type in ALLOWED_SINGLETON_TYPES else "epidemiological"
 
 
 def _cluster_key(record: dict[str, Any]) -> str:
-    theme_bucket = str(record.get("theme_bucket") or "observation")
+    theme_bucket = str(record.get("theme_bucket") or "epidemiological")
     if theme_bucket in THEME_TO_CLUSTER:
         return THEME_TO_CLUSTER[theme_bucket]
     return theme_bucket

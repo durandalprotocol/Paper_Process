@@ -10,8 +10,8 @@ from validators import validate_file, validate_input
 
 
 PHASE_NAMES = ("phase0", "phase1", "phase2", "phase3")
-LEGACY_MANIFEST_ROLE = "legacy_runtime_authority_pending_db_runner_cutover"
-TARGET_MANIFEST_ROLE = "snapshot_metadata_projection_only"
+LEGACY_MANIFEST_ROLE = "legacy_surface_compatibility_only"
+TARGET_MANIFEST_ROLE = "prd_phase_layout_authoritative"
 
 
 def now_iso() -> str:
@@ -25,6 +25,19 @@ def new_run_id() -> str:
 def ensure_run_workspace(run_id: str, base_dir: str = "runs") -> Path:
     run_dir = Path(base_dir) / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / ".cache").mkdir(exist_ok=True)
+    for phase_dir in [
+        "phase0",
+        "phase1a",
+        "phase1b",
+        "phase1c",
+        "phase1n",
+        "phase1d",
+        "phase1f",
+        "phase2",
+        "phase3",
+    ]:
+        (run_dir / phase_dir).mkdir(parents=True, exist_ok=True)
     (run_dir / "papers").mkdir(exist_ok=True)
     (run_dir / "graph" / "phase2").mkdir(parents=True, exist_ok=True)
     (run_dir / "reports" / "phase3").mkdir(parents=True, exist_ok=True)
@@ -32,8 +45,12 @@ def ensure_run_workspace(run_id: str, base_dir: str = "runs") -> Path:
     return run_dir
 
 
-def _manifest_path(run_id: str, base_dir: str = "runs") -> Path:
+def _legacy_manifest_path(run_id: str, base_dir: str = "runs") -> Path:
     return Path(base_dir) / run_id / "manifest.json"
+
+
+def _manifest_path(run_id: str, base_dir: str = "runs") -> Path:
+    return Path(base_dir) / run_id / "run_manifest.json"
 
 
 def save_json(path: Path, payload: Any):
@@ -99,8 +116,8 @@ def _default_execution_controls() -> dict[str, dict[str, Any]]:
 def _default_run_control() -> dict[str, Any]:
     return {
         "authority_mode": "legacy_manifest",
-        "authority_source": "manifest.json",
-        "authority_reason": "DATABASE_URL 未配置；legacy manifest remains current runtime evidence.",
+        "authority_source": "run_manifest.json",
+        "authority_reason": "DATABASE_URL 未配置；run manifest remains the PRD-facing runtime evidence.",
         "db_runtime": {
             "configured": False,
             "source": "none",
@@ -268,6 +285,9 @@ def create_manifest(
 
 def load_manifest(run_id: str, base_dir: str = "runs") -> dict[str, Any]:
     path = _manifest_path(run_id, base_dir=base_dir)
+    if not path.exists():
+        legacy = _legacy_manifest_path(run_id, base_dir=base_dir)
+        path = legacy if legacy.exists() else path
     manifest = json.loads(path.read_text(encoding="utf-8"))
     return ensure_manifest_telemetry(manifest)
 
@@ -279,6 +299,8 @@ def save_manifest(manifest: dict[str, Any], base_dir: str = "runs"):
     validate_input(manifest, "run-manifest", strict=True)
     save_json(path, manifest)
     validate_file(path, "run-manifest", strict=True)
+    legacy_path = _legacy_manifest_path(manifest["run_id"], base_dir=base_dir)
+    save_json(legacy_path, manifest)
 
 
 def update_run_phase(

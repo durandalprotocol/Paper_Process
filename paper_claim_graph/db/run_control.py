@@ -19,7 +19,7 @@ PHASE_SEQUENCE = ("phase0", "phase1", "phase2", "phase3")
 
 
 def _manifest_path(run_id: str, base_dir: str = "runs") -> Path:
-    return Path(base_dir) / run_id / "manifest.json"
+    return Path(base_dir) / run_id / "run_manifest.json"
 
 
 def _json_ready(value: Any, fallback: Any) -> Any:
@@ -239,8 +239,10 @@ def sync_manifest_run_control(manifest: dict[str, Any]) -> dict[str, Any]:
         "last_error": "",
     }
     authority_mode = "legacy_manifest"
-    authority_source = "manifest.json"
-    authority_reason = "DATABASE_URL is not configured; G2 records legacy-manifest control metadata only."
+    authority_source = "run_manifest.json"
+    authority_reason = (
+        "DATABASE_URL is not configured; G2 records run-manifest control metadata only."
+    )
     config = load_database_runtime_config(strict=False)
     if config.configured:
         try:
@@ -272,7 +274,7 @@ def sync_manifest_run_control(manifest: dict[str, Any]) -> dict[str, Any]:
                             ),
                             "input_root": manifest.get("input_root", ""),
                             "source_of_truth": "postgresql",
-                            "snapshot_status": "projected_from_manifest_metadata",
+                            "snapshot_status": "projected_from_run_manifest_metadata",
                             "config_summary": json.dumps(
                                 summarize_database_runtime_config(config),
                                 ensure_ascii=False,
@@ -318,19 +320,19 @@ def sync_manifest_run_control(manifest: dict[str, Any]) -> dict[str, Any]:
                                 "last_completed_phase": completed[-1]
                                 if completed
                                 else None,
-                                "snapshot_state": "manifest_metadata_only",
+                                "snapshot_state": "run_manifest_metadata_only",
                             },
                         )
                     cursor.execute(
                         MetaRepository.record_snapshot_sql(),
                         {
                             "run_id": manifest["run_id"],
-                            "snapshot_name": "manifest-control",
+                            "snapshot_name": "run-manifest-control",
                             "snapshot_root": str(
                                 manifest.get("workspace_root") or "runs"
                             ),
-                            "authority_mode": "legacy_metadata_only",
-                            "projection_source": "legacy_manifest_bridge",
+                            "authority_mode": "run_manifest_metadata_only",
+                            "projection_source": "run_manifest_bridge",
                             "payload": json.dumps(
                                 build_legacy_manifest_snapshot_metadata(manifest),
                                 ensure_ascii=False,
@@ -350,14 +352,14 @@ def sync_manifest_run_control(manifest: dict[str, Any]) -> dict[str, Any]:
             authority_reason = "G2 synchronized run-control progress metadata into meta.runs/meta.run_papers."
         except Exception as exc:  # pragma: no cover - depends on local DB/runtime
             db_runtime["last_error"] = str(exc)
-            authority_reason = "DATABASE_URL is configured, but G2 cannot write live DB progress; keeping legacy manifest authority and recording the failure explicitly."
+            authority_reason = "DATABASE_URL is configured, but G2 cannot write live DB progress; keeping run-manifest authority and recording the failure explicitly."
     manifest["run_control"] = {
         "authority_mode": authority_mode,
         "authority_source": authority_source,
         "authority_reason": authority_reason,
         "db_runtime": db_runtime,
-        "legacy_role": "legacy_runtime_authority_pending_db_runner_cutover",
-        "target_role": "snapshot_metadata_projection_only",
+        "legacy_role": "legacy_surface_compatibility_only",
+        "target_role": "prd_phase_layout_authoritative",
     }
     return manifest["run_control"]
 
@@ -423,11 +425,11 @@ def get_run_control_status(run_id: str, *, base_dir: str = "runs") -> dict[str, 
     return _build_status_payload(
         run_id=run_id,
         authority_mode="legacy_manifest",
-        authority_source="manifest.json",
+        authority_source="run_manifest.json",
         authority_reason=(
-            "DATABASE_URL is not configured; resume/status uses legacy manifest authority only."
+            "DATABASE_URL is not configured; resume/status uses run manifest authority only."
             if not db_runtime["configured"]
-            else "DB progress is unavailable; resume/status falls back to legacy manifest authority."
+            else "DB progress is unavailable; resume/status falls back to run manifest authority."
         ),
         db_runtime=db_runtime,
         manifest=manifest,

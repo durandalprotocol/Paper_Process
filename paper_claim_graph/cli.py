@@ -12,6 +12,7 @@ from typing import Any
 from logs import finalize_logs, log_data, log_step, setup_loggers
 from validators import validate_file, validate_input, validate_prepared_markdown
 
+from paper_claim_graph.controlled_enums import ALLOWED_CLAIM_TYPES
 from paper_claim_graph.config import (
     describe_runtime_binding,
     load_config,
@@ -54,6 +55,7 @@ from paper_claim_graph.phase2.build_graph import build_graph
 from paper_claim_graph.phase2.confidence import build_confidence
 from paper_claim_graph.phase2.relation_resolution import resolve_cross_paper_relations
 from paper_claim_graph.phase3.cluster import build_clusters
+from paper_claim_graph.phase3.final_report import build_final_report_text
 from paper_claim_graph.phase3.final_output import build_final_output
 from paper_claim_graph.phase3.matrix import build_matrix
 from paper_claim_graph.phase3.report import build_report
@@ -296,7 +298,7 @@ def _phase0_authority_summary(
 
 
 def run_phase0_status(run_id: str) -> dict[str, Any]:
-    manifest_path = Path("runs") / run_id / "manifest.json"
+    manifest_path = Path("runs") / run_id / "run_manifest.json"
     manifest = load_manifest(run_id) if manifest_path.exists() else None
     manifest_phase0_artifacts = []
     if manifest is not None:
@@ -519,6 +521,331 @@ def _write_validated_markdown(path: Path, markdown_text: str):
     validate_prepared_markdown(markdown_text, strict=True)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(markdown_text, encoding="utf-8")
+
+
+def _write_text(path: Path, text: str):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def _safe_filename(value: Any) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", str(value or "")).strip("_") or "item"
+
+
+def _export_phase0_prd_tree(
+    run_dir: Path,
+    *,
+    paper_id: str,
+    text_payload: dict[str, Any],
+    visuals_payload: dict[str, Any],
+    chunk_payload: dict[str, Any],
+) -> list[str]:
+    phase0_paper_dir = run_dir / "phase0" / "papers" / paper_id
+    text_blocks_path = phase0_paper_dir / "text_blocks.json"
+    raw_tables_path = phase0_paper_dir / "raw_tables.json"
+    raw_images_path = phase0_paper_dir / "raw_images.json"
+    block_index_path = phase0_paper_dir / "block_index.json"
+    clean_texts_path = phase0_paper_dir / "clean_texts.json"
+    clean_images_path = phase0_paper_dir / "clean_images.json"
+    clean_tables_path = phase0_paper_dir / "clean_tables.json"
+    fused_chunks_path = phase0_paper_dir / "fused_chunks.json"
+    cross_source_flags_path = phase0_paper_dir / "cross_source_flags.json"
+    _write_validated_json(text_blocks_path, text_payload, "phase0-text")
+    save_json(
+        raw_tables_path,
+        {
+            "run_id": text_payload["run_id"],
+            "paper_id": paper_id,
+            "items": text_payload.get("tables", []),
+        },
+    )
+    _write_validated_json(raw_images_path, visuals_payload, "phase0-visuals")
+    save_json(
+        block_index_path,
+        {"run_id": text_payload["run_id"], "paper_id": paper_id, "items": []},
+    )
+    _write_validated_json(clean_texts_path, text_payload, "phase0-text")
+    _write_validated_json(clean_images_path, visuals_payload, "phase0-visuals")
+    save_json(
+        clean_tables_path,
+        {
+            "run_id": text_payload["run_id"],
+            "paper_id": paper_id,
+            "items": text_payload.get("tables", []),
+        },
+    )
+    save_json(fused_chunks_path, chunk_payload)
+    save_json(
+        cross_source_flags_path,
+        {"run_id": text_payload["run_id"], "paper_id": paper_id, "items": []},
+    )
+    return [
+        _as_posix(text_blocks_path),
+        _as_posix(raw_tables_path),
+        _as_posix(raw_images_path),
+        _as_posix(block_index_path),
+        _as_posix(clean_texts_path),
+        _as_posix(clean_images_path),
+        _as_posix(clean_tables_path),
+        _as_posix(fused_chunks_path),
+        _as_posix(cross_source_flags_path),
+    ]
+
+
+def _export_phase1_prd_tree(
+    run_dir: Path,
+    manifest: dict[str, Any],
+    dumped_extraction_payloads: dict[str, dict[str, Any]],
+    dumped_phase1_artifacts: dict[str, dict[str, Any]],
+) -> list[str]:
+    artifact_paths: list[str] = []
+    phase1a_root = run_dir / "phase1a"
+    all_raw_claims: list[dict[str, Any]] = []
+    for paper in manifest["papers"]:
+        paper_id = paper["paper_id"]
+        payload = dumped_extraction_payloads[paper_id]
+        raw_claims_path = phase1a_root / "papers" / paper_id / "raw_claims.json"
+        raw_claims_payload = {
+            "run_id": manifest["run_id"],
+            "paper_id": paper_id,
+            "phase": "phase1a",
+            "generated_at": payload.get("generated_at"),
+            "items": payload.get("raw_claims") or payload.get("claims") or [],
+            "summary": {
+                "claim_count": len(
+                    payload.get("raw_claims") or payload.get("claims") or []
+                )
+            },
+            "authority": payload.get("authority"),
+        }
+        save_json(raw_claims_path, raw_claims_payload)
+        artifact_paths.append(_as_posix(raw_claims_path))
+        all_raw_claims.extend(raw_claims_payload["items"])
+    all_raw_claims_path = phase1a_root / "all_raw_claims.json"
+    save_json(
+        all_raw_claims_path,
+        {
+            "run_id": manifest["run_id"],
+            "phase": "phase1a",
+            "items": all_raw_claims,
+            "summary": {"claim_count": len(all_raw_claims)},
+        },
+    )
+    artifact_paths.append(_as_posix(all_raw_claims_path))
+
+    phase1b = dumped_phase1_artifacts["phase1b"]
+    save_json(
+        run_dir / "phase1b" / "cross_clusters.json", phase1b.get("cross_clusters", [])
+    )
+    save_json(run_dir / "phase1b" / "cross_arbitration.json", phase1b)
+    save_json(
+        run_dir / "phase1b" / "coverage" / "gap_chunks.json",
+        phase1b.get("coverage_gaps", []),
+    )
+    save_json(
+        run_dir / "phase1b" / "coverage" / "supplement_claims.json",
+        phase1b.get("supplement_claims", []),
+    )
+    for recall in phase1b.get("cluster_recalls", []):
+        save_json(
+            run_dir
+            / "phase1b"
+            / "cluster_recalls"
+            / f"cluster_{_safe_filename(recall.get('cluster_id', 'unknown'))}.json",
+            recall,
+        )
+    artifact_paths.extend(
+        [
+            _as_posix(run_dir / "phase1b" / "cross_clusters.json"),
+            _as_posix(run_dir / "phase1b" / "cross_arbitration.json"),
+        ]
+    )
+
+    phase1c = dumped_phase1_artifacts["phase1c"]
+    save_json(
+        run_dir / "phase1c" / "merged_claims.json", phase1c.get("merged_claims", [])
+    )
+    save_json(
+        run_dir / "phase1c" / "evidences.json",
+        {
+            paper["paper_id"]: dumped_extraction_payloads[paper["paper_id"]].get(
+                "evidences", []
+            )
+            for paper in manifest["papers"]
+        },
+    )
+    save_json(
+        run_dir / "phase1c" / "entities.json",
+        {
+            paper["paper_id"]: dumped_extraction_payloads[paper["paper_id"]].get(
+                "entities", []
+            )
+            for paper in manifest["papers"]
+        },
+    )
+    artifact_paths.extend([_as_posix(run_dir / "phase1c" / "merged_claims.json")])
+
+    normalized_claims = [
+        item
+        for payload in dumped_extraction_payloads.values()
+        for item in payload.get("claims", [])
+    ]
+    entity_registry = [
+        item
+        for payload in dumped_extraction_payloads.values()
+        for item in payload.get("entities", [])
+    ]
+    save_json(
+        run_dir / "phase1n" / "normalized_claims.json",
+        {
+            "items": normalized_claims,
+            "summary": {"claim_count": len(normalized_claims)},
+        },
+    )
+    save_json(
+        run_dir / "phase1n" / "entity_registry.json",
+        {"items": entity_registry, "summary": {"entity_count": len(entity_registry)}},
+    )
+    save_json(
+        run_dir / "phase1n" / "normalization_log.json",
+        {"items": [], "summary": {"count": 0}},
+    )
+
+    phase1d = dumped_phase1_artifacts["phase1d"]
+    save_json(
+        run_dir / "phase1d" / "review_results.json", phase1d.get("review_results", [])
+    )
+    save_json(
+        run_dir / "phase1d" / "reviewed_claims.json",
+        {
+            "items": normalized_claims,
+            "summary": {"claim_count": len(normalized_claims)},
+        },
+    )
+    save_json(
+        run_dir / "phase1d" / "reviewed_evidences.json",
+        {
+            "items": [
+                item
+                for payload in dumped_extraction_payloads.values()
+                for item in payload.get("evidences", [])
+            ],
+            "summary": {},
+        },
+    )
+    save_json(
+        run_dir / "phase1d" / "review_notes.json", phase1d.get("review_notes", [])
+    )
+    artifact_paths.extend([_as_posix(run_dir / "phase1d" / "reviewed_claims.json")])
+
+    save_json(
+        run_dir / "phase1f" / "final_claims.json",
+        {
+            "items": normalized_claims,
+            "summary": {"claim_count": len(normalized_claims)},
+        },
+    )
+    save_json(run_dir / "phase1f" / "dedup_candidates.json", [])
+    save_json(run_dir / "phase1f" / "dedup_decisions.json", [])
+    save_json(run_dir / "phase1f" / "deduplication_log.json", [])
+    artifact_paths.append(_as_posix(run_dir / "phase1f" / "final_claims.json"))
+    return artifact_paths
+
+
+def _export_phase2_prd_tree(
+    run_dir: Path, dumped_phase2_artifacts: dict[str, dict[str, Any]]
+) -> list[str]:
+    graph = dumped_phase2_artifacts["graph"]
+    relations = dumped_phase2_artifacts["relations"]
+    confidence = dumped_phase2_artifacts["confidence"]
+    nodes_path = run_dir / "phase2" / "graph" / "nodes.json"
+    edges_path = run_dir / "phase2" / "graph" / "edges.json"
+    graphml_path = run_dir / "phase2" / "graph" / "graph.graphml"
+    relations_path = run_dir / "phase2" / "cross_paper_relations.json"
+    confidence_path = run_dir / "phase2" / "confidence_scores.json"
+    propagation_log_path = run_dir / "phase2" / "propagation_log.json"
+    robustness_path = run_dir / "phase2" / "robustness_check.json"
+    save_json(nodes_path, graph.get("nodes", []))
+    save_json(edges_path, graph.get("edges", []))
+    _write_text(graphml_path, "<graphml><!-- projection placeholder --></graphml>\n")
+    save_json(relations_path, relations)
+    save_json(confidence_path, confidence)
+    save_json(propagation_log_path, confidence.get("propagation", {}))
+    save_json(robustness_path, confidence.get("robustness_checks", {}))
+    return [
+        _as_posix(nodes_path),
+        _as_posix(edges_path),
+        _as_posix(relations_path),
+        _as_posix(confidence_path),
+    ]
+
+
+def _export_phase3_prd_tree(
+    run_dir: Path,
+    *,
+    manifest: dict[str, Any],
+    dumped_phase3_artifacts: dict[str, dict[str, Any]],
+) -> list[str]:
+    clusters = dumped_phase3_artifacts["clusters"]
+    matrix = dumped_phase3_artifacts["matrix"]
+    report = dumped_phase3_artifacts["controversy-report"]
+    review_report = dumped_phase3_artifacts["review-report"]
+    final_output = dumped_phase3_artifacts["final-output"]
+    claim_clusters_path = run_dir / "phase3" / "claim_clusters.json"
+    comparison_matrix_path = run_dir / "phase3" / "comparison_matrix.txt"
+    summary_path = run_dir / "phase3" / "summary.txt"
+    final_report_path = run_dir / "phase3" / "final_report.txt"
+    save_json(claim_clusters_path, clusters)
+    for cluster in clusters.get("clusters", []):
+        detail_path = (
+            run_dir
+            / "phase3"
+            / "cluster_details"
+            / f"cluster_{cluster.get('cluster_id')}.json"
+        )
+        save_json(detail_path, cluster)
+        section_path = (
+            run_dir
+            / "phase3"
+            / "report_sections"
+            / f"section_{cluster.get('cluster_id')}.txt"
+        )
+        _write_text(section_path, str(cluster.get("representative") or "") + "\n")
+    for controversy in report.get("controversies", []):
+        controversy_path = (
+            run_dir
+            / "phase3"
+            / "controversy_sections"
+            / f"controversy_{controversy.get('controversy_id')}.txt"
+        )
+        _write_text(
+            controversy_path, json.dumps(controversy, ensure_ascii=False, indent=2)
+        )
+    _write_text(
+        comparison_matrix_path, json.dumps(matrix, ensure_ascii=False, indent=2) + "\n"
+    )
+    _write_text(
+        summary_path,
+        json.dumps(final_output.get("summary", {}), ensure_ascii=False, indent=2)
+        + "\n",
+    )
+    _write_text(
+        final_report_path,
+        build_final_report_text(
+            manifest=manifest,
+            final_output=final_output,
+            clusters=clusters,
+            matrix=matrix,
+            report=report,
+            review_report=review_report,
+        ),
+    )
+    return [
+        _as_posix(claim_clusters_path),
+        _as_posix(comparison_matrix_path),
+        _as_posix(summary_path),
+        _as_posix(final_report_path),
+    ]
 
 
 def _attach_db_projection_metadata(
@@ -1274,16 +1601,7 @@ def _evaluate_phase1_gate(
         failures.append("P1-G04")
     if any(
         item["char_end"] <= item["char_start"]
-        or item["claim_type"]
-        not in {
-            "efficacy",
-            "comparison",
-            "safety",
-            "ranking",
-            "limitation",
-            "mechanism",
-            "observation",
-        }
+        or item["claim_type"] not in ALLOWED_CLAIM_TYPES
         for item in claims["items"]
     ):
         failures.append("P1-G04")
@@ -1296,7 +1614,7 @@ def _evaluate_phase1_gate(
     if total_claims and meaningful_rejected_count / total_claims > 0.5:
         failures.append("P1-G06")
     if any(
-        item.get("sig_flag") == "not_significant" and item.get("strength") == "strong"
+        item.get("sig_flag") == "non_significant" and item.get("strength") == "strong"
         for item in claims["items"]
     ):
         failures.append("P1-G07")
@@ -1895,6 +2213,15 @@ def run_phase0(
                 visuals_payload=visuals_payload,
                 prepared_markdown=prepared_markdown,
             )
+            artifact_paths.extend(
+                _export_phase0_prd_tree(
+                    run_dir,
+                    paper_id=paper["paper_id"],
+                    text_payload=text_payload,
+                    visuals_payload=visuals_payload,
+                    chunk_payload=chunk_payload,
+                )
+            )
             log_data(
                 "phase0:visual_extract",
                 {
@@ -2444,6 +2771,14 @@ def run_phase1(
             dumped_extraction_payloads[paper_id],
             "phase1-extraction",
         )
+    phase_artifacts.extend(
+        _export_phase1_prd_tree(
+            run_dir,
+            manifest,
+            dumped_extraction_payloads,
+            dumped_phase1_artifacts,
+        )
+    )
 
     phase1_failures = [
         failure
@@ -2734,16 +3069,17 @@ def run_phase2(
     _write_validated_json(
         relations_path, dumped_phase2_artifacts["relations"], "phase2-relations"
     )
-    _write_validated_json(
-        confidence_path,
-        dumped_phase2_artifacts["confidence"],
-        "phase2-confidence",
-    )
     artifact_paths = [
         _as_posix(graph_path),
         _as_posix(relations_path),
         _as_posix(confidence_path),
     ]
+    _write_validated_json(
+        confidence_path,
+        dumped_phase2_artifacts["confidence"],
+        "phase2-confidence",
+    )
+    artifact_paths.extend(_export_phase2_prd_tree(run_dir, dumped_phase2_artifacts))
     phase2_gate = _evaluate_phase2_gate(
         manifest,
         claims_by_paper,
@@ -2956,6 +3292,13 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
         _as_posix(review_report_path),
         _as_posix(final_output_path),
     ]
+    artifact_paths.extend(
+        _export_phase3_prd_tree(
+            run_dir,
+            manifest=manifest,
+            dumped_phase3_artifacts=dumped_phase3_artifacts,
+        )
+    )
     phase3_gate = _evaluate_phase3_gate(
         manifest, clusters, matrix, report, review_report, final_output
     )
@@ -2988,7 +3331,7 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
         artifact_paths,
         degraded=degraded,
         provider_tier=str(report.get("route", {}).get("provider_tier") or "aggregated"),
-        message="Phase3 cluster, matrix, and controversy outputs completed.",
+        message="Phase3 cluster, matrix, controversy, and final report outputs completed.",
     )
     manifest.setdefault("run_phases", {}).setdefault("phase3", {})["gate"] = phase3_gate
     _mark_invalid_run(

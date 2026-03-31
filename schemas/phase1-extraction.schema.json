@@ -21,7 +21,18 @@
     "generated_at": {"type": "string"},
     "prepared_input_path": {"type": "string"},
     "route": {"type": "object"},
-    "claims": {"type": "array", "items": {"type": "object"}},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_type": {"type": "string", "enum": ["efficacy", "safety", "mechanism", "comparison", "prognostic", "epidemiological", "limitation", "gap", "methodological"]},
+          "direction": {"type": "string", "enum": ["positive", "negative", "neutral", "mixed"]},
+          "strength": {"type": "string", "enum": ["strong", "moderate", "weak", "mixed", "preliminary"]},
+          "sig_flag": {"type": "string", "enum": ["significant", "non_significant", "not_reported", "not_applicable", "mixed"]}
+        }
+      }
+    },
     "evidences": {"type": "array", "items": {"type": "object"}},
     "entities": {"type": "array", "items": {"type": "object"}},
     "summary": {"type": "object"}

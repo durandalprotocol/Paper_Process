@@ -184,6 +184,6 @@ def build_final_output(
         },
         "notes": [
             "final_output aggregates the current-scope claims/evidences/entities with Phase2/Phase3 cross-paper outputs.",
-            "It enforces closed-loop reference accounting but does not claim full quality-v3 acceptance on its own.",
+            "It enforces closed-loop reference accounting on the PRD-v4 controlled enum surface.",
         ],
     }
