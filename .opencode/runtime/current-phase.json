@@ -1,18 +1,14 @@
 {
-  "workflow": "execute-audit",
-  "phase": "executing",
-  "task_topic": "quality",
-  "prd_paths": [
-    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\20260328-quality-v3.md",
-    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\20260328-quality.md",
-    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\architecturePRD-v2.md"
-  ],
+  "workflow": "idle",
+  "phase": "idle",
+  "task_topic": null,
+  "prd_paths": [],
   "execute_report_path": null,
   "audit_report_path": null,
+  "diagnosis_report_path": null,
   "latest_blocking_issues": [],
   "last_commit_hash": null,
   "allowed_next_agents": [
-    "python",
-    "python-execute"
+    "python"
   ]
 }

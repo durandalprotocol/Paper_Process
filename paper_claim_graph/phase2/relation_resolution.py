@@ -131,11 +131,22 @@ THEME_BUCKETS = {
 }
 OUTCOME_ANCHOR_PATTERNS = {
     "adherence": re.compile(r"\badherence\b", re.IGNORECASE),
+    "medication_beliefs": re.compile(
+        r"medication (?:concerns?|beliefs?|necessity)", re.IGNORECASE
+    ),
     "stroke": re.compile(r"\bstroke\b|\btia\b", re.IGNORECASE),
     "bleeding": re.compile(
         r"\bbleeding\b|\bhaemorrhage\b|\bhemorrhage\b", re.IGNORECASE
     ),
     "infection": re.compile(r"\binfection\b|\bfungal\b", re.IGNORECASE),
+    "functional_capacity": re.compile(
+        r"\b6mwt\b|6-minute walk|walk distance", re.IGNORECASE
+    ),
+    "quality_of_life": re.compile(r"\bkccq\b|quality of life", re.IGNORECASE),
+    "cardiac_structure": re.compile(
+        r"\blvmi\b|\blv-gls\b|left ventricular mass|global longitudinal strain",
+        re.IGNORECASE,
+    ),
     "insulin_resistance": re.compile(r"insulin resistance", re.IGNORECASE),
     "glycemic_control": re.compile(
         r"\bhba1c\b|\bglycemic\b|\bglucose\b", re.IGNORECASE
@@ -617,9 +628,13 @@ def _build_candidate_pairs(
             viable, detail = explain_relation_viability(left, right)
             if not viable:
                 continue
-            shared_anchor = bool(detail["shared_drugs"] or detail["shared_anchors"])
+            relaxed_candidate = bool(detail["shared_anchors"]) or (
+                bool(detail["shared_drugs"])
+                and float(detail["token_overlap"]) >= 0.18
+                and float(detail["sequence_score"]) >= 0.25
+            )
             if similarity < MIN_CANDIDATE_SIMILARITY and not (
-                shared_anchor and similarity >= 0.18
+                relaxed_candidate and similarity >= 0.18
             ):
                 continue
             ranked_by_claim[left["claim_id"]].append((similarity, left, right))

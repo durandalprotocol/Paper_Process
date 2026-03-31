@@ -45,23 +45,11 @@ THEME_TO_CLUSTER = {
 
 def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
     claim = record["claim"]
-    if confidence_value < 0.45:
+    if not str(claim.get("claim_text") or "").strip():
         return False
-    if str(claim.get("section_type") or "OTHER").upper() not in {
-        "ABSTRACT",
-        "RESULTS",
-        "DISCUSSION",
-        "CONCLUSION",
-    }:
+    if claim.get("claim_type") not in set(TYPE_PRIORITY) | {"observation"}:
         return False
-    if claim.get("claim_type") not in TYPE_PRIORITY:
-        return False
-    if not record["normalized_drugs"] and record["theme_bucket"] not in {
-        "weight_loss_vs_placebo",
-        "weight_loss_effect",
-        "glycemic_control",
-        "safety_signal",
-    }:
+    if confidence_value < 0.0:
         return False
     return True
 

@@ -7,6 +7,7 @@ import re
 import urllib.parse
 from base64 import b64encode
 from pathlib import Path
+from time import sleep
 from typing import Any
 
 import httpx
@@ -311,9 +312,11 @@ def _usage_summary(response_payload: Any) -> dict[str, Any]:
 
 
 def _thinking_disabled_payload(
-    group_payload: dict[str, Any], *, json_mode: bool
+    group_payload: dict[str, Any], *, json_mode: bool, request_mode: str
 ) -> dict[str, Any]:
     if not json_mode:
+        return {}
+    if request_mode != "responses":
         return {}
     group_name = str(group_payload.get("name") or "").upper()
     if group_name != "L1":
@@ -532,17 +535,9 @@ def call_chat_json(
         else max_tokens
     )
     sdk = describe_provider_sdk(group_payload)
-    extra_payload = _thinking_disabled_payload(group_payload, json_mode=json_mode)
-
-    client = OpenAI(
-        api_key=str(runtime.get("api_key") or ""),
-        base_url=_sdk_base_url(str(runtime.get("base_url") or "")),
-        timeout=effective_timeout,
-        max_retries=0,
-        http_client=httpx.Client(
-            http2=False,
-            timeout=httpx.Timeout(float(effective_timeout)),
-        ),
+    request_mode = str(sdk.get("request_mode") or "chat.completions")
+    extra_payload = _thinking_disabled_payload(
+        group_payload, json_mode=json_mode, request_mode=request_mode
     )
     payload = {
         "model": model_name,
@@ -553,41 +548,62 @@ def call_chat_json(
         "temperature": temperature,
         "max_tokens": effective_max_tokens,
     }
-    try:
-        if sdk.get("request_mode") == "responses":
-            return _call_responses_json(
-                api_key=str(runtime.get("api_key") or ""),
-                base_url=str(runtime.get("base_url") or ""),
-                model_name=model_name,
-                system_prompt=system_prompt,
-                user_content=user_content,
-                expected_json_keys=expected_json_keys,
-                json_mode=json_mode,
-                temperature=temperature,
-                max_tokens=effective_max_tokens,
-                timeout=effective_timeout,
-                extra_payload=extra_payload,
-            )
+    last_exc: Exception | None = None
+    for attempt_index in range(3):
+        try:
+            if request_mode == "responses":
+                return _call_responses_json(
+                    api_key=str(runtime.get("api_key") or ""),
+                    base_url=str(runtime.get("base_url") or ""),
+                    model_name=model_name,
+                    system_prompt=system_prompt,
+                    user_content=user_content,
+                    expected_json_keys=expected_json_keys,
+                    json_mode=json_mode,
+                    temperature=temperature,
+                    max_tokens=effective_max_tokens,
+                    timeout=effective_timeout,
+                    extra_payload=extra_payload,
+                )
 
-        if json_mode:
-            payload["response_format"] = {"type": "json_object"}
-        if extra_payload:
-            payload["extra_body"] = extra_payload
-        response_payload = client.chat.completions.create(**payload)
-        text = _extract_message_text(response_payload)
-        parsed = extract_json_payload(text, expected_json_keys)
-        return parsed, {
-            "response_id": str(getattr(response_payload, "id", "") or ""),
-            "usage": _usage_summary(response_payload),
-            "request_mode": "chat.completions",
-            "request_path": "/chat/completions",
-            "thinking_disabled": bool(extra_payload),
-        }
-    except Exception as exc:  # pragma: no cover - network dependent
-        raise ProviderCallError(
-            sanitize_provider_detail(str(exc))
-            or "OpenAI-compatible provider call failed."
-        ) from exc
+            client = OpenAI(
+                api_key=str(runtime.get("api_key") or ""),
+                base_url=_sdk_base_url(str(runtime.get("base_url") or "")),
+                timeout=effective_timeout,
+                max_retries=0,
+                http_client=httpx.Client(
+                    http2=False,
+                    timeout=httpx.Timeout(float(effective_timeout)),
+                ),
+            )
+            attempt_payload = dict(payload)
+            if json_mode and attempt_index == 0:
+                attempt_payload["response_format"] = {"type": "json_object"}
+            if extra_payload:
+                attempt_payload["extra_body"] = extra_payload
+            response_payload = client.chat.completions.create(**attempt_payload)
+            text = _extract_message_text(response_payload)
+            parsed = extract_json_payload(text, expected_json_keys)
+            return parsed, {
+                "response_id": str(getattr(response_payload, "id", "") or ""),
+                "usage": _usage_summary(response_payload),
+                "request_mode": "chat.completions",
+                "request_path": "/chat/completions",
+                "thinking_disabled": bool(extra_payload),
+                "json_contract_mode": (
+                    "response_format"
+                    if json_mode and attempt_index == 0
+                    else "prompt_only"
+                ),
+            }
+        except Exception as exc:  # pragma: no cover - network dependent
+            last_exc = exc
+            if attempt_index < 2:
+                sleep(0.75 * (attempt_index + 1))
+    raise ProviderCallError(
+        sanitize_provider_detail(str(last_exc))
+        or "OpenAI-compatible provider call failed."
+    ) from last_exc
 
 
 def build_image_parts(prompt: str, image_path: str | Path) -> list[dict[str, Any]]:

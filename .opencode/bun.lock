@@ -5,14 +5,14 @@
     "": {
       "name": "template-project-opencode-plugins",
       "dependencies": {
-        "@opencode-ai/plugin": "1.3.6",
+        "@opencode-ai/plugin": "1.3.9",
       },
     },
   },
   "packages": {
-    "@opencode-ai/plugin": ["@opencode-ai/plugin@1.3.6", "https://registry.npmmirror.com/@opencode-ai/plugin/-/plugin-1.3.6.tgz", { "dependencies": { "@opencode-ai/sdk": "1.3.6", "zod": "4.1.8" }, "peerDependencies": { "@opentui/core": ">=0.1.92", "@opentui/solid": ">=0.1.92" }, "optionalPeers": ["@opentui/core", "@opentui/solid"] }, "sha512-u198ug1P/CO1BsxoNy1m94tzttuFF6E9GqTv83nFOVsAk5XL67TwM7oqiKZ+soXtecxDBiPSvq7EppwAaEXflw=="],
+    "@opencode-ai/plugin": ["@opencode-ai/plugin@1.3.9", "https://registry.npmmirror.com/@opencode-ai/plugin/-/plugin-1.3.9.tgz", { "dependencies": { "@opencode-ai/sdk": "1.3.9", "zod": "4.1.8" }, "peerDependencies": { "@opentui/core": ">=0.1.92", "@opentui/solid": ">=0.1.92" }, "optionalPeers": ["@opentui/core", "@opentui/solid"] }, "sha512-tG4+APXwpgjx8wf4uiWtj+ju4LDiKwV65JTsy0VxpDy7L16aaxB8gXGXxIXvTE+1oFBe8PK81R/ECGegj9l4sA=="],
 
-    "@opencode-ai/sdk": ["@opencode-ai/sdk@1.3.6", "https://registry.npmmirror.com/@opencode-ai/sdk/-/sdk-1.3.6.tgz", {}, "sha512-9hSMEGSSL3iPXs3g3J+mHE1PKZL7fEnur/Mog1K48w+Dfkqi0E0FzGtW0dJDTcrmlkCgtUMGSw9COURlM5X78g=="],
+    "@opencode-ai/sdk": ["@opencode-ai/sdk@1.3.9", "https://registry.npmmirror.com/@opencode-ai/sdk/-/sdk-1.3.9.tgz", {}, "sha512-SjvGhdtuqYOHbLyUA5KWI7hFXi2dLWhGxnAaNBK4LgWUU3KVEjdGAxDwQAuxDnq/Iv52ppEHfJsZhg+qFLk6ug=="],
 
     "zod": ["zod@4.1.8", "https://registry.npmmirror.com/zod/-/zod-4.1.8.tgz", {}, "sha512-5R1P+WwQqmmMIEACyzSvo4JXHY5WiAFHRMg+zBZKgKS+Q1viRa0C1hmUKtHltoIFKtIdki3pRxkmpP74jnNYHQ=="],
   }

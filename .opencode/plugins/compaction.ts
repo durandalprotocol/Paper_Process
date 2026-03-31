@@ -10,6 +10,7 @@ type RuntimeState = {
   prd_paths?: string[];
   execute_report_path?: string | null;
   audit_report_path?: string | null;
+  diagnosis_report_path?: string | null;
   latest_blocking_issues?: string[];
   last_commit_hash?: string | null;
   allowed_next_agents?: string[];
@@ -38,12 +39,13 @@ export default async function compactionPlugin() {
         prd_paths: runtime.prd_paths ?? [],
         execute_report_path: runtime.execute_report_path ?? null,
         audit_report_path: runtime.audit_report_path ?? null,
+        diagnosis_report_path: runtime.diagnosis_report_path ?? null,
         latest_blocking_issues: runtime.latest_blocking_issues ?? [],
         last_commit_hash: runtime.last_commit_hash ?? null,
         allowed_next_agents: runtime.allowed_next_agents ?? [],
         resume_rule: [
           "Read .opencode/runtime/current-phase.json first",
-          "Read the latest execute-report and audit-report before taking the next action",
+          "Read the latest execute-report, audit-report, and diagnosis-report before taking the next action",
           "Do not reconstruct the old multi-phase workflow",
         ],
       };

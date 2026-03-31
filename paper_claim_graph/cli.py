@@ -53,6 +53,7 @@ from paper_claim_graph.phase3.matrix import build_matrix
 from paper_claim_graph.phase3.report import build_report
 from paper_claim_graph.phase3.review_report import build_review_report
 from paper_claim_graph.providers.llm_router import resolve_llm_route
+from paper_claim_graph.providers.llm_router import build_llm_tier_route
 from paper_claim_graph.providers.ocr_router import resolve_ocr_route
 from paper_claim_graph.run_manifest import (
     create_manifest,
@@ -1927,7 +1928,25 @@ def run_phase1(
     phase1_timeout_sec: int | None = None,
 ) -> str:
     config = load_config()
-    route = resolve_llm_route(config)
+    l1_group = config["groups"].get("L1", {})
+    route = (
+        build_llm_tier_route("L1", l1_group)
+        if l1_group.get("live_ready")
+        else {
+            "provider_tier": "L1",
+            "provider": l1_group.get("provider") or "none-configured",
+            "model": l1_group.get("model") or "",
+            "configured": bool(l1_group.get("configured")),
+            "degraded": True,
+            "mode": "heuristic-fallback",
+            "sdk_family": "none",
+            "sdk_reason": "Phase1 is L1-only and no live L1 route is configured.",
+            "request_mode": "none",
+            "request_path": "",
+            "config_source": l1_group.get("config_source", "none"),
+            "reason": "Phase1 is L1-only and no live L1 route is configured.",
+        }
+    )
     manifest = load_manifest(run_id)
     update_execution_controls(
         manifest,

@@ -526,6 +526,40 @@ def _rescue_retry_budget(base_retry_budget: int) -> int:
     return max(base_retry_budget + 1, 4)
 
 
+def _paper_route_degraded_reasons(
+    *,
+    route_result: dict[str, Any],
+    ordered_items: list[dict[str, Any]],
+    live_success: bool,
+) -> list[str]:
+    reasons: list[str] = []
+    if route_result.get("skipped_chunk_ids"):
+        reasons.append("skipped_chunks")
+    if not live_success:
+        reasons.append("no_live_success")
+    telemetry = (
+        route_result.get("telemetry", {}) if isinstance(route_result, dict) else {}
+    )
+    if int(telemetry.get("provider_error_count", 0) or 0) > 0:
+        reasons.append("provider_errors_present")
+    if int(telemetry.get("timeout_error_count", 0) or 0) > 0:
+        reasons.append("timeout_errors_present")
+    if int(telemetry.get("rate_limit_error_count", 0) or 0) > 0:
+        reasons.append("rate_limit_errors_present")
+    degraded_claim_count = sum(1 for item in ordered_items if item.get("degraded"))
+    degraded_claim_ratio = degraded_claim_count / max(1, len(ordered_items))
+    api_attempt_count = int(route_result.get("api_attempt_count", 0) or 0)
+    api_success_count = int(route_result.get("api_success_count", 0) or 0)
+    api_success_ratio = (
+        api_success_count / api_attempt_count if api_attempt_count > 0 else 1.0
+    )
+    if degraded_claim_ratio > 0.1:
+        reasons.append("degraded_claim_ratio_above_10pct")
+    if api_attempt_count > 0 and api_success_ratio < 0.995:
+        reasons.append("api_success_ratio_below_99_5pct")
+    return reasons
+
+
 def _collect_priority_chunks(
     chunks: dict[str, Any], sections: dict[str, Any]
 ) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -2795,22 +2829,45 @@ def extract_claims(
                 int(chunk_result.get("provider_error_count", 0))
                 for _, chunk_result in chunk_results
             ),
+            "degraded_claim_count": 0,
+            "degraded_claim_ratio": 0.0,
+            "api_success_ratio": 1.0,
             "api_latency_ms_values": api_latency_ms_values,
             "queue_wait_ms_values": queue_wait_ms_values,
         }
     )
-    route_result["mode"] = "live-llm" if live_success else "heuristic-fallback"
-    route_result["degraded"] = (
-        bool(route_result["skipped_chunk_ids"]) or not live_success
+    degraded_claim_count = sum(1 for item in ordered_items if item.get("degraded"))
+    degraded_claim_ratio = degraded_claim_count / max(1, len(ordered_items))
+    api_attempt_count = int(route_result.get("api_attempt_count", 0) or 0)
+    api_success_count = int(route_result.get("api_success_count", 0) or 0)
+    api_success_ratio = (
+        api_success_count / api_attempt_count if api_attempt_count else 1.0
     )
+    route_result["telemetry"].update(
+        {
+            "degraded_claim_count": degraded_claim_count,
+            "degraded_claim_ratio": _round_metric(degraded_claim_ratio),
+            "api_success_ratio": _round_metric(api_success_ratio),
+        }
+    )
+    route_result["mode"] = "live-llm" if live_success else "heuristic-fallback"
+    degraded_reasons = _paper_route_degraded_reasons(
+        route_result=route_result,
+        ordered_items=ordered_items,
+        live_success=live_success,
+    )
+    route_result["degraded"] = bool(degraded_reasons)
     if live_success:
         route_result["reason"] = (
-            "Per-chunk claim extraction completed with live coverage and heuristic repair where needed."
+            "Per-chunk claim extraction completed, but paper-level stability reflects aggregate live-call and degraded-claim quality."
+            if degraded_reasons
+            else "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals."
         )
     else:
         route_result["reason"] = (
             "No live LLM route succeeded; degraded heuristic claim extraction applied."
         )
+    route_result["quality_flags"].extend(degraded_reasons)
     if len(ordered_items) < 8:
         route_result["quality_flags"].append("insufficient_claims")
     if (

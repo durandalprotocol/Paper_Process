@@ -4,7 +4,7 @@
 
 本项目只保留一个最小闭环：
 
-`用户需求 + PRD + 代码库 -> execute -> audit -> (有阻断则回 execute) -> done`
+`用户需求 + PRD + 代码库 -> execute -> audit -> (有阻断则进入 diagnosis) -> execute -> ... -> done`
 
 目标不是“更灵活”，而是：
 1. 让 execute 尽快开始真实改动
@@ -16,7 +16,7 @@
 
 ### state 是运行态控制面
 - 文件：`.opencode/runtime/current-phase.json`
-- 只保存：`workflow`、`phase`、`task_topic`、`prd_paths`、`execute_report_path`、`audit_report_path`、`latest_blocking_issues`、`last_commit_hash`、`allowed_next_agents`
+- 只保存：`workflow`、`phase`、`task_topic`、`prd_paths`、`execute_report_path`、`audit_report_path`、`diagnosis_report_path`、`latest_blocking_issues`、`last_commit_hash`、`allowed_next_agents`
 - 不保存业务正文
 
 ### docs/runs 是最小产物面
@@ -24,8 +24,10 @@
 - 只沉淀：
   - `execute-report-vN.md`
   - `audit-report-vN.md`
+  - `diagnosis-report-vN.md`
 - execute 不再写 card / replay / git-management / alignment / optimality / agent-review
 - audit 不再写治理综述，只写审计结论与问题清单
+- diagnosis 不写执行或放行结论，只写依赖分析与修复计划
 
 ### human_input_doc 是目标输入面
 - 路径：`human_input_doc/`
@@ -38,18 +40,19 @@
 - 接收用户意图
 - 读取并维护 `.opencode/runtime/current-phase.json`
 - 创建或定位当前 `docs/runs/...` 目录
-- 原生委派 `python-execute` 与 `python-audit`
-- 读取最新执行/审计产物并决定继续还是 done
+- 原生委派 `python-execute`、`python-audit`、`python-diagnosis`
+- 读取最新执行/审计/诊断产物并决定继续、进入 diagnosis，还是 done
 
 禁止：
 - 不代写 execute 正式报告
 - 不代写 audit 正式报告
+- 不代写 diagnosis 正式报告
 - 不引入旧 scan/draft/replay/test 兼容流程
 
 ## python-execute
 
 职责：
-- 读取用户需求、PRD、代码库、最近 audit 问题清单
+- 读取用户需求、PRD、代码库、最近 audit 问题清单、最近 diagnosis 修复计划
 - 自行判断本轮需要修哪些问题、一次性改多少
 - 直接修改代码、运行真实命令、完成最小相关回归、按自然边界 commit
 - 写 `execute-report-vN.md`
@@ -61,6 +64,7 @@
 - 不允许只 add 不 commit
 - 不允许把过程文档维护当成主要工作
 - 必须主动判断“还有什么没改到”而不是只机械修一条
+- 不允许明知存在共同根因时仍持续只修下游症状
 
 ## python-audit
 
@@ -80,6 +84,27 @@
 - 一旦存在阻断问题，必须点名列出，交回 execute
 - audit 只审不改，所有修复都回到 execute
 - 审查轮次不做人为限制，靠问题自然收敛
+- blocking issues 必须尽量写清 `symptom / evidence / suspected_layer / direct_impact / suspected_upstream_dependency`
+
+## python-diagnosis
+
+职责：
+- 读取用户需求、PRD、代码库、最新 audit-report、最新 execute-report
+- 只做只读诊断，不改代码，不跑业务流程
+- 建立故障依赖图、数据管道、调用链表、修复顺序
+- 写 `diagnosis-report-vN.md`
+
+强制要求：
+- 输出必须显式包含：
+  - `dependency_graph`
+  - `data_pipeline`
+  - `call_chain_table`
+  - `fix_order`
+  - `execute_plan`
+- 必须区分“根因”和“症状”
+- 必须区分“有依赖关系的修复”和“可并行修复”
+- 每个 `fix_order` step 都必须带明确 verification 条件
+- diagnosis 不做 pass / blocked 结论，不代替 audit
 
 ## 状态机
 
@@ -87,6 +112,7 @@
 idle
   -> executing
   -> auditing
+  -> diagnosing
   -> executing
   -> ...
   -> done
@@ -95,7 +121,9 @@ idle
 规则：
 - `executing` 后必须产出最新 `execute-report-vN.md`
 - `auditing` 后必须产出最新 `audit-report-vN.md`
-- 若 `audit-report` 结论为 `blocked`，只能回到 `executing`
+- `diagnosing` 后必须产出最新 `diagnosis-report-vN.md`
+- 若 `audit-report` 结论为 `blocked`，只能进入 `diagnosing`
+- 若 `diagnosis-report` 不完整，不得回到 `executing`
 - 若 `audit-report` 结论为 `pass` 且无阻断问题，才能进入 `done`
 - 不保留任何 scan / draft / replay / test / mcp_review 兼容迁移
 
@@ -115,8 +143,8 @@ idle
 
 恢复时必须：
 1. 先读 `.opencode/runtime/current-phase.json`
-2. 再读最近一轮 `execute-report` 与 `audit-report`
-3. 最后决定继续 execute、进入 audit，还是 done
+2. 再读最近一轮 `execute-report`、`audit-report` 与 `diagnosis-report`
+3. 最后决定继续 execute、进入 audit、进入 diagnosis，还是 done
 
 ## done 判定
 
@@ -128,4 +156,5 @@ idle
 默认行为必须是：
 - execute 持续推进
 - audit 持续怀疑与复核
+- diagnosis 在 blocked 后显式梳理依赖关系、数据管道、调用链与修复顺序
 - 主 agent 持续循环，直到 audit 不再阻断
