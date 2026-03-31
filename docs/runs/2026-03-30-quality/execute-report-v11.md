@@ -100,7 +100,7 @@
 ## 6. 本轮 commit hash 与回退点说明
 - 本轮代码提交：`6090507`（DB authority cutover + JSONB readback fix + chunk:0023 fallback fix）
 - 本轮回退点：`6a10018`（进入本轮 execute 时的 HEAD）
-- 当前报告与 v10 hash 回填尚未提交；提交后应以新的报告提交 hash 为最终审计锚点。
+- 本轮报告与 v10 hash 回填在代码提交之后单独落盘提交，确保代码回退边界与报告记账边界可分离复核。
 
 ## 7. 本轮修了哪些根因、预期会消除哪些下游症状
 - root_cause_1（diagnosis v7 step_1）
