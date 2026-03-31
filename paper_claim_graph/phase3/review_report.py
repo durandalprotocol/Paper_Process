@@ -3,6 +3,15 @@ from __future__ import annotations
 from typing import Any
 
 
+def _coerce_float_metric(value: Any, default: float) -> float:
+    if value is None:
+        return float(default)
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return float(default)
+
+
 def build_review_report(
     run_id: str,
     generated_at: str,
@@ -62,11 +71,11 @@ def build_review_report(
                 "provider_error_count": int(
                     telemetry.get("provider_error_count", 0) or 0
                 ),
-                "api_success_ratio": float(
-                    telemetry.get("api_success_ratio", 1.0) or 1.0
+                "api_success_ratio": _coerce_float_metric(
+                    telemetry.get("api_success_ratio"), 1.0
                 ),
-                "degraded_claim_ratio": float(
-                    telemetry.get("degraded_claim_ratio", 0.0) or 0.0
+                "degraded_claim_ratio": _coerce_float_metric(
+                    telemetry.get("degraded_claim_ratio"), 0.0
                 ),
                 "review_notes": review_notes,
                 "quality_flags": [
