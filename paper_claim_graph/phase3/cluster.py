@@ -814,6 +814,7 @@ def build_clusters(
     authoritative_surface = _build_authoritative_surface_summary(
         claim_records, paper_ids
     )
+    no_relation_surface = relation_count == 0 and multi_paper_clusters == 0
     independent_only = bool(
         relation_count > 0
         and linked_relation_count == 0
@@ -822,13 +823,17 @@ def build_clusters(
     cross_paper_contract = {
         "status": (
             "no_comparable_cross_paper_synthesis_in_authoritative_corpus"
-            if independent_only and multi_paper_clusters == 0
+            if no_relation_surface or (independent_only and multi_paper_clusters == 0)
             else "linked_cross_paper_synthesis_present"
         ),
         "rationale": (
-            "The authoritative relation payload is honest-sparse: the current authoritative corpus produced only independent pairs and no relation-qualified multi-paper cluster, so Phase3 must surface absence rationale rather than imply a missing synthesis."
-            if independent_only and multi_paper_clusters == 0
-            else "The current authoritative corpus produced at least one linked multi-paper synthesis cluster."
+            "The authoritative relation payload contains no reviewable cross-paper pairs after authoritative inclusion and candidate seeding, so Phase3 must surface this as source-level no-comparable truth rather than imply a missing synthesis."
+            if no_relation_surface
+            else (
+                "The authoritative relation payload is honest-sparse: the current authoritative corpus produced only independent pairs and no relation-qualified multi-paper cluster, so Phase3 must surface absence rationale rather than imply a missing synthesis."
+                if independent_only and multi_paper_clusters == 0
+                else "The current authoritative corpus produced at least one linked multi-paper synthesis cluster."
+            )
         ),
         "linked_relation_count": linked_relation_count,
         "independent_relation_count": independent_relation_count,

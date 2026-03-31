@@ -1794,12 +1794,16 @@ def _evaluate_phase2_gate(
             relations.get("summary", {}).get("candidate_pair_count", 0)
         )
         relation_count = int(relations.get("summary", {}).get("relation_count", 0))
-        if candidate_pair_count <= 0:
-            failures.append("P2-G05")
-        if not relations.get("items"):
-            failures.append("P2-G05")
-        elif relation_count <= 0:
-            failures.append("P2-G05")
+        empty_relation_truth = _assess_empty_relation_truth(relations)
+        if (
+            candidate_pair_count <= 0
+            or not relations.get("items")
+            or relation_count <= 0
+        ):
+            if empty_relation_truth["honest_sparse"]:
+                warnings.append("P2-G05-honest-sparse-no-candidates")
+            else:
+                failures.append("P2-G05")
         elif any(
             item.get("edge_type") == "SIMILAR"
             and item.get("relation")
@@ -2041,6 +2045,59 @@ def _evaluate_phase3_gate(
             if paper_count > 1
             else [],
         },
+    }
+
+
+def _assess_empty_relation_truth(relations: dict[str, Any]) -> dict[str, Any]:
+    allowed_blocked_reasons = {
+        "relation_authority_excluded",
+        "no_reviewable_domain_overlap",
+        "shared_drug_without_comparable_outcome",
+        "below_similarity_threshold",
+    }
+    candidate_coverage = relations.get("candidate_coverage") or {}
+    paper_pairs = candidate_coverage.get("paper_pairs")
+    suspicious_reasons: list[str] = []
+    if not isinstance(candidate_coverage, dict) or not candidate_coverage:
+        suspicious_reasons.append("missing_candidate_coverage")
+    if not isinstance(paper_pairs, list) or not paper_pairs:
+        suspicious_reasons.append("missing_candidate_coverage_paper_pairs")
+        paper_pairs = []
+    blocked_reason_count = 0
+    blocked_example_count = 0
+    for paper_pair in paper_pairs:
+        blocked_reasons = paper_pair.get("blocked_reasons") or {}
+        blocked_examples = paper_pair.get("blocked_examples") or {}
+        if int(paper_pair.get("selected_candidate_count", 0) or 0) != 0:
+            suspicious_reasons.append(
+                "selected_candidates_present_despite_zero_relations"
+            )
+        if int(paper_pair.get("reviewable_candidate_count", 0) or 0) != 0:
+            suspicious_reasons.append(
+                "reviewable_candidates_present_despite_zero_relations"
+            )
+        if not blocked_reasons:
+            suspicious_reasons.append("missing_blocked_reasons")
+            continue
+        for reason, count in blocked_reasons.items():
+            if str(reason) not in allowed_blocked_reasons:
+                suspicious_reasons.append("illegal_blocked_reason")
+                continue
+            blocked_reason_count += int(count or 0)
+            examples = blocked_examples.get(reason) or []
+            if examples:
+                blocked_example_count += len(examples)
+    if blocked_reason_count <= 0:
+        suspicious_reasons.append("missing_blocked_reason_counts")
+    if blocked_example_count <= 0:
+        suspicious_reasons.append("missing_blocked_examples")
+    suspicious_reasons = sorted(set(suspicious_reasons))
+    return {
+        "honest_sparse": not suspicious_reasons,
+        "suspicious_reasons": suspicious_reasons,
+        "paper_pair_count": len(paper_pairs),
+        "blocked_reason_count": blocked_reason_count,
+        "blocked_example_count": blocked_example_count,
     }
 
 
