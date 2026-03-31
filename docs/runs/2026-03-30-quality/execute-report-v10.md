@@ -78,7 +78,7 @@
 - refreshed 后 `independent-only` 仍成立；这次已不再建立在 degraded Phase1 surface 上。
 
 ## 6. 本轮 commit hash 与回退点说明
-- 本轮代码与报告提交：`<pending_commit_hash>`
+- 本轮代码与报告提交：`9557f5f`
 - 本轮回退点：`f94f340`（进入本轮前 `HEAD`）
 - 本轮提交边界只包含：
   - `paper_claim_graph/phase1/extract_claims.py`
