@@ -518,6 +518,7 @@ def call_chat_json(
     temperature: float = 0.1,
     max_tokens: int = 900,
     timeout: int = 90,
+    retry_attempts: int = 3,
 ) -> tuple[Any, dict[str, Any]]:
     runtime = group_payload.get("runtime", {})
     if not group_payload.get("live_ready"):
@@ -549,7 +550,8 @@ def call_chat_json(
         "max_tokens": effective_max_tokens,
     }
     last_exc: Exception | None = None
-    for attempt_index in range(3):
+    attempt_count = max(1, int(retry_attempts))
+    for attempt_index in range(attempt_count):
         try:
             if request_mode == "responses":
                 return _call_responses_json(
@@ -598,7 +600,7 @@ def call_chat_json(
             }
         except Exception as exc:  # pragma: no cover - network dependent
             last_exc = exc
-            if attempt_index < 2:
+            if attempt_index + 1 < attempt_count:
                 sleep(0.75 * (attempt_index + 1))
     raise ProviderCallError(
         sanitize_provider_detail(str(last_exc))

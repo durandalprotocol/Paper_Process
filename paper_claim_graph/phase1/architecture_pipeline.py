@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import math
+import os
 import re
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import blake2b
 from typing import Any
 
@@ -23,6 +25,11 @@ from paper_claim_graph.providers.openai_compatible import (
     call_chat_json as call_openai_chat_json,
     sanitize_provider_detail,
     _sdk_base_url,
+)
+
+
+DEFAULT_L2_CLUSTER_PARALLELISM = max(
+    1, int(os.environ.get("PAPER_CLAIM_GRAPH_L2_CLUSTER_PARALLELISM") or 64)
 )
 
 
@@ -601,6 +608,71 @@ def _review_with_l2(
     }, metadata
 
 
+def _resolve_l2_cluster_parallelism(
+    cluster_count: int,
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> int:
+    if cluster_count <= 1:
+        return max(1, cluster_count)
+    live_l2 = (config_groups or {}).get("L2", {})
+    if not live_l2.get("live_ready"):
+        return 1
+    return min(cluster_count, DEFAULT_L2_CLUSTER_PARALLELISM)
+
+
+def _run_cluster_l2_pass(
+    *,
+    cluster_number: int,
+    cluster_id: str,
+    member_claims: list[dict[str, Any]],
+    ann_top10: list[dict[str, Any]],
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> dict[str, Any]:
+    merged_payload, merge_meta = _merge_cluster_with_l2(
+        cluster_id, member_claims, ann_top10, config_groups
+    )
+    merged = merged_payload["merged_claim"]
+    merged_claim_id = f"merged:{cluster_number:03d}"
+    merged_claim = {
+        "merged_claim_id": merged_claim_id,
+        "phase1b_cluster_id": cluster_id,
+        "claim_text": _normalize_text(merged.get("claim_text") or ""),
+        "exact_quote": _normalize_text(
+            merged.get("exact_quote") or merged.get("claim_text") or ""
+        ),
+        "claim_type": str(merged.get("claim_type") or "observation"),
+        "direction": str(merged.get("direction") or "neutral"),
+        "strength": str(merged.get("strength") or "moderate"),
+        "sig_flag": str(merged.get("sig_flag") or "unknown"),
+        "score": float(merged.get("score", 0.6) or 0.6),
+        "source_papers": sorted(
+            {str(item) for item in (merged.get("source_papers") or [])}
+            or {item["paper_id"] for item in member_claims}
+        ),
+        "l1_raw_claim_ids": [item["claim"]["claim_id"] for item in member_claims],
+        "validation_notes": [
+            str(item)
+            for item in (merged.get("validation_notes") or [])
+            if str(item).strip()
+        ],
+        "merge_used_live_route": bool(merge_meta.get("used_live_route")),
+        "ann_top10": ann_top10,
+    }
+    review_payload, review_meta = _review_with_l2(
+        merged_claim, ann_top10, config_groups
+    )
+    return {
+        "cluster_number": cluster_number,
+        "cluster_id": cluster_id,
+        "merged_payload": merged,
+        "member_claims": member_claims,
+        "ann_top10": ann_top10,
+        "merged_claim": merged_claim,
+        "review_payload": review_payload,
+        "review_meta": review_meta,
+    }
+
+
 def run_architecture_pipeline(
     *,
     run_id: str,
@@ -704,6 +776,7 @@ def run_architecture_pipeline(
     final_evidence_counter: defaultdict[str, int] = defaultdict(int)
     final_entity_counter: defaultdict[str, int] = defaultdict(int)
 
+    cluster_inputs = []
     for cluster_number, indexes in enumerate(cross_clusters_idx, start=1):
         member_claims = [claim_records[index] for index in indexes]
         cluster_id = f"phase1b:cross:{cluster_number:03d}"
@@ -717,41 +790,52 @@ def run_architecture_pipeline(
                 "ann_top10": ann_top10,
             }
         )
-        merged_payload, merge_meta = _merge_cluster_with_l2(
-            cluster_id, member_claims, ann_top10, config_groups
+        cluster_inputs.append(
+            {
+                "cluster_number": cluster_number,
+                "cluster_id": cluster_id,
+                "member_claims": member_claims,
+                "ann_top10": ann_top10,
+            }
         )
-        merged = merged_payload["merged_claim"]
-        merged_claim_id = f"merged:{cluster_number:03d}"
-        merged_claim = {
-            "merged_claim_id": merged_claim_id,
-            "phase1b_cluster_id": cluster_id,
-            "claim_text": _normalize_text(merged.get("claim_text") or ""),
-            "exact_quote": _normalize_text(
-                merged.get("exact_quote") or merged.get("claim_text") or ""
-            ),
-            "claim_type": str(merged.get("claim_type") or "observation"),
-            "direction": str(merged.get("direction") or "neutral"),
-            "strength": str(merged.get("strength") or "moderate"),
-            "sig_flag": str(merged.get("sig_flag") or "unknown"),
-            "score": float(merged.get("score", 0.6) or 0.6),
-            "source_papers": sorted(
-                {str(item) for item in (merged.get("source_papers") or [])}
-                or {item["paper_id"] for item in member_claims}
-            ),
-            "l1_raw_claim_ids": [item["claim"]["claim_id"] for item in member_claims],
-            "validation_notes": [
-                str(item)
-                for item in (merged.get("validation_notes") or [])
-                if str(item).strip()
-            ],
-            "merge_used_live_route": bool(merge_meta.get("used_live_route")),
-            "ann_top10": ann_top10,
-        }
+
+    cluster_results: list[dict[str, Any]] = []
+    cluster_parallelism = _resolve_l2_cluster_parallelism(
+        len(cluster_inputs),
+        config_groups,
+    )
+    if cluster_parallelism <= 1:
+        cluster_results = [
+            _run_cluster_l2_pass(config_groups=config_groups, **cluster_input)
+            for cluster_input in cluster_inputs
+        ]
+    else:
+        with ThreadPoolExecutor(max_workers=cluster_parallelism) as executor:
+            future_map = {
+                executor.submit(
+                    _run_cluster_l2_pass,
+                    config_groups=config_groups,
+                    **cluster_input,
+                ): cluster_input["cluster_number"]
+                for cluster_input in cluster_inputs
+            }
+            for future in as_completed(future_map):
+                cluster_results.append(future.result())
+
+    for cluster_result in sorted(
+        cluster_results, key=lambda item: item["cluster_number"]
+    ):
+        cluster_number = cluster_result["cluster_number"]
+        cluster_id = cluster_result["cluster_id"]
+        merged = cluster_result["merged_payload"]
+        member_claims = cluster_result["member_claims"]
+        ann_top10 = cluster_result["ann_top10"]
+        merged_claim = cluster_result["merged_claim"]
+        merged_claim_id = merged_claim["merged_claim_id"]
         merged_claims_global.append(merged_claim)
 
-        review_payload, review_meta = _review_with_l2(
-            merged_claim, ann_top10, config_groups
-        )
+        review_payload = cluster_result["review_payload"]
+        review_meta = cluster_result["review_meta"]
         review = review_payload["review"]
         decision = str(review.get("decision") or "pass").lower()
         if decision not in {"pass", "revise", "reject"}:

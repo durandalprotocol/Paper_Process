@@ -239,16 +239,16 @@ DRUG_PATTERNS = {
 DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 4
 DEFAULT_GLOBAL_LLM_CALL_LIMIT = 10
 SAME_VENDOR_MIN_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = max(
-    2,
+    4,
     int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_MIN_CHUNK_LIMIT") or 4),
 )
 SAME_VENDOR_MAX_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = max(
     SAME_VENDOR_MIN_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
-    int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_MAX_CHUNK_LIMIT") or 64),
+    int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_MAX_CHUNK_LIMIT") or 128),
 )
 SAME_VENDOR_DEFAULT_GLOBAL_LLM_CALL_LIMIT = max(
     SAME_VENDOR_MAX_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
-    int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_GLOBAL_LIMIT") or 64),
+    int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_GLOBAL_LIMIT") or 128),
 )
 DEFAULT_RETRY_BUDGET_PER_CALL = 3
 DEFAULT_TIMEOUT_PER_CALL_SEC = 45
@@ -474,14 +474,14 @@ def _default_chunk_concurrency_limit(
 ) -> int:
     if not _shares_live_provider_family(config_groups):
         return DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER
-    adaptive_limit = min(
+    if priority_chunk_count <= SAME_VENDOR_MIN_CHUNK_CONCURRENCY_LIMIT_PER_PAPER:
+        return min(
+            priority_chunk_count, SAME_VENDOR_MAX_CHUNK_CONCURRENCY_LIMIT_PER_PAPER
+        )
+    return min(
+        priority_chunk_count,
         SAME_VENDOR_MAX_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
-        max(
-            SAME_VENDOR_MIN_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
-            priority_chunk_count,
-        ),
     )
-    return min(adaptive_limit, priority_chunk_count)
 
 
 def _default_global_llm_call_limit(
@@ -492,7 +492,7 @@ def _default_global_llm_call_limit(
     if not _shares_live_provider_family(config_groups):
         return DEFAULT_GLOBAL_LLM_CALL_LIMIT
     return max(
-        chunk_concurrency_limit,
+        max(1, chunk_concurrency_limit),
         SAME_VENDOR_DEFAULT_GLOBAL_LLM_CALL_LIMIT,
     )
 
@@ -503,15 +503,44 @@ def _resolve_retry_budget(requested_budget: int | None) -> int:
     return max(1, int(requested_budget))
 
 
+def _is_capacity_error_detail(raw_detail: str, detail: str) -> bool:
+    return any(
+        token in detail
+        for token in [
+            "429",
+            "403",
+            "rate limit",
+            "quota",
+            "capacity",
+            "too many requests",
+            "try again later",
+            "temporarily unavailable",
+            "please wait",
+            "wait a while",
+            "resource exhausted",
+            "resource_exhausted",
+            "server busy",
+            "service unavailable",
+            "overloaded",
+            "overload",
+            "sqlite_busy",
+            "database is locked",
+            "pre_consume_token_quota_failed",
+        ]
+    ) or any(
+        token in raw_detail
+        for token in [
+            "等待一段时间",
+            "官方算力限制",
+            "算力限制",
+        ]
+    )
+
+
 def _classify_live_error(exc: Exception) -> str:
-    detail = str(exc).lower()
-    if (
-        "429" in detail
-        or "rate limit" in detail
-        or "官方算力限制" in str(exc)
-        or "算力限制" in str(exc)
-        or "wait a while" in detail
-    ):
+    raw_detail = str(exc)
+    detail = raw_detail.lower()
+    if _is_capacity_error_detail(raw_detail, detail):
         return "rate_limit"
     if "timeout" in detail or "timed out" in detail:
         return "timeout"
@@ -519,9 +548,89 @@ def _classify_live_error(exc: Exception) -> str:
 
 
 def _retry_backoff_ms(error_type: str, retry_index: int) -> int:
-    base_ms = 2500 if error_type == "rate_limit" else 750
-    max_ms = 12000 if error_type == "rate_limit" else 4000
+    base_ms = 5000 if error_type == "rate_limit" else 1250
+    max_ms = 60000 if error_type == "rate_limit" else 6000
     return min(base_ms * (2**retry_index), max_ms)
+
+
+def _wait_for_capacity_cooldown(controls: dict[str, Any]) -> int:
+    cooldown_lock = controls.get("capacity_cooldown_lock")
+    if cooldown_lock is None:
+        return 0
+    while True:
+        with cooldown_lock:
+            resume_at = float(controls.get("next_allowed_live_call_at") or 0.0)
+        delay_sec = resume_at - perf_counter()
+        if delay_sec <= 0:
+            return 0
+        sleep(delay_sec)
+        return int(round(delay_sec * 1000))
+
+
+def _push_capacity_cooldown(controls: dict[str, Any], wait_ms: int) -> None:
+    cooldown_lock = controls.get("capacity_cooldown_lock")
+    if cooldown_lock is None or wait_ms <= 0:
+        return
+    with cooldown_lock:
+        current_resume_at = float(controls.get("next_allowed_live_call_at") or 0.0)
+        controls["next_allowed_live_call_at"] = max(
+            current_resume_at,
+            perf_counter() + (wait_ms / 1000),
+        )
+
+
+def _fallback_live_candidate_sentences(
+    chunk: dict[str, Any], section: dict[str, Any]
+) -> list[str]:
+    fallback_ranked: list[tuple[int, int, str]] = []
+    for index, sentence in enumerate(_split_sentences(chunk["text"])):
+        reason = _reject_reason(sentence, section, section.get("paper_title", ""))
+        if reason in {"too_short", "section_heading", "paper_title"}:
+            continue
+        clean_sentence = re.sub(r"\s+", " ", sentence).strip()
+        if len(clean_sentence) < 30:
+            continue
+        stats = _extract_stats(clean_sentence)
+        drugs = _extract_drugs(clean_sentence)
+        score = _claim_salience(clean_sentence, section, stats=stats, drugs=drugs)
+        if stats:
+            score += 3
+        if drugs:
+            score += 2
+        if _has_high_value_signal(clean_sentence, section):
+            score += 2
+        fallback_ranked.append((index, score, clean_sentence))
+    if not fallback_ranked:
+        return []
+    selected_indexes = {
+        item[0]
+        for item in sorted(fallback_ranked, key=lambda item: (-item[1], -len(item[2])))[
+            :4
+        ]
+    }
+    return [
+        sentence for index, _, sentence in fallback_ranked if index in selected_indexes
+    ][:4]
+
+
+def _merge_candidate_sentences(
+    *sentence_groups: list[str], limit: int = 8
+) -> list[str]:
+    merged: list[str] = []
+    seen: set[str] = set()
+    for sentences in sentence_groups:
+        for sentence in sentences:
+            normalized = re.sub(r"\s+", " ", str(sentence)).strip()
+            if not normalized:
+                continue
+            dedupe_key = normalized.lower()
+            if dedupe_key in seen:
+                continue
+            seen.add(dedupe_key)
+            merged.append(normalized)
+            if len(merged) >= limit:
+                return merged
+    return merged
 
 
 def _rescue_retry_budget(base_retry_budget: int) -> int:
@@ -550,8 +659,8 @@ def _paper_route_degraded_reasons(
         reasons.append("rate_limit_errors_present")
     degraded_claim_count = sum(1 for item in ordered_items if item.get("degraded"))
     degraded_claim_ratio = degraded_claim_count / max(1, len(ordered_items))
-    api_attempt_count = int(route_result.get("api_attempt_count", 0) or 0)
-    api_success_count = int(route_result.get("api_success_count", 0) or 0)
+    api_attempt_count = int(route_result.get("attempted_live_calls", 0) or 0)
+    api_success_count = int(route_result.get("successful_live_calls", 0) or 0)
     api_success_ratio = (
         api_success_count / api_attempt_count if api_attempt_count > 0 else 1.0
     )
@@ -1469,12 +1578,22 @@ def _select_live_candidate_sentences(
             continue
         ranked.append((index, score, sentence))
     if not ranked:
-        return []
+        return _fallback_live_candidate_sentences(chunk, section)
     selected_indexes = {
         item[0]
         for item in sorted(ranked, key=lambda item: (-item[1], -len(item[2])))[:8]
     }
-    return [sentence for index, _, sentence in ranked if index in selected_indexes][:8]
+    selected_sentences = [
+        sentence for index, _, sentence in ranked if index in selected_indexes
+    ][:8]
+    fallback_sentences = _fallback_live_candidate_sentences(chunk, section)
+    if len(selected_sentences) < 2 and fallback_sentences:
+        return _merge_candidate_sentences(
+            selected_sentences,
+            fallback_sentences,
+            limit=8,
+        )
+    return selected_sentences
 
 
 def _heuristic_chunk_claims(
@@ -2231,6 +2350,7 @@ def _call_live_claim_json(
     prompt: str,
     *,
     timeout_sec: int | None = None,
+    transport_retry_attempts: int = 1,
 ) -> tuple[Any, dict[str, Any]]:
     if route.get("sdk_family") == "gemini-native":
         return call_gemini_chat_json(
@@ -2242,6 +2362,7 @@ def _call_live_claim_json(
             temperature=0.0,
             max_tokens=_claim_max_tokens(route),
             timeout=_claim_timeout(route, timeout_sec),
+            retry_attempts=transport_retry_attempts,
         )
     return call_openai_chat_json(
         provider_group,
@@ -2252,6 +2373,7 @@ def _call_live_claim_json(
         temperature=0.0,
         max_tokens=_claim_max_tokens(route),
         timeout=_claim_timeout(route, timeout_sec),
+        retry_attempts=transport_retry_attempts,
     )
 
 
@@ -2270,6 +2392,9 @@ def _extract_chunk_claims(
     controls = runtime_controls or {}
     retry_budget = _resolve_retry_budget(controls.get("retry_budget_per_call"))
     timeout_per_call_sec = controls.get("timeout_per_call_sec")
+    transport_retry_attempts = max(
+        1, int(controls.get("transport_retry_attempts") or 1)
+    )
     candidate_sentences = _select_live_candidate_sentences(chunk, section)
     attempts: list[tuple[str, dict[str, Any], bool]] = []
     primary_group = (config_groups or {}).get(provider_tier, {})
@@ -2302,6 +2427,10 @@ def _extract_chunk_claims(
         "rate_limit_error_count": 0,
         "timeout_error_count": 0,
         "provider_error_count": 0,
+        "raw_rate_limit_error_count": 0,
+        "raw_timeout_error_count": 0,
+        "raw_provider_error_count": 0,
+        "last_error_type": "",
     }
 
     chunk_items: list[dict[str, Any]] = []
@@ -2322,13 +2451,15 @@ def _extract_chunk_claims(
         live_route = build_llm_tier_route(attempt_tier, provider_group)
         for retry_index in range(retry_budget):
             slot_acquired = False
-            queue_wait_ms = 0
+            queue_wait_ms = _wait_for_capacity_cooldown(controls)
             call_started_perf = perf_counter()
             if live_call_limiter is not None:
                 queue_started_perf = perf_counter()
                 live_call_limiter.acquire()
                 slot_acquired = True
-                queue_wait_ms = int(round((perf_counter() - queue_started_perf) * 1000))
+                queue_wait_ms += int(
+                    round((perf_counter() - queue_started_perf) * 1000)
+                )
                 result["queue_wait_ms"] = max(result["queue_wait_ms"], queue_wait_ms)
                 result["queue_wait_ms_values"].append(queue_wait_ms)
                 if telemetry_observer and telemetry_observer.get("llm_acquired"):
@@ -2346,6 +2477,7 @@ def _extract_chunk_claims(
                     provider_group,
                     _live_claim_prompt(chunk, section),
                     timeout_sec=timeout_per_call_sec,
+                    transport_retry_attempts=transport_retry_attempts,
                 )
                 result["call_latency_ms_values"].append(
                     int(round((perf_counter() - call_started_perf) * 1000))
@@ -2374,12 +2506,13 @@ def _extract_chunk_claims(
                     int(round((perf_counter() - call_started_perf) * 1000))
                 )
                 error_type = _classify_live_error(exc)
+                result["last_error_type"] = error_type
                 if error_type == "rate_limit":
-                    result["rate_limit_error_count"] += 1
+                    result["raw_rate_limit_error_count"] += 1
                 elif error_type == "timeout":
-                    result["timeout_error_count"] += 1
+                    result["raw_timeout_error_count"] += 1
                 else:
-                    result["provider_error_count"] += 1
+                    result["raw_provider_error_count"] += 1
                 result["api_failed_count"] += 1
                 log_warning(
                     "phase1:live_claims_failed",
@@ -2399,7 +2532,11 @@ def _extract_chunk_claims(
                     result["retry_count"] += 1
                     result["backoff_ms_total"] += backoff_ms
                     result["jitter_ms_total"] += jitter_ms
-                    sleep((backoff_ms + jitter_ms) / 1000)
+                    wait_ms = backoff_ms + jitter_ms
+                    if error_type == "rate_limit":
+                        _push_capacity_cooldown(controls, wait_ms)
+                    else:
+                        sleep(wait_ms / 1000)
                     continue
             finally:
                 if slot_acquired:
@@ -2419,6 +2556,13 @@ def _extract_chunk_claims(
         result["attempted_live_calls"] = 1
         result["successful_live_calls"] = 1 if result["live_success"] else 0
         result["failed_live_calls"] = 0 if result["live_success"] else 1
+    if not result["live_success"] and result["last_error_type"]:
+        if result["last_error_type"] == "rate_limit":
+            result["rate_limit_error_count"] = 1
+        elif result["last_error_type"] == "timeout":
+            result["timeout_error_count"] = 1
+        else:
+            result["provider_error_count"] = 1
 
     if not chunk_items:
         heuristic_items, rejected = _heuristic_chunk_claims(
@@ -2427,6 +2571,8 @@ def _extract_chunk_claims(
         result["rejected"].extend(rejected)
         if heuristic_items:
             chunk_items = heuristic_items
+        elif result["live_success"]:
+            result["quality_flags"].append("empty_live_claim_set")
         else:
             result["skipped"] = True
 
@@ -2504,6 +2650,14 @@ def extract_claims(
         if resolved_global_llm_call_limit > 0
         else None
     )
+    capacity_cooldown_lock = Lock()
+    shared_runtime_controls = {
+        "retry_budget_per_call": resolved_retry_budget,
+        "timeout_per_call_sec": timeout_per_call_sec,
+        "transport_retry_attempts": 1,
+        "capacity_cooldown_lock": capacity_cooldown_lock,
+        "next_allowed_live_call_at": 0.0,
+    }
     active_chunks = 0
     completed_chunks = 0
     active_llm_calls = 0
@@ -2673,10 +2827,7 @@ def extract_claims(
                     route=route,
                     config_groups=config_groups,
                     live_call_limiter=live_call_limiter,
-                    runtime_controls={
-                        "retry_budget_per_call": resolved_retry_budget,
-                        "timeout_per_call_sec": timeout_per_call_sec,
-                    },
+                    runtime_controls=shared_runtime_controls,
                     telemetry_observer={
                         "chunk_started": _chunk_started,
                         "chunk_finished": _chunk_finished,
@@ -2705,8 +2856,8 @@ def extract_claims(
             config_groups=config_groups,
             live_call_limiter=BoundedSemaphore(1),
             runtime_controls={
+                **shared_runtime_controls,
                 "retry_budget_per_call": rescue_retry_budget,
-                "timeout_per_call_sec": timeout_per_call_sec,
             },
             telemetry_observer=None,
         )
@@ -2831,25 +2982,44 @@ def extract_claims(
                 int(chunk_result.get("provider_error_count", 0))
                 for _, chunk_result in chunk_results
             ),
+            "raw_rate_limit_error_count": sum(
+                int(chunk_result.get("raw_rate_limit_error_count", 0))
+                for _, chunk_result in chunk_results
+            ),
+            "raw_timeout_error_count": sum(
+                int(chunk_result.get("raw_timeout_error_count", 0))
+                for _, chunk_result in chunk_results
+            ),
+            "raw_provider_error_count": sum(
+                int(chunk_result.get("raw_provider_error_count", 0))
+                for _, chunk_result in chunk_results
+            ),
             "degraded_claim_count": 0,
             "degraded_claim_ratio": 0.0,
             "api_success_ratio": 1.0,
+            "api_attempt_success_ratio": 1.0,
             "api_latency_ms_values": api_latency_ms_values,
             "queue_wait_ms_values": queue_wait_ms_values,
         }
     )
     degraded_claim_count = sum(1 for item in ordered_items if item.get("degraded"))
     degraded_claim_ratio = degraded_claim_count / max(1, len(ordered_items))
-    api_attempt_count = int(route_result.get("api_attempt_count", 0) or 0)
-    api_success_count = int(route_result.get("api_success_count", 0) or 0)
+    api_attempt_count = int(route_result.get("attempted_live_calls", 0) or 0)
+    api_success_count = int(route_result.get("successful_live_calls", 0) or 0)
     api_success_ratio = (
         api_success_count / api_attempt_count if api_attempt_count else 1.0
+    )
+    raw_api_attempt_count = int(route_result.get("api_attempt_count", 0) or 0)
+    raw_api_success_count = int(route_result.get("api_success_count", 0) or 0)
+    raw_api_success_ratio = (
+        raw_api_success_count / raw_api_attempt_count if raw_api_attempt_count else 1.0
     )
     route_result["telemetry"].update(
         {
             "degraded_claim_count": degraded_claim_count,
             "degraded_claim_ratio": _round_metric(degraded_claim_ratio),
             "api_success_ratio": _round_metric(api_success_ratio),
+            "api_attempt_success_ratio": _round_metric(raw_api_success_ratio),
         }
     )
     route_result["mode"] = "live-llm" if live_success else "heuristic-fallback"
