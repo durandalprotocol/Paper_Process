@@ -87,8 +87,8 @@
 
 ## 7. 本轮 commit hash 与回退点说明
 - 代码 / contract 提交：`99e6d9b` (`clarify authoritative absence contract`)
-- 报告与 ledger 定稿：本报告与 `execute-report-v18` ledger 修正将在下一提交落地；主 agent handoff 会同时给出最终文档提交 hash。
-- 回退边界：回退到 `99e6d9b^` 可完整撤销本轮 authoritative absence contract 与 Phase3 absence rationale 改动。
+- 报告与 ledger 定稿提交：`6bb669c` (`record execute report v19`)
+- 回退边界：回退到 `6bb669c^` 可撤销本报告落地；回退到 `99e6d9b^` 可完整撤销本轮 authoritative absence contract 与 Phase3 absence rationale 改动。
 
 ## 8. 本轮修了哪些根因、预期会消除哪些下游症状
 - 修的是 diagnosis v15 的 **root_cause_1（主业务阻断）**：
