@@ -80,6 +80,77 @@ def _relation_is_cluster_link(item: dict[str, Any]) -> bool:
     }
 
 
+def _singleton_cluster(
+    *,
+    cluster_index: int,
+    claim: dict[str, Any],
+    confidence_lookup: dict[str, float],
+    evidence_lookup: dict[str, list[dict[str, Any]]],
+    paper_ids: list[str],
+) -> dict[str, Any]:
+    claim_evidences = evidence_lookup.get(claim["claim_id"], [])
+    evidence_types = [item.get("type") for item in claim_evidences if item.get("type")]
+    evidence_strengths = [
+        int(item.get("strength") or 0)
+        for item in claim_evidences
+        if item.get("strength")
+    ]
+    paper_id = str(claim["paper_id"])
+    return {
+        "cluster_id": cluster_index,
+        "representative": claim.get("claim_text"),
+        "global_confidence": round(confidence_lookup.get(claim["claim_id"], 0.0), 3),
+        "type": claim.get("claim_type", "observation"),
+        "direction": claim.get("direction", "neutral"),
+        "claim_ids": [claim["claim_id"]],
+        "paper_ids": [paper_id],
+        "singleton": True,
+        "by_paper": [
+            {
+                "paper_id": paper_id,
+                "is_full_text": True,
+                "claim_text": claim.get("claim_text"),
+                "exact_quote": claim.get("exact_quote"),
+                "location": {
+                    "char_start": int(claim.get("char_start") or 0),
+                    "char_end": int(claim.get("char_end") or 0),
+                },
+                "local_confidence": round(
+                    confidence_lookup.get(claim["claim_id"], 0.0), 3
+                ),
+                "stance": "AGREE",
+                "evidences": [
+                    {
+                        "text": evidence.get("text_span"),
+                        "type": evidence.get("type"),
+                        "strength": int(evidence.get("strength") or 0),
+                        "quote": evidence.get("exact_quote"),
+                        "location": {
+                            "char_start": int(evidence.get("char_start") or 0),
+                            "char_end": int(evidence.get("char_end") or 0),
+                        },
+                    }
+                    for evidence in claim_evidences[:3]
+                ],
+            }
+        ],
+        "cross_paper_stats": {
+            "papers_agree": 1,
+            "papers_contradict": 0,
+            "papers_refine": 0,
+            "papers_not_mentioned": max(0, len(paper_ids) - 1),
+            "agreement_ratio": 1.0,
+            "is_controversial": False,
+            "avg_evidence_strength": round(
+                mean(evidence_strengths) if evidence_strengths else 0.0, 3
+            ),
+            "dominant_evidence_type": Counter(evidence_types).most_common(1)[0][0]
+            if evidence_types
+            else "empirical",
+        },
+    }
+
+
 def _representative_claim(
     claims: list[dict[str, Any]], confidence_lookup: dict[str, float]
 ) -> dict[str, Any]:
@@ -328,6 +399,24 @@ def build_clusters(
                     else "empirical",
                 },
             }
+        )
+    clustered_claim_ids = {
+        claim_id for cluster in clusters for claim_id in cluster.get("claim_ids", [])
+    }
+    singleton_candidates = [
+        eligible_claims[claim_id]
+        for claim_id in sorted(eligible_claims)
+        if claim_id not in clustered_claim_ids
+    ]
+    for claim in singleton_candidates:
+        clusters.append(
+            _singleton_cluster(
+                cluster_index=len(clusters) + 1,
+                claim=claim,
+                confidence_lookup=confidence_lookup,
+                evidence_lookup=evidence_lookup,
+                paper_ids=paper_ids,
+            )
         )
     multi_paper_clusters = sum(
         1 for cluster in clusters if len(cluster["paper_ids"]) >= 2

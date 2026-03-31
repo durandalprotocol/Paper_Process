@@ -614,7 +614,13 @@ def _build_candidate_pairs(
             if left["paper_id"] == right["paper_id"]:
                 continue
             similarity = score_claim_pair(left, right)
-            if similarity < MIN_CANDIDATE_SIMILARITY:
+            viable, detail = explain_relation_viability(left, right)
+            if not viable:
+                continue
+            shared_anchor = bool(detail["shared_drugs"] or detail["shared_anchors"])
+            if similarity < MIN_CANDIDATE_SIMILARITY and not (
+                shared_anchor and similarity >= 0.18
+            ):
                 continue
             ranked_by_claim[left["claim_id"]].append((similarity, left, right))
             ranked_by_claim[right["claim_id"]].append((similarity, left, right))

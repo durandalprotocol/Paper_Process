@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import mimetypes
 from pathlib import Path
+from time import sleep
 from typing import Any
 
 import httpx
@@ -23,6 +24,37 @@ def _usage_summary(response_payload: Any) -> dict[str, Any]:
         "prompt_tokens": getattr(usage, "prompt_token_count", None),
         "completion_tokens": getattr(usage, "candidates_token_count", None),
         "total_tokens": getattr(usage, "total_token_count", None),
+    }
+
+
+def _claim_response_schema(
+    expected_json_keys: tuple[str, ...],
+) -> dict[str, Any] | None:
+    if expected_json_keys != ("claims",):
+        return None
+    return {
+        "type": "object",
+        "properties": {
+            "claims": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "claim_text": {"type": "string"},
+                        "exact_quote": {"type": "string"},
+                        "claim_type": {"type": "string"},
+                        "direction": {"type": "string"},
+                        "drugs": {"type": "array", "items": {"type": "string"}},
+                        "stats": {"type": "array", "items": {"type": "string"}},
+                        "strength": {"type": "string"},
+                        "sig_flag": {"type": "string"},
+                        "score": {"type": "number"},
+                    },
+                    "required": ["claim_text"],
+                },
+            }
+        },
+        "required": ["claims"],
     }
 
 
@@ -48,20 +80,23 @@ def call_chat_json(
         temperature=temperature,
         max_output_tokens=max_tokens,
         response_mime_type="application/json" if json_mode else None,
+        response_schema=_claim_response_schema(expected_json_keys)
+        if json_mode
+        else None,
         thinking_config=types.ThinkingConfig(thinking_budget=0),
     )
     last_exc: Exception | None = None
-    with httpx.Client(http2=False, timeout=timeout) as httpx_client:
-        client = genai.Client(
-            api_key=str(runtime.get("api_key") or ""),
-            http_options=types.HttpOptions(
-                base_url=str(runtime.get("base_url") or ""),
-                api_version="v1beta",
-                timeout=timeout * 1000,
-                httpx_client=httpx_client,
-            ),
-        )
-        for _attempt in range(2):
+    for attempt_index in range(3):
+        with httpx.Client(http2=False, timeout=timeout) as httpx_client:
+            client = genai.Client(
+                api_key=str(runtime.get("api_key") or ""),
+                http_options=types.HttpOptions(
+                    base_url=str(runtime.get("base_url") or ""),
+                    api_version="v1beta",
+                    timeout=timeout * 1000,
+                    httpx_client=httpx_client,
+                ),
+            )
             try:
                 response_payload = client.models.generate_content(
                     model=str(runtime.get("model") or ""),
@@ -89,6 +124,8 @@ def call_chat_json(
                 }
             except Exception as exc:  # pragma: no cover - network dependent
                 last_exc = exc
+                if attempt_index < 2:
+                    sleep(0.75 * (attempt_index + 1))
     raise ProviderCallError(
         sanitize_provider_detail(str(last_exc)) or "Gemini provider call failed."
     ) from last_exc

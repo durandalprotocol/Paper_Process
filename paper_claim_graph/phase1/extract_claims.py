@@ -2234,6 +2234,7 @@ def _extract_chunk_claims(
     controls = runtime_controls or {}
     retry_budget = _resolve_retry_budget(controls.get("retry_budget_per_call"))
     timeout_per_call_sec = controls.get("timeout_per_call_sec")
+    candidate_sentences = _select_live_candidate_sentences(chunk, section)
     attempts: list[tuple[str, dict[str, Any], bool]] = []
     primary_group = (config_groups or {}).get(provider_tier, {})
     if primary_group.get("live_ready"):
@@ -2271,6 +2272,16 @@ def _extract_chunk_claims(
     chunk_started_perf = perf_counter()
     if telemetry_observer and telemetry_observer.get("chunk_started"):
         telemetry_observer["chunk_started"](chunk=chunk, section=section)
+    if not candidate_sentences:
+        result["chunk_duration_ms"] = int(
+            round((perf_counter() - chunk_started_perf) * 1000)
+        )
+        result["quality_flags"].append("no_candidate_sentences")
+        if telemetry_observer and telemetry_observer.get("chunk_finished"):
+            telemetry_observer["chunk_finished"](
+                chunk=chunk, section=section, result=result
+            )
+        return result
     for attempt_tier, provider_group, downgraded in attempts:
         live_route = build_llm_tier_route(attempt_tier, provider_group)
         for retry_index in range(retry_budget):
