@@ -310,6 +310,21 @@ def _usage_summary(response_payload: Any) -> dict[str, Any]:
     }
 
 
+def _thinking_disabled_payload(
+    group_payload: dict[str, Any], *, json_mode: bool
+) -> dict[str, Any]:
+    if not json_mode:
+        return {}
+    group_name = str(group_payload.get("name") or "").upper()
+    if group_name != "L1":
+        return {}
+    return {
+        "thinking": {
+            "budget_tokens": 0,
+        }
+    }
+
+
 def _responses_user_content(
     user_content: str | list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
@@ -400,6 +415,7 @@ def _call_responses_json(
     temperature: float,
     max_tokens: int,
     timeout: int,
+    extra_payload: dict[str, Any] | None = None,
 ) -> tuple[Any, dict[str, Any]]:
     payload: dict[str, Any] = {
         "model": model_name,
@@ -408,6 +424,8 @@ def _call_responses_json(
         "max_output_tokens": max_tokens,
         "stream": True,
     }
+    if extra_payload:
+        payload.update(extra_payload)
     if json_mode:
         payload["text"] = {"format": {"type": "json_object"}}
 
@@ -514,12 +532,17 @@ def call_chat_json(
         else max_tokens
     )
     sdk = describe_provider_sdk(group_payload)
+    extra_payload = _thinking_disabled_payload(group_payload, json_mode=json_mode)
 
     client = OpenAI(
         api_key=str(runtime.get("api_key") or ""),
         base_url=_sdk_base_url(str(runtime.get("base_url") or "")),
         timeout=effective_timeout,
         max_retries=0,
+        http_client=httpx.Client(
+            http2=False,
+            timeout=httpx.Timeout(float(effective_timeout)),
+        ),
     )
     payload = {
         "model": model_name,
@@ -543,10 +566,13 @@ def call_chat_json(
                 temperature=temperature,
                 max_tokens=effective_max_tokens,
                 timeout=effective_timeout,
+                extra_payload=extra_payload,
             )
 
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if extra_payload:
+            payload["extra_body"] = extra_payload
         response_payload = client.chat.completions.create(**payload)
         text = _extract_message_text(response_payload)
         parsed = extract_json_payload(text, expected_json_keys)
@@ -555,6 +581,7 @@ def call_chat_json(
             "usage": _usage_summary(response_payload),
             "request_mode": "chat.completions",
             "request_path": "/chat/completions",
+            "thinking_disabled": bool(extra_payload),
         }
     except Exception as exc:  # pragma: no cover - network dependent
         raise ProviderCallError(
