@@ -119,6 +119,23 @@ DRUG_ALIASES = {
     "glp-1 ra": "GLP-1 receptor agonists",
     "glp-1 receptor agonist": "GLP-1 receptor agonists",
     "glp-1 receptor agonists": "GLP-1 receptor agonists",
+    "sglt2": "SGLT2 inhibitors",
+    "sglt2 inhibitor": "SGLT2 inhibitors",
+    "sglt2 inhibitors": "SGLT2 inhibitors",
+}
+DRUG_TEXT_PATTERNS = {
+    "dapagliflozin": re.compile(r"\bdapagliflozin\b", re.IGNORECASE),
+    "empagliflozin": re.compile(r"\bempagliflozin\b", re.IGNORECASE),
+    "SGLT2 inhibitors": re.compile(r"\bsglt2(?:[\s\-]?inhibitors?)?\b", re.IGNORECASE),
+    "GLP-1 receptor agonists": re.compile(
+        r"\bglp[\s\-]?1(?:\s+receptor\s+agonists?|\s+ras?|\s+based\s+agents?)?\b",
+        re.IGNORECASE,
+    ),
+    "placebo": re.compile(r"\bplacebo\b", re.IGNORECASE),
+}
+THERAPY_CLASS_EXPANSIONS = {
+    "dapagliflozin": ["SGLT2 inhibitors"],
+    "empagliflozin": ["SGLT2 inhibitors"],
 }
 THEME_BUCKETS = {
     "agent_superiority",
@@ -204,9 +221,86 @@ def _extract_outcome_anchors(text: str) -> set[str]:
     }
 
 
-def claim_is_eligible_for_cross_paper(claim: dict[str, Any]) -> bool:
+def _extract_relation_semantic_drugs(
+    claim: dict[str, Any],
+) -> tuple[list[str], list[str]]:
+    relation_semantics = claim.get("relation_semantics") or {}
+    explicit_candidates: list[str] = []
+    for source in (
+        claim.get("drugs", []),
+        claim.get("canonical_drugs", []),
+        relation_semantics.get("canonical_drugs", []),
+    ):
+        explicit_candidates.extend(str(item) for item in source if str(item).strip())
+
+    canonical_drugs = {
+        canonical
+        for canonical in (normalize_drug_name(item) for item in explicit_candidates)
+        if canonical
+    }
+    therapy_classes = {
+        normalize_drug_name(item)
+        for item in relation_semantics.get("therapy_classes", [])
+        if normalize_drug_name(item)
+    }
+
+    text = f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')}"
+    for canonical_name, pattern in DRUG_TEXT_PATTERNS.items():
+        if pattern.search(text):
+            canonical_drugs.add(canonical_name)
+
+    for drug_name in list(canonical_drugs):
+        for therapy_class in THERAPY_CLASS_EXPANSIONS.get(drug_name, []):
+            therapy_classes.add(therapy_class)
+
+    return sorted(canonical_drugs), sorted(therapy_classes - canonical_drugs)
+
+
+def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
+    relation_semantics = claim.get("relation_semantics") or {}
+    canonical_drugs, therapy_classes = _extract_relation_semantic_drugs(claim)
+    semantic_drugs = sorted(set(canonical_drugs) | set(therapy_classes))
+    normalized_text = _normalize_text(
+        f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(semantic_drugs)}"
+    )
+    tokens = _tokenize(normalized_text)
+    outcome_anchors = sorted(
+        set(_extract_outcome_anchors(normalized_text))
+        | {
+            str(item)
+            for item in relation_semantics.get("outcome_anchors", [])
+            if str(item).strip()
+        }
+        | {str(item) for item in claim.get("outcomes", []) if str(item).strip()}
+    )
+    theme_bucket = str(
+        relation_semantics.get("theme_bucket") or ""
+    ).strip() or _theme_bucket(claim, tokens, semantic_drugs)
+    return {
+        "canonical_drugs": canonical_drugs,
+        "therapy_classes": therapy_classes,
+        "normalized_drugs": semantic_drugs,
+        "outcome_anchors": outcome_anchors,
+        "normalized_text": normalized_text,
+        "token_set": sorted(tokens),
+        "theme_bucket": theme_bucket,
+    }
+
+
+def claim_is_eligible_for_cross_paper(
+    claim: dict[str, Any], semantics: dict[str, Any] | None = None
+) -> bool:
     section_type = str(claim.get("section_type") or "OTHER").upper()
-    if section_type not in {"ABSTRACT", "RESULTS", "DISCUSSION", "CONCLUSION"}:
+    semantics = semantics or extract_relation_semantics(claim)
+    section_is_relation_facing = section_type in {
+        "ABSTRACT",
+        "RESULTS",
+        "DISCUSSION",
+        "CONCLUSION",
+    }
+    if not section_is_relation_facing and not (
+        semantics.get("normalized_drugs") or semantics.get("outcome_anchors")
+    ):
         return False
     if claim.get("claim_type") not in {
         "efficacy",
@@ -220,11 +314,15 @@ def claim_is_eligible_for_cross_paper(claim: dict[str, Any]) -> bool:
         return False
     if float(claim.get("score", 0.0) or 0.0) < 0.55 and claim.get("degraded"):
         return False
-    drugs = [normalize_drug_name(item) for item in claim.get("drugs", []) if item]
+    drugs = semantics.get("normalized_drugs", [])
     stats = claim.get("stats", [])
     text = f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')}"
     return bool(
-        drugs or stats or "weight loss" in text.lower() or "obesity" in text.lower()
+        drugs
+        or semantics.get("outcome_anchors")
+        or stats
+        or "weight loss" in text.lower()
+        or "obesity" in text.lower()
     )
 
 
@@ -264,21 +362,12 @@ def _theme_bucket(claim: dict[str, Any], tokens: set[str], drugs: list[str]) -> 
 
 
 def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
-    normalized_drugs = sorted(
-        {
-            canonical
-            for canonical in (
-                normalize_drug_name(item) for item in claim.get("drugs", [])
-            )
-            if canonical
-        }
-    )
-    normalized_text = _normalize_text(
-        f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(normalized_drugs)}"
-    )
-    tokens = _tokenize(normalized_text)
-    outcome_anchors = _extract_outcome_anchors(normalized_text)
-    theme_bucket = _theme_bucket(claim, tokens, normalized_drugs)
+    semantics = extract_relation_semantics(claim)
+    normalized_drugs = semantics["normalized_drugs"]
+    normalized_text = semantics["normalized_text"]
+    tokens = set(semantics["token_set"])
+    outcome_anchors = set(semantics["outcome_anchors"])
+    theme_bucket = semantics["theme_bucket"]
     return {
         "claim_id": claim["claim_id"],
         "paper_id": paper_id,
@@ -286,12 +375,14 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "phase1b_cluster_id": str(
             claim.get("phase1b_cluster_id") or claim.get("merged_claim_id") or ""
         ),
+        "canonical_drugs": semantics["canonical_drugs"],
+        "therapy_classes": semantics["therapy_classes"],
         "normalized_drugs": normalized_drugs,
         "token_set": tokens,
         "outcome_anchors": sorted(outcome_anchors),
         "normalized_text": normalized_text,
         "theme_bucket": theme_bucket,
-        "eligible": claim_is_eligible_for_cross_paper(claim),
+        "eligible": claim_is_eligible_for_cross_paper(claim, semantics),
     }
 
 

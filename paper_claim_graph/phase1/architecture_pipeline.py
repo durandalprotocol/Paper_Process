@@ -9,10 +9,11 @@ from typing import Any
 import httpx
 from openai import OpenAI
 
-from paper_claim_graph.config import describe_provider_sdk
 from paper_claim_graph.phase1.extract_entities import extract_entities
-from paper_claim_graph.phase1.extract_evidence import extract_evidences
-from paper_claim_graph.phase2.relation_resolution import build_claim_record
+from paper_claim_graph.phase2.relation_resolution import (
+    build_claim_record,
+    extract_relation_semantics,
+)
 from paper_claim_graph.providers.gemini_native import (
     call_chat_json as call_gemini_chat_json,
 )
@@ -41,6 +42,19 @@ def _hash_embedding(text: str, dimensions: int = 64) -> list[float]:
         sign = 1.0 if digest[4] % 2 == 0 else -1.0
         vector[index] += sign
     return _unit_vector(vector)
+
+
+class EmbeddingQualityError(RuntimeError):
+    def __init__(
+        self,
+        message: str,
+        *,
+        route: dict[str, Any],
+        stats: dict[str, Any],
+    ):
+        super().__init__(message)
+        self.route = route
+        self.stats = stats
 
 
 def _unit_vector(values: list[float]) -> list[float]:
@@ -105,6 +119,7 @@ def embed_texts(
     config_groups: dict[str, dict[str, Any]] | None,
     timeout_sec: int = 120,
     batch_size: int = 32,
+    allow_hash_fallback: bool = False,
 ) -> tuple[list[list[float]], dict[str, Any], dict[str, Any]]:
     route = _embedding_route(config_groups)
     stats = {
@@ -119,8 +134,15 @@ def embed_texts(
     if not texts:
         return [], route, stats
     if route.get("degraded"):
-        stats["fallback_count"] = len(texts)
-        return [_hash_embedding(text) for text in texts], route, stats
+        stats["error"] = route.get("reason") or "Embedding provider is not live-ready."
+        if allow_hash_fallback:
+            stats["fallback_count"] = len(texts)
+            return [_hash_embedding(text) for text in texts], route, stats
+        raise EmbeddingQualityError(
+            "Phase1B requires live embedding; degraded embedding route is not accepted on the quality path.",
+            route=route,
+            stats=stats,
+        )
 
     group_payload = (config_groups or {}).get("EMBEDDING", {})
     vectors: list[list[float]] = []
@@ -138,14 +160,65 @@ def embed_texts(
         )
     except Exception as exc:  # pragma: no cover - network dependent
         stats["degraded"] = True
-        stats["fallback_count"] = len(texts)
         stats["error"] = sanitize_provider_detail(str(exc))
         route = {
             **route,
             "degraded": True,
-            "reason": f"Embedding fallback: {stats['error']}",
+            "reason": f"Embedding live route failed: {stats['error']}",
         }
-        return [_hash_embedding(text) for text in texts], route, stats
+        if allow_hash_fallback:
+            stats["fallback_count"] = len(texts)
+            return [_hash_embedding(text) for text in texts], route, stats
+        raise EmbeddingQualityError(
+            "Phase1B live embedding failed; hash fallback is disabled for the quality path.",
+            route=route,
+            stats=stats,
+        ) from exc
+
+
+def _project_final_claim(
+    *,
+    member_claim: dict[str, Any],
+    final_claim_id: str,
+    final_claim_text: str,
+    merged_claim: dict[str, Any],
+    member_claims: list[dict[str, Any]],
+    paper_id: str,
+    cluster_id: str,
+    merged_claim_id: str,
+    review_id: str,
+    decision: str,
+) -> dict[str, Any]:
+    projected_claim = {
+        **member_claim,
+        "claim_id": final_claim_id,
+        "paper_id": paper_id,
+        "claim_text": final_claim_text,
+        "exact_quote": member_claim.get("exact_quote") or merged_claim["exact_quote"],
+        "source_papers": merged_claim["source_papers"],
+        "phase1b_cluster_id": cluster_id,
+        "merged_claim_id": merged_claim_id,
+        "review_id": review_id,
+        "decision": decision,
+        "global_claim_id": merged_claim_id,
+        "l1_raw_claim_ids": [
+            item["claim"]["claim_id"]
+            for item in member_claims
+            if item["paper_id"] == paper_id
+        ],
+        "score": merged_claim["score"],
+        "claim_type": merged_claim["claim_type"],
+        "direction": merged_claim["direction"],
+        "strength": merged_claim["strength"],
+        "sig_flag": merged_claim["sig_flag"],
+    }
+    relation_semantics = extract_relation_semantics(projected_claim)
+    projected_claim["drugs"] = relation_semantics["canonical_drugs"]
+    projected_claim["outcomes"] = relation_semantics["outcome_anchors"]
+    projected_claim["canonical_drugs"] = relation_semantics["canonical_drugs"]
+    projected_claim["therapy_classes"] = relation_semantics["therapy_classes"]
+    projected_claim["relation_semantics"] = relation_semantics
+    return projected_claim
 
 
 def _l2_route(
@@ -656,30 +729,18 @@ def run_architecture_pipeline(
             member = _best_member_claim(member_claims, paper_id)
             final_claim_counter[paper_id] += 1
             final_claim_id = f"{paper_id}:final:{final_claim_counter[paper_id]:03d}"
-            projected_claim = {
-                **member["claim"],
-                "claim_id": final_claim_id,
-                "paper_id": paper_id,
-                "claim_text": final_claim_text,
-                "exact_quote": member["claim"].get("exact_quote")
-                or merged_claim["exact_quote"],
-                "source_papers": merged_claim["source_papers"],
-                "phase1b_cluster_id": cluster_id,
-                "merged_claim_id": merged_claim_id,
-                "review_id": review_id,
-                "decision": decision,
-                "global_claim_id": merged_claim_id,
-                "l1_raw_claim_ids": [
-                    item["claim"]["claim_id"]
-                    for item in member_claims
-                    if item["paper_id"] == paper_id
-                ],
-                "score": merged_claim["score"],
-                "claim_type": merged_claim["claim_type"],
-                "direction": merged_claim["direction"],
-                "strength": merged_claim["strength"],
-                "sig_flag": merged_claim["sig_flag"],
-            }
+            projected_claim = _project_final_claim(
+                member_claim=member["claim"],
+                final_claim_id=final_claim_id,
+                final_claim_text=final_claim_text,
+                merged_claim=merged_claim,
+                member_claims=member_claims,
+                paper_id=paper_id,
+                cluster_id=cluster_id,
+                merged_claim_id=merged_claim_id,
+                review_id=review_id,
+                decision=decision,
+            )
             projected_final_claims[paper_id].append(projected_claim)
             final_evidence_counter[paper_id] += 1
             projected_final_evidences[paper_id].append(
