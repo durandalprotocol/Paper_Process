@@ -331,6 +331,7 @@ def load_config() -> dict[str, Any]:
         group: _read_group(group, repo_config, private_config)
         for group in ALLOWED_GROUPS
     }
+    groups = _bridge_same_vendor_l1_runtime(groups)
     return {
         "repo_credentials_path_present": _repo_credentials_path().exists(),
         "private_config_path_present": bool(

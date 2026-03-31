@@ -1948,6 +1948,7 @@ def run_phase1(
         }
     )
     manifest = load_manifest(run_id)
+    manifest["provider_summary"] = manifest_provider_summary(config)
     update_execution_controls(
         manifest,
         "phase1",
