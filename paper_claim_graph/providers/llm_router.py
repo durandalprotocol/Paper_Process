@@ -14,6 +14,7 @@ def build_llm_tier_route(provider_tier: str, payload: dict[str, Any]) -> dict[st
         "provider_tier": provider_tier,
         "provider": payload["provider"] or provider_tier.lower(),
         "model": payload["model"],
+        "model_role": provider_tier,
         "config_source": payload.get("config_source", "none"),
         "configured": True,
         "degraded": False,
@@ -22,6 +23,7 @@ def build_llm_tier_route(provider_tier: str, payload: dict[str, Any]) -> dict[st
         "sdk_reason": sdk["sdk_reason"],
         "request_mode": sdk["request_mode"],
         "request_path": sdk["request_path"],
+        "transport_surface": sdk.get("transport_surface", "none/none"),
         "reason": f"Live LLM route is available via {sdk['sdk_family']}.",
     }
 
@@ -50,6 +52,7 @@ def resolve_llm_route(config: dict[str, Any]) -> dict[str, Any]:
         "sdk_reason": "No live LLM route selected.",
         "request_mode": "none",
         "request_path": "",
+        "transport_surface": "none/none",
         "config_source": "none",
         "reason": missing_reason,
     }

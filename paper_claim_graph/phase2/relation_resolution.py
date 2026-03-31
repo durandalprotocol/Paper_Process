@@ -164,6 +164,12 @@ MIN_RELATION_SEQUENCE_SCORE = float(
 MIN_CANDIDATE_SIMILARITY = float(
     os.environ.get("PAPER_CLAIM_GRAPH_MIN_CANDIDATE_SIMILARITY") or 0.7
 )
+DRUG_ONLY_MIN_TOKEN_OVERLAP = float(
+    os.environ.get("PAPER_CLAIM_GRAPH_DRUG_ONLY_MIN_TOKEN_OVERLAP") or 0.2
+)
+DRUG_ONLY_MIN_SEQUENCE_SCORE = float(
+    os.environ.get("PAPER_CLAIM_GRAPH_DRUG_ONLY_MIN_SEQUENCE_SCORE") or 0.45
+)
 
 
 def normalize_drug_name(name: str) -> str:
@@ -277,6 +283,9 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "claim_id": claim["claim_id"],
         "paper_id": paper_id,
         "claim": claim,
+        "phase1b_cluster_id": str(
+            claim.get("phase1b_cluster_id") or claim.get("merged_claim_id") or ""
+        ),
         "normalized_drugs": normalized_drugs,
         "token_set": tokens,
         "outcome_anchors": sorted(outcome_anchors),
@@ -337,6 +346,16 @@ def explain_relation_viability(
     elif not same_theme and not shared_drugs and not shared_anchors:
         blocked_reason = "theme_mismatch"
     elif (
+        shared_drugs
+        and not shared_anchors
+        and (
+            not same_theme
+            or token_overlap < DRUG_ONLY_MIN_TOKEN_OVERLAP
+            or sequence_score < DRUG_ONLY_MIN_SEQUENCE_SCORE
+        )
+    ):
+        blocked_reason = "drug_only_without_outcome_alignment"
+    elif (
         not shared_drugs
         and not shared_anchors
         and token_overlap < MIN_RELATION_TOKEN_OVERLAP
@@ -375,6 +394,10 @@ def score_claim_pair(left: dict[str, Any], right: dict[str, Any]) -> float:
     viable, detail = explain_relation_viability(left, right)
     if not viable:
         return 0.0
+    if left.get("phase1b_cluster_id") and left.get("phase1b_cluster_id") == right.get(
+        "phase1b_cluster_id"
+    ):
+        return 0.98
     drug_score = _shared_drug_score(left["normalized_drugs"], right["normalized_drugs"])
     anchor_score = _shared_anchor_score(
         left["outcome_anchors"], right["outcome_anchors"]
@@ -436,6 +459,13 @@ def _heuristic_relation(
         or token_overlap >= 0.12
         or sequence_score >= 0.35
     )
+    if left.get("phase1b_cluster_id") and left.get("phase1b_cluster_id") == right.get(
+        "phase1b_cluster_id"
+    ):
+        relation = "AGREE" if left_direction == right_direction else "REFINE"
+        explanation = f"Both final claims were projected from Phase1 cluster {left.get('phase1b_cluster_id')} and remained aligned after Phase1D review."
+        confidence = round(max(0.82, min(0.98, 0.7 + similarity * 0.25)), 3)
+        return relation, explanation, confidence
     strong_semantic_alignment = (
         bool(shared_drugs)
         or bool(shared_anchors)
@@ -624,14 +654,22 @@ def _build_candidate_pairs(
         for right in records[index + 1 :]:
             if left["paper_id"] == right["paper_id"]:
                 continue
+            if left.get("phase1b_cluster_id") and left.get(
+                "phase1b_cluster_id"
+            ) == right.get("phase1b_cluster_id"):
+                similarity = max(score_claim_pair(left, right), 0.98)
+                ranked_by_claim[left["claim_id"]].append((similarity, left, right))
+                ranked_by_claim[right["claim_id"]].append((similarity, left, right))
+                continue
             similarity = score_claim_pair(left, right)
             viable, detail = explain_relation_viability(left, right)
             if not viable:
                 continue
             relaxed_candidate = bool(detail["shared_anchors"]) or (
                 bool(detail["shared_drugs"])
-                and float(detail["token_overlap"]) >= 0.18
-                and float(detail["sequence_score"]) >= 0.25
+                and bool(detail["same_theme"])
+                and float(detail["token_overlap"]) >= DRUG_ONLY_MIN_TOKEN_OVERLAP
+                and float(detail["sequence_score"]) >= DRUG_ONLY_MIN_SEQUENCE_SCORE
             )
             if similarity < MIN_CANDIDATE_SIMILARITY and not (
                 relaxed_candidate and similarity >= 0.18

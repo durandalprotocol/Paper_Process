@@ -1,0 +1,861 @@
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter, defaultdict
+from hashlib import blake2b
+from typing import Any
+
+import httpx
+from openai import OpenAI
+
+from paper_claim_graph.config import describe_provider_sdk
+from paper_claim_graph.phase1.extract_entities import extract_entities
+from paper_claim_graph.phase1.extract_evidence import extract_evidences
+from paper_claim_graph.phase2.relation_resolution import build_claim_record
+from paper_claim_graph.providers.gemini_native import (
+    call_chat_json as call_gemini_chat_json,
+)
+from paper_claim_graph.providers.llm_router import build_llm_tier_route
+from paper_claim_graph.providers.openai_compatible import (
+    ProviderCallError,
+    call_chat_json as call_openai_chat_json,
+    sanitize_provider_detail,
+    _sdk_base_url,
+)
+
+
+def _normalize_text(value: str) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def _tokenize(value: str) -> list[str]:
+    return re.findall(r"[a-z0-9][a-z0-9\-]{2,}", _normalize_text(value).lower())
+
+
+def _hash_embedding(text: str, dimensions: int = 64) -> list[float]:
+    vector = [0.0] * dimensions
+    for token in _tokenize(text):
+        digest = blake2b(token.encode("utf-8"), digest_size=8).digest()
+        index = int.from_bytes(digest[:4], "big") % dimensions
+        sign = 1.0 if digest[4] % 2 == 0 else -1.0
+        vector[index] += sign
+    return _unit_vector(vector)
+
+
+def _unit_vector(values: list[float]) -> list[float]:
+    norm = math.sqrt(sum(value * value for value in values))
+    if norm <= 0:
+        return [0.0 for _ in values]
+    return [round(value / norm, 8) for value in values]
+
+
+def _cosine(left: list[float], right: list[float]) -> float:
+    if not left or not right or len(left) != len(right):
+        return 0.0
+    return round(sum(a * b for a, b in zip(left, right)), 6)
+
+
+def _embedding_route(config_groups: dict[str, dict[str, Any]] | None) -> dict[str, Any]:
+    group = (config_groups or {}).get("EMBEDDING", {})
+    if group.get("live_ready"):
+        route = build_llm_tier_route("EMBEDDING", group)
+        route["provider_tier"] = "EMBEDDING"
+        return route
+    return {
+        "provider_tier": "EMBEDDING",
+        "provider": group.get("provider") or "none-configured",
+        "model": group.get("model") or "",
+        "model_role": "EMBEDDING",
+        "configured": bool(group.get("configured")),
+        "degraded": True,
+        "mode": "heuristic-fallback",
+        "sdk_family": "none",
+        "sdk_reason": "Embedding provider is not live-ready.",
+        "request_mode": "none",
+        "request_path": "",
+        "transport_surface": "none/none",
+        "config_source": group.get("config_source", "none"),
+        "reason": "Embedding provider is not live-ready.",
+    }
+
+
+def _embed_live_batch(
+    group_payload: dict[str, Any], texts: list[str], timeout_sec: int
+) -> list[list[float]]:
+    runtime = group_payload.get("runtime", {})
+    client = OpenAI(
+        api_key=str(runtime.get("api_key") or ""),
+        base_url=_sdk_base_url(str(runtime.get("base_url") or "")),
+        timeout=timeout_sec,
+        max_retries=0,
+        http_client=httpx.Client(
+            http2=False, timeout=httpx.Timeout(float(timeout_sec))
+        ),
+    )
+    response = client.embeddings.create(
+        model=str(runtime.get("model") or ""), input=texts
+    )
+    return [list(item.embedding) for item in response.data]
+
+
+def embed_texts(
+    texts: list[str],
+    *,
+    config_groups: dict[str, dict[str, Any]] | None,
+    timeout_sec: int = 120,
+    batch_size: int = 32,
+) -> tuple[list[list[float]], dict[str, Any], dict[str, Any]]:
+    route = _embedding_route(config_groups)
+    stats = {
+        "attempted": len(texts),
+        "batched_calls": 0,
+        "single_calls": 0,
+        "fallback_count": 0,
+        "transport_surface": route.get("transport_surface", "none/none"),
+        "degraded": bool(route.get("degraded")),
+        "error": "",
+    }
+    if not texts:
+        return [], route, stats
+    if route.get("degraded"):
+        stats["fallback_count"] = len(texts)
+        return [_hash_embedding(text) for text in texts], route, stats
+
+    group_payload = (config_groups or {}).get("EMBEDDING", {})
+    vectors: list[list[float]] = []
+    try:
+        for start in range(0, len(texts), batch_size):
+            batch = texts[start : start + batch_size]
+            stats["batched_calls"] += 1
+            if len(batch) == 1:
+                stats["single_calls"] += 1
+            vectors.extend(_embed_live_batch(group_payload, batch, timeout_sec))
+        return (
+            [_unit_vector([float(value) for value in vector]) for vector in vectors],
+            route,
+            stats,
+        )
+    except Exception as exc:  # pragma: no cover - network dependent
+        stats["degraded"] = True
+        stats["fallback_count"] = len(texts)
+        stats["error"] = sanitize_provider_detail(str(exc))
+        route = {
+            **route,
+            "degraded": True,
+            "reason": f"Embedding fallback: {stats['error']}",
+        }
+        return [_hash_embedding(text) for text in texts], route, stats
+
+
+def _l2_route(
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    payload = (config_groups or {}).get("L2", {})
+    if payload.get("live_ready"):
+        return build_llm_tier_route("L2", payload), payload
+    return {
+        "provider_tier": "L2",
+        "provider": payload.get("provider") or "none-configured",
+        "model": payload.get("model") or "",
+        "model_role": "L2",
+        "configured": bool(payload.get("configured")),
+        "degraded": True,
+        "mode": "heuristic-fallback",
+        "sdk_family": "none",
+        "sdk_reason": "L2 provider is not live-ready.",
+        "request_mode": "none",
+        "request_path": "",
+        "transport_surface": "none/none",
+        "config_source": payload.get("config_source", "none"),
+        "reason": "L2 provider is not live-ready.",
+    }, payload
+
+
+def _call_l2_json(
+    *,
+    config_groups: dict[str, dict[str, Any]] | None,
+    system_prompt: str,
+    user_prompt: str,
+    expected_json_keys: tuple[str, ...],
+    timeout_sec: int,
+) -> tuple[Any | None, dict[str, Any]]:
+    route, payload = _l2_route(config_groups)
+    metadata = {
+        "used_live_route": False,
+        "degraded": True,
+        "route": route,
+        "error": "",
+    }
+    if route.get("degraded"):
+        return None, metadata
+    try:
+        if route.get("sdk_family") == "gemini-native":
+            parsed, usage = call_gemini_chat_json(
+                payload,
+                system_prompt=system_prompt,
+                user_content=user_prompt,
+                expected_json_keys=expected_json_keys,
+                json_mode=True,
+                temperature=0.0,
+                max_tokens=1400,
+                timeout=timeout_sec,
+            )
+        else:
+            parsed, usage = call_openai_chat_json(
+                payload,
+                system_prompt=system_prompt,
+                user_content=user_prompt,
+                expected_json_keys=expected_json_keys,
+                json_mode=True,
+                temperature=0.0,
+                max_tokens=1400,
+                timeout=timeout_sec,
+            )
+        metadata.update({"used_live_route": True, "degraded": False, "usage": usage})
+        return parsed, metadata
+    except (
+        ProviderCallError,
+        Exception,
+    ) as exc:  # pragma: no cover - network dependent
+        metadata["error"] = sanitize_provider_detail(str(exc))
+        return None, metadata
+
+
+def _collect_retrieval_corpus(
+    phase0_by_paper: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    corpus: list[dict[str, Any]] = []
+    for paper_id, phase0 in phase0_by_paper.items():
+        for chunk in phase0.get("chunks", {}).get("items", []):
+            source_type = str(chunk.get("source_type") or "section")
+            source_ref = chunk.get("source_ref") or {}
+            source_id = (
+                source_ref.get("section_id")
+                or source_ref.get("table_id")
+                or source_ref.get("figure_id")
+                or chunk.get("chunk_id")
+            )
+            corpus.append(
+                {
+                    "corpus_id": str(chunk.get("chunk_id") or source_id),
+                    "paper_id": paper_id,
+                    "type": "chunk" if source_type == "section" else source_type,
+                    "source_id": str(source_id or chunk.get("chunk_id") or ""),
+                    "content": _normalize_text(chunk.get("text") or ""),
+                }
+            )
+    return [item for item in corpus if item["content"]]
+
+
+def _cluster_records(
+    records: list[dict[str, Any]], vectors: list[list[float]], threshold: float
+) -> list[list[int]]:
+    if not records:
+        return []
+    parents = list(range(len(records)))
+
+    def find(index: int) -> int:
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    def union(left: int, right: int):
+        left_root = find(left)
+        right_root = find(right)
+        if left_root != right_root:
+            parents[right_root] = left_root
+
+    for left in range(len(records)):
+        for right in range(left + 1, len(records)):
+            if _cosine(vectors[left], vectors[right]) >= threshold:
+                union(left, right)
+    grouped: defaultdict[int, list[int]] = defaultdict(list)
+    for index in range(len(records)):
+        grouped[find(index)].append(index)
+    return [sorted(indexes) for indexes in grouped.values()]
+
+
+def _cluster_centroid(indexes: list[int], vectors: list[list[float]]) -> list[float]:
+    if not indexes:
+        return []
+    dims = len(vectors[indexes[0]])
+    accumulator = [0.0] * dims
+    for index in indexes:
+        for dim, value in enumerate(vectors[index]):
+            accumulator[dim] += value
+    return _unit_vector(accumulator)
+
+
+def _top_recalls(
+    centroid: list[float],
+    corpus: list[dict[str, Any]],
+    corpus_vectors: list[list[float]],
+    *,
+    limit: int,
+) -> list[dict[str, Any]]:
+    scored = []
+    for index, item in enumerate(corpus):
+        scored.append(
+            (
+                _cosine(centroid, corpus_vectors[index]),
+                item,
+            )
+        )
+    scored.sort(key=lambda item: item[0], reverse=True)
+    recalls = []
+    for score, item in scored[:limit]:
+        recalls.append(
+            {
+                "type": item["type"],
+                "paper_id": item["paper_id"],
+                "source_id": item["source_id"],
+                "corpus_id": item["corpus_id"],
+                "score": round(score, 3),
+                "content": item["content"][:900],
+            }
+        )
+    return recalls
+
+
+def _best_member_claim(
+    member_claims: list[dict[str, Any]], paper_id: str
+) -> dict[str, Any]:
+    same_paper = [item for item in member_claims if item["paper_id"] == paper_id]
+    candidates = same_paper or member_claims
+    return sorted(
+        candidates,
+        key=lambda item: (
+            float(item["claim"].get("score", 0.0) or 0.0),
+            len(str(item["claim"].get("claim_text") or "")),
+        ),
+        reverse=True,
+    )[0]
+
+
+def _heuristic_merge(
+    cluster_id: str, member_claims: list[dict[str, Any]], recalls: list[dict[str, Any]]
+) -> dict[str, Any]:
+    representative = _best_member_claim(member_claims, member_claims[0]["paper_id"])
+    evidence_quotes = [
+        {
+            "paper_id": item["paper_id"],
+            "quote": _normalize_text(
+                item["claim"].get("exact_quote")
+                or item["claim"].get("claim_text")
+                or ""
+            )[:400],
+        }
+        for item in member_claims[:5]
+    ]
+    entities = sorted(
+        {
+            value
+            for item in member_claims
+            for value in (item["claim"].get("drugs") or [])
+            if str(value).strip()
+        }
+    )
+    if not entities:
+        entities = [recall["type"] for recall in recalls[:2] if recall.get("type")]
+    return {
+        "merged_claim": {
+            "cluster_id": cluster_id,
+            "claim_text": representative["claim"].get("claim_text") or "",
+            "exact_quote": representative["claim"].get("exact_quote")
+            or representative["claim"].get("claim_text")
+            or "",
+            "claim_type": representative["claim"].get("claim_type") or "observation",
+            "direction": representative["claim"].get("direction") or "neutral",
+            "strength": representative["claim"].get("strength") or "moderate",
+            "sig_flag": representative["claim"].get("sig_flag") or "unknown",
+            "score": float(representative["claim"].get("score", 0.6) or 0.6),
+            "source_papers": sorted({item["paper_id"] for item in member_claims}),
+            "evidence_quotes": evidence_quotes,
+            "entities": entities,
+            "validation_notes": [
+                f"Fallback merge used representative raw claim for {cluster_id}.",
+                f"Recall bundle size={len(recalls)}.",
+            ],
+        }
+    }
+
+
+def _merge_cluster_with_l2(
+    cluster_id: str,
+    member_claims: list[dict[str, Any]],
+    recalls: list[dict[str, Any]],
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    prompt = {
+        "cluster_id": cluster_id,
+        "member_claims": [
+            {
+                "paper_id": item["paper_id"],
+                "claim_id": item["claim"]["claim_id"],
+                "claim_text": item["claim"].get("claim_text"),
+                "exact_quote": item["claim"].get("exact_quote"),
+                "claim_type": item["claim"].get("claim_type"),
+                "direction": item["claim"].get("direction"),
+                "drugs": item["claim"].get("drugs", []),
+                "stats": item["claim"].get("stats", []),
+            }
+            for item in member_claims[:10]
+        ],
+        "ann_top10": recalls[:10],
+    }
+    payload, metadata = _call_l2_json(
+        config_groups=config_groups,
+        system_prompt=(
+            "You are Phase1C merge. Merge semantically aligned scientific raw claims into one faithful merged claim. "
+            "Return JSON only with key merged_claim."
+        ),
+        user_prompt=(
+            'Return JSON only: {"merged_claim": {"claim_text": str, "exact_quote": str, "claim_type": str, '
+            '"direction": str, "strength": str, "sig_flag": str, "score": number, "source_papers": [str], '
+            '"evidence_quotes": [{"paper_id": str, "quote": str}], "entities": [str], "validation_notes": [str]}}\n\n'
+            + str(prompt)
+        ),
+        expected_json_keys=("merged_claim",),
+        timeout_sec=150,
+    )
+    if isinstance(payload, dict) and isinstance(payload.get("merged_claim"), dict):
+        merged = payload
+        merged["merged_claim"]["cluster_id"] = cluster_id
+        return merged, metadata
+    return _heuristic_merge(cluster_id, member_claims, recalls), metadata
+
+
+def _review_with_l2(
+    merged_claim: dict[str, Any],
+    recalls: list[dict[str, Any]],
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    prompt = {
+        "merged_claim": merged_claim,
+        "ann_top5": recalls[:5],
+    }
+    payload, metadata = _call_l2_json(
+        config_groups=config_groups,
+        system_prompt=(
+            "You are Phase1D review. Audit the merged claim against recalled source material. "
+            "Return JSON only with key review."
+        ),
+        user_prompt=(
+            'Return JSON only: {"review": {"decision": "pass|revise|reject", "final_claim_text": str, '
+            '"review_note": str, "quality_flags": [str]}}\n\n' + str(prompt)
+        ),
+        expected_json_keys=("review",),
+        timeout_sec=150,
+    )
+    if isinstance(payload, dict) and isinstance(payload.get("review"), dict):
+        return payload, metadata
+    return {
+        "review": {
+            "decision": "pass",
+            "final_claim_text": merged_claim.get("claim_text") or "",
+            "review_note": "Fallback review preserved the merged claim because no live L2 review payload was available.",
+            "quality_flags": ["fallback_review"],
+        }
+    }, metadata
+
+
+def run_architecture_pipeline(
+    *,
+    run_id: str,
+    generated_at: str,
+    raw_claims_by_paper: dict[str, dict[str, Any]],
+    raw_evidences_by_paper: dict[str, dict[str, Any]],
+    raw_entities_by_paper: dict[str, dict[str, Any]],
+    phase0_by_paper: dict[str, dict[str, Any]],
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> dict[str, Any]:
+    claim_records: list[dict[str, Any]] = []
+    for paper_id, claims_payload in raw_claims_by_paper.items():
+        for claim in claims_payload.get("items", []):
+            record = build_claim_record(paper_id, claim)
+            record["paper_id"] = paper_id
+            claim_records.append(record)
+
+    corpus = _collect_retrieval_corpus(phase0_by_paper)
+    claim_vectors, embedding_route, embedding_stats = embed_texts(
+        [
+            record["normalized_text"] or record["claim"].get("claim_text") or ""
+            for record in claim_records
+        ],
+        config_groups=config_groups,
+    )
+    corpus_vectors, _, corpus_embedding_stats = embed_texts(
+        [item["content"] for item in corpus],
+        config_groups=config_groups,
+    )
+    embedding_stats["attempted"] = int(embedding_stats.get("attempted", 0)) + int(
+        corpus_embedding_stats.get("attempted", 0)
+    )
+    embedding_stats["batched_calls"] = int(
+        embedding_stats.get("batched_calls", 0)
+    ) + int(corpus_embedding_stats.get("batched_calls", 0))
+    embedding_stats["single_calls"] = int(embedding_stats.get("single_calls", 0)) + int(
+        corpus_embedding_stats.get("single_calls", 0)
+    )
+    embedding_stats["fallback_count"] = int(
+        embedding_stats.get("fallback_count", 0)
+    ) + int(corpus_embedding_stats.get("fallback_count", 0))
+
+    claim_index = {
+        record["claim"]["claim_id"]: index for index, record in enumerate(claim_records)
+    }
+    cross_clusters_idx = _cluster_records(claim_records, claim_vectors, 0.9)
+    intra_clusters = []
+    for paper_id in sorted(raw_claims_by_paper):
+        paper_indexes = [
+            index
+            for index, record in enumerate(claim_records)
+            if record["paper_id"] == paper_id
+        ]
+        if not paper_indexes:
+            continue
+        local_clusters = _cluster_records(
+            [claim_records[index] for index in paper_indexes],
+            [claim_vectors[index] for index in paper_indexes],
+            0.85,
+        )
+        for local_index, cluster in enumerate(local_clusters, start=1):
+            mapped = [paper_indexes[index] for index in cluster]
+            intra_clusters.append(
+                {
+                    "cluster_id": f"{paper_id}:intra:{local_index:03d}",
+                    "paper_id": paper_id,
+                    "claim_ids": [
+                        claim_records[index]["claim"]["claim_id"] for index in mapped
+                    ],
+                }
+            )
+
+    coverage_gaps = []
+    for corpus_index, corpus_item in enumerate(corpus):
+        if corpus_item["type"] != "chunk":
+            continue
+        max_similarity = max(
+            (_cosine(corpus_vectors[corpus_index], vector) for vector in claim_vectors),
+            default=0.0,
+        )
+        if max_similarity < 0.5:
+            coverage_gaps.append(
+                {
+                    "paper_id": corpus_item["paper_id"],
+                    "corpus_id": corpus_item["corpus_id"],
+                    "score": round(max_similarity, 3),
+                    "content": corpus_item["content"][:500],
+                }
+            )
+
+    cluster_recalls = []
+    merged_claims_global = []
+    review_results = []
+    review_notes = []
+    projected_final_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
+    projected_final_evidences: defaultdict[str, list[dict[str, Any]]] = defaultdict(
+        list
+    )
+    projected_final_entities: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
+    final_claim_counter: defaultdict[str, int] = defaultdict(int)
+    final_evidence_counter: defaultdict[str, int] = defaultdict(int)
+    final_entity_counter: defaultdict[str, int] = defaultdict(int)
+
+    for cluster_number, indexes in enumerate(cross_clusters_idx, start=1):
+        member_claims = [claim_records[index] for index in indexes]
+        cluster_id = f"phase1b:cross:{cluster_number:03d}"
+        centroid = _cluster_centroid(indexes, claim_vectors)
+        ann_top10 = _top_recalls(centroid, corpus, corpus_vectors, limit=10)
+        cluster_recalls.append(
+            {
+                "cluster_id": cluster_id,
+                "claim_ids": [item["claim"]["claim_id"] for item in member_claims],
+                "source_papers": sorted({item["paper_id"] for item in member_claims}),
+                "ann_top10": ann_top10,
+            }
+        )
+        merged_payload, merge_meta = _merge_cluster_with_l2(
+            cluster_id, member_claims, ann_top10, config_groups
+        )
+        merged = merged_payload["merged_claim"]
+        merged_claim_id = f"merged:{cluster_number:03d}"
+        merged_claim = {
+            "merged_claim_id": merged_claim_id,
+            "phase1b_cluster_id": cluster_id,
+            "claim_text": _normalize_text(merged.get("claim_text") or ""),
+            "exact_quote": _normalize_text(
+                merged.get("exact_quote") or merged.get("claim_text") or ""
+            ),
+            "claim_type": str(merged.get("claim_type") or "observation"),
+            "direction": str(merged.get("direction") or "neutral"),
+            "strength": str(merged.get("strength") or "moderate"),
+            "sig_flag": str(merged.get("sig_flag") or "unknown"),
+            "score": float(merged.get("score", 0.6) or 0.6),
+            "source_papers": sorted(
+                {str(item) for item in (merged.get("source_papers") or [])}
+                or {item["paper_id"] for item in member_claims}
+            ),
+            "l1_raw_claim_ids": [item["claim"]["claim_id"] for item in member_claims],
+            "validation_notes": [
+                str(item)
+                for item in (merged.get("validation_notes") or [])
+                if str(item).strip()
+            ],
+            "merge_used_live_route": bool(merge_meta.get("used_live_route")),
+            "ann_top10": ann_top10,
+        }
+        merged_claims_global.append(merged_claim)
+
+        review_payload, review_meta = _review_with_l2(
+            merged_claim, ann_top10, config_groups
+        )
+        review = review_payload["review"]
+        decision = str(review.get("decision") or "pass").lower()
+        if decision not in {"pass", "revise", "reject"}:
+            decision = "pass"
+        final_claim_text = _normalize_text(
+            review.get("final_claim_text") or merged_claim["claim_text"]
+        )
+        review_id = f"review:{cluster_number:03d}"
+        review_results.append(
+            {
+                "review_id": review_id,
+                "merged_claim_id": merged_claim_id,
+                "phase1b_cluster_id": cluster_id,
+                "decision": decision,
+                "used_live_route": bool(review_meta.get("used_live_route")),
+                "quality_flags": [
+                    str(item)
+                    for item in (review.get("quality_flags") or [])
+                    if str(item).strip()
+                ],
+            }
+        )
+        review_notes.append(
+            {
+                "review_id": review_id,
+                "merged_claim_id": merged_claim_id,
+                "phase1b_cluster_id": cluster_id,
+                "decision": decision,
+                "note": _normalize_text(review.get("review_note") or "")
+                or "No review note provided.",
+                "final_claim_text": final_claim_text,
+                "source_papers": merged_claim["source_papers"],
+            }
+        )
+        if decision == "reject":
+            continue
+
+        entity_seed = sorted(
+            {str(item) for item in (merged.get("entities") or []) if str(item).strip()}
+        )
+        for paper_id in merged_claim["source_papers"]:
+            member = _best_member_claim(member_claims, paper_id)
+            final_claim_counter[paper_id] += 1
+            final_claim_id = f"{paper_id}:final:{final_claim_counter[paper_id]:03d}"
+            projected_claim = {
+                **member["claim"],
+                "claim_id": final_claim_id,
+                "paper_id": paper_id,
+                "claim_text": final_claim_text,
+                "exact_quote": member["claim"].get("exact_quote")
+                or merged_claim["exact_quote"],
+                "source_papers": merged_claim["source_papers"],
+                "phase1b_cluster_id": cluster_id,
+                "merged_claim_id": merged_claim_id,
+                "review_id": review_id,
+                "decision": decision,
+                "global_claim_id": merged_claim_id,
+                "l1_raw_claim_ids": [
+                    item["claim"]["claim_id"]
+                    for item in member_claims
+                    if item["paper_id"] == paper_id
+                ],
+                "score": merged_claim["score"],
+                "claim_type": merged_claim["claim_type"],
+                "direction": merged_claim["direction"],
+                "strength": merged_claim["strength"],
+                "sig_flag": merged_claim["sig_flag"],
+            }
+            projected_final_claims[paper_id].append(projected_claim)
+            final_evidence_counter[paper_id] += 1
+            projected_final_evidences[paper_id].append(
+                {
+                    "evidence_id": f"{paper_id}:final-evidence:{final_evidence_counter[paper_id]:03d}",
+                    "claim_id": final_claim_id,
+                    "chunk_id": member["claim"].get("chunk_id"),
+                    "section_id": member["claim"].get("section_id"),
+                    "text_span": member["claim"].get("exact_quote") or final_claim_text,
+                    "exact_quote": member["claim"].get("exact_quote")
+                    or final_claim_text,
+                    "stance": "support",
+                    "type": "statistical"
+                    if member["claim"].get("stats")
+                    else "empirical",
+                    "strength": 4 if member["claim"].get("stats") else 3,
+                    "char_start": member["claim"].get("char_start", 0),
+                    "char_end": member["claim"].get("char_end", 0),
+                    "location_hint": member["claim"].get("section_id")
+                    or member["claim"].get("chunk_id")
+                    or "unknown",
+                    "confidence": 0.9 if decision == "pass" else 0.78,
+                    "review_id": review_id,
+                }
+            )
+            entity_payload = extract_entities(
+                {"items": [projected_claim]},
+                phase0_by_paper[paper_id]["sections"],
+                paper_id,
+                run_id,
+                generated_at,
+            )
+            for item in entity_payload.get("items", []):
+                final_entity_counter[paper_id] += 1
+                projected_final_entities[paper_id].append(
+                    {
+                        **item,
+                        "entity_id": f"{paper_id}:final-entity:{final_entity_counter[paper_id]:03d}",
+                        "linked_claim_ids": [final_claim_id],
+                    }
+                )
+            if entity_seed and not projected_final_entities[paper_id]:
+                for entity_name in entity_seed:
+                    final_entity_counter[paper_id] += 1
+                    projected_final_entities[paper_id].append(
+                        {
+                            "entity_id": f"{paper_id}:final-entity:{final_entity_counter[paper_id]:03d}",
+                            "entity_name": entity_name,
+                            "canonical_name": entity_name,
+                            "entity_type": "Concept",
+                            "linked_claim_ids": [final_claim_id],
+                        }
+                    )
+
+    phase1b = {
+        "run_id": run_id,
+        "phase": "phase1b",
+        "generated_at": generated_at,
+        "route": embedding_route,
+        "embedding_stats": embedding_stats,
+        "intra_clusters": intra_clusters,
+        "cross_clusters": [
+            {
+                "cluster_id": item["cluster_id"],
+                "claim_ids": item["claim_ids"],
+                "source_papers": item["source_papers"],
+                "ann_top10": item["ann_top10"],
+            }
+            for item in cluster_recalls
+        ],
+        "coverage_gaps": coverage_gaps,
+        "supplement_claims": [],
+        "cluster_recalls": cluster_recalls,
+        "summary": {
+            "raw_claim_count": len(claim_records),
+            "cross_cluster_count": len(cluster_recalls),
+            "coverage_gap_count": len(coverage_gaps),
+        },
+    }
+    phase1c = {
+        "run_id": run_id,
+        "phase": "phase1c",
+        "generated_at": generated_at,
+        "merged_claims": merged_claims_global,
+        "summary": {
+            "merged_claim_count": len(merged_claims_global),
+            "multi_paper_merged_count": sum(
+                1
+                for item in merged_claims_global
+                if len(item.get("source_papers", [])) >= 2
+            ),
+        },
+    }
+    phase1d = {
+        "run_id": run_id,
+        "phase": "phase1d",
+        "generated_at": generated_at,
+        "review_results": review_results,
+        "review_notes": review_notes,
+        "final_claims": [
+            item for items in projected_final_claims.values() for item in items
+        ],
+        "final_evidences": [
+            item for items in projected_final_evidences.values() for item in items
+        ],
+        "final_entities": [
+            item for items in projected_final_entities.values() for item in items
+        ],
+        "summary": {
+            "review_result_count": len(review_results),
+            "review_note_count": len(review_notes),
+            "final_claim_count": sum(
+                len(items) for items in projected_final_claims.values()
+            ),
+            "final_evidence_count": sum(
+                len(items) for items in projected_final_evidences.values()
+            ),
+            "final_entity_count": sum(
+                len(items) for items in projected_final_entities.values()
+            ),
+        },
+    }
+    by_paper = {}
+    for paper_id in raw_claims_by_paper:
+        raw_claim_ids = {
+            item["claim_id"] for item in raw_claims_by_paper[paper_id].get("items", [])
+        }
+        phase1b_links = [
+            {
+                "cluster_id": item["cluster_id"],
+                "claim_ids": [
+                    claim_id
+                    for claim_id in item["claim_ids"]
+                    if claim_id in raw_claim_ids
+                ],
+                "ann_top10": item["ann_top10"],
+            }
+            for item in cluster_recalls
+            if any(claim_id in raw_claim_ids for claim_id in item["claim_ids"])
+        ]
+        by_paper[paper_id] = {
+            "phase1b": {
+                "clusters": phase1b_links,
+                "coverage_gaps": [
+                    item for item in coverage_gaps if item["paper_id"] == paper_id
+                ],
+            },
+            "phase1c": {
+                "merged_claims": [
+                    item
+                    for item in merged_claims_global
+                    if paper_id in item.get("source_papers", [])
+                ],
+            },
+            "phase1d": {
+                "review_results": [
+                    item
+                    for item in review_results
+                    if any(
+                        note["review_id"] == item["review_id"]
+                        and paper_id in note["source_papers"]
+                        for note in review_notes
+                    )
+                ],
+                "review_notes": [
+                    item for item in review_notes if paper_id in item["source_papers"]
+                ],
+                "final_claims": projected_final_claims[paper_id],
+                "final_evidences": projected_final_evidences[paper_id],
+                "final_entities": projected_final_entities[paper_id],
+            },
+        }
+    return {
+        "phase1b": phase1b,
+        "phase1c": phase1c,
+        "phase1d": phase1d,
+        "by_paper": by_paper,
+        "embedding_stats": embedding_stats,
+    }

@@ -414,12 +414,14 @@ def _refresh_route_identity(
         "provider_tier",
         "provider",
         "model",
+        "model_role",
         "config_source",
         "configured",
         "sdk_family",
         "sdk_reason",
         "request_mode",
         "request_path",
+        "transport_surface",
     ]:
         route_result[key] = selected_route[key]
     return route_result

@@ -77,6 +77,11 @@ def build_final_output(
                 cluster_ids_by_claim[claim_id_text].append(cluster_id)
     for claim in claims:
         claim["cluster_ids"] = cluster_ids_by_claim.get(claim["claim_id"], [])
+    claims_without_cluster = [
+        str(item.get("claim_id") or "")
+        for item in claims
+        if not item.get("cluster_ids")
+    ]
 
     claim_ids = {
         str(item.get("claim_id") or "") for item in claims if item.get("claim_id")
@@ -159,6 +164,7 @@ def build_final_output(
             "entity_count": len(entities),
             "relation_count": len(relations.get("items", [])),
             "cluster_count": len(clusters.get("clusters", [])),
+            "claims_without_cluster_count": len(claims_without_cluster),
             "closed_loop_passed": closed_loop_passed,
             "dangling_evidence_count": len(dangling_evidence_ids),
             "dangling_entity_link_count": len(dangling_entity_links),
@@ -174,6 +180,7 @@ def build_final_output(
             "dangling_cluster_claim_ids": dangling_cluster_claim_ids,
             "dangling_cluster_paper_ids": dangling_cluster_paper_ids,
             "dangling_matrix_cluster_ids": dangling_matrix_cluster_ids,
+            "claims_without_cluster": claims_without_cluster,
         },
         "notes": [
             "final_output aggregates the current-scope claims/evidences/entities with Phase2/Phase3 cross-paper outputs.",

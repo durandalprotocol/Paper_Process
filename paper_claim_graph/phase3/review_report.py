@@ -14,6 +14,8 @@ def build_review_report(
     papers = []
     degraded_paper_count = 0
     rejected_claim_count = 0
+    review_note_count = 0
+    revise_count = 0
     claims_without_evidence_count = 0
     entities_without_links_count = 0
 
@@ -23,7 +25,9 @@ def build_review_report(
         evidences_payload = evidences_by_paper[paper_id]
         entities_payload = entities_by_paper[paper_id]
         route = claims_payload.get("route", {})
+        telemetry = route.get("telemetry", {}) if isinstance(route, dict) else {}
         rejected_claims = claims_payload.get("rejected_claims", [])
+        review_notes = claims_payload.get("review_notes", []) or []
         evidence_claim_ids = {
             str(item.get("claim_id") or "")
             for item in evidences_payload.get("items", [])
@@ -43,12 +47,28 @@ def build_review_report(
         if route.get("degraded"):
             degraded_paper_count += 1
         rejected_claim_count += len(rejected_claims)
+        review_note_count += len(review_notes)
+        revise_count += sum(
+            1
+            for item in review_notes
+            if str(item.get("decision") or "").lower() == "revise"
+        )
         claims_without_evidence_count += len(claims_without_evidence)
         entities_without_links_count += len(entities_without_links)
         papers.append(
             {
                 "paper_id": paper_id,
                 "route_degraded": bool(route.get("degraded")),
+                "provider_error_count": int(
+                    telemetry.get("provider_error_count", 0) or 0
+                ),
+                "api_success_ratio": float(
+                    telemetry.get("api_success_ratio", 1.0) or 1.0
+                ),
+                "degraded_claim_ratio": float(
+                    telemetry.get("degraded_claim_ratio", 0.0) or 0.0
+                ),
+                "review_notes": review_notes,
                 "quality_flags": [
                     str(item)
                     for item in route.get("quality_flags", [])
@@ -64,8 +84,8 @@ def build_review_report(
         )
 
     notes = [
-        "review_report is a current-scope audit bundle over extracted claims/evidences/entities.",
-        "It exposes degraded routes, rejected claims, and reference gaps without claiming Phase1D human-equivalent review completeness.",
+        "review_report summarizes Phase1D review notes projected into the current per-paper surface.",
+        "It still reports degraded routes and reference gaps, but its primary source is Phase1D review notes rather than raw extraction audit gaps.",
     ]
     if degraded_paper_count:
         notes.append("At least one paper remained on a degraded extraction route.")
@@ -82,6 +102,8 @@ def build_review_report(
             "paper_count": len(papers),
             "degraded_paper_count": degraded_paper_count,
             "rejected_claim_count": rejected_claim_count,
+            "review_note_count": review_note_count,
+            "revise_count": revise_count,
             "claims_without_evidence_count": claims_without_evidence_count,
             "entities_without_links_count": entities_without_links_count,
         },

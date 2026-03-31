@@ -41,6 +41,7 @@ from paper_claim_graph.phase0.clean import normalize_markdown
 from paper_claim_graph.phase0.figures import extract_figures
 from paper_claim_graph.phase0.sectioning import extract_sections
 from paper_claim_graph.phase0.tables import extract_tables
+from paper_claim_graph.phase1.architecture_pipeline import run_architecture_pipeline
 from paper_claim_graph.phase1.extract_claims import extract_claims
 from paper_claim_graph.phase1.extract_entities import extract_entities
 from paper_claim_graph.phase1.extract_evidence import extract_evidences
@@ -1160,6 +1161,8 @@ def _evaluate_phase1_gate(
 
 def _evaluate_phase2_gate(
     manifest: dict[str, Any],
+    claims_by_paper: dict[str, dict[str, Any]],
+    evidences_by_paper: dict[str, dict[str, Any]],
     graph: dict[str, Any],
     relations: dict[str, Any],
     confidence: dict[str, Any],
@@ -1168,20 +1171,10 @@ def _evaluate_phase2_gate(
     warnings: list[str] = []
     expected_paper_count = len(manifest["papers"])
     expected_claim_count = sum(
-        paper.get("phases", {})
-        .get("phase1", {})
-        .get("gate", {})
-        .get("metrics", {})
-        .get("claim_count", 0)
-        for paper in manifest["papers"]
+        len(payload.get("items", [])) for payload in claims_by_paper.values()
     )
     expected_evidence_count = sum(
-        paper.get("phases", {})
-        .get("phase1", {})
-        .get("gate", {})
-        .get("metrics", {})
-        .get("evidence_count", 0)
-        for paper in manifest["papers"]
+        len(payload.get("items", [])) for payload in evidences_by_paper.values()
     )
     if (
         graph["summary"].get("paper_count") != expected_paper_count
@@ -1295,13 +1288,15 @@ def _evaluate_phase3_gate(
             item for item in cluster_items if len(item.get("paper_ids", [])) >= 2
         ]
         if relation_count == 0 and not multi_paper_clusters:
-            warnings.append("P3-G01-no-semantic-links")
+            failures.append("P3-G01-no-semantic-links")
         elif independent_only and not multi_paper_clusters:
-            warnings.append("P3-G01-independent-only")
+            failures.append("P3-G01-independent-only")
         elif len(cluster_items) >= paper_count or not multi_paper_clusters:
             failures.append("P3-G01")
         elif len(multi_paper_clusters) / max(1, len(cluster_items)) < 0.3:
             failures.append("P3-G01")
+    if final_output.get("summary", {}).get("claims_without_cluster_count", 0) > 0:
+        failures.append("P3-G10")
     for item in cluster_items:
         representative = str(item.get("representative") or "").strip()
         if len(representative) < 30 or representative.lower() in {
@@ -2003,6 +1998,12 @@ def run_phase1(
     paper_routes: list[dict[str, Any]] = []
     phase1_latency_values_ms: list[int] = []
     phase1_paper_durations_sec: list[float] = []
+    raw_claims_by_paper: dict[str, Any] = {}
+    raw_evidences_by_paper: dict[str, Any] = {}
+    raw_entities_by_paper: dict[str, Any] = {}
+    phase0_by_paper: dict[str, Any] = {}
+    extraction_payloads_by_paper: dict[str, Any] = {}
+    extraction_paths_by_paper: dict[str, Path] = {}
     for paper in manifest["papers"]:
         paper_started_perf = perf_counter()
         generated_at = now_iso()
@@ -2023,6 +2024,12 @@ def run_phase1(
         phase0_sections, phase0_tables, phase0_figures, phase0_chunks = (
             _rebuild_phase0_runtime_inputs(text_payload, visuals_payload)
         )
+        phase0_by_paper[paper["paper_id"]] = {
+            "sections": phase0_sections,
+            "tables": phase0_tables,
+            "figures": phase0_figures,
+            "chunks": phase0_chunks,
+        }
         paper_dir = run_dir / "papers" / paper["paper_id"] / "phase1"
         claims = extract_claims(
             phase0_chunks,
@@ -2050,6 +2057,9 @@ def run_phase1(
         entities = extract_entities(
             claims, phase0_sections, paper["paper_id"], run_id, generated_at
         )
+        raw_claims_by_paper[paper["paper_id"]] = claims
+        raw_evidences_by_paper[paper["paper_id"]] = evidences
+        raw_entities_by_paper[paper["paper_id"]] = entities
         extraction_payload = {
             "run_id": run_id,
             "paper_id": paper["paper_id"],
@@ -2060,6 +2070,9 @@ def run_phase1(
             "claims": claims["items"],
             "evidences": evidences["items"],
             "entities": entities["items"],
+            "raw_claims": claims["items"],
+            "raw_evidences": evidences["items"],
+            "raw_entities": entities["items"],
             "rejected_claims": claims.get("rejected_claims", []),
             "summary": {
                 "claim_count": len(claims["items"]),
@@ -2074,7 +2087,8 @@ def run_phase1(
             },
         }
         extraction_path = paper_dir / "extraction.json"
-        _write_validated_json(extraction_path, extraction_payload, "phase1-extraction")
+        extraction_payloads_by_paper[paper["paper_id"]] = extraction_payload
+        extraction_paths_by_paper[paper["paper_id"]] = extraction_path
         phase1_gate = _evaluate_phase1_gate(
             phase0_sections, phase0_chunks, claims, evidences, entities
         )
@@ -2141,6 +2155,66 @@ def run_phase1(
             provider_tier=paper_route["provider_tier"],
             degraded=paper_route["degraded"],
             artifact_path=_as_posix(extraction_path),
+        )
+
+    phase1_architecture = run_architecture_pipeline(
+        run_id=run_id,
+        generated_at=generated_at,
+        raw_claims_by_paper=raw_claims_by_paper,
+        raw_evidences_by_paper=raw_evidences_by_paper,
+        raw_entities_by_paper=raw_entities_by_paper,
+        phase0_by_paper=phase0_by_paper,
+        config_groups=config["groups"],
+    )
+    phase1_graph_dir = run_dir / "graph" / "phase1"
+    phase1_graph_dir.mkdir(parents=True, exist_ok=True)
+    phase1b_path = phase1_graph_dir / "phase1b.json"
+    phase1c_path = phase1_graph_dir / "phase1c.json"
+    phase1d_path = phase1_graph_dir / "phase1d.json"
+    save_json(phase1b_path, phase1_architecture["phase1b"])
+    save_json(phase1c_path, phase1_architecture["phase1c"])
+    save_json(phase1d_path, phase1_architecture["phase1d"])
+    phase_artifacts.extend(
+        [_as_posix(phase1b_path), _as_posix(phase1c_path), _as_posix(phase1d_path)]
+    )
+    for paper in manifest["papers"]:
+        paper_id = paper["paper_id"]
+        extraction_payload = extraction_payloads_by_paper[paper_id]
+        projected = phase1_architecture["by_paper"].get(paper_id, {})
+        final_claims = projected.get("phase1d", {}).get("final_claims", [])
+        final_evidences = projected.get("phase1d", {}).get("final_evidences", [])
+        final_entities = projected.get("phase1d", {}).get("final_entities", [])
+        extraction_payload.update(
+            {
+                "claims": final_claims or extraction_payload.get("raw_claims", []),
+                "evidences": final_evidences
+                or extraction_payload.get("raw_evidences", []),
+                "entities": final_entities
+                or extraction_payload.get("raw_entities", []),
+                "phase1b": projected.get("phase1b", {}),
+                "phase1c": projected.get("phase1c", {}),
+                "phase1d": projected.get("phase1d", {}),
+                "summary": {
+                    **extraction_payload.get("summary", {}),
+                    "raw_claim_count": len(extraction_payload.get("raw_claims", [])),
+                    "raw_evidence_count": len(
+                        extraction_payload.get("raw_evidences", [])
+                    ),
+                    "raw_entity_count": len(extraction_payload.get("raw_entities", [])),
+                    "final_claim_count": len(final_claims),
+                    "final_evidence_count": len(final_evidences),
+                    "final_entity_count": len(final_entities),
+                    "phase1b_cluster_count": len(
+                        projected.get("phase1b", {}).get("clusters", [])
+                    ),
+                    "review_note_count": len(
+                        projected.get("phase1d", {}).get("review_notes", [])
+                    ),
+                },
+            }
+        )
+        _write_validated_json(
+            extraction_paths_by_paper[paper_id], extraction_payload, "phase1-extraction"
         )
 
     phase1_failures = [
@@ -2239,6 +2313,7 @@ def run_phase1(
             ),
             "p95_latency_ms": _percentile_int(phase1_latency_values_ms, 95),
         },
+        embedding_stats=phase1_architecture.get("embedding_stats", {}),
     )
     log_data(
         "run:telemetry",
@@ -2279,24 +2354,34 @@ def _load_phase1_by_paper(
         extraction_path = run_dir / "papers" / paper_id / "phase1" / "extraction.json"
         validate_file(extraction_path, "phase1-extraction", strict=True)
         extraction = _load_json(extraction_path)
+        final_claims = extraction.get("phase1d", {}).get(
+            "final_claims"
+        ) or extraction.get("claims", [])
+        final_evidences = extraction.get("phase1d", {}).get(
+            "final_evidences"
+        ) or extraction.get("evidences", [])
+        final_entities = extraction.get("phase1d", {}).get(
+            "final_entities"
+        ) or extraction.get("entities", [])
         claims_by_paper[paper_id] = {
-            "items": extraction.get("claims", []),
+            "items": final_claims,
             "route": extraction.get("route", {}),
             "summary": {
-                "claim_count": len(extraction.get("claims", [])),
+                "claim_count": len(final_claims),
                 "priority_chunk_count": extraction.get("summary", {}).get(
                     "priority_chunk_count", 0
                 ),
             },
             "rejected_claims": extraction.get("rejected_claims", []),
+            "review_notes": extraction.get("phase1d", {}).get("review_notes", []),
         }
         evidences_by_paper[paper_id] = {
-            "items": extraction.get("evidences", []),
-            "summary": {"evidence_count": len(extraction.get("evidences", []))},
+            "items": final_evidences,
+            "summary": {"evidence_count": len(final_evidences)},
         }
         entities_by_paper[paper_id] = {
-            "items": extraction.get("entities", []),
-            "summary": {"entity_count": len(extraction.get("entities", []))},
+            "items": final_entities,
+            "summary": {"entity_count": len(final_entities)},
         }
     return claims_by_paper, evidences_by_paper, entities_by_paper
 
@@ -2317,11 +2402,16 @@ def _validate_phase1_for_phase2(manifest: dict[str, Any], run_dir: Path):
             text_payload, visuals_payload
         )
         extraction = _load_json(extraction_path)
+        raw_claims = extraction.get("raw_claims") or extraction.get("claims", [])
+        raw_evidences = extraction.get("raw_evidences") or extraction.get(
+            "evidences", []
+        )
+        raw_entities = extraction.get("raw_entities") or extraction.get("entities", [])
         phase1 = {
             "claims": {
-                "items": extraction.get("claims", []),
+                "items": raw_claims,
                 "summary": {
-                    "claim_count": len(extraction.get("claims", [])),
+                    "claim_count": len(raw_claims),
                     "priority_chunk_count": extraction.get("summary", {}).get(
                         "priority_chunk_count", 0
                     ),
@@ -2329,12 +2419,12 @@ def _validate_phase1_for_phase2(manifest: dict[str, Any], run_dir: Path):
                 "rejected_claims": extraction.get("rejected_claims", []),
             },
             "evidences": {
-                "items": extraction.get("evidences", []),
-                "summary": {"evidence_count": len(extraction.get("evidences", []))},
+                "items": raw_evidences,
+                "summary": {"evidence_count": len(raw_evidences)},
             },
             "entities": {
-                "items": extraction.get("entities", []),
-                "summary": {"entity_count": len(extraction.get("entities", []))},
+                "items": raw_entities,
+                "summary": {"entity_count": len(raw_entities)},
             },
         }
         gate = _evaluate_phase1_gate(
@@ -2436,7 +2526,14 @@ def run_phase2(
         _as_posix(relations_path),
         _as_posix(confidence_path),
     ]
-    phase2_gate = _evaluate_phase2_gate(manifest, graph, relations, confidence)
+    phase2_gate = _evaluate_phase2_gate(
+        manifest,
+        claims_by_paper,
+        evidences_by_paper,
+        graph,
+        relations,
+        confidence,
+    )
     degraded = bool(relations.get("route", {}).get("degraded")) or not confidence.get(
         "propagation", {}
     ).get("converged", False)

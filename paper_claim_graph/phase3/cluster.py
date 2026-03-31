@@ -32,6 +32,7 @@ TYPE_PRIORITY = [
     "limitation",
     "mechanism",
 ]
+ALLOWED_SINGLETON_TYPES = set(TYPE_PRIORITY) | {"observation"}
 THEME_TO_CLUSTER = {
     "agent_superiority": "agent_superiority",
     "weight_loss_vs_placebo": "weight_loss_efficacy",
@@ -47,11 +48,14 @@ def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
     claim = record["claim"]
     if not str(claim.get("claim_text") or "").strip():
         return False
-    if claim.get("claim_type") not in set(TYPE_PRIORITY) | {"observation"}:
-        return False
     if confidence_value < 0.0:
         return False
     return True
+
+
+def _phase3_claim_type(claim: dict[str, Any]) -> str:
+    claim_type = str(claim.get("claim_type") or "observation")
+    return claim_type if claim_type in ALLOWED_SINGLETON_TYPES else "observation"
 
 
 def _cluster_key(record: dict[str, Any]) -> str:
@@ -88,7 +92,7 @@ def _singleton_cluster(
         "cluster_id": cluster_index,
         "representative": claim.get("claim_text"),
         "global_confidence": round(confidence_lookup.get(claim["claim_id"], 0.0), 3),
-        "type": claim.get("claim_type", "observation"),
+        "type": _phase3_claim_type(claim),
         "direction": claim.get("direction", "neutral"),
         "claim_ids": [claim["claim_id"]],
         "paper_ids": [paper_id],
@@ -203,6 +207,7 @@ def build_clusters(
                 "paper_id": paper_id,
                 "theme_bucket": record["theme_bucket"],
                 "cluster_key": _cluster_key(record),
+                "phase3_type": _phase3_claim_type(claim),
             }
 
     adjacency: defaultdict[str, set[str]] = defaultdict(set)
@@ -409,6 +414,10 @@ def build_clusters(
     multi_paper_clusters = sum(
         1 for cluster in clusters if len(cluster["paper_ids"]) >= 2
     )
+    clustered_claim_ids = {
+        claim_id for cluster in clusters for claim_id in cluster.get("claim_ids", [])
+    }
+    claims_without_cluster_count = max(0, eligible_count - len(clustered_claim_ids))
     return {
         "run_id": run_id,
         "phase": "phase3",
@@ -422,10 +431,12 @@ def build_clusters(
         "summary": {
             "cluster_count": len(clusters),
             "eligible_claim_count": eligible_count,
+            "final_claim_count": len(claim_records),
             "filtered_singleton_count": filtered_singleton_count,
             "relation_count": relation_count,
             "linked_relation_count": linked_relation_count,
             "independent_relation_count": independent_relation_count,
+            "claims_without_cluster_count": claims_without_cluster_count,
             "independent_only": bool(
                 relation_count > 0
                 and linked_relation_count == 0

@@ -199,6 +199,7 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
             "sdk_reason": "Provider group is not live-ready.",
             "request_mode": "none",
             "request_path": "",
+            "transport_surface": "none/none",
         }
 
     runtime = group_payload.get("runtime", {})
@@ -214,26 +215,36 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
     model_is_gemini = model_lower.startswith("gemini") or "/gemini" in model_lower
 
     if host.endswith("openrouter.ai") or provider_lower == "openrouter":
+        request_mode = "embeddings" if group_name == "EMBEDDING" else "chat.completions"
+        request_path = (
+            "/embeddings" if request_mode == "embeddings" else "/chat/completions"
+        )
         return {
             "sdk_family": "openai-compatible",
             "sdk_reason": "OpenRouter stays on the OpenAI-compatible SDK even when the model name is Gemini-branded.",
-            "request_mode": "chat.completions",
-            "request_path": "/chat/completions",
+            "request_mode": request_mode,
+            "request_path": request_path,
+            "transport_surface": f"openai-compatible/{request_mode}",
         }
 
     if provider_lower in OPENAI_COMPATIBLE_PROVIDER_HINTS and group_name in {
         "L2",
         "EMBEDDING",
     }:
-        request_mode = "chat.completions" if group_name == "EMBEDDING" else "responses"
+        request_mode = "embeddings" if group_name == "EMBEDDING" else "responses"
         request_path = (
-            "/responses" if request_mode == "responses" else "/chat/completions"
+            "/responses"
+            if request_mode == "responses"
+            else "/embeddings"
+            if request_mode == "embeddings"
+            else "/chat/completions"
         )
         return {
             "sdk_family": "openai-compatible",
             "sdk_reason": "Provider family is pinned to the OpenAI-compatible SDK for L1/L2/embedding runtime unification.",
             "request_mode": request_mode,
             "request_path": request_path,
+            "transport_surface": f"openai-compatible/{request_mode}",
         }
 
     if (
@@ -249,6 +260,7 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
             "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
             "request_mode": "generate_content",
             "request_path": "/models/*:generateContent",
+            "transport_surface": "gemini-native/generate_content",
         }
 
     if _looks_openai_compatible_surface(host, path) or provider_lower in {
@@ -271,6 +283,7 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
             "sdk_reason": sdk_reason,
             "request_mode": request_mode,
             "request_path": request_path,
+            "transport_surface": f"openai-compatible/{request_mode}",
         }
 
     request_mode = (
@@ -284,6 +297,7 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
         "sdk_reason": "Defaulting to the OpenAI-compatible SDK unless provider and base_url indicate a Gemini-native route.",
         "request_mode": request_mode,
         "request_path": request_path,
+        "transport_surface": f"openai-compatible/{request_mode}",
     }
 
 
@@ -364,6 +378,10 @@ def manifest_provider_summary(config: dict[str, Any]) -> dict[str, Any]:
                 "sdk_reason": describe_provider_sdk(payload)["sdk_reason"],
                 "request_mode": describe_provider_sdk(payload)["request_mode"],
                 "request_path": describe_provider_sdk(payload)["request_path"],
+                "transport_surface": describe_provider_sdk(payload)[
+                    "transport_surface"
+                ],
+                "model_role": name,
                 "base_url_present": payload["base_url_present"],
                 "api_key_present": payload["api_key_present"],
             }
