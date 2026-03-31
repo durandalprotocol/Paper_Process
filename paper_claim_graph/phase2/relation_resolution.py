@@ -592,6 +592,9 @@ def explain_candidate_seed(
     specific_shared_topics = [
         topic for topic in shared_topics if topic not in GENERIC_REVIEW_TOPICS
     ]
+    generic_shared_topics = [
+        topic for topic in shared_topics if topic in GENERIC_REVIEW_TOPICS
+    ]
     blocked_reason = ""
     if left["paper_id"] == right["paper_id"]:
         blocked_reason = "same_paper"
@@ -602,6 +605,12 @@ def explain_candidate_seed(
     elif shared_anchors:
         blocked_reason = ""
     elif shared_drugs and specific_shared_topics:
+        blocked_reason = ""
+    elif (
+        shared_drugs
+        and generic_shared_topics
+        and (token_overlap >= 0.14 or sequence_score >= 0.05)
+    ):
         blocked_reason = ""
     elif (
         shared_drugs
@@ -624,6 +633,7 @@ def explain_candidate_seed(
             "shared_anchors": shared_anchors,
             "shared_topics": shared_topics,
             "specific_shared_topics": specific_shared_topics,
+            "generic_shared_topics": generic_shared_topics,
             "token_overlap": round(token_overlap, 3),
             "sequence_score": round(sequence_score, 3),
             "same_theme": same_theme,
@@ -670,6 +680,7 @@ def _pair_audit_surface(
             "shared_anchors": seed_detail.get("shared_anchors", []),
             "shared_topics": seed_detail.get("shared_topics", []),
             "specific_shared_topics": seed_detail.get("specific_shared_topics", []),
+            "generic_shared_topics": seed_detail.get("generic_shared_topics", []),
             "same_theme": bool(seed_detail.get("same_theme")),
             "token_overlap": float(seed_detail.get("token_overlap") or 0.0),
             "sequence_score": float(seed_detail.get("sequence_score") or 0.0),
@@ -998,6 +1009,7 @@ def _build_candidate_pairs(
                                     "shared_anchors": [],
                                     "shared_topics": [],
                                     "specific_shared_topics": [],
+                                    "generic_shared_topics": [],
                                     "token_overlap": 0.0,
                                     "sequence_score": 0.0,
                                     "same_theme": left["theme_bucket"]
@@ -1034,6 +1046,14 @@ def _build_candidate_pairs(
                         set(left.get("topic_terms", []))
                         & set(right.get("topic_terms", []))
                     ),
+                    "generic_shared_topics": sorted(
+                        topic
+                        for topic in (
+                            set(left.get("topic_terms", []))
+                            & set(right.get("topic_terms", []))
+                        )
+                        if topic in GENERIC_REVIEW_TOPICS
+                    ),
                     "same_theme": left["theme_bucket"] == right["theme_bucket"],
                     "blocked_reason": "",
                 }
@@ -1061,6 +1081,7 @@ def _build_candidate_pairs(
                 bool(detail["shared_drugs"])
                 and (
                     bool(detail["shared_topics"])
+                    or bool(detail.get("generic_shared_topics"))
                     or (
                         bool(detail["same_theme"])
                         and float(detail["token_overlap"])
