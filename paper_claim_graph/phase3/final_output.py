@@ -17,6 +17,44 @@ def _normalize_entity_payload(entity: dict[str, Any]) -> dict[str, Any]:
     return projected
 
 
+def _audit_section_contract(
+    cluster: dict[str, Any], paper_ids: set[str]
+) -> dict[str, Any]:
+    section_contract = cluster.get("section_contract") or {}
+    support = [
+        str(item.get("paper_id") or "")
+        for item in section_contract.get("supporting_papers", [])
+    ]
+    oppose = [
+        str(item.get("paper_id") or "")
+        for item in section_contract.get("opposing_papers", [])
+    ]
+    absent = [
+        str(item.get("paper_id") or "")
+        for item in section_contract.get("unrelated_or_absent_papers", [])
+    ]
+    assigned = [paper_id for paper_id in [*support, *oppose, *absent] if paper_id]
+    duplicate_paper_ids = sorted(
+        paper_id for paper_id in set(assigned) if assigned.count(paper_id) > 1
+    )
+    missing_paper_ids = sorted(paper_ids - set(assigned))
+    unknown_paper_ids = sorted(
+        paper_id for paper_id in set(assigned) if paper_id not in paper_ids
+    )
+    return {
+        "cluster_id": int(cluster.get("cluster_id") or 0),
+        "supporting_paper_count": len(support),
+        "opposing_paper_count": len(oppose),
+        "absent_paper_count": len(absent),
+        "duplicate_paper_ids": duplicate_paper_ids,
+        "missing_paper_ids": missing_paper_ids,
+        "unknown_paper_ids": unknown_paper_ids,
+        "coverage_passed": not any(
+            [duplicate_paper_ids, missing_paper_ids, unknown_paper_ids]
+        ),
+    }
+
+
 def build_final_output(
     run_id: str,
     generated_at: str,
@@ -147,6 +185,15 @@ def build_final_output(
             if int(item.get("cluster_id") or 0) not in cluster_id_set
         }
     )
+    section_contract_audits = [
+        _audit_section_contract(cluster, paper_ids)
+        for cluster in clusters.get("clusters", [])
+    ]
+    broken_section_contract_clusters = [
+        audit["cluster_id"]
+        for audit in section_contract_audits
+        if not audit["coverage_passed"]
+    ]
     closed_loop_passed = not any(
         [
             dangling_evidence_ids,
@@ -155,6 +202,7 @@ def build_final_output(
             dangling_cluster_claim_ids,
             dangling_cluster_paper_ids,
             dangling_matrix_cluster_ids,
+            broken_section_contract_clusters,
         ]
     )
 
@@ -170,6 +218,7 @@ def build_final_output(
         "comparison_matrix": matrix,
         "controversy_report": report,
         "review_report": review_report,
+        "section_contract_audits": section_contract_audits,
         "summary": {
             "paper_count": len(manifest["papers"]),
             "claim_count": len(claims),
@@ -185,6 +234,10 @@ def build_final_output(
             "dangling_cluster_claim_count": len(dangling_cluster_claim_ids),
             "dangling_cluster_paper_count": len(dangling_cluster_paper_ids),
             "dangling_matrix_cluster_count": len(dangling_matrix_cluster_ids),
+            "section_contract_integrity_passed": not broken_section_contract_clusters,
+            "broken_section_contract_cluster_count": len(
+                broken_section_contract_clusters
+            ),
         },
         "reference_gaps": {
             "dangling_evidence_ids": dangling_evidence_ids,
@@ -193,10 +246,12 @@ def build_final_output(
             "dangling_cluster_claim_ids": dangling_cluster_claim_ids,
             "dangling_cluster_paper_ids": dangling_cluster_paper_ids,
             "dangling_matrix_cluster_ids": dangling_matrix_cluster_ids,
+            "broken_section_contract_clusters": broken_section_contract_clusters,
             "claims_without_cluster": claims_without_cluster,
         },
         "notes": [
             "final_output aggregates the current-scope claims/evidences/entities with Phase2/Phase3 cross-paper outputs.",
             "It enforces closed-loop reference accounting on the PRD-v4 controlled enum surface.",
+            "It also audits section-contract support/opposition/absence coverage for every cluster.",
         ],
     }

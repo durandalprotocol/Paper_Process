@@ -27,6 +27,9 @@ def render_cluster_section_text(
     cluster: dict[str, Any], relation_lookup: dict[str, list[dict[str, Any]]]
 ) -> str:
     section_contract = cluster.get("section_contract") or {}
+    supporting = section_contract.get("supporting_papers", []) or []
+    opposing = section_contract.get("opposing_papers", []) or []
+    unrelated = section_contract.get("unrelated_or_absent_papers", []) or []
     lines = [
         f"## Claim Cluster {cluster.get('cluster_id')}",
         f"Core claim: {cluster.get('representative')}",
@@ -36,39 +39,39 @@ def render_cluster_section_text(
         "",
         "Supporting papers:",
     ]
-    for item in section_contract.get("supporting_papers", []) or cluster.get(
-        "by_paper", []
-    ):
-        provenance = item.get("provenance") or {}
-        lines.extend(
-            [
-                f"- Paper: {item.get('paper_id')}",
-                f"  - Stance: {item.get('stance')}",
-                f"  - Claim: {item.get('claim_text')}",
-                f"  - Quote: {item.get('exact_quote')}",
-                f"  - Data points: {', '.join(item.get('datapoints', []) or ['none'])}",
-                f"  - Provenance: source_type={provenance.get('source_type')}; source_id={provenance.get('source_id')}; precise_location={provenance.get('precise_location')}",
-            ]
-        )
-        evidences = item.get("evidences", []) or []
-        if evidences:
-            lines.append("  - Evidence:")
-            for evidence in evidences:
-                evidence_provenance = evidence.get("provenance") or {}
-                lines.append(
-                    f"    - Quote: {evidence.get('quote') or evidence.get('text')}"
-                )
-                lines.append(
-                    "      Data points: "
-                    + ", ".join(evidence.get("datapoints", []) or ["none"])
-                )
-                lines.append(
-                    "      Provenance: "
-                    f"source_type={evidence_provenance.get('source_type')}; "
-                    f"source_id={evidence_provenance.get('source_id')}; "
-                    f"precise_location={evidence_provenance.get('precise_location')}"
-                )
-    opposing = section_contract.get("opposing_papers", []) or []
+    if supporting:
+        for item in supporting:
+            provenance = item.get("provenance") or {}
+            lines.extend(
+                [
+                    f"- Paper: {item.get('paper_id')}",
+                    f"  - Stance: {item.get('stance')}",
+                    f"  - Claim: {item.get('claim_text')}",
+                    f"  - Quote: {item.get('exact_quote')}",
+                    f"  - Data points: {', '.join(item.get('datapoints', []) or ['none'])}",
+                    f"  - Provenance: source_type={provenance.get('source_type')}; source_id={provenance.get('source_id')}; precise_location={provenance.get('precise_location')}",
+                ]
+            )
+            evidences = item.get("evidences", []) or []
+            if evidences:
+                lines.append("  - Evidence:")
+                for evidence in evidences:
+                    evidence_provenance = evidence.get("provenance") or {}
+                    lines.append(
+                        f"    - Quote: {evidence.get('quote') or evidence.get('text')}"
+                    )
+                    lines.append(
+                        "      Data points: "
+                        + ", ".join(evidence.get("datapoints", []) or ["none"])
+                    )
+                    lines.append(
+                        "      Provenance: "
+                        f"source_type={evidence_provenance.get('source_type')}; "
+                        f"source_id={evidence_provenance.get('source_id')}; "
+                        f"precise_location={evidence_provenance.get('precise_location')}"
+                    )
+    else:
+        lines.append("- No supporting paper claims were linked for this cluster.")
     lines.extend(["", "Opposing papers:"])
     if opposing:
         for item in opposing:
@@ -83,9 +86,37 @@ def render_cluster_section_text(
                     f"  - Provenance: source_type={provenance.get('source_type')}; source_id={provenance.get('source_id')}; precise_location={provenance.get('precise_location')}",
                 ]
             )
+            evidences = item.get("evidences", []) or []
+            if evidences:
+                lines.append("  - Evidence:")
+                for evidence in evidences:
+                    evidence_provenance = evidence.get("provenance") or {}
+                    lines.append(
+                        f"    - Quote: {evidence.get('quote') or evidence.get('text')}"
+                    )
+                    lines.append(
+                        "      Data points: "
+                        + ", ".join(evidence.get("datapoints", []) or ["none"])
+                    )
+                    lines.append(
+                        "      Provenance: "
+                        f"source_type={evidence_provenance.get('source_type')}; "
+                        f"source_id={evidence_provenance.get('source_id')}; "
+                        f"precise_location={evidence_provenance.get('precise_location')}"
+                    )
+            relation_diagnostics = item.get("relation_diagnostics", []) or []
+            if relation_diagnostics:
+                lines.append("  - Linked opposition relations:")
+                for diagnostic in relation_diagnostics:
+                    lines.append(
+                        f"    - {diagnostic.get('relation')} :: {diagnostic.get('source_claim_id')} -> {diagnostic.get('target_claim_id')}"
+                    )
+                    if diagnostic.get("explanation"):
+                        lines.append(
+                            f"      Explanation: {diagnostic.get('explanation')}"
+                        )
     else:
         lines.append("- No opposing paper claims were linked for this cluster.")
-    unrelated = section_contract.get("unrelated_or_absent_papers", []) or []
     lines.extend(["", "Papers without linked support/opposition:"])
     if unrelated:
         for item in unrelated:

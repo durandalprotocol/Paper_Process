@@ -91,6 +91,36 @@ def _build_evidence_entry(
     }
 
 
+def _build_paper_entry(
+    *,
+    claim: dict[str, Any],
+    stance: str,
+    confidence_lookup: dict[str, float],
+    evidence_lookup: dict[str, list[dict[str, Any]]],
+    relation_diagnostics: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    claim_evidences = evidence_lookup.get(claim["claim_id"], [])
+    claim_datapoints = [
+        str(item) for item in claim.get("stats", []) if str(item).strip()
+    ]
+    return {
+        "paper_id": str(claim["paper_id"]),
+        "is_full_text": True,
+        "claim_id": claim["claim_id"],
+        "claim_text": claim.get("claim_text"),
+        "exact_quote": claim.get("exact_quote"),
+        "datapoints": claim_datapoints,
+        "provenance": _build_provenance_payload(claim),
+        "local_confidence": round(confidence_lookup.get(claim["claim_id"], 0.0), 3),
+        "stance": stance,
+        "evidences": [
+            _build_evidence_entry(evidence, claim_datapoints)
+            for evidence in claim_evidences[:3]
+        ],
+        "relation_diagnostics": relation_diagnostics or [],
+    }
+
+
 def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
     claim = record["claim"]
     if not str(claim.get("claim_text") or "").strip():
@@ -125,6 +155,8 @@ def _singleton_cluster(
     claim: dict[str, Any],
     confidence_lookup: dict[str, float],
     evidence_lookup: dict[str, list[dict[str, Any]]],
+    eligible_claims: dict[str, dict[str, Any]],
+    relation_lookup: dict[str, list[dict[str, Any]]],
     paper_ids: list[str],
 ) -> dict[str, Any]:
     claim_evidences = evidence_lookup.get(claim["claim_id"], [])
@@ -135,21 +167,30 @@ def _singleton_cluster(
         if item.get("strength")
     ]
     paper_id = str(claim["paper_id"])
-    claim_datapoints = [
-        str(item) for item in claim.get("stats", []) if str(item).strip()
+    supporting_paper = _build_paper_entry(
+        claim=claim,
+        stance="AGREE",
+        confidence_lookup=confidence_lookup,
+        evidence_lookup=evidence_lookup,
+    )
+    opposing_papers = _collect_opposing_papers(
+        cluster_claim_ids={str(claim["claim_id"])},
+        supporting_paper_ids={paper_id},
+        eligible_claims=eligible_claims,
+        relation_lookup=relation_lookup,
+        confidence_lookup=confidence_lookup,
+        evidence_lookup=evidence_lookup,
+    )
+    unrelated_or_absent_papers = [
+        {
+            "paper_id": other_paper_id,
+            "stance": "ABSENT",
+            "reason": "No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.",
+        }
+        for other_paper_id in paper_ids
+        if other_paper_id
+        not in {paper_id, *(item["paper_id"] for item in opposing_papers)}
     ]
-    supporting_paper = {
-        "paper_id": paper_id,
-        "stance": "AGREE",
-        "claim_text": claim.get("claim_text"),
-        "exact_quote": claim.get("exact_quote"),
-        "datapoints": claim_datapoints,
-        "provenance": _build_provenance_payload(claim),
-        "evidences": [
-            _build_evidence_entry(evidence, claim_datapoints)
-            for evidence in claim_evidences[:3]
-        ],
-    }
     return {
         "cluster_id": cluster_index,
         "representative": claim.get("claim_text"),
@@ -157,38 +198,24 @@ def _singleton_cluster(
         "type": _phase3_claim_type(claim),
         "direction": claim.get("direction", "neutral"),
         "claim_ids": [claim["claim_id"]],
-        "paper_ids": [paper_id],
+        "paper_ids": sorted(
+            {paper_id, *(item["paper_id"] for item in opposing_papers)}
+        ),
         "singleton": True,
-        "by_paper": [
-            {
-                **supporting_paper,
-                "is_full_text": True,
-                "local_confidence": round(
-                    confidence_lookup.get(claim["claim_id"], 0.0), 3
-                ),
-            }
-        ],
+        "by_paper": [supporting_paper, *opposing_papers],
         "section_contract": {
             "core_claim": claim.get("claim_text"),
             "supporting_papers": [supporting_paper],
-            "opposing_papers": [],
-            "unrelated_or_absent_papers": [
-                {
-                    "paper_id": other_paper_id,
-                    "stance": "ABSENT",
-                    "reason": "No authoritative AGREE/REFINE/CONTRADICT relation links this paper to the current claim cluster.",
-                }
-                for other_paper_id in paper_ids
-                if other_paper_id != paper_id
-            ],
+            "opposing_papers": opposing_papers,
+            "unrelated_or_absent_papers": unrelated_or_absent_papers,
         },
         "cross_paper_stats": {
             "papers_agree": 1,
-            "papers_contradict": 0,
+            "papers_contradict": len(opposing_papers),
             "papers_refine": 0,
-            "papers_not_mentioned": max(0, len(paper_ids) - 1),
-            "agreement_ratio": 1.0,
-            "is_controversial": False,
+            "papers_not_mentioned": len(unrelated_or_absent_papers),
+            "agreement_ratio": round(1.0 / max(1, 1 + len(opposing_papers)), 3),
+            "is_controversial": bool(opposing_papers),
             "avg_evidence_strength": round(
                 mean(evidence_strengths) if evidence_strengths else 0.0, 3
             ),
@@ -197,6 +224,97 @@ def _singleton_cluster(
             else "empirical",
         },
     }
+
+
+def _relation_counterparty_claim_id(claim_id: str, relation: dict[str, Any]) -> str:
+    source_claim_id = str(relation.get("source_claim_id") or "")
+    target_claim_id = str(relation.get("target_claim_id") or "")
+    if source_claim_id == claim_id:
+        return target_claim_id
+    return source_claim_id
+
+
+def _infer_support_stance(
+    *,
+    paper_claims: list[dict[str, Any]],
+    cluster_claim_ids: set[str],
+    relation_lookup: dict[str, list[dict[str, Any]]],
+) -> str:
+    relation_labels: list[str] = []
+    for paper_claim in paper_claims:
+        for relation in relation_lookup.get(str(paper_claim["claim_id"]), []):
+            other_claim_id = _relation_counterparty_claim_id(
+                str(paper_claim["claim_id"]), relation
+            )
+            if other_claim_id not in cluster_claim_ids:
+                continue
+            relation_name = str(relation.get("relation") or "")
+            if relation_name in {"AGREE", "REFINE"}:
+                relation_labels.append(relation_name)
+    if "REFINE" in relation_labels:
+        return "REFINE"
+    if "AGREE" in relation_labels:
+        return "AGREE"
+    return "AGREE"
+
+
+def _collect_opposing_papers(
+    *,
+    cluster_claim_ids: set[str],
+    supporting_paper_ids: set[str],
+    eligible_claims: dict[str, dict[str, Any]],
+    relation_lookup: dict[str, list[dict[str, Any]]],
+    confidence_lookup: dict[str, float],
+    evidence_lookup: dict[str, list[dict[str, Any]]],
+) -> list[dict[str, Any]]:
+    candidates_by_paper: dict[str, dict[str, Any]] = {}
+    for cluster_claim_id in sorted(cluster_claim_ids):
+        for relation in relation_lookup.get(cluster_claim_id, []):
+            if str(relation.get("relation") or "") != "CONTRADICT":
+                continue
+            opposing_claim_id = _relation_counterparty_claim_id(
+                cluster_claim_id, relation
+            )
+            if (
+                opposing_claim_id in cluster_claim_ids
+                or opposing_claim_id not in eligible_claims
+            ):
+                continue
+            opposing_claim = eligible_claims[opposing_claim_id]
+            paper_id = str(opposing_claim["paper_id"])
+            if paper_id in supporting_paper_ids:
+                continue
+            relation_diagnostic = {
+                "relation_id": relation.get("relation_id"),
+                "relation": relation.get("relation"),
+                "source_claim_id": relation.get("source_claim_id"),
+                "target_claim_id": relation.get("target_claim_id"),
+                "explanation": relation.get("explanation"),
+                "classification_basis": relation.get("classification_basis") or {},
+            }
+            current = candidates_by_paper.get(paper_id)
+            candidate_confidence = confidence_lookup.get(opposing_claim_id, 0.0)
+            if current is None or candidate_confidence > current["confidence"]:
+                candidates_by_paper[paper_id] = {
+                    "claim": opposing_claim,
+                    "confidence": candidate_confidence,
+                    "relation_diagnostics": [relation_diagnostic],
+                }
+            else:
+                current["relation_diagnostics"].append(relation_diagnostic)
+    opposing_papers = []
+    for paper_id in sorted(candidates_by_paper):
+        payload = candidates_by_paper[paper_id]
+        opposing_papers.append(
+            _build_paper_entry(
+                claim=payload["claim"],
+                stance="CONTRADICT",
+                confidence_lookup=confidence_lookup,
+                evidence_lookup=evidence_lookup,
+                relation_diagnostics=payload["relation_diagnostics"],
+            )
+        )
+    return opposing_papers
 
 
 def _representative_claim(
@@ -336,6 +454,7 @@ def build_clusters(
     clusters: list[dict[str, Any]] = []
     for cluster_index, claims in enumerate(ordered_groups, start=1):
         paper_set = sorted({claim["paper_id"] for claim in claims})
+        cluster_claim_ids = {str(claim["claim_id"]) for claim in claims}
         representative_claim = _representative_claim(claims, confidence_lookup)
         by_paper = []
         evidence_types = []
@@ -346,12 +465,13 @@ def build_clusters(
             if not paper_claims:
                 continue
             best_claim = _representative_claim(paper_claims, confidence_lookup)
-            stance = "AGREE"
+            stance = _infer_support_stance(
+                paper_claims=paper_claims,
+                cluster_claim_ids=cluster_claim_ids,
+                relation_lookup=relation_lookup,
+            )
             paper_stances[paper_id] = stance
             claim_evidences = evidence_lookup.get(best_claim["claim_id"], [])
-            claim_datapoints = [
-                str(item) for item in best_claim.get("stats", []) if str(item).strip()
-            ]
             evidence_types.extend(
                 item.get("type") for item in claim_evidences if item.get("type")
             )
@@ -359,32 +479,13 @@ def build_clusters(
                 int(item.get("strength") or 0) for item in claim_evidences
             )
             by_paper.append(
-                {
-                    "paper_id": paper_id,
-                    "is_full_text": True,
-                    "claim_text": best_claim.get("claim_text"),
-                    "exact_quote": best_claim.get("exact_quote"),
-                    "datapoints": claim_datapoints,
-                    "provenance": _build_provenance_payload(best_claim),
-                    "local_confidence": round(
-                        confidence_lookup.get(best_claim["claim_id"], 0.0), 3
-                    ),
-                    "stance": stance,
-                    "evidences": [
-                        _build_evidence_entry(evidence, claim_datapoints)
-                        for evidence in claim_evidences[:3]
-                    ],
-                }
+                _build_paper_entry(
+                    claim=best_claim,
+                    stance=stance,
+                    confidence_lookup=confidence_lookup,
+                    evidence_lookup=evidence_lookup,
+                )
             )
-        papers_agree = sum(1 for stance in paper_stances.values() if stance == "AGREE")
-        papers_contradict = sum(
-            1 for stance in paper_stances.values() if stance == "CONTRADICT"
-        )
-        papers_refine = sum(
-            1 for stance in paper_stances.values() if stance == "REFINE"
-        )
-        mentioned = len(paper_stances)
-        agreement_denominator = max(1, papers_agree + papers_contradict + papers_refine)
         dominant_type_counter = Counter(
             claim["claim_type"]
             for claim in claims
@@ -410,12 +511,33 @@ def build_clusters(
                 "evidences": item.get("evidences", []),
             }
             for item in by_paper
+            if item.get("stance") in {"AGREE", "REFINE"}
         ]
+        opposing_papers = _collect_opposing_papers(
+            cluster_claim_ids=cluster_claim_ids,
+            supporting_paper_ids={item["paper_id"] for item in supporting_papers},
+            eligible_claims=eligible_claims,
+            relation_lookup=relation_lookup,
+            confidence_lookup=confidence_lookup,
+            evidence_lookup=evidence_lookup,
+        )
+        for item in opposing_papers:
+            paper_stances[item["paper_id"]] = item["stance"]
+        by_paper.extend(opposing_papers)
+        papers_agree = sum(1 for stance in paper_stances.values() if stance == "AGREE")
+        papers_contradict = sum(
+            1 for stance in paper_stances.values() if stance == "CONTRADICT"
+        )
+        papers_refine = sum(
+            1 for stance in paper_stances.values() if stance == "REFINE"
+        )
+        mentioned = len(paper_stances)
+        agreement_denominator = max(1, papers_agree + papers_contradict + papers_refine)
         absent_papers = [
             {
                 "paper_id": paper_id,
                 "stance": "ABSENT",
-                "reason": "This paper has no authoritative claim linked into the current cross-paper cluster.",
+                "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cross-paper cluster.",
             }
             for paper_id in paper_ids
             if paper_id not in paper_stances
@@ -436,12 +558,14 @@ def build_clusters(
                 if direction_counter
                 else "neutral",
                 "claim_ids": sorted(claim["claim_id"] for claim in claims),
-                "paper_ids": paper_set,
+                "paper_ids": sorted(
+                    {*paper_set, *(item["paper_id"] for item in opposing_papers)}
+                ),
                 "by_paper": by_paper,
                 "section_contract": {
                     "core_claim": representative_claim.get("claim_text"),
                     "supporting_papers": supporting_papers,
-                    "opposing_papers": [],
+                    "opposing_papers": opposing_papers,
                     "unrelated_or_absent_papers": absent_papers,
                 },
                 "cross_paper_stats": {
@@ -483,6 +607,8 @@ def build_clusters(
                 claim=claim,
                 confidence_lookup=confidence_lookup,
                 evidence_lookup=evidence_lookup,
+                eligible_claims=eligible_claims,
+                relation_lookup=relation_lookup,
                 paper_ids=paper_ids,
             )
         )

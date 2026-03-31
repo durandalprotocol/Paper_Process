@@ -56,6 +56,7 @@ from paper_claim_graph.phase2.confidence import build_confidence
 from paper_claim_graph.phase2.relation_resolution import resolve_cross_paper_relations
 from paper_claim_graph.phase3.cluster import build_clusters
 from paper_claim_graph.phase3.final_report import (
+    _render_matrix,
     build_final_report_text,
     render_cluster_section_text,
 )
@@ -840,7 +841,11 @@ def _export_phase3_prd_tree(
             controversy_path, json.dumps(controversy, ensure_ascii=False, indent=2)
         )
     _write_text(
-        comparison_matrix_path, json.dumps(matrix, ensure_ascii=False, indent=2) + "\n"
+        comparison_matrix_path,
+        _render_matrix(
+            matrix, [paper["paper_id"] for paper in manifest.get("papers", [])]
+        )
+        + "\n",
     )
     _write_text(
         summary_path,
