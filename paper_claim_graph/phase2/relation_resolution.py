@@ -927,8 +927,14 @@ def _build_candidate_pairs(
                     or float(detail["sequence_score"]) >= DRUG_ONLY_MIN_SEQUENCE_SCORE
                 )
             )
+            semantically_reviewable_shared_drug_pair = bool(
+                detail["shared_drugs"]
+            ) and (
+                bool(detail["shared_topics"]) or float(detail["token_overlap"]) >= 0.06
+            )
             if similarity < MIN_CANDIDATE_SIMILARITY and not (
-                relaxed_candidate and similarity >= 0.18
+                (relaxed_candidate and similarity >= 0.18)
+                or (semantically_reviewable_shared_drug_pair and similarity >= 0.1)
             ):
                 continue
             ranked_by_claim[left["claim_id"]].append((similarity, left, right))

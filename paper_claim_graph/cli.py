@@ -928,6 +928,22 @@ def _persist_phase1_db_projection(
         return dumped_extractions, dumped_artifacts
 
 
+def _phase1_authority_failures(
+    manifest: dict[str, Any], paper_routes: list[dict[str, Any]]
+) -> list[str]:
+    failures = [
+        failure
+        for paper in manifest["papers"]
+        for failure in paper.get("phases", {})
+        .get("phase1", {})
+        .get("gate", {})
+        .get("failures", [])
+    ]
+    if any(bool(route_result.get("degraded")) for route_result in paper_routes):
+        failures.append("P1-AUTH-DEGRADED-RERUN")
+    return sorted(set(failures))
+
+
 def _persist_phase2_db_projection(
     *,
     run_id: str,
@@ -1754,11 +1770,13 @@ def _evaluate_phase2_gate(
         candidate_pair_count = int(
             relations.get("summary", {}).get("candidate_pair_count", 0)
         )
+        relation_count = int(relations.get("summary", {}).get("relation_count", 0))
+        if candidate_pair_count <= 0:
+            failures.append("P2-G05")
         if not relations.get("items"):
-            if candidate_pair_count > 0:
-                failures.append("P2-G05")
-            else:
-                warnings.append("P2-G05-no-semantic-links")
+            failures.append("P2-G05")
+        elif relation_count <= 0:
+            failures.append("P2-G05")
         elif any(
             item.get("edge_type") == "SIMILAR"
             and item.get("relation")
@@ -2752,6 +2770,22 @@ def run_phase1(
             }
         )
 
+    phase1_failures = _phase1_authority_failures(manifest, paper_routes)
+    if phase1_failures:
+        _mark_invalid_run(
+            manifest,
+            blocked_after_phase="phase1",
+            failures=phase1_failures,
+            message="Phase1 authority boundary rejected degraded or gate-failing rerun results.",
+        )
+        sync_manifest_run_control(manifest)
+        save_manifest(manifest)
+        finalize_logs()
+        raise RuntimeError(
+            "Phase1 authority boundary rejected rerun payloads: "
+            + ", ".join(phase1_failures)
+        )
+
     dumped_extraction_payloads, dumped_phase1_artifacts = _persist_phase1_db_projection(
         run_id=run_id,
         generated_at=generated_at,
@@ -2779,15 +2813,6 @@ def run_phase1(
             dumped_phase1_artifacts,
         )
     )
-
-    phase1_failures = [
-        failure
-        for paper in manifest["papers"]
-        for failure in paper.get("phases", {})
-        .get("phase1", {})
-        .get("gate", {})
-        .get("failures", [])
-    ]
     _mark_invalid_run(
         manifest,
         blocked_after_phase="phase1",
@@ -3052,6 +3077,41 @@ def run_phase2(
     confidence = build_confidence(
         run_id, generated_at, claims_by_paper, graph, relations
     )
+    phase2_gate = _evaluate_phase2_gate(
+        manifest,
+        claims_by_paper,
+        evidences_by_paper,
+        graph,
+        relations,
+        confidence,
+    )
+    degraded = bool(relations.get("route", {}).get("degraded")) or not confidence.get(
+        "propagation", {}
+    ).get("converged", False)
+    if phase2_gate["failures"]:
+        manifest.setdefault("run_phases", {}).setdefault("phase2", {})["gate"] = (
+            phase2_gate
+        )
+        _mark_invalid_run(
+            manifest,
+            blocked_after_phase="phase2",
+            failures=phase2_gate["failures"],
+            message="Phase2 authority boundary rejected empty or gate-failing relation outputs.",
+        )
+        sync_manifest_run_control(manifest)
+        save_manifest(manifest)
+        log_data(
+            "phase2:summary",
+            {**graph["summary"], "gate": phase2_gate},
+            provider_tier=str(
+                relations.get("route", {}).get("provider_tier") or "aggregated"
+            ),
+            degraded=degraded,
+        )
+        finalize_logs()
+        raise RuntimeError(
+            "Phase2 hard gates failed: " + ", ".join(phase2_gate["failures"])
+        )
     graph_dir = run_dir / "graph" / "phase2"
     graph_path = graph_dir / "graph.json"
     relations_path = graph_dir / "relations.json"
@@ -3080,17 +3140,6 @@ def run_phase2(
         "phase2-confidence",
     )
     artifact_paths.extend(_export_phase2_prd_tree(run_dir, dumped_phase2_artifacts))
-    phase2_gate = _evaluate_phase2_gate(
-        manifest,
-        claims_by_paper,
-        evidences_by_paper,
-        graph,
-        relations,
-        confidence,
-    )
-    degraded = bool(relations.get("route", {}).get("degraded")) or not confidence.get(
-        "propagation", {}
-    ).get("converged", False)
     _log_artifact_writes(
         "phase2:artifact",
         artifact_paths,

@@ -80,7 +80,8 @@
 - 结果：`overall True`
 
 ## 6. 本轮 commit hash 与回退点说明
-- 本轮 commit：待本轮代码与报告一起提交后填写。
+- 代码提交：`edebe5a`（`align quality outputs with PRD enum and phase layout`），回退到该提交可撤销本轮 PRD 输出树 / 受控枚举 / final_report 代码改动。
+- 报告提交：`9ac98ae`（`record execute v12 validation evidence`），仅回填/更新 `execute-report-v12.md`，不包含代码改动；审计对账时应把它视为文档边界而非实现边界。
 
 ## 7. 本轮修了哪些根因、预期会消除哪些下游症状
 - root_cause_1（diagnosis v8 step_1 + step_2）

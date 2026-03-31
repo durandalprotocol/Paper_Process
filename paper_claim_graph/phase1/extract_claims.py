@@ -652,26 +652,6 @@ def _paper_route_degraded_reasons(
         reasons.append("skipped_chunks")
     if not live_success:
         reasons.append("no_live_success")
-    telemetry = (
-        route_result.get("telemetry", {}) if isinstance(route_result, dict) else {}
-    )
-    if int(telemetry.get("provider_error_count", 0) or 0) > 0:
-        reasons.append("provider_errors_present")
-    if int(telemetry.get("timeout_error_count", 0) or 0) > 0:
-        reasons.append("timeout_errors_present")
-    if int(telemetry.get("rate_limit_error_count", 0) or 0) > 0:
-        reasons.append("rate_limit_errors_present")
-    degraded_claim_count = sum(1 for item in ordered_items if item.get("degraded"))
-    degraded_claim_ratio = degraded_claim_count / max(1, len(ordered_items))
-    api_attempt_count = int(route_result.get("attempted_live_calls", 0) or 0)
-    api_success_count = int(route_result.get("successful_live_calls", 0) or 0)
-    api_success_ratio = (
-        api_success_count / api_attempt_count if api_attempt_count > 0 else 1.0
-    )
-    if degraded_claim_ratio > 0.1:
-        reasons.append("degraded_claim_ratio_above_10pct")
-    if api_attempt_count > 0 and api_success_ratio < 0.995:
-        reasons.append("api_success_ratio_below_99_5pct")
     return reasons
 
 

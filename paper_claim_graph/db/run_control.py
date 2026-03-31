@@ -55,29 +55,88 @@ def _next_phase(run_phases: dict[str, Any]) -> str | None:
 
 
 def _paper_progress_from_manifest(manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    run_completed = _completed_phases(manifest.get("run_phases", {}))
     result: list[dict[str, Any]] = []
     for paper in manifest.get("papers", []):
         phases = paper.get("phases", {}) if isinstance(paper, dict) else {}
         completed = _completed_phases(phases)
+        if completed:
+            if "phase2" in run_completed and "phase2" not in completed:
+                completed.append("phase2")
+            if (
+                "phase3" in run_completed
+                and "phase2" in completed
+                and "phase3" not in completed
+            ):
+                completed.append("phase3")
         artifact_paths = [
             str(path)
             for phase in PHASE_SEQUENCE
             for path in ((phases.get(phase) or {}).get("artifact_paths") or [])
         ]
+        for phase in ("phase2", "phase3"):
+            if phase in completed:
+                artifact_paths.extend(
+                    str(path)
+                    for path in (
+                        (manifest.get("run_phases", {}).get(phase) or {}).get(
+                            "artifact_paths"
+                        )
+                        or []
+                    )
+                )
+        last_completed_phase = completed[-1] if completed else None
+        if last_completed_phase in {"phase2", "phase3"}:
+            status = str(
+                (manifest.get("run_phases", {}).get(last_completed_phase) or {}).get(
+                    "status"
+                )
+                or "pending"
+            )
+        else:
+            status = (
+                str((phases.get(last_completed_phase) or {}).get("status") or "pending")
+                if last_completed_phase
+                else "pending"
+            )
         result.append(
             {
                 "paper_id": str(paper.get("paper_id") or ""),
-                "status": str(
-                    (phases.get(completed[-1]) or {}).get("status") or "pending"
-                )
-                if completed
-                else "pending",
-                "last_completed_phase": completed[-1] if completed else None,
+                "status": status,
+                "last_completed_phase": last_completed_phase,
                 "completed_phases": completed,
                 "artifact_paths": artifact_paths,
             }
         )
     return result
+
+
+def _db_progress_matches_manifest(
+    manifest: dict[str, Any] | None, db_papers: list[dict[str, Any]]
+) -> bool:
+    if manifest is None:
+        return True
+    manifest_progress = {
+        item["paper_id"]: item for item in _paper_progress_from_manifest(manifest)
+    }
+    db_progress = {
+        str(item.get("paper_id") or ""): item
+        for item in db_papers
+        if str(item.get("paper_id") or "")
+    }
+    if set(manifest_progress) != set(db_progress):
+        return False
+    for paper_id, expected in manifest_progress.items():
+        observed = db_progress.get(paper_id, {})
+        if str(observed.get("status") or "pending") != str(
+            expected.get("status") or "pending"
+        ):
+            return False
+        if (observed.get("last_completed_phase") or None) != (
+            expected.get("last_completed_phase") or None
+        ):
+            return False
+    return True
 
 
 def _resume_command(
@@ -284,6 +343,25 @@ def sync_manifest_run_control(manifest: dict[str, Any]) -> dict[str, Any]:
                             ),
                         },
                     )
+                    manifest_paper_ids = [
+                        str(paper.get("paper_id") or "")
+                        for paper in manifest.get("papers", [])
+                        if str(paper.get("paper_id") or "")
+                    ]
+                    if manifest_paper_ids:
+                        cursor.execute(
+                            MetaRepository.delete_stale_run_papers_sql(),
+                            {
+                                "run_id": manifest["run_id"],
+                                "paper_ids": manifest_paper_ids,
+                            },
+                        )
+                    else:
+                        cursor.execute(
+                            MetaRepository.delete_run_papers_sql(),
+                            {"run_id": manifest["run_id"]},
+                        )
+                    run_completed = _completed_phases(manifest.get("run_phases", {}))
                     for paper in manifest.get("papers", []):
                         paper_id = str(paper.get("paper_id") or "")
                         cursor.execute(
@@ -303,23 +381,46 @@ def sync_manifest_run_control(manifest: dict[str, Any]) -> dict[str, Any]:
                             },
                         )
                         completed = _completed_phases(paper.get("phases", {}))
+                        if completed:
+                            if "phase2" in run_completed and "phase2" not in completed:
+                                completed.append("phase2")
+                            if (
+                                "phase3" in run_completed
+                                and "phase2" in completed
+                                and "phase3" not in completed
+                            ):
+                                completed.append("phase3")
+                        last_completed_phase = completed[-1] if completed else None
+                        if last_completed_phase in {"phase2", "phase3"}:
+                            status = str(
+                                (
+                                    manifest.get("run_phases", {}).get(
+                                        last_completed_phase
+                                    )
+                                    or {}
+                                ).get("status")
+                                or "pending"
+                            )
+                        else:
+                            status = (
+                                str(
+                                    (
+                                        (paper.get("phases") or {}).get(
+                                            last_completed_phase, {}
+                                        )
+                                    ).get("status")
+                                    or "pending"
+                                )
+                                if last_completed_phase
+                                else "pending"
+                            )
                         cursor.execute(
                             MetaRepository.upsert_run_paper_sql(),
                             {
                                 "run_id": manifest["run_id"],
                                 "paper_id": paper_id,
-                                "status": str(
-                                    (
-                                        (paper.get("phases") or {}).get(
-                                            completed[-1], {}
-                                        )
-                                    ).get("status")
-                                    if completed
-                                    else "pending"
-                                ),
-                                "last_completed_phase": completed[-1]
-                                if completed
-                                else None,
+                                "status": status,
+                                "last_completed_phase": last_completed_phase,
                                 "snapshot_state": "run_manifest_metadata_only",
                             },
                         )
@@ -384,7 +485,7 @@ def get_run_control_status(run_id: str, *, base_dir: str = "runs") -> dict[str, 
         db_runtime["reachable"] = not bool(db_error)
         db_runtime["progress_readable"] = db_row is not None
         db_runtime["progress_writable"] = not bool(db_error)
-    if db_row is not None:
+    if db_row is not None and _db_progress_matches_manifest(manifest, db_papers):
         runtime_summary = _json_ready(db_row.get("runtime_summary"), {})
         run_phases = _json_ready(runtime_summary.get("run_phases"), {})
         return _build_status_payload(
@@ -429,7 +530,7 @@ def get_run_control_status(run_id: str, *, base_dir: str = "runs") -> dict[str, 
         authority_reason=(
             "DATABASE_URL is not configured; resume/status uses run manifest authority only."
             if not db_runtime["configured"]
-            else "DB progress is unavailable; resume/status falls back to run manifest authority."
+            else "DB progress is unavailable or inconsistent with run_manifest.json; resume/status falls back to run manifest authority."
         ),
         db_runtime=db_runtime,
         manifest=manifest,

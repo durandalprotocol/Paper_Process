@@ -51,6 +51,17 @@ class MetaRepository(BaseRepository):
         )
 
     @staticmethod
+    def delete_run_papers_sql() -> str:
+        return "DELETE FROM meta.run_papers WHERE run_id = %(run_id)s"
+
+    @staticmethod
+    def delete_stale_run_papers_sql() -> str:
+        return (
+            "DELETE FROM meta.run_papers "
+            "WHERE run_id = %(run_id)s AND NOT (paper_id = ANY(%(paper_ids)s::text[]))"
+        )
+
+    @staticmethod
     def record_snapshot_sql() -> str:
         return (
             "INSERT INTO meta.run_snapshots "
