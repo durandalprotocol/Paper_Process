@@ -111,6 +111,10 @@ GENERIC_TOKENS = {
     "weight",
 }
 DRUG_ALIASES = {
+    "dapaglifozin": "dapagliflozin",
+    "dapagliflozin": "dapagliflozin",
+    "empagliflozine": "empagliflozin",
+    "empagliflozin": "empagliflozin",
     "glp-1": "GLP-1 receptor agonists",
     "glp-1 agonists": "GLP-1 receptor agonists",
     "glp-1 based agents": "GLP-1 receptor agonists",
@@ -139,13 +143,21 @@ THERAPY_CLASS_EXPANSIONS = {
 }
 THEME_BUCKETS = {
     "agent_superiority",
+    "cardiac_structure",
+    "functional_capacity",
     "glycemic_control",
+    "infection_outcomes",
     "limitation_signal",
     "mechanism",
+    "medication_adherence",
+    "medication_beliefs",
+    "quality_of_life",
     "safety_signal",
+    "stroke_outcomes",
     "weight_loss_effect",
     "weight_loss_vs_placebo",
 }
+GENERIC_THEME_BUCKETS = {"among", "after", "according", "analysis", "study", "results"}
 OUTCOME_ANCHOR_PATTERNS = {
     "adherence": re.compile(r"\badherence\b", re.IGNORECASE),
     "medication_beliefs": re.compile(
@@ -171,6 +183,45 @@ OUTCOME_ANCHOR_PATTERNS = {
     "weight_loss": re.compile(
         r"weight loss|body weight|\bbmi\b|obesity", re.IGNORECASE
     ),
+}
+TOPIC_TERM_PATTERNS = {
+    "heart_failure": re.compile(
+        r"heart failure|hf\b|preserved-hf|define-hf", re.IGNORECASE
+    ),
+    "chronic_kidney_disease": re.compile(
+        r"\bckd\b|chronic kidney disease|kidney failure|hemodialysis|peritoneal dialysis",
+        re.IGNORECASE,
+    ),
+    "diabetes": re.compile(r"type 2 diabetes|\bt2d\b|diabetes", re.IGNORECASE),
+    "stroke": re.compile(
+        r"minor stroke|ischemic stroke|\btia\b|transient ischemic", re.IGNORECASE
+    ),
+    "antiplatelet_therapy": re.compile(
+        r"ticagrelor|clopidogrel|dual antiplatelet", re.IGNORECASE
+    ),
+    "kidney_transplant": re.compile(
+        r"kidney transplantation|transplant", re.IGNORECASE
+    ),
+    "medication_adherence": re.compile(
+        r"adherence|medication adherence", re.IGNORECASE
+    ),
+    "quality_of_life": re.compile(r"\bkccq\b|quality of life", re.IGNORECASE),
+    "cardiac_structure": re.compile(
+        r"\blvmi\b|\blv-gls\b|left ventricular mass|global longitudinal strain",
+        re.IGNORECASE,
+    ),
+}
+OUTCOME_THEME_MAP = {
+    "adherence": "medication_adherence",
+    "medication_beliefs": "medication_beliefs",
+    "stroke": "stroke_outcomes",
+    "bleeding": "safety_signal",
+    "infection": "infection_outcomes",
+    "functional_capacity": "functional_capacity",
+    "quality_of_life": "quality_of_life",
+    "cardiac_structure": "cardiac_structure",
+    "glycemic_control": "glycemic_control",
+    "weight_loss": "weight_loss_effect",
 }
 MIN_RELATION_TOKEN_OVERLAP = float(
     os.environ.get("PAPER_CLAIM_GRAPH_MIN_RELATION_TOKEN_OVERLAP") or 0.12
@@ -221,6 +272,12 @@ def _extract_outcome_anchors(text: str) -> set[str]:
     }
 
 
+def _extract_topic_terms(text: str) -> set[str]:
+    return {
+        topic for topic, pattern in TOPIC_TERM_PATTERNS.items() if pattern.search(text)
+    }
+
+
 def _extract_relation_semantic_drugs(
     claim: dict[str, Any],
 ) -> tuple[list[str], list[str]]:
@@ -260,8 +317,16 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
     relation_semantics = claim.get("relation_semantics") or {}
     canonical_drugs, therapy_classes = _extract_relation_semantic_drugs(claim)
     semantic_drugs = sorted(set(canonical_drugs) | set(therapy_classes))
+    semantic_context = " ".join(
+        str(item)
+        for item in (
+            relation_semantics.get("semantic_context_text") or "",
+            " ".join(str(item) for item in relation_semantics.get("topic_terms", [])),
+        )
+        if str(item).strip()
+    )
     normalized_text = _normalize_text(
-        f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(semantic_drugs)}"
+        f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(semantic_drugs)} {semantic_context}"
     )
     tokens = _tokenize(normalized_text)
     outcome_anchors = sorted(
@@ -273,14 +338,27 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
         }
         | {str(item) for item in claim.get("outcomes", []) if str(item).strip()}
     )
-    theme_bucket = str(
-        relation_semantics.get("theme_bucket") or ""
-    ).strip() or _theme_bucket(claim, tokens, semantic_drugs)
+    topic_terms = sorted(
+        set(_extract_topic_terms(normalized_text))
+        | {
+            str(item)
+            for item in relation_semantics.get("topic_terms", [])
+            if str(item).strip()
+        }
+    )
+    requested_theme_bucket = str(relation_semantics.get("theme_bucket") or "").strip()
+    theme_bucket = (
+        requested_theme_bucket
+        if requested_theme_bucket
+        and requested_theme_bucket not in GENERIC_THEME_BUCKETS
+        else _theme_bucket(claim, tokens, semantic_drugs, outcome_anchors, topic_terms)
+    )
     return {
         "canonical_drugs": canonical_drugs,
         "therapy_classes": therapy_classes,
         "normalized_drugs": semantic_drugs,
         "outcome_anchors": outcome_anchors,
+        "topic_terms": topic_terms,
         "normalized_text": normalized_text,
         "token_set": sorted(tokens),
         "theme_bucket": theme_bucket,
@@ -326,10 +404,20 @@ def claim_is_eligible_for_cross_paper(
     )
 
 
-def _theme_bucket(claim: dict[str, Any], tokens: set[str], drugs: list[str]) -> str:
+def _theme_bucket(
+    claim: dict[str, Any],
+    tokens: set[str],
+    drugs: list[str],
+    outcome_anchors: list[str],
+    topic_terms: list[str],
+) -> str:
     lower = _normalize_text(
         f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(drugs)}"
     )
+    for anchor in outcome_anchors:
+        mapped = OUTCOME_THEME_MAP.get(anchor)
+        if mapped:
+            return mapped
     if claim.get("claim_type") == "safety" or any(
         token in lower for token in ["adverse", "safety", "tolerability", "harm"]
     ):
@@ -352,13 +440,13 @@ def _theme_bucket(claim: dict[str, Any], tokens: set[str], drugs: list[str]) -> 
         token in lower for token in ["weight loss", "obesity", "body weight", "bmi"]
     ):
         return "weight_loss_effect"
-    if "adherence" in lower:
-        return "medication_adherence"
-    if "stroke" in lower or "tia" in lower:
-        return "stroke_outcomes"
-    if "bleeding" in lower:
-        return "bleeding_outcomes"
-    return next(iter(sorted(tokens)), claim.get("claim_type", "observation"))
+    for topic in topic_terms:
+        if topic in THEME_BUCKETS:
+            return topic
+    fallback_token = next(iter(sorted(tokens)), claim.get("claim_type", "observation"))
+    if fallback_token in GENERIC_THEME_BUCKETS:
+        return claim.get("claim_type", "observation")
+    return fallback_token
 
 
 def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
@@ -367,6 +455,7 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
     normalized_text = semantics["normalized_text"]
     tokens = set(semantics["token_set"])
     outcome_anchors = set(semantics["outcome_anchors"])
+    topic_terms = set(semantics.get("topic_terms", []))
     theme_bucket = semantics["theme_bucket"]
     return {
         "claim_id": claim["claim_id"],
@@ -380,6 +469,7 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "normalized_drugs": normalized_drugs,
         "token_set": tokens,
         "outcome_anchors": sorted(outcome_anchors),
+        "topic_terms": sorted(topic_terms),
         "normalized_text": normalized_text,
         "theme_bucket": theme_bucket,
         "eligible": claim_is_eligible_for_cross_paper(claim, semantics),
@@ -423,6 +513,9 @@ def explain_relation_viability(
         set(left["outcome_anchors"]) & set(right["outcome_anchors"])
     )
     token_overlap = _jaccard(left["token_set"], right["token_set"])
+    topic_overlap = _jaccard(
+        set(left.get("topic_terms", [])), set(right.get("topic_terms", []))
+    )
     sequence_score = SequenceMatcher(
         None, left["normalized_text"], right["normalized_text"]
     ).ratio()
@@ -458,6 +551,66 @@ def explain_relation_viability(
         {
             "shared_drugs": shared_drugs,
             "shared_anchors": shared_anchors,
+            "shared_topics": sorted(
+                set(left.get("topic_terms", [])) & set(right.get("topic_terms", []))
+            ),
+            "token_overlap": round(token_overlap, 3),
+            "topic_overlap": round(topic_overlap, 3),
+            "sequence_score": round(sequence_score, 3),
+            "same_theme": same_theme,
+            "blocked_reason": blocked_reason,
+        },
+    )
+
+
+def explain_candidate_seed(
+    left: dict[str, Any], right: dict[str, Any]
+) -> tuple[bool, dict[str, Any]]:
+    shared_drugs = sorted(
+        set(left["normalized_drugs"]) & set(right["normalized_drugs"])
+    )
+    shared_anchors = sorted(
+        set(left["outcome_anchors"]) & set(right["outcome_anchors"])
+    )
+    shared_topics = sorted(
+        set(left.get("topic_terms", [])) & set(right.get("topic_terms", []))
+    )
+    token_overlap = _jaccard(left["token_set"], right["token_set"])
+    sequence_score = SequenceMatcher(
+        None, left["normalized_text"], right["normalized_text"]
+    ).ratio()
+    same_theme = left["theme_bucket"] == right["theme_bucket"]
+    blocked_reason = ""
+    if left["paper_id"] == right["paper_id"]:
+        blocked_reason = "same_paper"
+    elif left.get("phase1b_cluster_id") and left.get("phase1b_cluster_id") == right.get(
+        "phase1b_cluster_id"
+    ):
+        blocked_reason = ""
+    elif shared_anchors:
+        blocked_reason = ""
+    elif shared_drugs and shared_topics:
+        blocked_reason = ""
+    elif (
+        shared_drugs
+        and same_theme
+        and (token_overlap >= 0.08 or sequence_score >= 0.28)
+    ):
+        blocked_reason = ""
+    elif shared_topics and (
+        same_theme or token_overlap >= 0.12 or sequence_score >= 0.3
+    ):
+        blocked_reason = ""
+    elif shared_drugs:
+        blocked_reason = "shared_drug_without_shared_topic"
+    else:
+        blocked_reason = "no_reviewable_domain_overlap"
+    return (
+        not blocked_reason,
+        {
+            "shared_drugs": shared_drugs,
+            "shared_anchors": shared_anchors,
+            "shared_topics": shared_topics,
             "token_overlap": round(token_overlap, 3),
             "sequence_score": round(sequence_score, 3),
             "same_theme": same_theme,
@@ -482,9 +635,6 @@ def score_claim_pair(left: dict[str, Any], right: dict[str, Any]) -> float:
         return 0.0
     if not left["eligible"] or not right["eligible"]:
         return 0.0
-    viable, detail = explain_relation_viability(left, right)
-    if not viable:
-        return 0.0
     if left.get("phase1b_cluster_id") and left.get("phase1b_cluster_id") == right.get(
         "phase1b_cluster_id"
     ):
@@ -494,6 +644,9 @@ def score_claim_pair(left: dict[str, Any], right: dict[str, Any]) -> float:
         left["outcome_anchors"], right["outcome_anchors"]
     )
     token_score = _jaccard(left["token_set"], right["token_set"])
+    topic_score = _jaccard(
+        set(left.get("topic_terms", [])), set(right.get("topic_terms", []))
+    )
     sequence_score = SequenceMatcher(
         None, left["normalized_text"], right["normalized_text"]
     ).ratio()
@@ -510,14 +663,25 @@ def score_claim_pair(left: dict[str, Any], right: dict[str, Any]) -> float:
         0.22 * theme_score
         + 0.25 * drug_score
         + 0.20 * anchor_score
-        + 0.13 * token_score
-        + 0.15 * sequence_score
+        + 0.08 * topic_score
+        + 0.10 * token_score
+        + 0.10 * sequence_score
         + 0.05 * type_score
         + direction_adj
     )
-    if drug_score == 0.0 and anchor_score == 0.0 and token_score < 0.18:
+    if (
+        drug_score == 0.0
+        and anchor_score == 0.0
+        and topic_score == 0.0
+        and token_score < 0.18
+    ):
         similarity = min(similarity, 0.45)
-    elif drug_score == 0.0 and theme_score == 0.0 and token_score < 0.15:
+    elif (
+        drug_score == 0.0
+        and theme_score == 0.0
+        and topic_score == 0.0
+        and token_score < 0.15
+    ):
         similarity *= 0.5
     if left["normalized_text"] == right["normalized_text"]:
         similarity = max(similarity, 0.97)
@@ -753,14 +917,20 @@ def _build_candidate_pairs(
                 ranked_by_claim[right["claim_id"]].append((similarity, left, right))
                 continue
             similarity = score_claim_pair(left, right)
-            viable, detail = explain_relation_viability(left, right)
-            if not viable:
+            reviewable, detail = explain_candidate_seed(left, right)
+            if not reviewable:
                 continue
             relaxed_candidate = bool(detail["shared_anchors"]) or (
                 bool(detail["shared_drugs"])
-                and bool(detail["same_theme"])
-                and float(detail["token_overlap"]) >= DRUG_ONLY_MIN_TOKEN_OVERLAP
-                and float(detail["sequence_score"]) >= DRUG_ONLY_MIN_SEQUENCE_SCORE
+                and (
+                    bool(detail["shared_topics"])
+                    or (
+                        bool(detail["same_theme"])
+                        and float(detail["token_overlap"])
+                        >= DRUG_ONLY_MIN_TOKEN_OVERLAP
+                    )
+                    or float(detail["sequence_score"]) >= DRUG_ONLY_MIN_SEQUENCE_SCORE
+                )
             )
             if similarity < MIN_CANDIDATE_SIMILARITY and not (
                 relaxed_candidate and similarity >= 0.18

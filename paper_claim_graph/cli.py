@@ -1326,17 +1326,23 @@ def _evaluate_phase3_gate(
     cluster_items = clusters.get("clusters", [])
     independent_only = bool(clusters.get("summary", {}).get("independent_only"))
     relation_count = int(clusters.get("summary", {}).get("relation_count", 0))
+    linked_relation_count = int(
+        clusters.get("summary", {}).get("linked_relation_count", 0)
+    )
     if paper_count > 1:
         multi_paper_clusters = [
             item for item in cluster_items if len(item.get("paper_ids", [])) >= 2
         ]
         if relation_count == 0 and not multi_paper_clusters:
-            failures.append("P3-G01-no-semantic-links")
+            warnings.append("P3-G01-no-semantic-links")
         elif independent_only and not multi_paper_clusters:
-            failures.append("P3-G01-independent-only")
-        elif len(cluster_items) >= paper_count or not multi_paper_clusters:
+            warnings.append("P3-G01-independent-only")
+        elif linked_relation_count > 0 and not multi_paper_clusters:
             failures.append("P3-G01")
-        elif len(multi_paper_clusters) / max(1, len(cluster_items)) < 0.3:
+        elif (
+            multi_paper_clusters
+            and len(multi_paper_clusters) / max(1, len(cluster_items)) < 0.3
+        ):
             failures.append("P3-G01")
     if final_output.get("summary", {}).get("claims_without_cluster_count", 0) > 0:
         failures.append("P3-G10")

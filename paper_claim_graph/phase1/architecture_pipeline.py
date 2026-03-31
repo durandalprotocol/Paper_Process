@@ -188,6 +188,7 @@ def _project_final_claim(
     merged_claim_id: str,
     review_id: str,
     decision: str,
+    cluster_relation_semantics: dict[str, Any],
 ) -> dict[str, Any]:
     projected_claim = {
         **member_claim,
@@ -211,6 +212,7 @@ def _project_final_claim(
         "direction": merged_claim["direction"],
         "strength": merged_claim["strength"],
         "sig_flag": merged_claim["sig_flag"],
+        "relation_semantics": cluster_relation_semantics,
     }
     relation_semantics = extract_relation_semantics(projected_claim)
     projected_claim["drugs"] = relation_semantics["canonical_drugs"]
@@ -219,6 +221,71 @@ def _project_final_claim(
     projected_claim["therapy_classes"] = relation_semantics["therapy_classes"]
     projected_claim["relation_semantics"] = relation_semantics
     return projected_claim
+
+
+def _build_cluster_relation_semantics(
+    *,
+    merged_claim: dict[str, Any],
+    member_claims: list[dict[str, Any]],
+    final_claim_text: str,
+) -> dict[str, Any]:
+    canonical_drugs: set[str] = set()
+    therapy_classes: set[str] = set()
+    outcome_anchors: set[str] = set()
+    topic_terms: set[str] = set()
+    theme_counter: Counter[str] = Counter()
+    context_fragments = [
+        merged_claim.get("claim_text") or "",
+        merged_claim.get("exact_quote") or "",
+        final_claim_text,
+    ]
+    for member in member_claims:
+        claim = member["claim"]
+        semantics = extract_relation_semantics(claim)
+        canonical_drugs.update(semantics.get("canonical_drugs", []))
+        therapy_classes.update(semantics.get("therapy_classes", []))
+        outcome_anchors.update(semantics.get("outcome_anchors", []))
+        topic_terms.update(semantics.get("topic_terms", []))
+        theme_bucket = str(semantics.get("theme_bucket") or "").strip()
+        if theme_bucket:
+            theme_counter[theme_bucket] += 1
+        context_fragments.extend(
+            [
+                claim.get("claim_text") or "",
+                claim.get("exact_quote") or "",
+            ]
+        )
+    preferred_theme = next(
+        (
+            theme
+            for theme, _count in theme_counter.most_common()
+            if theme
+            not in {"among", "after", "according", "analysis", "study", "results"}
+        ),
+        "",
+    )
+    aggregate_claim = {
+        "claim_text": final_claim_text,
+        "exact_quote": merged_claim.get("exact_quote") or final_claim_text,
+        "claim_type": merged_claim.get("claim_type"),
+        "direction": merged_claim.get("direction"),
+        "drugs": sorted(canonical_drugs),
+        "canonical_drugs": sorted(canonical_drugs),
+        "outcomes": sorted(outcome_anchors),
+        "relation_semantics": {
+            "canonical_drugs": sorted(canonical_drugs),
+            "therapy_classes": sorted(therapy_classes),
+            "outcome_anchors": sorted(outcome_anchors),
+            "topic_terms": sorted(topic_terms),
+            "theme_bucket": preferred_theme,
+            "semantic_context_text": " ".join(
+                fragment.strip()
+                for fragment in context_fragments
+                if fragment and fragment.strip()
+            ),
+        },
+    }
+    return extract_relation_semantics(aggregate_claim)
 
 
 def _l2_route(
@@ -693,6 +760,11 @@ def run_architecture_pipeline(
             review.get("final_claim_text") or merged_claim["claim_text"]
         )
         review_id = f"review:{cluster_number:03d}"
+        cluster_relation_semantics = _build_cluster_relation_semantics(
+            merged_claim=merged_claim,
+            member_claims=member_claims,
+            final_claim_text=final_claim_text,
+        )
         review_results.append(
             {
                 "review_id": review_id,
@@ -740,6 +812,7 @@ def run_architecture_pipeline(
                 merged_claim_id=merged_claim_id,
                 review_id=review_id,
                 decision=decision,
+                cluster_relation_semantics=cluster_relation_semantics,
             )
             projected_final_claims[paper_id].append(projected_claim)
             final_evidence_counter[paper_id] += 1
