@@ -1838,12 +1838,77 @@ def _evaluate_phase2_gate(
 
 def _evaluate_phase3_gate(
     manifest: dict[str, Any],
+    relations: dict[str, Any],
     clusters: dict[str, Any],
     matrix: dict[str, Any],
     report: dict[str, Any],
     review_report: dict[str, Any],
     final_output: dict[str, Any],
 ) -> dict[str, Any]:
+    def _assess_independent_only_truth() -> dict[str, Any]:
+        suspicious_reasons: list[str] = []
+        allowed_relations = {"AGREE", "CONTRADICT", "REFINE", "INDEPENDENT"}
+        allowed_blocked_reasons = {
+            "disjoint_outcomes",
+            "disjoint_drugs",
+            "theme_mismatch",
+            "drug_only_without_outcome_alignment",
+            "insufficient_semantic_overlap",
+        }
+        relation_items = relations.get("items", [])
+        candidate_coverage = relations.get("candidate_coverage") or {}
+        selected_target_claim_counts = candidate_coverage.get(
+            "selected_target_claim_counts"
+        )
+        paper_pairs = candidate_coverage.get("paper_pairs")
+        selected_examples = []
+        for paper_pair in paper_pairs or []:
+            selected_examples.extend(paper_pair.get("selected_examples") or [])
+        if not isinstance(candidate_coverage, dict) or not candidate_coverage:
+            suspicious_reasons.append("missing_candidate_coverage")
+        if not isinstance(paper_pairs, list) or not paper_pairs:
+            suspicious_reasons.append("missing_candidate_coverage_paper_pairs")
+        if (
+            not isinstance(selected_target_claim_counts, dict)
+            or not selected_target_claim_counts
+        ):
+            suspicious_reasons.append("missing_selected_target_claim_counts")
+        if not selected_examples:
+            suspicious_reasons.append("missing_selected_examples")
+        for item in relation_items:
+            relation = str(item.get("relation") or "")
+            if relation not in allowed_relations:
+                suspicious_reasons.append("illegal_relation_value")
+                continue
+            quality_flags = {str(flag) for flag in item.get("quality_flags", [])}
+            if "suspicious_independent" in quality_flags:
+                suspicious_reasons.append("suspicious_independent")
+            if relation != "INDEPENDENT":
+                suspicious_reasons.append("non_independent_relation_present")
+                continue
+            classification_basis = item.get("classification_basis") or {}
+            seed_basis = classification_basis.get("seed") or {}
+            viability = seed_basis.get("viability") or {}
+            blocked_reason = str(viability.get("blocked_reason") or "")
+            if blocked_reason not in allowed_blocked_reasons:
+                suspicious_reasons.append("missing_or_illegal_viability_reason")
+            live_suggestion = classification_basis.get("live_suggestion") or {}
+            if (
+                live_suggestion
+                and str(live_suggestion.get("relation") or "") != "INDEPENDENT"
+            ):
+                suspicious_reasons.append("live_suggestion_disagrees_with_independent")
+        suspicious_reasons = sorted(set(suspicious_reasons))
+        return {
+            "honest_sparse": not suspicious_reasons,
+            "suspicious_reasons": suspicious_reasons,
+            "selected_example_count": len(selected_examples),
+            "candidate_pair_count": int(
+                relations.get("summary", {}).get("candidate_pair_count", 0)
+            ),
+            "selected_target_claim_count": len(selected_target_claim_counts or {}),
+        }
+
     failures: list[str] = []
     warnings: list[str] = []
     paper_count = len(manifest["papers"])
@@ -1857,10 +1922,14 @@ def _evaluate_phase3_gate(
         multi_paper_clusters = [
             item for item in cluster_items if len(item.get("paper_ids", [])) >= 2
         ]
+        independent_only_assessment = _assess_independent_only_truth()
         if relation_count == 0 and not multi_paper_clusters:
             warnings.append("P3-G01-no-semantic-links")
         elif independent_only and not multi_paper_clusters:
-            failures.append("P3-G01-independent-only")
+            if independent_only_assessment["honest_sparse"]:
+                warnings.append("P3-G01-honest-sparse-independent-only")
+            else:
+                failures.append("P3-G01-independent-only")
         elif linked_relation_count > 0 and not multi_paper_clusters:
             failures.append("P3-G01")
         elif (
@@ -1961,6 +2030,16 @@ def _evaluate_phase3_gate(
             "closed_loop_passed": bool(
                 final_output.get("summary", {}).get("closed_loop_passed")
             ),
+            "independent_only_honest_sparse": independent_only_assessment.get(
+                "honest_sparse", False
+            )
+            if paper_count > 1
+            else False,
+            "independent_only_suspicious_reasons": independent_only_assessment.get(
+                "suspicious_reasons", []
+            )
+            if paper_count > 1
+            else [],
         },
     }
 
@@ -3397,7 +3476,7 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
         )
     )
     phase3_gate = _evaluate_phase3_gate(
-        manifest, clusters, matrix, report, review_report, final_output
+        manifest, relations, clusters, matrix, report, review_report, final_output
     )
     degraded = bool(report.get("degraded"))
     _log_artifact_writes(
