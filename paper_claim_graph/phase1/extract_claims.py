@@ -1600,6 +1600,9 @@ def _heuristic_chunk_claims(
     chunk: dict[str, Any],
     section: dict[str, Any],
     provider_tier: str,
+    *,
+    degraded: bool = True,
+    extraction_method: str = "degraded",
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     summary_items = _summary_findings_claims(chunk, section, provider_tier)
     if summary_items:
@@ -1652,9 +1655,9 @@ def _heuristic_chunk_claims(
             stats=stats,
             strength=_infer_strength(sig_flag, stats, claim_type),
             sig_flag=sig_flag,
-            extraction_method="degraded",
+            extraction_method=extraction_method,
             provider_tier=provider_tier,
-            degraded=True,
+            degraded=degraded,
             score=min(0.95, 0.55 + (score * 0.08)),
         )
         if item:
@@ -2565,12 +2568,25 @@ def _extract_chunk_claims(
             result["provider_error_count"] = 1
 
     if not chunk_items:
-        heuristic_items, rejected = _heuristic_chunk_claims(
-            chunk, section, provider_tier
-        )
+        if result["live_success"]:
+            heuristic_items, rejected = _heuristic_chunk_claims(
+                chunk,
+                section,
+                provider_tier,
+                degraded=False,
+                extraction_method="auditable-empty-live-fallback",
+            )
+        else:
+            heuristic_items, rejected = _heuristic_chunk_claims(
+                chunk, section, provider_tier
+            )
         result["rejected"].extend(rejected)
         if heuristic_items:
             chunk_items = heuristic_items
+            if result["live_success"]:
+                result["quality_flags"].append(
+                    "empty_live_claim_set_auditable_fallback"
+                )
         elif result["live_success"]:
             result["quality_flags"].append("empty_live_claim_set")
         else:

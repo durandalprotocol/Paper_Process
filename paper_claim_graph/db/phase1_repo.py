@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from paper_claim_graph.db.base import BaseRepository, RepositorySurface, TableBinding
 
 
@@ -7,22 +9,152 @@ class Phase1Repository(BaseRepository):
     surface = RepositorySurface(
         repository="Phase1Repository",
         tables=(
-            TableBinding("phase1", "raw_claims", "Phase1A raw claims"),
-            TableBinding("phase1", "supplement_claims", "Phase1B supplement claims"),
-            TableBinding("phase1", "intra_clusters", "Phase1B intra-paper clusters"),
-            TableBinding("phase1", "cross_clusters", "Phase1B cross-paper clusters"),
-            TableBinding("phase1", "cluster_recalls", "Phase1B ANN recall results"),
-            TableBinding("phase1", "coverage_gaps", "Phase1B coverage gaps"),
-            TableBinding("phase1", "merged_claims", "Phase1C merged claims"),
-            TableBinding("phase1", "evidences", "Phase1C evidence set"),
-            TableBinding("phase1", "entities", "Phase1C entities"),
-            TableBinding("phase1", "review_results", "Phase1D review decisions"),
-            TableBinding("phase1", "review_notes", "Phase1D review notes"),
-            TableBinding("phase1", "final_claims", "Phase1D final claims"),
-            TableBinding("phase1", "final_evidences", "Phase1D final evidences"),
-            TableBinding("phase1", "final_entities", "Phase1D final entities"),
+            TableBinding(
+                "phase1", "paper_extractions", "DB-first per-paper phase1 payloads"
+            ),
+            TableBinding(
+                "phase1", "graph_artifacts", "DB-first phase1b/phase1c/phase1d payloads"
+            ),
         ),
         notes=(
-            "G1 creates repository surfacing only; later groups must implement staged writes and queries.",
+            "G4 stores the active phase1 runtime payloads in PostgreSQL before dumping JSON projections.",
         ),
     )
+
+    @staticmethod
+    def upsert_paper_extraction_sql() -> str:
+        return (
+            "INSERT INTO phase1.paper_extractions (run_id, paper_id, payload) "
+            "VALUES (%(run_id)s, %(paper_id)s, %(payload)s::jsonb) "
+            "ON CONFLICT (run_id, paper_id) DO UPDATE SET "
+            "payload = EXCLUDED.payload, updated_at = NOW()"
+        )
+
+    @staticmethod
+    def load_paper_extraction_sql() -> str:
+        return (
+            "SELECT payload FROM phase1.paper_extractions "
+            "WHERE run_id = %(run_id)s AND paper_id = %(paper_id)s"
+        )
+
+    @staticmethod
+    def load_run_paper_extractions_sql() -> str:
+        return (
+            "SELECT paper_id, payload FROM phase1.paper_extractions "
+            "WHERE run_id = %(run_id)s ORDER BY paper_id"
+        )
+
+    @staticmethod
+    def upsert_graph_artifact_sql() -> str:
+        return (
+            "INSERT INTO phase1.graph_artifacts (run_id, artifact_name, payload) "
+            "VALUES (%(run_id)s, %(artifact_name)s, %(payload)s::jsonb) "
+            "ON CONFLICT (run_id, artifact_name) DO UPDATE SET "
+            "payload = EXCLUDED.payload, updated_at = NOW()"
+        )
+
+    @staticmethod
+    def load_graph_artifact_sql() -> str:
+        return (
+            "SELECT payload FROM phase1.graph_artifacts "
+            "WHERE run_id = %(run_id)s AND artifact_name = %(artifact_name)s"
+        )
+
+    @classmethod
+    def store_phase1_run(
+        cls,
+        connection,
+        *,
+        run_id: str,
+        extraction_payloads_by_paper: dict[str, dict],
+        phase1_artifacts: dict[str, dict],
+    ) -> None:
+        with connection.cursor() as cursor:
+            for paper_id, payload in extraction_payloads_by_paper.items():
+                cursor.execute(
+                    cls.upsert_paper_extraction_sql(),
+                    {
+                        "run_id": run_id,
+                        "paper_id": paper_id,
+                        "payload": json.dumps(payload, ensure_ascii=False),
+                    },
+                )
+            for artifact_name, payload in phase1_artifacts.items():
+                cursor.execute(
+                    cls.upsert_graph_artifact_sql(),
+                    {
+                        "run_id": run_id,
+                        "artifact_name": artifact_name,
+                        "payload": json.dumps(payload, ensure_ascii=False),
+                    },
+                )
+
+    @classmethod
+    def load_paper_extraction(
+        cls, connection, *, run_id: str, paper_id: str
+    ) -> dict | None:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                cls.load_paper_extraction_sql(),
+                {"run_id": run_id, "paper_id": paper_id},
+            )
+            row = cursor.fetchone()
+        return json.loads(str(row[0])) if row else None
+
+    @classmethod
+    def load_claim_surface_by_paper(
+        cls, connection, *, run_id: str, paper_ids: list[str]
+    ) -> tuple[dict[str, dict], dict[str, dict], dict[str, dict]]:
+        claims_by_paper: dict[str, dict] = {}
+        evidences_by_paper: dict[str, dict] = {}
+        entities_by_paper: dict[str, dict] = {}
+        for paper_id in paper_ids:
+            extraction = cls.load_paper_extraction(
+                connection, run_id=run_id, paper_id=paper_id
+            )
+            if extraction is None:
+                raise RuntimeError(
+                    f"Phase1 DB projection missing for run_id={run_id} paper_id={paper_id}"
+                )
+            final_claims = extraction.get("phase1d", {}).get(
+                "final_claims"
+            ) or extraction.get("claims", [])
+            final_evidences = extraction.get("phase1d", {}).get(
+                "final_evidences"
+            ) or extraction.get("evidences", [])
+            final_entities = extraction.get("phase1d", {}).get(
+                "final_entities"
+            ) or extraction.get("entities", [])
+            claims_by_paper[paper_id] = {
+                "items": final_claims,
+                "route": extraction.get("route", {}),
+                "summary": {
+                    "claim_count": len(final_claims),
+                    "priority_chunk_count": extraction.get("summary", {}).get(
+                        "priority_chunk_count", 0
+                    ),
+                },
+                "rejected_claims": extraction.get("rejected_claims", []),
+                "review_notes": extraction.get("phase1d", {}).get("review_notes", []),
+            }
+            evidences_by_paper[paper_id] = {
+                "items": final_evidences,
+                "summary": {"evidence_count": len(final_evidences)},
+            }
+            entities_by_paper[paper_id] = {
+                "items": final_entities,
+                "summary": {"entity_count": len(final_entities)},
+            }
+        return claims_by_paper, evidences_by_paper, entities_by_paper
+
+    @classmethod
+    def load_graph_artifact(
+        cls, connection, *, run_id: str, artifact_name: str
+    ) -> dict | None:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                cls.load_graph_artifact_sql(),
+                {"run_id": run_id, "artifact_name": artifact_name},
+            )
+            row = cursor.fetchone()
+        return json.loads(str(row[0])) if row else None

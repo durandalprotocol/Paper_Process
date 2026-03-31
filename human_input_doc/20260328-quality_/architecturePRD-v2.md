@@ -3,10 +3,10 @@
 ## 模型分工
 
 ```
-OCR  (gemini-2.5-flash-lite)       图片→原始数据       最快最便宜
-L1   (gemini-3-flash-preview)      清洗/理解/粗提取     快 便宜 高并发
-L2   (gpt-5.4)                     归并/审核/跨论文     强 贵 控并发
-EMB  (text-embedding-3-large)      向量编码            batch
+OCR      图片→原始数据       最快最便宜
+L1     清洗/理解/粗提取     快 便宜 高并发
+L2                        归并/审核/跨论文     强 贵 控并发
+EMB      向量编码            batch
 ```
 
 ## 总架构
