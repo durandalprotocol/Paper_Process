@@ -41,25 +41,25 @@
 
 ## 5. 本轮验证结果
 - `phase1`：真实重跑成功，fresh `phase1f/final_claims.json` 已出现 authoritative metadata：
-  - excluded category 汇总：`needs_authoritative_triage=5`、`needs_contract_change=3`、`safe_to_exclude_from_cross_paper=4`
+  - excluded category 汇总：`needs_authoritative_triage=3`、`needs_contract_change=3`、`safe_to_exclude_from_cross_paper=5`
   - 抽样核查的 excluded claims 均带 `relation_authority_explanation`
 - `phase2`：
   - fresh authoritative surface 下 `candidate_pair_count=0`、`relation_count=0`
   - `candidate_coverage.paper_pairs` 三个 paper pair 全部 `selected_candidate_count=0`、`reviewable_candidate_count=0`
   - blocked reasons 真实落地为 `relation_authority_excluded` / `no_reviewable_domain_overlap`
-  - 本轮没有把任何 `needs_authoritative_triage` claim 提升进 comparable surface，因为 fresh authoritative candidate coverage 没出现可审的 comparable pair，只证明当前 source surface 仍然不形成 cross-paper pair
+  - 本轮没有把任何 `needs_authoritative_triage` claim 提升进 comparable surface，因为该轮 fresh authoritative candidate coverage 仍停留在 eligibility 层折叠，尚未形成可审的 triage lane 证据
 - `phase3`：真实重跑成功
   - `run-status` => `status=completed`、`invalid_run=false`、`blocked_after_phase=null`、`gate_failures=[]`
   - `claim_clusters.json.summary` => `relation_count=0`、`linked_relation_count=0`、`multi_paper_cluster_ratio=0.0`
-  - `claim_clusters.json` / `final-output.json` 的 `authoritative_surface.excluded_by_category` 已真实刷新为 `needs_contract_change=3`、`needs_authoritative_triage=5`、`safe_to_exclude_from_cross_paper=4`
+  - `claim_clusters.json` / `final-output.json` 的 `authoritative_surface.excluded_by_category` 已真实刷新为 `needs_contract_change=3`、`needs_authoritative_triage=3`、`safe_to_exclude_from_cross_paper=5`
   - `cross_paper_contract.status` => `no_comparable_cross_paper_synthesis_in_authoritative_corpus`
   - `cross_paper_contract.rationale` 已改为 source-level zero-pair truth：当前 authoritative inclusion + candidate seeding 后没有任何 reviewable cross-paper pair
 
 ## 6. 本轮 commit hash 与回退点说明
 - 本轮代码提交：`9e8cb83` (`persist honest sparse phase2 outputs`)
-- 本轮报告提交：本报告与 v19 ledger 修正由紧随其后的文档提交落地；主 agent handoff 以实际 hash 为准。
+- 本轮报告提交：`a11fa9a` (`record execute report v20`)，该提交已经落地，不是未来提交。
 - 历史 ledger 修正：`99e6d9b` 是 v19 代码提交；`6bb669c` 是 v19 报告提交。
-- 回退边界：回退到 `9e8cb83^` 可撤销本轮 phase2 zero-candidate persistence 与 phase3 zero-pair contract 改动；文档回退边界以本报告落地提交为准。
+- 回退边界：回退到 `9e8cb83^` 可撤销本轮 phase2 zero-candidate persistence 与 phase3 zero-pair contract 改动；回退到 `a11fa9a^` 可撤销本报告与当轮 ledger 记账。
 
 ## 7. 本轮修了哪些根因、预期会消除哪些下游症状
 - 修了 diagnosis v16 的 **root_cause_1**：这次不是代码层重算表格，而是把 authoritative metadata 真实打进 fresh `phase1f` / DB / `phase3 authoritative_surface`。

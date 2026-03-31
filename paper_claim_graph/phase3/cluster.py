@@ -137,6 +137,7 @@ def _authority_mapping_entry(record: dict[str, Any]) -> dict[str, Any]:
         "claim_type": str(claim.get("claim_type") or ""),
         "section_type": str(claim.get("section_type") or ""),
         "extraction_method": str(claim.get("extraction_method") or ""),
+        "lane": str(record.get("relation_authority_lane") or ""),
         "category": str(record.get("relation_authority_category") or ""),
         "reason": str(record.get("relation_authority_reason") or ""),
         "explanation": str(record.get("relation_authority_explanation") or ""),
@@ -275,6 +276,9 @@ def _build_authoritative_surface_summary(
     excluded_by_category = Counter(
         str(item.get("relation_authority_category") or "unknown") for item in excluded
     )
+    excluded_by_lane = Counter(
+        str(item.get("relation_authority_lane") or "unknown") for item in excluded
+    )
     by_paper: dict[str, dict[str, Any]] = {}
     for paper_id in paper_ids:
         paper_records = [
@@ -282,6 +286,14 @@ def _build_authoritative_surface_summary(
         ]
         by_paper[paper_id] = {
             "excluded_claim_count": len(paper_records),
+            "excluded_by_lane": dict(
+                sorted(
+                    Counter(
+                        str(item.get("relation_authority_lane") or "unknown")
+                        for item in paper_records
+                    ).items()
+                )
+            ),
             "excluded_by_category": dict(
                 sorted(
                     Counter(
@@ -300,6 +312,7 @@ def _build_authoritative_surface_summary(
             1 for item in records if item.get("relation_authority_included")
         ),
         "authoritative_excluded_count": len(excluded),
+        "excluded_by_lane": dict(sorted(excluded_by_lane.items())),
         "excluded_by_category": dict(sorted(excluded_by_category.items())),
         "paper_mapping": by_paper,
     }

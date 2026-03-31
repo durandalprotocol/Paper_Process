@@ -264,6 +264,8 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     if extraction_method not in SUPPLEMENTARY_RELATION_METHODS:
         return {
             "relation_authority_included": True,
+            "relation_authority_lane": "authoritative_included",
+            "relation_authority_phase2_reviewable": True,
             "relation_authority_category": "authoritative_included",
             "relation_authority_reason": "authoritative_live_or_reviewed_claim",
             "relation_authority_explanation": (
@@ -276,6 +278,8 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     ):
         return {
             "relation_authority_included": False,
+            "relation_authority_lane": "excluded",
+            "relation_authority_phase2_reviewable": False,
             "relation_authority_category": "safe_to_exclude_from_cross_paper",
             "relation_authority_reason": "supplementary_method_safe_local_or_background",
             "relation_authority_explanation": (
@@ -285,15 +289,19 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     if relation_facing_section and claim_type in {"efficacy", "comparison", "safety"}:
         return {
             "relation_authority_included": False,
+            "relation_authority_lane": "triage_reviewable",
+            "relation_authority_phase2_reviewable": True,
             "relation_authority_category": "needs_authoritative_triage",
             "relation_authority_reason": "supplementary_method_relation_facing_claim_requires_triage",
             "relation_authority_explanation": (
                 "This supplementary-route claim stays report-worthy and relation-facing "
-                f"(section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so it remains outside the authoritative relation subset for now but should stay visible for authoritative triage."
+                f"(section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit."
             ),
         }
     return {
         "relation_authority_included": False,
+        "relation_authority_lane": "excluded",
+        "relation_authority_phase2_reviewable": False,
         "relation_authority_category": "needs_contract_change",
         "relation_authority_reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
         "relation_authority_explanation": (

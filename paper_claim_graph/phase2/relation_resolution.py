@@ -377,7 +377,21 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
 def claim_is_eligible_for_cross_paper(
     claim: dict[str, Any], semantics: dict[str, Any] | None = None
 ) -> bool:
-    if claim.get("relation_authority_included") is False:
+    authority_lane = str(
+        claim.get("relation_authority_lane")
+        or (
+            "triage_reviewable"
+            if claim.get("relation_authority_category") == "needs_authoritative_triage"
+            else "authoritative_included"
+            if claim.get("relation_authority_included", True)
+            else "excluded"
+        )
+    )
+    phase2_reviewable = bool(
+        claim.get("relation_authority_phase2_reviewable", False)
+        or authority_lane == "triage_reviewable"
+    )
+    if claim.get("relation_authority_included") is False and not phase2_reviewable:
         return False
     section_type = str(claim.get("section_type") or "OTHER").upper()
     semantics = semantics or extract_relation_semantics(claim)
@@ -479,6 +493,21 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "theme_bucket": theme_bucket,
         "relation_authority_included": bool(
             claim.get("relation_authority_included", True)
+        ),
+        "relation_authority_lane": str(
+            claim.get("relation_authority_lane")
+            or (
+                "triage_reviewable"
+                if claim.get("relation_authority_category")
+                == "needs_authoritative_triage"
+                else "authoritative_included"
+                if claim.get("relation_authority_included", True)
+                else "excluded"
+            )
+        ),
+        "relation_authority_phase2_reviewable": bool(
+            claim.get("relation_authority_phase2_reviewable", False)
+            or claim.get("relation_authority_category") == "needs_authoritative_triage"
         ),
         "relation_authority_category": str(
             claim.get("relation_authority_category")
@@ -669,6 +698,8 @@ def _pair_audit_surface(
             "paper_id": left["paper_id"],
             "claim_type": left["claim"].get("claim_type"),
             "direction": left["claim"].get("direction"),
+            "authority_lane": left.get("relation_authority_lane", ""),
+            "authority_category": left.get("relation_authority_category", ""),
             "text": left["claim"].get("claim_text"),
             "normalized_drugs": left["normalized_drugs"],
             "outcome_anchors": left["outcome_anchors"],
@@ -680,6 +711,8 @@ def _pair_audit_surface(
             "paper_id": right["paper_id"],
             "claim_type": right["claim"].get("claim_type"),
             "direction": right["claim"].get("direction"),
+            "authority_lane": right.get("relation_authority_lane", ""),
+            "authority_category": right.get("relation_authority_category", ""),
             "text": right["claim"].get("claim_text"),
             "normalized_drugs": right["normalized_drugs"],
             "outcome_anchors": right["outcome_anchors"],
