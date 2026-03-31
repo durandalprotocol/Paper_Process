@@ -20,7 +20,22 @@
       }
     },
     "evidences": {"type": "array", "items": {"type": "object"}},
-    "entities": {"type": "array", "items": {"type": "object"}},
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "canonical_name", "entity_type", "linked_claim_ids", "paper_id"],
+        "properties": {
+          "entity_id": {"type": "string"},
+          "canonical_name": {"type": "string"},
+          "paper_id": {"type": "string"},
+          "entity_type": {"type": "string", "enum": ["drug", "drug_class", "outcome", "population"]},
+          "linked_claim_ids": {"type": "array", "items": {"type": "string"}},
+          "surface_forms": {"type": "array", "items": {"type": "string"}},
+          "frequency": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
     "cross_paper_relations": {"type": "array", "items": {"type": "object"}},
     "claim_clusters": {
       "type": "array",

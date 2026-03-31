@@ -23,7 +23,7 @@ def _render_matrix(matrix: dict[str, Any], paper_order: list[str]) -> str:
     return "\n".join(lines)
 
 
-def _render_cluster_section(
+def render_cluster_section_text(
     cluster: dict[str, Any], relation_lookup: dict[str, list[dict[str, Any]]]
 ) -> str:
     lines = [
@@ -36,19 +36,35 @@ def _render_cluster_section(
         "Per-paper statements:",
     ]
     for item in cluster.get("by_paper", []):
+        provenance = item.get("provenance") or {}
         lines.extend(
             [
                 f"- Paper: {item.get('paper_id')}",
                 f"  - Stance: {item.get('stance')}",
                 f"  - Claim: {item.get('claim_text')}",
                 f"  - Quote: {item.get('exact_quote')}",
+                f"  - Data points: {', '.join(item.get('datapoints', []) or ['none'])}",
+                f"  - Provenance: source_type={provenance.get('source_type')}; source_id={provenance.get('source_id')}; precise_location={provenance.get('precise_location')}",
             ]
         )
         evidences = item.get("evidences", []) or []
         if evidences:
             lines.append("  - Evidence:")
             for evidence in evidences:
-                lines.append(f"    - {evidence.get('quote') or evidence.get('text')}")
+                evidence_provenance = evidence.get("provenance") or {}
+                lines.append(
+                    f"    - Quote: {evidence.get('quote') or evidence.get('text')}"
+                )
+                lines.append(
+                    "      Data points: "
+                    + ", ".join(evidence.get("datapoints", []) or ["none"])
+                )
+                lines.append(
+                    "      Provenance: "
+                    f"source_type={evidence_provenance.get('source_type')}; "
+                    f"source_id={evidence_provenance.get('source_id')}; "
+                    f"precise_location={evidence_provenance.get('precise_location')}"
+                )
     relations = relation_lookup.get(str(cluster.get("cluster_id")), [])
     lines.extend(["", "Cross-paper relations:"])
     if relations:
@@ -104,7 +120,7 @@ def build_final_report_text(
     )
     sections.append("## Claim Sections")
     for cluster in clusters.get("clusters", []):
-        sections.append(_render_cluster_section(cluster, relation_lookup))
+        sections.append(render_cluster_section_text(cluster, relation_lookup))
         sections.append("")
     sections.append("## Controversy Coverage")
     controversies = report.get("controversies", []) or []

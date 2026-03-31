@@ -24,6 +24,7 @@ ALLOWED_SIG_FLAGS = {
     "not_applicable",
     "mixed",
 }
+ALLOWED_ENTITY_TYPES = {"drug", "drug_class", "outcome", "population"}
 
 _COMPARATOR_RE = re.compile(r"\b(vs\.?|versus|compared with|than|relative to)\b", re.I)
 _MECHANISM_RE = re.compile(
@@ -237,3 +238,17 @@ def normalize_claim_enums(claim: dict[str, Any]) -> dict[str, Any]:
         ),
     )
     return projected
+
+
+def normalize_entity_type(value: Any) -> str:
+    normalized = str(value or "").strip().lower().replace("-", "_")
+    mapping = {
+        "drug": "drug",
+        "drug_class": "drug_class",
+        "drugclass": "drug_class",
+        "outcome": "outcome",
+        "population": "population",
+        "metric": "outcome",
+        "metrics": "outcome",
+    }
+    return mapping.get(normalized, "")

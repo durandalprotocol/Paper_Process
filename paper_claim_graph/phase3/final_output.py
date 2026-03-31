@@ -3,6 +3,19 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
+from paper_claim_graph.controlled_enums import normalize_entity_type
+
+
+def _normalize_entity_payload(entity: dict[str, Any]) -> dict[str, Any]:
+    projected = dict(entity)
+    entity_type = normalize_entity_type(projected.get("entity_type"))
+    if not entity_type:
+        raise ValueError(
+            f"Illegal entity_type in final output: {projected.get('entity_type')} for {projected.get('canonical_name') or projected.get('entity_id')}"
+        )
+    projected["entity_type"] = entity_type
+    return projected
+
 
 def build_final_output(
     run_id: str,
@@ -41,7 +54,7 @@ def build_final_output(
                     str(item.get("evidence_id") or "")
                 )
         for item in entities_by_paper[paper_id].get("items", []):
-            entity = {**item, "paper_id": paper_id}
+            entity = _normalize_entity_payload({**item, "paper_id": paper_id})
             entities.append(entity)
             for claim_id in item.get("linked_claim_ids", []) or []:
                 claim_id_text = str(claim_id or "")

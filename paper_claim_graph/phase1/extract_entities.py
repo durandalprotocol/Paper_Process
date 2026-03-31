@@ -4,6 +4,8 @@ from collections import defaultdict
 import re
 from typing import Any
 
+from paper_claim_graph.controlled_enums import normalize_entity_type
+
 
 GENERIC_REJECTS = {
     "weight",
@@ -26,76 +28,76 @@ GENERIC_REJECTS = {
     "2.4. ethics",
 }
 ENTITY_TYPE_MAP = {
-    "text messaging": "Intervention",
-    "external genital cleaning": "Intervention",
-    "GLP-1 receptor agonists": "Drug_class",
-    "SGLT2 inhibitors": "Drug_class",
-    "ticagrelor-ASA": "Drug",
-    "clopidogrel-ASA": "Drug",
-    "ticagrelor": "Drug",
-    "clopidogrel": "Drug",
-    "tirzepatide": "Drug",
-    "semaglutide": "Drug",
-    "liraglutide": "Drug",
-    "retatrutide": "Drug",
-    "mazdutide": "Drug",
-    "dulaglutide": "Drug",
-    "dapagliflozin": "Drug",
-    "canagliflozin": "Drug",
-    "empagliflozin": "Drug",
-    "sitagliptin": "Drug",
-    "placebo": "Drug",
-    "weight loss": "Metric",
-    "BMI": "Metric",
-    "HbA1c": "Metric",
-    "HR": "Metric",
-    "SUCRA": "Metric",
-    "I²": "Metric",
-    "LV-GLS": "Outcome",
-    "LVM": "Outcome",
-    "LVMi": "Outcome",
-    "6MWT": "Outcome",
-    "KCCQ-12": "Outcome",
-    "MMAS-8": "Metric",
-    "cardiac MRI": "Concept",
-    "medication adherence": "Outcome",
-    "medication beliefs": "Outcome",
-    "medication concerns": "Outcome",
-    "genital fungal infections": "Outcome",
-    "fatal cardiovascular events": "Outcome",
-    "non-fatal cardiovascular events": "Outcome",
-    "combined cardiovascular events": "Outcome",
-    "low-density lipoprotein cholesterol": "Outcome",
-    "blood pressure": "Outcome",
-    "systolic blood pressure": "Outcome",
-    "diastolic blood pressure": "Outcome",
-    "heart rate": "Outcome",
-    "eGDR": "Metric",
-    "recurrent stroke": "Outcome",
-    "bleeding events": "Outcome",
-    "usual care": "Comparator",
-    "cardiovascular disease": "Population",
-    "coronary heart disease": "Population",
-    "myocardial infarction": "Population",
-    "stroke": "Population",
-    "TIA": "Population",
-    "insulin resistance": "Population",
-    "CYP2C19 loss-of-function": "Concept",
-    "angina": "Population",
-    "acute coronary syndrome": "Population",
-    "heart failure": "Population",
-    "HFpEF": "Population",
-    "CKD": "Population",
-    "kidney failure": "Population",
-    "kidney transplant recipients": "Population",
-    "peritoneal dialysis": "Population",
-    "arterial occlusive events": "Population",
-    "T2D": "Population",
-    "obesity": "Population",
-    "PCOS": "Population",
-    "RCT": "Design",
-    "systematic review": "Design",
-    "network meta-analysis": "Design",
+    "text messaging": None,
+    "external genital cleaning": None,
+    "GLP-1 receptor agonists": "drug_class",
+    "SGLT2 inhibitors": "drug_class",
+    "ticagrelor-ASA": "drug",
+    "clopidogrel-ASA": "drug",
+    "ticagrelor": "drug",
+    "clopidogrel": "drug",
+    "tirzepatide": "drug",
+    "semaglutide": "drug",
+    "liraglutide": "drug",
+    "retatrutide": "drug",
+    "mazdutide": "drug",
+    "dulaglutide": "drug",
+    "dapagliflozin": "drug",
+    "canagliflozin": "drug",
+    "empagliflozin": "drug",
+    "sitagliptin": "drug",
+    "placebo": "drug",
+    "weight loss": "outcome",
+    "BMI": "outcome",
+    "HbA1c": "outcome",
+    "HR": "outcome",
+    "SUCRA": "outcome",
+    "I²": "outcome",
+    "LV-GLS": "outcome",
+    "LVM": "outcome",
+    "LVMi": "outcome",
+    "6MWT": "outcome",
+    "KCCQ-12": "outcome",
+    "MMAS-8": "outcome",
+    "cardiac MRI": None,
+    "medication adherence": "outcome",
+    "medication beliefs": "outcome",
+    "medication concerns": "outcome",
+    "genital fungal infections": "outcome",
+    "fatal cardiovascular events": "outcome",
+    "non-fatal cardiovascular events": "outcome",
+    "combined cardiovascular events": "outcome",
+    "low-density lipoprotein cholesterol": "outcome",
+    "blood pressure": "outcome",
+    "systolic blood pressure": "outcome",
+    "diastolic blood pressure": "outcome",
+    "heart rate": "outcome",
+    "eGDR": "outcome",
+    "recurrent stroke": "outcome",
+    "bleeding events": "outcome",
+    "usual care": None,
+    "cardiovascular disease": "population",
+    "coronary heart disease": "population",
+    "myocardial infarction": "population",
+    "stroke": "population",
+    "TIA": "population",
+    "insulin resistance": "population",
+    "CYP2C19 loss-of-function": "population",
+    "angina": "population",
+    "acute coronary syndrome": "population",
+    "heart failure": "population",
+    "HFpEF": "population",
+    "CKD": "population",
+    "kidney failure": "population",
+    "kidney transplant recipients": "population",
+    "peritoneal dialysis": "population",
+    "arterial occlusive events": "population",
+    "T2D": "population",
+    "obesity": "population",
+    "PCOS": "population",
+    "RCT": None,
+    "systematic review": None,
+    "network meta-analysis": None,
 }
 ENTITY_PATTERNS = {
     "text messaging": re.compile(
@@ -347,10 +349,17 @@ def _normalize_entity(name: str) -> str:
 
 def _reject_entity(name: str, headings: set[str], title: str) -> bool:
     lowered = name.lower()
-    entity_type = ENTITY_TYPE_MAP.get(name, "Concept")
+    entity_type = normalize_entity_type(ENTITY_TYPE_MAP.get(name))
     if not lowered or lowered in GENERIC_REJECTS:
         return True
-    if lowered in headings and entity_type == "Concept":
+    if not entity_type:
+        return True
+    if lowered in headings and entity_type not in {
+        "drug",
+        "drug_class",
+        "outcome",
+        "population",
+    }:
         return True
     if lowered.endswith("-") or lowered == "glp-":
         return True
@@ -480,12 +489,15 @@ def extract_entities(
         key=lambda item: (-len(set(linked_claims[item])), item.lower()),
     )
     items: list[dict[str, Any]] = []
-    for index, canonical in enumerate(ordered_entities[:20], start=1):
+    for canonical in ordered_entities[:20]:
+        entity_type = normalize_entity_type(ENTITY_TYPE_MAP.get(canonical))
+        if not entity_type:
+            continue
         items.append(
             {
-                "entity_id": f"{paper_id}:entity:{index:03d}",
+                "entity_id": f"{paper_id}:entity:{len(items) + 1:03d}",
                 "canonical_name": canonical,
-                "entity_type": ENTITY_TYPE_MAP.get(canonical, "Concept"),
+                "entity_type": entity_type,
                 "surface_forms": sorted(surface_forms[canonical]),
                 "linked_claim_ids": sorted(set(linked_claims.get(canonical, []))),
                 "frequency": int(len(linked_claims.get(canonical, []))),

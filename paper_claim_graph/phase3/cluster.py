@@ -47,6 +47,50 @@ THEME_TO_CLUSTER = {
 }
 
 
+def _format_precise_location(
+    section_id: str, chunk_id: str, char_start: int, char_end: int
+) -> str:
+    parts = []
+    if section_id:
+        parts.append(f"section={section_id}")
+    if chunk_id:
+        parts.append(f"chunk={chunk_id}")
+    parts.append(f"chars={char_start}-{char_end}")
+    return ", ".join(parts)
+
+
+def _build_provenance_payload(item: dict[str, Any]) -> dict[str, Any]:
+    section_id = str(item.get("section_id") or "")
+    chunk_id = str(item.get("chunk_id") or "")
+    char_start = int(item.get("char_start") or 0)
+    char_end = int(item.get("char_end") or 0)
+    return {
+        "source_type": "text",
+        "source_id": section_id or chunk_id or str(item.get("evidence_id") or ""),
+        "section_id": section_id,
+        "chunk_id": chunk_id,
+        "location_hint": str(item.get("location_hint") or section_id or chunk_id),
+        "precise_location": _format_precise_location(
+            section_id, chunk_id, char_start, char_end
+        ),
+        "char_start": char_start,
+        "char_end": char_end,
+    }
+
+
+def _build_evidence_entry(
+    evidence: dict[str, Any], datapoints: list[str]
+) -> dict[str, Any]:
+    return {
+        "text": evidence.get("text_span"),
+        "type": evidence.get("type"),
+        "strength": int(evidence.get("strength") or 0),
+        "quote": evidence.get("exact_quote"),
+        "datapoints": datapoints,
+        "provenance": _build_provenance_payload(evidence),
+    }
+
+
 def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
     claim = record["claim"]
     if not str(claim.get("claim_text") or "").strip():
@@ -91,6 +135,9 @@ def _singleton_cluster(
         if item.get("strength")
     ]
     paper_id = str(claim["paper_id"])
+    claim_datapoints = [
+        str(item) for item in claim.get("stats", []) if str(item).strip()
+    ]
     return {
         "cluster_id": cluster_index,
         "representative": claim.get("claim_text"),
@@ -106,25 +153,14 @@ def _singleton_cluster(
                 "is_full_text": True,
                 "claim_text": claim.get("claim_text"),
                 "exact_quote": claim.get("exact_quote"),
-                "location": {
-                    "char_start": int(claim.get("char_start") or 0),
-                    "char_end": int(claim.get("char_end") or 0),
-                },
+                "datapoints": claim_datapoints,
+                "provenance": _build_provenance_payload(claim),
                 "local_confidence": round(
                     confidence_lookup.get(claim["claim_id"], 0.0), 3
                 ),
                 "stance": "AGREE",
                 "evidences": [
-                    {
-                        "text": evidence.get("text_span"),
-                        "type": evidence.get("type"),
-                        "strength": int(evidence.get("strength") or 0),
-                        "quote": evidence.get("exact_quote"),
-                        "location": {
-                            "char_start": int(evidence.get("char_start") or 0),
-                            "char_end": int(evidence.get("char_end") or 0),
-                        },
-                    }
+                    _build_evidence_entry(evidence, claim_datapoints)
                     for evidence in claim_evidences[:3]
                 ],
             }
@@ -296,6 +332,9 @@ def build_clusters(
             stance = "AGREE"
             paper_stances[paper_id] = stance
             claim_evidences = evidence_lookup.get(best_claim["claim_id"], [])
+            claim_datapoints = [
+                str(item) for item in best_claim.get("stats", []) if str(item).strip()
+            ]
             evidence_types.extend(
                 item.get("type") for item in claim_evidences if item.get("type")
             )
@@ -308,25 +347,14 @@ def build_clusters(
                     "is_full_text": True,
                     "claim_text": best_claim.get("claim_text"),
                     "exact_quote": best_claim.get("exact_quote"),
-                    "location": {
-                        "char_start": int(best_claim.get("char_start") or 0),
-                        "char_end": int(best_claim.get("char_end") or 0),
-                    },
+                    "datapoints": claim_datapoints,
+                    "provenance": _build_provenance_payload(best_claim),
                     "local_confidence": round(
                         confidence_lookup.get(best_claim["claim_id"], 0.0), 3
                     ),
                     "stance": stance,
                     "evidences": [
-                        {
-                            "text": evidence.get("text_span"),
-                            "type": evidence.get("type"),
-                            "strength": int(evidence.get("strength") or 0),
-                            "quote": evidence.get("exact_quote"),
-                            "location": {
-                                "char_start": int(evidence.get("char_start") or 0),
-                                "char_end": int(evidence.get("char_end") or 0),
-                            },
-                        }
+                        _build_evidence_entry(evidence, claim_datapoints)
                         for evidence in claim_evidences[:3]
                     ],
                 }

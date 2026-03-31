@@ -955,17 +955,7 @@ def run_architecture_pipeline(
                     }
                 )
             if entity_seed and not projected_final_entities[paper_id]:
-                for entity_name in entity_seed:
-                    final_entity_counter[paper_id] += 1
-                    projected_final_entities[paper_id].append(
-                        {
-                            "entity_id": f"{paper_id}:final-entity:{final_entity_counter[paper_id]:03d}",
-                            "entity_name": entity_name,
-                            "canonical_name": entity_name,
-                            "entity_type": "Concept",
-                            "linked_claim_ids": [final_claim_id],
-                        }
-                    )
+                continue
 
     phase1b = {
         "run_id": run_id,

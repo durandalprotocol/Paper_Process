@@ -55,7 +55,10 @@ from paper_claim_graph.phase2.build_graph import build_graph
 from paper_claim_graph.phase2.confidence import build_confidence
 from paper_claim_graph.phase2.relation_resolution import resolve_cross_paper_relations
 from paper_claim_graph.phase3.cluster import build_clusters
-from paper_claim_graph.phase3.final_report import build_final_report_text
+from paper_claim_graph.phase3.final_report import (
+    build_final_report_text,
+    render_cluster_section_text,
+)
 from paper_claim_graph.phase3.final_output import build_final_output
 from paper_claim_graph.phase3.matrix import build_matrix
 from paper_claim_graph.phase3.report import build_report
@@ -795,6 +798,18 @@ def _export_phase3_prd_tree(
     comparison_matrix_path = run_dir / "phase3" / "comparison_matrix.txt"
     summary_path = run_dir / "phase3" / "summary.txt"
     final_report_path = run_dir / "phase3" / "final_report.txt"
+    relation_lookup: dict[str, list[dict[str, Any]]] = {}
+    for relation in final_output.get("cross_paper_relations", []):
+        cluster_id = next(
+            (
+                cluster.get("cluster_id")
+                for cluster in clusters.get("clusters", [])
+                if relation.get("source_claim_id") in (cluster.get("claim_ids") or [])
+                or relation.get("target_claim_id") in (cluster.get("claim_ids") or [])
+            ),
+            None,
+        )
+        relation_lookup.setdefault(str(cluster_id or "unlinked"), []).append(relation)
     save_json(claim_clusters_path, clusters)
     for cluster in clusters.get("clusters", []):
         detail_path = (
@@ -810,7 +825,10 @@ def _export_phase3_prd_tree(
             / "report_sections"
             / f"section_{cluster.get('cluster_id')}.txt"
         )
-        _write_text(section_path, str(cluster.get("representative") or "") + "\n")
+        _write_text(
+            section_path,
+            render_cluster_section_text(cluster, relation_lookup) + "\n",
+        )
     for controversy in report.get("controversies", []):
         controversy_path = (
             run_dir
@@ -1837,7 +1855,7 @@ def _evaluate_phase3_gate(
         if relation_count == 0 and not multi_paper_clusters:
             warnings.append("P3-G01-no-semantic-links")
         elif independent_only and not multi_paper_clusters:
-            warnings.append("P3-G01-independent-only")
+            failures.append("P3-G01-independent-only")
         elif linked_relation_count > 0 and not multi_paper_clusters:
             failures.append("P3-G01")
         elif (
@@ -1868,6 +1886,31 @@ def _evaluate_phase3_gate(
             break
         if not item.get("by_paper") or "cross_paper_stats" not in item:
             warnings.append("P3-G03")
+        for paper_view in item.get("by_paper", []):
+            provenance = paper_view.get("provenance") or {}
+            if not (
+                provenance.get("source_type")
+                and provenance.get("source_id")
+                and provenance.get("precise_location")
+            ):
+                failures.append("P3-G11")
+                break
+            if not paper_view.get("evidences"):
+                failures.append("P3-G11")
+                break
+            for evidence in paper_view.get("evidences", []):
+                evidence_provenance = evidence.get("provenance") or {}
+                if not (
+                    evidence_provenance.get("source_type")
+                    and evidence_provenance.get("source_id")
+                    and evidence_provenance.get("precise_location")
+                ):
+                    failures.append("P3-G11")
+                    break
+            if "P3-G11" in failures:
+                break
+        if "P3-G11" in failures:
+            break
     if (
         matrix.get("summary", {}).get("row_count") != len(cluster_items)
         or matrix.get("summary", {}).get("column_count") != paper_count

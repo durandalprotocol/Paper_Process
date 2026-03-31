@@ -233,6 +233,9 @@ MIN_RELATION_SEQUENCE_SCORE = float(
 MIN_CANDIDATE_SIMILARITY = float(
     os.environ.get("PAPER_CLAIM_GRAPH_MIN_CANDIDATE_SIMILARITY") or 0.7
 )
+MIN_SHARED_DRUG_CANDIDATE_SIMILARITY = float(
+    os.environ.get("PAPER_CLAIM_GRAPH_MIN_SHARED_DRUG_CANDIDATE_SIMILARITY") or 0.06
+)
 DRUG_ONLY_MIN_TOKEN_OVERLAP = float(
     os.environ.get("PAPER_CLAIM_GRAPH_DRUG_ONLY_MIN_TOKEN_OVERLAP") or 0.2
 )
@@ -894,26 +897,53 @@ def _normalize_relation_payload(
     return relation, explanation, round(max(0.0, min(1.0, confidence)), 3)
 
 
+def _paper_pair_key(left_paper_id: str, right_paper_id: str) -> str:
+    return " <-> ".join(sorted((left_paper_id, right_paper_id)))
+
+
 def _build_candidate_pairs(
     records: list[dict[str, Any]],
-) -> list[tuple[dict[str, Any], dict[str, Any], float]]:
-    ranked_by_claim: defaultdict[
-        str, list[tuple[float, dict[str, Any], dict[str, Any]]]
-    ] = defaultdict(list)
+) -> tuple[list[tuple[dict[str, Any], dict[str, Any], float]], dict[str, Any]]:
+    selected: dict[
+        tuple[str, str], tuple[dict[str, Any], dict[str, Any], float, dict[str, Any]]
+    ] = {}
+    reviewable_counts: Counter[str] = Counter()
+    selected_counts: Counter[str] = Counter()
+    blocked_reasons: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    target_claim_counts: Counter[str] = Counter()
     for index, left in enumerate(records):
         for right in records[index + 1 :]:
             if left["paper_id"] == right["paper_id"]:
                 continue
+            paper_pair_key = _paper_pair_key(left["paper_id"], right["paper_id"])
             if left.get("phase1b_cluster_id") and left.get(
                 "phase1b_cluster_id"
             ) == right.get("phase1b_cluster_id"):
                 similarity = max(score_claim_pair(left, right), 0.98)
-                ranked_by_claim[left["claim_id"]].append((similarity, left, right))
-                ranked_by_claim[right["claim_id"]].append((similarity, left, right))
+                detail = {
+                    "shared_drugs": sorted(
+                        set(left["normalized_drugs"]) & set(right["normalized_drugs"])
+                    ),
+                    "shared_anchors": sorted(
+                        set(left["outcome_anchors"]) & set(right["outcome_anchors"])
+                    ),
+                    "shared_topics": sorted(
+                        set(left.get("topic_terms", []))
+                        & set(right.get("topic_terms", []))
+                    ),
+                    "same_theme": left["theme_bucket"] == right["theme_bucket"],
+                    "blocked_reason": "",
+                }
+                reviewable_counts[paper_pair_key] += 1
+                key = tuple(sorted((left["claim_id"], right["claim_id"])))
+                selected[key] = (left, right, similarity, detail)
                 continue
             similarity = score_claim_pair(left, right)
             reviewable, detail = explain_candidate_seed(left, right)
             if not reviewable:
+                blocked_reasons[paper_pair_key][
+                    str(detail.get("blocked_reason") or "unreviewable")
+                ] += 1
                 continue
             relaxed_candidate = bool(detail["shared_anchors"]) or (
                 bool(detail["shared_drugs"])
@@ -934,21 +964,48 @@ def _build_candidate_pairs(
             )
             if similarity < MIN_CANDIDATE_SIMILARITY and not (
                 (relaxed_candidate and similarity >= 0.18)
-                or (semantically_reviewable_shared_drug_pair and similarity >= 0.1)
+                or (
+                    semantically_reviewable_shared_drug_pair
+                    and similarity >= MIN_SHARED_DRUG_CANDIDATE_SIMILARITY
+                )
             ):
+                blocked_reasons[paper_pair_key]["below_similarity_threshold"] += 1
                 continue
-            ranked_by_claim[left["claim_id"]].append((similarity, left, right))
-            ranked_by_claim[right["claim_id"]].append((similarity, left, right))
-    selected: dict[tuple[str, str], tuple[dict[str, Any], dict[str, Any], float]] = {}
-    for candidates in ranked_by_claim.values():
-        for similarity, left, right in sorted(
-            candidates, key=lambda item: item[0], reverse=True
-        )[:3]:
+            reviewable_counts[paper_pair_key] += 1
             key = tuple(sorted((left["claim_id"], right["claim_id"])))
             existing = selected.get(key)
             if existing is None or similarity > existing[2]:
-                selected[key] = (left, right, similarity)
-    return sorted(selected.values(), key=lambda item: item[2], reverse=True)
+                selected[key] = (left, right, similarity, detail)
+    ordered_pairs = sorted(
+        selected.values(),
+        key=lambda item: (-item[2], item[0]["claim_id"], item[1]["claim_id"]),
+    )
+    for left, right, _similarity, _detail in ordered_pairs:
+        paper_pair_key = _paper_pair_key(left["paper_id"], right["paper_id"])
+        selected_counts[paper_pair_key] += 1
+        target_claim_counts[right["claim_id"]] += 1
+        target_claim_counts[left["claim_id"]] += 1
+    coverage = {
+        "paper_pairs": [
+            {
+                "paper_pair": paper_pair,
+                "reviewable_candidate_count": int(reviewable_counts.get(paper_pair, 0)),
+                "selected_candidate_count": int(selected_counts.get(paper_pair, 0)),
+                "blocked_reasons": dict(
+                    sorted(blocked_reasons.get(paper_pair, {}).items())
+                ),
+            }
+            for paper_pair in sorted(
+                set(reviewable_counts) | set(selected_counts) | set(blocked_reasons)
+            )
+        ],
+        "selected_target_claim_counts": dict(
+            sorted(target_claim_counts.items(), key=lambda item: (-item[1], item[0]))
+        ),
+    }
+    return [
+        (left, right, similarity) for left, right, similarity, _detail in ordered_pairs
+    ], coverage
 
 
 def _heuristic_contradiction_analysis(item: dict[str, Any]) -> dict[str, Any]:
@@ -980,7 +1037,7 @@ def resolve_cross_paper_relations(
         for paper_id, claims in claims_by_paper.items()
         for claim in claims["items"]
     ]
-    candidate_pairs = _build_candidate_pairs(records)
+    candidate_pairs, candidate_coverage = _build_candidate_pairs(records)
     route_summary = {
         "provider_tier": "heuristic",
         "mode": "heuristic-fallback",
@@ -1127,6 +1184,7 @@ def resolve_cross_paper_relations(
         "generated_at": generated_at,
         "items": items,
         "contradiction_analyses": contradiction_analyses,
+        "candidate_coverage": candidate_coverage,
         "route": route_summary,
         "summary": {
             "relation_count": len(items),
