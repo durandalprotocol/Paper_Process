@@ -54,6 +54,7 @@
 
 ## 7. 本轮 commit hash 与回退点说明
 - 代码提交：`35f364d` (`accept honest sparse phase3 runs`)
+- 报告定稿提交：`b57da4f` (`finalize execute report v18`)
 - 回退边界：回退到 `35f364d^` 可完整撤销 honest-sparse `P3-G01` gate 语义调整。
 
 ## 8. 本轮修了哪些根因、预期会消除哪些下游症状
