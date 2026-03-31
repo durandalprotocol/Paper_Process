@@ -266,8 +266,13 @@ def extract_json_payload(raw_text: str, expected_keys: tuple[str, ...] = ()) -> 
             payload = _parse_json_candidate(candidate)
         except ProviderCallError:
             continue
-        if expected_keys and isinstance(payload, dict):
-            if not any(key in payload for key in expected_keys):
+        if expected_keys:
+            if isinstance(payload, dict):
+                if not any(key in payload for key in expected_keys):
+                    continue
+            elif isinstance(payload, list) and len(expected_keys) == 1:
+                payload = {expected_keys[0]: payload}
+            else:
                 continue
         return payload
     raise ProviderCallError("Provider did not return valid JSON.")

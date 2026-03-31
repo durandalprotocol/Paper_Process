@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import random
 import re
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import BoundedSemaphore, Lock
 from time import perf_counter, sleep
@@ -237,9 +238,19 @@ DRUG_PATTERNS = {
 
 DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 4
 DEFAULT_GLOBAL_LLM_CALL_LIMIT = 10
-SAME_VENDOR_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = 164
-SAME_VENDOR_GLOBAL_LLM_CALL_LIMIT = 164
-DEFAULT_RETRY_BUDGET_PER_CALL = 2
+SAME_VENDOR_MIN_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = max(
+    2,
+    int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_MIN_CHUNK_LIMIT") or 4),
+)
+SAME_VENDOR_MAX_CHUNK_CONCURRENCY_LIMIT_PER_PAPER = max(
+    SAME_VENDOR_MIN_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
+    int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_MAX_CHUNK_LIMIT") or 64),
+)
+SAME_VENDOR_DEFAULT_GLOBAL_LLM_CALL_LIMIT = max(
+    SAME_VENDOR_MAX_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
+    int(os.environ.get("PAPER_CLAIM_GRAPH_SAME_VENDOR_GLOBAL_LIMIT") or 64),
+)
+DEFAULT_RETRY_BUDGET_PER_CALL = 3
 DEFAULT_TIMEOUT_PER_CALL_SEC = 45
 MAX_PHASE1_PRIORITY_CHUNKS = 12
 SUMMARY_FINDINGS_HEADING_RE = re.compile(
@@ -423,10 +434,9 @@ def _resolve_chunk_concurrency_limit(
     if priority_chunk_count <= 0:
         return 0
     if requested_limit is None:
-        default_limit = (
-            SAME_VENDOR_CHUNK_CONCURRENCY_LIMIT_PER_PAPER
-            if _shares_live_provider_family(config_groups)
-            else DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER
+        default_limit = _default_chunk_concurrency_limit(
+            priority_chunk_count,
+            config_groups=config_groups,
         )
         return min(
             default_limit,
@@ -444,16 +454,45 @@ def _resolve_global_llm_call_limit(
     if chunk_concurrency_limit <= 0:
         return 0
     if requested_limit is None:
-        default_limit = (
-            SAME_VENDOR_GLOBAL_LLM_CALL_LIMIT
-            if _shares_live_provider_family(config_groups)
-            else DEFAULT_GLOBAL_LLM_CALL_LIMIT
+        default_limit = _default_global_llm_call_limit(
+            chunk_concurrency_limit,
+            config_groups=config_groups,
         )
         return max(
             chunk_concurrency_limit,
             default_limit,
         )
     return max(1, int(requested_limit))
+
+
+def _default_chunk_concurrency_limit(
+    priority_chunk_count: int,
+    *,
+    config_groups: dict[str, dict[str, Any]] | None = None,
+) -> int:
+    if not _shares_live_provider_family(config_groups):
+        return DEFAULT_CHUNK_CONCURRENCY_LIMIT_PER_PAPER
+    adaptive_limit = min(
+        SAME_VENDOR_MAX_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
+        max(
+            SAME_VENDOR_MIN_CHUNK_CONCURRENCY_LIMIT_PER_PAPER,
+            priority_chunk_count,
+        ),
+    )
+    return min(adaptive_limit, priority_chunk_count)
+
+
+def _default_global_llm_call_limit(
+    chunk_concurrency_limit: int,
+    *,
+    config_groups: dict[str, dict[str, Any]] | None = None,
+) -> int:
+    if not _shares_live_provider_family(config_groups):
+        return DEFAULT_GLOBAL_LLM_CALL_LIMIT
+    return max(
+        chunk_concurrency_limit,
+        SAME_VENDOR_DEFAULT_GLOBAL_LLM_CALL_LIMIT,
+    )
 
 
 def _resolve_retry_budget(requested_budget: int | None) -> int:
@@ -478,8 +517,13 @@ def _classify_live_error(exc: Exception) -> str:
 
 
 def _retry_backoff_ms(error_type: str, retry_index: int) -> int:
-    base_ms = 1000 if error_type == "rate_limit" else 500
-    return min(base_ms * (2**retry_index), 4000)
+    base_ms = 2500 if error_type == "rate_limit" else 750
+    max_ms = 12000 if error_type == "rate_limit" else 4000
+    return min(base_ms * (2**retry_index), max_ms)
+
+
+def _rescue_retry_budget(base_retry_budget: int) -> int:
+    return max(base_retry_budget + 1, 4)
 
 
 def _collect_priority_chunks(
@@ -2194,10 +2238,6 @@ def _extract_chunk_claims(
     primary_group = (config_groups or {}).get(provider_tier, {})
     if primary_group.get("live_ready"):
         attempts.append((provider_tier, primary_group, False))
-    if provider_tier == "L1":
-        upgraded_group = (config_groups or {}).get("L2", {})
-        if upgraded_group.get("live_ready"):
-            attempts.append(("L2", upgraded_group, True))
 
     result = {
         "chunk_index": None,
@@ -2400,6 +2440,7 @@ def extract_claims(
             "chunk_concurrency_limit_per_paper": resolved_chunk_concurrency_limit,
             "global_llm_call_limit": resolved_global_llm_call_limit,
             "retry_budget_per_call": resolved_retry_budget,
+            "rescue_retry_budget_per_call": _rescue_retry_budget(resolved_retry_budget),
             "timeout_per_call_sec": _claim_timeout(route, timeout_per_call_sec),
             "queue_backpressure_enabled": True,
         },
@@ -2568,6 +2609,10 @@ def extract_claims(
         )
 
     chunk_results: list[tuple[int, dict[str, Any]]] = []
+    priority_lookup = {
+        index: (chunk, section)
+        for index, (chunk, section) in enumerate(priority_chunks)
+    }
     if priority_chunks and resolved_chunk_concurrency_limit > 0:
         with ThreadPoolExecutor(
             max_workers=resolved_chunk_concurrency_limit
@@ -2597,6 +2642,37 @@ def extract_claims(
             for future in as_completed(future_map):
                 chunk_results.append((future_map[future], future.result()))
 
+    rescued_chunk_count = 0
+    rescued_chunk_ids: list[str] = []
+    rescue_retry_budget = _rescue_retry_budget(resolved_retry_budget)
+    rescued_results: dict[int, dict[str, Any]] = {}
+    for index, chunk_result in sorted(chunk_results, key=lambda item: item[0]):
+        if not chunk_result.get("skipped"):
+            continue
+        chunk, section = priority_lookup[index]
+        rescued_result = _extract_chunk_claims(
+            chunk=chunk,
+            section=section,
+            paper_id=paper_id,
+            route=route,
+            config_groups=config_groups,
+            live_call_limiter=BoundedSemaphore(1),
+            runtime_controls={
+                "retry_budget_per_call": rescue_retry_budget,
+                "timeout_per_call_sec": timeout_per_call_sec,
+            },
+            telemetry_observer=None,
+        )
+        if not rescued_result.get("skipped"):
+            rescued_chunk_count += 1
+            rescued_chunk_ids.append(rescued_result["chunk_id"])
+            rescued_results[index] = rescued_result
+    if rescued_results:
+        chunk_results = [
+            (index, rescued_results.get(index, result))
+            for index, result in chunk_results
+        ]
+
     for _, chunk_result in sorted(chunk_results, key=lambda item: item[0]):
         route_result["attempted_live_calls"] += chunk_result["attempted_live_calls"]
         route_result["successful_live_calls"] += chunk_result["successful_live_calls"]
@@ -2619,7 +2695,7 @@ def extract_claims(
         _posthoc_targeted_claims(
             chunks,
             sections,
-            provider_tier="L2",
+            provider_tier="L1",
             degraded=not live_success,
         )
     )
@@ -2694,6 +2770,8 @@ def extract_claims(
                 int(chunk_result.get("retry_count", 0))
                 for _, chunk_result in chunk_results
             ),
+            "rescued_chunk_count": rescued_chunk_count,
+            "rescued_chunk_ids": rescued_chunk_ids,
             "rate_limit_error_count": sum(
                 int(chunk_result.get("rate_limit_error_count", 0))
                 for _, chunk_result in chunk_results

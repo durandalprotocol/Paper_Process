@@ -4,7 +4,10 @@ from collections import Counter, defaultdict
 from statistics import mean
 from typing import Any
 
-from paper_claim_graph.phase2.relation_resolution import build_claim_record
+from paper_claim_graph.phase2.relation_resolution import (
+    build_claim_record,
+    relation_supports_cluster_link,
+)
 
 REJECT_LABELS = {
     "research",
@@ -71,7 +74,10 @@ def _cluster_key(record: dict[str, Any]) -> str:
 
 
 def _relation_is_cluster_link(item: dict[str, Any]) -> bool:
-    return item.get("edge_type") == "EQUIVALENT" or item.get("relation") == "AGREE"
+    return item.get("edge_type") == "EQUIVALENT" or item.get("relation") in {
+        "AGREE",
+        "REFINE",
+    }
 
 
 def _representative_claim(
@@ -119,10 +125,12 @@ def build_clusters(
         relation_claim_ids.add(str(item["target_claim_id"]))
 
     eligible_claims: dict[str, dict[str, Any]] = {}
+    claim_records: dict[str, dict[str, Any]] = {}
     eligible_count = 0
     for paper_id, claims in claims_by_paper.items():
         for claim in claims["items"]:
             record = build_claim_record(paper_id, claim)
+            claim_records[claim["claim_id"]] = record
             if (
                 not _include_in_phase3(
                     record, confidence_lookup.get(claim["claim_id"], 0.0)
@@ -155,6 +163,18 @@ def build_clusters(
         if item.get("relation") == "INDEPENDENT":
             independent_relation_count += 1
         if not _relation_is_cluster_link(item):
+            continue
+        source_record = claim_records.get(str(source_claim_id))
+        target_record = claim_records.get(str(target_claim_id))
+        if (
+            source_record is None
+            or target_record is None
+            or not relation_supports_cluster_link(
+                source_record,
+                target_record,
+                str(item.get("relation") or ""),
+            )
+        ):
             continue
         adjacency[source_claim_id].add(target_claim_id)
         adjacency[target_claim_id].add(source_claim_id)

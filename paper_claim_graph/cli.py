@@ -1231,8 +1231,14 @@ def _evaluate_phase2_gate(
     ):
         warnings.append("P2-G04")
     if expected_paper_count > 1:
+        candidate_pair_count = int(
+            relations.get("summary", {}).get("candidate_pair_count", 0)
+        )
         if not relations.get("items"):
-            failures.append("P2-G05")
+            if candidate_pair_count > 0:
+                failures.append("P2-G05")
+            else:
+                warnings.append("P2-G05-no-semantic-links")
         elif any(
             item.get("edge_type") == "SIMILAR"
             and item.get("relation")
@@ -1282,11 +1288,14 @@ def _evaluate_phase3_gate(
     paper_count = len(manifest["papers"])
     cluster_items = clusters.get("clusters", [])
     independent_only = bool(clusters.get("summary", {}).get("independent_only"))
+    relation_count = int(clusters.get("summary", {}).get("relation_count", 0))
     if paper_count > 1:
         multi_paper_clusters = [
             item for item in cluster_items if len(item.get("paper_ids", [])) >= 2
         ]
-        if independent_only and not multi_paper_clusters:
+        if relation_count == 0 and not multi_paper_clusters:
+            warnings.append("P3-G01-no-semantic-links")
+        elif independent_only and not multi_paper_clusters:
             warnings.append("P3-G01-independent-only")
         elif len(cluster_items) >= paper_count or not multi_paper_clusters:
             failures.append("P3-G01")
