@@ -300,6 +300,10 @@ POSTHOC_CLAIM_PATTERNS = {
         r"Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD .*? do not include LV-GLS as a primary endpoint",
         re.IGNORECASE,
     ),
+    "lvgls_ckd_unknown": re.compile(
+        r"While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure .*? their effects in CKD or kidney failure remain unknown\.",
+        re.IGNORECASE,
+    ),
     "lvmi_mixed_results": re.compile(
         r"Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi .*? have shown mixed results; some trials .*? reported SGLT2-inhibition induced improvements in LVMi, others .*? found no significant effect",
         re.IGNORECASE,
@@ -1957,6 +1961,34 @@ def _posthoc_targeted_claims(
                 provider_tier=provider_tier,
                 degraded=degraded,
                 score=0.9,
+            )
+            if item:
+                items.append(item)
+        lvgls_ckd_unknown_match = POSTHOC_CLAIM_PATTERNS["lvgls_ckd_unknown"].search(
+            chunk_text
+        )
+        if lvgls_ckd_unknown_match:
+            quote = lvgls_ckd_unknown_match.group(0).strip()
+            item = _build_claim_item(
+                chunk=chunk,
+                section=section,
+                quote=quote,
+                claim_text=(
+                    "Short-term studies have reported improved LV-GLS with SGLT2 "
+                    "inhibitors in patients with type 2 diabetes, heart failure, or "
+                    "subclinical cardiac dysfunction, but their effects on LV-GLS in "
+                    "chronic kidney disease or kidney failure remain unknown."
+                ),
+                claim_type="efficacy",
+                direction="mixed",
+                drugs=_extract_drugs(quote),
+                stats=_extract_stats(quote),
+                strength="moderate",
+                sig_flag="no_stats",
+                extraction_method="posthoc-heuristic",
+                provider_tier=provider_tier,
+                degraded=degraded,
+                score=0.89,
             )
             if item:
                 items.append(item)

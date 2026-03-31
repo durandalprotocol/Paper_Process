@@ -5,6 +5,20 @@ import json
 from paper_claim_graph.db.base import BaseRepository, RepositorySurface, TableBinding
 
 
+def _decode_jsonb_payload(value):
+    if value is None:
+        return None
+    if isinstance(value, (dict, list)):
+        return value
+    if isinstance(value, memoryview):
+        value = value.tobytes().decode("utf-8")
+    if isinstance(value, bytes):
+        value = value.decode("utf-8")
+    if isinstance(value, str):
+        return json.loads(value)
+    return value
+
+
 class Phase1Repository(BaseRepository):
     surface = RepositorySurface(
         repository="Phase1Repository",
@@ -99,7 +113,7 @@ class Phase1Repository(BaseRepository):
                 {"run_id": run_id, "paper_id": paper_id},
             )
             row = cursor.fetchone()
-        return json.loads(str(row[0])) if row else None
+        return _decode_jsonb_payload(row[0]) if row else None
 
     @classmethod
     def load_claim_surface_by_paper(
@@ -157,4 +171,4 @@ class Phase1Repository(BaseRepository):
                 {"run_id": run_id, "artifact_name": artifact_name},
             )
             row = cursor.fetchone()
-        return json.loads(str(row[0])) if row else None
+        return _decode_jsonb_payload(row[0]) if row else None

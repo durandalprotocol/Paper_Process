@@ -521,6 +521,171 @@ def _write_validated_markdown(path: Path, markdown_text: str):
     path.write_text(markdown_text, encoding="utf-8")
 
 
+def _attach_db_projection_metadata(
+    payload: dict[str, Any],
+    *,
+    run_id: str,
+    phase: str,
+    artifact_name: str,
+    projection_source: str,
+    generated_at: str,
+    upstream_snapshots: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    projected = dict(payload)
+    authority = dict(projected.get("authority") or {})
+    authority.update(
+        {
+            "mode": "db_projection",
+            "run_id": run_id,
+            "phase": phase,
+            "artifact_name": artifact_name,
+            "projection_source": projection_source,
+            "generated_at": generated_at,
+        }
+    )
+    if upstream_snapshots:
+        authority["upstream_snapshots"] = dict(upstream_snapshots)
+    projected["authority"] = authority
+    return projected
+
+
+def _persist_phase1_db_projection(
+    *,
+    run_id: str,
+    generated_at: str,
+    extraction_payloads_by_paper: dict[str, dict[str, Any]],
+    phase1_artifacts: dict[str, dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    with connect_database() as connection:
+        Phase1Repository.store_phase1_run(
+            connection,
+            run_id=run_id,
+            extraction_payloads_by_paper=extraction_payloads_by_paper,
+            phase1_artifacts=phase1_artifacts,
+        )
+        connection.commit()
+        dumped_extractions: dict[str, dict[str, Any]] = {}
+        for paper_id in sorted(extraction_payloads_by_paper):
+            payload = Phase1Repository.load_paper_extraction(
+                connection, run_id=run_id, paper_id=paper_id
+            )
+            if payload is None:
+                raise RuntimeError(
+                    f"Phase1 DB projection missing after write for run_id={run_id} paper_id={paper_id}"
+                )
+            dumped_extractions[paper_id] = _attach_db_projection_metadata(
+                payload,
+                run_id=run_id,
+                phase="phase1",
+                artifact_name=f"paper/{paper_id}/extraction",
+                projection_source="phase1.paper_extractions",
+                generated_at=generated_at,
+            )
+        dumped_artifacts: dict[str, dict[str, Any]] = {}
+        for artifact_name in sorted(phase1_artifacts):
+            payload = Phase1Repository.load_graph_artifact(
+                connection, run_id=run_id, artifact_name=artifact_name
+            )
+            if payload is None:
+                raise RuntimeError(
+                    f"Phase1 DB graph artifact missing after write for run_id={run_id} artifact={artifact_name}"
+                )
+            dumped_artifacts[artifact_name] = _attach_db_projection_metadata(
+                payload,
+                run_id=run_id,
+                phase="phase1",
+                artifact_name=f"graph/{artifact_name}",
+                projection_source="phase1.graph_artifacts",
+                generated_at=generated_at,
+            )
+        return dumped_extractions, dumped_artifacts
+
+
+def _persist_phase2_db_projection(
+    *,
+    run_id: str,
+    generated_at: str,
+    artifacts: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    with connect_database() as connection:
+        Phase2Repository.store_phase2_artifacts(
+            connection, run_id=run_id, artifacts=artifacts
+        )
+        connection.commit()
+        dumped_artifacts: dict[str, dict[str, Any]] = {}
+        for artifact_name in sorted(artifacts):
+            payload = Phase2Repository.load_artifact(
+                connection, run_id=run_id, artifact_name=artifact_name
+            )
+            if payload is None:
+                raise RuntimeError(
+                    f"Phase2 DB projection missing after write for run_id={run_id} artifact={artifact_name}"
+                )
+            dumped_artifacts[artifact_name] = _attach_db_projection_metadata(
+                payload,
+                run_id=run_id,
+                phase="phase2",
+                artifact_name=artifact_name,
+                projection_source="phase2.artifacts",
+                generated_at=generated_at,
+                upstream_snapshots={"phase1": "phase1.paper_extractions"},
+            )
+        return dumped_artifacts
+
+
+def _load_phase2_from_db(
+    run_id: str,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    with connect_database() as connection:
+        graph = Phase2Repository.load_artifact(
+            connection, run_id=run_id, artifact_name="graph"
+        )
+        relations = Phase2Repository.load_artifact(
+            connection, run_id=run_id, artifact_name="relations"
+        )
+        confidence = Phase2Repository.load_artifact(
+            connection, run_id=run_id, artifact_name="confidence"
+        )
+    if graph is None or relations is None or confidence is None:
+        raise RuntimeError(f"Phase2 DB authority missing for run_id={run_id}")
+    return graph, relations, confidence
+
+
+def _persist_phase3_db_projection(
+    *,
+    run_id: str,
+    generated_at: str,
+    artifacts: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    with connect_database() as connection:
+        Phase3Repository.store_phase3_artifacts(
+            connection, run_id=run_id, artifacts=artifacts
+        )
+        connection.commit()
+        dumped_artifacts: dict[str, dict[str, Any]] = {}
+        for artifact_name in sorted(artifacts):
+            payload = Phase3Repository.load_artifact(
+                connection, run_id=run_id, artifact_name=artifact_name
+            )
+            if payload is None:
+                raise RuntimeError(
+                    f"Phase3 DB projection missing after write for run_id={run_id} artifact={artifact_name}"
+                )
+            dumped_artifacts[artifact_name] = _attach_db_projection_metadata(
+                payload,
+                run_id=run_id,
+                phase="phase3",
+                artifact_name=artifact_name,
+                projection_source="phase3.artifacts",
+                generated_at=generated_at,
+                upstream_snapshots={
+                    "phase1": "phase1.paper_extractions",
+                    "phase2": "phase2.artifacts",
+                },
+            )
+        return dumped_artifacts
+
+
 def _split_section_paragraphs(section: dict[str, Any]) -> list[dict[str, Any]]:
     text = str(section.get("text") or "").strip()
     if not text:
@@ -2220,9 +2385,6 @@ def run_phase1(
     phase1b_path = phase1_graph_dir / "phase1b.json"
     phase1c_path = phase1_graph_dir / "phase1c.json"
     phase1d_path = phase1_graph_dir / "phase1d.json"
-    save_json(phase1b_path, phase1_architecture["phase1b"])
-    save_json(phase1c_path, phase1_architecture["phase1c"])
-    save_json(phase1d_path, phase1_architecture["phase1d"])
     phase_artifacts.extend(
         [_as_posix(phase1b_path), _as_posix(phase1c_path), _as_posix(phase1d_path)]
     )
@@ -2262,8 +2424,25 @@ def run_phase1(
                 },
             }
         )
+
+    dumped_extraction_payloads, dumped_phase1_artifacts = _persist_phase1_db_projection(
+        run_id=run_id,
+        generated_at=generated_at,
+        extraction_payloads_by_paper=extraction_payloads_by_paper,
+        phase1_artifacts={
+            "phase1b": phase1_architecture["phase1b"],
+            "phase1c": phase1_architecture["phase1c"],
+            "phase1d": phase1_architecture["phase1d"],
+        },
+    )
+    save_json(phase1b_path, dumped_phase1_artifacts["phase1b"])
+    save_json(phase1c_path, dumped_phase1_artifacts["phase1c"])
+    save_json(phase1d_path, dumped_phase1_artifacts["phase1d"])
+    for paper_id, extraction_path in extraction_paths_by_paper.items():
         _write_validated_json(
-            extraction_paths_by_paper[paper_id], extraction_payload, "phase1-extraction"
+            extraction_path,
+            dumped_extraction_payloads[paper_id],
+            "phase1-extraction",
         )
 
     phase1_failures = [
@@ -2393,98 +2572,73 @@ def run_phase1(
 
 
 def _load_phase1_by_paper(
-    run_dir: Path, manifest: dict[str, Any]
+    run_id: str, manifest: dict[str, Any]
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    claims_by_paper: dict[str, Any] = {}
-    evidences_by_paper: dict[str, Any] = {}
-    entities_by_paper: dict[str, Any] = {}
-    for paper in manifest["papers"]:
-        paper_id = paper["paper_id"]
-        extraction_path = run_dir / "papers" / paper_id / "phase1" / "extraction.json"
-        validate_file(extraction_path, "phase1-extraction", strict=True)
-        extraction = _load_json(extraction_path)
-        final_claims = extraction.get("phase1d", {}).get(
-            "final_claims"
-        ) or extraction.get("claims", [])
-        final_evidences = extraction.get("phase1d", {}).get(
-            "final_evidences"
-        ) or extraction.get("evidences", [])
-        final_entities = extraction.get("phase1d", {}).get(
-            "final_entities"
-        ) or extraction.get("entities", [])
-        claims_by_paper[paper_id] = {
-            "items": final_claims,
-            "route": extraction.get("route", {}),
-            "summary": {
-                "claim_count": len(final_claims),
-                "priority_chunk_count": extraction.get("summary", {}).get(
-                    "priority_chunk_count", 0
-                ),
-            },
-            "rejected_claims": extraction.get("rejected_claims", []),
-            "review_notes": extraction.get("phase1d", {}).get("review_notes", []),
-        }
-        evidences_by_paper[paper_id] = {
-            "items": final_evidences,
-            "summary": {"evidence_count": len(final_evidences)},
-        }
-        entities_by_paper[paper_id] = {
-            "items": final_entities,
-            "summary": {"entity_count": len(final_entities)},
-        }
-    return claims_by_paper, evidences_by_paper, entities_by_paper
+    paper_ids = [paper["paper_id"] for paper in manifest["papers"]]
+    with connect_database() as connection:
+        return Phase1Repository.load_claim_surface_by_paper(
+            connection, run_id=run_id, paper_ids=paper_ids
+        )
 
 
 def _validate_phase1_for_phase2(manifest: dict[str, Any], run_dir: Path):
     failures: list[str] = []
-    for paper in manifest["papers"]:
-        paper_id = paper["paper_id"]
-        text_path = run_dir / "papers" / paper_id / "phase0" / "text.json"
-        visuals_path = run_dir / "papers" / paper_id / "phase0" / "visuals.json"
-        extraction_path = run_dir / "papers" / paper_id / "phase1" / "extraction.json"
-        validate_file(text_path, "phase0-text", strict=True)
-        validate_file(visuals_path, "phase0-visuals", strict=True)
-        validate_file(extraction_path, "phase1-extraction", strict=True)
-        text_payload = _load_json(text_path)
-        visuals_payload = _load_json(visuals_path)
-        phase0_sections, _, _, phase0_chunks = _rebuild_phase0_runtime_inputs(
-            text_payload, visuals_payload
-        )
-        extraction = _load_json(extraction_path)
-        raw_claims = extraction.get("raw_claims") or extraction.get("claims", [])
-        raw_evidences = extraction.get("raw_evidences") or extraction.get(
-            "evidences", []
-        )
-        raw_entities = extraction.get("raw_entities") or extraction.get("entities", [])
-        phase1 = {
-            "claims": {
-                "items": raw_claims,
-                "summary": {
-                    "claim_count": len(raw_claims),
-                    "priority_chunk_count": extraction.get("summary", {}).get(
-                        "priority_chunk_count", 0
-                    ),
+    with connect_database() as connection:
+        for paper in manifest["papers"]:
+            paper_id = paper["paper_id"]
+            text_path = run_dir / "papers" / paper_id / "phase0" / "text.json"
+            visuals_path = run_dir / "papers" / paper_id / "phase0" / "visuals.json"
+            validate_file(text_path, "phase0-text", strict=True)
+            validate_file(visuals_path, "phase0-visuals", strict=True)
+            text_payload = _load_json(text_path)
+            visuals_payload = _load_json(visuals_path)
+            phase0_sections, _, _, phase0_chunks = _rebuild_phase0_runtime_inputs(
+                text_payload, visuals_payload
+            )
+            extraction = Phase1Repository.load_paper_extraction(
+                connection, run_id=manifest["run_id"], paper_id=paper_id
+            )
+            if extraction is None:
+                raise RuntimeError(
+                    f"Phase1 DB authority missing for run_id={manifest['run_id']} paper_id={paper_id}"
+                )
+            validate_input(extraction, "phase1-extraction", strict=True)
+            raw_claims = extraction.get("raw_claims") or extraction.get("claims", [])
+            raw_evidences = extraction.get("raw_evidences") or extraction.get(
+                "evidences", []
+            )
+            raw_entities = extraction.get("raw_entities") or extraction.get(
+                "entities", []
+            )
+            phase1 = {
+                "claims": {
+                    "items": raw_claims,
+                    "summary": {
+                        "claim_count": len(raw_claims),
+                        "priority_chunk_count": extraction.get("summary", {}).get(
+                            "priority_chunk_count", 0
+                        ),
+                    },
+                    "rejected_claims": extraction.get("rejected_claims", []),
                 },
-                "rejected_claims": extraction.get("rejected_claims", []),
-            },
-            "evidences": {
-                "items": raw_evidences,
-                "summary": {"evidence_count": len(raw_evidences)},
-            },
-            "entities": {
-                "items": raw_entities,
-                "summary": {"entity_count": len(raw_entities)},
-            },
-        }
-        gate = _evaluate_phase1_gate(
-            phase0_sections,
-            phase0_chunks,
-            phase1["claims"],
-            phase1["evidences"],
-            phase1["entities"],
-        )
-        _paper_phase_entry(manifest, paper_id, "phase1")["gate"] = gate
-        failures.extend(gate["failures"])
+                "evidences": {
+                    "items": raw_evidences,
+                    "summary": {"evidence_count": len(raw_evidences)},
+                },
+                "entities": {
+                    "items": raw_entities,
+                    "summary": {"entity_count": len(raw_entities)},
+                },
+            }
+            gate = _evaluate_phase1_gate(
+                phase0_sections,
+                phase0_chunks,
+                phase1["claims"],
+                phase1["evidences"],
+                phase1["entities"],
+            )
+            _paper_phase_entry(manifest, paper_id, "phase1")["gate"] = gate
+            failures.extend(gate["failures"])
     if failures:
         _mark_invalid_run(
             manifest,
@@ -2531,7 +2685,7 @@ def run_phase2(
     try:
         _validate_phase1_for_phase2(manifest, run_dir)
         claims_by_paper, evidences_by_paper, entities_by_paper = _load_phase1_by_paper(
-            run_dir, manifest
+            run_id, manifest
         )
     except Exception as exc:
         _mark_invalid_run(
@@ -2567,9 +2721,24 @@ def run_phase2(
     graph_path = graph_dir / "graph.json"
     relations_path = graph_dir / "relations.json"
     confidence_path = graph_dir / "confidence.json"
-    _write_validated_json(graph_path, graph, "phase2-graph")
-    _write_validated_json(relations_path, relations, "phase2-relations")
-    _write_validated_json(confidence_path, confidence, "phase2-confidence")
+    dumped_phase2_artifacts = _persist_phase2_db_projection(
+        run_id=run_id,
+        generated_at=generated_at,
+        artifacts={
+            "graph": graph,
+            "relations": relations,
+            "confidence": confidence,
+        },
+    )
+    _write_validated_json(graph_path, dumped_phase2_artifacts["graph"], "phase2-graph")
+    _write_validated_json(
+        relations_path, dumped_phase2_artifacts["relations"], "phase2-relations"
+    )
+    _write_validated_json(
+        confidence_path,
+        dumped_phase2_artifacts["confidence"],
+        "phase2-confidence",
+    )
     artifact_paths = [
         _as_posix(graph_path),
         _as_posix(relations_path),
@@ -2697,18 +2866,13 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
             + str(manifest.get("blocked_after_phase"))
         )
     claims_by_paper, evidences_by_paper, entities_by_paper = _load_phase1_by_paper(
-        run_dir, manifest
+        run_id, manifest
     )
     _ = evidences_by_paper
     graph_path = run_dir / "graph" / "phase2" / "graph.json"
     relations_path = run_dir / "graph" / "phase2" / "relations.json"
     confidence_path = run_dir / "graph" / "phase2" / "confidence.json"
-    validate_file(graph_path, "phase2-graph", strict=True)
-    validate_file(relations_path, "phase2-relations", strict=True)
-    validate_file(confidence_path, "phase2-confidence", strict=True)
-    graph = _load_json(graph_path)
-    relations = _load_json(relations_path)
-    confidence = _load_json(confidence_path)
+    graph, relations, confidence = _load_phase2_from_db(run_id)
     generated_at = now_iso()
     clusters = build_clusters(
         run_id,
@@ -2755,11 +2919,36 @@ def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
     report_path = reports_dir / "controversy-report.json"
     review_report_path = reports_dir / "review-report.json"
     final_output_path = reports_dir / "final-output.json"
-    _write_validated_json(clusters_path, clusters, "phase3-clusters")
-    _write_validated_json(matrix_path, matrix, "phase3-matrix")
-    _write_validated_json(report_path, report, "phase3-report")
-    _write_validated_json(review_report_path, review_report, "phase3-review-report")
-    _write_validated_json(final_output_path, final_output, "phase3-final-output")
+    dumped_phase3_artifacts = _persist_phase3_db_projection(
+        run_id=run_id,
+        generated_at=generated_at,
+        artifacts={
+            "clusters": clusters,
+            "matrix": matrix,
+            "controversy-report": report,
+            "review-report": review_report,
+            "final-output": final_output,
+        },
+    )
+    _write_validated_json(
+        clusters_path, dumped_phase3_artifacts["clusters"], "phase3-clusters"
+    )
+    _write_validated_json(
+        matrix_path, dumped_phase3_artifacts["matrix"], "phase3-matrix"
+    )
+    _write_validated_json(
+        report_path, dumped_phase3_artifacts["controversy-report"], "phase3-report"
+    )
+    _write_validated_json(
+        review_report_path,
+        dumped_phase3_artifacts["review-report"],
+        "phase3-review-report",
+    )
+    _write_validated_json(
+        final_output_path,
+        dumped_phase3_artifacts["final-output"],
+        "phase3-final-output",
+    )
     artifact_paths = [
         _as_posix(clusters_path),
         _as_posix(matrix_path),
