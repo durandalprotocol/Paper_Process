@@ -13,9 +13,17 @@ def _render_matrix(matrix: dict[str, Any], paper_order: list[str]) -> str:
             cell = values.get(paper_id, {})
             stance = cell.get("stance") or "--"
             confidence = cell.get("confidence")
-            cells.append(
-                f"{stance} ({confidence})" if confidence is not None else str(stance)
-            )
+            if stance == "ABSENT":
+                reason_code = str(cell.get("reason_code") or "absence").replace(
+                    "_", "-"
+                )
+                cells.append(f"ABSENT[{reason_code}]")
+            else:
+                cells.append(
+                    f"{stance} ({confidence})"
+                    if confidence is not None
+                    else str(stance)
+                )
         lines.append(
             f"{row.get('cluster_id')} | {str(row.get('representative') or '').replace('|', '/')} | "
             + " | ".join(cells)
@@ -120,9 +128,27 @@ def render_cluster_section_text(
     lines.extend(["", "Papers without linked support/opposition:"])
     if unrelated:
         for item in unrelated:
+            reason_code = str(item.get("reason_code") or "absence")
             lines.append(
-                f"- Paper: {item.get('paper_id')} :: {item.get('stance')} :: {item.get('reason')}"
+                f"- Paper: {item.get('paper_id')} :: ABSENT[{reason_code}] :: {item.get('reason')}"
             )
+            excluded_category_counts = item.get("excluded_category_counts") or {}
+            if excluded_category_counts:
+                lines.append(f"  - Excluded categories: {excluded_category_counts}")
+            authoritative_example = item.get("authoritative_example") or {}
+            if authoritative_example:
+                lines.append(
+                    "  - Nearby authoritative surface example: "
+                    f"{authoritative_example.get('claim_id')} :: {authoritative_example.get('claim_text')}"
+                )
+            excluded_claims = item.get("excluded_claims") or []
+            if excluded_claims:
+                lines.append("  - Nearby excluded FinalClaims:")
+                for excluded in excluded_claims:
+                    lines.append(
+                        "    - "
+                        f"{excluded.get('claim_id')} :: {excluded.get('category')} :: {excluded.get('claim_text')}"
+                    )
     else:
         lines.append("- Every paper in this run participates in the current cluster.")
     relations = relation_lookup.get(str(cluster.get("cluster_id")), [])
@@ -161,6 +187,8 @@ def build_final_report_text(
     review_report: dict[str, Any],
 ) -> str:
     paper_order = [paper["paper_id"] for paper in manifest.get("papers", [])]
+    authoritative_surface = final_output.get("authoritative_surface", {}) or {}
+    cross_paper_contract = final_output.get("cross_paper_contract", {}) or {}
     relation_lookup: dict[str, list[dict[str, Any]]] = {}
     for relation in final_output.get("cross_paper_relations", []):
         cluster_id = next(
@@ -180,6 +208,16 @@ def build_final_report_text(
         f"Papers: {final_output.get('summary', {}).get('paper_count', 0)}",
         f"Final claims: {final_output.get('summary', {}).get('claim_count', 0)}",
         f"Cross-paper relations: {final_output.get('summary', {}).get('relation_count', 0)}",
+        "",
+        "## Authoritative Cross-Paper Status",
+        f"Status: {cross_paper_contract.get('status')}",
+        f"Rationale: {cross_paper_contract.get('rationale')}",
+        (
+            "Authoritative surface: "
+            f"included={authoritative_surface.get('authoritative_included_count', 0)}; "
+            f"excluded={authoritative_surface.get('authoritative_excluded_count', 0)}; "
+            f"excluded_by_category={authoritative_surface.get('excluded_by_category', {})}"
+        ),
         "",
         "## Review Notes",
     ]

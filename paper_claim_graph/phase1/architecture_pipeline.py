@@ -32,6 +32,11 @@ from paper_claim_graph.providers.openai_compatible import (
 DEFAULT_L2_CLUSTER_PARALLELISM = max(
     1, int(os.environ.get("PAPER_CLAIM_GRAPH_L2_CLUSTER_PARALLELISM") or 64)
 )
+SUPPLEMENTARY_RELATION_METHODS = {
+    "posthoc-heuristic",
+    "summary-findings-heuristic",
+    "auditable-empty-live-fallback",
+}
 
 
 def _normalize_text(value: str) -> str:
@@ -198,11 +203,6 @@ def _project_final_claim(
     decision: str,
     cluster_relation_semantics: dict[str, Any],
 ) -> dict[str, Any]:
-    supplementary_methods = {
-        "posthoc-heuristic",
-        "summary-findings-heuristic",
-        "auditable-empty-live-fallback",
-    }
     ordered_member_claims = sorted(
         member_claims,
         key=lambda item: (
@@ -234,14 +234,8 @@ def _project_final_claim(
         "strength": merged_claim["strength"],
         "sig_flag": merged_claim["sig_flag"],
         "relation_semantics": cluster_relation_semantics,
-        "relation_authority_included": str(member_claim.get("extraction_method") or "")
-        not in supplementary_methods,
-        "relation_authority_reason": (
-            "supplementary_extraction_method"
-            if str(member_claim.get("extraction_method") or "") in supplementary_methods
-            else "authoritative_live_or_reviewed_claim"
-        ),
     }
+    projected_claim.update(_build_relation_authority_metadata(projected_claim))
     projected_claim = normalize_claim_enums(projected_claim)
     relation_semantics = extract_relation_semantics(projected_claim)
     projected_claim["drugs"] = relation_semantics["canonical_drugs"]
@@ -252,22 +246,73 @@ def _project_final_claim(
     return projected_claim
 
 
+def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
+    extraction_method = str(claim.get("extraction_method") or "")
+    section_type = str(claim.get("section_type") or "OTHER").upper()
+    claim_type = str(claim.get("claim_type") or "")
+    semantics = extract_relation_semantics(claim)
+    normalized_drugs = semantics.get("normalized_drugs", [])
+    outcome_anchors = semantics.get("outcome_anchors", [])
+    topic_terms = semantics.get("topic_terms", [])
+    relation_facing_section = section_type in {
+        "ABSTRACT",
+        "RESULTS",
+        "DISCUSSION",
+        "CONCLUSION",
+    }
+    has_relation_surface = bool(normalized_drugs or outcome_anchors)
+    if extraction_method not in SUPPLEMENTARY_RELATION_METHODS:
+        return {
+            "relation_authority_included": True,
+            "relation_authority_category": "authoritative_included",
+            "relation_authority_reason": "authoritative_live_or_reviewed_claim",
+            "relation_authority_explanation": (
+                "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface."
+            ),
+        }
+    if (
+        claim_type in {"limitation", "gap", "methodological"}
+        or not has_relation_surface
+    ):
+        return {
+            "relation_authority_included": False,
+            "relation_authority_category": "safe_to_exclude_from_cross_paper",
+            "relation_authority_reason": "supplementary_method_safe_local_or_background",
+            "relation_authority_explanation": (
+                "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe."
+            ),
+        }
+    if relation_facing_section and claim_type in {"efficacy", "comparison", "safety"}:
+        return {
+            "relation_authority_included": False,
+            "relation_authority_category": "needs_authoritative_triage",
+            "relation_authority_reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "relation_authority_explanation": (
+                "This supplementary-route claim stays report-worthy and relation-facing "
+                f"(section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so it remains outside the authoritative relation subset for now but should stay visible for authoritative triage."
+            ),
+        }
+    return {
+        "relation_authority_included": False,
+        "relation_authority_category": "needs_contract_change",
+        "relation_authority_reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+        "relation_authority_explanation": (
+            "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole."
+        ),
+    }
+
+
 def _build_cluster_relation_semantics(
     *,
     merged_claim: dict[str, Any],
     member_claims: list[dict[str, Any]],
     final_claim_text: str,
 ) -> dict[str, Any]:
-    supplementary_methods = {
-        "posthoc-heuristic",
-        "summary-findings-heuristic",
-        "auditable-empty-live-fallback",
-    }
     authoritative_member_claims = [
         item
         for item in member_claims
         if str(item["claim"].get("extraction_method") or "")
-        not in supplementary_methods
+        not in SUPPLEMENTARY_RELATION_METHODS
     ]
     ordered_member_claims = sorted(
         authoritative_member_claims or member_claims,

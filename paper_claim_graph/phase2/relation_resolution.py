@@ -480,7 +480,18 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "relation_authority_included": bool(
             claim.get("relation_authority_included", True)
         ),
+        "relation_authority_category": str(
+            claim.get("relation_authority_category")
+            or (
+                "authoritative_included"
+                if claim.get("relation_authority_included", True)
+                else "safe_to_exclude_from_cross_paper"
+            )
+        ),
         "relation_authority_reason": str(claim.get("relation_authority_reason") or ""),
+        "relation_authority_explanation": str(
+            claim.get("relation_authority_explanation") or ""
+        ),
         "eligible": claim_is_eligible_for_cross_paper(claim, semantics),
     }
 

@@ -218,6 +218,8 @@ def build_final_output(
         "comparison_matrix": matrix,
         "controversy_report": report,
         "review_report": review_report,
+        "authoritative_surface": clusters.get("authoritative_surface", {}),
+        "cross_paper_contract": clusters.get("cross_paper_contract", {}),
         "section_contract_audits": section_contract_audits,
         "summary": {
             "paper_count": len(manifest["papers"]),
@@ -238,6 +240,15 @@ def build_final_output(
             "broken_section_contract_cluster_count": len(
                 broken_section_contract_clusters
             ),
+            "authoritative_included_count": clusters.get("summary", {}).get(
+                "authoritative_included_count", 0
+            ),
+            "authoritative_excluded_count": clusters.get("summary", {}).get(
+                "authoritative_excluded_count", 0
+            ),
+            "cross_paper_contract_status": str(
+                clusters.get("cross_paper_contract", {}).get("status") or ""
+            ),
         },
         "reference_gaps": {
             "dangling_evidence_ids": dangling_evidence_ids,
@@ -253,5 +264,6 @@ def build_final_output(
             "final_output aggregates the current-scope claims/evidences/entities with Phase2/Phase3 cross-paper outputs.",
             "It enforces closed-loop reference accounting on the PRD-v4 controlled enum surface.",
             "It also audits section-contract support/opposition/absence coverage for every cluster.",
+            "It now carries authoritative-surface and no-synthesis contract metadata so absence can be audited as an explicit state rather than an unexplained matrix gap.",
         ],
     }

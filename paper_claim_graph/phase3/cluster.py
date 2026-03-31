@@ -6,6 +6,7 @@ from typing import Any
 
 from paper_claim_graph.phase2.relation_resolution import (
     build_claim_record,
+    explain_relation_viability,
     relation_supports_cluster_link,
 )
 
@@ -121,6 +122,189 @@ def _build_paper_entry(
     }
 
 
+def _truncate_text(value: Any, limit: int = 180) -> str:
+    text = " ".join(str(value or "").split())
+    if len(text) <= limit:
+        return text
+    return text[: limit - 3].rstrip() + "..."
+
+
+def _authority_mapping_entry(record: dict[str, Any]) -> dict[str, Any]:
+    claim = record["claim"]
+    return {
+        "paper_id": str(record.get("paper_id") or claim.get("paper_id") or ""),
+        "claim_id": str(claim.get("claim_id") or ""),
+        "claim_type": str(claim.get("claim_type") or ""),
+        "section_type": str(claim.get("section_type") or ""),
+        "extraction_method": str(claim.get("extraction_method") or ""),
+        "category": str(record.get("relation_authority_category") or ""),
+        "reason": str(record.get("relation_authority_reason") or ""),
+        "explanation": str(record.get("relation_authority_explanation") or ""),
+        "drugs": list(record.get("normalized_drugs") or []),
+        "outcome_anchors": list(record.get("outcome_anchors") or []),
+        "topic_terms": list(record.get("topic_terms") or []),
+        "theme_bucket": str(record.get("theme_bucket") or ""),
+        "claim_text": _truncate_text(claim.get("claim_text")),
+    }
+
+
+def _shared_surface_score(
+    source: dict[str, Any], candidate: dict[str, Any]
+) -> tuple[int, int, int, int]:
+    shared_anchors = len(
+        set(source.get("outcome_anchors", []))
+        & set(candidate.get("outcome_anchors", []))
+    )
+    shared_drugs = len(
+        set(source.get("normalized_drugs", []))
+        & set(candidate.get("normalized_drugs", []))
+    )
+    shared_topics = len(
+        set(source.get("topic_terms", [])) & set(candidate.get("topic_terms", []))
+    )
+    same_theme = int(source.get("theme_bucket") == candidate.get("theme_bucket"))
+    return (shared_anchors, shared_drugs, shared_topics, same_theme)
+
+
+def _related_excluded_records(
+    source_record: dict[str, Any], records: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    related: list[dict[str, Any]] = []
+    for record in records:
+        score = _shared_surface_score(source_record, record)
+        if score > (0, 0, 0, 0):
+            related.append(record)
+    return sorted(
+        related,
+        key=lambda item: (
+            _shared_surface_score(source_record, item),
+            float(item["claim"].get("score") or 0.0),
+        ),
+        reverse=True,
+    )
+
+
+def _best_overlap_record(
+    source_record: dict[str, Any], records: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    ranked = sorted(
+        records,
+        key=lambda item: (
+            _shared_surface_score(source_record, item),
+            float(item["claim"].get("score") or 0.0),
+        ),
+        reverse=True,
+    )
+    for item in ranked:
+        if _shared_surface_score(source_record, item) > (0, 0, 0, 0):
+            return item
+    return None
+
+
+def _build_absent_paper_entry(
+    *,
+    source_record: dict[str, Any],
+    absent_paper_id: str,
+    claim_records_by_paper: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    paper_records = claim_records_by_paper.get(absent_paper_id, [])
+    included_records = [
+        item for item in paper_records if item.get("relation_authority_included")
+    ]
+    excluded_records = [
+        item for item in paper_records if not item.get("relation_authority_included")
+    ]
+    best_included = _best_overlap_record(source_record, included_records)
+    if best_included is not None:
+        viability_passed, viability = explain_relation_viability(
+            source_record, best_included
+        )
+        if not viability_passed:
+            blocked_reason = str(
+                viability.get("blocked_reason") or "no_authoritative_link"
+            )
+            return {
+                "paper_id": absent_paper_id,
+                "stance": "ABSENT",
+                "reason_code": blocked_reason,
+                "reason": (
+                    "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at "
+                    + blocked_reason
+                    + "."
+                ),
+                "authoritative_example": _authority_mapping_entry(best_included),
+                "viability": viability,
+            }
+    related_excluded = _related_excluded_records(source_record, excluded_records)
+    if related_excluded:
+        category_counts = Counter(
+            str(item.get("relation_authority_category") or "")
+            for item in related_excluded
+        )
+        return {
+            "paper_id": absent_paper_id,
+            "stance": "ABSENT",
+            "reason_code": "excluded_claims_outside_authoritative_surface",
+            "reason": (
+                "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis."
+            ),
+            "excluded_category_counts": dict(sorted(category_counts.items())),
+            "excluded_claims": [
+                _authority_mapping_entry(item) for item in related_excluded[:3]
+            ],
+        }
+    excluded_category_counts = Counter(
+        str(item.get("relation_authority_category") or "") for item in excluded_records
+    )
+    return {
+        "paper_id": absent_paper_id,
+        "stance": "ABSENT",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "reason": (
+            "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it."
+        ),
+        "excluded_category_counts": dict(sorted(excluded_category_counts.items())),
+    }
+
+
+def _build_authoritative_surface_summary(
+    claim_records: dict[str, dict[str, Any]], paper_ids: list[str]
+) -> dict[str, Any]:
+    records = list(claim_records.values())
+    excluded = [item for item in records if not item.get("relation_authority_included")]
+    excluded_by_category = Counter(
+        str(item.get("relation_authority_category") or "unknown") for item in excluded
+    )
+    by_paper: dict[str, dict[str, Any]] = {}
+    for paper_id in paper_ids:
+        paper_records = [
+            item for item in excluded if str(item.get("paper_id") or "") == paper_id
+        ]
+        by_paper[paper_id] = {
+            "excluded_claim_count": len(paper_records),
+            "excluded_by_category": dict(
+                sorted(
+                    Counter(
+                        str(item.get("relation_authority_category") or "unknown")
+                        for item in paper_records
+                    ).items()
+                )
+            ),
+            "excluded_claims": [
+                _authority_mapping_entry(item) for item in paper_records
+            ],
+        }
+    return {
+        "full_final_claim_count": len(records),
+        "authoritative_included_count": sum(
+            1 for item in records if item.get("relation_authority_included")
+        ),
+        "authoritative_excluded_count": len(excluded),
+        "excluded_by_category": dict(sorted(excluded_by_category.items())),
+        "paper_mapping": by_paper,
+    }
+
+
 def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
     claim = record["claim"]
     if not str(claim.get("claim_text") or "").strip():
@@ -156,6 +340,8 @@ def _singleton_cluster(
     confidence_lookup: dict[str, float],
     evidence_lookup: dict[str, list[dict[str, Any]]],
     eligible_claims: dict[str, dict[str, Any]],
+    claim_records: dict[str, dict[str, Any]],
+    claim_records_by_paper: dict[str, list[dict[str, Any]]],
     relation_lookup: dict[str, list[dict[str, Any]]],
     paper_ids: list[str],
 ) -> dict[str, Any]:
@@ -181,12 +367,13 @@ def _singleton_cluster(
         confidence_lookup=confidence_lookup,
         evidence_lookup=evidence_lookup,
     )
+    source_record = claim_records[str(claim["claim_id"])]
     unrelated_or_absent_papers = [
-        {
-            "paper_id": other_paper_id,
-            "stance": "ABSENT",
-            "reason": "No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.",
-        }
+        _build_absent_paper_entry(
+            source_record=source_record,
+            absent_paper_id=other_paper_id,
+            claim_records_by_paper=claim_records_by_paper,
+        )
         for other_paper_id in paper_ids
         if other_paper_id
         not in {paper_id, *(item["paper_id"] for item in opposing_papers)}
@@ -363,11 +550,13 @@ def build_clusters(
 
     eligible_claims: dict[str, dict[str, Any]] = {}
     claim_records: dict[str, dict[str, Any]] = {}
+    claim_records_by_paper: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     eligible_count = 0
     for paper_id, claims in claims_by_paper.items():
         for claim in claims["items"]:
             record = build_claim_record(paper_id, claim)
             claim_records[claim["claim_id"]] = record
+            claim_records_by_paper[paper_id].append(record)
             if (
                 not _include_in_phase3(
                     record, confidence_lookup.get(claim["claim_id"], 0.0)
@@ -533,12 +722,13 @@ def build_clusters(
         )
         mentioned = len(paper_stances)
         agreement_denominator = max(1, papers_agree + papers_contradict + papers_refine)
+        representative_record = claim_records[str(representative_claim["claim_id"])]
         absent_papers = [
-            {
-                "paper_id": paper_id,
-                "stance": "ABSENT",
-                "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cross-paper cluster.",
-            }
+            _build_absent_paper_entry(
+                source_record=representative_record,
+                absent_paper_id=paper_id,
+                claim_records_by_paper=claim_records_by_paper,
+            )
             for paper_id in paper_ids
             if paper_id not in paper_stances
         ]
@@ -608,6 +798,8 @@ def build_clusters(
                 confidence_lookup=confidence_lookup,
                 evidence_lookup=evidence_lookup,
                 eligible_claims=eligible_claims,
+                claim_records=claim_records,
+                claim_records_by_paper=claim_records_by_paper,
                 relation_lookup=relation_lookup,
                 paper_ids=paper_ids,
             )
@@ -619,6 +811,37 @@ def build_clusters(
         claim_id for cluster in clusters for claim_id in cluster.get("claim_ids", [])
     }
     claims_without_cluster_count = max(0, eligible_count - len(clustered_claim_ids))
+    authoritative_surface = _build_authoritative_surface_summary(
+        claim_records, paper_ids
+    )
+    independent_only = bool(
+        relation_count > 0
+        and linked_relation_count == 0
+        and independent_relation_count == relation_count
+    )
+    cross_paper_contract = {
+        "status": (
+            "no_comparable_cross_paper_synthesis_in_authoritative_corpus"
+            if independent_only and multi_paper_clusters == 0
+            else "linked_cross_paper_synthesis_present"
+        ),
+        "rationale": (
+            "The authoritative relation payload is honest-sparse: the current authoritative corpus produced only independent pairs and no relation-qualified multi-paper cluster, so Phase3 must surface absence rationale rather than imply a missing synthesis."
+            if independent_only and multi_paper_clusters == 0
+            else "The current authoritative corpus produced at least one linked multi-paper synthesis cluster."
+        ),
+        "linked_relation_count": linked_relation_count,
+        "independent_relation_count": independent_relation_count,
+        "candidate_pair_count": int(
+            relations.get("summary", {}).get("candidate_pair_count", 0)
+        ),
+        "authoritative_included_count": authoritative_surface[
+            "authoritative_included_count"
+        ],
+        "authoritative_excluded_count": authoritative_surface[
+            "authoritative_excluded_count"
+        ],
+    }
     return {
         "run_id": run_id,
         "phase": "phase3",
@@ -629,6 +852,8 @@ def build_clusters(
             "degraded": False,
         },
         "clusters": clusters,
+        "authoritative_surface": authoritative_surface,
+        "cross_paper_contract": cross_paper_contract,
         "summary": {
             "cluster_count": len(clusters),
             "eligible_claim_count": eligible_count,
@@ -638,13 +863,15 @@ def build_clusters(
             "linked_relation_count": linked_relation_count,
             "independent_relation_count": independent_relation_count,
             "claims_without_cluster_count": claims_without_cluster_count,
-            "independent_only": bool(
-                relation_count > 0
-                and linked_relation_count == 0
-                and independent_relation_count == relation_count
-            ),
+            "independent_only": independent_only,
             "multi_paper_cluster_ratio": round(
                 multi_paper_clusters / max(1, len(clusters)), 3
             ),
+            "authoritative_included_count": authoritative_surface[
+                "authoritative_included_count"
+            ],
+            "authoritative_excluded_count": authoritative_surface[
+                "authoritative_excluded_count"
+            ],
         },
     }
