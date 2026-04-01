@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+import argparse
+import json
+
+from server.api.app import build_app_metadata
+from server.infrastructure.db.models.upstream_authority import upstream_table_specs
+from server.orchestrator.pipeline import ArchitectAdditionPipeline
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="python -m server.orchestrator.entrypoint")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    subparsers.add_parser("skeleton-status")
+    subparsers.add_parser("schema-plan")
+
+    demo = subparsers.add_parser("demo-upstream")
+    demo.add_argument("--run-id", required=True)
+    demo.add_argument("--query", required=True)
+    demo.add_argument("--prefer-paper-id")
+    return parser
+
+
+def main() -> None:
+    parser = build_parser()
+    args = parser.parse_args()
+    if args.command == "skeleton-status":
+        print(json.dumps(build_app_metadata(), ensure_ascii=False, indent=2))
+        return
+    if args.command == "schema-plan":
+        payload = {
+            "table_count": len(upstream_table_specs()),
+            "tables": [
+                {
+                    "name": table.name,
+                    "columns": [
+                        {
+                            "name": column.name,
+                            "db_type": column.db_type,
+                            "required": column.required,
+                        }
+                        for column in table.columns
+                    ],
+                }
+                for table in upstream_table_specs()
+            ],
+        }
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return
+    pipeline = ArchitectAdditionPipeline.build()
+    payload = pipeline.run_demo(
+        run_id=args.run_id,
+        query=args.query,
+        prefer_paper_id=args.prefer_paper_id,
+    )
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
