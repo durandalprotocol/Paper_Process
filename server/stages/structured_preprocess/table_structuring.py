@@ -9,6 +9,9 @@ from server.domain.models.structured_preprocess import (
     RawTablesPhysicalSplittingRecord,
 )
 from server.stages.structured_preprocess.numeric_utils import extract_datapoints
+from server.stages.structured_preprocess.text_normalization import (
+    normalize_text_surface,
+)
 
 
 def _stable_uuid(*parts: object) -> str:
@@ -26,13 +29,22 @@ def run_table_structuring(
     for raw_table in raw_tables:
         parsed_rows = []
         for raw_row in ROW_RE.findall(raw_table.raw_html):
-            parsed_rows.append([_clean_html(cell) for cell in CELL_RE.findall(raw_row)])
+            parsed_rows.append(
+                [
+                    normalize_text_surface(_clean_html(cell))
+                    for cell in CELL_RE.findall(raw_row)
+                ]
+            )
         headers = parsed_rows[0] if parsed_rows else []
         body = parsed_rows[1:] if len(parsed_rows) > 1 else []
-        caption = raw_table.caption or ""
-        footnote = str(raw_table.payload.get("table_footnote") or "")
+        caption = normalize_text_surface(raw_table.caption or "")
+        footnote = normalize_text_surface(
+            str(raw_table.payload.get("table_footnote") or "")
+        )
         text_rendering = _build_text_rendering(caption, headers, body, footnote)
-        summary = text_rendering[:1000] or (caption or "table summary unavailable")
+        summary = normalize_text_surface(
+            text_rendering[:1000] or (caption or "table summary unavailable")
+        )
         quality_flags = [] if parsed_rows else ["table_parse_partial"]
         key_datapoints = extract_datapoints(text_rendering)
         structured_data = {
@@ -50,7 +62,7 @@ def run_table_structuring(
                 paper_id=paper_id,
                 raw_table_id=raw_table.raw_table_id,
                 table_type=str(raw_table.payload.get("table_type") or "html_table"),
-                caption=raw_table.caption,
+                caption=caption,
                 summary=summary,
                 structured_data=structured_data,
                 key_datapoints=key_datapoints,
@@ -68,7 +80,7 @@ def run_table_structuring(
 
 def _clean_html(value: str) -> str:
     text = re.sub(r"<[^>]+>", " ", unescape(value))
-    return re.sub(r"\s+", " ", text).strip()
+    return normalize_text_surface(re.sub(r"\s+", " ", text).strip())
 
 
 def _build_text_rendering(

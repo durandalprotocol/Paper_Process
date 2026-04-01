@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
@@ -11,10 +12,63 @@ from server.domain.models.structured_preprocess import (
     FusedChunksChunkFusionRecord,
     TextBlocksPhysicalSplittingRecord,
 )
+from server.stages.structured_preprocess.text_normalization import (
+    normalize_text_surface,
+)
 
 
 def _stable_uuid(*parts: object) -> str:
     return str(uuid5(NAMESPACE_URL, "::".join(str(part) for part in parts)))
+
+
+MIN_CHUNK_CHARS = 200
+TARGET_CHUNK_CHARS = 1200
+MAX_CHUNK_CHARS = 2200
+SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
+HEADING_ONLY_RE = re.compile(r"^[A-Z0-9][A-Za-z0-9\s\-|:]{0,80}$")
+
+
+@dataclass(slots=True)
+class _Unit:
+    block_id: str
+    raw_text: str
+    fused_text: str
+    section_type: str
+    priority: int
+    analytical_value: str
+    content_nature: str
+    table_refs: list[str]
+    image_refs: list[str]
+    char_start: int | None
+    char_end: int | None
+    quality_flags: list[str]
+    heading: str
+    is_heading_only: bool
+
+
+@dataclass(slots=True)
+class _Buffer:
+    units: list[_Unit] = field(default_factory=list)
+
+    def append(self, unit: _Unit) -> None:
+        self.units.append(unit)
+
+    @property
+    def text(self) -> str:
+        return "\n\n".join(
+            unit.fused_text for unit in self.units if unit.fused_text
+        ).strip()
+
+    @property
+    def length(self) -> int:
+        return len(self.text)
+
+    @property
+    def section_type(self) -> str:
+        return self.units[0].section_type if self.units else "OTHER"
+
+    def pop_last(self) -> _Unit:
+        return self.units.pop()
 
 
 def run_chunk_fusion(
@@ -42,63 +96,230 @@ def run_chunk_fusion(
             row.ref_type
         ].append(row.ref_id)
 
-    rows: list[FusedChunksChunkFusionRecord] = []
-    chunk_order = 0
+    units: list[_Unit] = []
     for index_row in ordered:
         if index_row.ref_type != "text_block":
             continue
         clean_text = text_by_block.get(index_row.ref_id)
         raw_text = raw_text_by_block.get(index_row.ref_id)
-        if clean_text is None or raw_text is None:
+        if clean_text is None or raw_text is None or clean_text.priority <= 0:
             continue
-        chunk_order += 1
         linked_refs = refs_by_block.get(index_row.ref_id, {"table": [], "image": []})
-        table_refs = linked_refs["table"]
-        image_refs = linked_refs["image"]
+        table_refs = [item for item in linked_refs["table"] if item in table_by_raw]
+        image_refs = [item for item in linked_refs["image"] if item in image_by_raw]
+        text = clean_text.cleaned_text.strip()
+        appended_parts: list[str] = []
         table_summaries = [
-            table_by_raw[item].text_rendering
+            _compact_support_note(
+                table_by_raw[item].caption
+                or table_by_raw[item].summary
+                or table_by_raw[item].text_rendering
+            )
             for item in table_refs
-            if item in table_by_raw
         ]
         image_summaries = [
-            image_by_raw[item].text_rendering
+            _compact_support_note(
+                image_by_raw[item].description or image_by_raw[item].text_rendering
+            )
             for item in image_refs
-            if item in image_by_raw
         ]
-        fused_text_parts = [clean_text.cleaned_text]
-        if table_summaries:
-            fused_text_parts.append("[TABLES] " + " | ".join(table_summaries))
-        if image_summaries:
-            fused_text_parts.append("[FIGURES] " + " | ".join(image_summaries))
-        fused_text = "\n\n".join(part for part in fused_text_parts if part).strip()
-        chunk_type = "mixed" if table_refs and image_refs else "text"
-        rows.append(
-            FusedChunksChunkFusionRecord(
-                chunk_id=_stable_uuid(run_id, paper_id, "chunk", index_row.ref_id),
-                run_id=run_id,
-                paper_id=paper_id,
+        if table_summaries and ("table" in text.lower() or len(text) < 500):
+            appended_parts.append(
+                "Table evidence: "
+                + " | ".join(item for item in table_summaries if item)
+            )
+        if image_summaries and ("figure" in text.lower() or len(text) < 500):
+            appended_parts.append(
+                "Figure evidence: "
+                + " | ".join(item for item in image_summaries if item)
+            )
+        fused_text = "\n\n".join(
+            [part for part in [text, *appended_parts] if part]
+        ).strip()
+        if not fused_text:
+            continue
+        heading = str(clean_text.payload.get("raw_heading") or text[:80]).strip()
+        units.append(
+            _Unit(
                 block_id=index_row.ref_id,
-                chunk_order=chunk_order,
-                chunk_type=chunk_type,
                 raw_text=raw_text.raw_text,
                 fused_text=fused_text,
                 section_type=clean_text.section_type,
                 priority=clean_text.priority,
                 analytical_value=clean_text.analytical_value,
                 content_nature=clean_text.content_nature,
-                embedded_tables=table_refs,
-                embedded_figures=image_refs,
+                table_refs=table_refs,
+                image_refs=image_refs,
                 char_start=raw_text.char_start,
                 char_end=raw_text.char_end,
-                has_stats=bool(re.search(r"\b\d+(?:\.\d+)?%?\b", fused_text)),
-                payload={
-                    "source_block_ids": [index_row.ref_id],
-                    "source_table_ids": table_refs,
-                    "source_image_ids": image_refs,
-                    "quality_flags": list(
-                        clean_text.payload.get("quality_flags") or []
-                    ),
-                },
+                quality_flags=list(clean_text.payload.get("quality_flags") or []),
+                heading=heading,
+                is_heading_only=_is_heading_only(text),
             )
         )
+
+    rows: list[FusedChunksChunkFusionRecord] = []
+    chunk_order = 0
+    buffer = _Buffer()
+
+    def flush_buffer() -> None:
+        nonlocal chunk_order, buffer
+        if not buffer.units:
+            return
+        for chunk_text in _materialize_chunk_texts(buffer.text):
+            chunk_order += 1
+            rows.append(
+                _build_chunk_record(
+                    run_id=run_id,
+                    paper_id=paper_id,
+                    chunk_order=chunk_order,
+                    units=buffer.units,
+                    chunk_text=chunk_text,
+                )
+            )
+        buffer = _Buffer()
+
+    for unit in units:
+        if not buffer.units:
+            buffer.append(unit)
+            continue
+        section_changed = unit.section_type != buffer.section_type
+        if unit.is_heading_only and buffer.length >= MIN_CHUNK_CHARS:
+            flush_buffer()
+        elif (
+            section_changed
+            and buffer.length >= MIN_CHUNK_CHARS
+            and not buffer.units[-1].is_heading_only
+        ):
+            flush_buffer()
+
+        buffer.append(unit)
+
+        if buffer.length > MAX_CHUNK_CHARS:
+            if (
+                len(buffer.units) > 1
+                and len(buffer.units[-1].fused_text) < TARGET_CHUNK_CHARS
+            ):
+                trailing = buffer.pop_last()
+                flush_buffer()
+                buffer.append(trailing)
+            else:
+                flush_buffer()
+        elif buffer.length >= TARGET_CHUNK_CHARS and not unit.is_heading_only:
+            flush_buffer()
+
+    flush_buffer()
     return rows
+
+
+def _materialize_chunk_texts(text: str) -> list[str]:
+    normalized = normalize_text_surface(text)
+    if not normalized:
+        return []
+    if len(normalized) <= MAX_CHUNK_CHARS:
+        return [normalized]
+    sentences = [
+        item.strip() for item in SENTENCE_SPLIT_RE.split(normalized) if item.strip()
+    ]
+    if len(sentences) <= 1:
+        return [
+            normalized[i : i + TARGET_CHUNK_CHARS].strip()
+            for i in range(0, len(normalized), TARGET_CHUNK_CHARS)
+            if normalized[i : i + TARGET_CHUNK_CHARS].strip()
+        ]
+    chunks: list[str] = []
+    current_parts: list[str] = []
+    for sentence in sentences:
+        candidate = " ".join([*current_parts, sentence]).strip()
+        if current_parts and len(candidate) > MAX_CHUNK_CHARS:
+            chunks.append(" ".join(current_parts).strip())
+            current_parts = [sentence]
+        else:
+            current_parts.append(sentence)
+    if current_parts:
+        chunks.append(" ".join(current_parts).strip())
+    if len(chunks) >= 2 and len(chunks[-1]) < MIN_CHUNK_CHARS:
+        chunks[-2] = (chunks[-2].rstrip() + " " + chunks[-1].lstrip()).strip()
+        chunks.pop()
+    return chunks
+
+
+def _build_chunk_record(
+    *,
+    run_id: str,
+    paper_id: str,
+    chunk_order: int,
+    units: list[_Unit],
+    chunk_text: str,
+) -> FusedChunksChunkFusionRecord:
+    primary = units[0]
+    source_block_ids = list(dict.fromkeys(unit.block_id for unit in units))
+    source_table_ids = list(
+        dict.fromkeys(ref for unit in units for ref in unit.table_refs)
+    )
+    source_image_ids = list(
+        dict.fromkeys(ref for unit in units for ref in unit.image_refs)
+    )
+    quality_flags = list(
+        dict.fromkeys(flag for unit in units for flag in unit.quality_flags)
+    )
+    raw_text = "\n\n".join(unit.raw_text for unit in units if unit.raw_text).strip()
+    content_natures = {unit.content_nature for unit in units}
+    analytical_value = (
+        "high"
+        if any(unit.analytical_value == "high" for unit in units)
+        else primary.analytical_value
+    )
+    return FusedChunksChunkFusionRecord(
+        chunk_id=_stable_uuid(
+            run_id, paper_id, "chunk", chunk_order, *source_block_ids
+        ),
+        run_id=run_id,
+        paper_id=paper_id,
+        block_id=primary.block_id,
+        chunk_order=chunk_order,
+        chunk_type=("mixed" if source_table_ids or source_image_ids else "text"),
+        raw_text=raw_text,
+        fused_text=normalize_text_surface(chunk_text),
+        section_type=primary.section_type,
+        priority=max(unit.priority for unit in units),
+        analytical_value=analytical_value,
+        content_nature=(
+            "mixed" if len(content_natures) > 1 else primary.content_nature
+        ),
+        embedded_tables=source_table_ids,
+        embedded_figures=source_image_ids,
+        char_start=min(
+            (unit.char_start for unit in units if unit.char_start is not None),
+            default=None,
+        ),
+        char_end=max(
+            (unit.char_end for unit in units if unit.char_end is not None), default=None
+        ),
+        has_stats=bool(re.search(r"\b\d+(?:\.\d+)?%?\b", chunk_text)),
+        payload={
+            "source_block_ids": source_block_ids,
+            "source_table_ids": source_table_ids,
+            "source_image_ids": source_image_ids,
+            "quality_flags": quality_flags,
+        },
+    )
+
+
+def _is_heading_only(text: str) -> bool:
+    normalized = str(text or "").strip()
+    if not normalized:
+        return True
+    if len(normalized) <= 120 and HEADING_ONLY_RE.match(normalized):
+        return not bool(re.search(r"[.!?]", normalized))
+    return False
+
+
+def _compact_support_note(text: str | None) -> str:
+    normalized = normalize_text_surface(text)
+    if not normalized:
+        return ""
+    sentence = SENTENCE_SPLIT_RE.split(normalized, maxsplit=1)[0].strip()
+    if sentence and len(sentence) <= 180:
+        return sentence
+    return normalized[:177].rstrip() + "..."

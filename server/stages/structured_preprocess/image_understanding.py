@@ -8,6 +8,9 @@ from server.domain.models.structured_preprocess import (
     RawImagesPhysicalSplittingRecord,
 )
 from server.stages.structured_preprocess.numeric_utils import extract_datapoints
+from server.stages.structured_preprocess.text_normalization import (
+    normalize_text_surface,
+)
 
 
 def _stable_uuid(*parts: object) -> str:
@@ -20,17 +23,21 @@ def run_image_understanding(
     rows: list[CleanImagesImageUnderstandingRecord] = []
     for raw_image in raw_images:
         path = Path(raw_image.file_path)
-        caption = raw_image.caption or ""
-        footnote = str(raw_image.payload.get("image_footnote") or "")
+        caption = normalize_text_surface(raw_image.caption or "")
+        footnote = normalize_text_surface(
+            str(raw_image.payload.get("image_footnote") or "")
+        )
         figure_type = _infer_figure_type(caption)
         quality_flags = []
         if not path.exists():
             quality_flags.append("image_missing")
         if not caption:
             quality_flags.append("caption_missing")
-        text_rendering = "\n".join(
-            line for line in [caption, footnote, f"image_path={path.name}"] if line
-        ).strip()
+        text_rendering = normalize_text_surface(
+            "\n".join(
+                line for line in [caption, footnote, f"image_path={path.name}"] if line
+            ).strip()
+        )
         key_datapoints = extract_datapoints(text_rendering)
         has_data = bool(key_datapoints)
         description = caption or f"Image asset {path.name}"

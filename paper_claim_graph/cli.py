@@ -1715,6 +1715,10 @@ def _build_visuals_artifact(
 def _build_structured_phase0_payloads(
     *, run_id: str, paper: dict[str, Any], generated_at: str, outputs
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], str]:
+    from server.stages.structured_preprocess.text_normalization import (
+        normalize_text_surface,
+    )
+
     text_rows_by_block = {row.block_id: row for row in outputs.clean_texts}
     raw_tables_by_id = {row.raw_table_id: row for row in outputs.raw_tables}
     raw_images_by_id = {row.raw_image_id: row for row in outputs.raw_images}
@@ -1754,7 +1758,10 @@ def _build_structured_phase0_payloads(
     paragraphs = []
     sections = []
     for order, row in enumerate(outputs.clean_texts, start=1):
-        heading = str((row.payload or {}).get("raw_heading") or row.cleaned_text[:80])
+        heading = normalize_text_surface(
+            str((row.payload or {}).get("raw_heading") or row.cleaned_text[:80])
+        )
+        section_text = normalize_text_surface(row.cleaned_text)
         section_id = row.block_id
         paragraphs.append(
             {
@@ -1764,7 +1771,7 @@ def _build_structured_phase0_payloads(
                 "section_type": row.section_type,
                 "priority": row.priority,
                 "order": order,
-                "cleaned_text": row.cleaned_text,
+                "cleaned_text": section_text,
                 "char_start": (row.payload or {}).get("char_start"),
                 "char_end": (row.payload or {}).get("char_end"),
                 "source_lines": [],
@@ -1778,7 +1785,7 @@ def _build_structured_phase0_payloads(
                 "section_type": row.section_type,
                 "priority": row.priority,
                 "order": order,
-                "text": row.cleaned_text,
+                "text": section_text,
                 "paragraph_ids": [row.block_id],
                 "start_line": None,
                 "end_line": None,
@@ -1810,23 +1817,33 @@ def _build_structured_phase0_payloads(
             page_index=page_index,
             position_hint=table_position,
         )
+        headers = [
+            normalize_text_surface(str(item))
+            for item in structured_data.get("headers", [])
+            if str(item).strip()
+        ]
+        rows = [
+            [normalize_text_surface(str(cell)) for cell in item if str(cell).strip()]
+            for item in structured_data.get("rows", [])
+            if isinstance(item, list)
+        ]
+        rows = [item for item in rows if item]
+        table_summary = normalize_text_surface(
+            row.text_rendering or row.summary or row.caption or "table"
+        )
         tables.append(
             {
                 "table_id": row.clean_table_id,
-                "caption": row.caption or "table",
-                "headers": [str(item) for item in structured_data.get("headers", [])],
-                "rows": [
-                    [str(cell) for cell in item]
-                    for item in structured_data.get("rows", [])
-                    if isinstance(item, list)
-                ],
+                "caption": normalize_text_surface(row.caption or "table"),
+                "headers": headers,
+                "rows": rows,
                 "section_id": section_id,
                 "section_type": (
                     text_rows_by_block.get(section_id).section_type
                     if section_id
                     else "OTHER"
                 ),
-                "text_summary": row.summary,
+                "text_summary": table_summary,
                 "source_lines": [],
             }
         )
@@ -1862,13 +1879,19 @@ def _build_structured_phase0_payloads(
             or (raw_image.file_path if raw_image else "")
             or ""
         )
+        caption = normalize_text_surface(
+            str(structured_data.get("caption") or row.description or "")
+        )
+        description = normalize_text_surface(
+            row.description or row.text_rendering or caption
+        )
         figures.append(
             {
                 "figure_id": row.clean_image_id,
                 "image_id": row.raw_image_id,
                 "file": image_path,
                 "label": row.figure_type,
-                "caption": str(structured_data.get("caption") or row.description),
+                "caption": caption,
                 "section_id": section_id,
                 "section_type": (
                     text_rows_by_block.get(section_id).section_type
@@ -1877,9 +1900,11 @@ def _build_structured_phase0_payloads(
                 ),
                 "image_paths": [image_path],
                 "figure_type": row.figure_type,
-                "description": row.description,
-                "data_points": [str(item) for item in row.key_datapoints],
-                "conclusion": row.description,
+                "description": description,
+                "data_points": [
+                    normalize_text_surface(str(item)) for item in row.key_datapoints
+                ],
+                "conclusion": description,
                 "extraction_method": "structured_preprocess_image_understanding",
                 "provider_tier": "structured_preprocess",
                 "degraded": bool(payload.get("quality_flags")),
