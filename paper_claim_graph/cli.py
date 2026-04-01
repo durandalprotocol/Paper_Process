@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from threading import Lock
@@ -53,7 +54,13 @@ from paper_claim_graph.phase1.extract_entities import extract_entities
 from paper_claim_graph.phase1.extract_evidence import extract_evidences
 from paper_claim_graph.phase2.build_graph import build_graph
 from paper_claim_graph.phase2.confidence import build_confidence
-from paper_claim_graph.phase2.relation_resolution import resolve_cross_paper_relations
+from paper_claim_graph.phase2.relation_resolution import (
+    build_claim_record,
+    explain_candidate_seed,
+    explain_relation_viability,
+    resolve_cross_paper_relations,
+    score_claim_pair,
+)
 from paper_claim_graph.phase3.cluster import build_clusters
 from paper_claim_graph.phase3.final_report import (
     _render_matrix,
@@ -107,6 +114,16 @@ def _log_artifact_writes(
 
 def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _safe_print(text: str) -> None:
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        if getattr(sys.stdout, "buffer", None) is not None:
+            sys.stdout.buffer.write((text + "\n").encode("utf-8", errors="replace"))
+        else:
+            print(text.encode("ascii", errors="replace").decode("ascii"))
 
 
 def _artifact_path_exists(path_str: str) -> bool:
@@ -219,10 +236,120 @@ def _summarize_claim_mappings(
     return mappings
 
 
+def _paper_pair_key(left_paper_id: str, right_paper_id: str) -> str:
+    return " <-> ".join(sorted((left_paper_id, right_paper_id)))
+
+
+def _is_nearest_pair_reviewable(claim: dict[str, Any]) -> bool:
+    lane = str(claim.get("relation_authority_lane") or "")
+    category = str(claim.get("relation_authority_category") or "")
+    return lane in {"authoritative_included", "triage_reviewable"} or category in {
+        "authoritative_included",
+        "needs_authoritative_triage",
+    }
+
+
+def _build_nearest_pair_audit(
+    claims: list[dict[str, Any]],
+    *,
+    limit_per_paper_pair: int = 5,
+) -> dict[str, Any]:
+    records = [
+        build_claim_record(str(claim.get("paper_id") or ""), claim)
+        for claim in claims
+        if _is_nearest_pair_reviewable(claim)
+    ]
+    by_paper_pair: dict[str, list[dict[str, Any]]] = {}
+    for index, left in enumerate(records):
+        for right in records[index + 1 :]:
+            if left["paper_id"] == right["paper_id"]:
+                continue
+            paper_pair = _paper_pair_key(left["paper_id"], right["paper_id"])
+            seed_ok, seed_detail = explain_candidate_seed(left, right)
+            viable, viability_detail = explain_relation_viability(left, right)
+            similarity = score_claim_pair(left, right)
+            by_paper_pair.setdefault(paper_pair, []).append(
+                {
+                    "pair_id": " <-> ".join(
+                        sorted((left["claim_id"], right["claim_id"]))
+                    ),
+                    "source": {
+                        "claim_id": left["claim_id"],
+                        "paper_id": left["paper_id"],
+                        "claim_type": left["claim"].get("claim_type"),
+                        "direction": left["claim"].get("direction"),
+                        "authority_lane": left.get("relation_authority_lane", ""),
+                        "authority_category": left.get(
+                            "relation_authority_category", ""
+                        ),
+                        "theme_bucket": left["theme_bucket"],
+                        "claim_text": left["claim"].get("claim_text"),
+                    },
+                    "target": {
+                        "claim_id": right["claim_id"],
+                        "paper_id": right["paper_id"],
+                        "claim_type": right["claim"].get("claim_type"),
+                        "direction": right["claim"].get("direction"),
+                        "authority_lane": right.get("relation_authority_lane", ""),
+                        "authority_category": right.get(
+                            "relation_authority_category", ""
+                        ),
+                        "theme_bucket": right["theme_bucket"],
+                        "claim_text": right["claim"].get("claim_text"),
+                    },
+                    "shared_surface": {
+                        "shared_drugs": seed_detail.get("shared_drugs", []),
+                        "shared_anchors": seed_detail.get("shared_anchors", []),
+                        "shared_topics": seed_detail.get("shared_topics", []),
+                        "same_theme": bool(seed_detail.get("same_theme")),
+                        "token_overlap": float(seed_detail.get("token_overlap") or 0.0),
+                        "sequence_score": float(
+                            seed_detail.get("sequence_score") or 0.0
+                        ),
+                        "similarity": round(similarity, 3),
+                    },
+                    "candidate_seed": {
+                        "reviewable": seed_ok,
+                        "blocked_reason": str(
+                            seed_detail.get("blocked_reason")
+                            or ("" if seed_ok else "candidate_seed_failed")
+                        ),
+                    },
+                    "relation_viability": {
+                        "viable": viable,
+                        "blocked_reason": str(
+                            viability_detail.get("blocked_reason")
+                            or ("" if viable else "relation_viability_failed")
+                        ),
+                    },
+                }
+            )
+    ordered_pairs = {}
+    for paper_pair, items in sorted(by_paper_pair.items()):
+        ordered = sorted(
+            items,
+            key=lambda item: (
+                -float(item["shared_surface"]["similarity"]),
+                -float(item["shared_surface"]["token_overlap"]),
+                -float(item["shared_surface"]["sequence_score"]),
+                item["pair_id"],
+            ),
+        )
+        ordered_pairs[paper_pair] = {
+            "reviewable_claim_pair_count": len(items),
+            "nearest_pairs": ordered[:limit_per_paper_pair],
+        }
+    return {
+        "reviewable_claim_count": len(records),
+        "paper_pairs": ordered_pairs,
+    }
+
+
 def run_authoritative_snapshot(
     run_id: str,
     claim_ids: list[str] | None = None,
     output_path: str | None = None,
+    nearest_pair_limit: int = 5,
 ) -> dict[str, Any]:
     run_dir = Path("runs") / run_id
     manifest_path = run_dir / "run_manifest.json"
@@ -287,6 +414,10 @@ def run_authoritative_snapshot(
             or []
         },
         "cross_paper_contract": final_output.get("cross_paper_contract", {}),
+        "nearest_pair_audit": _build_nearest_pair_audit(
+            claims,
+            limit_per_paper_pair=nearest_pair_limit,
+        ),
         "claim_mappings": _summarize_claim_mappings(
             claims=claims,
             relations=relations,
@@ -298,13 +429,13 @@ def run_authoritative_snapshot(
         output = Path(output_path)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(rendered + "\n", encoding="utf-8")
-    print(rendered)
+    _safe_print(rendered)
     return payload
 
 
 def run_provider_summary() -> dict[str, Any]:
     payload = manifest_provider_summary(load_config())
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    _safe_print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
 
@@ -342,14 +473,14 @@ def run_embedding_live_probe(
                 "stats": exc.stats,
             }
         )
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    _safe_print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
 
 def run_db_check_config() -> dict[str, Any]:
     payload = summarize_database_runtime_config()
     validate_input(payload, "db-runtime-config", strict=True)
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    _safe_print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
 
@@ -363,7 +494,7 @@ def run_db_migrations(*, apply: bool = False) -> dict[str, Any]:
         "db-migration-plan",
         strict=True,
     )
-    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    _safe_print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
 
 
@@ -3945,6 +4076,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser_authoritative_snapshot.add_argument(
         "--claim-id", dest="claim_ids", action="append", default=[]
     )
+    parser_authoritative_snapshot.add_argument(
+        "--nearest-pair-limit", type=int, default=5
+    )
     parser_authoritative_snapshot.add_argument("--output", default=None)
 
     parser_run_all = subparsers.add_parser("run-all")
@@ -4042,6 +4176,7 @@ def main() -> int:
             args.run_id,
             claim_ids=args.claim_ids,
             output_path=args.output,
+            nearest_pair_limit=args.nearest_pair_limit,
         )
     elif args.command == "run-all":
         run_all(
