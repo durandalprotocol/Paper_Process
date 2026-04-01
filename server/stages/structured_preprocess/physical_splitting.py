@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import re
-from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
@@ -10,10 +8,18 @@ from server.domain.models.structured_preprocess import (
     RawTablesPhysicalSplittingRecord,
     TextBlocksPhysicalSplittingRecord,
 )
+from server.stages.structured_preprocess.parse_authority import (
+    ParseAuthorityBundle,
+    ParseAuthorityItem,
+    extract_caption,
+    extract_text,
+)
 
 
-IMAGE_RE = re.compile(r"!\[]\((images/[^)]+)\)")
-TABLE_RE = re.compile(r"<table>.*?</table>", re.DOTALL | re.IGNORECASE)
+TEXT_TYPES = {"title", "paragraph", "list"}
+TABLE_TYPES = {"table"}
+IMAGE_TYPES = {"image"}
+SKIP_TYPES = {"page_header", "page_footer", "page_number"}
 
 
 def _stable_uuid(*parts: object) -> str:
@@ -21,139 +27,190 @@ def _stable_uuid(*parts: object) -> str:
 
 
 def run_physical_splitting(
-    *, run_id: str, paper_id: str, parse_root: Path, markdown_text: str
+    *, run_id: str, paper_id: str, authority: ParseAuthorityBundle
 ) -> tuple[
     list[TextBlocksPhysicalSplittingRecord],
     list[RawTablesPhysicalSplittingRecord],
     list[RawImagesPhysicalSplittingRecord],
     list[BlockIndexPhysicalSplittingRecord],
 ]:
-    normalized = markdown_text.replace("\r\n", "\n")
-    pieces = [item.strip() for item in re.split(r"\n\s*\n", normalized) if item.strip()]
     text_blocks: list[TextBlocksPhysicalSplittingRecord] = []
     raw_tables: list[RawTablesPhysicalSplittingRecord] = []
     raw_images: list[RawImagesPhysicalSplittingRecord] = []
     block_index: list[BlockIndexPhysicalSplittingRecord] = []
-    cursor = 0
-    table_index = 0
-    image_index = 0
-    for position, piece in enumerate(pieces, start=1):
-        start = normalized.find(piece, cursor)
-        if start < 0:
-            start = cursor
-        end = start + len(piece)
-        cursor = end
-        block_id = _stable_uuid(run_id, paper_id, "block", position)
-        text_blocks.append(
-            TextBlocksPhysicalSplittingRecord(
-                block_id=block_id,
-                run_id=run_id,
-                paper_id=paper_id,
-                block_index=position,
-                raw_text=piece,
-                char_start=start,
-                char_end=end,
-                payload={
-                    "raw_heading": piece.splitlines()[0].lstrip("# ")
-                    if piece.startswith("#")
-                    else "",
-                    "raw_section_hint": piece.splitlines()[0].lstrip("# ")
-                    if piece.startswith("#")
-                    else "",
-                    "parse_root": parse_root.as_posix(),
-                },
+    last_text_block_by_page: dict[int, str] = {}
+    markdown_cursor = 0
+    text_block_counter = 0
+    table_counter = 0
+    image_counter = 0
+
+    for item in authority.items:
+        item_type = item.item_type.lower()
+        if item_type in SKIP_TYPES:
+            continue
+        if item_type in TEXT_TYPES:
+            raw_text = extract_text(item)
+            if not raw_text.strip():
+                continue
+            text_block_counter += 1
+            block_id = _stable_uuid(run_id, paper_id, "block", text_block_counter)
+            char_start, char_end, markdown_cursor = _locate_offsets(
+                authority.full_markdown, raw_text, markdown_cursor
             )
-        )
-        block_index.append(
-            BlockIndexPhysicalSplittingRecord(
-                id=_stable_uuid(run_id, paper_id, "block-index", "text", position),
-                run_id=run_id,
-                paper_id=paper_id,
-                block_id=block_id,
-                ref_type="text_block",
-                ref_id=block_id,
-                position=position,
-                payload={"source_offset_start": start, "source_offset_end": end},
+            text_blocks.append(
+                TextBlocksPhysicalSplittingRecord(
+                    block_id=block_id,
+                    run_id=run_id,
+                    paper_id=paper_id,
+                    block_index=text_block_counter,
+                    raw_text=raw_text,
+                    char_start=char_start,
+                    char_end=char_end,
+                    payload={
+                        "raw_heading": raw_text if item_type == "title" else "",
+                        "raw_section_hint": raw_text if item_type == "title" else "",
+                        "parse_root": authority.parse_root.as_posix(),
+                        "page_index": item.page_index,
+                        "item_index": item.item_index,
+                        "authority_type": item.item_type,
+                        "bbox": item.bbox,
+                        "layout_hint": item.layout_hint or {},
+                        "model_hint_count": len(item.model_hints),
+                    },
+                )
             )
-        )
-        for table_match in TABLE_RE.finditer(piece):
-            table_index += 1
-            raw_table_id = _stable_uuid(run_id, paper_id, "table", table_index)
+            last_text_block_by_page[item.page_index] = block_id
+            block_index.append(
+                BlockIndexPhysicalSplittingRecord(
+                    id=_stable_uuid(run_id, paper_id, "block-index", "text", block_id),
+                    run_id=run_id,
+                    paper_id=paper_id,
+                    block_id=block_id,
+                    ref_type="text_block",
+                    ref_id=block_id,
+                    position=item.global_index,
+                    payload={
+                        "page_index": item.page_index,
+                        "item_index": item.item_index,
+                        "bbox": item.bbox,
+                        "source_offset_start": char_start,
+                        "source_offset_end": char_end,
+                    },
+                )
+            )
+            continue
+
+        if item_type in TABLE_TYPES:
+            table_counter += 1
+            raw_table_id = _stable_uuid(run_id, paper_id, "table", table_counter)
+            source_block_id = last_text_block_by_page.get(item.page_index)
+            content = item.content
             raw_tables.append(
                 RawTablesPhysicalSplittingRecord(
                     raw_table_id=raw_table_id,
                     run_id=run_id,
                     paper_id=paper_id,
-                    block_id=block_id,
-                    table_index=table_index,
-                    raw_html=table_match.group(0),
-                    caption=_extract_caption(piece),
-                    payload={"source_block_id": block_id, "block_index": position},
-                )
-            )
-            block_index.append(
-                BlockIndexPhysicalSplittingRecord(
-                    id=_stable_uuid(
-                        run_id, paper_id, "block-index", "table", table_index
-                    ),
-                    run_id=run_id,
-                    paper_id=paper_id,
-                    block_id=block_id,
-                    ref_type="table",
-                    ref_id=raw_table_id,
-                    position=position,
-                    payload={"source_offset_start": start, "source_offset_end": end},
-                )
-            )
-        for image_match in IMAGE_RE.finditer(piece):
-            image_index += 1
-            rel_path = image_match.group(1)
-            raw_image_id = _stable_uuid(run_id, paper_id, "image", image_index)
-            raw_images.append(
-                RawImagesPhysicalSplittingRecord(
-                    raw_image_id=raw_image_id,
-                    run_id=run_id,
-                    paper_id=paper_id,
-                    block_id=block_id,
-                    image_index=image_index,
-                    file_path=(parse_root / rel_path).as_posix(),
-                    caption=_extract_caption(piece),
+                    block_id=source_block_id,
+                    table_index=table_counter,
+                    raw_html=str(content.get("html") or ""),
+                    caption=extract_caption(content.get("table_caption")),
                     payload={
-                        "source_block_id": block_id,
-                        "relative_path": rel_path,
-                        "exists": (parse_root / rel_path).exists(),
+                        "page_index": item.page_index,
+                        "item_index": item.item_index,
+                        "bbox": item.bbox,
+                        "table_footnote": extract_caption(
+                            content.get("table_footnote")
+                        ),
+                        "image_source_path": str(
+                            ((content.get("image_source") or {}).get("path") or "")
+                        ),
+                        "table_type": str(content.get("table_type") or "unknown"),
+                        "table_nest_level": content.get("table_nest_level"),
                     },
                 )
             )
             block_index.append(
                 BlockIndexPhysicalSplittingRecord(
                     id=_stable_uuid(
-                        run_id, paper_id, "block-index", "image", image_index
+                        run_id, paper_id, "block-index", "table", raw_table_id
                     ),
                     run_id=run_id,
                     paper_id=paper_id,
-                    block_id=block_id,
+                    block_id=source_block_id,
+                    ref_type="table",
+                    ref_id=raw_table_id,
+                    position=item.global_index,
+                    payload={
+                        "page_index": item.page_index,
+                        "item_index": item.item_index,
+                        "bbox": item.bbox,
+                    },
+                )
+            )
+            continue
+
+        if item_type in IMAGE_TYPES:
+            image_counter += 1
+            raw_image_id = _stable_uuid(run_id, paper_id, "image", image_counter)
+            source_block_id = last_text_block_by_page.get(item.page_index)
+            rel_path = str(((item.content.get("image_source") or {}).get("path") or ""))
+            file_path = (
+                (authority.parse_root / rel_path).as_posix()
+                if rel_path
+                else authority.parse_root.as_posix()
+            )
+            raw_images.append(
+                RawImagesPhysicalSplittingRecord(
+                    raw_image_id=raw_image_id,
+                    run_id=run_id,
+                    paper_id=paper_id,
+                    block_id=source_block_id,
+                    image_index=image_counter,
+                    file_path=file_path,
+                    caption=extract_caption(item.content.get("image_caption")),
+                    payload={
+                        "page_index": item.page_index,
+                        "item_index": item.item_index,
+                        "bbox": item.bbox,
+                        "image_footnote": extract_caption(
+                            item.content.get("image_footnote")
+                        ),
+                        "relative_path": rel_path,
+                        "exists": rel_path in authority.image_inventory,
+                    },
+                )
+            )
+            block_index.append(
+                BlockIndexPhysicalSplittingRecord(
+                    id=_stable_uuid(
+                        run_id, paper_id, "block-index", "image", raw_image_id
+                    ),
+                    run_id=run_id,
+                    paper_id=paper_id,
+                    block_id=source_block_id,
                     ref_type="image",
                     ref_id=raw_image_id,
-                    position=position,
-                    payload={"source_offset_start": start, "source_offset_end": end},
+                    position=item.global_index,
+                    payload={
+                        "page_index": item.page_index,
+                        "item_index": item.item_index,
+                        "bbox": item.bbox,
+                    },
                 )
             )
     return text_blocks, raw_tables, raw_images, block_index
 
 
-def _extract_caption(block_text: str) -> str | None:
-    lines = [line.strip() for line in block_text.splitlines() if line.strip()]
-    if not lines:
-        return None
-    for line in lines:
-        upper = line.upper().replace(" ", "")
-        if (
-            upper.startswith("FIGURE")
-            or upper.startswith("TABLE")
-            or upper.startswith("FIG")
-        ):
-            return line
-    if len(lines) > 1:
-        return lines[-1][:500]
-    return None
+def _locate_offsets(
+    markdown_text: str, snippet: str, cursor: int
+) -> tuple[int | None, int | None, int]:
+    normalized = " ".join(str(snippet).split())
+    if not normalized:
+        return None, None, cursor
+    search_space = markdown_text[cursor:]
+    index = search_space.find(normalized)
+    if index < 0:
+        return None, None, cursor
+    start = cursor + index
+    end = start + len(normalized)
+    return start, end, end

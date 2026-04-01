@@ -11,10 +11,20 @@ from server.infrastructure.db.models.structured_preprocess import (
 )
 
 
-def _row_to_payload(row: dict[str, Any]) -> dict[str, Any]:
-    payload = dict(row)
-    payload["payload"] = json.dumps(payload.get("payload") or {}, ensure_ascii=False)
-    return payload
+def _serialize_value(spec: StructuredTableSpec, column: str, value: Any) -> Any:
+    if column in spec.jsonb_columns:
+        return json.dumps(value if value is not None else {}, ensure_ascii=False)
+    return value
+
+
+def _sql_placeholder(spec: StructuredTableSpec, column: str) -> str:
+    if column in spec.uuid_columns:
+        return "%s::uuid"
+    if column in spec.jsonb_columns:
+        return "%s::jsonb"
+    if column in spec.timestamptz_columns:
+        return "%s::timestamptz"
+    return "%s"
 
 
 class InMemoryStructuredPreprocessRepository:
@@ -116,56 +126,69 @@ class InMemoryStructuredPreprocessRepository:
 
 
 class PostgresStructuredPreprocessRepository:
-    def _replace(
-        self, spec: StructuredTableSpec, run_id: str, paper_id: str, rows: list[Any]
+    def replace_paper_outputs(
+        self, run_id: str, paper_id: str, outputs: StructuredPreprocessOutputSet
     ) -> None:
-        delete_sql = (
-            f"DELETE FROM {spec.name} WHERE run_id = %s::uuid AND paper_id = %s::uuid"
-        )
-        columns = ", ".join(spec.columns)
-        value_placeholders = []
-        for column in spec.columns:
-            if column in {
-                "run_id",
-                "paper_id",
-                spec.primary_key,
-                "block_id",
-                "raw_table_id",
-                "raw_image_id",
-                "chunk_id",
-                "ref_id",
-            }:
-                value_placeholders.append(
-                    "%s::uuid"
-                    if column.endswith("_id")
-                    or column
-                    in {
-                        spec.primary_key,
-                        "run_id",
-                        "paper_id",
-                        "block_id",
-                        "raw_table_id",
-                        "raw_image_id",
-                        "chunk_id",
-                        "ref_id",
-                    }
-                    else "%s"
-                )
-            elif column == "payload":
-                value_placeholders.append("%s::jsonb")
-            elif column in {"created_at", "updated_at"}:
-                value_placeholders.append("%s::timestamptz")
-            else:
-                value_placeholders.append("%s")
-        insert_sql = f"INSERT INTO {spec.name} ({columns}) VALUES ({', '.join(value_placeholders)})"
+        specs = structured_preprocess_table_specs()
+        table_rows = {
+            specs[0]: outputs.text_blocks,
+            specs[1]: outputs.raw_tables,
+            specs[2]: outputs.raw_images,
+            specs[3]: outputs.block_index,
+            specs[4]: outputs.clean_texts,
+            specs[5]: outputs.clean_tables,
+            specs[6]: outputs.clean_images,
+            specs[7]: outputs.fused_chunks,
+            specs[8]: outputs.cross_source_flags,
+        }
         with connect_database() as connection, connection.cursor() as cursor:
-            cursor.execute(delete_sql, (run_id, paper_id))
-            if rows:
+            for spec, rows in table_rows.items():
+                cursor.execute(
+                    f"DELETE FROM {spec.name} WHERE run_id = %s::uuid AND paper_id = %s::uuid",
+                    (run_id, paper_id),
+                )
+                if not rows:
+                    continue
+                columns = ", ".join(spec.columns)
+                placeholders = ", ".join(
+                    _sql_placeholder(spec, column) for column in spec.columns
+                )
+                insert_sql = (
+                    f"INSERT INTO {spec.name} ({columns}) VALUES ({placeholders})"
+                )
                 cursor.executemany(
                     insert_sql,
                     [
                         tuple(
-                            _row_to_payload(row.to_dict())[column]
+                            _serialize_value(spec, column, row.to_dict()[column])
+                            for column in spec.columns
+                        )
+                        for row in rows
+                    ],
+                )
+            connection.commit()
+
+    def _replace(
+        self, spec: StructuredTableSpec, run_id: str, paper_id: str, rows: list[Any]
+    ) -> None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                f"DELETE FROM {spec.name} WHERE run_id = %s::uuid AND paper_id = %s::uuid",
+                (run_id, paper_id),
+            )
+            if rows:
+                columns = ", ".join(spec.columns)
+                placeholders = ", ".join(
+                    _sql_placeholder(spec, column) for column in spec.columns
+                )
+                insert_sql = (
+                    f"INSERT INTO {spec.name} ({columns}) VALUES ({placeholders})"
+                )
+                cursor.executemany(
+                    insert_sql,
+                    [
+                        tuple(
+                            _serialize_value(spec, column, row.to_dict()[column])
                             for column in spec.columns
                         )
                         for row in rows
@@ -217,62 +240,6 @@ class PostgresStructuredPreprocessRepository:
         self, run_id: str, paper_id: str, rows: list[Any]
     ) -> None:
         self._replace(structured_preprocess_table_specs()[8], run_id, paper_id, rows)
-
-    def replace_paper_outputs(
-        self, run_id: str, paper_id: str, outputs: StructuredPreprocessOutputSet
-    ) -> None:
-        specs = structured_preprocess_table_specs()
-        table_rows = {
-            specs[0]: outputs.text_blocks,
-            specs[1]: outputs.raw_tables,
-            specs[2]: outputs.raw_images,
-            specs[3]: outputs.block_index,
-            specs[4]: outputs.clean_texts,
-            specs[5]: outputs.clean_tables,
-            specs[6]: outputs.clean_images,
-            specs[7]: outputs.fused_chunks,
-            specs[8]: outputs.cross_source_flags,
-        }
-        with connect_database() as connection, connection.cursor() as cursor:
-            for spec, rows in table_rows.items():
-                cursor.execute(
-                    f"DELETE FROM {spec.name} WHERE run_id = %s::uuid AND paper_id = %s::uuid",
-                    (run_id, paper_id),
-                )
-                if not rows:
-                    continue
-                columns = ", ".join(spec.columns)
-                value_placeholders = []
-                for column in spec.columns:
-                    if column in {
-                        "run_id",
-                        "paper_id",
-                        spec.primary_key,
-                        "block_id",
-                        "raw_table_id",
-                        "raw_image_id",
-                        "chunk_id",
-                        "ref_id",
-                    }:
-                        value_placeholders.append("%s::uuid")
-                    elif column == "payload":
-                        value_placeholders.append("%s::jsonb")
-                    elif column in {"created_at", "updated_at"}:
-                        value_placeholders.append("%s::timestamptz")
-                    else:
-                        value_placeholders.append("%s")
-                insert_sql = f"INSERT INTO {spec.name} ({columns}) VALUES ({', '.join(value_placeholders)})"
-                cursor.executemany(
-                    insert_sql,
-                    [
-                        tuple(
-                            _row_to_payload(row.to_dict())[column]
-                            for column in spec.columns
-                        )
-                        for row in rows
-                    ],
-                )
-            connection.commit()
 
     def count_rows_by_table(self, run_id: str) -> dict[str, int]:
         counts: dict[str, int] = {}

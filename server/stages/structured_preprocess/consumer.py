@@ -11,6 +11,7 @@ from server.stages.structured_preprocess.cross_source_validation import (
 from server.stages.structured_preprocess.image_understanding import (
     run_image_understanding,
 )
+from server.stages.structured_preprocess.parse_authority import load_parse_authority
 from server.stages.structured_preprocess.physical_splitting import (
     run_physical_splitting,
 )
@@ -25,6 +26,7 @@ class StructuredPreprocessConsumer:
         required = ["full_markdown", "content_list_v2", "layout"]
         available = {key for key in bundle.structured_files}
         parse_root = Path(bundle.workspace_path)
+        model_files = sorted(parse_root.glob("*_model.json"))
         return {
             "workspace_path": bundle.workspace_path,
             "required_structured_keys": required,
@@ -33,6 +35,9 @@ class StructuredPreprocessConsumer:
                 key in available for key in required
             ),
             "full_md_exists": parse_root.joinpath("full.md").exists(),
+            "content_list_exists": parse_root.joinpath("content_list_v2.json").exists(),
+            "layout_exists": parse_root.joinpath("layout.json").exists(),
+            "model_file_count": len(model_files),
             "image_count": bundle.image_count,
             "block_object_count": bundle.block_object_count,
         }
@@ -44,19 +49,22 @@ class StructuredPreprocessConsumer:
         bundle: ParseBundlesMineruStructuredExtractionRecord,
         repository,
     ) -> StructuredPreprocessOutputSet:
-        parse_root = Path(bundle.workspace_path)
-        markdown_text = parse_root.joinpath("full.md").read_text(encoding="utf-8")
+        authority = load_parse_authority(Path(bundle.workspace_path))
         text_blocks, raw_tables, raw_images, block_index = run_physical_splitting(
             run_id=run_id,
             paper_id=bundle.paper_id,
-            parse_root=parse_root,
-            markdown_text=markdown_text,
+            authority=authority,
         )
         clean_texts = run_text_cleaning(
-            run_id=run_id, paper_id=bundle.paper_id, text_blocks=text_blocks
+            run_id=run_id,
+            paper_id=bundle.paper_id,
+            text_blocks=text_blocks,
+            block_index=block_index,
         )
         clean_tables = run_table_structuring(
-            run_id=run_id, paper_id=bundle.paper_id, raw_tables=raw_tables
+            run_id=run_id,
+            paper_id=bundle.paper_id,
+            raw_tables=raw_tables,
         )
         clean_images = run_image_understanding(
             run_id=run_id, paper_id=bundle.paper_id, raw_images=raw_images
@@ -64,6 +72,7 @@ class StructuredPreprocessConsumer:
         fused_chunks = run_chunk_fusion(
             run_id=run_id,
             paper_id=bundle.paper_id,
+            text_blocks=text_blocks,
             block_index=block_index,
             clean_texts=clean_texts,
             clean_tables=clean_tables,

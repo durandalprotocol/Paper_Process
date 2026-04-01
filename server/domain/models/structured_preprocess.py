@@ -87,6 +87,8 @@ class CleanTextsTextCleaningRecord:
     priority: int
     analytical_value: str
     content_nature: str
+    table_slots: list[dict[str, Any]]
+    figure_slots: list[dict[str, Any]]
     payload: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
@@ -104,6 +106,9 @@ class CleanTablesTableStructuringRecord:
     table_type: str
     caption: str | None
     summary: str
+    structured_data: dict[str, Any]
+    key_datapoints: list[str]
+    text_rendering: str
     payload: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
@@ -121,6 +126,8 @@ class CleanImagesImageUnderstandingRecord:
     figure_type: str
     has_data: bool
     description: str
+    structured_data: dict[str, Any]
+    key_datapoints: list[str]
     text_rendering: str
     extraction_confidence: float
     payload: dict[str, Any]
@@ -139,9 +146,16 @@ class FusedChunksChunkFusionRecord:
     block_id: str
     chunk_order: int
     chunk_type: str
+    raw_text: str
     fused_text: str
     section_type: str
     priority: int
+    analytical_value: str
+    content_nature: str
+    embedded_tables: list[str]
+    embedded_figures: list[str]
+    char_start: int | None
+    char_end: int | None
     has_stats: bool
     payload: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
@@ -158,6 +172,9 @@ class CrossSourceFlagsCrossSourceValidationRecord:
     paper_id: str
     chunk_id: str
     data_point: str
+    text_value: str | None
+    table_value: str | None
+    figure_value: str | None
     status: str
     note: str
     payload: dict[str, Any]

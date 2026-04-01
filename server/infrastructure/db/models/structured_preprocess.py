@@ -8,6 +8,9 @@ class StructuredTableSpec:
     name: str
     primary_key: str
     columns: tuple[str, ...]
+    jsonb_columns: frozenset[str] = frozenset()
+    timestamptz_columns: frozenset[str] = frozenset()
+    uuid_columns: frozenset[str] = frozenset()
 
 
 def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
@@ -27,6 +30,9 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "created_at",
                 "updated_at",
             ),
+            jsonb_columns=frozenset({"payload"}),
+            timestamptz_columns=frozenset({"created_at", "updated_at"}),
+            uuid_columns=frozenset({"block_id", "run_id", "paper_id"}),
         ),
         StructuredTableSpec(
             "raw_tables_physical_splitting",
@@ -43,6 +49,9 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "created_at",
                 "updated_at",
             ),
+            jsonb_columns=frozenset({"payload"}),
+            timestamptz_columns=frozenset({"created_at", "updated_at"}),
+            uuid_columns=frozenset({"raw_table_id", "run_id", "paper_id", "block_id"}),
         ),
         StructuredTableSpec(
             "raw_images_physical_splitting",
@@ -59,6 +68,9 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "created_at",
                 "updated_at",
             ),
+            jsonb_columns=frozenset({"payload"}),
+            timestamptz_columns=frozenset({"created_at", "updated_at"}),
+            uuid_columns=frozenset({"raw_image_id", "run_id", "paper_id", "block_id"}),
         ),
         StructuredTableSpec(
             "block_index_physical_splitting",
@@ -74,6 +86,9 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "payload",
                 "created_at",
             ),
+            jsonb_columns=frozenset({"payload"}),
+            timestamptz_columns=frozenset({"created_at"}),
+            uuid_columns=frozenset({"id", "run_id", "paper_id", "block_id", "ref_id"}),
         ),
         StructuredTableSpec(
             "clean_texts_text_cleaning",
@@ -88,10 +103,15 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "priority",
                 "analytical_value",
                 "content_nature",
+                "table_slots",
+                "figure_slots",
                 "payload",
                 "created_at",
                 "updated_at",
             ),
+            jsonb_columns=frozenset({"table_slots", "figure_slots", "payload"}),
+            timestamptz_columns=frozenset({"created_at", "updated_at"}),
+            uuid_columns=frozenset({"clean_text_id", "run_id", "paper_id", "block_id"}),
         ),
         StructuredTableSpec(
             "clean_tables_table_structuring",
@@ -104,9 +124,17 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "table_type",
                 "caption",
                 "summary",
+                "structured_data",
+                "key_datapoints",
+                "text_rendering",
                 "payload",
                 "created_at",
                 "updated_at",
+            ),
+            jsonb_columns=frozenset({"structured_data", "key_datapoints", "payload"}),
+            timestamptz_columns=frozenset({"created_at", "updated_at"}),
+            uuid_columns=frozenset(
+                {"clean_table_id", "run_id", "paper_id", "raw_table_id"}
             ),
         ),
         StructuredTableSpec(
@@ -120,11 +148,18 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "figure_type",
                 "has_data",
                 "description",
+                "structured_data",
+                "key_datapoints",
                 "text_rendering",
                 "extraction_confidence",
                 "payload",
                 "created_at",
                 "updated_at",
+            ),
+            jsonb_columns=frozenset({"structured_data", "key_datapoints", "payload"}),
+            timestamptz_columns=frozenset({"created_at", "updated_at"}),
+            uuid_columns=frozenset(
+                {"clean_image_id", "run_id", "paper_id", "raw_image_id"}
             ),
         ),
         StructuredTableSpec(
@@ -137,14 +172,24 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "block_id",
                 "chunk_order",
                 "chunk_type",
+                "raw_text",
                 "fused_text",
                 "section_type",
                 "priority",
+                "analytical_value",
+                "content_nature",
+                "embedded_tables",
+                "embedded_figures",
+                "char_start",
+                "char_end",
                 "has_stats",
                 "payload",
                 "created_at",
                 "updated_at",
             ),
+            jsonb_columns=frozenset({"embedded_tables", "embedded_figures", "payload"}),
+            timestamptz_columns=frozenset({"created_at", "updated_at"}),
+            uuid_columns=frozenset({"chunk_id", "run_id", "paper_id", "block_id"}),
         ),
         StructuredTableSpec(
             "cross_source_flags_cross_source_validation",
@@ -155,11 +200,17 @@ def structured_preprocess_table_specs() -> tuple[StructuredTableSpec, ...]:
                 "paper_id",
                 "chunk_id",
                 "data_point",
+                "text_value",
+                "table_value",
+                "figure_value",
                 "status",
                 "note",
                 "payload",
                 "created_at",
             ),
+            jsonb_columns=frozenset({"payload"}),
+            timestamptz_columns=frozenset({"created_at"}),
+            uuid_columns=frozenset({"flag_id", "run_id", "paper_id", "chunk_id"}),
         ),
     )
 

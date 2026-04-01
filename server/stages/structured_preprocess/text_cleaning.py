@@ -4,6 +4,7 @@ import re
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
+    BlockIndexPhysicalSplittingRecord,
     CleanTextsTextCleaningRecord,
     TextBlocksPhysicalSplittingRecord,
 )
@@ -14,8 +15,20 @@ def _stable_uuid(*parts: object) -> str:
 
 
 def run_text_cleaning(
-    *, run_id: str, paper_id: str, text_blocks: list[TextBlocksPhysicalSplittingRecord]
+    *,
+    run_id: str,
+    paper_id: str,
+    text_blocks: list[TextBlocksPhysicalSplittingRecord],
+    block_index: list[BlockIndexPhysicalSplittingRecord],
 ) -> list[CleanTextsTextCleaningRecord]:
+    refs_by_block: dict[str, dict[str, list[str]]] = {}
+    for index_row in block_index:
+        if not index_row.block_id or index_row.ref_type == "text_block":
+            continue
+        refs_by_block.setdefault(index_row.block_id, {"table": [], "image": []})[
+            index_row.ref_type
+        ].append(index_row.ref_id)
+
     rows: list[CleanTextsTextCleaningRecord] = []
     for block in text_blocks:
         cleaned = re.sub(r"\s+", " ", block.raw_text.replace("#", " ")).strip()
@@ -41,6 +54,9 @@ def run_text_cleaning(
             if "figure" in cleaned.lower() or "table" in cleaned.lower()
             else ("statistical" if re.search(r"\d", cleaned) else "narrative")
         )
+        linked_refs = refs_by_block.get(block.block_id, {"table": [], "image": []})
+        table_slots = _slots(cleaned, "table", linked_refs["table"])
+        figure_slots = _slots(cleaned, "figure", linked_refs["image"])
         rows.append(
             CleanTextsTextCleaningRecord(
                 clean_text_id=_stable_uuid(
@@ -54,12 +70,14 @@ def run_text_cleaning(
                 priority=priority,
                 analytical_value=analytical_value,
                 content_nature=content_nature,
+                table_slots=table_slots,
+                figure_slots=figure_slots,
                 payload={
-                    "table_slots": _slots(cleaned, "table"),
-                    "figure_slots": _slots(cleaned, "figure"),
                     "quality_flags": ["cleaning_failed"] if not cleaned else [],
                     "char_start": block.char_start,
                     "char_end": block.char_end,
+                    "page_index": block.payload.get("page_index"),
+                    "authority_type": block.payload.get("authority_type"),
                 },
             )
         )
@@ -70,6 +88,7 @@ def _section_type(upper: str) -> str:
     mapping = {
         "ABSTRACT": "ABSTRACT",
         "INTRODUCTION": "INTRO",
+        "BACKGROUND": "INTRO",
         "MATERIALS AND METHODS": "METHODS",
         "METHODS": "METHODS",
         "RESULTS": "RESULTS",
@@ -86,8 +105,22 @@ def _section_type(upper: str) -> str:
     return "OTHER"
 
 
-def _slots(text: str, token: str) -> list[dict[str, object]]:
+def _slots(text: str, token: str, linked_refs: list[str]) -> list[dict[str, object]]:
     matches = []
     for index, match in enumerate(re.finditer(token, text, re.IGNORECASE), start=1):
-        matches.append({"position": match.start(), "hint": f"{token}:{index}"})
-    return matches
+        linked_ref = (
+            linked_refs[min(index - 1, len(linked_refs) - 1)] if linked_refs else None
+        )
+        matches.append(
+            {
+                "position": match.start(),
+                "hint": f"{token}:{index}",
+                "ref_id": linked_ref,
+            }
+        )
+    if matches:
+        return matches
+    return [
+        {"position": None, "hint": f"{token}:linked:{index}", "ref_id": ref_id}
+        for index, ref_id in enumerate(linked_refs, start=1)
+    ]
