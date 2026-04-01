@@ -9,13 +9,15 @@
     "E:\\Workspace\\LLM_process\\human_input_doc\\2026-04-01-architect-addition\\object-lifecycle-table.md",
     "E:\\Workspace\\LLM_process\\human_input_doc\\2026-04-01-architect-addition\\PSQL-Schema-Registry.md"
   ],
-  "execute_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-04-01-architect-addition\\execute-report-v1.md",
-  "audit_report_path": null,
-  "diagnosis_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-04-01-architect-addition\\diagnosis-report-v1.md",
+  "execute_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-04-01-architect-addition\\execute-report-v2.md",
+  "audit_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-04-01-architect-addition\\audit-report-v1.md",
+  "diagnosis_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-04-01-architect-addition\\diagnosis-report-v2.md",
   "latest_blocking_issues": [
-    "新上游约束已切换到 human_input_doc/2026-04-01-architect-addition/；当前主断裂点是缺少 PaperIntake/PluginPreprocess/PaperParse 正式上游链路，以及 server/ 分层骨架与 DB-first 对象口径未落地。"
+    "AUDIT-001: live PostgreSQL still lacks applied 0004 migration and the 8 upstream authority tables do not exist in the real database; current authority remains file/sql/in-memory only.",
+    "AUDIT-002: StructuredPreprocess has not replaced the old discover_papers -> run_phase0 entrypoint; real runtime still starts from static asset scanning in paper_claim_graph/cli.py.",
+    "AUDIT-003: model/repository naming still uses bare names like PaperRecord and upsert_paper instead of PRD-required object_stage naming, leaving schema/object/repository semantics misaligned."
   ],
-  "last_commit_hash": "530601e03500e360f1dddcac84e3725e0fe482a5",
+  "last_commit_hash": "12ec1619a8ded3cbcd509774affe78529306a9d4",
   "allowed_next_agents": [
     "python",
     "python-audit"
