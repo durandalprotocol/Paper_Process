@@ -109,6 +109,199 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _artifact_path_exists(path_str: str) -> bool:
+    path = Path(path_str)
+    return path.exists()
+
+
+def _phase_is_reusable(manifest: dict[str, Any], phase: str) -> bool:
+    phase_entry = manifest.get("run_phases", {}).get(phase, {})
+    artifact_paths = phase_entry.get("artifact_paths") or []
+    return (
+        phase_entry.get("status") == "completed"
+        and bool(artifact_paths)
+        and all(_artifact_path_exists(path_str) for path_str in artifact_paths)
+    )
+
+
+def _emit_phase_resume_skip(run_id: str, phase: str, artifact_paths: list[str]) -> None:
+    run_dir = Path("runs") / run_id
+    setup_loggers(
+        run_dir=str(run_dir),
+        log_id=run_id,
+        context={"phase": phase, "run_id": run_id},
+    )
+    log_step(f"{phase}:resume_skip", run_id=run_id, artifact_count=len(artifact_paths))
+    log_data(
+        f"{phase}:resume_skip",
+        {
+            "reason": "phase already completed; reusing authoritative snapshot",
+            "artifact_paths": artifact_paths,
+        },
+        provider_tier="resume",
+        degraded=False,
+    )
+    finalize_logs()
+
+
+def _summarize_claim_mappings(
+    *,
+    claims: list[dict[str, Any]],
+    relations: dict[str, Any],
+    claim_ids: list[str],
+) -> dict[str, Any]:
+    claims_by_id = {claim.get("claim_id"): claim for claim in claims}
+    mappings: dict[str, Any] = {}
+    relation_items = relations.get("items", []) or []
+    paper_pairs = relations.get("candidate_coverage", {}).get("paper_pairs", []) or []
+    for claim_id in claim_ids:
+        claim = claims_by_id.get(claim_id)
+        mapping: dict[str, Any] = {
+            "present": claim is not None,
+            "selected_relations": [],
+            "blocked_examples": [],
+        }
+        if claim is not None:
+            mapping.update(
+                {
+                    "paper_id": claim.get("paper_id"),
+                    "claim_text": claim.get("claim_text"),
+                    "claim_type": claim.get("claim_type"),
+                    "relation_authority_lane": claim.get("relation_authority_lane"),
+                    "relation_authority_category": claim.get(
+                        "relation_authority_category"
+                    ),
+                    "relation_authority_phase2_reviewable": claim.get(
+                        "relation_authority_phase2_reviewable"
+                    ),
+                }
+            )
+        for item in relation_items:
+            if claim_id not in {
+                item.get("source_claim_id"),
+                item.get("target_claim_id"),
+            }:
+                continue
+            mapping["selected_relations"].append(
+                {
+                    "pair_id": item.get("pair_id"),
+                    "relation": item.get("relation"),
+                    "paper_pair": item.get("paper_pair"),
+                    "counterpart_claim_id": item.get("target_claim_id")
+                    if item.get("source_claim_id") == claim_id
+                    else item.get("source_claim_id"),
+                }
+            )
+        for pair in paper_pairs:
+            blocked_examples = pair.get("blocked_examples", {}) or {}
+            for blocked_reason, examples in blocked_examples.items():
+                for example in examples or []:
+                    source = example.get("source", {}) or {}
+                    target = example.get("target", {}) or {}
+                    if claim_id not in {source.get("claim_id"), target.get("claim_id")}:
+                        continue
+                    other = target if source.get("claim_id") == claim_id else source
+                    mapping["blocked_examples"].append(
+                        {
+                            "blocked_reason": blocked_reason,
+                            "paper_pair": pair.get("paper_pair"),
+                            "pair_id": example.get("pair_id"),
+                            "counterpart_claim_id": other.get("claim_id"),
+                            "counterpart_authority_lane": other.get("authority_lane"),
+                            "counterpart_authority_category": other.get(
+                                "authority_category"
+                            ),
+                        }
+                    )
+        mapping["selected_relation_count"] = len(mapping["selected_relations"])
+        mapping["blocked_example_count"] = len(mapping["blocked_examples"])
+        mappings[claim_id] = mapping
+    return mappings
+
+
+def run_authoritative_snapshot(
+    run_id: str,
+    claim_ids: list[str] | None = None,
+    output_path: str | None = None,
+) -> dict[str, Any]:
+    run_dir = Path("runs") / run_id
+    manifest_path = run_dir / "run_manifest.json"
+    final_claims_path = run_dir / "phase1f" / "final_claims.json"
+    relations_path = run_dir / "phase2" / "cross_paper_relations.json"
+    clusters_path = run_dir / "phase3" / "claim_clusters.json"
+    final_output_path = run_dir / "reports" / "phase3" / "final-output.json"
+    manifest = _load_json(manifest_path)
+    final_claims = _load_json(final_claims_path)
+    relations = _load_json(relations_path)
+    clusters = _load_json(clusters_path)
+    final_output = _load_json(final_output_path)
+    claims = final_claims.get("items", []) or []
+    category_counts: dict[str, int] = {}
+    lane_counts: dict[str, int] = {}
+    for claim in claims:
+        category = str(claim.get("relation_authority_category") or "unknown")
+        lane = str(claim.get("relation_authority_lane") or "unknown")
+        category_counts[category] = category_counts.get(category, 0) + 1
+        lane_counts[lane] = lane_counts.get(lane, 0) + 1
+    payload = {
+        "run_id": run_id,
+        "snapshot_binding": {
+            "run_manifest_updated_at": manifest.get("updated_at"),
+            "phase2_generated_at": relations.get("generated_at"),
+            "phase3_generated_at": clusters.get("generated_at"),
+            "final_output_generated_at": final_output.get("generated_at"),
+            "artifact_paths": {
+                "run_manifest": _as_posix(manifest_path),
+                "final_claims": _as_posix(final_claims_path),
+                "cross_paper_relations": _as_posix(relations_path),
+                "claim_clusters": _as_posix(clusters_path),
+                "final_output": _as_posix(final_output_path),
+            },
+        },
+        "counts": {
+            "final_claim_count": len(claims),
+            "relation_authority_category_counts": category_counts,
+            "relation_authority_lane_counts": lane_counts,
+            "candidate_pair_count": relations.get("summary", {}).get(
+                "candidate_pair_count", 0
+            ),
+            "relation_count": relations.get("summary", {}).get("relation_count", 0),
+            "cluster_count": clusters.get("summary", {}).get("cluster_count", 0),
+            "linked_relation_count": clusters.get("summary", {}).get(
+                "linked_relation_count", 0
+            ),
+            "independent_relation_count": clusters.get("summary", {}).get(
+                "independent_relation_count", 0
+            ),
+            "multi_paper_cluster_ratio": clusters.get("summary", {}).get(
+                "multi_paper_cluster_ratio", 0.0
+            ),
+        },
+        "paper_pair_blocked_reasons": {
+            pair.get("paper_pair"): {
+                "selected_candidate_count": pair.get("selected_candidate_count", 0),
+                "reviewable_candidate_count": pair.get("reviewable_candidate_count", 0),
+                "blocked_reasons": pair.get("blocked_reasons", {}),
+            }
+            for pair in relations.get("candidate_coverage", {}).get("paper_pairs", [])
+            or []
+        },
+        "cross_paper_contract": final_output.get("cross_paper_contract", {}),
+        "claim_mappings": _summarize_claim_mappings(
+            claims=claims,
+            relations=relations,
+            claim_ids=claim_ids or [],
+        ),
+    }
+    rendered = json.dumps(payload, ensure_ascii=False, indent=2)
+    if output_path:
+        output = Path(output_path)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered + "\n", encoding="utf-8")
+    print(rendered)
+    return payload
+
+
 def run_provider_summary() -> dict[str, Any]:
     payload = manifest_provider_summary(load_config())
     print(json.dumps(payload, ensure_ascii=False, indent=2))
@@ -703,6 +896,9 @@ def _export_phase1_prd_tree(
         run_dir / "phase1n" / "normalized_claims.json",
         {
             "items": normalized_claims,
+            "generated_at": dumped_phase1_artifacts["phase1d"]
+            .get("authority", {})
+            .get("generated_at"),
             "summary": {"claim_count": len(normalized_claims)},
         },
     )
@@ -723,6 +919,7 @@ def _export_phase1_prd_tree(
         run_dir / "phase1d" / "reviewed_claims.json",
         {
             "items": normalized_claims,
+            "generated_at": phase1d.get("authority", {}).get("generated_at"),
             "summary": {"claim_count": len(normalized_claims)},
         },
     )
@@ -746,6 +943,8 @@ def _export_phase1_prd_tree(
         run_dir / "phase1f" / "final_claims.json",
         {
             "items": normalized_claims,
+            "generated_at": phase1d.get("authority", {}).get("generated_at"),
+            "authority": phase1d.get("authority", {}),
             "summary": {"claim_count": len(normalized_claims)},
         },
     )
@@ -2664,6 +2863,7 @@ def run_phase1(
     retry_budget_per_call: int | None = None,
     timeout_per_call_sec: int | None = None,
     phase1_timeout_sec: int | None = None,
+    force: bool = False,
 ) -> str:
     config = load_config()
     l1_group = config["groups"].get("L1", {})
@@ -2686,6 +2886,15 @@ def run_phase1(
         }
     )
     manifest = load_manifest(run_id)
+    if not force and _phase_is_reusable(manifest, "phase1"):
+        _emit_phase_resume_skip(
+            run_id,
+            "phase1",
+            manifest.get("run_phases", {}).get("phase1", {}).get("artifact_paths")
+            or [],
+        )
+        print(run_id)
+        return run_id
     manifest["provider_summary"] = manifest_provider_summary(config)
     update_execution_controls(
         manifest,
@@ -3202,9 +3411,19 @@ def run_phase2(
     run_id: str,
     relation_timeout_sec: int | None = None,
     feedback_timeout_sec: int | None = None,
+    force: bool = False,
 ) -> str:
     config = load_config()
     manifest = load_manifest(run_id)
+    if not force and _phase_is_reusable(manifest, "phase2"):
+        _emit_phase_resume_skip(
+            run_id,
+            "phase2",
+            manifest.get("run_phases", {}).get("phase2", {}).get("artifact_paths")
+            or [],
+        )
+        print(run_id)
+        return run_id
     update_execution_controls(
         manifest,
         "phase2",
@@ -3405,9 +3624,22 @@ def run_phase2(
     return run_id
 
 
-def run_phase3(run_id: str, report_timeout_sec: int | None = None) -> str:
+def run_phase3(
+    run_id: str,
+    report_timeout_sec: int | None = None,
+    force: bool = False,
+) -> str:
     config = load_config()
     manifest = load_manifest(run_id)
+    if not force and _phase_is_reusable(manifest, "phase3"):
+        _emit_phase_resume_skip(
+            run_id,
+            "phase3",
+            manifest.get("run_phases", {}).get("phase3", {}).get("artifact_paths")
+            or [],
+        )
+        print(run_id)
+        return run_id
     update_execution_controls(
         manifest,
         "phase3",
@@ -3695,15 +3927,25 @@ def build_parser() -> argparse.ArgumentParser:
     parser_phase1.add_argument("--retry-budget-per-call", type=int, default=None)
     parser_phase1.add_argument("--timeout-per-call-sec", type=int, default=None)
     parser_phase1.add_argument("--phase1-timeout-sec", type=int, default=None)
+    parser_phase1.add_argument("--force", action="store_true")
 
     parser_phase2 = subparsers.add_parser("phase2")
     parser_phase2.add_argument("--run-id", required=True)
     parser_phase2.add_argument("--relation-timeout-sec", type=int, default=None)
     parser_phase2.add_argument("--feedback-timeout-sec", type=int, default=None)
+    parser_phase2.add_argument("--force", action="store_true")
 
     parser_phase3 = subparsers.add_parser("phase3")
     parser_phase3.add_argument("--run-id", required=True)
     parser_phase3.add_argument("--report-timeout-sec", type=int, default=None)
+    parser_phase3.add_argument("--force", action="store_true")
+
+    parser_authoritative_snapshot = subparsers.add_parser("authoritative-snapshot")
+    parser_authoritative_snapshot.add_argument("--run-id", required=True)
+    parser_authoritative_snapshot.add_argument(
+        "--claim-id", dest="claim_ids", action="append", default=[]
+    )
+    parser_authoritative_snapshot.add_argument("--output", default=None)
 
     parser_run_all = subparsers.add_parser("run-all")
     parser_run_all.add_argument("--input-root", default="paper-assets")
@@ -3780,15 +4022,27 @@ def main() -> int:
             retry_budget_per_call=args.retry_budget_per_call,
             timeout_per_call_sec=args.timeout_per_call_sec,
             phase1_timeout_sec=args.phase1_timeout_sec,
+            force=args.force,
         )
     elif args.command == "phase2":
         run_phase2(
             args.run_id,
             relation_timeout_sec=args.relation_timeout_sec,
             feedback_timeout_sec=args.feedback_timeout_sec,
+            force=args.force,
         )
     elif args.command == "phase3":
-        run_phase3(args.run_id, report_timeout_sec=args.report_timeout_sec)
+        run_phase3(
+            args.run_id,
+            report_timeout_sec=args.report_timeout_sec,
+            force=args.force,
+        )
+    elif args.command == "authoritative-snapshot":
+        run_authoritative_snapshot(
+            args.run_id,
+            claim_ids=args.claim_ids,
+            output_path=args.output,
+        )
     elif args.command == "run-all":
         run_all(
             args.run_id,

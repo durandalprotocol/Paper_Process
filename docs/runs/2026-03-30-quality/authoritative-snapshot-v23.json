@@ -1,0 +1,219 @@
+{
+  "run_id": "26aae9f0-0558-4598-920e-fcfaff352f1a",
+  "snapshot_binding": {
+    "run_manifest_updated_at": "2026-04-01T00:28:40Z",
+    "phase2_generated_at": "2026-04-01T00:28:39Z",
+    "phase3_generated_at": "2026-04-01T00:28:40Z",
+    "final_output_generated_at": "2026-04-01T00:28:40Z",
+    "artifact_paths": {
+      "run_manifest": "runs/26aae9f0-0558-4598-920e-fcfaff352f1a/run_manifest.json",
+      "final_claims": "runs/26aae9f0-0558-4598-920e-fcfaff352f1a/phase1f/final_claims.json",
+      "cross_paper_relations": "runs/26aae9f0-0558-4598-920e-fcfaff352f1a/phase2/cross_paper_relations.json",
+      "claim_clusters": "runs/26aae9f0-0558-4598-920e-fcfaff352f1a/phase3/claim_clusters.json",
+      "final_output": "runs/26aae9f0-0558-4598-920e-fcfaff352f1a/reports/phase3/final-output.json"
+    }
+  },
+  "counts": {
+    "final_claim_count": 27,
+    "relation_authority_category_counts": {
+      "authoritative_included": 17,
+      "needs_contract_change": 3,
+      "needs_authoritative_triage": 3,
+      "safe_to_exclude_from_cross_paper": 4
+    },
+    "relation_authority_lane_counts": {
+      "authoritative_included": 17,
+      "excluded": 7,
+      "triage_reviewable": 3
+    },
+    "candidate_pair_count": 0,
+    "relation_count": 0,
+    "cluster_count": 27,
+    "linked_relation_count": 0,
+    "independent_relation_count": 0,
+    "multi_paper_cluster_ratio": 0.0
+  },
+  "paper_pair_blocked_reasons": {
+    "8600173d-3f5a-454b-8a18-1616e2f83a74 <-> 9e4e43f4-9eb4-4a00-b531-bce32dac7826": {
+      "selected_candidate_count": 0,
+      "reviewable_candidate_count": 0,
+      "blocked_reasons": {
+        "relation_authority_excluded": 50,
+        "no_reviewable_domain_overlap": 10
+      }
+    },
+    "8600173d-3f5a-454b-8a18-1616e2f83a74 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c": {
+      "selected_candidate_count": 0,
+      "reviewable_candidate_count": 0,
+      "blocked_reasons": {
+        "relation_authority_excluded": 40,
+        "no_reviewable_domain_overlap": 80
+      }
+    },
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c": {
+      "selected_candidate_count": 0,
+      "reviewable_candidate_count": 0,
+      "blocked_reasons": {
+        "relation_authority_excluded": 42,
+        "no_reviewable_domain_overlap": 8
+      }
+    }
+  },
+  "cross_paper_contract": {
+    "status": "no_comparable_cross_paper_synthesis_in_authoritative_corpus",
+    "rationale": "The authoritative relation payload contains no reviewable cross-paper pairs after authoritative inclusion and candidate seeding, so Phase3 must surface this as source-level no-comparable truth rather than imply a missing synthesis.",
+    "candidate_pair_count": 0,
+    "linked_relation_count": 0,
+    "independent_relation_count": 0,
+    "authoritative_excluded_count": 10,
+    "authoritative_included_count": 17
+  },
+  "claim_mappings": {
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004": {
+      "present": true,
+      "selected_relations": [],
+      "blocked_examples": [
+        {
+          "blocked_reason": "relation_authority_excluded",
+          "paper_pair": "8600173d-3f5a-454b-8a18-1616e2f83a74 <-> 9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+          "pair_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001 <-> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+          "counterpart_claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+          "counterpart_authority_lane": "authoritative_included",
+          "counterpart_authority_category": "authoritative_included"
+        }
+      ],
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_text": "A meta-analysis of 26 studies reported no significant change in LVMi after kidney transplantation; the authors suggested this may help explain persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological shortcomings in the included studies.",
+      "claim_type": "limitation",
+      "relation_authority_lane": "excluded",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_phase2_reviewable": false,
+      "selected_relation_count": 0,
+      "blocked_example_count": 1
+    },
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005": {
+      "present": true,
+      "selected_relations": [],
+      "blocked_examples": [],
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_text": "Prior randomized clinical trials of SGLT2 inhibition on MRI-measured left ventricular mass index (LVMi) in patients with type 2 diabetes mellitus, with or without heart failure, have shown mixed results: some reported improvements in LVMi, whereas others found no significant effect.",
+      "claim_type": "limitation",
+      "relation_authority_lane": "excluded",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_phase2_reviewable": false,
+      "selected_relation_count": 0,
+      "blocked_example_count": 0
+    },
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001": {
+      "present": true,
+      "selected_relations": [],
+      "blocked_examples": [
+        {
+          "blocked_reason": "no_reviewable_domain_overlap",
+          "paper_pair": "8600173d-3f5a-454b-8a18-1616e2f83a74 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "pair_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001",
+          "counterpart_claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+          "counterpart_authority_lane": "authoritative_included",
+          "counterpart_authority_category": "authoritative_included"
+        },
+        {
+          "blocked_reason": "relation_authority_excluded",
+          "paper_pair": "9e4e43f4-9eb4-4a00-b531-bce32dac7826 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "pair_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001",
+          "counterpart_claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
+          "counterpart_authority_lane": "excluded",
+          "counterpart_authority_category": "safe_to_exclude_from_cross_paper"
+        },
+        {
+          "blocked_reason": "no_reviewable_domain_overlap",
+          "paper_pair": "9e4e43f4-9eb4-4a00-b531-bce32dac7826 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "pair_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001",
+          "counterpart_claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001",
+          "counterpart_authority_lane": "triage_reviewable",
+          "counterpart_authority_category": "needs_authoritative_triage"
+        }
+      ],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "claim_text": "In CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA reduced 90-day recurrent stroke versus clopidogrel-ASA among patients with low insulin resistance, but showed no clear benefit in those with high insulin resistance.",
+      "claim_type": "efficacy",
+      "relation_authority_lane": "authoritative_included",
+      "relation_authority_category": "authoritative_included",
+      "relation_authority_phase2_reviewable": true,
+      "selected_relation_count": 0,
+      "blocked_example_count": 3
+    },
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002": {
+      "present": true,
+      "selected_relations": [],
+      "blocked_examples": [
+        {
+          "blocked_reason": "no_reviewable_domain_overlap",
+          "paper_pair": "8600173d-3f5a-454b-8a18-1616e2f83a74 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "pair_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002",
+          "counterpart_claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+          "counterpart_authority_lane": "authoritative_included",
+          "counterpart_authority_category": "authoritative_included"
+        },
+        {
+          "blocked_reason": "no_reviewable_domain_overlap",
+          "paper_pair": "9e4e43f4-9eb4-4a00-b531-bce32dac7826 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "pair_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002",
+          "counterpart_claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001",
+          "counterpart_authority_lane": "triage_reviewable",
+          "counterpart_authority_category": "needs_authoritative_triage"
+        }
+      ],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "claim_text": "In a post hoc analysis of CHANCE-2 among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA provided greater recurrent-stroke reduction than clopidogrel-ASA as insulin resistance decreased, with benefit apparent in the low-insulin-resistance group and a significant treatment-by-insulin-resistance interaction.",
+      "claim_type": "comparison",
+      "relation_authority_lane": "triage_reviewable",
+      "relation_authority_category": "needs_authoritative_triage",
+      "relation_authority_phase2_reviewable": true,
+      "selected_relation_count": 0,
+      "blocked_example_count": 2
+    },
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:009": {
+      "present": true,
+      "selected_relations": [],
+      "blocked_examples": [],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "claim_text": "In CYP2C19 loss-of-function carriers with minor stroke or TIA, severe or moderate bleeding rates were similar between ticagrelor-ASA and clopidogrel-ASA regardless of insulin resistance status.",
+      "claim_type": "safety",
+      "relation_authority_lane": "triage_reviewable",
+      "relation_authority_category": "needs_authoritative_triage",
+      "relation_authority_phase2_reviewable": true,
+      "selected_relation_count": 0,
+      "blocked_example_count": 0
+    },
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:010": {
+      "present": true,
+      "selected_relations": [],
+      "blocked_examples": [
+        {
+          "blocked_reason": "relation_authority_excluded",
+          "paper_pair": "8600173d-3f5a-454b-8a18-1616e2f83a74 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "pair_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:010",
+          "counterpart_claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+          "counterpart_authority_lane": "authoritative_included",
+          "counterpart_authority_category": "authoritative_included"
+        },
+        {
+          "blocked_reason": "relation_authority_excluded",
+          "paper_pair": "9e4e43f4-9eb4-4a00-b531-bce32dac7826 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "pair_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001 <-> d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:010",
+          "counterpart_claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001",
+          "counterpart_authority_lane": "triage_reviewable",
+          "counterpart_authority_category": "needs_authoritative_triage"
+        }
+      ],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "claim_text": "In a post hoc analysis of CHANCE-2, insulin resistance measured by surrogate clinical parameters (e.g., eGDR) may help guide individualized antiplatelet therapy among CYP2C19 loss-of-function carriers with minor stroke or TIA, because ticagrelor-ASA reduced recurrent stroke in patients with low insulin resistance and showed no benefit over clopidogrel-ASA in those with high insulin resistance.",
+      "claim_type": "epidemiological",
+      "relation_authority_lane": "excluded",
+      "relation_authority_category": "needs_contract_change",
+      "relation_authority_phase2_reviewable": false,
+      "selected_relation_count": 0,
+      "blocked_example_count": 2
+    }
+  }
+}
