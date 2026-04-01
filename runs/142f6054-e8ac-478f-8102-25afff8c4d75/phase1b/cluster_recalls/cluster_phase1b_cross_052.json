@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.649,
+      "content": "Landmark studies have demonstrated that dietary ILIs produce remission rates through weight loss, with uptake in health services. The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and T A B L E 2 Sample size. sustainable remission in the Canadian context, the intervention may be scalable within the publi",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.579,
+      "content": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways. These approaches can deliver improvements in fibre-related appetite and weight control,83-85 as well as additional metabolic benefits, including improvements in blood pressure, lipid profi",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.561,
+      "content": "Aims: As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting 15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population. Materials and Methods: The REPAIR trial is a prospective, randomised, 2-arm, openlabel, blinded-endpoint efficacy trial. Participants will include 160 adults with ",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004"
+    },
+    {
+      "type": "table",
+      "score": 0.554,
+      "content": "T A B L E 2 Sample size. Columns: Outcome, Timepoint, Alpha, Power, Absolute difference Outcome=Primary Outcome: Diabetes remission; Timepoint=28 weeks; Alpha=0.01; Power=80%; Absolute difference=28%(46% vs. 18%) Outcome=52 weeks; Timepoint=0.04; Alpha=92%; Power=28%(46% vs. 18%) Outcome=Key Secondary Outcome: Proportion achieving weight loss ≥15%; Timepoint=28 weeks; Alpha=0.01; Power=86%; Absolute difference=24%(29% vs. 5%)",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0015",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.541,
+      "content": "The primary outcome is the proportion achieving diabetes remission (defined as an HbA1c < 6.5% without glucose-lowering medication for ≥3-months) at 52 weeks.63 HbA1c will be assessed using capillary blood and the Roche Cobas b101 system. The key secondary outcome is the proportion achieving 15% weight loss from baseline at 52 weeks. Body weight will be assessed fasting and by beam scale. Safety outcomes include symptoms questionnaires and adverse events. Serious adverse events will be reported to all REBs within 7 days.",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0010",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.507,
+      "content": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patien",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.493,
+      "content": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studi",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.483,
+      "content": "An analysis to determine the efficacy of semaglutide in patients with T2DM was performed. Studies included for this analysis were mostly from the SUSTAIN trials.20-39 The dose of semaglutide standardized for this analysis was 1 mg weekly, and it was compared to the standard level of care with oral antidiabetic medications or basal insulin. Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , respectively (Table 2) (Figure 2).",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0005",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013"
+    },
+    {
+      "type": "chunk",
+      "score": 0.482,
+      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants wil",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.481,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014"
+    }
+  ],
+  "claim_ids": [
+    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:002"
+  ],
+  "cluster_id": "phase1b:cross:052",
+  "source_papers": [
+    "43f27450-d478-44c8-a971-ab65e99e00b4"
+  ]
+}

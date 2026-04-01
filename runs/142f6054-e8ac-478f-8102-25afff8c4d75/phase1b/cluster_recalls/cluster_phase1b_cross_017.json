@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "table",
+      "score": 0.642,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=No details reported but we made the assumption that given the nature of the intervention it was impossible to blind.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0056",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:246"
+    },
+    {
+      "type": "table",
+      "score": 0.63,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=No details reported but we made the assumption that given the nature of the intervention it was impossible to blind",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0062",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:247"
+    },
+    {
+      "type": "table",
+      "score": 0.588,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Low risk; Support for judgement=A computer random number generator was used. A blocked randomization was provided in blocks of four patients each, following the date of patient enrollment, following a uniform 1:1 fashion. Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=Owing to the nature of the intervention, the participants could not be blinded. However, the researchers, data collectors, and attending physicians were blind to the treatment allocation",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0060",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:247"
+    },
+    {
+      "type": "table",
+      "score": 0.581,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=\"Due to the nature of the intervention, it was impossible to blind either the subjects or the researchers to the study group assignment.\" (Khonsari 2015, p 171)",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0052",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:238"
+    },
+    {
+      "type": "table",
+      "score": 0.577,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Low risk; Support for judgement=A computerised randomisation system and a stratified randomisation approach based on age, gender, acute myocardial infarction history, education and medical insurance type were used. Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=Owing to the nature of the intervention, the participants could not be blinded. Recruiting personnel and clinicians were blinded to assignment",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0047",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:228"
+    },
+    {
+      "type": "table",
+      "score": 0.564,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Low risk; Support for judgement=\"The random allocation sequence was generated using SAS software version 9.4 by the first author, who also enrolled participants and assigned participants to interventions.\" (Ni 2022, p 3) Bias=Allocation concealment (selection bias); Authors' judgement=High risk; Support for judgement=The first author generated the random allocation sequence, enrolled participants and assigned participants to interventions. Therefore, the first author enrolling participants could foresee assignment. Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=All participants, data collectors, and data analysts were aware of which treatment arms participants had been a",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0054",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:245"
+    },
+    {
+      "type": "figure",
+      "score": 0.562,
+      "content": "Figure 3. Risk of bias summary: review authors' judgements about each risk of bias item for each included study. Figure type: other",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0113",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:074"
+    },
+    {
+      "type": "figure",
+      "score": 0.548,
+      "content": "Figure 2. Risk of bias graph: review authors' judgements about each risk of bias item presented as percentages across all included studies. Figure type: other",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0112",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:074"
+    },
+    {
+      "type": "table",
+      "score": 0.548,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Low risk; Support for judgement=\"The random sequence list was generated and encrypted with Excel 2010 and kept by a statistician who had no access to patient information during the trial.\" (Chen 2019, p 165) Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=Owing to the nature of the intervention, the participants could not be blinded.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0038",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:217"
+    },
+    {
+      "type": "table",
+      "score": 0.54,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Low risk; Support for judgement=\"A computerized randomization program was developed for a random 1:1 allocation whose sequence was generated in a block size of 8.\" (Bae 2021, p 4) Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=Given the nature of the intervention it was impossible to blind participants. Care provider was blinded.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0034",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:216"
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:020"
+  ],
+  "cluster_id": "phase1b:cross:017",
+  "source_papers": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ]
+}

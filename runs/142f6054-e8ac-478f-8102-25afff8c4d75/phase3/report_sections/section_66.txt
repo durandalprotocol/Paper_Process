@@ -1,0 +1,46 @@
+## Claim Cluster 66
+Core claim: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas liraglutide 1.2 mg significantly reduced weight versus OADs, placebo, and DPP-4 inhibitors, showed no significant difference versus GLTs, and produced less weight reduction than semaglutide.
+Type: efficacy
+Direction: mixed
+Global confidence: 0.903
+
+Supporting papers:
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3
+  - Stance: AGREE
+  - Claim: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas liraglutide 1.2 mg significantly reduced weight versus OADs, placebo, and DPP-4 inhibitors, showed no significant difference versus GLTs, and produced less weight reduction than semaglutide.
+  - Quote: Liraglutide 1.8mg exhibited significant reduction in weight when compared to other GLTs, with a mean difference of -2.30kg ([95% CI: -3.51, -1.09] , p = 0.0002 ) (Figure 3E), and against the placebo arm, with a mean difference of -1.93kg ([95% CI: -2.23, -1.63] , p < 0.00001 ). (Figure 3F) Additionally, Liraglutide 1.8mg demonstrated statistically significant reductions in weight compared to OADs, with a mean difference of -2.81kg ([95% CI: -4.53, -1.09] , p = 0.001 ) (Figure 3G). Liraglutide 1.8mg sub-group showed significant weight reduction versus insulin (mean difference: -5.37kg [95% CI: -5.67, -5.07] ; p < 0.00001 ), DPP-4 inhibitors (mean difference: -2.95kg [95% CI: -4.36, -1.55] ; p < 0.0001 ), and sulfonylureas (mean difference: -2.57kg [95% CI: -4.99, -0.14] ; p = 0.04 ).
+  - Data points: -2.30kg (95% CI -3.51, -1.09; p=0.0002), -1.93kg (95% CI -2.23, -1.63; p<0.00001), -2.81kg (95% CI -4.53, -1.09; p=0.001), -5.37kg (95% CI -5.67, -5.07; p<0.00001), -2.95kg (95% CI -4.36, -1.55; p<0.0001), -2.57kg (95% CI -4.99, -0.14; p=0.04)
+  - Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002, chars=919-1712
+  - Evidence:
+    - Quote: Liraglutide 1.8mg exhibited significant reduction in weight when compared to other GLTs, with a mean difference of -2.30kg ([95% CI: -3.51, -1.09] , p = 0.0002 ) (Figure 3E), and against the placebo arm, with a mean difference of -1.93kg ([95% CI: -2.23, -1.63] , p < 0.00001 ). (Figure 3F) Additionally, Liraglutide 1.8mg demonstrated statistically significant reductions in weight compared to OADs, with a mean difference of -2.81kg ([95% CI: -4.53, -1.09] , p = 0.001 ) (Figure 3G). Liraglutide 1.8mg sub-group showed significant weight reduction versus insulin (mean difference: -5.37kg [95% CI: -5.67, -5.07] ; p < 0.00001 ), DPP-4 inhibitors (mean difference: -2.95kg [95% CI: -4.36, -1.55] ; p < 0.0001 ), and sulfonylureas (mean difference: -2.57kg [95% CI: -4.99, -0.14] ; p = 0.04 ).
+      Data points: -2.30kg (95% CI -3.51, -1.09; p=0.0002), -1.93kg (95% CI -2.23, -1.63; p<0.00001), -2.81kg (95% CI -4.53, -1.09; p=0.001), -5.37kg (95% CI -5.67, -5.07; p<0.00001), -2.95kg (95% CI -4.36, -1.55; p<0.0001), -2.57kg (95% CI -4.99, -0.14; p=0.04)
+      Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002, chars=919-1712
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[insufficient_semantic_overlap] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.
+  - Nearby authoritative surface example: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004 :: Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:014 :: Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, th...
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 :: Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, th...
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:008 :: In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 2}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: needs_authoritative_triage :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003 :: safe_to_exclude_from_cross_paper :: In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used...
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002 :: In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
+
+Cross-paper relation narrative:
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

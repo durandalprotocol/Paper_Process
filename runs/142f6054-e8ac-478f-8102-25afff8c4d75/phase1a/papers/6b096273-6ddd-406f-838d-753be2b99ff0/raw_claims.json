@@ -1,0 +1,276 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+  "phase": "phase1a",
+  "generated_at": "2026-04-01T02:09:46Z",
+  "items": [
+    {
+      "drugs": [
+        "semaglutide"
+      ],
+      "score": 0.93,
+      "stats": [
+        "6 trials",
+        "79.90% vs 30.30% placebo"
+      ],
+      "char_end": 954,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:001",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 846,
+      "claim_text": "Semaglutide trials showed higher weight reduction rates than placebo.",
+      "claim_type": "efficacy",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "exact_quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+      "section_type": "RESULTS",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1 agonist",
+        "placebo"
+      ],
+      "score": 0.99,
+      "stats": [
+        "OR: 11.37",
+        "CI: 8.10-15.98",
+        "P value < .0001"
+      ],
+      "char_end": 359,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:002",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 209,
+      "claim_text": "GLP-1 agonists were associated with higher weight loss rates than placebo.",
+      "claim_type": "comparison",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "exact_quote": "Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ).",
+      "section_type": "RESULTS",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "dulaglutide",
+        "tirzepatide",
+        "mazdutide"
+      ],
+      "score": 0.98,
+      "stats": [
+        "OR: 0.11",
+        "CI: 0.06-0.19",
+        "P value < .0001"
+      ],
+      "char_end": 1936,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:003",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "negative",
+      "char_start": 1798,
+      "claim_text": "Dulaglutide was less effective for weight reduction than the comparator drugs studied.",
+      "claim_type": "comparison",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "exact_quote": "The research revealed that dulaglutide is less effective in reducing weight than other drugs (OR: 0.11, CI: 0.06-0.19, P value < . 0001 ).",
+      "section_type": "RESULTS",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "liraglutide"
+      ],
+      "score": 0.72,
+      "stats": [
+        "OR: 0.55",
+        "CI: 0.08-3.79",
+        "P value = .54"
+      ],
+      "char_end": 1270,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:004",
+      "degraded": false,
+      "sig_flag": "non_significant",
+      "strength": "weak",
+      "direction": "negative",
+      "char_start": 1134,
+      "claim_text": "Liraglutide is less effective in reducing weight than other drugs.",
+      "claim_type": "comparison",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "exact_quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+      "section_type": "RESULTS",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1-based agents",
+        "placebo"
+      ],
+      "score": 0.98,
+      "stats": [
+        "78.54% (3231/4114) vs 26.53% (772/2910)",
+        "pooled odds ratio: 11.3795% confidence interval: 8.10-15.98",
+        "P < .0001",
+        "I² = 82%"
+      ],
+      "char_end": 635,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:005",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 367,
+      "claim_text": "GLP-1-based agents increased the likelihood of weight loss versus placebo in placebo-controlled trials.",
+      "claim_type": "efficacy",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+      "exact_quote": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "tirzepatide",
+        "semaglutide"
+      ],
+      "score": 0.88,
+      "stats": [
+        "surface under the cumulative ranking curve 91.2%",
+        "surface under the cumulative ranking curve 85.4%"
+      ],
+      "char_end": 786,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:006",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 636,
+      "claim_text": "Among the agents evaluated, tirzepatide and semaglutide ranked highest for relative efficacy.",
+      "claim_type": "comparison",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+      "exact_quote": "In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively).",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1 agonists"
+      ],
+      "score": 0.94,
+      "stats": [
+        "16 RCTs",
+        "7024 participants"
+      ],
+      "char_end": 1228,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:007",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 1090,
+      "claim_text": "A meta-analysis of 16 randomized controlled trials involving 7,024 participants found that GLP-1 agonists effectively lowered body weight compared with placebo.",
+      "claim_type": "efficacy",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "exact_quote": "This meta-analysis of 16 RCTs involving 7024 participants found that GLP-1 agonists effectively lowered body weight compared with placebo.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "tirzepatide",
+        "semaglutide"
+      ],
+      "score": 0.84,
+      "stats": [
+        "62%",
+        "51%"
+      ],
+      "char_end": 1040,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:008",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 927,
+      "claim_text": "Tirzepatide was associated with higher weight-loss proportions than semaglutide in the cited study.",
+      "claim_type": "comparison",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "exact_quote": "Lingvay et al found that 62% of those who used tirzepatide and 51% of those who used semaglutide lost weight.[18]",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "semaglutide",
+        "tirzepatide",
+        "GLP-1 agonists"
+      ],
+      "score": 0.89,
+      "stats": [],
+      "char_end": 243,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:009",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 114,
+      "claim_text": "Semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists.",
+      "claim_type": "comparison",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011",
+      "exact_quote": "Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists.",
+      "section_type": "CONCLUSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1 RAs"
+      ],
+      "score": 0.92,
+      "stats": [],
+      "char_end": 113,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:claim:010",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "GLP-1 RAs are more effective at inducing weight loss than placebo.",
+      "claim_type": "efficacy",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011",
+      "exact_quote": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo.",
+      "section_type": "CONCLUSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    }
+  ],
+  "summary": {
+    "claim_count": 10
+  },
+  "authority": {
+    "mode": "db_projection",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "phase": "phase1",
+    "artifact_name": "paper/6b096273-6ddd-406f-838d-753be2b99ff0/extraction",
+    "projection_source": "phase1.paper_extractions",
+    "generated_at": "2026-04-01T02:11:49Z"
+  }
+}

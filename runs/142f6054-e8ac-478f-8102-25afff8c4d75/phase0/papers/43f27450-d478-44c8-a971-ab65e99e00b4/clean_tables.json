@@ -1,0 +1,105 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "items": [
+    {
+      "html": "<table><tr><td>Inclusion criteria</td><td>Exclusion criteria</td></tr><tr><td>• Adults (&gt;18 years)\n• Diagnosed with type 2 diabetes within the past 6 years\n• HbA1c between 6.0 and 10.0%\n• Treated with non-insulin antihyperglycemic therapy\n• On stable doses (≥3 months) of antihypertensive, antihyperglycemic, or antihyperlipidemic medications, if applicable\n• Living with significant abdominal adipositya\n• Has a family physician or healthcare provider who has provided written support for participation\n• Valid Ontario Health Card</td><td>• Type 1 diabetes\n• HbA1c &lt;6.0% or &gt;10%\n• Recent weight loss ≥5 kg within past 6 months\n• Treated with diet alone\n• Current treatment with insulin, GLP-1/GIP/glucagon receptor agonists or other anti-obesity drugs (naltrexone/bupropion, or Orlistat)\n• Eating disorders (&lt;12 months)\n• Substance abuse disorders (&lt;12 months)\n• Serious depression or psychiatric disorders (diagnosis or hospitalisation)\n• Allergy or intolerance to soy\n• Allergy or intolerance to peanuts, tree nuts and seeds (all three)\n• Pregnancy, intended pregnancy, or currently breastfeeding\n• Bariatric surgery (ever) or major surgery &lt;6 months\n• Established chronic kidney disease (CKD)\n• Atherosclerotic cardiovascular disease (ASCVD)\n• Heart failure\n• Active cancer treatment (&lt;12 months)\n• Major illness with expected death within 12 months\n• Chronic infections requiring medical treatment (HIV, TB, hepatitis C)\n• Participation in another trial\n• Contraindications to safe exercise\n• Conditions preventing adherence to protocol\n• Family physician or healthcare provider does not support participation</td></tr></table>",
+      "rows": [
+        [
+          "• Adults (>18 years) • Diagnosed with type 2 diabetes within the past 6 years • HbA1c between 6.0 and 10.0% • Treated with non-insulin antihyperglycemic therapy • On stable doses (≥3 months) of antihypertensive, antihyperglycemic, or antihyperlipidemic medications, if applicable • Living with significant abdominal adipositya • Has a family physician or healthcare provider who has provided written support for participation • Valid Ontario Health Card",
+          "• Type 1 diabetes • HbA1c <6.0% or >10% • Recent weight loss ≥5 kg within past 6 months • Treated with diet alone • Current treatment with insulin, GLP-1/GIP/glucagon receptor agonists or other anti-obesity drugs (naltrexone/bupropion, or Orlistat) • Eating disorders (<12 months) • Substance abuse disorders (<12 months) • Serious depression or psychiatric disorders (diagnosis or hospitalisation) • Allergy or intolerance to soy • Allergy or intolerance to peanuts, tree nuts and seeds (all three) • Pregnancy, intended pregnancy, or currently breastfeeding • Bariatric surgery (ever) or major surgery <6 months • Established chronic kidney disease (CKD) • Atherosclerotic cardiovascular disease (ASCVD) • Heart failure • Active cancer treatment (<12 months) • Major illness with expected death within 12 months • Chronic infections requiring medical treatment (HIV, TB, hepatitis C) • Participation in another trial • Contraindications to safe exercise • Conditions preventing adherence to protocol • Family physician or healthcare provider does not support participation"
+        ]
+      ],
+      "caption": "T A B L E 1 Inclusion and exclusion criteria.",
+      "headers": [
+        "Inclusion criteria",
+        "Exclusion criteria"
+      ],
+      "table_id": "43f27450-d478-44c8-a971-ab65e99e00b4:table:001",
+      "row_count": 1,
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:013",
+      "column_count": 2,
+      "section_type": "METHODS",
+      "source_lines": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "text_summary": "T A B L E 1 Inclusion and exclusion criteria. Columns: Inclusion criteria, Exclusion criteria Inclusion criteria=• Adults (>18 years) • Diagnosed with type 2 diabetes within the past 6 years • HbA1c between 6.0 and 10.0% • Treated with non-insulin antihyperglycemic therapy • On stable doses (≥3 months) of antihypertensive, antihyperglycemic, or antihyperlipidemic medications, if applicable • Living with significant abdominal adipositya • Has a family physician or healthcare provider who has provided written support for participation • Valid Ontario Health Card; Exclusion criteria=• Type 1 diabetes • HbA1c <6.0% or >10% • Recent weight loss ≥5 kg within past 6 months • Treated with diet alone • Current treatment with insulin, GLP-1/GIP/glucagon receptor agonists or other anti-obesity drugs (naltrexone/bupropion, or Orlistat) • Eating disorders (<12 months) • Substance abuse disorders (<12 months) • Serious depression or psychiatric disorders (diagnosis or hospitalisation) • Allergy or intolerance to soy • Allergy or intolerance to peanuts, tree nuts and seeds (all three) • Pregnancy, intended pregnancy, or currently breastfeeding • Bariatric surgery (ever) or major surgery <6 months • Established chronic kidney disease (CKD) • Atherosclerotic cardiovascular disease (ASCVD) • Heart failure • Active cancer treatment (<12 months) • Major illness with expected death within 12 months • Chronic infections requiring medical treatment (HIV, TB, hepatitis C) • Participation in another trial • Contraindications to safe exercise • Conditions preventing adherence to protocol • Family physician or healthcare provider does not support participation"
+    },
+    {
+      "html": "<table><tr><td>Outcome</td><td>Timepoint</td><td>Alpha</td><td>Power</td><td>Absolute difference</td></tr><tr><td rowspan=\"2\">Primary Outcome: Diabetes remission</td><td>28 weeks</td><td>0.01</td><td>80%</td><td>28%(46% vs. 18%)</td></tr><tr><td>52 weeks</td><td>0.04</td><td>92%</td><td>28%(46% vs. 18%)</td></tr><tr><td rowspan=\"2\">Key Secondary Outcome: Proportion achieving weight loss ≥15%</td><td>28 weeks</td><td>0.01</td><td>86%</td><td>24%(29% vs. 5%)</td></tr><tr><td>52 weeks</td><td>0.04</td><td>85%</td><td>19%(24% vs. 5%)</td></tr></table>",
+      "rows": [
+        [
+          "Primary Outcome: Diabetes remission",
+          "28 weeks",
+          "0.01",
+          "80%",
+          "28%(46% vs. 18%)"
+        ],
+        [
+          "52 weeks",
+          "0.04",
+          "92%",
+          "28%(46% vs. 18%)"
+        ],
+        [
+          "Key Secondary Outcome: Proportion achieving weight loss ≥15%",
+          "28 weeks",
+          "0.01",
+          "86%",
+          "24%(29% vs. 5%)"
+        ],
+        [
+          "52 weeks",
+          "0.04",
+          "85%",
+          "19%(24% vs. 5%)"
+        ]
+      ],
+      "caption": "T A B L E 2 Sample size.",
+      "headers": [
+        "Outcome",
+        "Timepoint",
+        "Alpha",
+        "Power",
+        "Absolute difference"
+      ],
+      "table_id": "43f27450-d478-44c8-a971-ab65e99e00b4:table:002",
+      "row_count": 4,
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+      "column_count": 5,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        243
+      ],
+      "text_summary": "T A B L E 2 Sample size. Columns: Outcome, Timepoint, Alpha, Power, Absolute difference Outcome=Primary Outcome: Diabetes remission; Timepoint=28 weeks; Alpha=0.01; Power=80%; Absolute difference=28%(46% vs. 18%) Outcome=52 weeks; Timepoint=0.04; Alpha=92%; Power=28%(46% vs. 18%) Outcome=Key Secondary Outcome: Proportion achieving weight loss ≥15%; Timepoint=28 weeks; Alpha=0.01; Power=86%; Absolute difference=24%(29% vs. 5%)"
+    }
+  ]
+}

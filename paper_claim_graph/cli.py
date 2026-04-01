@@ -116,6 +116,14 @@ def _load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _decode_jsonish_payload(value: Any) -> Any:
+    if isinstance(value, (dict, list)):
+        return value
+    if value is None:
+        return None
+    return json.loads(str(value))
+
+
 def _safe_print(text: str) -> None:
     try:
         print(text)
@@ -541,6 +549,50 @@ def _write_phase0_artifacts(
     return [_as_posix(text_path), _as_posix(visuals_path), _as_posix(prepared_path)]
 
 
+def _ensure_phase0_artifacts_available(
+    *, run_id: str, run_dir: Path, paper_id: str
+) -> tuple[Path, Path, Path]:
+    paper_dir = run_dir / "papers" / paper_id / "phase0"
+    text_path = paper_dir / "text.json"
+    visuals_path = paper_dir / "visuals.json"
+    prepared_path = paper_dir / "prepared.md"
+    if text_path.exists() and visuals_path.exists() and prepared_path.exists():
+        return text_path, visuals_path, prepared_path
+
+    with connect_database() as connection:
+        projection = Phase0Repository.load_phase0_projection(
+            connection, run_id=run_id, paper_id=paper_id
+        )
+    if projection is None:
+        missing = [
+            str(path)
+            for path in (text_path, visuals_path, prepared_path)
+            if not path.exists()
+        ]
+        raise FileNotFoundError(
+            f"Phase0 artifacts missing and DB projection unavailable for run_id={run_id} paper_id={paper_id}: {missing}"
+        )
+
+    text_payload = dict(projection.get("text_payload") or {})
+    visuals_payload = dict(projection.get("visuals_payload") or {})
+    prepared_markdown = str(projection.get("prepared_markdown") or "")
+    chunk_payload = dict(projection.get("chunk_payload") or {})
+    _write_phase0_artifacts(
+        paper_dir=paper_dir,
+        text_payload=text_payload,
+        visuals_payload=visuals_payload,
+        prepared_markdown=prepared_markdown,
+    )
+    _export_phase0_prd_tree(
+        run_dir,
+        paper_id=paper_id,
+        text_payload=text_payload,
+        visuals_payload=visuals_payload,
+        chunk_payload=chunk_payload,
+    )
+    return text_path, visuals_path, prepared_path
+
+
 def _persist_phase0_db_projection(
     *,
     text_payload: dict[str, Any],
@@ -675,7 +727,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                     ) in cursor.fetchall():
                         snapshot_names.append(str(snapshot_name))
                         if str(snapshot_name).startswith("phase0/"):
-                            snapshot_payload = json.loads(str(payload))
+                            snapshot_payload = _decode_jsonish_payload(payload)
                             paper_payloads[
                                 str(snapshot_payload.get("paper_id") or "")
                             ] = snapshot_payload
@@ -3090,12 +3142,10 @@ def run_phase1(
     for paper in manifest["papers"]:
         paper_started_perf = perf_counter()
         generated_at = now_iso()
-        text_path = run_dir / "papers" / paper["paper_id"] / "phase0" / "text.json"
-        visuals_path = (
-            run_dir / "papers" / paper["paper_id"] / "phase0" / "visuals.json"
-        )
-        prepared_path = (
-            run_dir / "papers" / paper["paper_id"] / "phase0" / "prepared.md"
+        text_path, visuals_path, prepared_path = _ensure_phase0_artifacts_available(
+            run_id=run_id,
+            run_dir=run_dir,
+            paper_id=paper["paper_id"],
         )
         validate_file(text_path, "phase0-text", strict=True)
         validate_file(visuals_path, "phase0-visuals", strict=True)
@@ -3470,8 +3520,11 @@ def _validate_phase1_for_phase2(manifest: dict[str, Any], run_dir: Path):
     with connect_database() as connection:
         for paper in manifest["papers"]:
             paper_id = paper["paper_id"]
-            text_path = run_dir / "papers" / paper_id / "phase0" / "text.json"
-            visuals_path = run_dir / "papers" / paper_id / "phase0" / "visuals.json"
+            text_path, visuals_path, _ = _ensure_phase0_artifacts_available(
+                run_id=manifest["run_id"],
+                run_dir=run_dir,
+                paper_id=paper_id,
+            )
             validate_file(text_path, "phase0-text", strict=True)
             validate_file(visuals_path, "phase0-visuals", strict=True)
             text_payload = _load_json(text_path)

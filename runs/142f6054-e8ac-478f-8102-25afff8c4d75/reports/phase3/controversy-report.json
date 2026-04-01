@@ -1,0 +1,36 @@
+{
+  "notes": [
+    "Phase3 only reports cross-paper synthesis clusters that remain schema-valid after Phase2 gating.",
+    "No cross-paper controversy cluster was detected in the selected run."
+  ],
+  "phase": "phase3",
+  "route": {
+    "mode": "not-triggered",
+    "degraded": false,
+    "provider_tier": "heuristic",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 0,
+    "successful_live_calls": 0
+  },
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "summary": {
+    "degraded_count": 0,
+    "controversy_count": 0
+  },
+  "degraded": false,
+  "generated_at": "2026-04-01T02:57:24Z",
+  "quality_flag": null,
+  "controversies": [],
+  "authority": {
+    "mode": "db_projection",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "phase": "phase3",
+    "artifact_name": "controversy-report",
+    "projection_source": "phase3.artifacts",
+    "generated_at": "2026-04-01T02:57:24Z",
+    "upstream_snapshots": {
+      "phase1": "phase1.paper_extractions",
+      "phase2": "phase2.artifacts"
+    }
+  }
+}

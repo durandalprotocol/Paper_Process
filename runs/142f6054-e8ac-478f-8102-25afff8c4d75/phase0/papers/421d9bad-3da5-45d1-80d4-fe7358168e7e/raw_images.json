@@ -1,0 +1,163 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "source_paths": {
+    "images_dir": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 6/6 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 6,
+    "successful_live_calls": 6
+  },
+  "items": [
+    {
+      "file": "fbc47c96c8d3a2590a168db0fc34d0a445bf1b1237de48dc02fde70d76fa6311.jpg",
+      "type": "other",
+      "label": "Graphical abstract",
+      "caption": "Graphical abstract",
+      "degraded": false,
+      "image_id": "fbc47c96c8d3a2590a168db0fc34d0a445bf1b1237de48dc02fde70d76fa6311",
+      "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:001",
+      "conclusion": "",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:001",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images/fbc47c96c8d3a2590a168db0fc34d0a445bf1b1237de48dc02fde70d76fa6311.jpg"
+      ],
+      "source_line": 3,
+      "section_type": "TITLE",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "227d3ee405ca54e9413ab849238b470e8ecbce88fb48689915ca171cab06b490.jpg",
+      "type": "other",
+      "label": "Flow diagram outlining the systematic identification, screening, eligibility ass",
+      "caption": "Flow diagram outlining the systematic identification, screening, eligibility assessment, and inclusion of randomized controlled trials evaluating semaglutide. From 3,264 records identified across Medline and Embase, 33 studies met inclusion criteria and were incorporated into the final meta-analysis, with exclusion reasons detailed at each stage.",
+      "degraded": false,
+      "image_id": "227d3ee405ca54e9413ab849238b470e8ecbce88fb48689915ca171cab06b490",
+      "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:002",
+      "conclusion": "",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:009",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images/227d3ee405ca54e9413ab849238b470e8ecbce88fb48689915ca171cab06b490.jpg"
+      ],
+      "source_line": 94,
+      "section_type": "INTRO",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "7ae558a252bb80bcb120eb616419f2cdffbab413de3eee4204361dffd058a798.jpg",
+      "type": "other",
+      "label": "Figure 3",
+      "caption": "Figure extracted from 7ae558a252bb80bcb120eb616419f2cdffbab413de3eee4204361dffd058a798.jpg",
+      "degraded": false,
+      "image_id": "7ae558a252bb80bcb120eb616419f2cdffbab413de3eee4204361dffd058a798",
+      "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:003",
+      "conclusion": "",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images/7ae558a252bb80bcb120eb616419f2cdffbab413de3eee4204361dffd058a798.jpg"
+      ],
+      "source_line": 159,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "9696c45d08c6ec087efc0c20c5ad9c04239d9bd3f3e14ab567f622ec4aac3ddd.jpg",
+      "type": "other",
+      "label": "Figure 2. Pooled prevalence of suboptimal therapeutic response of semaglutide in",
+      "caption": "Figure 2. Pooled prevalence of suboptimal therapeutic response of semaglutide in weight reduction and HbA1c reduction",
+      "degraded": false,
+      "image_id": "9696c45d08c6ec087efc0c20c5ad9c04239d9bd3f3e14ab567f622ec4aac3ddd",
+      "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:004",
+      "conclusion": "",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images/9696c45d08c6ec087efc0c20c5ad9c04239d9bd3f3e14ab567f622ec4aac3ddd.jpg"
+      ],
+      "source_line": 161,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "287e47eebb5a33dfa164c1986d7577371e8b6b9fc36cb1b4297424d598204321.jpg",
+      "type": "other",
+      "label": "Pooled prevalence of patients failing to achieve weight loss and glycemic target",
+      "caption": "Pooled prevalence of patients failing to achieve weight loss and glycemic targets following semaglutide therapy. (A) Overall pooled prevalence. (B) Studies with duration 52 weeks.",
+      "degraded": false,
+      "image_id": "287e47eebb5a33dfa164c1986d7577371e8b6b9fc36cb1b4297424d598204321",
+      "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:005",
+      "conclusion": "",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images/287e47eebb5a33dfa164c1986d7577371e8b6b9fc36cb1b4297424d598204321.jpg"
+      ],
+      "source_line": 164,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "f505a7a180d8764a9f60b9a1678a60105e2a3a67999ca5a56dda94f14c8e6310.jpg",
+      "type": "other",
+      "label": "Pooled Prevalence of Adverse Effects with Semaglutide Figure 3. Pooled prevalenc",
+      "caption": "Pooled Prevalence of Adverse Effects with Semaglutide Figure 3. Pooled prevalence of adverse effects with semaglutide",
+      "degraded": false,
+      "image_id": "f505a7a180d8764a9f60b9a1678a60105e2a3a67999ca5a56dda94f14c8e6310",
+      "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:006",
+      "conclusion": "",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images/f505a7a180d8764a9f60b9a1678a60105e2a3a67999ca5a56dda94f14c8e6310.jpg"
+      ],
+      "source_line": 171,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 9,
+    "figure_count": 6,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 6,
+    "matched_image_count": 6,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 3
+  }
+}

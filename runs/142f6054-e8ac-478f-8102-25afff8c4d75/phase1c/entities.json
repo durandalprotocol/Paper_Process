@@ -1,0 +1,3975 @@
+{
+  "017e8499-ef4b-4594-a8b9-41f53cb4e00a": [
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:001",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:002",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:003",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:004",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:005",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:006",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:007",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "cardiovascular disease"
+      ],
+      "canonical_name": "cardiovascular disease",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:008",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:009",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:010",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:011",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:012",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:013",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:014",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:015",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:016",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:017",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:018",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:019",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:020",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:021",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:022",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:023",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:024",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:025",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:026",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:027",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:028",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "blood pressure"
+      ],
+      "canonical_name": "blood pressure",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:029",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "diastolic blood pressure"
+      ],
+      "canonical_name": "diastolic blood pressure",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:030",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "systolic blood pressure"
+      ],
+      "canonical_name": "systolic blood pressure",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:031",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "heart rate"
+      ],
+      "canonical_name": "heart rate",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:012"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:032",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "low-density lipoprotein cholesterol"
+      ],
+      "canonical_name": "low-density lipoprotein cholesterol",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:013"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:033",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "low-density lipoprotein cholesterol"
+      ],
+      "canonical_name": "low-density lipoprotein cholesterol",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:014"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:034",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "fatal cardiovascular events"
+      ],
+      "canonical_name": "fatal cardiovascular events",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:015"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:035",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "non-fatal cardiovascular events"
+      ],
+      "canonical_name": "non-fatal cardiovascular events",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:015"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:036",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "fatal cardiovascular events"
+      ],
+      "canonical_name": "fatal cardiovascular events",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:037",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "non-fatal cardiovascular events"
+      ],
+      "canonical_name": "non-fatal cardiovascular events",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:038",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:039",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:040",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "cardiovascular disease"
+      ],
+      "canonical_name": "cardiovascular disease",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:041",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "combined cardiovascular events"
+      ],
+      "canonical_name": "combined cardiovascular events",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:042",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "cardiovascular disease"
+      ],
+      "canonical_name": "cardiovascular disease",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:043",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:044",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022"
+      ]
+    },
+    {
+      "entity_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-entity:045",
+      "frequency": 6,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022"
+      ]
+    }
+  ],
+  "047df938-9adf-4249-b4ff-f329659c4149": [
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:001",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:001"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:002",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:001"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:003",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "tirzepatide"
+      ],
+      "canonical_name": "tirzepatide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:001"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:004",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:002"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:005",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:003"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:006",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:003"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:007",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:004"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:008",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:004"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:009",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:005"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:010",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:006"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:011",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:006"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:012",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:006"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:013",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:007"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:014",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:007"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:015",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "Liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:008"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:016",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:008"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:017",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:008"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:018",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:009"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:019",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:009"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:020",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "HFpEF"
+      ],
+      "canonical_name": "HFpEF",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:009"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:021",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:009"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:022",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:010"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:023",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "tirzepatide"
+      ],
+      "canonical_name": "tirzepatide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:010"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:024",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "cardiovascular disease"
+      ],
+      "canonical_name": "cardiovascular disease",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:011"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:025",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:011"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:026",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:011"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:027",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:011"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:028",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:011"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:029",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:012"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:030",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:012"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:031",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:013"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:032",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:014"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:033",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:014"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:034",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:014"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:035",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:015"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:036",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:015"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:037",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:016"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:038",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:016"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:039",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:017"
+      ]
+    },
+    {
+      "entity_id": "047df938-9adf-4249-b4ff-f329659c4149:final-entity:040",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:final:017"
+      ]
+    }
+  ],
+  "421d9bad-3da5-45d1-80d4-fe7358168e7e": [
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:001",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "cardiovascular disease"
+      ],
+      "canonical_name": "cardiovascular disease",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:002",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:003",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:004",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:005",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:006",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:007",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:008",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:009",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:010",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:011",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:012",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:013",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:009"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:014",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:009"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:015",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:016",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:017",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:018",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:019",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:020",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:021",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:022",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:023",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:014"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:024",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:015"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:025",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:026",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016"
+      ]
+    },
+    {
+      "entity_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-entity:027",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016"
+      ]
+    }
+  ],
+  "43f27450-d478-44c8-a971-ab65e99e00b4": [
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:001",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:001"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:002",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:001"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:003",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:002"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:004",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:003"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:005",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:003"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:006",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:004"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:007",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:005"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:008",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:006"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:009",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:008"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:010",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:009"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:011",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:009"
+      ]
+    },
+    {
+      "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-entity:012",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:final:009"
+      ]
+    }
+  ],
+  "6b096273-6ddd-406f-838d-753be2b99ff0": [
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:001",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "Liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:001"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:002",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:001"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:003",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:001"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:004",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:002"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:005",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:002"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:006",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:002"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:007",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:003"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:008",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:003"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:009",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:004"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:010",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:004"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:011",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:005"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:012",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:005"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:013",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:005"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:014",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dulaglutide"
+      ],
+      "canonical_name": "dulaglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:006"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:015",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "mazdutide"
+      ],
+      "canonical_name": "mazdutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:006"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:016",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "tirzepatide"
+      ],
+      "canonical_name": "tirzepatide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:006"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:017",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:007"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:018",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:007"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:019",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:007"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:020",
+      "frequency": 2,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "SGLT2 inhibitors"
+      ],
+      "canonical_name": "SGLT2 inhibitors",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:007"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:021",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:008"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:022",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "I²"
+      ],
+      "canonical_name": "I²",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:008"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:023",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:008"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:024",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:008"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:025",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:009"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:026",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "tirzepatide"
+      ],
+      "canonical_name": "tirzepatide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:009"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:027",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:010"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:028",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:010"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:029",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:010"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:030",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:011"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:031",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "tirzepatide"
+      ],
+      "canonical_name": "tirzepatide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:011"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:032",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:012"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:033",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:012"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:034",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "tirzepatide"
+      ],
+      "canonical_name": "tirzepatide",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:012"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:035",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:012"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:036",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:013"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:037",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:013"
+      ]
+    },
+    {
+      "entity_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-entity:038",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:final:013"
+      ]
+    }
+  ],
+  "8600173d-3f5a-454b-8a18-1616e2f83a74": [
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:001",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:002",
+      "frequency": 10,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:003",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:004",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:005",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:006",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:007",
+      "frequency": 4,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:008",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:009",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:010",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:011",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:012",
+      "frequency": 4,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:013",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:014",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:015",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:016",
+      "frequency": 9,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:017",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:018",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:019",
+      "frequency": 4,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:020",
+      "frequency": 3,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:021",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:022",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:023",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:024",
+      "frequency": 4,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:025",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:026",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:027",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:028",
+      "frequency": 10,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:029",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:030",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:031",
+      "frequency": 4,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:032",
+      "frequency": 3,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:033",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:034",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:007"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:035",
+      "frequency": 10,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:007"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:036",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:007"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:037",
+      "frequency": 5,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:007"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:038",
+      "frequency": 3,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:007"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:039",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:008"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:040",
+      "frequency": 5,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:008"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:041",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:008"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:042",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:009"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:043",
+      "frequency": 10,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:009"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:044",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:009"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:045",
+      "frequency": 4,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:010"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:046",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:010"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:047",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:010"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:048",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:011"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:049",
+      "frequency": 10,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:011"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:050",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:011"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:051",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:052",
+      "frequency": 9,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "genital fungal infections"
+      ],
+      "canonical_name": "genital fungal infections",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:053",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:054",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication adherence"
+      ],
+      "canonical_name": "medication adherence",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:055",
+      "frequency": 4,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication beliefs"
+      ],
+      "canonical_name": "medication beliefs",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:056",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "medication concerns"
+      ],
+      "canonical_name": "medication concerns",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012"
+      ]
+    },
+    {
+      "entity_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-entity:057",
+      "frequency": 2,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "MMAS-8"
+      ],
+      "canonical_name": "MMAS-8",
+      "linked_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012"
+      ]
+    }
+  ],
+  "9e4e43f4-9eb4-4a00-b531-bce32dac7826": [
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:001",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "LVM"
+      ],
+      "canonical_name": "LVM",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:002",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "LVMi"
+      ],
+      "canonical_name": "LVMi",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:003",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CKD"
+      ],
+      "canonical_name": "CKD",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:004",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:005",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "kidney failure"
+      ],
+      "canonical_name": "kidney failure",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:006",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "LV-GLS"
+      ],
+      "canonical_name": "LV-GLS",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:007",
+      "frequency": 2,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "SGLT2 inhibitors"
+      ],
+      "canonical_name": "SGLT2 inhibitors",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:008",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:009",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CKD"
+      ],
+      "canonical_name": "CKD",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:010",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "LV-GLS"
+      ],
+      "canonical_name": "LV-GLS",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:011",
+      "frequency": 2,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "SGLT2 inhibitors"
+      ],
+      "canonical_name": "SGLT2 inhibitors",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:012",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "6MWT"
+      ],
+      "canonical_name": "6MWT",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:013",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "dapagliflozin"
+      ],
+      "canonical_name": "dapagliflozin",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:014",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "HFpEF"
+      ],
+      "canonical_name": "HFpEF",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:015",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:016",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "KCCQ-12"
+      ],
+      "canonical_name": "KCCQ-12",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:017",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "heart failure"
+      ],
+      "canonical_name": "heart failure",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:018",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "LVMi"
+      ],
+      "canonical_name": "LVMi",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:019",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "SGLT2 inhibitors"
+      ],
+      "canonical_name": "SGLT2 inhibitors",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006"
+      ]
+    },
+    {
+      "entity_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-entity:020",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "T2D"
+      ],
+      "canonical_name": "T2D",
+      "linked_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006"
+      ]
+    }
+  ],
+  "d314718b-6bec-4967-b2f9-6bf64e6c8ecb": [
+    {
+      "entity_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-entity:001",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:001"
+      ]
+    },
+    {
+      "entity_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-entity:002",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002"
+      ]
+    },
+    {
+      "entity_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-entity:003",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003"
+      ]
+    },
+    {
+      "entity_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-entity:004",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:009"
+      ]
+    }
+  ],
+  "d93e9a5b-ccfd-4beb-bb50-9990b9176da3": [
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:001",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "Liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:002",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "obesity"
+      ],
+      "canonical_name": "obesity",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:003",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:004",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:005",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:006",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:007",
+      "frequency": 2,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "SGLT2 inhibitors"
+      ],
+      "canonical_name": "SGLT2 inhibitors",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:008",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:009",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "Liraglutide 1.2mg",
+        "Liraglutide 1.8mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:010",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "Placebo",
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:011",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "semaglutide"
+      ],
+      "canonical_name": "semaglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:012",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.2 mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:013",
+      "frequency": 2,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "SGLT2 inhibitors"
+      ],
+      "canonical_name": "SGLT2 inhibitors",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:014",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:015",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.2 mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:016",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:006"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:017",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:007"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:018",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.2mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:019",
+      "frequency": 1,
+      "entity_type": "drug_class",
+      "surface_forms": [
+        "GLP-1 receptor agonists"
+      ],
+      "canonical_name": "GLP-1 receptor agonists",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:020",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:021",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:010"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:022",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:010"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:023",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:024",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:025",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "Liraglutide 1.8mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:026",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.2 mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:027",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:028",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.8 mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:029",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:030",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.2mg",
+        "liraglutide 1.8mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:031",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "placebo"
+      ],
+      "canonical_name": "placebo",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:032",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.2mg",
+        "liraglutide 1.8mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:017"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:033",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "liraglutide 1.8 mg",
+        "liraglutide 3.0 mg"
+      ],
+      "canonical_name": "liraglutide",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018"
+      ]
+    },
+    {
+      "entity_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-entity:034",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "weight loss"
+      ],
+      "canonical_name": "weight loss",
+      "linked_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018"
+      ]
+    }
+  ],
+  "d9d50700-a37f-4efe-857a-06d0ef06ca1c": [
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:001",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:002",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CYP2C19 loss-of-function"
+      ],
+      "canonical_name": "CYP2C19 loss-of-function",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:003",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "insulin resistance"
+      ],
+      "canonical_name": "insulin resistance",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:004",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "recurrent stroke"
+      ],
+      "canonical_name": "recurrent stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:005",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "stroke"
+      ],
+      "canonical_name": "stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:006",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "TIA"
+      ],
+      "canonical_name": "TIA",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:007",
+      "frequency": 2,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:008",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:009",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CYP2C19 loss-of-function"
+      ],
+      "canonical_name": "CYP2C19 loss-of-function",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:010",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "stroke"
+      ],
+      "canonical_name": "stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:011",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "TIA"
+      ],
+      "canonical_name": "TIA",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:012",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:013",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "bleeding events"
+      ],
+      "canonical_name": "bleeding events",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:014",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:015",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CYP2C19 loss-of-function"
+      ],
+      "canonical_name": "CYP2C19 loss-of-function",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:016",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "insulin resistance"
+      ],
+      "canonical_name": "insulin resistance",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:017",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "recurrent stroke"
+      ],
+      "canonical_name": "recurrent stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:018",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "stroke"
+      ],
+      "canonical_name": "stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:019",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "TIA"
+      ],
+      "canonical_name": "TIA",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:020",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:021",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:022",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CYP2C19 loss-of-function"
+      ],
+      "canonical_name": "CYP2C19 loss-of-function",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:023",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "recurrent stroke"
+      ],
+      "canonical_name": "recurrent stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:024",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "stroke"
+      ],
+      "canonical_name": "stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:025",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "TIA"
+      ],
+      "canonical_name": "TIA",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:026",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:027",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:028",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CYP2C19 loss-of-function"
+      ],
+      "canonical_name": "CYP2C19 loss-of-function",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:029",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "insulin resistance"
+      ],
+      "canonical_name": "insulin resistance",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:030",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "recurrent stroke"
+      ],
+      "canonical_name": "recurrent stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:031",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "stroke"
+      ],
+      "canonical_name": "stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:032",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "TIA"
+      ],
+      "canonical_name": "TIA",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:033",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:034",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:035",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CYP2C19 loss-of-function"
+      ],
+      "canonical_name": "CYP2C19 loss-of-function",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:036",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "eGDR"
+      ],
+      "canonical_name": "eGDR",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:037",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "insulin resistance"
+      ],
+      "canonical_name": "insulin resistance",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:038",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "recurrent stroke"
+      ],
+      "canonical_name": "recurrent stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:039",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "stroke"
+      ],
+      "canonical_name": "stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:040",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "TIA"
+      ],
+      "canonical_name": "TIA",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:041",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:042",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "bleeding events"
+      ],
+      "canonical_name": "bleeding events",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:043",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:044",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "insulin resistance"
+      ],
+      "canonical_name": "insulin resistance",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:045",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:046",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "clopidogrel"
+      ],
+      "canonical_name": "clopidogrel",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:047",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "CYP2C19 loss-of-function"
+      ],
+      "canonical_name": "CYP2C19 loss-of-function",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:048",
+      "frequency": 1,
+      "entity_type": "outcome",
+      "surface_forms": [
+        "eGDR"
+      ],
+      "canonical_name": "eGDR",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:049",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "insulin resistance"
+      ],
+      "canonical_name": "insulin resistance",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:050",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "stroke"
+      ],
+      "canonical_name": "stroke",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:051",
+      "frequency": 1,
+      "entity_type": "population",
+      "surface_forms": [
+        "TIA"
+      ],
+      "canonical_name": "TIA",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+      ]
+    },
+    {
+      "entity_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-entity:052",
+      "frequency": 1,
+      "entity_type": "drug",
+      "surface_forms": [
+        "ticagrelor"
+      ],
+      "canonical_name": "ticagrelor",
+      "linked_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+      ]
+    }
+  ]
+}

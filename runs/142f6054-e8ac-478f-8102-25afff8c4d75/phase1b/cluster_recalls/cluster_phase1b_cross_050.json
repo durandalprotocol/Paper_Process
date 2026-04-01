@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.546,
+      "content": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patien",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.535,
+      "content": "This meta-analysis provides a different perspective for evaluating the magnitude of suboptimal responses to semaglutide in patients with obesity and with and without type 2 diabetes. While it builds upon previously published RCTs, its key distinction lies in the analytical focus, specifically the systematic evaluation of the limitations in achieving core therapeutic endpoints directly associated with the metabolic actions of semaglutide. Importantly, this study does not seek to detract from the substantial body of evidence supporting semaglutide’s clinical utility, which remains one of the major revolutions in metabolic care of the 21 ^ s t century, but rather to draw attention to the unmet need that still exists, while also alerting clinicians to an important subgroup of patients who may have a suboptimal response and thus require additional care without stigmatizing these patients. Eme",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0009",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.504,
+      "content": "A pooled proportion was performed to assess those who did not achieve weight reduction in patients with obesity and patients with T2DM. The dose of semaglutide standardized for this analysis was 2.4 ~ m g in patients without T2DM and 1 mg in patients with T2DM.11-19 Among the patients without T2DM, 14.1% 95% confidence interval [CI]: 12.2-16.2; I 2:44.7% ) and 30.1% 95% CI: 25.6-35.0; I 2:81.6% ) did not achieve 25% or 210% weight reduction. Lastly, among the patients with T2DM, 46.1% 95% CI: 42.9-49.3; I 2:76.4% ) did not achieve 25% weight reduction (Table 1). Subsequently, the proportion of patients who did not achieve 15% and 20% weight reduction was evaluated, with results ranging between 50% - 70% in patients without T2DM and 90% - 95% in patients with T2DM (Table S4). Only one study had assessed patients with obesity and T2DM (STEP 2) treated with 2.4 m g of semaglutide and report",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0004",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:012"
+    },
+    {
+      "type": "table",
+      "score": 0.495,
+      "content": "Table 1. Pooled prevalence of suboptimal therapeutic response in weight reduction Columns: , Sample size, n, Studies, n, ≥5% Weight reduction (%) (95% CI), I² (%), Subgroup difference, Sample size, n, Studies, n, ≥10% Weight reduction (%) (95% CI), I² (%), Subgroup difference Non-DM Overall; Sample size, n=3,179; Studies, n=9; ≥5% Weight reduction (%) (95% CI)=14.06 (12.19-16.17); I² (%)=44.7; Subgroup difference=-; Sample size, n=3,179; Studies, n=9; ≥10% Weight reduction (%) (95% CI)=30.09 (25.57-35.03); I² (%)=81.6; Subgroup difference=- Duration of the study",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0016",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "table",
+      "score": 0.49,
+      "content": "Figure 5. The proportion of patients who lost weight while taking tirzepatide or other drugs. CI = confidence interval. Columns: Study or Subgroup, Experimental, Control, Weight, Odds Ratio M-H, Random, 95% CI, Odds Ratio M-H, Random, 95% CI Study or Subgroup=Events; Experimental=Total; Control=Events; Weight=Total Study or Subgroup=Inagaki et al. 2022; Experimental=97; Control=159; Weight=17; Odds Ratio M-H, Random, 95% CI=159; Odds Ratio M-H, Random, 95% CI=49.2%; 13.07 [7.20,23.70] Study or Subgroup=Lingway et al. 2023; Experimental=286; Control=461; Weight=235; Odds Ratio M-H, Random, 95% CI=461; Odds Ratio M-H, Random, 95% CI=50.8%; 1.57 [1.21,2.04]",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0013",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "table",
+      "score": 0.481,
+      "content": "4E Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Total Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Total Weight=Mean; Mean difference IV, Random, 95% CI=SD Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-23.42; Placebo=30.63; Total Weight=24; Mean difference IV, Random, 95% CI=-7.2; Mean difference IV, Random, 95% CI=36; 24; 29.1%; -16.22 [-35.13, -2.69] Study or Subgroup=Lind et al 2015 (Placebo); Liraglutide 1.8 mg=-35.13; Placebo=61.44; Total Weight=58; Mean difference IV, Random, 95% CI=-1.08; Mean difference IV, Random, 95% CI=53.69; 55; 26.8%; -34.05 [-55.30, -12.80]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0039",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021"
+    },
+    {
+      "type": "chunk",
+      "score": 0.477,
+      "content": "Outcomes data for type 2 diabetes were considered for the group of obesity medications in aggregate. The panel acknowledges that drugs in the GLP-1 ( + ) category demonstrate superiority for glycemic control (hemoglobin A1c), MACE, and mortality. In adults with overweight or obesity and type 2 diabetes: • Mean weight change (kg): Obesity medications may result in a trivial reduction in body weight (mean difference 0.21 ~ k g lower; 95% CI 0.27 to 0.14 lower; low certainty; 10 studies, n = 4024. ). • Body weight percentage change: Obesity medications may result in a small reduction in body weight percentage (mean difference 2.67% points lower; 95% CI 3.00 to 2.58 lower; low certainty; 13 studies, n = 5322 ). • Weight loss 5% : Obesity medications probably result in a large increase in the proportion achieving 5% weight loss (about 329 more per 1000;95% CI 237 to 439 more; moderate certain",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0024",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:031"
+    },
+    {
+      "type": "table",
+      "score": 0.477,
+      "content": "2C Columns: Study or Subgroup, Liraglutide 1.2mg, Placebo, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2mg=SD; Placebo=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Nauck et al 2009 (Placebo); Liraglutide 1.2mg=-2.6; Placebo=0.2; Weight=242; Mean difference IV, Random, 95% CI=-1.5; Mean difference IV, Random, 95% CI=0.3; 121; 50.0%; -1.10 [-1.16, -1.04] Study or Subgroup=Zinman et al 2009 (Placebo); Liraglutide 1.2mg=-1; Placebo=0.3; Weight=177; Mean difference IV, Random, 95% CI=-0.6; Mean difference IV, Random, 95% CI=0.3; 177; 50.0%; -0.40 [-0.46, -0.34]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0021",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
+    },
+    {
+      "type": "table",
+      "score": 0.475,
+      "content": "3B Columns: Study or Subgroup, Lirglitide 1.2 mg, OAD, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Lirglitide 1.2 mg=SD; OAD=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=C J Li et al 2014 (Vildagliptin); Lirglitide 1.2 mg=-1.5; OAD=0.16; Weight=68; Mean difference IV, Random, 95% CI=-1.23; Mean difference IV, Random, 95% CI=0.12; 68; 24.9%; -0.27 [-0.32, -0.22] Study or Subgroup=Garber et al 2009 (Glimepiride); Lirglitide 1.2 mg=-0.84; OAD=0.08; Weight=251; Mean difference IV, Random, 95% CI=-0.51; Mean difference IV, Random, 95% CI=0.08; 248; 25.2%; -0.33 [-0.34, -0.32]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0028",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+    },
+    {
+      "type": "table",
+      "score": 0.473,
+      "content": "3F Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Mean difference, IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Mean difference=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total; Weight Study or Subgroup=Bizino et al 2019 (Placebo); Liraglutide 1.8 mg=-1.1; Placebo=1; Mean difference=22; IV, Random, 95% CI=-0.7; Mean difference IV, Random, 95% CI=0.9; 28; 13.6%; -0.40 [-0.93,0.13] Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-1; Placebo=0.9; Mean difference=24; IV, Random, 95% CI=-0.7; Mean difference IV, Random, 95% CI=1.3; 24; 13.0%; -0.30 [-0.93,0.33]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0032",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+    }
+  ],
+  "claim_ids": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:016"
+  ],
+  "cluster_id": "phase1b:cross:050",
+  "source_papers": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+  ]
+}

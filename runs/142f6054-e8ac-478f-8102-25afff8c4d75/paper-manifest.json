@@ -1,0 +1,87 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "input_root": "paper-assets",
+  "paper_count": 10,
+  "papers": [
+    {
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "content_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/content/content.json",
+      "markdown_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/full.md",
+      "layout_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/parse-artifact-manifest.json",
+      "image_count": 113
+    },
+    {
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "content_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/content/content.json",
+      "markdown_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/full.md",
+      "layout_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/parse-artifact-manifest.json",
+      "image_count": 10
+    },
+    {
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "content_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/content/content.json",
+      "markdown_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/full.md",
+      "layout_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/parse-artifact-manifest.json",
+      "image_count": 9
+    },
+    {
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "content_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/content/content.json",
+      "markdown_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/full.md",
+      "layout_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/parse-artifact-manifest.json",
+      "image_count": 5
+    },
+    {
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "content_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/content/content.json",
+      "markdown_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/full.md",
+      "layout_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/parse-artifact-manifest.json",
+      "image_count": 11
+    },
+    {
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "content_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/content/content.json",
+      "markdown_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru/full.md",
+      "layout_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/parse-artifact-manifest.json",
+      "image_count": 5
+    },
+    {
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "content_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/content/content.json",
+      "markdown_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/full.md",
+      "layout_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/parse-artifact-manifest.json",
+      "image_count": 5
+    },
+    {
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "content_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/content/content.json",
+      "markdown_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/full.md",
+      "layout_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/parse-artifact-manifest.json",
+      "image_count": 10
+    },
+    {
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "content_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/content/content.json",
+      "markdown_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/full.md",
+      "layout_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/parse-artifact-manifest.json",
+      "image_count": 37
+    },
+    {
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "content_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/content/content.json",
+      "markdown_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/mineru/full.md",
+      "layout_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/mineru/layout.json",
+      "parse_manifest_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/parse-artifact-manifest.json",
+      "image_count": 8
+    }
+  ]
+}

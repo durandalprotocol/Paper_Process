@@ -1,0 +1,559 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:07:12Z",
+  "items": [
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0001",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:003",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Background. Patients with chronic kidney disease (CKD) are frequently hospitalized for heart failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors improve cardiorenal outcomes in CKD and heart failure, at least in estimated glomerular filtration rate (eGFR) ranges 20 - 60 \\ m l/m i n/1.73 \\ m ² , possibly through direct cardiac effects. In the cardiac imaging sub-studies of the Renal Lifecycle Trial, we aim to establish the effects of SGLT2-inhibition on cardiac structure and function in patients with advanced CKD, kidney failure and in kidney transplant recipients. Methods. In the Renal Lifecycle Trial, patients with advanced CKD (eGFR 25 \\ m l/m i n/1.73 \\ m ² . ), those treated with hemodialysis or peritoneal dialysis (PD) or kidney transplant recipients (eGFR 45 \\ m l/m i n/1.73 \\ m ² ) ), are randomized to receive either dapagliflozin or placebo. The echocardiography sub-study (acronym: STOP-HF-in-PD) will enroll 100 PD-treated patients, who undergo echocardiography at baseline, and at 6 and 12 months post-randomization. In the cardiac magnetic resonance imaging (MRI) sub-study, 250 Renal Lifecycle Trial participants across all three groups (i.e. advanced CKD, dialysis, kidney transplant recipients), including a subset of STOP-HF-in-PD participants, will undergo cardiac MRI at baseline, and at 12 months post-randomization. The primary endpoint of STOP-HF-in-PD is the difference in left ventricular global longitudinal strain, a measure of cardiac function, after 6-months of dapagliflozin compared to placebo. For the cardiac MRI sub-study, the primary endpoint is the difference of indexed left ventricular mass after 12 months of dapagliflozin compared to placebo.",
+      "char_start": 0,
+      "char_end": 1700,
+      "word_count": 253,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:003",
+        "heading": "ABSTRACT",
+        "heading_norm": "abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0002",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:003",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Conclusions. The Renal Lifecycle Trial cardiac imaging sub-studies will generate novel data on the effects of SGLT2-inhibition on cardiac structure and function in a population with advanced CKD, in whom SGLT2-inhibitor induced cardiovascular protection remains to be established. Clinical Trial Registration: The Renal Lifecycle Trial and its sub-studies are registered at ClinicalTrials.gov under registration number NCT05374291.",
+      "char_start": 1703,
+      "char_end": 2134,
+      "word_count": 56,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:003",
+        "heading": "ABSTRACT",
+        "heading_norm": "abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0003",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Conclusion: The Renal Lifecycle Trial cardiac imaging sub-studies will generate novel insights into the mechanisms underlying the cardiac effects of SGTL2 inhibition in both advanced CKD and peritoneal dialysis. Karsten, M., et al. Clinical Kidney Journal (2025) l.jakulj@amsterdamumc.nl @CKJsocial",
+      "char_start": 0,
+      "char_end": 298,
+      "word_count": 39,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004",
+        "heading": "GRAPHICAL ABSTRACT",
+        "heading_norm": "graphical abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0004",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:006",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "• Declining kidney function is paralleled by rising cardiovascular risk, peaking in patients with kidney failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors consistently provide cardiovascular protection independent of estimated glomerular filtration rate (eGFR), with clinical evidence down to an eGFR of 20 m l/m i n/1.73 m ² . • Preclinical studies suggest kidney-independent SGLT2-inhibitor induced cardiac effects.",
+      "char_start": 0,
+      "char_end": 427,
+      "word_count": 56,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:006",
+        "heading": "What was known:",
+        "heading_norm": "what was known:",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0005",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:007",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The cardiac echography sub-study of the Renal Lifecycle Trial will evaluate the impact of SGLT2-inhibitors on cardiac function in patients receiving peritoneal dialysis (PD). . The cardiac magnetic resonance imaging sub-study will assess the impact of SGLT2-inhibitors on cardiac remodeling in a broader cohort with advanced chronic kidney disease (CKD).",
+      "char_start": 0,
+      "char_end": 354,
+      "word_count": 50,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:007",
+        "heading": "This study adds:",
+        "heading_norm": "this study adds:",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0006",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:008",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "· These sub-studies will generate novel clinical insights into the mechanisms underlying SGLT2-inhibitor induced cardiac effects in a broad population with advanced CKD, as well as PD patients without substantial residual kidney function. This will enhance understanding of mechanisms of SGLT2-inhibitor induced cardio-protection and help clinical decisionmaking in this high-risk, yet far understudied population.",
+      "char_start": 0,
+      "char_end": 414,
+      "word_count": 54,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:008",
+        "heading": "Potential impact:",
+        "heading_norm": "potential impact:",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0007",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:011",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The design and study protocol of the Renal Lifecycle Trial is described elsewhere in detail [10]. In short, a total of 1750 patients with advanced CKD and kidney failure will be randomized to treatment with dapagliflozin 10 ~ m g per day or a matching placebo, while continuing standard clinical care. Participants will be recruited from three subgroups: (i) advanced nondialysis-dependent CKD with an eGFR < 25 ~ m l/m i n/1.73 ~ m ² on a stable dose of a renin-angiotensin-aldosterone system inhibitor for at least 4 weeks prior to inclusion; (ii) dialysis-dependent CKD, either hemodialysis (HD) or peritoneal dialysis (PD); and (iii) kidney transplant recipients with an eGFR 45 \\ m l/m i n/1.73 m ² . The Renal Lifecycle Trial is an endpoint-driven trial, ending when 468 first primary outcomes have occurred. The primary endpoint is a composite of incident hospitalization for heart failure, all-cause mortality or, for those not treated with dialysis, kidney failure (i.e. start of dialysis > 1 month, receiving a kidney transplant or death due to kidney failure). Participants who switch categories during the trial (e.g. patients who receive a kidney transplant) will remain on their allocated treatment. The two embedded cardiac imaging sub-studies are the echocardiography sub-study (acronym: STOP-HF-in-PD) and the cardiac magnetic resonance imaging (MRI) sub-study. The studies are performed in specific subpopulations of the overarching Renal Lifecycle Trial, with an overlap between the sub-studies, as a subset of echocardiography sub-study participants is also enrolled in the cardiac MRI sub-study (Fig. 1).",
+      "char_start": 0,
+      "char_end": 1625,
+      "word_count": 251,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:011",
+        "heading": "Trial design",
+        "heading_norm": "trial design",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0008",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:012",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The echocardiography sub-study will enroll 100 patients treated with PD, who are randomized in the Renal Lifecycle Trial. Patients are recruited by their nephrologists at the outpatient clinics of 22 Renal Lifecycle Trial sites across Australia, Belgium, the Netherlands, and Singapore. There are no additional eligibility criteria for participation in this sub-study, other than those of the overarching Renal Lifecycle Trial and currently treated with PD (Table 1). The cardiac MRI sub-study aims to recruit 250 Renal Lifecycle Trial participants across all three patient groups (i.e. advanced CKD, dialysis, and kidney transplant recipients). Recruitment takes place at 20 Renal Lifecycle Trial sites across Australia, Belgium, the Netherlands, and Singapore. Thirteen of those sites also enroll for the echocardiography sub-study. Additional exclusion criteria for the cardiac MRI sub-study are contra-indications to undergo a cardiac MRI, including claustrophobia (Table 1). All participants in the echocardiography sub-study who are able to undergo a cardiac MRI, are eligible to participate in the cardiac MRI sub-study (Fig. 1). Patients are randomized 1:1 to either dapagliflozin 10 \\ m g once daily or matching placebo by the web-based randomization program ALEA using a minimization randomization method, balancing for subgroups (i.e. advanced CKD, dialysis, kidney transplant recipients), type 2 diabetes mellitus, center, participation in the echocardiography sub-study, and participation in the cardiac MRI sub-study [10].",
+      "char_start": 0,
+      "char_end": 1536,
+      "word_count": 218,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:012",
+        "heading": "Study population, randomization, and enrollment",
+        "heading_norm": "study population, randomization, and enrollment",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0009",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:012",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The two sub-studies were independently conceived and designed and investigate different potential cardiac effects of SGLT2-inhibition in patients with advanced CKD. The cardiac MRI sub-study focuses on changes in cardiac structure and the echocardiography on changes in cardiac function, respectively. The sub-studies were integrated within the Renal Lifecycle Trial to maximize scientific yield, as both sub-studies will generate complementary mechanistic insights in terms of cardiac effects accomplished by SGLT2-inhibition in patients with advanced CKD. The echocardiography sub-study exclusively enrolls patients treated with dialysis, as these patients mostly lack (substantial) residual kidney function, allowing us to study the (largely) kidney-independent effects of SGLT2-inhibition on cardiac function. Furthermore, to allow for consistent longitudinal assessment of cardiac functional parameters, we chose to exclusively include PD-treated participants, as these patients exhibit a more stable volume status compared to HD-treated patients.",
+      "char_start": 1540,
+      "char_end": 2592,
+      "word_count": 136,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:012",
+        "heading": "Study population, randomization, and enrollment",
+        "heading_norm": "study population, randomization, and enrollment",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0010",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:013",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The baseline, 6-month, and 12-month (for patients still on PD) Renal Lifecycle Trial study visits are complemented by an *Study procedure only performed in participants who still receive PD treatment at that time point. ^ 424 h urine collection not applicable for anuric patients. echocardiography, a 6-minute walking test (6MWT), the Kansas City Cardiomyopathy Questionnaire 12 (KCCQ-12) and biobanking of blood, ^ 24 ~ h ~ urine (if not anuric) and peritoneal dialysate effluent. Measurements will be performed within a time window of 28 days around the study visit. At every Renal Lifecycle Trial visit (except for the safety and 3-month visit), routine clinical data are collected, including PD prescription, average daily ultrafiltration volumes of the past 4 weeks, and peritoneal transport data acquired via peritoneal equilibrium tests.",
+      "char_start": 0,
+      "char_end": 844,
+      "word_count": 128,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:013",
+        "heading": "Study procedures echocardiography sub-study",
+        "heading_norm": "study procedures echocardiography sub-study",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0011",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:014",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Transthoracic echocardiography is performed by experienced echocardiographists at the study sites using local equipment and following a predetermined study protocol. In accordance with the European Association of Cardiovascular Imaging and American Society of Echocardiography guidelines [20,21]. A standard echocardiogram will be performed including focused four-, two-, and three-chamber views. All images will be pseudonymized and centrally analyzed by a blinded experienced analyst using ViewPoint 6 with EchoPACTM software (GE Healthcare, Horten, Norway). For LV-GLS analysis, the 2D apical four-, two-, and three-chamber views are used for speckletracking echocardiography. The echocardiography is accompanied by a body composition measurement to account for possible overhydration, using the locally available body composition measurement equipment.",
+      "char_start": 0,
+      "char_end": 856,
+      "word_count": 110,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:014",
+        "heading": "Echocardiography and body composition measurement",
+        "heading_norm": "echocardiography and body composition measurement",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0012",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:015",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The 6-minute walking text (6MWT) is performed following the American Thoracic Society guidelines by the local research staff [22]. Participants are asked to walk as far as possible in 6 minutes on a demarcated circuit. Besides the distance walked, the per- ceived exhaustion and dyspnea indicated on the 10-point Borgscale is recorded before and after the test.",
+      "char_start": 0,
+      "char_end": 361,
+      "word_count": 57,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:015",
+        "heading": "Six-Minute Walking Test (6MWT)",
+        "heading_norm": "six-minute walking test (6mwt)",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0013",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:016",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The KCCQ-12 is a heart failure focused questionnaire assessing health status [23]. On a 0-to-100-point scale, scores are given for physical limitation, symptom frequency, quality of life, and social limitation, and an overall score.",
+      "char_start": 0,
+      "char_end": 232,
+      "word_count": 34,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:016",
+        "heading": "Kansas City Cardiomyopathy Questionnaire (KCCQ)-12",
+        "heading_norm": "kansas city cardiomyopathy questionnaire (kccq)-12",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0014",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "At the baseline, 6-month, and 12-month visits of the echocardiography sub-study, 5 ml of serum, 14.5 ~ m l of plasma, 100 ~ m l of peritoneal dialysis effluent, and a 24-h urine sample (if not anuric) are collected and processed for biobanking following a standardized protocol.\n\nThe baseline and 12-month Renal Lifecycle Trial visits are expanded with a noncontrast cardiac MRI, within a time window of 28 days.",
+      "char_start": 0,
+      "char_end": 132,
+      "word_count": 69,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:017",
+        "heading": "STOP-HF-in-PD biobank",
+        "heading_norm": "stop-hf-in-pd biobank",
+        "section_type": "OTHER",
+        "priority": 2,
+        "merged_section_ids": [
+          "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:017",
+          "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:018"
+        ],
+        "merged_headings": [
+          "STOP-HF-in-PD biobank",
+          "Study procedures cardiac MRI sub-study"
+        ]
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0015",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "A noncontrast cardiac MRI is performed at the participating sites using the locally available 1.5 or 3 Tesla scanner. The scanprotocol is electrocardiogram-gated and according to the standardized cine imaging protocol. In short, imaging includes apical four-, three-, and two-chamber views and a full short-axis cinestack covering the entire heart in systole and diastole. Scans are conducted fasting and, in HD patients, within 24 hours postdialysis to approximate the patient’s dry-weight. All cardiac MRI data will be pseudonymized and sent for artificial intelligence aAdapted from Bakker et al. [10] Abbreviations: CKD, chronic kidney disease; eGFR, estimated glomerular filtration rate; HD, hemodialysis; MRI, magnetic resonance imaging; PD, peritoneal dialysis; SGLT2, sodium-glucose co-transporter 2. based blinded analysis by a central core laboratory (MYCARDIUM AI Ltd, UK).\n\nThe primary objective of the echocardiography sub-study is to determine the difference in LV-GLS after 6 months of dapagliflozin compared to placebo.",
+      "char_start": 0,
+      "char_end": 149,
+      "word_count": 146,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019",
+        "heading": "Cardiac MRI",
+        "heading_norm": "cardiac mri",
+        "section_type": "OTHER",
+        "priority": 2,
+        "merged_section_ids": [
+          "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019",
+          "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:021"
+        ],
+        "merged_headings": [
+          "Cardiac MRI",
+          "Primary objective"
+        ]
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0016",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:022",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "As secondary outcomes, we will assess the difference in LV-GLS after 12 months of dapagliflozin compared to placebo. Other secondary objectives are the differences between dapagliflozin compared to placebo for additional echocardiographic parameters representative of HFpEF (i.e. E/e’-ratio, left atrial volume index, left atrial strain, tricuspid velocity), left ventricular ejection fraction and LVMi, after 6 and 12 months post-randomization, respectively. We will explore differences between intervention groups in PD-related outcomes after 6- and 12-months post-randomization, including: physical functioning, 24 h urine volume and residual eGFR, average daily ultrafiltration volume, peritoneal glucose exposure, and peritoneal membrane characteristics.\n\nThe primary objective of the cardiac MRI sub-study is to determine the difference in LVMi after 12 months dapagliflozin compared with placebo.",
+      "char_start": 0,
+      "char_end": 142,
+      "word_count": 118,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:022",
+        "heading": "Secondary and exploratory objectives",
+        "heading_norm": "secondary and exploratory objectives",
+        "section_type": "OTHER",
+        "priority": 2,
+        "merged_section_ids": [
+          "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:022",
+          "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:024"
+        ],
+        "merged_headings": [
+          "Secondary and exploratory objectives",
+          "Primary objective"
+        ]
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0017",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:025",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters: non-indexed LVM, indexed left atrial volume, non-indexed left atrial volume, indexed left and right ventricular end-diastolic volume, indexed left and right ventricular end systolic volume, and ejection fraction.",
+      "char_start": 0,
+      "char_end": 343,
+      "word_count": 45,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:025",
+        "heading": "Secondary objectives",
+        "heading_norm": "secondary objectives",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0018",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:026",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "A subset of subjects treated with PD participate in both cardiac imaging sub-studies. In this subgroup we aim to investigate, across intervention groups, whether changes in LV-GLS are associated with changes in LVMi from baseline to 12 months, and whether early changes in LV-GLS at 6 months are associated with changes in LVMi at 12 months.",
+      "char_start": 0,
+      "char_end": 341,
+      "word_count": 56,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:026",
+        "heading": "Objective combined cardiac imaging sub-studies",
+        "heading_norm": "objective combined cardiac imaging sub-studies",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0019",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:030",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The primary endpoints of both cardiac imaging sub-studies, as well as their secondary endpoints will be analyzed using analysis of covariance based on an intention-to-treat principle on the full analysis set, with treatment group as fixed effect and adjusting for baseline values. A P value of < . 05 is considered statistically significant. Prespecified exploratory subgroups of both cardiac imaging studies in which the primary outcome will be analyzed, include sex, the presence of type 2 diabetes mellitus or anuria at baseline and a medical history of heart failure. In addition, for the echocardiography substudy prespecified subgroups will be based on PD-treatment vintage _ 2 years or > 2 years) and for the cardiac MRI substudy, the patient category (i.e. advanced CKD, HD, PD, or kidney transplant recipients). Patients who switch categories during the trial will be analyzed according to their category at the time of randomization.",
+      "char_start": 0,
+      "char_end": 943,
+      "word_count": 147,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:030",
+        "heading": "Primary and secondary outcomes",
+        "heading_norm": "primary and secondary outcomes",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0020",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:031",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "We will use linear mixed-effects models to evaluate associations in changes in LV-GLS and LVMi from baseline to 12 months. Time (baseline and 12-months) and treatment will be included as fixed effects and subject as random intercept. In addition, we will use linear regression to assess whether changes in cardiac function (as reflected by change in LV-GLS from baseline to 6 months) are associated with LVMi at 12 months, corrected for LVMi at baseline, stratified for intervention group.",
+      "char_start": 0,
+      "char_end": 489,
+      "word_count": 78,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:031",
+        "heading": "Outcome combined cardiac imaging sub-studies",
+        "heading_norm": "outcome combined cardiac imaging sub-studies",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0021",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:033",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The echocardiography sub-study is coordinated by researchers at the Amsterdam University Medical Center in the Netherlands and the cardiac MRI sub-study by investigators at The George Institute for Global Health in Sydney Australia. The overarching Renal Lifecycle Trial (NCT05374291) is overseen by a steering committee comprising members from university medical centers in the Netherlands, Belgium, Germany, Spain, Singapore, and Australia. This committee supervises trial design, protocol, conduct, and data management. An independent Data Safety Monitoring Board monitors study progress, efficacy, and safety, and advises on trial continuation.",
+      "char_start": 0,
+      "char_end": 648,
+      "word_count": 87,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:033",
+        "heading": "Trial organization",
+        "heading_norm": "trial organization",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0022",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "SGLT2-inhibitors have an acceptable risk profile and improve survival, kidney, and CV outcomes in cardio-kidney-metabolic disease [5,32]. The ongoing Renal Lifecycle Trial is investigating whether these benefits extend to patients with advanced CKD, who face the highest cardiovascular burden and mortality risks [10]. Preclinical studies support cardiovascular efficacy of SGLT2-inhibitors, regardless of kidney function, through kidneyindependent cardiac mechanisms [13,15]. The two cardiac imaging sub-studies will generate novel clinical knowledge on SGLT2- inhibition induced cardio-modulation in advanced CKD. This is a unique opportunity, as such a large international trial is unlikely to be repeated in this population, due to the modest cost- benefit ratio for manufacturers, compared to the large populations with cardio-kidney-metabolic disease and less advanced CKD, in which SGLT2-inhibitors have convincingly established their place as first-choice cardio-kidney-metabolic protective agents.",
+      "char_start": 0,
+      "char_end": 1006,
+      "word_count": 130,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The echocardiography sub-study will establish the effects of dapagliflozin on cardiac function (i.e. LV-GLS), physical functioning (i.e. 6MWT, KCCQ-12) and PD-related outcomes in 100 PD-treated patients. LV-GLS, a sensitive marker of early cardiac dysfunction and a strong predictor of cardiovascular outcomes and mortality [33,34], is associated with a reduced quality of life in advanced CKD [35]. Furthermore, it outperforms left ventricular ejection fraction in detecting subclinical impairment [33], and is frequently reduced in CKD [25,34]. While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown. Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint (Table 2). In contrast, this echocardiography sub-study exclusively enrolls PD-treated patients, as the continuous ultrafiltration in PD is often preferred in patients with heart failure [39], and avoids the large, intermittent fluid shifts associated with HD, which can confound echocardiographic measurements. Overhydration will be corrected using body composition measurement or left ventricular end-diastolic volume measurements. Finally, all images will be analyzed by a single expert to minimize inter-observer variability, which is inherently low for LV-GLS measurements [40]. Furthermore, it remains unclear whether SGLT2-inhibition improves exercise performance or quality of life in patients",
+      "char_start": 1008,
+      "char_end": 2768,
+      "word_count": 241,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "cipients. ofph asu aA selection of secondary outcomes is shown (only concerning TTE or cardiac MRI readouts, CV endpoints or measures of physical functionality) at the longest follow-up time. cBased on a morning spot urine collection (only applicable to patients who are on dialysis and have a urine output >500 ml/day). ays rfor dThe type of imaging is not described. Abbreviations: ACVD, atherosclerotic cardiovascular disease; BMI, body mass index; DT, mitral valve deceleration time; E/A ratio, early to atrial filling velocity ratio; E/e’-ratio, ratio of early mitral inflow velocity (E) to early diastolic llthic ftve mitral annular velocity (e\u0006); HFA-PEFF, Heart Failure Association Pre-test assessment, Echocardiography & natriuretic peptides, Functional testing, and Final etiological diagnosis; LAVi, indexed left atrial volume, LA, left atrial; LVEF, left ventricular ejection fraction; LVEDVi, indexed left ventricular end-diastolic volume; LVESVi, indexed left ventricular end systolic volume; LV RWT, left ventricular relative wall thickness, MACE, major adverse cardiovascular with kidney failure. In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo [41], and a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction, findings consistent with the DELIVER trial [9,42]. Hence, including the 6MWT and KCCQ-12 in the echocardiography sub-study, will add understanding of the patient-perceived and functional benefits of SGLT2-inhibition in kidney failure. In addition, STOP-HF-in-PD will allow for exploratory assessment of the effects of SGLT2-inhibitors on peritoneal ultrafiltration, peritoneal transport characteristics, and residual kidney function. Preclinical studies suggest that SGLT2-inhibitors may preserve the peritoneal membrane and enhance ultrafiltration, thereby potentially extending PD technique survival, although these observations are inconsistent and require clinical validation [14].",
+      "char_start": 2771,
+      "char_end": 4799,
+      "word_count": 268,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The cardiac MRI sub-study will establish whether dapagliflozin slows left ventricular hypertrophy progression in 250 participants from the overall Renal Lifecycle Trial study population. Left ventricular hypertrophy, present even in early CKD and worsening with progressing to kidney failure [43,44], is a strong predictor for major adverse cardiovascular events, all-cause and cardiovascular mortality [17,45,46]. Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]. Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect. The cardiac MRI sub-study will thus provide novel insights into the effect of 12-months dapagliflozin on cardiac structure in a large population with advanced CKD. To our knowledge, there is one other ongoing single-center trial (NCT05179668) in 108 patients on maintenance HD with change in LVMi after 6-month SGLT2-inhibitor treatment as its primary outcome, while four smaller single-center randomized clinical trials are evaluating cardiac MRI-derived LVMi as secondary endpoints (Table 2).",
+      "char_start": 4823,
+      "char_end": 6459,
+      "word_count": 223,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0026",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Finally, a subset of participants treated with PD will undergo both echocardiography and cardiac MRI, allowing us to explore whether changes in myocardial function, as measured with LV-GLS, are associated with concurrent changes in cardiac structure, as measured with LVMi, after 12 months. This provides a unique opportunity to analyze the relationship between cardiac function and structure in dialysis treated patients and how this is affected by dapagliflozin. This will provide insight in the value of cardiac MRI and less costly and more accessible echocardiographic techniques to identify patients at the highest heart failure risk and those that may benefit from SGLT2-inhibition induced cardio-protection. This may result in an easily applicable means for personalized care for patients with advanced CKD, a highly heterogeneous patient group. In conclusion, the Renal Lifecycle Trial cardiac imaging substudies will establish the cardiac effects of SGLT2-inhibitors in patients lacking substantial kidney function and will generate novel data on the mechanisms underpinning the putative cardio-protective effects of SGLT2-inhibitors in this high-risk, yet understudied population with advanced CKD.",
+      "char_start": 6461,
+      "char_end": 7669,
+      "word_count": 171,
+      "source_ref": {
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0027",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "GRAPHICAL ABSTRACT Columns: SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD. SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=Renal Lifecycle Trial; Echocardiography sub-study; Cardiac MRI sub-study SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=N ~ 1750 • Advanced CKD (eGFR ≤ 25) • Hemodialysis or peritoneal dialysis • Kidney transplant recipients (eGFR ≤ 45); N = 100 Peritoneal dialysis; N = 250 Advanced CKD, HD/PD, kidney transplant SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=Dapagliflozin 10 mg daily 1:1 Placebo; Echocardiography Baseline and 6 months (and 12 months if still on PD); Cardiac MRI Baseline and 12 months",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 198,
+      "source_ref": {
+        "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:001",
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004",
+        "section_type": "ABSTRACT"
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0028",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 1: Inclusion and exclusion criteria Renal Lifecycle Trial and Cardiac Imaging Sub-studiesa. Columns: Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation). Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation).=In addition, all participants must meet all criteria listed below: · Age ≥18 years. · Willing to sign informed consent. Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation).=Exclusion criteria · Mentally incapacitated subjects who are not able to sign informed consent. · Diagnosis of type 1 diabetes mellitus. · Concurrent use of a SGLT2-inhibitor. · History ≥2 urinary tract or genital infections within the past 6 months. · Life expectancy <6 months, as judged by the treating physician. · Planned initiation of dialysis <3 months or scheduled kidney transplantation <6 months. · Initiation or intensification of systemic immunosuppressive treatment for renal disease within 6 months. · Active malignancy, except for treated basal or squamous cell skin carcinoma. · History of severe hypersensitivity or hepatic impairment (Child-Pugh class C). · History of severe non-adherence to medical treatments or unwillingness to comply to study procedures. · Pregnancy or breastfeeding. · Presence of any non-renal organ transplant. · Severe lactose intolerance. Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation).=Additional exclusion criteria for the cardiac MRI sub-study: · Severe claustrophobia. · Absolute contra-indication for cardiac MRI.",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 483,
+      "source_ref": {
+        "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:002",
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019",
+        "section_type": "OTHER"
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0029",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "cipients. Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT05179668 (DAPA-HD); Country=Austria; Design=Double-blind single-center RCT; N=108; Study population=Maintenance HD AND BMI <45 kg/m2; Intervention=Dapagliflozin 10 mg/day OR placebo for 6 months; Primary outcome=LVMi (cardiac MRI) at 6 months; Secondary \\( outcomes^a \\)=At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis Study=NCT06182839 (CARe-MRI); Country=Canada; Design=Double-blind single-center RCT; N=92; Study population=eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc; Intervention=Canagliflozin 300 mg/day OR placebo for 12 months; Primary outcome=LVM to volume ratio (cardiac MRI) at 12 months; Secondary \\( outcomes^a \\)=At 12 months: cardiac MRI: LV and atrial volumes, LV-strain, myocardial edema, fibrosis and oxygenation reserve, Other: MACE, all-cause mortality, progression to kidney failure; 6MWT, KCCQ, dyspnea score and NT-proBNP Study=NCT06249932 (EMPA-RRED); Country=Taiwan; Design=Single-blind two-center RCT; N=95; Study population=Maintenance HD AND LV-EF <50%; Intervention=Empagliflozin 25 mg/day OR placebo for 24 weeks; Primary outcome=LV mass (cardiac MRIb) at 24 weeks; Secondary \\( outcomes^a \\)=At 24 weeks: cardiac MRIb: LVMi, LVESVi, LVEDVi, LAVi, LVEF, GLS TTEb: LVESVi, LVEDVi, LAVi, LVEF, LVMi, GLS, LV RWT, E/A ratio, DT, TRPG Other: NT-proBNP, KCCQ, MACE, all-cause mortality, hospitalization for heart failure",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 221,
+      "source_ref": {
+        "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:003",
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0030",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 2: Continued Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT04906213 (CREST-KT); Country=United States; Design=Double-blind single-center RCT; N=72; Study population=Kidney transplant recipients with eGFR ≥30 ml/min/1.73 m²; Intervention=Empagliflozin 10 mg/day OR placebo; Primary outcome=eGFR after 18 months AND cardiac structure (3D-TTE); Secondary \\( outcomes^a \\)=None described Study=NCT05938712 (HALLMARK); Country=Canada; Design=Open-label single-center RCT; N=20; Study population=kidney transplant recipients with eGFR ≥20 ml/min/1.73 m²; Intervention=Dapagliflozin 10 mg/day OR semaglutide up-titrated as tolerated from 0.25 mg to 1 mg once weekly; Primary outcome=Proximal tubular natriuresis at 12 weeks; Secondary \\( outcomes^a \\)=At 12 weeks: TTE: diastolic function",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 101,
+      "source_ref": {
+        "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:004",
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0031",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:013",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "*Study procedure only performed in participants who still receive PD treatment at that time point. ^ 424 h urine collection not applicable for anuric patients. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 28,
+      "source_ref": {
+        "figure_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:figure:001",
+        "figure_type": "other",
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:013",
+        "section_type": "OTHER"
+      }
+    }
+  ],
+  "summary": {
+    "chunk_count": 31,
+    "by_source_type": {
+      "section": 26,
+      "table": 4,
+      "figure": 1
+    },
+    "priority_section_chunk_count": 26
+  }
+}

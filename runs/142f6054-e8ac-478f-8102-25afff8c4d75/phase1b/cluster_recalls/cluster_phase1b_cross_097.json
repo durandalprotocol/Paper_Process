@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.584,
+      "content": "Serum concentrations of HBM9378 post single SC dose were measured in the 40 subjects received HBM9378. PK parameters are summarized in Table 5, and PK profiles are presented in Figure 2 and 3. Following a single SC injection of 20mg , 60mg , 200mg , 600mg , and 900mg HBM9378, the median T_ max ranged from 4.05-14.1 days. The mean C_ max (mean SD) was 1.710.2171,5.121.593,22.36.892,54.217.64 and 11419.94~ g/mL , respectively. The mean AUC_ last (mean SD) was 12217.40,33285.24,1240280.9,47401254 and 85501728~ g day/mL , respectively. The mean AUC_ 0 - (mean SD) for 20,200,600 and 900mg cohorts was 15620.88,1730419.4,51001362 and 94302220~ g day/mL , respectively. Due to the small sample size in 60mg cohort ( n = 2 ), the AUC_ 0 - [mean (minimum, maximum)] was reported as 467 (463,471) g day/mL . Exposure to HBM9378 ( C_ max and AUC) increased in a dose-proportional manner across the 20 - 9",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0009",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.54,
+      "content": "Results from the power model analysis are shown in Table 6. The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max and AUC) increased near dose-proportionally over the range of 20-900 mg.",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0010",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:016"
+    },
+    {
+      "type": "table",
+      "score": 0.52,
+      "content": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS) Columns: Parameter, HBM9378 (SKB378) Parameter=Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Cohort 3:200 mg; Cohort 4:600 mg; Cohort 5:900 mg Parameter=n; HBM9378 (SKB378)=(N = 8); n; (N = 8); n; (N = 8); n; (N = 8); n; (N = 8) Parameter=Cmax(μg/mL); HBM9378 (SKB378)=8; 1.71 ± 0.2171; 8; 5.12 ± 1.593; 8; 22.3 ± 6.892; 8; 54.2 ± 17.64; 8; 114 ± 19.94",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0021",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "figure",
+      "score": 0.514,
+      "content": "Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure type: other",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0025",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "figure",
+      "score": 0.512,
+      "content": "Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL . For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure type: other",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0026",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.512,
+      "content": "Serum concentrations of HBM9378 were measured using a fully validated enzyme-linked immunosorbent assay (ELISA). The assay utilized the drug target (TSLP), which was coated onto 96-well ELISA plates to capture HBM9378. Bound HBM9378 was detected with a specific detection antibody, followed by Goat anti-Mouse IgG conjugated to horseradish peroxidase (HRP). Tetramethylbenzidine (TMB) substrate solution was added for color development, which was terminated by the addition of 2N sulfuric acid. Absorbance was measured at 450~nm and 620~nm using a Molecule Devices SpectraMax plate reader. Serum concentrations of HBM9378 were determined by nonlinear regression curve. The quantification range of the assay was 40.0 - 2000~ng/mL . PK parameters were calculated using a non-compartment model with Phoenix WinNonlin version 8.4 (Certara, L.P., Princeton, NJ, USA). Key PK parameters included maximum ob",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0003",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:007"
+    },
+    {
+      "type": "chunk",
+      "score": 0.511,
+      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.51,
+      "content": "Exposure to HBM9378 is summarized in Table 3. All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing. Subjects in Cohorts 1,2 and 3 were followed for 107 to 115 days post-injection, while those in Cohorts 4 and 5 were followed for 188 to 225 days. Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0007",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:013"
+    },
+    {
+      "type": "table",
+      "score": 0.507,
+      "content": "Table 3 Exposure of HBM9378 (SKB378) Columns: , HBM9378 (SKB378), Placebo, Total Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Placebo=Cohort 3:200 mg; Total=Cohort 4:600 mg; Cohort 5:900 mg (N = 8); HBM9378 (SKB378)=(N = 8); Placebo=(N = 8); Total=(N = 8); (N = 8); (N = 10); (N = 50) Infusion to end of follow-up (Days)a",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0019",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+    },
+    {
+      "type": "table",
+      "score": 0.498,
+      "content": "Table 6 Evaluation of Dose-Exposure Ratio Columns: Parameter, Dose range, n, Slope, 90% Confidence Interval, P Value Parameter=AUC0-∞ (μg·day/mL); Dose range=20 mg-900 mg; n=27a; Slope=1.05; 90% Confidence Interval=(1.00,1.10); P Value=<0.0001 Parameter=Cmax(μg/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.07; 90% Confidence Interval=(1.02,1.13); P Value=<0.0001 Parameter=AUClast (μg·day/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.12; 90% Confidence Interval=(1.07,1.16); P Value=<0.0001",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0022",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    }
+  ],
+  "claim_ids": [
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:009"
+  ],
+  "cluster_id": "phase1b:cross:097",
+  "source_papers": [
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
+  ]
+}

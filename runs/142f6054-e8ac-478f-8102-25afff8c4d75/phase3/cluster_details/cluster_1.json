@@ -1,0 +1,611 @@
+{
+  "type": "efficacy",
+  "by_paper": [
+    {
+      "stance": "REFINE",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:016",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "evidences": [
+        {
+          "text": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer.",
+          "type": "statistical",
+          "quote": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer.",
+          "strength": 4,
+          "datapoints": [
+            "approximately 20%"
+          ],
+          "provenance": {
+            "char_end": 887,
+            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "char_start": 672,
+            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "source_type": "text",
+            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012, chars=672-887"
+          }
+        }
+      ],
+      "claim_text": "Semaglutide is associated with a reduction in major adverse cardiovascular events (MACE), about 20% in pooled analyses or roughly 16 fewer events per 1,000 in one study, suggesting cardiometabolic risk reduction in addition to weight loss.",
+      "datapoints": [
+        "approximately 20%"
+      ],
+      "provenance": {
+        "char_end": 887,
+        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "char_start": 672,
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "source_type": "text",
+        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012, chars=672-887"
+      },
+      "exact_quote": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer.",
+      "is_full_text": true,
+      "local_confidence": 0.821,
+      "relation_diagnostics": []
+    },
+    {
+      "stance": "REFINE",
+      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "evidences": [
+        {
+          "text": "Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM.",
+          "type": "statistical",
+          "quote": "Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM.",
+          "strength": 4,
+          "datapoints": [
+            "79.8%",
+            "30.1%"
+          ],
+          "provenance": {
+            "char_end": 843,
+            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+            "char_start": 620,
+            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+            "source_type": "text",
+            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001, chars=620-843"
+          }
+        }
+      ],
+      "claim_text": "In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to achieve 10% weight loss versus 30.1% in non-T2DM groups.",
+      "datapoints": [
+        "79.8%",
+        "30.1%"
+      ],
+      "provenance": {
+        "char_end": 843,
+        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+        "char_start": 620,
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+        "source_type": "text",
+        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001, chars=620-843"
+      },
+      "exact_quote": "Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM.",
+      "is_full_text": true,
+      "local_confidence": 0.876,
+      "relation_diagnostics": []
+    },
+    {
+      "stance": "REFINE",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "evidences": [
+        {
+          "text": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
+          "type": "statistical",
+          "quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
+          "strength": 4,
+          "datapoints": [
+            "46% remission at 12 months",
+            "36% remission at 24 months",
+            ">80% remission among those who achieved 15 kg weight loss"
+          ],
+          "provenance": {
+            "char_end": 286,
+            "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+            "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+            "char_start": 130,
+            "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+            "source_type": "text",
+            "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+            "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
+          }
+        }
+      ],
+      "claim_text": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.",
+      "datapoints": [
+        "46% remission at 12 months",
+        "36% remission at 24 months",
+        ">80% remission among those who achieved 15 kg weight loss"
+      ],
+      "provenance": {
+        "char_end": 286,
+        "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+        "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "char_start": 130,
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "source_type": "text",
+        "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
+      },
+      "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
+      "is_full_text": true,
+      "local_confidence": 0.912,
+      "relation_diagnostics": []
+    },
+    {
+      "stance": "REFINE",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:008",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "evidences": [
+        {
+          "text": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .",
+          "type": "statistical",
+          "quote": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .",
+          "strength": 4,
+          "datapoints": [
+            "78.54% (3231/4114) vs 26.53% (772/2910)",
+            "pooled odds ratio: 11.3795% confidence interval: 8.10-15.98",
+            "P < .0001",
+            "I² = 82%"
+          ],
+          "provenance": {
+            "char_end": 635,
+            "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+            "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+            "char_start": 367,
+            "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+            "source_type": "text",
+            "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+            "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:002, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001, chars=367-635"
+          }
+        }
+      ],
+      "claim_text": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
+      "datapoints": [
+        "78.54% (3231/4114) vs 26.53% (772/2910)",
+        "pooled odds ratio: 11.3795% confidence interval: 8.10-15.98",
+        "P < .0001",
+        "I² = 82%"
+      ],
+      "provenance": {
+        "char_end": 635,
+        "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+        "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+        "char_start": 367,
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+        "source_type": "text",
+        "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+        "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:002, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001, chars=367-635"
+      },
+      "exact_quote": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .",
+      "is_full_text": true,
+      "local_confidence": 0.924,
+      "relation_diagnostics": []
+    },
+    {
+      "stance": "REFINE",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "evidences": [
+        {
+          "text": "In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.",
+          "type": "statistical",
+          "quote": "In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.",
+          "strength": 4,
+          "datapoints": [
+            "-2.81kg",
+            "-2.56kg"
+          ],
+          "provenance": {
+            "char_end": 850,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+            "char_start": 638,
+            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+            "source_type": "text",
+            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010, chars=638-850"
+          }
+        }
+      ],
+      "claim_text": "In this meta-analysis, liraglutide 1.8 mg resulted in a mean weight reduction of -2.81 kg compared with OADs, which is more substantial than the -2.56 kg reduction reported in a prior meta-analysis when OADs were used.",
+      "datapoints": [
+        "-2.81kg",
+        "-2.56kg"
+      ],
+      "provenance": {
+        "char_end": 850,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "char_start": 638,
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "source_type": "text",
+        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010, chars=638-850"
+      },
+      "exact_quote": "In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.",
+      "is_full_text": true,
+      "local_confidence": 0.784,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149:final:003",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:004",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:006",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:007",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:008",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:009",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:010",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:012",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:013",
+    "047df938-9adf-4249-b4ff-f329659c4149:final:016",
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006",
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007",
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013",
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016",
+    "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:001",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:005",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:008",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:010",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:011",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:012",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:013",
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001",
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013",
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018"
+  ],
+  "direction": "positive",
+  "paper_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149",
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+  ],
+  "cluster_id": 1,
+  "representative": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
+  "section_contract": {
+    "core_claim": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "REFINE",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "evidences": [
+          {
+            "text": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer.",
+            "type": "statistical",
+            "quote": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer.",
+            "strength": 4,
+            "datapoints": [
+              "approximately 20%"
+            ],
+            "provenance": {
+              "char_end": 887,
+              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "char_start": 672,
+              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "source_type": "text",
+              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012, chars=672-887"
+            }
+          }
+        ],
+        "claim_text": "Semaglutide is associated with a reduction in major adverse cardiovascular events (MACE), about 20% in pooled analyses or roughly 16 fewer events per 1,000 in one study, suggesting cardiometabolic risk reduction in addition to weight loss.",
+        "datapoints": [
+          "approximately 20%"
+        ],
+        "provenance": {
+          "char_end": 887,
+          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "char_start": 672,
+          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "source_type": "text",
+          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012, chars=672-887"
+        },
+        "exact_quote": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer."
+      },
+      {
+        "stance": "REFINE",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "evidences": [
+          {
+            "text": "Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM.",
+            "type": "statistical",
+            "quote": "Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM.",
+            "strength": 4,
+            "datapoints": [
+              "79.8%",
+              "30.1%"
+            ],
+            "provenance": {
+              "char_end": 843,
+              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+              "char_start": 620,
+              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+              "source_type": "text",
+              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001, chars=620-843"
+            }
+          }
+        ],
+        "claim_text": "In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to achieve 10% weight loss versus 30.1% in non-T2DM groups.",
+        "datapoints": [
+          "79.8%",
+          "30.1%"
+        ],
+        "provenance": {
+          "char_end": 843,
+          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+          "char_start": 620,
+          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+          "source_type": "text",
+          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001, chars=620-843"
+        },
+        "exact_quote": "Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM."
+      },
+      {
+        "stance": "REFINE",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "evidences": [
+          {
+            "text": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
+            "type": "statistical",
+            "quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
+            "strength": 4,
+            "datapoints": [
+              "46% remission at 12 months",
+              "36% remission at 24 months",
+              ">80% remission among those who achieved 15 kg weight loss"
+            ],
+            "provenance": {
+              "char_end": 286,
+              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+              "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+              "char_start": 130,
+              "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+              "source_type": "text",
+              "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+              "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
+            }
+          }
+        ],
+        "claim_text": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.",
+        "datapoints": [
+          "46% remission at 12 months",
+          "36% remission at 24 months",
+          ">80% remission among those who achieved 15 kg weight loss"
+        ],
+        "provenance": {
+          "char_end": 286,
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+          "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+          "char_start": 130,
+          "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+          "source_type": "text",
+          "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+          "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
+        },
+        "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss."
+      },
+      {
+        "stance": "REFINE",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "evidences": [
+          {
+            "text": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .",
+            "type": "statistical",
+            "quote": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .",
+            "strength": 4,
+            "datapoints": [
+              "78.54% (3231/4114) vs 26.53% (772/2910)",
+              "pooled odds ratio: 11.3795% confidence interval: 8.10-15.98",
+              "P < .0001",
+              "I² = 82%"
+            ],
+            "provenance": {
+              "char_end": 635,
+              "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+              "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+              "char_start": 367,
+              "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+              "source_type": "text",
+              "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+              "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:002, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001, chars=367-635"
+            }
+          }
+        ],
+        "claim_text": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
+        "datapoints": [
+          "78.54% (3231/4114) vs 26.53% (772/2910)",
+          "pooled odds ratio: 11.3795% confidence interval: 8.10-15.98",
+          "P < .0001",
+          "I² = 82%"
+        ],
+        "provenance": {
+          "char_end": 635,
+          "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+          "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+          "char_start": 367,
+          "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+          "source_type": "text",
+          "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+          "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:002, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001, chars=367-635"
+        },
+        "exact_quote": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% ."
+      },
+      {
+        "stance": "REFINE",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "evidences": [
+          {
+            "text": "In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.",
+            "type": "statistical",
+            "quote": "In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.",
+            "strength": 4,
+            "datapoints": [
+              "-2.81kg",
+              "-2.56kg"
+            ],
+            "provenance": {
+              "char_end": 850,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+              "char_start": 638,
+              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+              "source_type": "text",
+              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010, chars=638-850"
+            }
+          }
+        ],
+        "claim_text": "In this meta-analysis, liraglutide 1.8 mg resulted in a mean weight reduction of -2.81 kg compared with OADs, which is more substantial than the -2.56 kg reduction reported in a prior meta-analysis when OADs were used.",
+        "datapoints": [
+          "-2.81kg",
+          "-2.56kg"
+        ],
+        "provenance": {
+          "char_end": 850,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+          "char_start": 638,
+          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+          "source_type": "text",
+          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010, chars=638-850"
+        },
+        "exact_quote": "In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used."
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "triage_reviewable",
+            "drugs": [
+              "SGLT2 inhibitors",
+              "dapagliflozin",
+              "placebo"
+            ],
+            "reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "category": "needs_authoritative_triage",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+            "topic_terms": [
+              "heart_failure"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "functional_capacity",
+            "outcome_anchors": [
+              "functional_capacity"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.051,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "HBM9378",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
+          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+          "claim_text": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 0,
+    "papers_refine": 5,
+    "agreement_ratio": 0.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 5,
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
+  },
+  "global_confidence": 0.764
+}

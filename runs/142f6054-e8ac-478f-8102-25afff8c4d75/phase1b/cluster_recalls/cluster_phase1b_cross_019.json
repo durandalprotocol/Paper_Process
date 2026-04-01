@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.902,
+      "content": "In addition to self-reported aspirin adherence, Quilici 2013 also objectively measured aspirin adherence by platelet function testing. They found that text messaging might result in a reduction in non-adherence to medication (OR 0.43,95% CI 0.22 to 0.86; P = 0.01).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0018",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084"
+    },
+    {
+      "type": "chunk",
+      "score": 0.706,
+      "content": "Due to diDerent evaluation score systems and inconsistent definitions applied for the measurement of medication adherence, we did not conduct meta-analysis for medication adherence. Ten out of 18 studies showed a beneficial eDect of mobile phone text messaging for medication adherence compared to usual care, whereas the other eight studies showed either a reduction or no diDerence in medication adherence with text messaging compared to usual care. Overall, the evidence is very uncertain about the eDects of mobile phone text messaging for medication adherence when compared to usual care.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0002",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:012"
+    },
+    {
+      "type": "table",
+      "score": 0.691,
+      "content": "Comparison: usual care Columns: Outcomes, Anticipated absolute effects, Relative effect (95% CI), No. of partici- pants (studies), Certainty of the evidence (GRADE) Outcomes=Risk with usual care; Anticipated absolute effects=Risk with text messaging interven- tions Outcomes=Medication adherence (self-reported adherence, questionnaire, tablet counts, medication event monitoring systems, pharm- macy prescription data) Follow-up: range 1 to 12 months; Anticipated absolute effects=10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as pres",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029"
+    },
+    {
+      "type": "chunk",
+      "score": 0.686,
+      "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+    },
+    {
+      "type": "chunk",
+      "score": 0.682,
+      "content": "Due to limited evidence, we are uncertain if text messaging reduces medication adherence, fatal and non-fatal cardiovascular events, and combined cardiovascular events in people with cardiovascular diseases when compared to usual care. Furthermore, text messaging may result in little or no eDect on low-density lipoprotein cholesterol, blood pressure, and heart rate compared to usual care. The included studies were of low methodological quality, and no studies assessed the eDects of text messaging in low-income countries or beyond the 12-month follow-up. Long-term and high-quality randomised trials are needed, particularly in low-income countries.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0008",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:019"
+    },
+    {
+      "type": "chunk",
+      "score": 0.675,
+      "content": "All 18 included studies (8136 randomised participants) reported on indirect measures of medication adherence. Of the 18 studies, improvement in medication adherence were observed in 10 studies (Bae 2021; Chen 2019; Dale 2015a; Fang 2016; Kamal 2015; Khonsari 2015; Ni 2022; Pandey 2017; Park 2014a; Quilici 2013). We found significant heterogeneity amongst studies in terms of measurement approach and timing of assessment. First, diDerent evaluation score systems and inconsistent definitions were applied for the measurement of medication adherence. Second, characteristics of text messages varied in terms of content, duration, theoretic framework, personalisation, and directionality. Third, although all included participants were people with CVD, participant characteristics varied across studies. An overview of the trial results for medication adherence is presented in Table 2. Studies measu",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0014",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:082"
+    },
+    {
+      "type": "table",
+      "score": 0.63,
+      "content": "• having cognitive impairment, based on patient records Columns: Interventions, Intervention: participants will receive follow-up text messages after angioplasty. Text messages will contain educational information and reminders to take medication (5 times a week at 10 am except Thursdays and Fridays) for 3 months. Control: routine follow-up Interventions=Outcomes; Intervention: participants will receive follow-up text messages after angioplasty. Text messages will contain educational information and reminders to take medication (5 times a week at 10 am except Thursdays and Fridays) for 3 months. Control: routine follow-up=Primary outcomes: medication adherence at 3 months (measured by Morisky Medication Ad-herence Questionnaire) and illness perception at 3 months (measured by Brief Illness Perception Questionnaire) Secondary outcomes: NR Interventions=Starting date; Intervention: partici",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0074",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:252"
+    },
+    {
+      "type": "chunk",
+      "score": 0.625,
+      "content": "In addition to the MMAS-8 score, Park 2014a used a medication event monitoring system (MEMS) (opening of the two electronic pill bottles provided a time-stamp corresponding with medication self-administration) to test for medication adherence, with the following results. Antiplatelet doses taken on schedule were 86.2% (SD 15.4) in the intervention group and 85.7% (SD 18.2) in the control group. For statins, 84.1% (SD 19.4) of doses were taken on schedule by the intervention group and 79.7% (SD 19.3) in the control group. The correct number of antiplatelet doses taken were 88.0% (SD 14.0) in the intervention group and 87.2% (SD 16.5) in the control group. For statins, the correct number of doses taken was 85.4% (SD 16.6) in the intervention group and 81.3% (SD 16.4) in the control group. Maddison 2021 provided an objective assessment of medication adherence at 24 and 52 weeks based on a m",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0017",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084"
+    },
+    {
+      "type": "table",
+      "score": 0.614,
+      "content": "Ta ble 1. SM S develop me nt (Continue d) Columns: , , standards of care, and they incor- porated behavioural change tech- niques to provide advice, motiva- tion, and support.\" (Huo 2019), , , , , improve clar- ity and prac- tical usefulness. Messages were also modi- fied to increase their applicabil- ity to the Chinese culture and compati- bility with Chi- nese values. For example, some messages used aphorisms and catchy rhyme schemes to make them more appeal- ing to pa- tients.\" (Huo 2019) Kamal 2015; Yes; standards of care, and they incor- porated behavioural change tech- niques to provide advice, motiva- tion, and support.\" (Huo 2019)=-; -; -; -; -; improve clar- ity and prac- tical usefulness. Messages were also modi- fied to increase their applicabil- ity to the Chinese culture and compati- bility with Chi- nese values. For example, some messages used aphorisms and catchy rhyme sch",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0098",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "chunk",
+      "score": 0.613,
+      "content": "The most commonly used method to assess medication adherence was survey. A total of 11 studies used validated surveys to measure medication adherence. Eight studies measured medication adherence with the validated eight-item Morisky Medication Adherence Scale (MMAS-8) (Bae 2021; Dale 2015a; Fang 2016; Kamal 2015; Khonsari 2015; Maddison 2021; Park 2014a; Ross 2021). MMAS-8 is a patient-reported metric and validated tool that is widely used in adherence research. Three studies used other validated surveys to measure medication adherence, including the three-item, five-point Voils Extent Scale (Ni 2022), Measurement of Adherence to Treatments (MAT) form (Passaglia 2021), and Medication Adherence Report Scale-5 (MARS-5) (Bermon 2021). Dale 2015a followed up 116 participants for six months and found that participants in the intervention group had a greater medication adherence score (mean di",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:022"
+  ],
+  "cluster_id": "phase1b:cross:019",
+  "source_papers": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ]
+}

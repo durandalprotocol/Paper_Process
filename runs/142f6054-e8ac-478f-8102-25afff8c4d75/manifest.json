@@ -1,0 +1,1178 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "created_at": "2026-04-01T02:06:55Z",
+  "updated_at": "2026-04-01T02:57:24Z",
+  "workspace_root": "runs/142f6054-e8ac-478f-8102-25afff8c4d75",
+  "input_root": "paper-assets",
+  "paper_manifest_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/paper-manifest.json",
+  "provider_summary": {
+    "repo_credentials_path_present": true,
+    "private_config_path_present": false,
+    "configured_groups": [
+      "L1",
+      "L2",
+      "OCR",
+      "EMBEDDING"
+    ],
+    "groups": {
+      "L1": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "opus5",
+        "model": "gpt-5.4-mini-L",
+        "config_source": "repo_credentials",
+        "sdk_family": "openai-compatible",
+        "sdk_reason": "Provider/base_url matches an OpenAI-compatible API surface.",
+        "request_mode": "chat.completions",
+        "request_path": "/chat/completions",
+        "transport_surface": "openai-compatible/chat.completions",
+        "model_role": "L1",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "api.opus5.xyz",
+        "base_url_path": "/v1",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": []
+      },
+      "L2": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "opus5",
+        "model": "gpt-5.4-L",
+        "config_source": "repo_credentials",
+        "sdk_family": "openai-compatible",
+        "sdk_reason": "Provider/base_url matches an OpenAI-compatible API surface.",
+        "request_mode": "chat.completions",
+        "request_path": "/chat/completions",
+        "transport_surface": "openai-compatible/chat.completions",
+        "model_role": "L2",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "api.opus5.xyz",
+        "base_url_path": "/v1",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": []
+      },
+      "OCR": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "Foxcode",
+        "model": "gemini-2.5-flash-lite",
+        "config_source": "repo_credentials",
+        "sdk_family": "gemini-native",
+        "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+        "request_mode": "generate_content",
+        "request_path": "/models/*:generateContent",
+        "transport_surface": "gemini-native/generate_content",
+        "model_role": "OCR",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "code.newcli.com",
+        "base_url_path": "/gemini",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": []
+      },
+      "EMBEDDING": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "Openrouter",
+        "model": "openai/text-embedding-3-large",
+        "config_source": "repo_credentials+provider_binding_fix",
+        "sdk_family": "openai-compatible",
+        "sdk_reason": "OpenRouter stays on the OpenAI-compatible SDK even when the model name is Gemini-branded.",
+        "request_mode": "embeddings",
+        "request_path": "/embeddings",
+        "transport_surface": "openai-compatible/embeddings",
+        "model_role": "EMBEDDING",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "openrouter.ai",
+        "base_url_path": "/api/v1",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": [
+          "normalized EMBEDDING base_url to https://openrouter.ai/api/v1 for openrouter provider + sk-or-* key"
+        ]
+      }
+    }
+  },
+  "papers": [
+    {
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "input_paths": {
+        "content_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/content/content.json",
+        "markdown_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/full.md",
+        "layout_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=9 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 79,
+              "figure_count": 9,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 31,
+              "short_chunk_examples": [],
+              "priority_section_count": 24,
+              "max_section_chunk_length": 2077,
+              "min_section_chunk_length": 210,
+              "total_priority_char_count": 31191,
+              "covered_priority_char_count": 31191,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 24,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 12,
+              "claim_count": 25,
+              "evidence_count": 25,
+              "entity_count": 12
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "input_paths": {
+        "content_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/content/content.json",
+        "markdown_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/full.md",
+        "layout_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=6 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 4,
+              "figure_count": 6,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 39,
+              "short_chunk_examples": [],
+              "priority_section_count": 31,
+              "max_section_chunk_length": 2443,
+              "min_section_chunk_length": 231,
+              "total_priority_char_count": 53830,
+              "covered_priority_char_count": 53830,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 31,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 12,
+              "claim_count": 13,
+              "evidence_count": 13,
+              "entity_count": 9
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "input_paths": {
+        "content_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/content/content.json",
+        "markdown_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/full.md",
+        "layout_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/421d9bad-3da5-45d1-80d4-fe7358168e7e/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=6 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 3,
+              "figure_count": 6,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 15,
+              "short_chunk_examples": [],
+              "priority_section_count": 10,
+              "max_section_chunk_length": 1813,
+              "min_section_chunk_length": 553,
+              "total_priority_char_count": 17375,
+              "covered_priority_char_count": 17375,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 10,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 12,
+              "claim_count": 16,
+              "evidence_count": 16,
+              "entity_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "input_paths": {
+        "content_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/content/content.json",
+        "markdown_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/full.md",
+        "layout_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=3 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 2,
+              "figure_count": 3,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 13,
+              "short_chunk_examples": [],
+              "priority_section_count": 9,
+              "max_section_chunk_length": 1990,
+              "min_section_chunk_length": 214,
+              "total_priority_char_count": 15582,
+              "covered_priority_char_count": 15582,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 9,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 12,
+              "claim_count": 9,
+              "evidence_count": 9,
+              "entity_count": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "input_paths": {
+        "content_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/content/content.json",
+        "markdown_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/full.md",
+        "layout_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=5 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 6,
+              "figure_count": 5,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 8,
+              "short_chunk_examples": [],
+              "priority_section_count": 4,
+              "max_section_chunk_length": 2014,
+              "min_section_chunk_length": 456,
+              "total_priority_char_count": 13546,
+              "covered_priority_char_count": 13546,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 4,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 7,
+              "claim_count": 10,
+              "evidence_count": 10,
+              "entity_count": 9
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "input_paths": {
+        "content_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/content/content.json",
+        "markdown_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru/full.md",
+        "layout_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=1 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 4,
+              "figure_count": 1,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 19,
+              "short_chunk_examples": [],
+              "priority_section_count": 15,
+              "max_section_chunk_length": 1965,
+              "min_section_chunk_length": 323,
+              "total_priority_char_count": 18976,
+              "covered_priority_char_count": 18961,
+              "uncovered_priority_headings": [
+                "consent for publication"
+              ],
+              "priority_char_coverage_ratio": 0.999,
+              "covered_priority_section_count": 14,
+              "uncovered_priority_section_count": 1
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 12,
+              "claim_count": 12,
+              "evidence_count": 12,
+              "entity_count": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "input_paths": {
+        "content_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/content/content.json",
+        "markdown_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/full.md",
+        "layout_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=1 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 4,
+              "figure_count": 1,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 26,
+              "short_chunk_examples": [],
+              "priority_section_count": 27,
+              "max_section_chunk_length": 2028,
+              "min_section_chunk_length": 232,
+              "total_priority_char_count": 23420,
+              "covered_priority_char_count": 23420,
+              "uncovered_priority_headings": [
+                "key learning points",
+                "objectives echocardiography sub-study",
+                "objectives cardiac mri sub-study",
+                "statistical considerations"
+              ],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 23,
+              "uncovered_priority_section_count": 4
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 10,
+              "claim_count": 10,
+              "evidence_count": 10,
+              "entity_count": 14
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "input_paths": {
+        "content_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/content/content.json",
+        "markdown_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/full.md",
+        "layout_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=3 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 7,
+              "figure_count": 3,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 16,
+              "short_chunk_examples": [],
+              "priority_section_count": 13,
+              "max_section_chunk_length": 1792,
+              "min_section_chunk_length": 312,
+              "total_priority_char_count": 18359,
+              "covered_priority_char_count": 18359,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 13,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 10,
+              "claim_count": 12,
+              "evidence_count": 12,
+              "entity_count": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "input_paths": {
+        "content_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/content/content.json",
+        "markdown_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/full.md",
+        "layout_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=4 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 31,
+              "figure_count": 4,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 14,
+              "short_chunk_examples": [],
+              "priority_section_count": 7,
+              "max_section_chunk_length": 2094,
+              "min_section_chunk_length": 491,
+              "total_priority_char_count": 21412,
+              "covered_priority_char_count": 21412,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 7,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 12,
+              "claim_count": 18,
+              "evidence_count": 18,
+              "entity_count": 6
+            }
+          }
+        }
+      }
+    },
+    {
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "input_paths": {
+        "content_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/content/content.json",
+        "markdown_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/mineru/full.md",
+        "layout_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "OCR",
+          "message": "content provider=pmc figure_mode=live-vision sdk_family=gemini-native live_figures=1 phase0_authority=db_projection",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase0/text.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase0/visuals.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase0/prepared.md",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/text_blocks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/raw_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/raw_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/block_index.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/clean_texts.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/clean_images.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/clean_tables.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/fused_chunks.json",
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "metrics": {
+              "table_count": 2,
+              "figure_count": 1,
+              "long_chunk_count": 0,
+              "short_chunk_count": 0,
+              "long_chunk_examples": [],
+              "section_chunk_count": 14,
+              "short_chunk_examples": [],
+              "priority_section_count": 4,
+              "max_section_chunk_length": 2491,
+              "min_section_chunk_length": 408,
+              "total_priority_char_count": 24458,
+              "covered_priority_char_count": 24458,
+              "uncovered_priority_headings": [],
+              "priority_char_coverage_ratio": 1.0,
+              "covered_priority_section_count": 4,
+              "uncovered_priority_section_count": 0
+            },
+            "failures": []
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 11,
+              "claim_count": 10,
+              "evidence_count": 10,
+              "entity_count": 8
+            }
+          }
+        }
+      }
+    }
+  ],
+  "run_phases": {
+    "phase0": {
+      "status": "completed",
+      "degraded": false,
+      "provider_tier": "OCR",
+      "message": "Live OCR/vision route is available via gemini-native. live_papers=10/10",
+      "artifact_paths": [
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/047df938-9adf-4249-b4ff-f329659c4149/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/6b096273-6ddd-406f-838d-753be2b99ff0/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/cross_source_flags.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase0/text.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase0/visuals.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase0/prepared.md",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/text_blocks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/raw_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/raw_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/block_index.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/clean_texts.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/clean_images.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/clean_tables.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/fused_chunks.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase0/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/cross_source_flags.json"
+      ]
+    },
+    "phase1": {
+      "status": "completed",
+      "degraded": false,
+      "provider_tier": "L1",
+      "message": "Live LLM route is available via openai-compatible. live_papers=10/10",
+      "artifact_paths": [
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/047df938-9adf-4249-b4ff-f329659c4149/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/6b096273-6ddd-406f-838d-753be2b99ff0/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase1/extraction.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase1/phase1b.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase1/phase1c.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase1/phase1d.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/047df938-9adf-4249-b4ff-f329659c4149/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/421d9bad-3da5-45d1-80d4-fe7358168e7e/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/6b096273-6ddd-406f-838d-753be2b99ff0/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/8600173d-3f5a-454b-8a18-1616e2f83a74/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/9e4e43f4-9eb4-4a00-b531-bce32dac7826/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/all_raw_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1b/cross_clusters.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1b/cross_arbitration.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1c/merged_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1d/reviewed_claims.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1f/final_claims.json"
+      ]
+    },
+    "phase2": {
+      "status": "completed",
+      "degraded": false,
+      "provider_tier": "L2",
+      "message": "Phase2 graph, cross-paper relations, and confidence propagation completed.",
+      "artifact_paths": [
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase2/graph.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase2/relations.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase2/confidence.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/graph/nodes.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/graph/edges.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/cross_paper_relations.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/confidence_scores.json"
+      ],
+      "gate": {
+        "passed": true,
+        "failures": [],
+        "warnings": [],
+        "metrics": {
+          "relation_count": 425,
+          "contradiction_count": 0,
+          "claim_count": 133,
+          "converged": true
+        }
+      }
+    },
+    "phase3": {
+      "status": "completed",
+      "degraded": false,
+      "provider_tier": "heuristic",
+      "message": "Phase3 cluster, matrix, controversy, and final report outputs completed.",
+      "artifact_paths": [
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/clusters.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/matrix.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/controversy-report.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/review-report.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/final-output.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/claim_clusters.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/comparison_matrix.txt",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/summary.txt",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/final_report.txt"
+      ],
+      "gate": {
+        "passed": false,
+        "failures": [
+          "P3-G01"
+        ],
+        "warnings": [
+          "P3-G04"
+        ],
+        "metrics": {
+          "cluster_count": 84,
+          "controversy_count": 0,
+          "review_rejected_claim_count": 118,
+          "final_output_claim_count": 133,
+          "closed_loop_passed": true,
+          "independent_only_honest_sparse": false,
+          "independent_only_suspicious_reasons": [
+            "live_suggestion_disagrees_with_independent",
+            "missing_or_illegal_viability_reason",
+            "non_independent_relation_present"
+          ]
+        }
+      }
+    }
+  },
+  "execution_controls": {
+    "phase0": {
+      "paper_concurrency_limit": 5,
+      "paper_ids_file": "docs/runs/2026-03-30-quality/expanded-paper-ids-v25.txt",
+      "l1_timeout_sec": null,
+      "visual_timeout_sec": null,
+      "network_worker_limit": null
+    },
+    "phase1": {
+      "chunk_concurrency_limit_per_paper": null,
+      "global_llm_call_limit": null,
+      "retry_budget_per_call": null,
+      "timeout_per_call_sec": null,
+      "phase1_timeout_sec": null
+    },
+    "phase2": {
+      "relation_timeout_sec": null,
+      "feedback_timeout_sec": null
+    },
+    "phase3": {
+      "report_timeout_sec": null
+    }
+  },
+  "logs": {
+    "flow": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/flow.log",
+    "data": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/data.log",
+    "index": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  "phase_stats": {
+    "phase0": {
+      "duration_sec": 41.099,
+      "paper_count": 10,
+      "papers_completed": 10,
+      "papers_failed_gate": 0
+    },
+    "phase1": {
+      "duration_sec": 367.021,
+      "paper_count": 10,
+      "papers_completed": 10,
+      "papers_failed_gate": 0
+    },
+    "phase2": {
+      "duration_sec": 0.0,
+      "paper_count": 0,
+      "papers_completed": 0,
+      "papers_failed_gate": 0
+    },
+    "phase3": {
+      "duration_sec": 0.0,
+      "paper_count": 0,
+      "papers_completed": 0,
+      "papers_failed_gate": 0
+    }
+  },
+  "concurrency_stats": {
+    "paper_max": 5,
+    "paper_avg": 3.826,
+    "chunk_max": 12,
+    "chunk_avg": 5.167,
+    "llm_peak_inflight": 12
+  },
+  "llm_stats": {
+    "attempted": 110,
+    "success": 110,
+    "failed": 0,
+    "retried": 0,
+    "p95_latency_ms": 18774
+  },
+  "embedding_stats": {
+    "attempted": 511,
+    "batched_calls": 17,
+    "single_calls": 0,
+    "fallback_count": 0,
+    "transport_surface": "openai-compatible/embeddings",
+    "degraded": false,
+    "error": ""
+  },
+  "invalid_run": true,
+  "blocked_after_phase": "phase3",
+  "gate_failures": [
+    "P3-G01"
+  ],
+  "gate_message": "Phase3 hard gate evaluation completed.",
+  "run_control": {
+    "authority_mode": "db_progress",
+    "authority_source": "meta.runs",
+    "authority_reason": "G2 synchronized run-control progress metadata into meta.runs/meta.run_papers.",
+    "db_runtime": {
+      "configured": true,
+      "source": "repo_credentials",
+      "url_redacted": "postgresql://paper:<password>@192.168.8.184:5434/paper",
+      "scheme": "postgresql",
+      "host": "192.168.8.184",
+      "port": 5434,
+      "database": "paper",
+      "user_present": true,
+      "password_present": true,
+      "connect_timeout_sec": 5,
+      "statement_timeout_ms": 30000,
+      "app_name": "paper-claim-graph",
+      "sslmode": null,
+      "reachable": true,
+      "progress_readable": true,
+      "progress_writable": true,
+      "last_error": ""
+    },
+    "legacy_role": "legacy_surface_compatibility_only",
+    "target_role": "prd_phase_layout_authoritative"
+  }
+}

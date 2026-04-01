@@ -1,0 +1,1287 @@
+[
+  {
+    "decision": "pass",
+    "review_id": "review:001",
+    "quality_flags": [
+      "single_study",
+      "indirect_measure",
+      "validated_survey",
+      "statistically_significant"
+    ],
+    "merged_claim_id": "merged:001",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:001"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:002",
+    "quality_flags": [
+      "directionality_mismatch",
+      "rr_orientation_ambiguous"
+    ],
+    "merged_claim_id": "merged:002",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:002"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:003",
+    "quality_flags": [
+      "certainty_mismatch",
+      "evidence_heterogeneity",
+      "no_meta_analysis"
+    ],
+    "merged_claim_id": "merged:003",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:003"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:004",
+    "quality_flags": [
+      "ocr_noise_in_source"
+    ],
+    "merged_claim_id": "merged:004",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:004"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:005",
+    "quality_flags": [
+      "inverse_scale"
+    ],
+    "merged_claim_id": "merged:005",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:005"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:006",
+    "quality_flags": [],
+    "merged_claim_id": "merged:006",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:006"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:007",
+    "quality_flags": [
+      "descriptive_summary_not_pooled_effect",
+      "heterogeneity_caution"
+    ],
+    "merged_claim_id": "merged:007",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:007"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:008",
+    "quality_flags": [],
+    "merged_claim_id": "merged:008",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:008"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:009",
+    "quality_flags": [
+      "evidence_very_uncertain",
+      "no_meta_analysis"
+    ],
+    "merged_claim_id": "merged:009",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:009"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:010",
+    "quality_flags": [
+      "single_source_claim",
+      "no_cross_paper_conflict",
+      "minor_typo_normalized"
+    ],
+    "merged_claim_id": "merged:010",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:010"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:011",
+    "quality_flags": [
+      "minor_paraphrase"
+    ],
+    "merged_claim_id": "merged:011",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:011"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:012",
+    "quality_flags": [],
+    "merged_claim_id": "merged:012",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:012"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:013",
+    "quality_flags": [],
+    "merged_claim_id": "merged:013",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:013"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:014",
+    "quality_flags": [],
+    "merged_claim_id": "merged:014",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:014"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:015",
+    "quality_flags": [],
+    "merged_claim_id": "merged:015",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:015"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:016",
+    "quality_flags": [
+      "certainty_not_included"
+    ],
+    "merged_claim_id": "merged:016",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:016"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:017",
+    "quality_flags": [],
+    "merged_claim_id": "merged:017",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:017"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:018",
+    "quality_flags": [
+      "paraphrase_supported",
+      "source_also_mentions_additional_limitation_low_income_countries"
+    ],
+    "merged_claim_id": "merged:018",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:018"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:019",
+    "quality_flags": [
+      "single-study finding",
+      "cautious/low-certainty wording preserved"
+    ],
+    "merged_claim_id": "merged:019",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:019"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:020",
+    "quality_flags": [
+      "very_low_certainty",
+      "single_study_evidence"
+    ],
+    "merged_claim_id": "merged:020",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:020"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:021",
+    "quality_flags": [
+      "direct_quote_support",
+      "generalizability_limitation"
+    ],
+    "merged_claim_id": "merged:021",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:021"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:022",
+    "quality_flags": [
+      "minor_paraphrase"
+    ],
+    "merged_claim_id": "merged:022",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:022"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:023",
+    "quality_flags": [
+      "setmelanotide-indication-specified",
+      "guideline-recommendation-not-trial-efficacy"
+    ],
+    "merged_claim_id": "merged:023",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:023"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:024",
+    "quality_flags": [
+      "gap_statement"
+    ],
+    "merged_claim_id": "merged:024",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:024"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:025",
+    "quality_flags": [
+      "broad-aggregation",
+      "overgeneralized-safety",
+      "guideline-summary"
+    ],
+    "merged_claim_id": "merged:025",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:025"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:026",
+    "quality_flags": [
+      "source_ci_inconsistency_in_text"
+    ],
+    "merged_claim_id": "merged:026",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:026"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:027",
+    "quality_flags": [],
+    "merged_claim_id": "merged:027",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:027"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:028",
+    "quality_flags": [],
+    "merged_claim_id": "merged:028",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:028"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:029",
+    "quality_flags": [],
+    "merged_claim_id": "merged:029",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:029"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:030",
+    "quality_flags": [],
+    "merged_claim_id": "merged:030",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:030"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:031",
+    "quality_flags": [],
+    "merged_claim_id": "merged:031",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:031"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:032",
+    "quality_flags": [
+      "certainty_wording_missing",
+      "comparator_not_explicit"
+    ],
+    "merged_claim_id": "merged:032",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:032"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:033",
+    "quality_flags": [
+      "certainty_mismatch_cv_death",
+      "broad_population_generalization"
+    ],
+    "merged_claim_id": "merged:033",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:033"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:034",
+    "quality_flags": [
+      "very_low_certainty",
+      "limited_study_count"
+    ],
+    "merged_claim_id": "merged:034",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:034"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:035",
+    "quality_flags": [
+      "generalized_comparator"
+    ],
+    "merged_claim_id": "merged:035",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:035"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:036",
+    "quality_flags": [
+      "overstated_scope",
+      "contradicted_by_source",
+      "mixed_risk_of_bias"
+    ],
+    "merged_claim_id": "merged:036",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:036"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:037",
+    "quality_flags": [
+      "directly_supported_by_quote",
+      "possible_contextual_caveat_in_related_source"
+    ],
+    "merged_claim_id": "merged:037",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:037"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:038",
+    "quality_flags": [
+      "OCR/encoding ambiguity in source threshold ('210%' likely means '10%')",
+      "minor paraphrase of second weight-loss target"
+    ],
+    "merged_claim_id": "merged:038",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:038"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:039",
+    "quality_flags": [
+      "high_heterogeneity",
+      "pooled_prevalence_not_comparative_effect"
+    ],
+    "merged_claim_id": "merged:039",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:039"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:040",
+    "quality_flags": [
+      "ocr_artifact_normalized",
+      "single_paper_source",
+      "no_significance_reported"
+    ],
+    "merged_claim_id": "merged:040",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:040"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:041",
+    "quality_flags": [],
+    "merged_claim_id": "merged:041",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:041"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:042",
+    "quality_flags": [
+      "single-source",
+      "no_significance_reported"
+    ],
+    "merged_claim_id": "merged:042",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:042"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:043",
+    "quality_flags": [
+      "high_heterogeneity",
+      "no_formal_significance_test",
+      "trend_only_comparison"
+    ],
+    "merged_claim_id": "merged:043",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:043"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:044",
+    "quality_flags": [],
+    "merged_claim_id": "merged:044",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:044"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:045",
+    "quality_flags": [
+      "strength_overstated",
+      "some_outcomes_modest",
+      "hepatic_support_less_quantified"
+    ],
+    "merged_claim_id": "merged:045",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:045"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:046",
+    "quality_flags": [
+      "no_significance_reported"
+    ],
+    "merged_claim_id": "merged:046",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:046"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:047",
+    "quality_flags": [
+      "mixed effect-size metrics",
+      "interpretive phrasing"
+    ],
+    "merged_claim_id": "merged:047",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:047"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:048",
+    "quality_flags": [
+      "pooled_estimate",
+      "high_heterogeneity_in_source",
+      "not_a_direct_comparator_analysis"
+    ],
+    "merged_claim_id": "merged:048",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:048"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:049",
+    "quality_flags": [],
+    "merged_claim_id": "merged:049",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:049"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:050",
+    "quality_flags": [
+      "dose_confounding",
+      "endpoint_variation",
+      "causality_overreach"
+    ],
+    "merged_claim_id": "merged:050",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:050"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:051",
+    "quality_flags": [
+      "protocol/design claim",
+      "precision loss on intervention phases and durations",
+      "single-source support"
+    ],
+    "merged_claim_id": "merged:051",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:051"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:052",
+    "quality_flags": [
+      "secondary_source",
+      "combined_claim",
+      "not_primary_result"
+    ],
+    "merged_claim_id": "merged:052",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:052"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:053",
+    "quality_flags": [
+      "background_summary_not_primary_results",
+      "exact_figure_match"
+    ],
+    "merged_claim_id": "merged:053",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:053"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:054",
+    "quality_flags": [
+      "background/rationale statement",
+      "citation-backed claim within source text"
+    ],
+    "merged_claim_id": "merged:054",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:054"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:055",
+    "quality_flags": [
+      "protocol/design claim",
+      "no effect estimate reported"
+    ],
+    "merged_claim_id": "merged:055",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:055"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:056",
+    "quality_flags": [],
+    "merged_claim_id": "merged:056",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:056"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:057",
+    "quality_flags": [],
+    "merged_claim_id": "merged:057",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:057"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:058",
+    "quality_flags": [
+      "directly_supported",
+      "protocol_description",
+      "minor_paraphrase"
+    ],
+    "merged_claim_id": "merged:058",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:058"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:059",
+    "quality_flags": [
+      "narrative_mechanistic_not_trial_result"
+    ],
+    "merged_claim_id": "merged:059",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:059"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:060",
+    "quality_flags": [
+      "rounded percentages"
+    ],
+    "merged_claim_id": "merged:060",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:060"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:061",
+    "quality_flags": [
+      "outcome_misalignment",
+      "high_heterogeneity"
+    ],
+    "merged_claim_id": "merged:061",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:061"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:062",
+    "quality_flags": [
+      "overgeneralization",
+      "source_scope_mismatch",
+      "comparative_claim_too_broad"
+    ],
+    "merged_claim_id": "merged:062",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:062"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:063",
+    "quality_flags": [
+      "comparator-dependent",
+      "mixed-evidence",
+      "dose-specific-evidence"
+    ],
+    "merged_claim_id": "merged:063",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:063"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:064",
+    "quality_flags": [
+      "high_heterogeneity"
+    ],
+    "merged_claim_id": "merged:064",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:064"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:065",
+    "quality_flags": [],
+    "merged_claim_id": "merged:065",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:065"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:066",
+    "quality_flags": [
+      "outcome_mismatch",
+      "high_heterogeneity",
+      "scope_narrowing_needed"
+    ],
+    "merged_claim_id": "merged:066",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:066"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:067",
+    "quality_flags": [
+      "study_context_is_a_review_figure"
+    ],
+    "merged_claim_id": "merged:067",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:067"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:068",
+    "quality_flags": [
+      "class_inaccuracy_tirzepatide",
+      "high_heterogeneity",
+      "comparative_conclusion_should_be_cautious"
+    ],
+    "merged_claim_id": "merged:068",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:068"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:069",
+    "quality_flags": [
+      "single_source",
+      "high_heterogeneity"
+    ],
+    "merged_claim_id": "merged:069",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:069"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:070",
+    "quality_flags": [
+      "source-backed",
+      "population-aligned",
+      "outcome-aligned",
+      "significance-supported"
+    ],
+    "merged_claim_id": "merged:070",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:070"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:071",
+    "quality_flags": [],
+    "merged_claim_id": "merged:071",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:071"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:072",
+    "quality_flags": [
+      "overextension_beyond_quote",
+      "clinical_outcomes_not_directly_supported"
+    ],
+    "merged_claim_id": "merged:072",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:072"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:073",
+    "quality_flags": [
+      "overstates necessity-belief effect",
+      "needs qualification for medication-belief subscale result"
+    ],
+    "merged_claim_id": "merged:073",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:073"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:074",
+    "quality_flags": [
+      "source_has_ocr_artifacts"
+    ],
+    "merged_claim_id": "merged:074",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:074"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:075",
+    "quality_flags": [
+      "single-study basis"
+    ],
+    "merged_claim_id": "merged:075",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:075"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:076",
+    "quality_flags": [
+      "single-study evidence only",
+      "minor spelling variant in source text ('dapaglifozin')"
+    ],
+    "merged_claim_id": "merged:076",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:076"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:077",
+    "quality_flags": [
+      "dimension_mismatch",
+      "group_direction_conflict",
+      "unsupported_specificity"
+    ],
+    "merged_claim_id": "merged:077",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:077"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:078",
+    "quality_flags": [
+      "internal_source_inconsistency",
+      "ocr_or_extraction_ambiguity",
+      "needs_hedging"
+    ],
+    "merged_claim_id": "merged:078",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:078"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:079",
+    "quality_flags": [],
+    "merged_claim_id": "merged:079",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:079"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:080",
+    "quality_flags": [],
+    "merged_claim_id": "merged:080",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:080"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:081",
+    "quality_flags": [],
+    "merged_claim_id": "merged:081",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:081"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:082",
+    "quality_flags": [],
+    "merged_claim_id": "merged:082",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:082"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:083",
+    "quality_flags": [],
+    "merged_claim_id": "merged:083",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:083"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:084",
+    "quality_flags": [
+      "exception_handling_ok",
+      "endpoint_claim_supported",
+      "population_scope_supported"
+    ],
+    "merged_claim_id": "merged:084",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:084"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:085",
+    "quality_flags": [
+      "no_effect_size_provided",
+      "significance_not_verifiable_from_excerpt"
+    ],
+    "merged_claim_id": "merged:085",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:085"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:086",
+    "quality_flags": [
+      "statistical_significance_not_verifiable_from_snippet"
+    ],
+    "merged_claim_id": "merged:086",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:086"
+  },
+  {
+    "decision": "reject",
+    "review_id": "review:087",
+    "quality_flags": [
+      "unsupported_by_recalled_source",
+      "topic_mismatch",
+      "no_evidence_for_peritoneal_membrane_or_ultrafiltration"
+    ],
+    "merged_claim_id": "merged:087",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:087"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:088",
+    "quality_flags": [
+      "supported_by_source_quote"
+    ],
+    "merged_claim_id": "merged:088",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:088"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:089",
+    "quality_flags": [],
+    "merged_claim_id": "merged:089",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:089"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:090",
+    "quality_flags": [
+      "single-study evidence",
+      "no statistical significance test reported in the cited sentence"
+    ],
+    "merged_claim_id": "merged:090",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:090"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:091",
+    "quality_flags": [
+      "scope_ambiguity",
+      "placebo_sae_present"
+    ],
+    "merged_claim_id": "merged:091",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:091"
+  },
+  {
+    "decision": "reject",
+    "review_id": "review:092",
+    "quality_flags": [
+      "unsupported_by_recalled_source",
+      "source_mismatch",
+      "irrelevant_evidence"
+    ],
+    "merged_claim_id": "merged:092",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:092"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:093",
+    "quality_flags": [],
+    "merged_claim_id": "merged:093",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:093"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:094",
+    "quality_flags": [
+      "comparison_is_indirect_not_head_to_head"
+    ],
+    "merged_claim_id": "merged:094",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:094"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:095",
+    "quality_flags": [
+      "early_phase_study",
+      "healthy_subjects_only",
+      "single_dose_only",
+      "indirect_comparison",
+      "speculative_adherence_benefit"
+    ],
+    "merged_claim_id": "merged:095",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:095"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:096",
+    "quality_flags": [
+      "limited_generalizability",
+      "single_dose_setting"
+    ],
+    "merged_claim_id": "merged:096",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:096"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:097",
+    "quality_flags": [
+      "retrieved_source_snippet_has_truncated_AUC_notation_but_meaning_is_clear"
+    ],
+    "merged_claim_id": "merged:097",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:097"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:098",
+    "quality_flags": [
+      "scope_narrowing_needed",
+      "potential_confusion_with_overall_study_completion"
+    ],
+    "merged_claim_id": "merged:098",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:098"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:099",
+    "quality_flags": [],
+    "merged_claim_id": "merged:099",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:099"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:100",
+    "quality_flags": [],
+    "merged_claim_id": "merged:100",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:100"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:101",
+    "quality_flags": [],
+    "merged_claim_id": "merged:101",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:101"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:102",
+    "quality_flags": [],
+    "merged_claim_id": "merged:102",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:102"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:103",
+    "quality_flags": [],
+    "merged_claim_id": "merged:103",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:103"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:104",
+    "quality_flags": [
+      "single_source_support"
+    ],
+    "merged_claim_id": "merged:104",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:104"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:105",
+    "quality_flags": [
+      "source_internal_inconsistency"
+    ],
+    "merged_claim_id": "merged:105",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:105"
+  },
+  {
+    "decision": "reject",
+    "review_id": "review:106",
+    "quality_flags": [
+      "unsupported_comparator",
+      "evidence_mismatch",
+      "unverified_exact_quote"
+    ],
+    "merged_claim_id": "merged:106",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:106"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:107",
+    "quality_flags": [
+      "dose_mismatch",
+      "unsupported_by_quoted_evidence",
+      "comparison_supported_only_for_1.8_mg"
+    ],
+    "merged_claim_id": "merged:107",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:107"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:108",
+    "quality_flags": [
+      "heterogeneity_supported_by_validation_notes"
+    ],
+    "merged_claim_id": "merged:108",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:108"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:109",
+    "quality_flags": [],
+    "merged_claim_id": "merged:109",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:109"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:110",
+    "quality_flags": [
+      "mixed_significance",
+      "overgeneralization"
+    ],
+    "merged_claim_id": "merged:110",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:110"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:111",
+    "quality_flags": [
+      "methods_reporting_claim",
+      "ocr_variants_present"
+    ],
+    "merged_claim_id": "merged:111",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:111"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:112",
+    "quality_flags": [
+      "sign_convention",
+      "contextual_comparison"
+    ],
+    "merged_claim_id": "merged:112",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:112"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:113",
+    "quality_flags": [
+      "single_source_evidence"
+    ],
+    "merged_claim_id": "merged:113",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:113"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:114",
+    "quality_flags": [],
+    "merged_claim_id": "merged:114",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:114"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:115",
+    "quality_flags": [
+      "statistical-significance-mismatch",
+      "overgeneralization",
+      "qualitative-adverse-event-evidence"
+    ],
+    "merged_claim_id": "merged:115",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:115"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:116",
+    "quality_flags": [],
+    "merged_claim_id": "merged:116",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:116"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:117",
+    "quality_flags": [
+      "interpretive_language"
+    ],
+    "merged_claim_id": "merged:117",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:117"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:118",
+    "quality_flags": [
+      "post_hoc_subgroup_analysis",
+      "interaction_effect_not_main_effect",
+      "benefit_absent_in_high_insulin_resistance_group"
+    ],
+    "merged_claim_id": "merged:118",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:118"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:119",
+    "quality_flags": [
+      "post_hoc_subgroup_analysis",
+      "outcome_limited_to_90_days"
+    ],
+    "merged_claim_id": "merged:119",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:119"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:120",
+    "quality_flags": [
+      "post hoc subgroup analysis",
+      "hypothesis-generating",
+      "benefit limited to low insulin resistance"
+    ],
+    "merged_claim_id": "merged:120",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:120"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:121",
+    "quality_flags": [
+      "overgeneralization",
+      "subgroup-specific effect",
+      "post_hoc_analysis",
+      "missing effect-modifier context"
+    ],
+    "merged_claim_id": "merged:121",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:121"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:122",
+    "quality_flags": [
+      "post_hoc_analysis"
+    ],
+    "merged_claim_id": "merged:122",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:122"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:123",
+    "quality_flags": [
+      "post_hoc_subgroup_analysis",
+      "measurement_specificity_needed",
+      "interpretation_should_be_cautious"
+    ],
+    "merged_claim_id": "merged:123",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:123"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:124",
+    "quality_flags": [
+      "single-post-hoc-study",
+      "time-limited-to-90-days"
+    ],
+    "merged_claim_id": "merged:124",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:124"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:125",
+    "quality_flags": [
+      "post hoc / hypothesis-generating",
+      "eGDR is a surrogate measure rather than a direct biomarker",
+      "phrasing 'related biomarkers' is broader than source support"
+    ],
+    "merged_claim_id": "merged:125",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:125"
+  }
+]

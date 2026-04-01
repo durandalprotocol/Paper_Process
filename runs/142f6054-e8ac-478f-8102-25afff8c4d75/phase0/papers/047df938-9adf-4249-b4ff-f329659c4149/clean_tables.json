@@ -1,0 +1,317 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+  "items": [
+    {
+      "html": "<table><tr><td>Q1</td><td>In adults 18 years of age or older with overweight and at least one complication or obesity, should orlistat be used compared to placebo?</td></tr><tr><td>Q2</td><td>In adults 18 years of age or older with overweight and at least one complication or obesity, should bupropion-naltrexone be used compared to placebo?</td></tr><tr><td>Q3</td><td>In adults 18 years of age or older with overweight and at least one complication or obesity, should phentermine be used compared to placebo?</td></tr><tr><td>Q4</td><td>In adults 18 years of age or older with overweight and at least one complication or obesity, should phentermine-topiramate be used compared to placebo?</td></tr><tr><td>Q5</td><td>In adults 18 years of age or older with overweight and at least one complication or obesity, should liraglutide be used compared to placebo?</td></tr><tr><td>Q6</td><td>In adults 18 years of age or older with overweight and at least one complication or obesity, should semaglutide be used compared to placebo intervention?</td></tr><tr><td>Q7</td><td>In adults 18 years of age or older with overweight and at least one complication or obesity, should tirzepatide be used compared to placebo?</td></tr><tr><td>Q8</td><td>In adults 18 years of age or older, should setmelanotide be used compared to usual care for approved monogenic obesity syndromes (e.g., risk alleles for leptin receptor [LEPR], proopiomelanocortin [POMC], proprotein convertase subtilisin/kexin type 1 [PCSK1], Bardet-Biedl syndrome [BBS])?</td></tr><tr><td>Q9</td><td>In adults 18 years of age or older with overweight or obesity who are engaged in medical obesity treatment (obesity medication) and are in the weight maintenance phase, should obesity medication interventions be used compared to no obesity medication intervention?</td></tr><tr><td>Q10</td><td>In adults 18 years of age or older with overweight or obesity and obstructive sleep apnea, should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?</td></tr><tr><td>Q11</td><td>In adults 18 years of age or older with overweight or obesity and heart failure with preserved ejection fraction (HFpEF), should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?</td></tr><tr><td>Q12</td><td>In adults 18 years of age or older with overweight or obesity and metabolic dysfunction-associated steatotic liver disease (MASLD) or metabolic dysfunction-associated steatohepatitis (MASH), should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?</td></tr><tr><td>Q13</td><td>In adults 18 years of age or older with overweight or obesity and osteoarthritis, should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?</td></tr><tr><td>Q14</td><td>In adults 18 years of age or older with overweight or obesity and a history of myocardial infarction, stroke, or symptomatic peripheral vascular disease, is semaglutide better than placebo in reducing major adverse cardiovascular events (myocardial infarction, stroke, and death from myocardial infarction)?</td></tr><tr><td>Q15</td><td>In adults 18 years of age or older with overweight or obesity and type 2 diabetes, should FDA-approved obesity medications be used compared to placebo?</td></tr></table>",
+      "rows": [
+        [
+          "Q2",
+          "In adults 18 years of age or older with overweight and at least one complication or obesity, should bupropion-naltrexone be used compared to placebo?"
+        ],
+        [
+          "Q3",
+          "In adults 18 years of age or older with overweight and at least one complication or obesity, should phentermine be used compared to placebo?"
+        ],
+        [
+          "Q4",
+          "In adults 18 years of age or older with overweight and at least one complication or obesity, should phentermine-topiramate be used compared to placebo?"
+        ],
+        [
+          "Q5",
+          "In adults 18 years of age or older with overweight and at least one complication or obesity, should liraglutide be used compared to placebo?"
+        ],
+        [
+          "Q6",
+          "In adults 18 years of age or older with overweight and at least one complication or obesity, should semaglutide be used compared to placebo intervention?"
+        ],
+        [
+          "Q7",
+          "In adults 18 years of age or older with overweight and at least one complication or obesity, should tirzepatide be used compared to placebo?"
+        ],
+        [
+          "Q8",
+          "In adults 18 years of age or older, should setmelanotide be used compared to usual care for approved monogenic obesity syndromes (e.g., risk alleles for leptin receptor [LEPR], proopiomelanocortin [POMC], proprotein convertase subtilisin/kexin type 1 [PCSK1], Bardet-Biedl syndrome [BBS])?"
+        ],
+        [
+          "Q9",
+          "In adults 18 years of age or older with overweight or obesity who are engaged in medical obesity treatment (obesity medication) and are in the weight maintenance phase, should obesity medication interventions be used compared to no obesity medication intervention?"
+        ],
+        [
+          "Q10",
+          "In adults 18 years of age or older with overweight or obesity and obstructive sleep apnea, should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?"
+        ],
+        [
+          "Q11",
+          "In adults 18 years of age or older with overweight or obesity and heart failure with preserved ejection fraction (HFpEF), should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?"
+        ],
+        [
+          "Q12",
+          "In adults 18 years of age or older with overweight or obesity and metabolic dysfunction-associated steatotic liver disease (MASLD) or metabolic dysfunction-associated steatohepatitis (MASH), should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?"
+        ],
+        [
+          "Q13",
+          "In adults 18 years of age or older with overweight or obesity and osteoarthritis, should glucagon-like peptide-1 (GLP-1) (+) agonists be used compared to placebo?"
+        ],
+        [
+          "Q14",
+          "In adults 18 years of age or older with overweight or obesity and a history of myocardial infarction, stroke, or symptomatic peripheral vascular disease, is semaglutide better than placebo in reducing major adverse cardiovascular events (myocardial infarction, stroke, and death from myocardial infarction)?"
+        ],
+        [
+          "Q15",
+          "In adults 18 years of age or older with overweight or obesity and type 2 diabetes, should FDA-approved obesity medications be used compared to placebo?"
+        ]
+      ],
+      "caption": "Table 1 PICO (population, intervention, comparator, outcomes) formatted questions formulated and prioritized.",
+      "headers": [
+        "Q1",
+        "In adults 18 years of age or older with overweight and at least one complication or obesity, should orlistat be used compared to placebo?"
+      ],
+      "table_id": "047df938-9adf-4249-b4ff-f329659c4149:table:001",
+      "row_count": 14,
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:007",
+      "column_count": 2,
+      "section_type": "METHODS",
+      "source_lines": [
+        70
+      ],
+      "text_summary": "Table 1 PICO (population, intervention, comparator, outcomes) formatted questions formulated and prioritized. Columns: Q1, In adults 18 years of age or older with overweight and at least one complication or obesity, should orlistat be used compared to placebo? Q1=Q2; In adults 18 years of age or older with overweight and at least one complication or obesity, should orlistat be used compared to placebo?=In adults 18 years of age or older with overweight and at least one complication or obesity, should bupropion-naltrexone be used compared to placebo? Q1=Q3; In adults 18 years of age or older with overweight and at least one complication or obesity, should orlistat be used compared to placebo?=In adults 18 years of age or older with overweight and at least one complication or obesity, should phentermine be used compared to placebo? Q1=Q4; In adults 18 years of age or older with overweight and at least one complication or obesity, should orlistat be used compared to placebo?=In adults 18 years of age or older with overweight and at least one complication or obesity, should phentermine-topiramate be used compared to placebo?"
+    },
+    {
+      "html": "<table><tr><td colspan=\"2\">Relative importance of the outcome (RIO)</td><td>Large effect</td><td>Moderate effect</td><td>Small effect</td><td>Trivial effect</td></tr><tr><td>5</td><td>Critical</td><td>50 per 1000a</td><td>25 per 1000</td><td>10 per 1000</td><td>&lt;10 per 1000</td></tr><tr><td>4</td><td></td><td>100 per 1000</td><td>50 per 1000</td><td>25 per 1000</td><td>&lt;25 per 1000</td></tr><tr><td>3</td><td>Important but not critical</td><td>200 per 1000</td><td>100 per 1000</td><td>50 per 1000</td><td>&lt;50 per 1000</td></tr><tr><td>2</td><td>Surrogate outcomes</td><td>300 per 1000</td><td>200 per 1000</td><td>100 per 1000</td><td>&lt;100 per 1000</td></tr><tr><td>1</td><td></td><td>400 per 1000</td><td>300 per 1000</td><td>200 per 1000</td><td>&lt;200 per 1000</td></tr></table>",
+      "rows": [
+        [
+          "5",
+          "Critical",
+          "50 per 1000a",
+          "25 per 1000",
+          "10 per 1000",
+          "<10 per 1000"
+        ],
+        [
+          "4",
+          "",
+          "100 per 1000",
+          "50 per 1000",
+          "25 per 1000",
+          "<25 per 1000"
+        ],
+        [
+          "3",
+          "Important but not critical",
+          "200 per 1000",
+          "100 per 1000",
+          "50 per 1000",
+          "<50 per 1000"
+        ],
+        [
+          "2",
+          "Surrogate outcomes",
+          "300 per 1000",
+          "200 per 1000",
+          "100 per 1000",
+          "<100 per 1000"
+        ],
+        [
+          "1",
+          "",
+          "400 per 1000",
+          "300 per 1000",
+          "200 per 1000",
+          "<200 per 1000"
+        ]
+      ],
+      "caption": "Table 2 Thresholds for the minimal important difference according to their relative importance.",
+      "headers": [
+        "Relative importance of the outcome (RIO)",
+        "Large effect",
+        "Moderate effect",
+        "Small effect",
+        "Trivial effect"
+      ],
+      "table_id": "047df938-9adf-4249-b4ff-f329659c4149:table:002",
+      "row_count": 5,
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:010",
+      "column_count": 6,
+      "section_type": "OTHER",
+      "source_lines": [
+        134
+      ],
+      "text_summary": "Table 2 Thresholds for the minimal important difference according to their relative importance. Columns: Relative importance of the outcome (RIO), Large effect, Moderate effect, Small effect, Trivial effect Relative importance of the outcome (RIO)=5; Large effect=Critical; Moderate effect=50 per 1000a; Small effect=25 per 1000; Trivial effect=10 per 1000; <10 per 1000 Relative importance of the outcome (RIO)=4; Moderate effect=100 per 1000; Small effect=50 per 1000; Trivial effect=25 per 1000; <25 per 1000 Relative importance of the outcome (RIO)=3; Large effect=Important but not critical; Moderate effect=200 per 1000; Small effect=100 per 1000; Trivial effect=50 per 1000; <50 per 1000"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"3\">Outcomes</td><td colspan=\"3\">Descriptions</td></tr><tr><td colspan=\"3\">Rate the outcome based on clinical importance</td></tr><tr><td colspan=\"3\">Is this outcome important for patients?</td></tr><tr><td>All-cause mortality</td><td>The rate of death from any cause in a given population over a specified time.</td><td>Critical</td><td>5</td></tr><tr><td>Cardiovascular mortality</td><td>The rate of death specifically due to cardiovascular diseases, including myocardial infarction (MI) and strokes.</td><td>Critical</td><td>5</td></tr><tr><td>Major adverse cardiovascular events</td><td>Composite of serious heart-related outcomes, typically including MI, stroke, and cardiovascular death.</td><td>Critical</td><td>5</td></tr><tr><td>Health-related quality of life</td><td>Subjective measure of how health status affects an individual&#x27;s ability to live a fulfilling life, often captured through standardized questionnaires.</td><td>Critical</td><td>4</td></tr><tr><td>Diabetes risk reduction</td><td>Impact on the likelihood of developing type 2 diabetes.</td><td>Critical</td><td>4</td></tr><tr><td>Weight maintenance</td><td>Stability of weight loss over time</td><td>Critical</td><td>4</td></tr><tr><td>Weight regain</td><td>Extent of weight gain recurrence after initial loss.</td><td>Critical</td><td>4</td></tr><tr><td>Changes in measures of obstructive sleep apnea severity</td><td>Changes in apnea events and symptoms, relevant due to strong links between obesity and sleep apnea.</td><td>Critical</td><td>4</td></tr><tr><td>Changes in measures of heart failure with preserved ejection fraction severity</td><td>Impact of obesity treatments on this heart condition common in people with obesity.</td><td>Critical</td><td>4</td></tr><tr><td>KCCQ-CSS</td><td>Score reflecting heart failure symptoms, for patients with obesity and heart disease.</td><td>Critical</td><td>4</td></tr><tr><td>Changes in measures of osteoarthritis severity</td><td>Changes in pain and function in weight-bearing joints.</td><td>Critical</td><td>4</td></tr><tr><td>Body weight</td><td>Measured in kilograms or pounds to assess weight loss or gain.</td><td>Important</td><td>3</td></tr><tr><td>Cardiometabolic risk factor</td><td>Measures like blood pressure, lipids, and glucose that are linked to obesity and cardiovascular diseases</td><td>Important</td><td>3</td></tr><tr><td>Improvements in cardiometabolic outcomes</td><td>Combined or individual improvement in these risk factors.</td><td>Important</td><td>3</td></tr><tr><td>Exercise function</td><td>Capacity for physical activity, a key marker of health and fitness.</td><td>Important</td><td>3</td></tr><tr><td>Changes in measures of metabolic dysfunction-associated steatotic liver disease (MASLD) or metabolic dysfunction-associated steatohepatitis (MASH).</td><td>Measures of liver fat, inflammation, and/or fibrosis reflecting the metabolic burden of obesity.</td><td>Important</td><td>3</td></tr></table>",
+      "rows": [
+        [
+          "Rate the outcome based on clinical importance"
+        ],
+        [
+          "Is this outcome important for patients?"
+        ],
+        [
+          "All-cause mortality",
+          "The rate of death from any cause in a given population over a specified time.",
+          "Critical",
+          "5"
+        ],
+        [
+          "Cardiovascular mortality",
+          "The rate of death specifically due to cardiovascular diseases, including myocardial infarction (MI) and strokes.",
+          "Critical",
+          "5"
+        ],
+        [
+          "Major adverse cardiovascular events",
+          "Composite of serious heart-related outcomes, typically including MI, stroke, and cardiovascular death.",
+          "Critical",
+          "5"
+        ],
+        [
+          "Health-related quality of life",
+          "Subjective measure of how health status affects an individual's ability to live a fulfilling life, often captured through standardized questionnaires.",
+          "Critical",
+          "4"
+        ],
+        [
+          "Diabetes risk reduction",
+          "Impact on the likelihood of developing type 2 diabetes.",
+          "Critical",
+          "4"
+        ],
+        [
+          "Weight maintenance",
+          "Stability of weight loss over time",
+          "Critical",
+          "4"
+        ],
+        [
+          "Weight regain",
+          "Extent of weight gain recurrence after initial loss.",
+          "Critical",
+          "4"
+        ],
+        [
+          "Changes in measures of obstructive sleep apnea severity",
+          "Changes in apnea events and symptoms, relevant due to strong links between obesity and sleep apnea.",
+          "Critical",
+          "4"
+        ],
+        [
+          "Changes in measures of heart failure with preserved ejection fraction severity",
+          "Impact of obesity treatments on this heart condition common in people with obesity.",
+          "Critical",
+          "4"
+        ],
+        [
+          "KCCQ-CSS",
+          "Score reflecting heart failure symptoms, for patients with obesity and heart disease.",
+          "Critical",
+          "4"
+        ],
+        [
+          "Changes in measures of osteoarthritis severity",
+          "Changes in pain and function in weight-bearing joints.",
+          "Critical",
+          "4"
+        ],
+        [
+          "Body weight",
+          "Measured in kilograms or pounds to assess weight loss or gain.",
+          "Important",
+          "3"
+        ],
+        [
+          "Cardiometabolic risk factor",
+          "Measures like blood pressure, lipids, and glucose that are linked to obesity and cardiovascular diseases",
+          "Important",
+          "3"
+        ],
+        [
+          "Improvements in cardiometabolic outcomes",
+          "Combined or individual improvement in these risk factors.",
+          "Important",
+          "3"
+        ],
+        [
+          "Exercise function",
+          "Capacity for physical activity, a key marker of health and fitness.",
+          "Important",
+          "3"
+        ],
+        [
+          "Changes in measures of metabolic dysfunction-associated steatotic liver disease (MASLD) or metabolic dysfunction-associated steatohepatitis (MASH).",
+          "Measures of liver fat, inflammation, and/or fibrosis reflecting the metabolic burden of obesity.",
+          "Important",
+          "3"
+        ]
+      ],
+      "caption": "Table 3 Prioritization of outcomes.",
+      "headers": [
+        "Outcomes",
+        "Descriptions"
+      ],
+      "table_id": "047df938-9adf-4249-b4ff-f329659c4149:table:003",
+      "row_count": 18,
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:011",
+      "column_count": 4,
+      "section_type": "METHODS",
+      "source_lines": [
+        146
+      ],
+      "text_summary": "Table 3 Prioritization of outcomes. Columns: Outcomes, Descriptions Outcomes=Rate the outcome based on clinical importance Outcomes=Is this outcome important for patients? Outcomes=All-cause mortality; Descriptions=The rate of death from any cause in a given population over a specified time.; Critical; 5"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"3\"></td><td>&quot;Recommend...&quot;</td><td>&quot;Recommend\nagainst...&quot;</td><td>&quot;Suggests...&quot;</td><td>&quot;Suggests against...&quot;</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"2\">Interpretation of Strong Recommendations</td><td colspan=\"2\">Interpretation of Conditional Recommendations</td></tr><tr><td>Patients</td><td colspan=\"2\">Most individuals in this situation would want the recommended course of action, and only a small proportion would not.</td><td colspan=\"2\">Most individuals in this situation would want the suggested course of action, but many would not. Decision aids may be useful in helping patients to make decisions consistent with their individual risks, values, and preferences.</td></tr><tr><td>Clinicians</td><td colspan=\"2\">Most individuals should follow the recommended course of action. Formal decision aids are not likely to be needed to help individual patients make decisions consistent with their values and preferences.</td><td colspan=\"2\">Different choices will be appropriate for individual patients; clinicians must help each patient arrive at a management decision consistent with the patient&#x27;s values and preferences. Decision aids may be useful in helping individuals to make decisions consistent with their individual risks, values, and preferences.</td></tr><tr><td>Policymakers</td><td colspan=\"2\">The recommendation can be adopted as policy in most situations. Adherence to this recommendation according to the guidance could be used as a quality criterion or performance indicator.</td><td colspan=\"2\">Policymaking will require substantial debate and involvement of various stakeholders. Performance measures should assess if decision making is appropriate.</td></tr><tr><td>Researchers</td><td colspan=\"2\">The recommendation is supported by credible research or other convincing judgments that make additional research unlikely to alter the recommendation. On occasion, a strong recommendation is based on low or very low certainty in the evidence. In such instances, further research may provide important information that alters the recommendations.</td><td colspan=\"2\">The recommendation is likely to be strengthened (for future updates or adaptation) by additional research. An evaluation of the conditions and criteria (and the related judgments, research evidence, and additional considerations) that determined the conditional (rather than strong) recommendation will help identify possible research gaps.</td></tr></table>",
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Interpretation of Strong Recommendations",
+          "Interpretation of Conditional Recommendations"
+        ],
+        [
+          "Patients",
+          "Most individuals in this situation would want the recommended course of action, and only a small proportion would not.",
+          "Most individuals in this situation would want the suggested course of action, but many would not. Decision aids may be useful in helping patients to make decisions consistent with their individual risks, values, and preferences."
+        ],
+        [
+          "Clinicians",
+          "Most individuals should follow the recommended course of action. Formal decision aids are not likely to be needed to help individual patients make decisions consistent with their values and preferences.",
+          "Different choices will be appropriate for individual patients; clinicians must help each patient arrive at a management decision consistent with the patient's values and preferences. Decision aids may be useful in helping individuals to make decisions consistent with their individual risks, values, and preferences."
+        ],
+        [
+          "Policymakers",
+          "The recommendation can be adopted as policy in most situations. Adherence to this recommendation according to the guidance could be used as a quality criterion or performance indicator.",
+          "Policymaking will require substantial debate and involvement of various stakeholders. Performance measures should assess if decision making is appropriate."
+        ],
+        [
+          "Researchers",
+          "The recommendation is supported by credible research or other convincing judgments that make additional research unlikely to alter the recommendation. On occasion, a strong recommendation is based on low or very low certainty in the evidence. In such instances, further research may provide important information that alters the recommendations.",
+          "The recommendation is likely to be strengthened (for future updates or adaptation) by additional research. An evaluation of the conditions and criteria (and the related judgments, research evidence, and additional considerations) that determined the conditional (rather than strong) recommendation will help identify possible research gaps."
+        ]
+      ],
+      "caption": "• Weight loss 5% : Phentermine may be associated with a large increase in the proportion achieving 5% weight loss (absolute increase 493 more per 1000;95% CI 101 to 1283 more per 1000; low certainty; 4 RCTs, n = 528 ).",
+      "headers": [
+        "",
+        "\"Recommend...\"",
+        "\"Recommend against...\"",
+        "\"Suggests...\"",
+        "\"Suggests against...\""
+      ],
+      "table_id": "047df938-9adf-4249-b4ff-f329659c4149:table:004",
+      "row_count": 6,
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:017",
+      "column_count": 5,
+      "section_type": "OTHER",
+      "source_lines": [
+        226,
+        227
+      ],
+      "text_summary": "• Weight loss 5% : Phentermine may be associated with a large increase in the proportion achieving 5% weight loss (absolute increase 493 more per 1000;95% CI 101 to 1283 more per 1000; low certainty; 4 RCTs, n = 528 ). Columns: , \"Recommend...\", \"Recommend against...\", \"Suggests...\", \"Suggests against...\" Interpretation of Strong Recommendations; \"Recommend...\"=Interpretation of Conditional Recommendations Patients; \"Recommend...\"=Most individuals in this situation would want the recommended course of action, and only a small proportion would not.; \"Recommend against...\"=Most individuals in this situation would want the suggested course of action, but many would not. Decision aids may be useful in helping patients to make decisions consistent with their individual risks, values, and preferences."
+    }
+  ]
+}

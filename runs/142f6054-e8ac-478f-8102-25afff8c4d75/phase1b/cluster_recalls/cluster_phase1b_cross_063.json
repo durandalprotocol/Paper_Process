@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.689,
+      "content": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical signifi",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.682,
+      "content": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide 3mg on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both 1.2mg and 1.8mg Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of 3mg Liraglutide for weight management.[39,40] In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weigh",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+    },
+    {
+      "type": "chunk",
+      "score": 0.679,
+      "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+    },
+    {
+      "type": "chunk",
+      "score": 0.674,
+      "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+    },
+    {
+      "type": "chunk",
+      "score": 0.669,
+      "content": "Liraglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2014 and is administered subcutaneously once daily. In adults with overweight or obesity: • Weight loss 5% : Liraglutide may be associated with a large increase in the proportion achieving 5% weight loss (about 282 more per 1000;95% CI 19 to − 393 more; high certainty; 7 studies, n = 5239 _ . ). • Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; 7 studies, n = 5239). • Weight loss 15% : Liraglutide may result in a small increase in the proportion achieving 15% weight loss (about 61 fewer",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0011",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:019"
+    },
+    {
+      "type": "table",
+      "score": 0.667,
+      "content": "Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. Columns: Study or Subgroup, Experimental, Control, Weight, Odds Ratio M-H, Random, 95% CI, Odds Ratio M-H, Random, 95% CI Study or Subgroup=Events; Experimental=Total; Control=Events; Weight=Total Study or Subgroup=Jensen et al. 2023; Experimental=20; Control=29; Weight=18; Odds Ratio M-H, Random, 95% CI=21; Odds Ratio M-H, Random, 95% CI=33.2%; 0.37 [0.09,1.58] Study or Subgroup=Rubino et al. 2022; Experimental=30; Control=117; Weight=83; Odds Ratio M-H, Random, 95% CI=117; Odds Ratio M-H, Random, 95% CI=39.4%; 0.14 [0.08,0.25]",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0014",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "chunk",
+      "score": 0.661,
+      "content": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023"
+    },
+    {
+      "type": "table",
+      "score": 0.659,
+      "content": "5D Columns: Study or Subgroup, Liraglutide 1.8 mg, other GLP-1RA, Weight, Odds ratio IV, Random, 95% CI, Odds ratio IV, Random, 95% CI Study or Subgroup=Events; Liraglutide 1.8 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Buse et al 2009 (Exenatide); Liraglutide 1.8 mg=14; other GLP-1RA=232; Weight=23; Odds ratio IV, Random, 95% CI=232; Odds ratio IV, Random, 95% CI=14.6%; 0.58 [0.29,1.16] Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=48; other GLP-1RA=450; Weight=17; Odds ratio IV, Random, 95% CI=461; Odds ratio IV, Random, 95% CI=15.9%; 3.12 [1.76,5.51]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0045",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+    },
+    {
+      "type": "table",
+      "score": 0.658,
+      "content": "5C Columns: Study or Subgroup, Liraglutide 1.8 mg, other GLP-1RA, Weight, Odds ratio IV, Random, 95% CI, Odds ratio IV, Random, 95% CI Study or Subgroup=Events; Liraglutide 1.8 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Buse et al 2009 (Exenatide); Liraglutide 1.8 mg=60; other GLP-1RA=232; Weight=65; Odds ratio IV, Random, 95% CI=232; Odds ratio IV, Random, 95% CI=14.9%; 0.90 [0.59,1.35] Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=93; other GLP-1RA=450; Weight=43; Odds ratio IV, Random, 95% CI=461; Odds ratio IV, Random, 95% CI=15.1%; 2.53 [1.72,3.73]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0044",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+    },
+    {
+      "type": "chunk",
+      "score": 0.658,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014"
+    }
+  ],
+  "claim_ids": [
+    "6b096273-6ddd-406f-838d-753be2b99ff0:claim:004"
+  ],
+  "cluster_id": "phase1b:cross:063",
+  "source_papers": [
+    "6b096273-6ddd-406f-838d-753be2b99ff0"
+  ]
+}

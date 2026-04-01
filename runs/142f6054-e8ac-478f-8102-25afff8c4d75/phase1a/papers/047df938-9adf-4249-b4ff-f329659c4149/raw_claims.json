@@ -1,0 +1,363 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+  "phase": "phase1a",
+  "generated_at": "2026-04-01T02:08:04Z",
+  "items": [
+    {
+      "drugs": [
+        "bupropion-naltrexone",
+        "semaglutide",
+        "tirzepatide",
+        "setmelanotide"
+      ],
+      "score": 0.7,
+      "stats": [
+        "moderate-certainty evidence"
+      ],
+      "char_end": 929,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:001",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 792,
+      "claim_text": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
+      "exact_quote": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1"
+      ],
+      "score": 0.88,
+      "stats": [],
+      "char_end": 1040,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0038",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:002",
+      "degraded": false,
+      "sig_flag": "not_applicable",
+      "strength": "moderate",
+      "direction": "neutral",
+      "char_start": 873,
+      "claim_text": "No direct evidence was identified to demonstrate a significant additive benefit for intensive behavioral therapy (IBT) alongside GLP-1.",
+      "claim_type": "gap",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:043",
+      "exact_quote": "First, regarding the use of intensive behavioral therapy (IBT) alongside GLP-1 ( + ) , no direct evidence was identified to demonstrate a significant additive benefit.",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "obesity medications"
+      ],
+      "score": 0.95,
+      "stats": [],
+      "char_end": 163,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0038",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:003",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 100,
+      "claim_text": "Obesity medications are safe and effective when used long-term.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:043",
+      "exact_quote": "Obesity medications are safe and effective when used long-term.",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "semaglutide"
+      ],
+      "score": 0.96,
+      "stats": [
+        "mean difference 12.27 kg lower",
+        "95% CI 12.77 to 12.62 lower",
+        "moderate certainty",
+        "7 studies",
+        "n = 4051"
+      ],
+      "char_end": 586,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0012",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:004",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 388,
+      "claim_text": "In adults with overweight or obesity, semaglutide probably results in a large reduction in body weight.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:020",
+      "exact_quote": "Semaglutide probably results in a large reduction in body weight, by about 12.3 k g on average (mean difference 12.27 kg lower; 95% CI 12.77 to 12.62 lower; moderate certainty; 7 studies, n = 4051 )",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1 receptor agonists"
+      ],
+      "score": 0.72,
+      "stats": [
+        "100%"
+      ],
+      "char_end": 1872,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0035",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:005",
+      "degraded": false,
+      "sig_flag": "not_applicable",
+      "strength": "moderate",
+      "direction": "negative",
+      "char_start": 1581,
+      "claim_text": "Medical weight management requires substantial resources because of high health care costs, high list prices, administrative burden, and prior authorization requirements for GLP-1 receptor agonists.",
+      "claim_type": "limitation",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+      "exact_quote": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, with Medicare part D requiring 100% of GLP-1 receptor agonist prescriptions to undergo prior authorization [33].",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "obesity medications"
+      ],
+      "score": 0.95,
+      "stats": [
+        "about 329 more per 1000",
+        "95% CI 237 to 439 more",
+        "moderate certainty",
+        "9 studies",
+        "n = 4355"
+      ],
+      "char_end": 926,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0024",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:006",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 736,
+      "claim_text": "Obesity medications probably result in a large increase in the proportion achieving 5% weight loss.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:031",
+      "exact_quote": "Obesity medications probably result in a large increase in the proportion achieving 5% weight loss (about 329 more per 1000;95% CI 237 to 439 more; moderate certainty; 9 studies, n = 4355 ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1 treatment"
+      ],
+      "score": 0.91,
+      "stats": [
+        "about 323 more per 1000",
+        "95% CI 106 to 713 more",
+        "very low certainty",
+        "3 studies",
+        "n = 290"
+      ],
+      "char_end": 1112,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0020",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:007",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 910,
+      "claim_text": "In adults with overweight or obesity and MASLD/MASH, GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:028",
+      "exact_quote": "Resolution of fatty liver/MASH: GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000;95% CI 106 to 713 more; very low certainty; 3 studies, n = 290).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "Liraglutide"
+      ],
+      "score": 0.89,
+      "stats": [
+        "about 186 more per 1000",
+        "95% CI 65 to 397 more",
+        "low certainty",
+        "7 studies",
+        "n = 5239"
+      ],
+      "char_end": 777,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0011",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:008",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 576,
+      "claim_text": "Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:019",
+      "exact_quote": "Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; 7 studies, n = 5239).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "GLP-1 receptor agonists"
+      ],
+      "score": 0.94,
+      "stats": [
+        "about 7 fewer per 1000",
+        "95% CI 12 fewer to 1 fewer",
+        "high certainty",
+        "1 study",
+        "n = 17,604"
+      ],
+      "char_end": 269,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0019",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:009",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 50,
+      "claim_text": "In adults with overweight or obesity and HFpEF, GLP-1 receptor agonists probably result in a small reduction in composite heart failure events.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:027",
+      "exact_quote": "Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; high certainty; 1 study, n = 17,604 ) .",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "tirzepatide"
+      ],
+      "score": 0.98,
+      "stats": [
+        "{'measure': 'mean difference in body weight percentage', 'value': '11.92% points lower', 'ci95': '11.98 to 11.85 lower', 'certainty': 'high', 'studies': 5, 'n': 2525}"
+      ],
+      "char_end": 679,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0013",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:010",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 498,
+      "claim_text": "Tirzepatide probably results in a large reduction in body weight percentage in adults with overweight or obesity.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:021",
+      "exact_quote": "Tirzepatide probably results in a large reduction in body weight percentage (mean difference 11.92% points lower; 95% CI 11.98 to 11.85 lower; high certainty; 5 studies, n = 2525 ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "semaglutide"
+      ],
+      "score": 0.95,
+      "stats": [
+        "mean difference 1.61",
+        "95% CI 43 to 16",
+        "95% CI 8.75 to 8.28",
+        "95%",
+        "9%",
+        "8.52%",
+        "1 study",
+        "n = 17",
+        "n = 14",
+        "n = 13"
+      ],
+      "char_end": 1517,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:011",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _.). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604). • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604,. • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _.). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604). • Body weight% change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906).",
+      "claim_type": "safety",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+      "exact_quote": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604 ) . • Body weight % change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852 ) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906 ) ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "auditable-empty-live-fallback"
+    },
+    {
+      "drugs": [
+        "GLP-1 treatment"
+      ],
+      "score": 0.93,
+      "stats": [
+        "{'measure': 'WOMAC total score', 'effect': 'mean difference', 'value': '-8.16 points', 'ci': '95% CI -11.90 to -4.40', 'certainty': 'very low', 'studies': 2, 'n': 560}"
+      ],
+      "char_end": 334,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0022",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:012",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 59,
+      "claim_text": "In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may reduce overall osteoarthritis symptoms.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+      "exact_quote": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "obesity medication"
+      ],
+      "score": 0.96,
+      "stats": [
+        "mean difference 16.38 kg lower",
+        "95% CI 17.41 to 15.36 lower",
+        "high certainty",
+        "2 studies",
+        "n = 1473"
+      ],
+      "char_end": 506,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0015",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:claim:013",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 303,
+      "claim_text": "Continued treatment with an obesity medication leads to greater body weight reduction than stopping treatment.",
+      "claim_type": "efficacy",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:023",
+      "exact_quote": "Body weight: Results in a large reduction in body weight, of about 16 kg more than stopping treatment (mean difference 16.38 k g lower; 95% CI 17.41 to 15.36 lower; high certainty; 2 studies, n = 1473 ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    }
+  ],
+  "summary": {
+    "claim_count": 13
+  },
+  "authority": {
+    "mode": "db_projection",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "phase": "phase1",
+    "artifact_name": "paper/047df938-9adf-4249-b4ff-f329659c4149/extraction",
+    "projection_source": "phase1.paper_extractions",
+    "generated_at": "2026-04-01T02:11:49Z"
+  }
+}

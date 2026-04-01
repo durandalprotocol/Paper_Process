@@ -1,0 +1,406 @@
+{
+  "type": "efficacy",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:017",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "evidences": [
+        {
+          "text": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+          "type": "statistical",
+          "quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+          "strength": 4,
+          "datapoints": [
+            "6 trials",
+            "79.90% vs 30.30% placebo"
+          ],
+          "provenance": {
+            "char_end": 954,
+            "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+            "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+            "char_start": 846,
+            "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+            "source_type": "text",
+            "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+            "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+          }
+        }
+      ],
+      "claim_text": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+      "datapoints": [
+        "6 trials",
+        "79.90% vs 30.30% placebo"
+      ],
+      "provenance": {
+        "char_end": 954,
+        "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+        "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "char_start": 846,
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "source_type": "text",
+        "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+      },
+      "exact_quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+      "is_full_text": true,
+      "local_confidence": 0.981,
+      "relation_diagnostics": []
+    },
+    {
+      "stance": "AGREE",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:004",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "evidences": [
+        {
+          "text": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+          "type": "statistical",
+          "quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+          "strength": 4,
+          "datapoints": [
+            "6 trials",
+            "79.90% vs 30.30% placebo"
+          ],
+          "provenance": {
+            "char_end": 954,
+            "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+            "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+            "char_start": 846,
+            "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+            "source_type": "text",
+            "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+            "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+          }
+        }
+      ],
+      "claim_text": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+      "datapoints": [
+        "6 trials",
+        "79.90% vs 30.30% placebo"
+      ],
+      "provenance": {
+        "char_end": 954,
+        "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+        "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "char_start": 846,
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "source_type": "text",
+        "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+      },
+      "exact_quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+      "is_full_text": true,
+      "local_confidence": 0.981,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149:final:017",
+    "6b096273-6ddd-406f-838d-753be2b99ff0:final:004"
+  ],
+  "direction": "positive",
+  "paper_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149",
+    "6b096273-6ddd-406f-838d-753be2b99ff0"
+  ],
+  "cluster_id": 5,
+  "representative": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+  "section_contract": {
+    "core_claim": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "evidences": [
+          {
+            "text": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+            "type": "statistical",
+            "quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+            "strength": 4,
+            "datapoints": [
+              "6 trials",
+              "79.90% vs 30.30% placebo"
+            ],
+            "provenance": {
+              "char_end": 954,
+              "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+              "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+              "char_start": 846,
+              "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+              "source_type": "text",
+              "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+              "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+            }
+          }
+        ],
+        "claim_text": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+        "datapoints": [
+          "6 trials",
+          "79.90% vs 30.30% placebo"
+        ],
+        "provenance": {
+          "char_end": 954,
+          "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+          "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+          "char_start": 846,
+          "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+          "source_type": "text",
+          "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+          "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+        },
+        "exact_quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo."
+      },
+      {
+        "stance": "AGREE",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "evidences": [
+          {
+            "text": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+            "type": "statistical",
+            "quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+            "strength": 4,
+            "datapoints": [
+              "6 trials",
+              "79.90% vs 30.30% placebo"
+            ],
+            "provenance": {
+              "char_end": 954,
+              "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+              "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+              "char_start": 846,
+              "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+              "source_type": "text",
+              "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+              "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+            }
+          }
+        ],
+        "claim_text": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+        "datapoints": [
+          "6 trials",
+          "79.90% vs 30.30% placebo"
+        ],
+        "provenance": {
+          "char_end": 954,
+          "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+          "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+          "char_start": 846,
+          "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+          "source_type": "text",
+          "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+          "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954"
+        },
+        "exact_quote": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo."
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "semaglutide"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.056,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.127,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008",
+          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+          "claim_text": "In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.",
+          "claim_type": "safety",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "safety_signal",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 6,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "triage_reviewable",
+            "drugs": [
+              "SGLT2 inhibitors",
+              "dapagliflozin",
+              "placebo"
+            ],
+            "reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "category": "needs_authoritative_triage",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+            "topic_terms": [
+              "heart_failure"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "functional_capacity",
+            "outcome_anchors": [
+              "functional_capacity"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.019,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "HBM9378",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
+          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+          "claim_text": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "placebo",
+            "semaglutide"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.049,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.058,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "DPP-4 inhibitors",
+            "GLP-1 receptor agonists",
+            "GLTs",
+            "Liraglutide 1.2mg",
+            "Liraglutide 1.8mg",
+            "OADs",
+            "Placebo",
+            "insulin",
+            "placebo",
+            "semaglutide",
+            "sulfonylureas"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+          "claim_text": "In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "limitation_signal",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 2,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 8,
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
+  },
+  "global_confidence": 0.981
+}

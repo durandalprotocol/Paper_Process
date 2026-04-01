@@ -1,0 +1,21 @@
+{
+  "claim_count": 133,
+  "paper_count": 10,
+  "entity_count": 329,
+  "cluster_count": 84,
+  "evidence_count": 133,
+  "relation_count": 425,
+  "closed_loop_passed": true,
+  "dangling_evidence_count": 0,
+  "dangling_relation_count": 0,
+  "dangling_entity_link_count": 0,
+  "cross_paper_contract_status": "linked_cross_paper_synthesis_present",
+  "authoritative_excluded_count": 33,
+  "authoritative_included_count": 100,
+  "claims_without_cluster_count": 0,
+  "dangling_cluster_claim_count": 0,
+  "dangling_cluster_paper_count": 0,
+  "dangling_matrix_cluster_count": 0,
+  "section_contract_integrity_passed": true,
+  "broken_section_contract_cluster_count": 0
+}

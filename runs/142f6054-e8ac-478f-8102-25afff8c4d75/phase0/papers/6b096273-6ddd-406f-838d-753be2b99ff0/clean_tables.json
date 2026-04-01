@@ -1,0 +1,1015 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+  "items": [
+    {
+      "html": "<table><tr><td>Study</td><td>Year</td><td>Medications</td><td>Participants</td></tr><tr><td>Inagaki et al[17]</td><td>2022</td><td>Tirzepatide vs dulaglutide</td><td>Patients with type 2 diabetes</td></tr><tr><td>Lingvay et al[18]</td><td>2023</td><td>Tirzepatide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Elkind-Hirsch et al[19]</td><td>2022</td><td>Liraglutide vs placebo</td><td>Women with PCOS</td></tr><tr><td>Rosenstock et al[20]</td><td>2023</td><td>Retatrutide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Jensen et al[21]</td><td>2023</td><td>Liraglutide vs semaglutide</td><td>Patients having bariatric surgery</td></tr><tr><td>Aroda et al[22]</td><td>2019</td><td>Semaglutide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Rodbard et al[23]</td><td>2019</td><td>Semaglutide vs empagliflozin</td><td>Patients with type 2 diabetes</td></tr><tr><td>Rubino et al[24]</td><td>2022</td><td>Semaglutide vs liraglutide</td><td>Adults with obesity without diabetes</td></tr><tr><td>Zhang et al[25]</td><td>2024</td><td>Mazdutide vs placebo</td><td>Patients with type 2 diabetes</td></tr><tr><td>Wadden et al[26]</td><td>2023</td><td>Tirzepatide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Mok et al[27]</td><td>2023</td><td>Liraglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Jastreboff et al[28]</td><td>2023</td><td>Retatrutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Silver et al[29]</td><td>2023</td><td>Liraglutide vs sitagliptin</td><td>Adults with obesity and prediabetes</td></tr><tr><td>Weighuber et al[30]</td><td>2022</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Jastreboff et al[31]</td><td>2022</td><td>Tirzepatide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Dahl et al[32]</td><td>2022</td><td>Tirzepatide vs placebo</td><td>Adults with type 2 diabetes</td></tr><tr><td>Nahra et al[33]</td><td>2021</td><td>Cotadutide vs placebo</td><td>Adults with type 2 diabetes</td></tr><tr><td>Rubino et al[34]</td><td>2021</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Wadden et al[35]</td><td>2021</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Wilding et al[36]</td><td>2021</td><td>Semaglutide vs placebo</td><td>Adults with obesity without diabetes</td></tr><tr><td>Ji et al[37]</td><td>2021</td><td>Semaglutide vs sitagliptin</td><td>Adults with type 2 diabetes</td></tr></table>",
+      "rows": [
+        [
+          "Inagaki et al[17]",
+          "2022",
+          "Tirzepatide vs dulaglutide",
+          "Patients with type 2 diabetes"
+        ],
+        [
+          "Lingvay et al[18]",
+          "2023",
+          "Tirzepatide vs placebo",
+          "Patients with type 2 diabetes"
+        ],
+        [
+          "Elkind-Hirsch et al[19]",
+          "2022",
+          "Liraglutide vs placebo",
+          "Women with PCOS"
+        ],
+        [
+          "Rosenstock et al[20]",
+          "2023",
+          "Retatrutide vs placebo",
+          "Patients with type 2 diabetes"
+        ],
+        [
+          "Jensen et al[21]",
+          "2023",
+          "Liraglutide vs semaglutide",
+          "Patients having bariatric surgery"
+        ],
+        [
+          "Aroda et al[22]",
+          "2019",
+          "Semaglutide vs placebo",
+          "Patients with type 2 diabetes"
+        ],
+        [
+          "Rodbard et al[23]",
+          "2019",
+          "Semaglutide vs empagliflozin",
+          "Patients with type 2 diabetes"
+        ],
+        [
+          "Rubino et al[24]",
+          "2022",
+          "Semaglutide vs liraglutide",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Zhang et al[25]",
+          "2024",
+          "Mazdutide vs placebo",
+          "Patients with type 2 diabetes"
+        ],
+        [
+          "Wadden et al[26]",
+          "2023",
+          "Tirzepatide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Mok et al[27]",
+          "2023",
+          "Liraglutide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Jastreboff et al[28]",
+          "2023",
+          "Retatrutide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Silver et al[29]",
+          "2023",
+          "Liraglutide vs sitagliptin",
+          "Adults with obesity and prediabetes"
+        ],
+        [
+          "Weighuber et al[30]",
+          "2022",
+          "Semaglutide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Jastreboff et al[31]",
+          "2022",
+          "Tirzepatide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Dahl et al[32]",
+          "2022",
+          "Tirzepatide vs placebo",
+          "Adults with type 2 diabetes"
+        ],
+        [
+          "Nahra et al[33]",
+          "2021",
+          "Cotadutide vs placebo",
+          "Adults with type 2 diabetes"
+        ],
+        [
+          "Rubino et al[34]",
+          "2021",
+          "Semaglutide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Wadden et al[35]",
+          "2021",
+          "Semaglutide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Wilding et al[36]",
+          "2021",
+          "Semaglutide vs placebo",
+          "Adults with obesity without diabetes"
+        ],
+        [
+          "Ji et al[37]",
+          "2021",
+          "Semaglutide vs sitagliptin",
+          "Adults with type 2 diabetes"
+        ]
+      ],
+      "caption": "Table 1",
+      "headers": [
+        "Study",
+        "Year",
+        "Medications",
+        "Participants"
+      ],
+      "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:001",
+      "row_count": 21,
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:005",
+      "column_count": 4,
+      "section_type": "METHODS",
+      "source_lines": [
+        50
+      ],
+      "text_summary": "Table 1 Columns: Study, Year, Medications, Participants Study=Inagaki et al[17]; Year=2022; Medications=Tirzepatide vs dulaglutide; Participants=Patients with type 2 diabetes Study=Lingvay et al[18]; Year=2023; Medications=Tirzepatide vs placebo; Participants=Patients with type 2 diabetes Study=Elkind-Hirsch et al[19]; Year=2022; Medications=Liraglutide vs placebo; Participants=Women with PCOS"
+    },
+    {
+      "html": "<table><tr><td>Study</td><td>Event</td><td>Total</td><td>Percentage</td><td>Event</td><td>Total</td><td>Percentage</td></tr><tr><td>Zhang et al[25]</td><td></td><td>Mazdutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>38</td><td>49</td><td>77.5%</td><td>10</td><td>51</td><td>19.6%</td></tr><tr><td>Wadden et al[26]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>251</td><td>287</td><td>87.5%</td><td>48</td><td>282</td><td>17.0%</td></tr><tr><td>Lingvay et al[18]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>73</td><td>121</td><td>60.3%</td><td>6</td><td>112</td><td>5.4%</td></tr><tr><td>Mok et al[27]</td><td></td><td>Liraglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>23</td><td>32</td><td>71.9%</td><td>3</td><td>34</td><td>8.8%</td></tr><tr><td>Jastreboff et al[28]</td><td></td><td>Retatrutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>63</td><td>68</td><td>92.6%</td><td>18</td><td>68</td><td>26.5%</td></tr><tr><td>Rosenstock et al[20]</td><td></td><td>Retatrutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>2</td><td>21</td><td>9.5%</td><td>1</td><td>34</td><td>2.9%</td></tr><tr><td>Elkind-Hirsch et al[19]</td><td></td><td>Liraglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>25</td><td>44</td><td>56.8%</td><td>5</td><td>23</td><td>21.7%</td></tr><tr><td>Weighuber et al[30]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>95</td><td>131</td><td>72.5%</td><td>11</td><td>62</td><td>17.7%</td></tr><tr><td>Jastreboff et al[31]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>536</td><td>630</td><td>85.1%</td><td>225</td><td>643</td><td>35.0%</td></tr><tr><td>Rubino et al[24]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>83</td><td>117</td><td>70.9%</td><td>13</td><td>85</td><td>15.3%</td></tr><tr><td>Dahl et al[32]</td><td></td><td>Tirzepatide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>56</td><td>116</td><td>48.3%</td><td>7</td><td>120</td><td>5.8%</td></tr><tr><td>Nahra et al[33]</td><td></td><td>Cotadutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>30</td><td>75</td><td>40.0%</td><td>9</td><td>91</td><td>9.9%</td></tr><tr><td>Rubino et al[34]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>475</td><td>535</td><td>88.8%</td><td>128</td><td>268</td><td>47.8%</td></tr><tr><td>Wadden et al[35]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>306</td><td>407</td><td>75.2%</td><td>55</td><td>204</td><td>27.0%</td></tr><tr><td>Wilding et al[36]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>1128</td><td>1306</td><td>86.4%</td><td>206</td><td>655</td><td>31.4%</td></tr><tr><td>Aroda et al[22]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Placebo</td><td></td></tr><tr><td></td><td>47</td><td>175</td><td>26.9%</td><td>27</td><td>178</td><td>15.2%</td></tr></table>",
+      "rows": [
+        [
+          "Zhang et al[25]",
+          "",
+          "Mazdutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "38",
+          "49",
+          "77.5%",
+          "10",
+          "51",
+          "19.6%"
+        ],
+        [
+          "Wadden et al[26]",
+          "",
+          "Tirzepatide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "251",
+          "287",
+          "87.5%",
+          "48",
+          "282",
+          "17.0%"
+        ],
+        [
+          "Lingvay et al[18]",
+          "",
+          "Tirzepatide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "73",
+          "121",
+          "60.3%",
+          "6",
+          "112",
+          "5.4%"
+        ],
+        [
+          "Mok et al[27]",
+          "",
+          "Liraglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "23",
+          "32",
+          "71.9%",
+          "3",
+          "34",
+          "8.8%"
+        ],
+        [
+          "Jastreboff et al[28]",
+          "",
+          "Retatrutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "63",
+          "68",
+          "92.6%",
+          "18",
+          "68",
+          "26.5%"
+        ],
+        [
+          "Rosenstock et al[20]",
+          "",
+          "Retatrutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "2",
+          "21",
+          "9.5%",
+          "1",
+          "34",
+          "2.9%"
+        ],
+        [
+          "Elkind-Hirsch et al[19]",
+          "",
+          "Liraglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "25",
+          "44",
+          "56.8%",
+          "5",
+          "23",
+          "21.7%"
+        ],
+        [
+          "Weighuber et al[30]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "95",
+          "131",
+          "72.5%",
+          "11",
+          "62",
+          "17.7%"
+        ],
+        [
+          "Jastreboff et al[31]",
+          "",
+          "Tirzepatide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "536",
+          "630",
+          "85.1%",
+          "225",
+          "643",
+          "35.0%"
+        ],
+        [
+          "Rubino et al[24]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "83",
+          "117",
+          "70.9%",
+          "13",
+          "85",
+          "15.3%"
+        ],
+        [
+          "Dahl et al[32]",
+          "",
+          "Tirzepatide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "56",
+          "116",
+          "48.3%",
+          "7",
+          "120",
+          "5.8%"
+        ],
+        [
+          "Nahra et al[33]",
+          "",
+          "Cotadutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "30",
+          "75",
+          "40.0%",
+          "9",
+          "91",
+          "9.9%"
+        ],
+        [
+          "Rubino et al[34]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "475",
+          "535",
+          "88.8%",
+          "128",
+          "268",
+          "47.8%"
+        ],
+        [
+          "Wadden et al[35]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "306",
+          "407",
+          "75.2%",
+          "55",
+          "204",
+          "27.0%"
+        ],
+        [
+          "Wilding et al[36]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "1128",
+          "1306",
+          "86.4%",
+          "206",
+          "655",
+          "31.4%"
+        ],
+        [
+          "Aroda et al[22]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Placebo",
+          ""
+        ],
+        [
+          "",
+          "47",
+          "175",
+          "26.9%",
+          "27",
+          "178",
+          "15.2%"
+        ]
+      ],
+      "caption": "Table 2",
+      "headers": [
+        "Study",
+        "Event",
+        "Total",
+        "Percentage",
+        "Event",
+        "Total",
+        "Percentage"
+      ],
+      "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:002",
+      "row_count": 32,
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "column_count": 7,
+      "section_type": "RESULTS",
+      "source_lines": [
+        78
+      ],
+      "text_summary": "Table 2 Columns: Study, Event, Total, Percentage, Event, Total, Percentage Study=Zhang et al[25]; Total=Mazdutide; Total=Placebo Event=38; Total=49; Percentage=77.5%; Event=10; Total=51; Percentage=19.6% Study=Wadden et al[26]; Total=Tirzepatide; Total=Placebo"
+    },
+    {
+      "html": "<table><tr><td>Study</td><td>Event</td><td>Total</td><td>Percentage</td><td>Event</td><td>Total</td><td>Percentage</td></tr><tr><td rowspan=\"2\">Jensen et al[21]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Liraglutide</td><td></td></tr><tr><td>18</td><td>21</td><td>85.71</td><td>20</td><td>29</td><td>68.97</td></tr><tr><td rowspan=\"2\">Ji et al[37]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Sitagliptin</td><td></td></tr><tr><td>160</td><td>290</td><td>55.17</td><td>17</td><td>290</td><td>5.86</td></tr><tr><td rowspan=\"2\">Lingvay et al[18]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Tirzepatide</td><td></td></tr><tr><td>235</td><td>461</td><td>50.98</td><td>286</td><td>461</td><td>62.04</td></tr><tr><td rowspan=\"2\">Rodbard et al[23]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Empagliflozin</td><td></td></tr><tr><td>164</td><td>411</td><td>39.90</td><td>160</td><td>410</td><td>39.02</td></tr><tr><td rowspan=\"2\">Rubino et al[24]</td><td></td><td>Semaglutide</td><td></td><td></td><td>Liraglutide</td><td></td></tr><tr><td>83</td><td>117</td><td>70.94</td><td>30</td><td>117</td><td>25.64</td></tr><tr><td rowspan=\"2\">Inagaki et al[17]</td><td></td><td>Dulaglutide</td><td></td><td></td><td>Tirzepatide</td><td></td></tr><tr><td>17</td><td>159</td><td>10.69</td><td>97</td><td>159</td><td>61.01</td></tr><tr><td rowspan=\"2\">Rosenstock et al[20]</td><td></td><td>Dulaglutide</td><td></td><td></td><td>Tirzepatide</td><td></td></tr><tr><td>1</td><td>40</td><td>2.50</td><td>2</td><td>21</td><td>9.52</td></tr><tr><td rowspan=\"2\">Zhang et al[25]</td><td></td><td>Dulaglutide</td><td></td><td></td><td>Mazdutide</td><td></td></tr><tr><td>18</td><td>50</td><td>36.00</td><td>38</td><td>49</td><td>77.55</td></tr><tr><td rowspan=\"2\">Silver et al[29]</td><td></td><td>Liraglutide</td><td></td><td></td><td>Sitagliptin</td><td></td></tr><tr><td>10</td><td>44</td><td>22.73</td><td>1</td><td>22</td><td>4.55</td></tr></table>",
+      "rows": [
+        [
+          "Jensen et al[21]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Liraglutide",
+          ""
+        ],
+        [
+          "18",
+          "21",
+          "85.71",
+          "20",
+          "29",
+          "68.97"
+        ],
+        [
+          "Ji et al[37]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Sitagliptin",
+          ""
+        ],
+        [
+          "160",
+          "290",
+          "55.17",
+          "17",
+          "290",
+          "5.86"
+        ],
+        [
+          "Lingvay et al[18]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Tirzepatide",
+          ""
+        ],
+        [
+          "235",
+          "461",
+          "50.98",
+          "286",
+          "461",
+          "62.04"
+        ],
+        [
+          "Rodbard et al[23]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Empagliflozin",
+          ""
+        ],
+        [
+          "164",
+          "411",
+          "39.90",
+          "160",
+          "410",
+          "39.02"
+        ],
+        [
+          "Rubino et al[24]",
+          "",
+          "Semaglutide",
+          "",
+          "",
+          "Liraglutide",
+          ""
+        ],
+        [
+          "83",
+          "117",
+          "70.94",
+          "30",
+          "117",
+          "25.64"
+        ],
+        [
+          "Inagaki et al[17]",
+          "",
+          "Dulaglutide",
+          "",
+          "",
+          "Tirzepatide",
+          ""
+        ],
+        [
+          "17",
+          "159",
+          "10.69",
+          "97",
+          "159",
+          "61.01"
+        ],
+        [
+          "Rosenstock et al[20]",
+          "",
+          "Dulaglutide",
+          "",
+          "",
+          "Tirzepatide",
+          ""
+        ],
+        [
+          "1",
+          "40",
+          "2.50",
+          "2",
+          "21",
+          "9.52"
+        ],
+        [
+          "Zhang et al[25]",
+          "",
+          "Dulaglutide",
+          "",
+          "",
+          "Mazdutide",
+          ""
+        ],
+        [
+          "18",
+          "50",
+          "36.00",
+          "38",
+          "49",
+          "77.55"
+        ],
+        [
+          "Silver et al[29]",
+          "",
+          "Liraglutide",
+          "",
+          "",
+          "Sitagliptin",
+          ""
+        ],
+        [
+          "10",
+          "44",
+          "22.73",
+          "1",
+          "22",
+          "4.55"
+        ]
+      ],
+      "caption": "Table 3",
+      "headers": [
+        "Study",
+        "Event",
+        "Total",
+        "Percentage",
+        "Event",
+        "Total",
+        "Percentage"
+      ],
+      "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:003",
+      "row_count": 18,
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "column_count": 7,
+      "section_type": "RESULTS",
+      "source_lines": [
+        99
+      ],
+      "text_summary": "Table 3 Columns: Study, Event, Total, Percentage, Event, Total, Percentage Study=Jensen et al[21]; Total=Semaglutide; Total=Liraglutide Study=18; Event=21; Total=85.71; Percentage=20; Event=29; Total=68.97 Study=Ji et al[37]; Total=Semaglutide; Total=Sitagliptin"
+    },
+    {
+      "html": "<table><tr><td>Study</td><td>Randomization</td><td>Deviations</td><td>Missing data</td><td>Outcome measurement</td><td>Reporting</td><td>Overall</td></tr><tr><td>Inagaki et al[17]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Lingvay et al[18]</td><td>Randomized</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Elkind-Hirsch et al[19]</td><td>Randomized</td><td>Low risk</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Rosenstock et al[20]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Jensen et al[21]</td><td>Randomized</td><td>Low risk</td><td>23% attrition</td><td>Low risk</td><td>Low risk</td><td>High risk</td></tr><tr><td>Aroda et al[22]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Rodbard et al[23]</td><td>Randomized</td><td>Low risk</td><td>17% dropout</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Rubino et al[24]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Zhang et al[25]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Wadden et al[26]</td><td>Randomized</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Mok et al[27]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Jastreboff et al[28]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Silver et al[29]</td><td>Randomized</td><td>Low risk</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Weighuber et al[30]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Jastreboff et al[31]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Dahl et al[32]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Nahra et al[33]</td><td>Randomized</td><td>Low risk</td><td>26% attrition</td><td>Low risk</td><td>Low risk</td><td>High risk</td></tr><tr><td>Rubino et al[34]</td><td>Randomized</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Low risk</td></tr><tr><td>Wadden et al[35]</td><td>Randomized</td><td>Some concerns</td><td>Low risk</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr><tr><td>Wilding et al[36]</td><td>Randomized</td><td>Low risk</td><td>22% dropout</td><td>Low risk</td><td>Low risk</td><td>High risk</td></tr><tr><td>Ji et al[37]</td><td>Randomized</td><td>Low risk</td><td>18% dropout</td><td>Low risk</td><td>Low risk</td><td>Some concerns</td></tr></table>",
+      "rows": [
+        [
+          "Inagaki et al[17]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Lingvay et al[18]",
+          "Randomized",
+          "Some concerns",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Some concerns"
+        ],
+        [
+          "Elkind-Hirsch et al[19]",
+          "Randomized",
+          "Low risk",
+          "Some concerns",
+          "Low risk",
+          "Low risk",
+          "Some concerns"
+        ],
+        [
+          "Rosenstock et al[20]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Jensen et al[21]",
+          "Randomized",
+          "Low risk",
+          "23% attrition",
+          "Low risk",
+          "Low risk",
+          "High risk"
+        ],
+        [
+          "Aroda et al[22]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Rodbard et al[23]",
+          "Randomized",
+          "Low risk",
+          "17% dropout",
+          "Low risk",
+          "Low risk",
+          "Some concerns"
+        ],
+        [
+          "Rubino et al[24]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Zhang et al[25]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Wadden et al[26]",
+          "Randomized",
+          "Some concerns",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Some concerns"
+        ],
+        [
+          "Mok et al[27]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Jastreboff et al[28]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Silver et al[29]",
+          "Randomized",
+          "Low risk",
+          "Some concerns",
+          "Low risk",
+          "Low risk",
+          "Some concerns"
+        ],
+        [
+          "Weighuber et al[30]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Jastreboff et al[31]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Dahl et al[32]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Nahra et al[33]",
+          "Randomized",
+          "Low risk",
+          "26% attrition",
+          "Low risk",
+          "Low risk",
+          "High risk"
+        ],
+        [
+          "Rubino et al[34]",
+          "Randomized",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Low risk"
+        ],
+        [
+          "Wadden et al[35]",
+          "Randomized",
+          "Some concerns",
+          "Low risk",
+          "Low risk",
+          "Low risk",
+          "Some concerns"
+        ],
+        [
+          "Wilding et al[36]",
+          "Randomized",
+          "Low risk",
+          "22% dropout",
+          "Low risk",
+          "Low risk",
+          "High risk"
+        ],
+        [
+          "Ji et al[37]",
+          "Randomized",
+          "Low risk",
+          "18% dropout",
+          "Low risk",
+          "Low risk",
+          "Some concerns"
+        ]
+      ],
+      "caption": "Table 4",
+      "headers": [
+        "Study",
+        "Randomization",
+        "Deviations",
+        "Missing data",
+        "Outcome measurement",
+        "Reporting",
+        "Overall"
+      ],
+      "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:004",
+      "row_count": 21,
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "column_count": 7,
+      "section_type": "RESULTS",
+      "source_lines": [
+        106
+      ],
+      "text_summary": "Table 4 Columns: Study, Randomization, Deviations, Missing data, Outcome measurement, Reporting, Overall Study=Inagaki et al[17]; Randomization=Randomized; Deviations=Low risk; Missing data=Low risk; Outcome measurement=Low risk; Reporting=Low risk; Overall=Low risk Study=Lingvay et al[18]; Randomization=Randomized; Deviations=Some concerns; Missing data=Low risk; Outcome measurement=Low risk; Reporting=Low risk; Overall=Some concerns Study=Elkind-Hirsch et al[19]; Randomization=Randomized; Deviations=Low risk; Missing data=Some concerns; Outcome measurement=Low risk; Reporting=Low risk; Overall=Some concerns"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Experimental</td><td colspan=\"2\">Control</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Inagaki et al. 2022</td><td>97</td><td>159</td><td>17</td><td>159</td><td>49.2%</td><td>13.07 [7.20,23.70]</td><td></td></tr><tr><td>Lingway et al. 2023</td><td>286</td><td>461</td><td>235</td><td>461</td><td>50.8%</td><td>1.57 [1.21,2.04]</td><td></td></tr><tr><td>Total (95% CI)</td><td></td><td>620</td><td></td><td>620</td><td>100.0%</td><td>4.45 [0.55,35.74]</td><td></td></tr><tr><td>Total events</td><td>383</td><td></td><td>252</td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Tau² = 2.20; Chi² = 41.00, df = 1 (P &lt; 0.00001); I² = 98%</td></tr><tr><td colspan=\"8\">Test for overall effect: Z = 1.41 (P = 0.16)</td></tr></table>",
+      "rows": [
+        [
+          "Events",
+          "Total",
+          "Events",
+          "Total"
+        ],
+        [
+          "Inagaki et al. 2022",
+          "97",
+          "159",
+          "17",
+          "159",
+          "49.2%",
+          "13.07 [7.20,23.70]",
+          ""
+        ],
+        [
+          "Lingway et al. 2023",
+          "286",
+          "461",
+          "235",
+          "461",
+          "50.8%",
+          "1.57 [1.21,2.04]",
+          ""
+        ],
+        [
+          "Total (95% CI)",
+          "",
+          "620",
+          "",
+          "620",
+          "100.0%",
+          "4.45 [0.55,35.74]",
+          ""
+        ],
+        [
+          "Total events",
+          "383",
+          "",
+          "252",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Heterogeneity: Tau² = 2.20; Chi² = 41.00, df = 1 (P < 0.00001); I² = 98%"
+        ],
+        [
+          "Test for overall effect: Z = 1.41 (P = 0.16)"
+        ]
+      ],
+      "caption": "Figure 5. The proportion of patients who lost weight while taking tirzepatide or other drugs. CI = confidence interval.",
+      "headers": [
+        "Study or Subgroup",
+        "Experimental",
+        "Control",
+        "Weight",
+        "Odds Ratio M-H, Random, 95% CI",
+        "Odds Ratio M-H, Random, 95% CI"
+      ],
+      "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:005",
+      "row_count": 7,
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "column_count": 8,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        139
+      ],
+      "text_summary": "Figure 5. The proportion of patients who lost weight while taking tirzepatide or other drugs. CI = confidence interval. Columns: Study or Subgroup, Experimental, Control, Weight, Odds Ratio M-H, Random, 95% CI, Odds Ratio M-H, Random, 95% CI Study or Subgroup=Events; Experimental=Total; Control=Events; Weight=Total Study or Subgroup=Inagaki et al. 2022; Experimental=97; Control=159; Weight=17; Odds Ratio M-H, Random, 95% CI=159; Odds Ratio M-H, Random, 95% CI=49.2%; 13.07 [7.20,23.70] Study or Subgroup=Lingway et al. 2023; Experimental=286; Control=461; Weight=235; Odds Ratio M-H, Random, 95% CI=461; Odds Ratio M-H, Random, 95% CI=50.8%; 1.57 [1.21,2.04]"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"2\">Study or Subgroup</td><td colspan=\"2\">Experimental</td><td colspan=\"2\">Control</td><td rowspan=\"2\">Weight</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td><td rowspan=\"2\">Odds Ratio M-H, Random, 95% CI</td></tr><tr><td>Events</td><td>Total</td><td>Events</td><td>Total</td></tr><tr><td>Jensen et al. 2023</td><td>20</td><td>29</td><td>18</td><td>21</td><td>33.2%</td><td>0.37 [0.09,1.58]</td><td></td></tr><tr><td>Rubino et al. 2022</td><td>30</td><td>117</td><td>83</td><td>117</td><td>39.4%</td><td>0.14 [0.08,0.25]</td><td></td></tr><tr><td>Silver et al. 2023</td><td>10</td><td>44</td><td>1</td><td>22</td><td>27.4%</td><td>6.18 [0.74,51.79]</td><td></td></tr><tr><td>Total (95% CI)</td><td></td><td>190</td><td></td><td>160</td><td>100.0%</td><td>0.55 [0.08,3.79]</td><td></td></tr><tr><td>Total events</td><td>60</td><td></td><td>102</td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">Heterogeneity: Tau² = 2.39; Chi² = 12.86, df = 2 (P = 0.002); I² = 84%</td></tr><tr><td colspan=\"8\">Test for overall effect: Z = 0.61 (P = 0.54)</td></tr></table>",
+      "rows": [
+        [
+          "Events",
+          "Total",
+          "Events",
+          "Total"
+        ],
+        [
+          "Jensen et al. 2023",
+          "20",
+          "29",
+          "18",
+          "21",
+          "33.2%",
+          "0.37 [0.09,1.58]",
+          ""
+        ],
+        [
+          "Rubino et al. 2022",
+          "30",
+          "117",
+          "83",
+          "117",
+          "39.4%",
+          "0.14 [0.08,0.25]",
+          ""
+        ],
+        [
+          "Silver et al. 2023",
+          "10",
+          "44",
+          "1",
+          "22",
+          "27.4%",
+          "6.18 [0.74,51.79]",
+          ""
+        ],
+        [
+          "Total (95% CI)",
+          "",
+          "190",
+          "",
+          "160",
+          "100.0%",
+          "0.55 [0.08,3.79]",
+          ""
+        ],
+        [
+          "Total events",
+          "60",
+          "",
+          "102",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Heterogeneity: Tau² = 2.39; Chi² = 12.86, df = 2 (P = 0.002); I² = 84%"
+        ],
+        [
+          "Test for overall effect: Z = 0.61 (P = 0.54)"
+        ]
+      ],
+      "caption": "Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval.",
+      "headers": [
+        "Study or Subgroup",
+        "Experimental",
+        "Control",
+        "Weight",
+        "Odds Ratio M-H, Random, 95% CI",
+        "Odds Ratio M-H, Random, 95% CI"
+      ],
+      "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:006",
+      "row_count": 8,
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "column_count": 8,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        144
+      ],
+      "text_summary": "Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. Columns: Study or Subgroup, Experimental, Control, Weight, Odds Ratio M-H, Random, 95% CI, Odds Ratio M-H, Random, 95% CI Study or Subgroup=Events; Experimental=Total; Control=Events; Weight=Total Study or Subgroup=Jensen et al. 2023; Experimental=20; Control=29; Weight=18; Odds Ratio M-H, Random, 95% CI=21; Odds Ratio M-H, Random, 95% CI=33.2%; 0.37 [0.09,1.58] Study or Subgroup=Rubino et al. 2022; Experimental=30; Control=117; Weight=83; Odds Ratio M-H, Random, 95% CI=117; Odds Ratio M-H, Random, 95% CI=39.4%; 0.14 [0.08,0.25]"
+    }
+  ]
+}

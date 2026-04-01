@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "table",
+      "score": 0.74,
+      "content": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.64,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022"
+    },
+    {
+      "type": "chunk",
+      "score": 0.575,
+      "content": "Medication adherence to dapaglifozin was evaluated at the end of the 1-year study period using the 8-Item Morisky Medication Adherence Scale (MMAS-8), administered by cardiovascular physicians in both groups. Te MMAS-8 includes eight items that assess various medication-taking behaviors, such as forgetting doses, carelessness, and discontinuing medication when feeling better or worse. Items 1-7 are dichotomous (yes/ no, scored as 0/1), and item 8 uses a 5-point Likert scale. Total scores range from 0 to 8, with scores below 6 indicating poor adherence and scores of 6 or above indicating good adherence [16,17].",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0007",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.574,
+      "content": "Preventing SGLT2i discontinuation remains a critical clinical priority, given that side efects like genital infections contribute signifcantly to treatment cessation. Our fndings indicate that patient education emphasizing hygiene practices and the preventive role of external genital cleansing can efectively mitigate concerns regarding medication side efects, thereby improving adherence. Te signifcantly higher medication adherence observed in the test group underscores the value of addressing patient concerns through structured education protocols. An optimal patient education framework should comprehensively address dapaglifozin’s benefts, potential adverse efects, and the crucial role of hygiene in preventing genital fungal infections. By emphasizing these elements, healthcare providers can foster patient confdence in treatment regimens, ultimately enhancing adherence and clinical outc",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0015",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.558,
+      "content": "Recent investigations have further elucidated the association between SGLT2i and genital mycotic infections. Banerjee et al. [22] identifed baseline predictors for these infections in men with type 2 diabetes, while Yang et al. [23] established a broader epidemiological link through analysis of the FDA Adverse Event Reporting System. Kumar et al. [24] documented severe infections including Candida tropicalis fungemia, highlighting the necessity for vigilant fungal infection monitoring in SGLT2i users. In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.553,
+      "content": "Furthermore, dapaglifozin plays a pivotal role in renal protection, particularly crucial for HFrEF management. Te renal safety profle of dapaglifozin has been extensively validated, with multiple studies confrming its kidney-protective properties despite systemic physiological alterations. Recent research by Tezcan and Büyükterzi [11] examining Ramadan fasting’s efects on blood pressure and renal function in hypertensive patients underscores how metabolic factors infuence renal safety. Tese observations align with the nephroprotective efects observed in SGLT2i users, providing additional reassurance regarding long-term medication safety. When interpreting our results, several methodological considerations warrant attention. Te open-label design introduces potential performance bias, as participants were aware of their group assignment, which might have infuenced behavioral patterns, part",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0014",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.551,
+      "content": "study also reported that the proportion of participants with low adherence at two-month follow-up was 16.1% in the intervention group and 58.1% in the control group. Park 2014a, with the shortest follow-up of 30 days and 28 participants analysed in each group, reported a baseline MMAS-8 score of 6.20 (SD 1.66) for the intervention group and 5.85 (SD 2.10) for the control group. At follow-up, the score had risen for both groups, but was higher for the control group at 6.73 (SD 1.49) than for the intervention group at 6.43 (SD 1.22) (no P value reported). Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ). Passaglia 2021 reported no diDerence in the proportion of participants who adhered to the medications between intervention ( 88% ) and control ",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0016",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
+    },
+    {
+      "type": "chunk",
+      "score": 0.546,
+      "content": "Background While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients. Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy. The test group performed simple external genital cleaning posturination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated si",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004"
+    },
+    {
+      "type": "table",
+      "score": 0.54,
+      "content": "Table 2. Overview of the trial results for medication adherence Columns: Study, Outcome measure, Scale used/measure-tool, Continu-ous/cat-egorical data, Time point (months), Number in inter-vention group, Interv-vention group ef-fect, Number in control group, Control group ef-fect, Narrative results Study=Bae 2021; Outcome measure=Medication adherence; Scale used/measure-tool=6-item Modi- fied Morisky Scale (high score indi-; Continu-ous/cat-egorical data=Continu-ous; Time point (months)=6 months; Number in inter-vention group=377; Interv-vention group ef-fect=Median (IQR) = 5 (5 to 5); Number in control group=350; Control group ef-fect=Median (IQR) = 5 (5 to 5); Narrative results=Mean difference 0.07,95% CI -0.03 to 0.16; P = 0.19",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0101",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "table",
+      "score": 0.538,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , , , , , , doses: 88.0 (14.0), , doses: 72.4 (27.4), doses: 88.0 (14.0)=Per cent doses taken on schedule: 86.2 (15.4); doses: 72.4 (27.4)=Per cent doses taken on schedule: 69.0 (29.2) Medication adherence - statins; doses: 88.0 (14.0)=Mean doses taken: 27.7 (4.2); doses: 72.4 (27.4)=Mean doses taken: 25 (6.4); No difference between groups for statin medication doses: 88.0 (14.0)=Per cent doses tak- en: 92.4 (14); doses: 72.4 (27.4)=Per cent doses tak- en: 83.3 (21.3)",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0107",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    }
+  ],
+  "claim_ids": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:002"
+  ],
+  "cluster_id": "phase1b:cross:071",
+  "source_papers": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+  ]
+}

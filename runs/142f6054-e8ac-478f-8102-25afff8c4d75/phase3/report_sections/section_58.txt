@@ -1,0 +1,45 @@
+## Claim Cluster 58
+Core claim: HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.
+Type: safety
+Direction: positive
+Global confidence: 0.551
+
+Supporting papers:
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb
+  - Stance: AGREE
+  - Claim: HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.
+  - Quote: All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.
+  - Data points: or 2
+  - Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353
+  - Evidence:
+    - Quote: All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.
+      Data points: or 2
+      Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:017 :: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008 :: In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:008 :: In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 2}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_authoritative_triage': 1}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: needs_authoritative_triage :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014 :: Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003 :: In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without in...
+
+Cross-paper relation narrative:
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

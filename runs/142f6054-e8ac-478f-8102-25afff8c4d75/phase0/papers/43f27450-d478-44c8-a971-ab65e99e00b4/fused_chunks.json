@@ -1,0 +1,324 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "items": [
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Aims: As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting 15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population. Materials and Methods: The REPAIR trial is a prospective, randomised, 2-arm, openlabel, blinded-endpoint efficacy trial. Participants will include 160 adults with early T2D ^ 1 < 6 years) and living with obesity. They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum. The primary outcome is diabetes remission (HbA1c < 6.5% without glucose-lowering medication for 3 months) and the key secondary outcome is the proportion achieving 15% weight loss at 52 weeks.",
+      "char_start": 0,
+      "char_end": 1523,
+      "word_count": 223,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004",
+        "heading": "Abstract",
+        "heading_norm": "abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0002",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Conclusions: This trial will provide high-quality clinical evidence on the use of plantbased ILIs to address the epidemics of obesity and diabetes to inform public health policies and programs in Canada and beyond.",
+      "char_start": 1526,
+      "char_end": 1740,
+      "word_count": 33,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004",
+        "heading": "Abstract",
+        "heading_norm": "abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0003",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Figure 3 presents an overview of the plant-based ILI. Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up. They will receive phone calls at day 3 and week 3 for additional support. F I G U R E 2 Recruitment flow diagram for the REPAIR trial. Participants progress from advertisements and eligibility screening through consent, interviews, and a run-in period before randomisation to the intervention group ( n = 80 ) ) or control group ( n = 80 ) .a Selfadministered questionnaire; b Questionnaire completed with the help of the study staff.",
+      "char_start": 0,
+      "char_end": 858,
+      "word_count": 135,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014",
+        "heading": "2.7 | Plant-based ILI (intervention)",
+        "heading_norm": "plant-based ili (intervention)",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The ILI will consist of a 12-week weight loss phase using a plantbased TDR, followed by a 40-week weight loss maintenance phase beginning with an 8-week stepped-food reintroduction on a plantbased diet. Plant-based diets can encompass a spectrum of dietary patterns50 where foods of animal origin are completely or mostly excluded.51 For this study, the plant-based intervention will be based on the Portfolio Diet as it provides a quantitative framework for the intake of plant-based foods, particularly for protein. The core pillars of the Portfolio Diet are plant protein (50 g/day from soy and/or dietary pulses), nuts and seeds ( 45 \\ g/d a y ) , viscous fibre (20 g/day), plant sterols ( 2 ~ g/d a y ) , and monounsaturated fatty acids ( 45 \\ g/d a y ) . The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+      "char_start": 0,
+      "char_end": 1474,
+      "word_count": 234,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+        "heading": "2.7.2 | Dietary intervention",
+        "heading_norm": "dietary intervention",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0005",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "During the first 12 weeks, participants will be instructed by study dietitians to consume 4 plant-based calorie-restricted TDR products per day using either Optifast (Nestlé), Ensure® Plant-Based Protein Nutrition Shake (Abbott, Columbus, OH), or Vega (Vega) products. Nestle and Abbott TDR products are not available in Canada, and a Temporary Marketing Approval will be obtained from Health Canada. A psyllium-based fibre (Metamucil, Procter & Gamble) and plant sterol supplement (Cardiosmile, Mantra Pharma Inc) will be provided, as well as a flax oil and complete multivitamin to ensure nutrient adequacy. This will provide participants with approximately 830-920 kcal/day ( 36 - 40% energy protein, 39 - 47% energy carbohydrate, 30 ~ g/d dietary fibre, 22 - 28% energy fat). Participants will be advised to drink at least 2 L (8 cups) of calorie-free fluid daily. All TDR products and supplements will be delivered to participants every 4 weeks. Participants will be monitored by study registered dietitians (with review of food records and checklists) and physicians and attend on-site clinic visits every 2 weeks. All participants will have the option to continue with the TDR for up to 20 weeks.",
+      "char_start": 0,
+      "char_end": 1203,
+      "word_count": 188,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:017",
+        "heading": "Weight-loss phase: Total diet replacement: (weeks 0-12)",
+        "heading_norm": "weight-loss phase: total diet replacement: (weeks 0-12)",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Stepped-food Reintroduction: (Weeks 12-20). During the first 8 weeks of the weight loss maintenance phase, participants will start steppedfood reintroduction. Participants will meet with study dietitians every 2 weeks to replace 1 of their daily TDR products with a heart-healthy plant-based meal or snack providing an additional \u0001300 kcal that aligns with the pillars of the Portfolio Diet. Participants will be supported to reach their individualised weight maintenance calorie goals calculated using the Mifflin St. Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial. Participants will begin the Portfolio Diet",
+      "char_start": 0,
+      "char_end": 757,
+      "word_count": 114,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+        "heading": "Weight maintenance phase: (weeks 12-52)",
+        "heading_norm": "weight maintenance phase: (weeks 12-52)",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants will resume full-TDR (4 TDR products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 of their daily TDR products with a meal each week, and then transition to the full-food diet. d Participants will complete 19 interactive behaviour change modules as part of the sustainable behaviour change curriculum, delivered every 2 weeks to week 20 and then monthly to week 52, led by trial dietitians. Beginning at week 12, participants will also initiate the Portfolio Diet Program, including the mobile app, 1-week Kickstart package via emails, and structured behavioural nudges via in-app notifications. e Beginning at week 12, participants will engage in a 16-week structured exercise program at the Diabetes, Exercise and Healthy Lifestyle Program, Unity Health Network (UHN) Toronto Rehabilitation Institute. f From weeks 28-52, participants will continue their exercise plan using self-monitoring and receive motivational behaviour change counselling phone calls every 2 weeks.",
+      "char_start": 759,
+      "char_end": 2694,
+      "word_count": 308,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+        "heading": "Weight maintenance phase: (weeks 12-52)",
+        "heading_norm": "weight maintenance phase: (weeks 12-52)",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0008",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Program to support sustainable dietary changes. They will be instructed to continue taking the psyllium-based fibre and plant sterol supplements, and flax oil and complete multivitamin to maintain nutrition adequacy. Food baskets containing some plant-based foods will be delivered to participants every 4 weeks. Participants will attend on-site clinic visits every 2 weeks and continue to be monitored by study dietitians (with review of food records and checklists) and physicians. Participants who elect to continue the TDR beyond the 12 weeks will initiate the stepped-food reintroduction phase at the end of their TDR (up to week 20). Full-food Diet (Weeks 20-52). In the full-food diet phase, participants will be advised to continue the Portfolio Diet Program, following the Portfolio Diet, high in plant protein (total protein, 1.2 \\ g/k g body weight), low glycemic index (GI <55 on a glucose scale), and high in fibre. Participants will have the option to remain on 1 TDR product per day. Participants will continue taking the psyllium-based fibre, plant sterol, and complete multivitamin supplements. Food baskets containing some plantbased foods will continue to be delivered every 4 weeks. Participants will attend on-site clinic visits every 4 weeks, with monitoring by study dietitians (with review of food records and checklists) and physicians.",
+      "char_start": 2696,
+      "char_end": 4057,
+      "word_count": 208,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+        "heading": "Weight maintenance phase: (weeks 12-52)",
+        "heading_norm": "weight maintenance phase: (weeks 12-52)",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "If a participant regains > 2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+      "char_start": 0,
+      "char_end": 355,
+      "word_count": 60,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+        "heading": "Rescue therapy",
+        "heading_norm": "rescue therapy",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0010",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:023",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The primary outcome is the proportion achieving diabetes remission (defined as an HbA1c < 6.5% without glucose-lowering medication for ≥3-months) at 52 weeks.63 HbA1c will be assessed using capillary blood and the Roche Cobas b101 system. The key secondary outcome is the proportion achieving 15% weight loss from baseline at 52 weeks. Body weight will be assessed fasting and by beam scale.\n\nSafety outcomes include symptoms questionnaires and adverse events. Serious adverse events will be reported to all REBs within 7 days.",
+      "char_start": 0,
+      "char_end": 134,
+      "word_count": 82,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:023",
+        "heading": "3.1 | Primary and key secondary outcome",
+        "heading_norm": "primary and key secondary outcome",
+        "section_type": "OTHER",
+        "priority": 2,
+        "merged_section_ids": [
+          "43f27450-d478-44c8-a971-ab65e99e00b4:section:023",
+          "43f27450-d478-44c8-a971-ab65e99e00b4:section:028"
+        ],
+        "merged_headings": [
+          "3.1 | Primary and key secondary outcome",
+          "3.6 | Safety and adverse events"
+        ]
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways. These approaches can deliver improvements in fibre-related appetite and weight control,83-85 as well as additional metabolic benefits, including improvements in blood pressure, lipid profiles, inflammation, and long-term cardiovascular outcomes.25,26 To date, ILIs have only been assessed using diets with considerable amounts of animal protein and in countries outside Canada (e.g., UK,16 Middle East,17 South Asia18), where health care systems, cultural contexts, and population demographics differ considerably. A critical evidence gap is whether ILIs can leverage plant-based dietary patterns, which are recommended in dietary and clinical practice guidelines25-27 and have demonstrated cardiometabolic benefits independent of weight loss,30-33 and be applied in the Canadian context as a successful strategy to address the diabetes burden. The REPAIR trial was designed to address this gap by testing whether a hearthealthy, plant-based ILI combined with exercise and behavioural support can achieve diabetes remission, support sustained weight loss and improve other cardiometabolic factors, in a multi-ethnic Canadian population, as well as demonstrate patient-important quality of life and health service outcomes.",
+      "char_start": 0,
+      "char_end": 1934,
+      "word_count": 262,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Landmark studies have demonstrated that dietary ILIs produce remission rates through weight loss, with uptake in health services. The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and T A B L E 2 Sample size. sustainable remission in the Canadian context, the intervention may be scalable within the publicly funded health care system to reduce the burden of diabetes in Canada. Beyond diet, behavioural strategies are essential for sustaining lifestyle changes. The REPAIR trial includes a 19-session educational curriculum modelled on established prevention programs. A notable example is the DPP, which promotes modest weight loss ( 5 - 7% ) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89 Moreover, incorporation of innovative plant-based foods that provide familiar food platforms (e.g., meat and dairy alternatives), in addition to traditional plant-based foods, will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant-based dietary patterns.90,91",
+      "char_start": 1936,
+      "char_end": 3926,
+      "word_count": 304,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0013",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The REPAIR trial was designed with consideration of potential challenges. To mitigate challenges in participant recruitment, recruitment is planned across a broad catchment area and will use multiple platforms to enhance representativeness. To support adherence to the ILI, the intervention includes provision of the TDR and key Portfolio Diet foods with review of food records by dietitians and heart rate/physical activity monitors with review of exercise diaries by kinesiologists, and a structured educational curriculum and digital support tools designed with integration of behaviour change theories to enhance participant retention and success. To address the role of adherence, these measures, enhanced with objective biomarkers of adherence across key dietary components, will be included in analyses. To mitigate bias, outcome assessors and statisticians will be blinded throughout. The REPAIR trial will generate the first high-quality Canadian evidence on a plant-based ILI for diabetes remission, weight loss and additional cardiometabolic benefits and provide insights into behavioural strategies for sustaining remission. These findings provide Canadian context to inform national nutrition and health policy, clinical guidelines, and provide a readily implementable clinical public health solution using plant-based ILIs to address the burden of obesity and diabetes and downstream complications in Canada and beyond.",
+      "char_start": 3931,
+      "char_end": 5364,
+      "word_count": 198,
+      "source_ref": {
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0014",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:013",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "T A B L E 1 Inclusion and exclusion criteria. Columns: Inclusion criteria, Exclusion criteria Inclusion criteria=• Adults (>18 years) • Diagnosed with type 2 diabetes within the past 6 years • HbA1c between 6.0 and 10.0% • Treated with non-insulin antihyperglycemic therapy • On stable doses (≥3 months) of antihypertensive, antihyperglycemic, or antihyperlipidemic medications, if applicable • Living with significant abdominal adipositya • Has a family physician or healthcare provider who has provided written support for participation • Valid Ontario Health Card; Exclusion criteria=• Type 1 diabetes • HbA1c <6.0% or >10% • Recent weight loss ≥5 kg within past 6 months • Treated with diet alone • Current treatment with insulin, GLP-1/GIP/glucagon receptor agonists or other anti-obesity drugs (naltrexone/bupropion, or Orlistat) • Eating disorders (<12 months) • Substance abuse disorders (<12 months) • Serious depression or psychiatric disorders (diagnosis or hospitalisation) • Allergy or intolerance to soy • Allergy or intolerance to peanuts, tree nuts and seeds (all three) • Pregnancy, intended pregnancy, or currently breastfeeding • Bariatric surgery (ever) or major surgery <6 months • Established chronic kidney disease (CKD) • Atherosclerotic cardiovascular disease (ASCVD) • Heart failure • Active cancer treatment (<12 months) • Major illness with expected death within 12 months • Chronic infections requiring medical treatment (HIV, TB, hepatitis C) • Participation in another trial • Contraindications to safe exercise • Conditions preventing adherence to protocol • Family physician or healthcare provider does not support participation",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 242,
+      "source_ref": {
+        "table_id": "43f27450-d478-44c8-a971-ab65e99e00b4:table:001",
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:013",
+        "section_type": "METHODS"
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0015",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "T A B L E 2 Sample size. Columns: Outcome, Timepoint, Alpha, Power, Absolute difference Outcome=Primary Outcome: Diabetes remission; Timepoint=28 weeks; Alpha=0.01; Power=80%; Absolute difference=28%(46% vs. 18%) Outcome=52 weeks; Timepoint=0.04; Alpha=92%; Power=28%(46% vs. 18%) Outcome=Key Secondary Outcome: Proportion achieving weight loss ≥15%; Timepoint=28 weeks; Alpha=0.01; Power=86%; Absolute difference=24%(29% vs. 5%)",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 50,
+      "source_ref": {
+        "table_id": "43f27450-d478-44c8-a971-ab65e99e00b4:table:002",
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0016",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:011",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "F I G U R E 1 Trial design. ACR, albumin creatinine ratio; BMI, body mass index; EDE-Q, eating disorder examination - questionnaire; eGFR, estimated glomerular filtration rate; EQ5D-5L, European Quality of Life 5 dimensions 5 Level version; FPG, fasting plasma glucose; HADS, Hospital Anxiety and Depression Scale; HbA1c, glycated haemoglobin; hs-CRP, high sensitivity-c-reactive protein; ILI, intensive lifestyle intervention; SDoH-G, Social Determinants of Health & Gender Questionnaire; T2D, type 2 diabetes; WC, waist circumference; Y2, year 2; Y5, year 5. a Assessments will be done at run-in an Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 91,
+      "source_ref": {
+        "figure_id": "43f27450-d478-44c8-a971-ab65e99e00b4:figure:001",
+        "figure_type": "other",
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:011",
+        "section_type": "METHODS"
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0017",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "F I G U R E 2 Recruitment flow diagram for the REPAIR trial. Participants progress from advertisements and eligibility screening through consent, interviews, and a run-in period before randomisation to the intervention group ( n = 80 ) ) or control group ( n = 80 ) .a Selfadministered questionnaire; b Questionnaire completed with the help of the study staff. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 64,
+      "source_ref": {
+        "figure_id": "43f27450-d478-44c8-a971-ab65e99e00b4:figure:002",
+        "figure_type": "other",
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014",
+        "section_type": "OTHER"
+      }
+    },
+    {
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0018",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product p Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 108,
+      "source_ref": {
+        "figure_id": "43f27450-d478-44c8-a971-ab65e99e00b4:figure:003",
+        "figure_type": "other",
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+        "section_type": "OTHER"
+      }
+    }
+  ],
+  "summary": {
+    "chunk_count": 18,
+    "by_source_type": {
+      "section": 13,
+      "table": 2,
+      "figure": 3
+    },
+    "priority_section_chunk_count": 13
+  }
+}

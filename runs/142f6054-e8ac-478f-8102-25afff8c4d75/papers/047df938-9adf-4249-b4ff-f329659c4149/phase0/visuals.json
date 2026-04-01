@@ -1,0 +1,163 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "source_paths": {
+    "images_dir": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 6/6 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 6,
+    "successful_live_calls": 6
+  },
+  "items": [
+    {
+      "file": "376e22e29ff8f55304d4259fb017e3eaae4df4a67d2df97aed5ebe5ade2fb2b3.jpg",
+      "type": "other",
+      "label": "Lydia Alexander a,1 , Jonathan Q. Purnell b,*,1 , Karlijn Burridge c , Marc-Andr",
+      "caption": "Lydia Alexander a,1 , Jonathan Q. Purnell b,*,1 , Karlijn Burridge c , Marc-Andr´e Cornier d , Angela Golden e , Deborah Bade Horn f , Michelle Look g , Joe Nadglowski h , h _ Camila Avila-Oliver ´ i,j , Francisco Novillo j,k , Ana María Rojas-Gomez ´ j , Brad Hussey l , Ximena Ramos Salas ^ 1",
+      "degraded": false,
+      "image_id": "376e22e29ff8f55304d4259fb017e3eaae4df4a67d2df97aed5ebe5ade2fb2b3",
+      "figure_id": "047df938-9adf-4249-b4ff-f329659c4149:figure:001",
+      "conclusion": "The figure is an interactive element, not a data visualization.",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:001",
+      "data_points": [],
+      "description": "An icon indicating to check for updates, featuring a circular progress bar with a red bookmark symbol.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images/376e22e29ff8f55304d4259fb017e3eaae4df4a67d2df97aed5ebe5ade2fb2b3.jpg"
+      ],
+      "source_line": 3,
+      "section_type": "TITLE",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "6dfaadde64c96eed8eb22db389d72a551edd636e427803435e587af5923e8ae3.jpg",
+      "type": "other",
+      "label": "Fig. 1. Evidence certainty.",
+      "caption": "Fig. 1. Evidence certainty.",
+      "degraded": false,
+      "image_id": "6dfaadde64c96eed8eb22db389d72a551edd636e427803435e587af5923e8ae3",
+      "figure_id": "047df938-9adf-4249-b4ff-f329659c4149:figure:002",
+      "conclusion": "",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:015",
+      "data_points": [],
+      "description": "We are very confident that the true effect lies close to that of the estimate of the effect.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images/6dfaadde64c96eed8eb22db389d72a551edd636e427803435e587af5923e8ae3.jpg"
+      ],
+      "source_line": 190,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "7be3a2b3bf8a0f2e450062a2f460a9c174d33637db811cd01ec229e80b789778.jpg",
+      "type": "other",
+      "label": "Certainty of the evidence 田田OOLow",
+      "caption": "Certainty of the evidence 田田OOLow",
+      "degraded": false,
+      "image_id": "7be3a2b3bf8a0f2e450062a2f460a9c174d33637db811cd01ec229e80b789778",
+      "figure_id": "047df938-9adf-4249-b4ff-f329659c4149:figure:003",
+      "conclusion": "The evidence certainty is low.",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+      "data_points": [],
+      "description": "The figure displays text indicating 'Certainty of the evidence' followed by '田田OOLow'.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images/7be3a2b3bf8a0f2e450062a2f460a9c174d33637db811cd01ec229e80b789778.jpg"
+      ],
+      "source_line": 541,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "b93b04cc67cb1c2924f2e8d3227e8dbadc67083a2e72993e53122264946fa02b.jpg",
+      "type": "other",
+      "label": "Certainty of the evidence 田田OOLow",
+      "caption": "Certainty of the evidence 田田OOLow",
+      "degraded": false,
+      "image_id": "b93b04cc67cb1c2924f2e8d3227e8dbadc67083a2e72993e53122264946fa02b",
+      "figure_id": "047df938-9adf-4249-b4ff-f329659c4149:figure:004",
+      "conclusion": "The certainty of the evidence is low.",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+      "data_points": [],
+      "description": "The figure displays text indicating the certainty of evidence.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images/b93b04cc67cb1c2924f2e8d3227e8dbadc67083a2e72993e53122264946fa02b.jpg"
+      ],
+      "source_line": 549,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "948331633a229a26c9fb397f9972a843925e353922bfac50e160511c8db3b04a.jpg",
+      "type": "other",
+      "label": "Certainty of the evidence 田田OOLow",
+      "caption": "Certainty of the evidence 田田OOLow",
+      "degraded": false,
+      "image_id": "948331633a229a26c9fb397f9972a843925e353922bfac50e160511c8db3b04a",
+      "figure_id": "047df938-9adf-4249-b4ff-f329659c4149:figure:005",
+      "conclusion": "The image displays a microscopic entity, likely biological, with observable features.",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+      "data_points": [],
+      "description": "A grayscale image of a microscopic organism, possibly a bacterium or a small cell, with a distinct shape and internal structures visible.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images/948331633a229a26c9fb397f9972a843925e353922bfac50e160511c8db3b04a.jpg"
+      ],
+      "source_line": 557,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "4631657c09b3b4d7926b2d066c6da3cbda24c72a028aaf4c8fa163e9be85dd44.jpg",
+      "type": "other",
+      "label": "Certainty of the evidence 田田OOLow",
+      "caption": "Certainty of the evidence 田田OOLow",
+      "degraded": false,
+      "image_id": "4631657c09b3b4d7926b2d066c6da3cbda24c72a028aaf4c8fa163e9be85dd44",
+      "figure_id": "047df938-9adf-4249-b4ff-f329659c4149:figure:006",
+      "conclusion": "The certainty of the evidence is low.",
+      "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+      "data_points": [],
+      "description": "The figure displays text indicating 'Certainty of the evidence' and 'Low'.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/parse/mineru/images/4631657c09b3b4d7926b2d066c6da3cbda24c72a028aaf4c8fa163e9be85dd44.jpg"
+      ],
+      "source_line": 565,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 10,
+    "figure_count": 6,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 6,
+    "matched_image_count": 6,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 4
+  }
+}

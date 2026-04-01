@@ -1,0 +1,58 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:07:12Z",
+  "source_paths": {
+    "images_dir": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 1/1 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 1,
+    "successful_live_calls": 1
+  },
+  "items": [
+    {
+      "file": "919252c39b94cc37ae05b7299d597c751cf5eb7be7c3ffe04977eb57718326f5.jpg",
+      "type": "other",
+      "label": "*Study procedure only performed in participants who still receive PD treatment a",
+      "caption": "*Study procedure only performed in participants who still receive PD treatment at that time point. ^ 424 h urine collection not applicable for anuric patients.",
+      "degraded": false,
+      "image_id": "919252c39b94cc37ae05b7299d597c751cf5eb7be7c3ffe04977eb57718326f5",
+      "figure_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:figure:001",
+      "conclusion": "",
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:013",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/images/919252c39b94cc37ae05b7299d597c751cf5eb7be7c3ffe04977eb57718326f5.jpg"
+      ],
+      "source_line": 129,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 5,
+    "figure_count": 1,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 1,
+    "matched_image_count": 1,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 4
+  }
+}

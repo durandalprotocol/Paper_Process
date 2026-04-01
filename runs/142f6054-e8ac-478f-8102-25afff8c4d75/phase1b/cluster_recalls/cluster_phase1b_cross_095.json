@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.831,
+      "content": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies. The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles. Further studies are warranted to evaluate its safety, tolerability, PK, immunogenicity and efficacy of HBM9378 following repeated dosing in patients with asthma and related inflammatory airway disease mediated by the TSLP pathway.",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019"
+    },
+    {
+      "type": "chunk",
+      "score": 0.687,
+      "content": "Exposure to HBM9378 is summarized in Table 3. All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing. Subjects in Cohorts 1,2 and 3 were followed for 107 to 115 days post-injection, while those in Cohorts 4 and 5 were followed for 188 to 225 days. Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0007",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:013"
+    },
+    {
+      "type": "chunk",
+      "score": 0.686,
+      "content": "The PK profile of HBM9378 was characterized in 40 healthy subjects. Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation. The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days). This extended half-life may be attributable to molecular modifications within the Fc domain of HBM9378. The recommended dosing regimen for tezepelumab in severe asthma is 210mg every 4 weeks; the extended half-life of HBM9378 may allow for less frequent administration in clinical practice, potentially improving patient adherence and convenience during long-term treatment. Immunogenicity was also evaluated following a single SC injection of HBM9378 in 40 healthy subjects. Only two subjects tested positive for ADA - one each in the 20mg and 60mg cohorts - resulting in an overall ",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.649,
+      "content": "This study provides preliminary safety data in humans and a comprehensive evaluation of the PK characteristics following single escalating doses of HBM9378, a fully human IgG1 monoclonal antibody targeting TSLP. Overall, HBM9378 was safe and well tolerated after a single SC injection of 20 to 900mg in healthy Chinese subjects. The incidence of TEAEs in the HBM9378 dose groups was the same compared to that in the placebo group. Except for a single case of ruptured ectopic pregnancy requiring hospitalization in the placebo group, all other TEAEs were Grade 1-2. No SAEs, deaths, or TEAEs leading to study discontinuation or withdrawal occurred in any of the HBM9378 dose groups. No injection site reactions or hypersensitivity-related AEs were observed in either the HBM9378 or placebo groups. There was no evidence of an increased safety risk associated with escalating doses of HBM9378. In cont",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0012",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.641,
+      "content": "Serum concentrations of HBM9378 post single SC dose were measured in the 40 subjects received HBM9378. PK parameters are summarized in Table 5, and PK profiles are presented in Figure 2 and 3. Following a single SC injection of 20mg , 60mg , 200mg , 600mg , and 900mg HBM9378, the median T_ max ranged from 4.05-14.1 days. The mean C_ max (mean SD) was 1.710.2171,5.121.593,22.36.892,54.217.64 and 11419.94~ g/mL , respectively. The mean AUC_ last (mean SD) was 12217.40,33285.24,1240280.9,47401254 and 85501728~ g day/mL , respectively. The mean AUC_ 0 - (mean SD) for 20,200,600 and 900mg cohorts was 15620.88,1730419.4,51001362 and 94302220~ g day/mL , respectively. Due to the small sample size in 60mg cohort ( n = 2 ), the AUC_ 0 - [mean (minimum, maximum)] was reported as 467 (463,471) g day/mL . Exposure to HBM9378 ( C_ max and AUC) increased in a dose-proportional manner across the 20 - 9",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0009",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.627,
+      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "table",
+      "score": 0.587,
+      "content": "Table 3 Exposure of HBM9378 (SKB378) Columns: , HBM9378 (SKB378), Placebo, Total Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Placebo=Cohort 3:200 mg; Total=Cohort 4:600 mg; Cohort 5:900 mg (N = 8); HBM9378 (SKB378)=(N = 8); Placebo=(N = 8); Total=(N = 8); (N = 8); (N = 10); (N = 50) Infusion to end of follow-up (Days)a",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0019",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.586,
+      "content": "A total of 209 healthy subjects were screened, of whom 50 were enrolled in the study, as depicted in Figure 1. Of these, 40 subjects received HBM9378 and 10 received placebo. Forty-eight subjects completed the study. One subject from Cohort 4 was found to be pregnant on Day 175 (with an estimated conception date on Day 136), underwent elective abortion on Day 179, and was subsequently withdrawn prematurely from the study on Day 188. Another subject from the placebo cohort was withdrawn due to an AE of ruptured ectopic pregnancy. The mean (SD) age of the enrolled subjects was 27 (5.3) years, ranging from 20 to 41 years. Among the subjects, 70.0% were male and 30.0% were female, all were of Asian descent. Regarding smoking status, 48 subjects (96.0%) were never smokers while 2 subjects (4.0%) were former smokers. Demographics and baseline characteristics are presented in Table 2, all group",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0006",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:012"
+    },
+    {
+      "type": "table",
+      "score": 0.58,
+      "content": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection Columns: , HBM9378 (SKB378) Cohort 1:20 mg (N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8) n (%); Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg (N = 8) n (%); Cohort 5:900 mg (N = 8) n (%) Subjects with at least one ADA data; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100) Subjects with at least one post treatment ADA; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100)",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0023",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.576,
+      "content": "ADA results for each dose group following SC injection of HBM9378 are summarized in Table 7. Two subjects tested positive for ADA; both were treatment-induced ADA and exhibited low titers. One subject in the 20mg cohort was ADA-positive on Day 85 but reverted to negative on Day 113. Another subject in the 60mg cohort was ADA-positive on Day 113 (end of study). The overall incidence of ADA was 5.0% (2/40).",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017"
+    }
+  ],
+  "claim_ids": [
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:007"
+  ],
+  "cluster_id": "phase1b:cross:095",
+  "source_papers": [
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
+  ]
+}

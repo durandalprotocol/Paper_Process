@@ -1,0 +1,100 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:07:14Z",
+  "source_paths": {
+    "images_dir": "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 3/3 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 3,
+    "successful_live_calls": 3
+  },
+  "items": [
+    {
+      "file": "bf3095a390a62b70a9effbb3ca1555d953757092df62ef1bd691412b093aa08e.jpg",
+      "type": "other",
+      "label": "Note",
+      "caption": "Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical examination, vital signs, ECG, lab safety parameter",
+      "degraded": false,
+      "image_id": "bf3095a390a62b70a9effbb3ca1555d953757092df62ef1bd691412b093aa08e",
+      "figure_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:figure:001",
+      "conclusion": "",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:013",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/images/bf3095a390a62b70a9effbb3ca1555d953757092df62ef1bd691412b093aa08e.jpg"
+      ],
+      "source_line": 94,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "e2958bda5228e09068ef42f1290b0425c9b6c52c03d63117b08e2bbb243741f6.jpg",
+      "type": "other",
+      "label": "Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Sin",
+      "caption": "Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph.",
+      "degraded": false,
+      "image_id": "e2958bda5228e09068ef42f1290b0425c9b6c52c03d63117b08e2bbb243741f6",
+      "figure_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:figure:002",
+      "conclusion": "",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/images/e2958bda5228e09068ef42f1290b0425c9b6c52c03d63117b08e2bbb243741f6.jpg"
+      ],
+      "source_line": 156,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "a4b3af40feafc5cd01ce058905458e0276d0f67851114e1ed687c38910a903bd.jpg",
+      "type": "other",
+      "label": "Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Sin",
+      "caption": "Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL . For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph.",
+      "degraded": false,
+      "image_id": "a4b3af40feafc5cd01ce058905458e0276d0f67851114e1ed687c38910a903bd",
+      "figure_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:figure:003",
+      "conclusion": "",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/parse/mineru/images/a4b3af40feafc5cd01ce058905458e0276d0f67851114e1ed687c38910a903bd.jpg"
+      ],
+      "source_line": 159,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 10,
+    "figure_count": 3,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 3,
+    "matched_image_count": 3,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 7
+  }
+}

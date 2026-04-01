@@ -1,0 +1,247 @@
+{
+  "type": "efficacy",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:012",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "evidences": [
+        {
+          "text": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.",
+          "type": "statistical",
+          "quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.",
+          "strength": 4,
+          "datapoints": [
+            "MD −0.46 bpm",
+            "95% CI - 1.7495% to 0.82",
+            "12 = 57%",
+            "4 studies",
+            "2946 participants"
+          ],
+          "provenance": {
+            "char_end": 696,
+            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025",
+            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+            "char_start": 383,
+            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+            "source_type": "text",
+            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025, chars=383-696"
+          }
+        }
+      ],
+      "claim_text": "Text messaging may have little to no effect on heart rate compared with usual care, but the evidence is very uncertain.",
+      "datapoints": [
+        "MD −0.46 bpm",
+        "95% CI - 1.7495% to 0.82",
+        "12 = 57%",
+        "4 studies",
+        "2946 participants"
+      ],
+      "provenance": {
+        "char_end": 696,
+        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025",
+        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+        "char_start": 383,
+        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+        "source_type": "text",
+        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025, chars=383-696"
+      },
+      "exact_quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.",
+      "is_full_text": true,
+      "local_confidence": 0.866,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:012"
+  ],
+  "direction": "neutral",
+  "paper_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ],
+  "singleton": true,
+  "cluster_id": 10,
+  "representative": "Text messaging may have little to no effect on heart rate compared with usual care, but the evidence is very uncertain.",
+  "section_contract": {
+    "core_claim": "Text messaging may have little to no effect on heart rate compared with usual care, but the evidence is very uncertain.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:012",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "evidences": [
+          {
+            "text": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.",
+            "type": "statistical",
+            "quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.",
+            "strength": 4,
+            "datapoints": [
+              "MD −0.46 bpm",
+              "95% CI - 1.7495% to 0.82",
+              "12 = 57%",
+              "4 studies",
+              "2946 participants"
+            ],
+            "provenance": {
+              "char_end": 696,
+              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025",
+              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+              "char_start": 383,
+              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+              "source_type": "text",
+              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025, chars=383-696"
+            }
+          }
+        ],
+        "claim_text": "Text messaging may have little to no effect on heart rate compared with usual care, but the evidence is very uncertain.",
+        "datapoints": [
+          "MD −0.46 bpm",
+          "95% CI - 1.7495% to 0.82",
+          "12 = 57%",
+          "4 studies",
+          "2946 participants"
+        ],
+        "provenance": {
+          "char_end": 696,
+          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025",
+          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+          "char_start": 383,
+          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+          "source_type": "text",
+          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025, chars=383-696"
+        },
+        "exact_quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.",
+        "is_full_text": true,
+        "local_confidence": 0.866,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "insufficient_semantic_overlap",
+          "sequence_score": 0.03,
+          "shared_anchors": []
+        },
+        "reason_code": "insufficient_semantic_overlap",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:002",
+          "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+          "claim_text": "The Diabetes Prevention Program (DPP) was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years, and Look AHEAD reported 11% remission after 1 year.",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "diabetes"
+          ],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "efficacy",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 2,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
+  },
+  "global_confidence": 0.866
+}

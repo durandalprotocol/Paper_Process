@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.446,
+      "content": "We also downgraded the certainty of the evidence for all outcomes by one level for imprecision because the included studies showed diDerent directions of eDect, and CIs crossed the no-eDect line and encompassed positive and negative eDects. Indirectness was less of an issue in this review update. All included participants had CVDs, indicating an appropriate representation of population. Publication bias could not be assessed reliably for outcomes due to the small number of studies ( < 10 ) that could be included in the meta-analysis.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0031",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:101"
+    },
+    {
+      "type": "figure",
+      "score": 0.437,
+      "content": "Figure 7 Liraglutide MA Forest Plots - Funnel plots. (A) Funnel plot for studies comparing Weight reduction, (B) Funnel plot for studies comparing HbA1c reduction. Notes: Funnel plot assessing publication bias for studies comparing weight reduction with liraglutide versus glucose-lowering therapies (GLTs). Each circle represents an individual study. The vertical dashed line indicates the pooled mean difference (MD), and the y-axis shows the standard error [SE(MD)]. Symmetry suggests low risk of publication bias; asymmetry may indicate potential bias. Figure type: forest_plot",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0049",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+    },
+    {
+      "type": "figure",
+      "score": 0.424,
+      "content": "Figure 3. Risk of bias summary: review authors' judgements about each risk of bias item for each included study. Figure type: other",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0113",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:074"
+    },
+    {
+      "type": "figure",
+      "score": 0.407,
+      "content": "Figure 2. Risk of bias graph: review authors' judgements about each risk of bias item presented as percentages across all included studies. Figure type: other",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0112",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:074"
+    },
+    {
+      "type": "figure",
+      "score": 0.389,
+      "content": "Figure 2 Liraglutide MA ROB. (A) Risk of Bias assessment Table of all the included studies. (B) Summary figure for risk of Bias assessment of all the included studies. Notes: Risk of bias assessment of all included studies evaluating liraglutide, conducted using the Cochrane Risk of Bias tool. Domains assessed include random sequence generation, allocation concealment, blinding of participants and personnel, blinding of outcome assessment, incomplete outcome data, selective reporting, and other sources of bias. Green (+): low risk; yellow (?): unclear risk; red (-): high risk. Figure type: other",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0047",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:010"
+    },
+    {
+      "type": "figure",
+      "score": 0.388,
+      "content": "Figure 7. SUCRA ranking of treatments in network meta-analysis. SUCRA = surface under the cumulative ranking curve. Figure type: ranking_chart",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0019",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "chunk",
+      "score": 0.385,
+      "content": "3,264 studies. After removing duplicates, 2,597 articles were included in the screening process. After the removal of 2,142 studies (the studies were not RCTs or not related to the outcomes required for the analysis), 455 full-text studies were assessed for eligibility. In total, 33 articles were included in the meta-analysis after 422 studies were further excluded for not meeting the inclusion criteria after detailed scrutiny (Figure 1). The outcomes of 21,023 patients using semaglutide were extracted from these studies, and the mean time from study enrollment to last follow-up was 59 weeks. Overall, the included studies focused on the efficacy of semaglutide in total body weight reduction and HbA1c reduction in patients with obesity and T2DM, respectively. The summarized characteristics of each study can be found in Table S2. The complete risk of bias in the included trials was low acr",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011"
+    },
+    {
+      "type": "table",
+      "score": 0.381,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=No details reported but we made the assumption that given the nature of the intervention it was impossible to blind.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0056",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:246"
+    },
+    {
+      "type": "table",
+      "score": 0.375,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=No details reported but we made the assumption that given the nature of the intervention it was impossible to blind",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0062",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:247"
+    },
+    {
+      "type": "table",
+      "score": 0.373,
+      "content": "Risk of bias Columns: Bias, Authors' judgement, Support for judgement Bias=Random sequence generation (selection bias); Authors' judgement=Low risk; Support for judgement=A computer random number generator was used. A blocked randomization was provided in blocks of four patients each, following the date of patient enrollment, following a uniform 1:1 fashion. Bias=Allocation concealment (selection bias); Authors' judgement=Unclear risk; Support for judgement=No details reported Bias=Blinding of participants and personnel (performance bias) All outcomes; Authors' judgement=High risk; Support for judgement=Owing to the nature of the intervention, the participants could not be blinded. However, the researchers, data collectors, and attending physicians were blind to the treatment allocation",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0060",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:247"
+    }
+  ],
+  "claim_ids": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:002"
+  ],
+  "cluster_id": "phase1b:cross:037",
+  "source_papers": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+  ]
+}

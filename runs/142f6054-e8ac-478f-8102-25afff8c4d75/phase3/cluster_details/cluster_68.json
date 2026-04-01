@@ -1,0 +1,249 @@
+{
+  "type": "efficacy",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:007",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "evidences": [
+        {
+          "text": "For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ).",
+          "type": "statistical",
+          "quote": "For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ).",
+          "strength": 4,
+          "datapoints": [
+            "mean difference: -1.24kg",
+            "95% CI -2.93 to 0.46",
+            "p = 0.15"
+          ],
+          "provenance": {
+            "char_end": 357,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008",
+            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+            "char_start": 184,
+            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+            "source_type": "text",
+            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008, chars=184-357"
+          }
+        }
+      ],
+      "claim_text": "Liraglutide 1.2 mg produced a non-significant reduction in weight versus GLTs.",
+      "datapoints": [
+        "mean difference: -1.24kg",
+        "95% CI -2.93 to 0.46",
+        "p = 0.15"
+      ],
+      "provenance": {
+        "char_end": 357,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008",
+        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "char_start": 184,
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "source_type": "text",
+        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008, chars=184-357"
+      },
+      "exact_quote": "For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ).",
+      "is_full_text": true,
+      "local_confidence": 0.858,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:007"
+  ],
+  "direction": "positive",
+  "paper_ids": [
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+  ],
+  "singleton": true,
+  "cluster_id": 68,
+  "representative": "Liraglutide 1.2 mg produced a non-significant reduction in weight versus GLTs.",
+  "section_contract": {
+    "core_claim": "Liraglutide 1.2 mg produced a non-significant reduction in weight versus GLTs.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:007",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "evidences": [
+          {
+            "text": "For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ).",
+            "type": "statistical",
+            "quote": "For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ).",
+            "strength": 4,
+            "datapoints": [
+              "mean difference: -1.24kg",
+              "95% CI -2.93 to 0.46",
+              "p = 0.15"
+            ],
+            "provenance": {
+              "char_end": 357,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008",
+              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+              "char_start": 184,
+              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+              "source_type": "text",
+              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008, chars=184-357"
+            }
+          }
+        ],
+        "claim_text": "Liraglutide 1.2 mg produced a non-significant reduction in weight versus GLTs.",
+        "datapoints": [
+          "mean difference: -1.24kg",
+          "95% CI -2.93 to 0.46",
+          "p = 0.15"
+        ],
+        "provenance": {
+          "char_end": 357,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008",
+          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+          "char_start": 184,
+          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+          "source_type": "text",
+          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008, chars=184-357"
+        },
+        "exact_quote": "For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ).",
+        "is_full_text": true,
+        "local_confidence": 0.858,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 6,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "liraglutide"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.094,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.082,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "SGLT2 inhibitors",
+            "liraglutide",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 2,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
+  },
+  "global_confidence": 0.858
+}

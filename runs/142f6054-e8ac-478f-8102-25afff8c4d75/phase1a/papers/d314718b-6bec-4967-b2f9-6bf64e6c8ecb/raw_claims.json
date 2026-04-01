@@ -1,0 +1,305 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+  "phase": "phase1a",
+  "generated_at": "2026-04-01T02:11:03Z",
+  "items": [
+    {
+      "drugs": [
+        "HBM9378",
+        "placebo"
+      ],
+      "score": 0.74,
+      "stats": [],
+      "char_end": 430,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0012",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:001",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "weak",
+      "direction": "neutral",
+      "char_start": 329,
+      "claim_text": "The incidence of TEAEs in the HBM9378 dose groups was the same compared to that in the placebo group.",
+      "claim_type": "safety",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "exact_quote": "The incidence of TEAEs in the HBM9378 dose groups was the same compared to that in the placebo group.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "HBM9378",
+        "placebo"
+      ],
+      "score": 0.91,
+      "stats": [
+        "60.0% vs. 60.0%"
+      ],
+      "char_end": 148,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:002",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "neutral",
+      "char_start": 0,
+      "claim_text": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group.",
+      "claim_type": "comparison",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "exact_quote": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "HBM9378"
+      ],
+      "score": 0.91,
+      "stats": [
+        "or 2"
+      ],
+      "char_end": 353,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:003",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 207,
+      "claim_text": "HBM9378 had an overall favorable safety profile, with all treatment-emergent adverse events (TEAEs) limited to Grade 1 or 2 and no serious adverse events, deaths, or discontinuations due to TEAEs reported.",
+      "claim_type": "safety",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+      "exact_quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "Tezepelumab"
+      ],
+      "score": 0.84,
+      "stats": [],
+      "char_end": 1359,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0015",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:004",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "neutral",
+      "char_start": 1173,
+      "claim_text": "Longer-term follow-up did not confirm a clear cardiovascular safety signal for Tezepelumab.",
+      "claim_type": "safety",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "exact_quote": "Earlier clinical data with Tezepelumab, including DESTINATION, raised concerns for certain cardiac events, but longer-term follow-up did not confirm a clear cardiovascular safety signal.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "HBM9378"
+      ],
+      "score": 0.84,
+      "stats": [
+        "20mg",
+        "900mg",
+        "C_max",
+        "AUC"
+      ],
+      "char_end": 205,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:005",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 68,
+      "claim_text": "Following single SC doses ranging from 20mg to 900mg, exposure (C_max and AUC) increased near dose-proportionally with dose escalation.",
+      "claim_type": "comparison",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "exact_quote": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "HBM9378",
+        "tezepelumab"
+      ],
+      "score": 0.9,
+      "stats": [
+        "55.0-65.8 days",
+        "19.9-25.7 days"
+      ],
+      "char_end": 315,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:006",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 206,
+      "claim_text": "The mean T_1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days).",
+      "claim_type": "comparison",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "exact_quote": "The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days).",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "HBM9378"
+      ],
+      "score": 0.89,
+      "stats": [],
+      "char_end": 181,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:007",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "HBM9378 was safe and well-tolerated in healthy subjects and had a long half-life that may allow reduced dosing frequency and improved adherence compared with existing therapies.",
+      "claim_type": "comparison",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+      "exact_quote": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.",
+      "section_type": "CONCLUSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "HBM9378"
+      ],
+      "score": 0.81,
+      "stats": [],
+      "char_end": 264,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:008",
+      "degraded": false,
+      "sig_flag": "not_applicable",
+      "strength": "moderate",
+      "direction": "neutral",
+      "char_start": 182,
+      "claim_text": "The low incidence of ADA suggests minimal impact of immunogenicity on pharmacokinetic profiles.",
+      "claim_type": "mechanism",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+      "exact_quote": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
+      "section_type": "CONCLUSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [],
+      "score": 0.87,
+      "stats": [
+        "12.68%",
+        "32.57%",
+        "13.40%",
+        "26.70%"
+      ],
+      "char_end": 1128,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0009",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:009",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 917,
+      "claim_text": "The coefficient of variation (CV%) of C_ max for HBM9378 ranged from 12.68% to 32.57%, and for AUC (both AUC_ last and AUC_ 0 -) ranged from 13.40% to 26.70%, indicating low to moderate variability for HBM9378.",
+      "claim_type": "epidemiological",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015",
+      "exact_quote": "The coefficient of variation (CV%) of C_ max for HBM9378 ranged from 12.68% to 32.57%, and for AUC (both AUC_ last and AUC_ 0 - ) ranged from 13.40% to 26.70%, indicating low to moderate variability for HBM9378.",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "auditable-empty-live-fallback"
+    },
+    {
+      "drugs": [
+        "placebo"
+      ],
+      "score": 0.95,
+      "stats": [
+        "100%"
+      ],
+      "char_end": 205,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0007",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:010",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 46,
+      "claim_text": "All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing.",
+      "claim_type": "epidemiological",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:013",
+      "exact_quote": "All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing.",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "auditable-empty-live-fallback"
+    },
+    {
+      "drugs": [],
+      "score": 0.91,
+      "stats": [
+        "β=1.05 (90% CI 1.00-1.10) for AUC",
+        "β=1.07 (90% CI 1.02-1.13) for Cmax",
+        "dose range 20-900 mg"
+      ],
+      "char_end": 312,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0010",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:011",
+      "degraded": false,
+      "sig_flag": "not_applicable",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 60,
+      "claim_text": "Exposure (Cmax and AUC) increased near dose-proportionally over the range of 20-900 mg.",
+      "claim_type": "methodological",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:016",
+      "exact_quote": "The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max and AUC) increased near dose-proportionally over the range of 20-900 mg.",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [],
+      "score": 0.87,
+      "stats": [
+        "5.0%"
+      ],
+      "char_end": 408,
+      "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:012",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 363,
+      "claim_text": "The overall incidence of ADA was 5.0% (2/40).",
+      "claim_type": "epidemiological",
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+      "exact_quote": "The overall incidence of ADA was 5.0% (2/40).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "auditable-empty-live-fallback"
+    }
+  ],
+  "summary": {
+    "claim_count": 12
+  },
+  "authority": {
+    "mode": "db_projection",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "phase": "phase1",
+    "artifact_name": "paper/d314718b-6bec-4967-b2f9-6bf64e6c8ecb/extraction",
+    "projection_source": "phase1.paper_extractions",
+    "generated_at": "2026-04-01T02:11:49Z"
+  }
+}

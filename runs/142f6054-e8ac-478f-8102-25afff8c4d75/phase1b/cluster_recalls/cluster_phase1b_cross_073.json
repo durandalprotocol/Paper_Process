@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.677,
+      "content": "Patients’ beliefs about dapaglifozin were assessed by cardiovascular physicians using the Beliefs about Medicines Questionnaire-Specifc (BMQ-Specifc) before the study began and after the 1-year clinical period. Te BMQ-Specifc comprises two dimensions: beliefs about medication necessity and beliefs about medication concerns, refecting the patient’s perceived beneft-risk balance of treatment. Te questionnaire includes 10 items scored on a 5-point Likert scale, ranging from 1 (“Strongly Disagree”) to 5 (“Strongly Agree”). Each dimension is scored between 5 and 25 points. Te total score is calculated as the necessity score minus the concern score, ranging from - 20 to 20. A positive total score indicates that the patient perceives the necessity of medication as outweighing their concerns, with higher scores refecting stronger belief in the medication [14,15].",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0006",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:014"
+    },
+    {
+      "type": "table",
+      "score": 0.663,
+      "content": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.638,
+      "content": "Preventing SGLT2i discontinuation remains a critical clinical priority, given that side efects like genital infections contribute signifcantly to treatment cessation. Our fndings indicate that patient education emphasizing hygiene practices and the preventive role of external genital cleansing can efectively mitigate concerns regarding medication side efects, thereby improving adherence. Te signifcantly higher medication adherence observed in the test group underscores the value of addressing patient concerns through structured education protocols. An optimal patient education framework should comprehensively address dapaglifozin’s benefts, potential adverse efects, and the crucial role of hygiene in preventing genital fungal infections. By emphasizing these elements, healthcare providers can foster patient confdence in treatment regimens, ultimately enhancing adherence and clinical outc",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0015",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.622,
+      "content": "Recent investigations have further elucidated the association between SGLT2i and genital mycotic infections. Banerjee et al. [22] identifed baseline predictors for these infections in men with type 2 diabetes, while Yang et al. [23] established a broader epidemiological link through analysis of the FDA Adverse Event Reporting System. Kumar et al. [24] documented severe infections including Candida tropicalis fungemia, highlighting the necessity for vigilant fungal infection monitoring in SGLT2i users. In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.602,
+      "content": "Te baseline diference between the total scores of the medication belief-specifc scale between the two groups was not statistically signifcant Z = 0.54 , P = 0.558 ), and after the frst year of treatment the experimental group was higher than the control group (9.00 vs. 8.00), and the diference was statistically signifcant ( Z = - 9.83 , P < 0.001 ~ , ~ ), with the total scores of the control and experimental groups being higher than the baseline totals at Represents Fisher’s exact probability method the end of the frst year (8.00 vs. 7.00 and 9.00 vs. 7.00) and the diference was statistically signifcant Z = 3.29 P < 0.001 and Z = - 6.90 , P < 0.001 ). Te diferences in the medication belief necessity dimension scores at baseline, at 1 year of treatment, and at 1 year of treatment for both groups compared to baseline were not statistically signifcant ( P > 0.05 ) . Te diference in medicati",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021"
+    },
+    {
+      "type": "chunk",
+      "score": 0.597,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022"
+    },
+    {
+      "type": "chunk",
+      "score": 0.587,
+      "content": "Furthermore, dapaglifozin plays a pivotal role in renal protection, particularly crucial for HFrEF management. Te renal safety profle of dapaglifozin has been extensively validated, with multiple studies confrming its kidney-protective properties despite systemic physiological alterations. Recent research by Tezcan and Büyükterzi [11] examining Ramadan fasting’s efects on blood pressure and renal function in hypertensive patients underscores how metabolic factors infuence renal safety. Tese observations align with the nephroprotective efects observed in SGLT2i users, providing additional reassurance regarding long-term medication safety. When interpreting our results, several methodological considerations warrant attention. Te open-label design introduces potential performance bias, as participants were aware of their group assignment, which might have infuenced behavioral patterns, part",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0014",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.569,
+      "content": "Medication adherence to dapaglifozin was evaluated at the end of the 1-year study period using the 8-Item Morisky Medication Adherence Scale (MMAS-8), administered by cardiovascular physicians in both groups. Te MMAS-8 includes eight items that assess various medication-taking behaviors, such as forgetting doses, carelessness, and discontinuing medication when feeling better or worse. Items 1-7 are dichotomous (yes/ no, scored as 0/1), and item 8 uses a 5-point Likert scale. Total scores range from 0 to 8, with scores below 6 indicating poor adherence and scores of 6 or above indicating good adherence [16,17].",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0007",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.557,
+      "content": "Background While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients. Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy. The test group performed simple external genital cleaning posturination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated si",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004"
+    },
+    {
+      "type": "chunk",
+      "score": 0.553,
+      "content": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients. Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs. Given its feasibility, cost-efectiveness, and clinical efcacy, this practice warrants widespread implementation in clinical settings.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025"
+    }
+  ],
+  "claim_ids": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:004"
+  ],
+  "cluster_id": "phase1b:cross:073",
+  "source_papers": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+  ]
+}

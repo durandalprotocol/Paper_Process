@@ -1,0 +1,1080 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+  "items": [
+    {
+      "html": "<table><tr><td rowspan=\"2\">Cohort</td><td rowspan=\"2\">Cohort Setting</td><td rowspan=\"2\">Dose (mg)</td><td colspan=\"2\">Subjects Number</td><td rowspan=\"2\">Dosing Time</td></tr><tr><td>HBM9378 (SKB378)</td><td>Placebo</td></tr><tr><td>1</td><td>Sentinel</td><td>20</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>2</td><td>Regular</td><td>60</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>3</td><td>Regular</td><td>200</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>4</td><td>Regular</td><td>600</td><td>8</td><td>2</td><td>Day 1</td></tr><tr><td>5</td><td>Sentinel</td><td>900</td><td>8</td><td>2</td><td>Day 1</td></tr></table>",
+      "rows": [
+        [
+          "HBM9378 (SKB378)",
+          "Placebo"
+        ],
+        [
+          "1",
+          "Sentinel",
+          "20",
+          "8",
+          "2",
+          "Day 1"
+        ],
+        [
+          "2",
+          "Regular",
+          "60",
+          "8",
+          "2",
+          "Day 1"
+        ],
+        [
+          "3",
+          "Regular",
+          "200",
+          "8",
+          "2",
+          "Day 1"
+        ],
+        [
+          "4",
+          "Regular",
+          "600",
+          "8",
+          "2",
+          "Day 1"
+        ],
+        [
+          "5",
+          "Sentinel",
+          "900",
+          "8",
+          "2",
+          "Day 1"
+        ]
+      ],
+      "caption": "Table I Administration Schema",
+      "headers": [
+        "Cohort",
+        "Cohort Setting",
+        "Dose (mg)",
+        "Subjects Number",
+        "Dosing Time"
+      ],
+      "table_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:table:001",
+      "row_count": 6,
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:005",
+      "column_count": 6,
+      "section_type": "METHODS",
+      "source_lines": [
+        53
+      ],
+      "text_summary": "Table I Administration Schema Columns: Cohort, Cohort Setting, Dose (mg), Subjects Number, Dosing Time Cohort=HBM9378 (SKB378); Cohort Setting=Placebo Cohort=1; Cohort Setting=Sentinel; Dose (mg)=20; Subjects Number=8; Dosing Time=2; Day 1 Cohort=2; Cohort Setting=Regular; Dose (mg)=60; Subjects Number=8; Dosing Time=2; Day 1"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"2\"></td><td colspan=\"5\">HBM9378 (SKB378)</td><td rowspan=\"2\">Placebo\n(N = 10)</td><td rowspan=\"2\">Total\n(N = 50)</td></tr><tr><td>Cohort 1:20 mg\n(N = 8)</td><td>Cohort 2:60 mg\n(N = 8)</td><td>Cohort 3:200 mg\n(N = 8)</td><td>Cohort 4:600 mg\n(N = 8)</td><td>Cohort 5:900 mg\n(N = 8)</td></tr><tr><td>Age (years)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>25 (3.3)</td><td>31 (6.8)</td><td>26 (6.0)</td><td>25 (2.0)</td><td>28 (5.6)</td><td>29 (5.3)</td><td>27 (5.3)</td></tr><tr><td>Median (Q1, Q3)</td><td>26 (23,27)</td><td>30 (26,38)</td><td>24 (22,28)</td><td>25 (25,27)</td><td>27 (24,33)</td><td>27 (26,33)</td><td>26 (24,29)</td></tr><tr><td>Sex N (%)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Male</td><td>6 (75.0%)</td><td>4 (50.0%)</td><td>7 (87.5%)</td><td>5 (62.5%)</td><td>6 (75.0%)</td><td>7 (70.0%)</td><td>35 (70.0%)</td></tr><tr><td>Female</td><td>2 (25.0%)</td><td>4 (50.0%)</td><td>1 (12.5%)</td><td>3 (37.5%)</td><td>2 (25.0%)</td><td>3 (30.0%)</td><td>15 (30.0%)</td></tr><tr><td>Race N (%)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Asian</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>10 (100%)</td><td>50 (100%)</td></tr><tr><td>Other</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Height (cm)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>167.4 (3.19)</td><td>162.4 (8.51)</td><td>169.1 (6.79)</td><td>165.3 (6.95)</td><td>169.4 (4.27)</td><td>165.6 (8.92)</td><td>166.5 (6.95)</td></tr><tr><td>Median (Q1,Q3)</td><td>168.0 (164.5,169.3)</td><td>162.8 (156.0,167.0)</td><td>167.8 (165.0,174.0)</td><td>165.0 (160.3,170.8)</td><td>168.5 (166.3,171.8)</td><td>167.0 (157.5,173.0)</td><td>167.0 (163.0,171.5)</td></tr><tr><td>Weight (kg)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>63.2 (7.59)</td><td>56.4 (4.85)</td><td>63.9 (8.54)</td><td>62.0 (11.13)</td><td>62.8 (9.94)</td><td>60.7 (5.81)</td><td>61.5 (8.13)</td></tr><tr><td>Median (Q1, Q3)</td><td>62.1 (58.6,68.4)</td><td>53.9 (53.3,58.8)</td><td>64.7 (59.1,69.8)</td><td>60.8 (52.4,66.2)</td><td>60.1 (55.8,66.6)</td><td>61.6 (55.7,66.2)</td><td>60.7 (54.2,66.2)</td></tr><tr><td>BMI (kg/m2)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>22.5 (2.24)</td><td>21.5 (1.82)</td><td>22.3 (2.39)</td><td>22.6 (2.69)</td><td>21.9 (2.91)</td><td>22.2 (1.52)</td><td>22.1 (2.20)</td></tr><tr><td>Median (Q1, Q3)</td><td>21.6 (21.4,24.2)</td><td>21.2 (20.1,23.1)</td><td>23.0 (19.9,24.2)</td><td>22.6 (20.2,23.7)</td><td>21.4 (19.4,24.1)</td><td>21.9 (21.3,22.6)</td><td>22.0 (20.5,23.6)</td></tr></table>",
+      "rows": [
+        [
+          "Cohort 1:20 mg (N = 8)",
+          "Cohort 2:60 mg (N = 8)",
+          "Cohort 3:200 mg (N = 8)",
+          "Cohort 4:600 mg (N = 8)",
+          "Cohort 5:900 mg (N = 8)"
+        ],
+        [
+          "Age (years)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Mean (SD)",
+          "25 (3.3)",
+          "31 (6.8)",
+          "26 (6.0)",
+          "25 (2.0)",
+          "28 (5.6)",
+          "29 (5.3)",
+          "27 (5.3)"
+        ],
+        [
+          "Median (Q1, Q3)",
+          "26 (23,27)",
+          "30 (26,38)",
+          "24 (22,28)",
+          "25 (25,27)",
+          "27 (24,33)",
+          "27 (26,33)",
+          "26 (24,29)"
+        ],
+        [
+          "Sex N (%)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Male",
+          "6 (75.0%)",
+          "4 (50.0%)",
+          "7 (87.5%)",
+          "5 (62.5%)",
+          "6 (75.0%)",
+          "7 (70.0%)",
+          "35 (70.0%)"
+        ],
+        [
+          "Female",
+          "2 (25.0%)",
+          "4 (50.0%)",
+          "1 (12.5%)",
+          "3 (37.5%)",
+          "2 (25.0%)",
+          "3 (30.0%)",
+          "15 (30.0%)"
+        ],
+        [
+          "Race N (%)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Asian",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "10 (100%)",
+          "50 (100%)"
+        ],
+        [
+          "Other",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Height (cm)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Mean (SD)",
+          "167.4 (3.19)",
+          "162.4 (8.51)",
+          "169.1 (6.79)",
+          "165.3 (6.95)",
+          "169.4 (4.27)",
+          "165.6 (8.92)",
+          "166.5 (6.95)"
+        ],
+        [
+          "Median (Q1,Q3)",
+          "168.0 (164.5,169.3)",
+          "162.8 (156.0,167.0)",
+          "167.8 (165.0,174.0)",
+          "165.0 (160.3,170.8)",
+          "168.5 (166.3,171.8)",
+          "167.0 (157.5,173.0)",
+          "167.0 (163.0,171.5)"
+        ],
+        [
+          "Weight (kg)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Mean (SD)",
+          "63.2 (7.59)",
+          "56.4 (4.85)",
+          "63.9 (8.54)",
+          "62.0 (11.13)",
+          "62.8 (9.94)",
+          "60.7 (5.81)",
+          "61.5 (8.13)"
+        ],
+        [
+          "Median (Q1, Q3)",
+          "62.1 (58.6,68.4)",
+          "53.9 (53.3,58.8)",
+          "64.7 (59.1,69.8)",
+          "60.8 (52.4,66.2)",
+          "60.1 (55.8,66.6)",
+          "61.6 (55.7,66.2)",
+          "60.7 (54.2,66.2)"
+        ],
+        [
+          "BMI (kg/m2)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Mean (SD)",
+          "22.5 (2.24)",
+          "21.5 (1.82)",
+          "22.3 (2.39)",
+          "22.6 (2.69)",
+          "21.9 (2.91)",
+          "22.2 (1.52)",
+          "22.1 (2.20)"
+        ],
+        [
+          "Median (Q1, Q3)",
+          "21.6 (21.4,24.2)",
+          "21.2 (20.1,23.1)",
+          "23.0 (19.9,24.2)",
+          "22.6 (20.2,23.7)",
+          "21.4 (19.4,24.1)",
+          "21.9 (21.3,22.6)",
+          "22.0 (20.5,23.6)"
+        ]
+      ],
+      "caption": "Table 2 The Demographics and Baseline Characteristics",
+      "headers": [
+        "",
+        "HBM9378 (SKB378)",
+        "Placebo (N = 10)",
+        "Total (N = 50)"
+      ],
+      "table_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:table:002",
+      "row_count": 19,
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015",
+      "column_count": 8,
+      "section_type": "OTHER",
+      "source_lines": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "text_summary": "Table 2 The Demographics and Baseline Characteristics Columns: , HBM9378 (SKB378), Placebo (N = 10), Total (N = 50) Cohort 1:20 mg (N = 8); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8); Placebo (N = 10)=Cohort 3:200 mg (N = 8); Total (N = 50)=Cohort 4:600 mg (N = 8); Cohort 5:900 mg (N = 8) Age (years) Mean (SD); HBM9378 (SKB378)=25 (3.3); Placebo (N = 10)=31 (6.8); Total (N = 50)=26 (6.0); 25 (2.0); 28 (5.6); 29 (5.3); 27 (5.3)"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"3\"></td><td colspan=\"5\">HBM9378 (SKB378)</td><td rowspan=\"2\">Placebo</td><td rowspan=\"2\">Total</td></tr><tr><td>Cohort 1:20 mg</td><td>Cohort 2:60 mg</td><td>Cohort 3:200 mg</td><td>Cohort 4:600 mg</td><td>Cohort 5:900 mg</td></tr><tr><td>(N = 8)</td><td>(N = 8)</td><td>(N = 8)</td><td>(N = 8)</td><td>(N = 8)</td><td>(N = 10)</td><td>(N = 50)</td></tr><tr><td>Infusion to end of follow-up (Days)a</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>107 (0.7)</td><td>113 (0)</td><td>113 (0.7)</td><td>220 (13.1)</td><td>221 (2.3)</td><td>157 (58.6)</td><td>155 (54.8)</td></tr><tr><td>Min, Max</td><td>107,109</td><td>113,113</td><td>113,115</td><td>188,225</td><td>219,225</td><td>107,228</td><td>107,228</td></tr><tr><td>Average dose (mL)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>0.14 (0)</td><td>0.4 (0)</td><td>1.34 (0)</td><td>4 (0)</td><td>6 (0)</td><td>2.38 (2.392)</td><td>2.38 (2.292)</td></tr><tr><td>Min, Max</td><td>0.14,0.14</td><td>0.4,0.4</td><td>1.34,1.34</td><td>4,4</td><td>6,6</td><td>0.14,6</td><td>0.14,6</td></tr><tr><td>Complianceb</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Mean (SD)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td><td>100 (0)</td></tr><tr><td>Min, Max</td><td>100,100</td><td>100,100</td><td>100,100</td><td>100,100</td><td>100,100</td><td>100,100</td><td>100,100</td></tr><tr><td>&lt;80%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>80%--&lt;125%</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>10 (100%)</td><td>50 (100%)</td></tr><tr><td>≥125%</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Infusion status</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Finished</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>8 (100%)</td><td>10 (100%)</td><td>50 (100%)</td></tr><tr><td>Interrupted</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table>",
+      "rows": [
+        [
+          "Cohort 1:20 mg",
+          "Cohort 2:60 mg",
+          "Cohort 3:200 mg",
+          "Cohort 4:600 mg",
+          "Cohort 5:900 mg"
+        ],
+        [
+          "(N = 8)",
+          "(N = 8)",
+          "(N = 8)",
+          "(N = 8)",
+          "(N = 8)",
+          "(N = 10)",
+          "(N = 50)"
+        ],
+        [
+          "Infusion to end of follow-up (Days)a",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Mean (SD)",
+          "107 (0.7)",
+          "113 (0)",
+          "113 (0.7)",
+          "220 (13.1)",
+          "221 (2.3)",
+          "157 (58.6)",
+          "155 (54.8)"
+        ],
+        [
+          "Min, Max",
+          "107,109",
+          "113,113",
+          "113,115",
+          "188,225",
+          "219,225",
+          "107,228",
+          "107,228"
+        ],
+        [
+          "Average dose (mL)",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Mean (SD)",
+          "0.14 (0)",
+          "0.4 (0)",
+          "1.34 (0)",
+          "4 (0)",
+          "6 (0)",
+          "2.38 (2.392)",
+          "2.38 (2.292)"
+        ],
+        [
+          "Min, Max",
+          "0.14,0.14",
+          "0.4,0.4",
+          "1.34,1.34",
+          "4,4",
+          "6,6",
+          "0.14,6",
+          "0.14,6"
+        ],
+        [
+          "Complianceb",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Mean (SD)",
+          "100 (0)",
+          "100 (0)",
+          "100 (0)",
+          "100 (0)",
+          "100 (0)",
+          "100 (0)",
+          "100 (0)"
+        ],
+        [
+          "Min, Max",
+          "100,100",
+          "100,100",
+          "100,100",
+          "100,100",
+          "100,100",
+          "100,100",
+          "100,100"
+        ],
+        [
+          "<80%",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "80%--<125%",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "10 (100%)",
+          "50 (100%)"
+        ],
+        [
+          "≥125%",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Infusion status",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Finished",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "8 (100%)",
+          "10 (100%)",
+          "50 (100%)"
+        ],
+        [
+          "Interrupted",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "caption": "Table 3 Exposure of HBM9378 (SKB378)",
+      "headers": [
+        "",
+        "HBM9378 (SKB378)",
+        "Placebo",
+        "Total"
+      ],
+      "table_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:table:003",
+      "row_count": 17,
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015",
+      "column_count": 8,
+      "section_type": "OTHER",
+      "source_lines": [
+        124
+      ],
+      "text_summary": "Table 3 Exposure of HBM9378 (SKB378) Columns: , HBM9378 (SKB378), Placebo, Total Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Placebo=Cohort 3:200 mg; Total=Cohort 4:600 mg; Cohort 5:900 mg (N = 8); HBM9378 (SKB378)=(N = 8); Placebo=(N = 8); Total=(N = 8); (N = 8); (N = 10); (N = 50) Infusion to end of follow-up (Days)a"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"2\">Category</td><td colspan=\"6\">HBM9378 (SKB378)</td><td rowspan=\"2\">Placebo(N = 10)n (%)</td></tr><tr><td>Cohort 1:20 mg(N = 8) n (%)</td><td>Cohort 2:60 mg(N = 8) n (%)</td><td>Cohort 3:200 mg (N = 8) n (%)</td><td>Cohort 4:600 mg(N = 8) n (%)</td><td>Cohort 5:900 mg(N = 8) n (%)</td><td>Total(N = 40)n (%)</td></tr><tr><td>AE Summary</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>TEAE</td><td>8 (100)</td><td>8 (100)</td><td>6 (75.0)</td><td>8 (100)</td><td>6 (75.0)</td><td>36 (90.0)</td><td>9 (90.0)</td></tr><tr><td>≥ Grade 3 TEAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (10.0)</td></tr><tr><td>TRAE</td><td>5 (62.5)</td><td>4 (50.0)</td><td>6 (75.0)</td><td>6 (75.0)</td><td>3 (37.5)</td><td>24 (60.0)</td><td>6 (60.0)</td></tr><tr><td>≥ Grade 3 TRAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>SAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (10.0)</td></tr><tr><td>Treatment-related SAE</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td colspan=\"8\">Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo</td></tr><tr><td>System Organ Class/Preferred Term</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Investigations</td><td>4 (50.0)</td><td>4 (50.0)</td><td>5 (62.5)</td><td>6 (75.0)</td><td>3 (37.5)</td><td>22 (55.0)</td><td>3 (30.0)</td></tr><tr><td>White blood cells urine positive</td><td>0</td><td>2 (25.0)</td><td>1 (12.5)</td><td>3 (37.5)</td><td>1 (12.5)</td><td>7 (17.5)</td><td>1 (10.0)</td></tr><tr><td>Alanine aminotransferase increased</td><td>1 (12.5)</td><td>0</td><td>3 (37.5)</td><td>1 (12.5)</td><td>1 (12.5)</td><td>6 (15.0)</td><td>0</td></tr><tr><td>Red blood cells urine positive</td><td>2 (25.0)</td><td>1 (12.5)</td><td>0</td><td>1 (12.5)</td><td>1 (12.5)</td><td>5 (12.5)</td><td>0</td></tr><tr><td>Urinary occult blood positive</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>2 (25.0)</td><td>0</td><td>4 (10.0)</td><td>0</td></tr><tr><td>Gamma-glutamyltransferase increased</td><td>0</td><td>0</td><td>2 (25.0)</td><td>0</td><td>0</td><td>2 (5.0)</td><td>0</td></tr><tr><td>Blood uric acid increased</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>2 (5.0)</td><td>0</td></tr><tr><td>Low density lipoprotein increased</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Lymphocyte count decreased</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Protein urine present</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Urobilinogen urine increased</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Basophil percentage increased</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Aspartate aminotransferase increased</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Electrocardiogram ST segment depression</td><td>0</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Blood triglycerides increased</td><td>0</td><td>0</td><td>0</td><td>1 (12.5)</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Infections and infectious diseases</td><td>3 (37.5)</td><td>1 (12.5)</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>6 (15.0)</td><td>4 (40.0)</td></tr><tr><td>Pericoronitis</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr><tr><td>Conjunctivitis</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1 (2.5)</td><td>0</td></tr></table>",
+      "rows": [
+        [
+          "Cohort 1:20 mg(N = 8) n (%)",
+          "Cohort 2:60 mg(N = 8) n (%)",
+          "Cohort 3:200 mg (N = 8) n (%)",
+          "Cohort 4:600 mg(N = 8) n (%)",
+          "Cohort 5:900 mg(N = 8) n (%)",
+          "Total(N = 40)n (%)"
+        ],
+        [
+          "AE Summary",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "TEAE",
+          "8 (100)",
+          "8 (100)",
+          "6 (75.0)",
+          "8 (100)",
+          "6 (75.0)",
+          "36 (90.0)",
+          "9 (90.0)"
+        ],
+        [
+          "≥ Grade 3 TEAE",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1 (10.0)"
+        ],
+        [
+          "TRAE",
+          "5 (62.5)",
+          "4 (50.0)",
+          "6 (75.0)",
+          "6 (75.0)",
+          "3 (37.5)",
+          "24 (60.0)",
+          "6 (60.0)"
+        ],
+        [
+          "≥ Grade 3 TRAE",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "SAE",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1 (10.0)"
+        ],
+        [
+          "Treatment-related SAE",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo"
+        ],
+        [
+          "System Organ Class/Preferred Term",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Investigations",
+          "4 (50.0)",
+          "4 (50.0)",
+          "5 (62.5)",
+          "6 (75.0)",
+          "3 (37.5)",
+          "22 (55.0)",
+          "3 (30.0)"
+        ],
+        [
+          "White blood cells urine positive",
+          "0",
+          "2 (25.0)",
+          "1 (12.5)",
+          "3 (37.5)",
+          "1 (12.5)",
+          "7 (17.5)",
+          "1 (10.0)"
+        ],
+        [
+          "Alanine aminotransferase increased",
+          "1 (12.5)",
+          "0",
+          "3 (37.5)",
+          "1 (12.5)",
+          "1 (12.5)",
+          "6 (15.0)",
+          "0"
+        ],
+        [
+          "Red blood cells urine positive",
+          "2 (25.0)",
+          "1 (12.5)",
+          "0",
+          "1 (12.5)",
+          "1 (12.5)",
+          "5 (12.5)",
+          "0"
+        ],
+        [
+          "Urinary occult blood positive",
+          "1 (12.5)",
+          "1 (12.5)",
+          "0",
+          "2 (25.0)",
+          "0",
+          "4 (10.0)",
+          "0"
+        ],
+        [
+          "Gamma-glutamyltransferase increased",
+          "0",
+          "0",
+          "2 (25.0)",
+          "0",
+          "0",
+          "2 (5.0)",
+          "0"
+        ],
+        [
+          "Blood uric acid increased",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0",
+          "1 (12.5)",
+          "2 (5.0)",
+          "0"
+        ],
+        [
+          "Low density lipoprotein increased",
+          "0",
+          "0",
+          "0",
+          "1 (12.5)",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Lymphocyte count decreased",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Protein urine present",
+          "0",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Urobilinogen urine increased",
+          "0",
+          "0",
+          "1 (12.5)",
+          "0",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Basophil percentage increased",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1 (12.5)",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Aspartate aminotransferase increased",
+          "0",
+          "0",
+          "1 (12.5)",
+          "0",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Electrocardiogram ST segment depression",
+          "0",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Blood triglycerides increased",
+          "0",
+          "0",
+          "0",
+          "1 (12.5)",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Infections and infectious diseases",
+          "3 (37.5)",
+          "1 (12.5)",
+          "1 (12.5)",
+          "1 (12.5)",
+          "0",
+          "6 (15.0)",
+          "4 (40.0)"
+        ],
+        [
+          "Pericoronitis",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1 (2.5)",
+          "0"
+        ],
+        [
+          "Conjunctivitis",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "1 (2.5)",
+          "0"
+        ]
+      ],
+      "caption": "Table 4 Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo",
+      "headers": [
+        "Category",
+        "HBM9378 (SKB378)",
+        "Placebo(N = 10)n (%)"
+      ],
+      "table_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:table:004",
+      "row_count": 28,
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "column_count": 8,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        144
+      ],
+      "text_summary": "Table 4 Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo Columns: Category, HBM9378 (SKB378), Placebo(N = 10)n (%) Category=Cohort 1:20 mg(N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg(N = 8) n (%); Placebo(N = 10)n (%)=Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg(N = 8) n (%); Cohort 5:900 mg(N = 8) n (%); Total(N = 40)n (%) Category=AE Summary Category=TEAE; HBM9378 (SKB378)=8 (100); Placebo(N = 10)n (%)=8 (100); 6 (75.0); 8 (100); 6 (75.0); 36 (90.0); 9 (90.0)"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"3\">Parameter</td><td colspan=\"10\">HBM9378 (SKB378)</td></tr><tr><td colspan=\"2\">Cohort 1:20 mg</td><td colspan=\"2\">Cohort 2:60 mg</td><td colspan=\"2\">Cohort 3:200 mg</td><td colspan=\"2\">Cohort 4:600 mg</td><td colspan=\"2\">Cohort 5:900 mg</td></tr><tr><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td><td>n</td><td>(N = 8)</td></tr><tr><td rowspan=\"2\">Cmax(μg/mL)</td><td rowspan=\"2\">8</td><td>1.71 ± 0.2171</td><td rowspan=\"2\">8</td><td>5.12 ± 1.593</td><td rowspan=\"2\">8</td><td>22.3 ± 6.892</td><td rowspan=\"2\">8</td><td>54.2 ± 17.64</td><td rowspan=\"2\">8</td><td>114 ± 19.94</td></tr><tr><td>(12.68%)</td><td>(31.09%)</td><td>(30.87%)</td><td>(32.57%)</td><td>(17.46%)</td></tr><tr><td rowspan=\"2\">Tmax(day)</td><td rowspan=\"2\">8</td><td>10.5</td><td rowspan=\"2\">8</td><td>14.1</td><td rowspan=\"2\">8</td><td>7.06</td><td rowspan=\"2\">8</td><td>7.05</td><td rowspan=\"2\">8</td><td>4.05</td></tr><tr><td>(7.06,28.1)</td><td>(7.07,28.1)</td><td>(2.00,28.1)</td><td>(4.05,28.1)</td><td>(4.03,14.1)</td></tr><tr><td rowspan=\"2\">AUClast(μg·day/mL)</td><td rowspan=\"2\">8</td><td>122 ± 17.40</td><td rowspan=\"2\">8</td><td>332 ± 85.24</td><td rowspan=\"2\">8</td><td>1240 ± 280.9</td><td rowspan=\"2\">8</td><td>4740 ± 1254</td><td rowspan=\"2\">8</td><td>8550 ± 1728</td></tr><tr><td>(14.30%)</td><td>(25.67%)</td><td>(22.64%)</td><td>(26.45%)</td><td>(20.20%)</td></tr><tr><td rowspan=\"2\">AUC0-∞(μg·day/mL)</td><td rowspan=\"2\">6</td><td>156 ± 20.88</td><td rowspan=\"2\">2</td><td>467</td><td rowspan=\"2\">3</td><td>1730 ± 419.4</td><td rowspan=\"2\">8</td><td>5100 ± 1362</td><td rowspan=\"2\">8</td><td>9430 ± 2220</td></tr><tr><td>(13.40%)</td><td>(463,471)</td><td>(24.19%)</td><td>(26.70%)</td><td>(23.55%)</td></tr><tr><td rowspan=\"2\">T1/2(day)</td><td rowspan=\"2\">6</td><td>55.0 ± 12.53</td><td rowspan=\"2\">2</td><td>58.9</td><td rowspan=\"2\">3</td><td>65.8 ± 16.23</td><td rowspan=\"2\">8</td><td>56.0 ± 3.091</td><td rowspan=\"2\">8</td><td>61.4 ± 13.13</td></tr><tr><td>(22.77%)</td><td>(55.4,62.3)</td><td>(24.65%)</td><td>(5.520%)</td><td>(21.38%)</td></tr><tr><td rowspan=\"2\">CI/F (L/day)</td><td rowspan=\"2\">6</td><td>0.130 ± 0.01662</td><td rowspan=\"2\">2</td><td>0.128</td><td rowspan=\"2\">3</td><td>0.121 ± 0.03179</td><td rowspan=\"2\">8</td><td>0.125 ± 0.03334</td><td rowspan=\"2\">8</td><td>0.101 ± 0.02590</td></tr><tr><td>(12.82%)</td><td>(0.127,0.129)</td><td>(26.38%)</td><td>(26.58%)</td><td>(25.71%)</td></tr><tr><td rowspan=\"2\">Vd/F (L)</td><td rowspan=\"2\">6</td><td>10.1 ± 1.729</td><td rowspan=\"2\">2</td><td>10.9</td><td rowspan=\"2\">3</td><td>11.0 ± 1.935</td><td rowspan=\"2\">8</td><td>10.1 ± 2.701</td><td rowspan=\"2\">8</td><td>8.54 ± 0.7545</td></tr><tr><td>(17.08%)</td><td>(10.3,11.4)</td><td>(17.53%)</td><td>(26.68%)</td><td>(8.838%)</td></tr></table>",
+      "rows": [
+        [
+          "Cohort 1:20 mg",
+          "Cohort 2:60 mg",
+          "Cohort 3:200 mg",
+          "Cohort 4:600 mg",
+          "Cohort 5:900 mg"
+        ],
+        [
+          "n",
+          "(N = 8)",
+          "n",
+          "(N = 8)",
+          "n",
+          "(N = 8)",
+          "n",
+          "(N = 8)",
+          "n",
+          "(N = 8)"
+        ],
+        [
+          "Cmax(μg/mL)",
+          "8",
+          "1.71 ± 0.2171",
+          "8",
+          "5.12 ± 1.593",
+          "8",
+          "22.3 ± 6.892",
+          "8",
+          "54.2 ± 17.64",
+          "8",
+          "114 ± 19.94"
+        ],
+        [
+          "(12.68%)",
+          "(31.09%)",
+          "(30.87%)",
+          "(32.57%)",
+          "(17.46%)"
+        ],
+        [
+          "Tmax(day)",
+          "8",
+          "10.5",
+          "8",
+          "14.1",
+          "8",
+          "7.06",
+          "8",
+          "7.05",
+          "8",
+          "4.05"
+        ],
+        [
+          "(7.06,28.1)",
+          "(7.07,28.1)",
+          "(2.00,28.1)",
+          "(4.05,28.1)",
+          "(4.03,14.1)"
+        ],
+        [
+          "AUClast(μg·day/mL)",
+          "8",
+          "122 ± 17.40",
+          "8",
+          "332 ± 85.24",
+          "8",
+          "1240 ± 280.9",
+          "8",
+          "4740 ± 1254",
+          "8",
+          "8550 ± 1728"
+        ],
+        [
+          "(14.30%)",
+          "(25.67%)",
+          "(22.64%)",
+          "(26.45%)",
+          "(20.20%)"
+        ],
+        [
+          "AUC0-∞(μg·day/mL)",
+          "6",
+          "156 ± 20.88",
+          "2",
+          "467",
+          "3",
+          "1730 ± 419.4",
+          "8",
+          "5100 ± 1362",
+          "8",
+          "9430 ± 2220"
+        ],
+        [
+          "(13.40%)",
+          "(463,471)",
+          "(24.19%)",
+          "(26.70%)",
+          "(23.55%)"
+        ],
+        [
+          "T1/2(day)",
+          "6",
+          "55.0 ± 12.53",
+          "2",
+          "58.9",
+          "3",
+          "65.8 ± 16.23",
+          "8",
+          "56.0 ± 3.091",
+          "8",
+          "61.4 ± 13.13"
+        ],
+        [
+          "(22.77%)",
+          "(55.4,62.3)",
+          "(24.65%)",
+          "(5.520%)",
+          "(21.38%)"
+        ],
+        [
+          "CI/F (L/day)",
+          "6",
+          "0.130 ± 0.01662",
+          "2",
+          "0.128",
+          "3",
+          "0.121 ± 0.03179",
+          "8",
+          "0.125 ± 0.03334",
+          "8",
+          "0.101 ± 0.02590"
+        ],
+        [
+          "(12.82%)",
+          "(0.127,0.129)",
+          "(26.38%)",
+          "(26.58%)",
+          "(25.71%)"
+        ],
+        [
+          "Vd/F (L)",
+          "6",
+          "10.1 ± 1.729",
+          "2",
+          "10.9",
+          "3",
+          "11.0 ± 1.935",
+          "8",
+          "10.1 ± 2.701",
+          "8",
+          "8.54 ± 0.7545"
+        ],
+        [
+          "(17.08%)",
+          "(10.3,11.4)",
+          "(17.53%)",
+          "(26.68%)",
+          "(8.838%)"
+        ]
+      ],
+      "caption": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS)",
+      "headers": [
+        "Parameter",
+        "HBM9378 (SKB378)"
+      ],
+      "table_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:table:005",
+      "row_count": 16,
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "column_count": 11,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        150
+      ],
+      "text_summary": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS) Columns: Parameter, HBM9378 (SKB378) Parameter=Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Cohort 3:200 mg; Cohort 4:600 mg; Cohort 5:900 mg Parameter=n; HBM9378 (SKB378)=(N = 8); n; (N = 8); n; (N = 8); n; (N = 8); n; (N = 8) Parameter=Cmax(μg/mL); HBM9378 (SKB378)=8; 1.71 ± 0.2171; 8; 5.12 ± 1.593; 8; 22.3 ± 6.892; 8; 54.2 ± 17.64; 8; 114 ± 19.94"
+    },
+    {
+      "html": "<table><tr><td>Parameter</td><td>Dose range</td><td>n</td><td>Slope</td><td>90% Confidence Interval</td><td>P Value</td></tr><tr><td>AUC0-∞ (μg·day/mL)</td><td>20 mg-900 mg</td><td>27a</td><td>1.05</td><td>(1.00,1.10)</td><td>&lt;0.0001</td></tr><tr><td>Cmax(μg/mL)</td><td>20 mg-900 mg</td><td>40b</td><td>1.07</td><td>(1.02,1.13)</td><td>&lt;0.0001</td></tr><tr><td>AUClast (μg·day/mL)</td><td>20 mg-900 mg</td><td>40b</td><td>1.12</td><td>(1.07,1.16)</td><td>&lt;0.0001</td></tr></table>",
+      "rows": [
+        [
+          "AUC0-∞ (μg·day/mL)",
+          "20 mg-900 mg",
+          "27a",
+          "1.05",
+          "(1.00,1.10)",
+          "<0.0001"
+        ],
+        [
+          "Cmax(μg/mL)",
+          "20 mg-900 mg",
+          "40b",
+          "1.07",
+          "(1.02,1.13)",
+          "<0.0001"
+        ],
+        [
+          "AUClast (μg·day/mL)",
+          "20 mg-900 mg",
+          "40b",
+          "1.12",
+          "(1.07,1.16)",
+          "<0.0001"
+        ]
+      ],
+      "caption": "Table 6 Evaluation of Dose-Exposure Ratio",
+      "headers": [
+        "Parameter",
+        "Dose range",
+        "n",
+        "Slope",
+        "90% Confidence Interval",
+        "P Value"
+      ],
+      "table_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:table:006",
+      "row_count": 3,
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "column_count": 6,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        170
+      ],
+      "text_summary": "Table 6 Evaluation of Dose-Exposure Ratio Columns: Parameter, Dose range, n, Slope, 90% Confidence Interval, P Value Parameter=AUC0-∞ (μg·day/mL); Dose range=20 mg-900 mg; n=27a; Slope=1.05; 90% Confidence Interval=(1.00,1.10); P Value=<0.0001 Parameter=Cmax(μg/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.07; 90% Confidence Interval=(1.02,1.13); P Value=<0.0001 Parameter=AUClast (μg·day/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.12; 90% Confidence Interval=(1.07,1.16); P Value=<0.0001"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"2\"></td><td colspan=\"5\">HBM9378 (SKB378)</td></tr><tr><td>Cohort 1:20 mg (N = 8) n (%)</td><td>Cohort 2:60 mg (N = 8) n (%)</td><td>Cohort 3:200 mg (N = 8) n (%)</td><td>Cohort 4:600 mg (N = 8) n (%)</td><td>Cohort 5:900 mg (N = 8) n (%)</td></tr><tr><td>Subjects with at least one ADA data</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td></tr><tr><td>Subjects with at least one post treatment ADA</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td></tr><tr><td>ADA positive</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Baseline ADA positive</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Treatment-Enhanced ADA</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Post-Baseline ADA positive</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Treatment-Induced ADA</td><td>1 (12.5)</td><td>1 (12.5)</td><td>0</td><td>0</td><td>0</td></tr><tr><td>ADA negative</td><td>7 (87.5)</td><td>7 (87.5)</td><td>8 (100)</td><td>8 (100)</td><td>8 (100)</td></tr></table>",
+      "rows": [
+        [
+          "Cohort 1:20 mg (N = 8) n (%)",
+          "Cohort 2:60 mg (N = 8) n (%)",
+          "Cohort 3:200 mg (N = 8) n (%)",
+          "Cohort 4:600 mg (N = 8) n (%)",
+          "Cohort 5:900 mg (N = 8) n (%)"
+        ],
+        [
+          "Subjects with at least one ADA data",
+          "8 (100)",
+          "8 (100)",
+          "8 (100)",
+          "8 (100)",
+          "8 (100)"
+        ],
+        [
+          "Subjects with at least one post treatment ADA",
+          "8 (100)",
+          "8 (100)",
+          "8 (100)",
+          "8 (100)",
+          "8 (100)"
+        ],
+        [
+          "ADA positive",
+          "1 (12.5)",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Baseline ADA positive",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Treatment-Enhanced ADA",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Post-Baseline ADA positive",
+          "1 (12.5)",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Treatment-Induced ADA",
+          "1 (12.5)",
+          "1 (12.5)",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "ADA negative",
+          "7 (87.5)",
+          "7 (87.5)",
+          "8 (100)",
+          "8 (100)",
+          "8 (100)"
+        ]
+      ],
+      "caption": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection",
+      "headers": [
+        "",
+        "HBM9378 (SKB378)"
+      ],
+      "table_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:table:007",
+      "row_count": 9,
+      "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+      "column_count": 6,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        176
+      ],
+      "text_summary": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection Columns: , HBM9378 (SKB378) Cohort 1:20 mg (N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8) n (%); Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg (N = 8) n (%); Cohort 5:900 mg (N = 8) n (%) Subjects with at least one ADA data; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100) Subjects with at least one post treatment ADA; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100)"
+    }
+  ]
+}

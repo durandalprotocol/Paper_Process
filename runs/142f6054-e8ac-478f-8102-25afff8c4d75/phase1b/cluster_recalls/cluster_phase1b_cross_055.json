@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.879,
+      "content": "Figure 3 presents an overview of the plant-based ILI. Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up. They will receive phone calls at day 3 and week 3 for additional support. F I G U R E 2 Recruitment flow diagram for the REPAIR trial. Participants progress from advertisements and eligibility screening through consent, interviews, and a run-in period before randomisation to the intervention group ( n = 80 ) ) or control group ( n = 80 ) .a Selfadministered questionnaire; b Questionnaire completed with the help of the study staff.",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0003",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014"
+    },
+    {
+      "type": "chunk",
+      "score": 0.737,
+      "content": "The ILI will consist of a 12-week weight loss phase using a plantbased TDR, followed by a 40-week weight loss maintenance phase beginning with an 8-week stepped-food reintroduction on a plantbased diet. Plant-based diets can encompass a spectrum of dietary patterns50 where foods of animal origin are completely or mostly excluded.51 For this study, the plant-based intervention will be based on the Portfolio Diet as it provides a quantitative framework for the intake of plant-based foods, particularly for protein. The core pillars of the Portfolio Diet are plant protein (50 g/day from soy and/or dietary pulses), nuts and seeds ( 45 \\ g/d a y ) , viscous fibre (20 g/day), plant sterols ( 2 ~ g/d a y ) , and monounsaturated fatty acids ( 45 \\ g/d a y ) . The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has be",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016"
+    },
+    {
+      "type": "chunk",
+      "score": 0.714,
+      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants wil",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.686,
+      "content": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways. These approaches can deliver improvements in fibre-related appetite and weight control,83-85 as well as additional metabolic benefits, including improvements in blood pressure, lipid profi",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.667,
+      "content": "Conclusions: This trial will provide high-quality clinical evidence on the use of plantbased ILIs to address the epidemics of obesity and diabetes to inform public health policies and programs in Canada and beyond.",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0002",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004"
+    },
+    {
+      "type": "figure",
+      "score": 0.665,
+      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product p Figure type: other",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0018",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.662,
+      "content": "Aims: As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting 15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population. Materials and Methods: The REPAIR trial is a prospective, randomised, 2-arm, openlabel, blinded-endpoint efficacy trial. Participants will include 160 adults with ",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004"
+    },
+    {
+      "type": "chunk",
+      "score": 0.645,
+      "content": "The REPAIR trial was designed with consideration of potential challenges. To mitigate challenges in participant recruitment, recruitment is planned across a broad catchment area and will use multiple platforms to enhance representativeness. To support adherence to the ILI, the intervention includes provision of the TDR and key Portfolio Diet foods with review of food records by dietitians and heart rate/physical activity monitors with review of exercise diaries by kinesiologists, and a structured educational curriculum and digital support tools designed with integration of behaviour change theories to enhance participant retention and success. To address the role of adherence, these measures, enhanced with objective biomarkers of adherence across key dietary components, will be included in analyses. To mitigate bias, outcome assessors and statisticians will be blinded throughout. The REP",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0013",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.623,
+      "content": "Program to support sustainable dietary changes. They will be instructed to continue taking the psyllium-based fibre and plant sterol supplements, and flax oil and complete multivitamin to maintain nutrition adequacy. Food baskets containing some plant-based foods will be delivered to participants every 4 weeks. Participants will attend on-site clinic visits every 2 weeks and continue to be monitored by study dietitians (with review of food records and checklists) and physicians. Participants who elect to continue the TDR beyond the 12 weeks will initiate the stepped-food reintroduction phase at the end of their TDR (up to week 20). Full-food Diet (Weeks 20-52). In the full-food diet phase, participants will be advised to continue the Portfolio Diet Program, following the Portfolio Diet, high in plant protein (total protein, 1.2 \\ g/k g body weight), low glycemic index (GI <55 on a glucos",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0008",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.619,
+      "content": "Landmark studies have demonstrated that dietary ILIs produce remission rates through weight loss, with uptake in health services. The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and T A B L E 2 Sample size. sustainable remission in the Canadian context, the intervention may be scalable within the publi",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    }
+  ],
+  "claim_ids": [
+    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:005"
+  ],
+  "cluster_id": "phase1b:cross:055",
+  "source_papers": [
+    "43f27450-d478-44c8-a971-ab65e99e00b4"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.857,
+      "content": "Meta-analysis for combined CVD event was not possible because of the lack of reported data. Based on one study, we found very low-certainty evidence that text messaging may have little to no eDect on combined CVD event. Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088"
+    },
+    {
+      "type": "chunk",
+      "score": 0.782,
+      "content": "Meta-analysis for non-fatal cardiovascular events was not possible because of the lack of reported outcomes. We found very lowcertainty evidence that text messaging may have little to no eDect on non-fatal cardiovascular events. Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups. Chow 2022 reported a number of cardiovascular events, including myocardial infarction (intervention: 2.6% versus control: 2.8% ), acute coronary syndrome (intervention: 1.1% versus control: 1.2% ), new or worsening angina (intervention: 7.3% versus control: 8.1% ), new or worsening heart failure (intervention: 1.7% versus control: 1.3% ), coronary angiogram or percutaneous coronary intervention (PCI) (intervention: 8.8% versus control: 9.4% ), coronary artery bypass graP (intervention: 3.4% versus control: 2.2% ), stroke (intervention: 0.9% versus control: ",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087"
+    },
+    {
+      "type": "chunk",
+      "score": 0.756,
+      "content": "We found very low-certainty evidence that text messaging may have little to no eDect on combined CVD events. Only one study reported combined CVD events, and did not find evidence of a diDerence between groups.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0005",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:015"
+    },
+    {
+      "type": "table",
+      "score": 0.739,
+      "content": "Analysis 1.1. Comparison 1: Text messaging versus usual care, Outcome 1: Fatal cardiovascular events Columns: Study or Subgroup, Text messaging, Usual care, Weight, Odds Ratio IV, Random, 95% CI, Odds Ratio IV, Random, 95% CI Study or Subgroup=Events; Text messaging=Total; Usual care=Events; Weight=Total Study or Subgroup=Bermon 2021; Text messaging=2; Usual care=462; Weight=3; Odds Ratio IV, Random, 95% CI=468; Odds Ratio IV, Random, 95% CI=9.7%; 0.67 [0.11,4.05] Study or Subgroup=Chen 2019; Text messaging=21; Usual care=252; Weight=24; Odds Ratio IV, Random, 95% CI=260; Odds Ratio IV, Random, 95% CI=83.0%; 0.89 [0.48,1.65]",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0081",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:254"
+    },
+    {
+      "type": "chunk",
+      "score": 0.73,
+      "content": "Text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (odds ratio 0.83,95% confidence interval (CI) 0.47 to 1.45;4 studies, 1654 participants; low-certainty evidence).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0003",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:013"
+    },
+    {
+      "type": "chunk",
+      "score": 0.727,
+      "content": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (OR 0.83,95% CI 0.47 to 1.45;12 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.1). When using a fixed-eDect model in our sensitivity analysis, the estimate was exactly the same as the results from a random-eDects model (OR 0.83,95% CI 0.47 to 1.45; | 2 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.2).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0019",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:086"
+    },
+    {
+      "type": "chunk",
+      "score": 0.721,
+      "content": "We found very low-certainty evidence that text messaging may have little to no eDect on non-fatal cardiovascular events. Two studies reported non-fatal cardiovascular events, neither of which found evidence of a diDerence between groups.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0004",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:014"
+    },
+    {
+      "type": "chunk",
+      "score": 0.719,
+      "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+    },
+    {
+      "type": "table",
+      "score": 0.715,
+      "content": "Comparison 1. Text messaging versus usual care Columns: Outcome or subgroup title, No. of studies, No. of partici-pants, Statistical method, Effect size Outcome or subgroup title=1.1 Fatal cardiovascular events; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Random, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.2 Fatal cardiovascular events: sensitivity analysis using fixed-effect model; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Fixed, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.3 Low-density lipoprotein cholesterol; No. of studies=8; No. of partici-pants=4983; Statistical method=Mean Difference (IV, Ran-dom, 95% CI); Effect size=-1.79 [-4.71,1.12]",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0080",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:254"
+    },
+    {
+      "type": "table",
+      "score": 0.71,
+      "content": "Analysis 1.2. Comparison 1: Text messaging versus usual care, Outcome 2: Fatal cardiovascular events: sensitivity analysis using fixed-e>ect model Columns: Study or Subgroup, Text messaging, Usual care, Weight, Odds Ratio IV, Fixed, 95% CI, Odds Ratio IV, Fixed, 95% CI Study or Subgroup=Events; Text messaging=Total; Usual care=Events; Weight=Total Study or Subgroup=Bermon 2021; Text messaging=2; Usual care=462; Weight=3; Odds Ratio IV, Fixed, 95% CI=468; Odds Ratio IV, Fixed, 95% CI=9.7%; 0.67 [0.11,4.05] Study or Subgroup=Chen 2019; Text messaging=21; Usual care=252; Weight=24; Odds Ratio IV, Fixed, 95% CI=260; Odds Ratio IV, Fixed, 95% CI=83.0%; 0.89 [0.48,1.65]",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0082",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:254"
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:023"
+  ],
+  "cluster_id": "phase1b:cross:020",
+  "source_papers": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.817,
+      "content": "Te baseline diference between the total scores of the medication belief-specifc scale between the two groups was not statistically signifcant Z = 0.54 , P = 0.558 ), and after the frst year of treatment the experimental group was higher than the control group (9.00 vs. 8.00), and the diference was statistically signifcant ( Z = - 9.83 , P < 0.001 ~ , ~ ), with the total scores of the control and experimental groups being higher than the baseline totals at Represents Fisher’s exact probability method the end of the frst year (8.00 vs. 7.00 and 9.00 vs. 7.00) and the diference was statistically signifcant Z = 3.29 P < 0.001 and Z = - 6.90 , P < 0.001 ). Te diferences in the medication belief necessity dimension scores at baseline, at 1 year of treatment, and at 1 year of treatment for both groups compared to baseline were not statistically signifcant ( P > 0.05 ) . Te diference in medicati",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021"
+    },
+    {
+      "type": "chunk",
+      "score": 0.708,
+      "content": "Patients’ beliefs about dapaglifozin were assessed by cardiovascular physicians using the Beliefs about Medicines Questionnaire-Specifc (BMQ-Specifc) before the study began and after the 1-year clinical period. Te BMQ-Specifc comprises two dimensions: beliefs about medication necessity and beliefs about medication concerns, refecting the patient’s perceived beneft-risk balance of treatment. Te questionnaire includes 10 items scored on a 5-point Likert scale, ranging from 1 (“Strongly Disagree”) to 5 (“Strongly Agree”). Each dimension is scored between 5 and 25 points. Te total score is calculated as the necessity score minus the concern score, ranging from - 20 to 20. A positive total score indicates that the patient perceives the necessity of medication as outweighing their concerns, with higher scores refecting stronger belief in the medication [14,15].",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0006",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:014"
+    },
+    {
+      "type": "table",
+      "score": 0.68,
+      "content": "Table 3 Analysis of variance between the two groups of patients taking medication beliefs between groups and within groups as well as full year versus baseline Columns: Variant, Base line, One year, Statistic, P Variant=Medication taking belief necessity dimension score Variant=Control group; Base line=17.41 ± 3.68; One year=17.58 ± 3.69; Statistic=t=-0.85; P=0.398 Variant=Test group; Base line=17.49 ± 3.78; One year=17.60 ± 3.78; Statistic=t=-0.52; P=0.602",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0022",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021"
+    },
+    {
+      "type": "table",
+      "score": 0.649,
+      "content": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.647,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022"
+    },
+    {
+      "type": "chunk",
+      "score": 0.611,
+      "content": "study also reported that the proportion of participants with low adherence at two-month follow-up was 16.1% in the intervention group and 58.1% in the control group. Park 2014a, with the shortest follow-up of 30 days and 28 participants analysed in each group, reported a baseline MMAS-8 score of 6.20 (SD 1.66) for the intervention group and 5.85 (SD 2.10) for the control group. At follow-up, the score had risen for both groups, but was higher for the control group at 6.73 (SD 1.49) than for the intervention group at 6.43 (SD 1.22) (no P value reported). Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ). Passaglia 2021 reported no diDerence in the proportion of participants who adhered to the medications between intervention ( 88% ) and control ",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0016",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
+    },
+    {
+      "type": "table",
+      "score": 0.592,
+      "content": "Table 2. Overview of the trial results for medication adherence Columns: Study, Outcome measure, Scale used/measure-tool, Continu-ous/cat-egorical data, Time point (months), Number in inter-vention group, Interv-vention group ef-fect, Number in control group, Control group ef-fect, Narrative results Study=Bae 2021; Outcome measure=Medication adherence; Scale used/measure-tool=6-item Modi- fied Morisky Scale (high score indi-; Continu-ous/cat-egorical data=Continu-ous; Time point (months)=6 months; Number in inter-vention group=377; Interv-vention group ef-fect=Median (IQR) = 5 (5 to 5); Number in control group=350; Control group ef-fect=Median (IQR) = 5 (5 to 5); Narrative results=Mean difference 0.07,95% CI -0.03 to 0.16; P = 0.19",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0101",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "chunk",
+      "score": 0.585,
+      "content": "Medication adherence to dapaglifozin was evaluated at the end of the 1-year study period using the 8-Item Morisky Medication Adherence Scale (MMAS-8), administered by cardiovascular physicians in both groups. Te MMAS-8 includes eight items that assess various medication-taking behaviors, such as forgetting doses, carelessness, and discontinuing medication when feeling better or worse. Items 1-7 are dichotomous (yes/ no, scored as 0/1), and item 8 uses a 5-point Likert scale. Total scores range from 0 to 8, with scores below 6 indicating poor adherence and scores of 6 or above indicating good adherence [16,17].",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0007",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015"
+    },
+    {
+      "type": "table",
+      "score": 0.576,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month, -, Categori-cal, 6 months, 377, 98.2%, 350, 92.1%, Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001 Bermon 2021; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=Medication adherence; -=Medica-tion Adher-ence Re-report Scale-5 (high score indicates better adherence); Categori-cal=Continu-ous; 6 months=1 month; 377=462; 98.2%=Mean dif-ference (SD) = -0.02 (3.4); 350=468; 92.1%=Mean dif-ference (SD) = 0.2 (3.7); Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001=Adjusted mean difference -0.01,95% CI -0.40 to 0.40; P = 0.96 Subjective medica-tion intake compli-ance; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=-; -=",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0102",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "table",
+      "score": 0.57,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: Ni 2022, Medication non-adherence, 3-item, 5-point Voids Extent Scale (high score indicates worse adherence), Continuous, 3 months, 103, Mean difference (SD) = -1.58 (2.49), 93, Mean difference (SD) = -0.08 (3.15), The mean decrease in medication non-adherence score in the intervention group was greater than the mean decrease in the control group (P < 0.001). Ni 2022=Pandey 2017; Medication non-adherence=Average percentage of days covered during 12 months' follow-up; 3-item, 5-point Voids Extent Scale (high score indicates worse adherence)=Logbooks; Continuous=Categorical; 3 months=12 months; 103=17; Mean difference (SD) = -1.58 (2.49)=94% (95% CI 92 to 96); 93=16; Mean difference (SD) = -0.08 (3.15)=80% (95% CI 73 to 86); The mean decrease in medication non-adherence score in the intervention",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0106",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    }
+  ],
+  "claim_ids": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:008"
+  ],
+  "cluster_id": "phase1b:cross:077",
+  "source_papers": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+  ]
+}

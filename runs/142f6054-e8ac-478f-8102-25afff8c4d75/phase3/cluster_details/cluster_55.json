@@ -1,0 +1,385 @@
+{
+  "type": "limitation",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "evidences": [
+        {
+          "text": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect",
+          "type": "empirical",
+          "quote": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect",
+          "strength": 3,
+          "datapoints": [],
+          "provenance": {
+            "char_end": 1140,
+            "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+            "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "char_start": 708,
+            "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "source_type": "text",
+            "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025, chars=708-1140"
+          }
+        }
+      ],
+      "claim_text": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some trials showing improvement and others no significant effect.",
+      "datapoints": [],
+      "provenance": {
+        "char_end": 1140,
+        "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+        "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "char_start": 708,
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "source_type": "text",
+        "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025, chars=708-1140"
+      },
+      "exact_quote": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect",
+      "is_full_text": true,
+      "local_confidence": 0.659,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006"
+  ],
+  "direction": "neutral",
+  "paper_ids": [
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+  ],
+  "singleton": true,
+  "cluster_id": 55,
+  "representative": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some trials showing improvement and others no significant effect.",
+  "section_contract": {
+    "core_claim": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some trials showing improvement and others no significant effect.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "evidences": [
+          {
+            "text": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect",
+            "type": "empirical",
+            "quote": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect",
+            "strength": 3,
+            "datapoints": [],
+            "provenance": {
+              "char_end": 1140,
+              "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+              "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "char_start": 708,
+              "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "source_type": "text",
+              "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025, chars=708-1140"
+            }
+          }
+        ],
+        "claim_text": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some trials showing improvement and others no significant effect.",
+        "datapoints": [],
+        "provenance": {
+          "char_end": 1140,
+          "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+          "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "char_start": 708,
+          "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "source_type": "text",
+          "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025, chars=708-1140"
+        },
+        "exact_quote": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect",
+        "is_full_text": true,
+        "local_confidence": 0.659,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "diabetes"
+          ],
+          "token_overlap": 0.04,
+          "topic_overlap": 0.333,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.026,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "obesity medications"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:006",
+          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+          "claim_text": "In adults with overweight or obesity and type 2 diabetes, obesity medications probably result in a large increase in the proportion achieving 5% weight loss.",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "diabetes"
+          ],
+          "section_type": "OTHER",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "diabetes"
+          ],
+          "token_overlap": 0.071,
+          "topic_overlap": 0.333,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.022,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006",
+          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+          "claim_text": "In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to a...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "diabetes"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "diabetes"
+          ],
+          "token_overlap": 0.055,
+          "topic_overlap": 0.333,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.048,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+          "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+          "claim_text": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months,...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "diabetes"
+          ],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "SGLT2 inhibitors"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.034,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.037,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "SGLT2 inhibitors",
+            "liraglutide",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "SGLT2 inhibitors"
+          ],
+          "shared_topics": [
+            "heart_failure"
+          ],
+          "token_overlap": 0.105,
+          "topic_overlap": 0.333,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.041,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "SGLT2 inhibitors",
+            "dapagliflozin"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+          "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+          "claim_text": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantl...",
+          "claim_type": "safety",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "heart_failure"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "infection_outcomes",
+          "outcome_anchors": [
+            "infection"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "SGLT2 inhibitors"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.044,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.028,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "DPP-4 inhibitors",
+            "SGLT2 inhibitors",
+            "liraglutide 1.2 mg"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+          "claim_text": "In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "glycemic_control",
+          "outcome_anchors": [
+            "glycemic_control"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 3,
+    "dominant_evidence_type": "empirical"
+  },
+  "global_confidence": 0.659
+}

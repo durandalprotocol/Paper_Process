@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.767,
+      "content": "Results from the power model analysis are shown in Table 6. The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max and AUC) increased near dose-proportionally over the range of 20-900 mg.",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0010",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:016"
+    },
+    {
+      "type": "table",
+      "score": 0.716,
+      "content": "Table 6 Evaluation of Dose-Exposure Ratio Columns: Parameter, Dose range, n, Slope, 90% Confidence Interval, P Value Parameter=AUC0-∞ (μg·day/mL); Dose range=20 mg-900 mg; n=27a; Slope=1.05; 90% Confidence Interval=(1.00,1.10); P Value=<0.0001 Parameter=Cmax(μg/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.07; 90% Confidence Interval=(1.02,1.13); P Value=<0.0001 Parameter=AUClast (μg·day/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.12; 90% Confidence Interval=(1.07,1.16); P Value=<0.0001",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0022",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.528,
+      "content": "Serum concentrations of HBM9378 post single SC dose were measured in the 40 subjects received HBM9378. PK parameters are summarized in Table 5, and PK profiles are presented in Figure 2 and 3. Following a single SC injection of 20mg , 60mg , 200mg , 600mg , and 900mg HBM9378, the median T_ max ranged from 4.05-14.1 days. The mean C_ max (mean SD) was 1.710.2171,5.121.593,22.36.892,54.217.64 and 11419.94~ g/mL , respectively. The mean AUC_ last (mean SD) was 12217.40,33285.24,1240280.9,47401254 and 85501728~ g day/mL , respectively. The mean AUC_ 0 - (mean SD) for 20,200,600 and 900mg cohorts was 15620.88,1730419.4,51001362 and 94302220~ g day/mL , respectively. Due to the small sample size in 60mg cohort ( n = 2 ), the AUC_ 0 - [mean (minimum, maximum)] was reported as 467 (463,471) g day/mL . Exposure to HBM9378 ( C_ max and AUC) increased in a dose-proportional manner across the 20 - 9",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0009",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+    },
+    {
+      "type": "table",
+      "score": 0.521,
+      "content": "Table 3 Exposure of HBM9378 (SKB378) Columns: , HBM9378 (SKB378), Placebo, Total Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Placebo=Cohort 3:200 mg; Total=Cohort 4:600 mg; Cohort 5:900 mg (N = 8); HBM9378 (SKB378)=(N = 8); Placebo=(N = 8); Total=(N = 8); (N = 8); (N = 10); (N = 50) Infusion to end of follow-up (Days)a",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0019",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+    },
+    {
+      "type": "table",
+      "score": 0.489,
+      "content": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS) Columns: Parameter, HBM9378 (SKB378) Parameter=Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Cohort 3:200 mg; Cohort 4:600 mg; Cohort 5:900 mg Parameter=n; HBM9378 (SKB378)=(N = 8); n; (N = 8); n; (N = 8); n; (N = 8); n; (N = 8) Parameter=Cmax(μg/mL); HBM9378 (SKB378)=8; 1.71 ± 0.2171; 8; 5.12 ± 1.593; 8; 22.3 ± 6.892; 8; 54.2 ± 17.64; 8; 114 ± 19.94",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0021",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.485,
+      "content": "The PK profile of HBM9378 was characterized in 40 healthy subjects. Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation. The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days). This extended half-life may be attributable to molecular modifications within the Fc domain of HBM9378. The recommended dosing regimen for tezepelumab in severe asthma is 210mg every 4 weeks; the extended half-life of HBM9378 may allow for less frequent administration in clinical practice, potentially improving patient adherence and convenience during long-term treatment. Immunogenicity was also evaluated following a single SC injection of HBM9378 in 40 healthy subjects. Only two subjects tested positive for ADA - one each in the 20mg and 60mg cohorts - resulting in an overall ",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "chunk",
+      "score": 0.47,
+      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "table",
+      "score": 0.465,
+      "content": "Table 4 Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo Columns: Category, HBM9378 (SKB378), Placebo(N = 10)n (%) Category=Cohort 1:20 mg(N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg(N = 8) n (%); Placebo(N = 10)n (%)=Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg(N = 8) n (%); Cohort 5:900 mg(N = 8) n (%); Total(N = 40)n (%) Category=AE Summary Category=TEAE; HBM9378 (SKB378)=8 (100); Placebo(N = 10)n (%)=8 (100); 6 (75.0); 8 (100); 6 (75.0); 36 (90.0); 9 (90.0)",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0020",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "table",
+      "score": 0.464,
+      "content": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection Columns: , HBM9378 (SKB378) Cohort 1:20 mg (N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8) n (%); Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg (N = 8) n (%); Cohort 5:900 mg (N = 8) n (%) Subjects with at least one ADA data; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100) Subjects with at least one post treatment ADA; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100)",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0023",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+    },
+    {
+      "type": "table",
+      "score": 0.44,
+      "content": "Table 2 The Demographics and Baseline Characteristics Columns: , HBM9378 (SKB378), Placebo (N = 10), Total (N = 50) Cohort 1:20 mg (N = 8); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8); Placebo (N = 10)=Cohort 3:200 mg (N = 8); Total (N = 50)=Cohort 4:600 mg (N = 8); Cohort 5:900 mg (N = 8) Age (years) Mean (SD); HBM9378 (SKB378)=25 (3.3); Placebo (N = 10)=31 (6.8); Total (N = 50)=26 (6.0); 25 (2.0); 28 (5.6); 29 (5.3); 27 (5.3)",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0018",
+      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+    }
+  ],
+  "claim_ids": [
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:011"
+  ],
+  "cluster_id": "phase1b:cross:099",
+  "source_papers": [
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
+  ]
+}

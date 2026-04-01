@@ -1,0 +1,309 @@
+{
+  "type": "comparison",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "evidences": [
+        {
+          "text": "10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)",
+          "type": "statistical",
+          "quote": "10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)",
+          "strength": 4,
+          "datapoints": [
+            "P = 0.02",
+            "P = 0.01",
+            "MD varied from 0.54 to 1.50",
+            "RR 1.10",
+            "RR 1.14",
+            "OR 0.43",
+            "OR 0.37",
+            "RR 4.09",
+            "OR 0.34",
+            "12.0%",
+            "9.7%",
+            "95%",
+            "18 studies",
+            "8 studies",
+            "10 studies",
+            "4 studies",
+            "3 studies",
+            "2 studies",
+            "1 study",
+            "18 RCTs"
+          ],
+          "provenance": {
+            "char_end": 1432,
+            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
+            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+            "char_start": 482,
+            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+            "source_type": "text",
+            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032, chars=482-1432"
+          }
+        }
+      ],
+      "claim_text": "In 18 randomized controlled trials (8136 participants) of people with cardiovascular disease, text messaging versus usual care showed mixed effects on medication adherence: 10 studies reported benefit, 8 reported no difference or worse adherence, and the overall evidence was very uncertain because adherence measures varied widely and meta-analysis was not possible.",
+      "datapoints": [
+        "P = 0.02",
+        "P = 0.01",
+        "MD varied from 0.54 to 1.50",
+        "RR 1.10",
+        "RR 1.14",
+        "OR 0.43",
+        "OR 0.37",
+        "RR 4.09",
+        "OR 0.34",
+        "12.0%",
+        "9.7%",
+        "95%",
+        "18 studies",
+        "8 studies",
+        "10 studies",
+        "4 studies",
+        "3 studies",
+        "2 studies",
+        "1 study",
+        "18 RCTs"
+      ],
+      "provenance": {
+        "char_end": 1432,
+        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
+        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+        "char_start": 482,
+        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+        "source_type": "text",
+        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032, chars=482-1432"
+      },
+      "exact_quote": "10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)",
+      "is_full_text": true,
+      "local_confidence": 0.553,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022"
+  ],
+  "direction": "neutral",
+  "paper_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ],
+  "singleton": true,
+  "cluster_id": 19,
+  "representative": "In 18 randomized controlled trials (8136 participants) of people with cardiovascular disease, text messaging versus usual care showed mixed effects on medication adherence: 10 studies reported benefit, 8 reported no difference or worse adherence, and the overall evidence was very uncertain because adherence measures varied widely and meta-analysis was not possible.",
+  "section_contract": {
+    "core_claim": "In 18 randomized controlled trials (8136 participants) of people with cardiovascular disease, text messaging versus usual care showed mixed effects on medication adherence: 10 studies reported benefit, 8 reported no difference or worse adherence, and the overall evidence was very uncertain because adherence measures varied widely and meta-analysis was not possible.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "evidences": [
+          {
+            "text": "10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)",
+            "type": "statistical",
+            "quote": "10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)",
+            "strength": 4,
+            "datapoints": [
+              "P = 0.02",
+              "P = 0.01",
+              "MD varied from 0.54 to 1.50",
+              "RR 1.10",
+              "RR 1.14",
+              "OR 0.43",
+              "OR 0.37",
+              "RR 4.09",
+              "OR 0.34",
+              "12.0%",
+              "9.7%",
+              "95%",
+              "18 studies",
+              "8 studies",
+              "10 studies",
+              "4 studies",
+              "3 studies",
+              "2 studies",
+              "1 study",
+              "18 RCTs"
+            ],
+            "provenance": {
+              "char_end": 1432,
+              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
+              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+              "char_start": 482,
+              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+              "source_type": "text",
+              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032, chars=482-1432"
+            }
+          }
+        ],
+        "claim_text": "In 18 randomized controlled trials (8136 participants) of people with cardiovascular disease, text messaging versus usual care showed mixed effects on medication adherence: 10 studies reported benefit, 8 reported no difference or worse adherence, and the overall evidence was very uncertain because adherence measures varied widely and meta-analysis was not possible.",
+        "datapoints": [
+          "P = 0.02",
+          "P = 0.01",
+          "MD varied from 0.54 to 1.50",
+          "RR 1.10",
+          "RR 1.14",
+          "OR 0.43",
+          "OR 0.37",
+          "RR 4.09",
+          "OR 0.34",
+          "12.0%",
+          "9.7%",
+          "95%",
+          "18 studies",
+          "8 studies",
+          "10 studies",
+          "4 studies",
+          "3 studies",
+          "2 studies",
+          "1 study",
+          "18 RCTs"
+        ],
+        "provenance": {
+          "char_end": 1432,
+          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
+          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+          "char_start": 482,
+          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+          "source_type": "text",
+          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032, chars=482-1432"
+        },
+        "exact_quote": "10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)",
+        "is_full_text": true,
+        "local_confidence": 0.553,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 6,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [
+              "SGLT2 inhibitors",
+              "dapagliflozin"
+            ],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012",
+            "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+            "claim_text": "In a 1-year multicenter randomized single-blind parallel-controlled study of male heart failure patients on dapagliflozin, post-urination external genital cleaning improved medi...",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "heart_failure",
+              "medication_adherence"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "medication_adherence",
+            "outcome_anchors": [
+              "adherence"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 2,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
+  },
+  "global_confidence": 0.553
+}

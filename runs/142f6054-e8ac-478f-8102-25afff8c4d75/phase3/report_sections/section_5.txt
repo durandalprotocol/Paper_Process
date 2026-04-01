@@ -1,0 +1,55 @@
+## Claim Cluster 5
+Core claim: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
+Type: efficacy
+Direction: positive
+Global confidence: 0.981
+
+Supporting papers:
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149
+  - Stance: AGREE
+  - Claim: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
+  - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+  - Data points: 6 trials, 79.90% vs 30.30% placebo
+  - Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
+  - Evidence:
+    - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+      Data points: 6 trials, 79.90% vs 30.30% placebo
+      Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0
+  - Stance: AGREE
+  - Claim: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
+  - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+  - Data points: 6 trials, 79.90% vs 30.30% placebo
+  - Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
+  - Evidence:
+    - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+      Data points: 6 trials, 79.90% vs 30.30% placebo
+      Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008 :: In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 2}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_authoritative_triage': 1}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: needs_authoritative_triage :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002 :: In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
+
+Cross-paper relation narrative:
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:017 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:004
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:060 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['placebo', 'semaglutide']; anchors=[]; topics=[]; similarity=0.98

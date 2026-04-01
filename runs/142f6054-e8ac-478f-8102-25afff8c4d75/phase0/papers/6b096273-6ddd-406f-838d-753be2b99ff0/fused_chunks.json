@@ -1,0 +1,323 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "items": [
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tirzepatide and semaglutide demonstrating the greatest relative efficacy among agents evaluated. These findings support GLP-1-based therapy as an effective component of clinical obesity management.",
+      "char_start": 0,
+      "char_end": 1094,
+      "word_count": 150,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+        "heading": "Abstract",
+        "heading_norm": "abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo. Tirzepatide trials (4 trials) demonstrated that 79.38% of patients decreased weight compared with 24.72% with a placebo. Furthermore, liraglutide trials (2 trials) revealed that 63.16% of individuals decreased weight, compared with 14.04% with placebos. Retatrutide trials (2 trials) revealed that 73.03% of patients decreased weight, compared with 18.63% with a placebo. Furthermore, the mazdutide research found that 77.5% of participants lost weight versus 19.6% with placebo. The cotadutide experiment indicated that 40.0% of participants decreased weight, compared with 9.9% with a placebo. In all cases, people who got the medicine lost much more weight than those who took the placebo. Nine studies evaluated the rates of weight reduction among participants who took different drugs (Table 3). All of the included studies were randomized, and some of the studies had a low risk of bias (Table 4).",
+      "char_start": 0,
+      "char_end": 1858,
+      "word_count": 274,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "heading": "3. Results",
+        "heading_norm": "results",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of those who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of those who used semaglutide and 5.9% of those who took sitagliptin lost weight.[37] Semaglutide was more effective than other agents in reducing weight (OR: 2.98, CI: 0.86-10.25, P value = . 08 ). I ² was 98% , which indicates high heterogeneity between the included studies. Figure 4 shows the number and proportion of patients who lost weight while taking dulaglutide or other drugs. According to Inagaki et al, 10.7% of those who used dulaglutide and 61% of those who used tirzepatide lost weight.[17] Rosenstock et al found that 2.5% of those who used dulaglutide and 9.5% of those who used tirzepatide lost weight.[20] Zhang et al found that 36% of those who used dulaglutide and 77.6% of those who used mazdutide lost weight.[25] The research revealed that dulaglutide is less effective in reducing weight than other drugs (OR: 0.11, CI: 0.06-0.19, P value < . 0001 ). I ² was 18% , which indicates low heterogeneity between the included studies.",
+      "char_start": 2004,
+      "char_end": 4018,
+      "word_count": 341,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "heading": "3. Results",
+        "heading_norm": "results",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Figure 5 shows the number and proportion of patients who lost weight while taking tirzepatide or other drugs. Lingvay et al found that 62% of the individuals who used tirzepatide and 51% of the individuals who used semaglutide lost weight.[18] GLP-1 = glucagon-like peptide-1. RCT = randomized controlled trial. Inagaki et al found that 61% of the individuals who used tirzepatide and 10.7% of the individuals who used dulaglutide lost weight.[17] The present study showed that tirzepatide is more effective than other agents in reducing weight (OR: 4.45, CI: 0.55-35.74, P value = 0.16 ) ). I ² was 98% , which indicates high heterogeneity between the included studies. Figure 6 shows the number and proportion of individuals who lost weight while on liraglutide or other medications. Silver et al found that 22.7% of those who used liraglutide and 4.5% of those who used sitagliptin lost weight.[29] Jensen et al found that 69% of those who took liraglutide and 85.7% of those who used semaglutide lost weight.[21] Rubino et al found that 25.6% of those who used liraglutide and 70.9% of those who used semaglutide lost weight.[24] The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ). I ² was 84% , which indicates high heterogeneity between the included studies. Figure 7 and Table 4 show “SUCRA Ranking of Treatments in Network Meta-Analysis.” The most effective medications were tirzepatide (SUCRA score was 91.2% and the probability of being best was 68% ), semaglutide (SUCRA score was 85.4% and the probability of being best was 28% ), retatrutide (SUCRA score was 78.6% and the probability of being best was 3% ), and mazdutide (SUCRA score was 72.1% and the probability of being best was 1% ).",
+      "char_start": 4023,
+      "char_end": 5810,
+      "word_count": 299,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "heading": "3. Results",
+        "heading_norm": "results",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0005",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Obesity is a complicated disease defined by excessive fat buildup that is caused by genetic, environmental, and other influences. Obesity has increased morbidity, disability, and mortality in recent years, posing a significant threat to people’s health and lives while also raising public health care costs. Previous research suggests that weight loss can greatly reduce the risk of obesity-related comorbidities and chronic Figure3.Thepercentage ofpeople who lost weight after taking either semaglutide or other agents Figure 3. The percentage of people who lost weight after taking either semaglutide or other agents. CI = confidence interval. diseases.[38] Diet management, moderate exercise, behavior modification programs, bariatric surgery, and prescription drug therapy are the most common strategies to help patients lose weight. Anti-obesity medications, for example, have good compliance rates and produce noticeable short-term results in lowering obesity levels. However, due to safety or efficacy concerns about anti-obesity treatments, many of the existing medications have limited clinical use.[38] GLP-1 RAs are a class of medications that target incretin hormone function, with receptors found in neurons, islets, the heart, the lungs, the skin, and other organs. Several animal studies and clinical trials have shown that GLP-1 RAs are more successful at treating or preventing obesity.[38]",
+      "char_start": 0,
+      "char_end": 1407,
+      "word_count": 199,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "heading": "4. Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by pooling data from several trials. According to Popoviciu et al, GLP-1 agonists used to treat T2D are beneficial in inducing weight loss in both preclinical and clinical investigations.[16] This meta-analysis of 16 RCTs involving 7024 participants found that GLP-1 agonists effectively lowered body weight compared with placebo. White et al conducted a study of 2400 people with overweight or obesity and T2D and discovered that initiating a GLP-1a at the normal glycemic control dose resulted in modest weight loss over 72 weeks.[15] Previous research has shown that individuals with T2D and overweight or obesity who began taking chosen GLP-1 agonists, including doses greater than those generally prescribed for glycemic control, lost clinically significant weight.[42-44] Vosoughi et al found that 50.2% of individuals treated with GLP-1 RAs experienced 25% weight loss.[45]",
+      "char_start": 1721,
+      "char_end": 3499,
+      "word_count": 257,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "heading": "4. Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took sitagliptin lost weight.[37] Lingvay et al found that 62% of those who used tirzepatide and 51% of those who used semaglutide lost weight.[18] Inagaki et al found that 61% of those who used tirzepatide and 10.7% of those who used dulaglutide lost weight.[17]",
+      "char_start": 3835,
+      "char_end": 4991,
+      "word_count": 185,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "heading": "4. Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
+      "char_start": 0,
+      "char_end": 456,
+      "word_count": 63,
+      "source_ref": {
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011",
+        "heading": "5. Conclusion",
+        "heading_norm": "conclusion",
+        "section_type": "CONCLUSION",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0009",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:005",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 1 Columns: Study, Year, Medications, Participants Study=Inagaki et al[17]; Year=2022; Medications=Tirzepatide vs dulaglutide; Participants=Patients with type 2 diabetes Study=Lingvay et al[18]; Year=2023; Medications=Tirzepatide vs placebo; Participants=Patients with type 2 diabetes Study=Elkind-Hirsch et al[19]; Year=2022; Medications=Liraglutide vs placebo; Participants=Women with PCOS",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 41,
+      "source_ref": {
+        "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:001",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:005",
+        "section_type": "METHODS"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0010",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 2 Columns: Study, Event, Total, Percentage, Event, Total, Percentage Study=Zhang et al[25]; Total=Mazdutide; Total=Placebo Event=38; Total=49; Percentage=77.5%; Event=10; Total=51; Percentage=19.6% Study=Wadden et al[26]; Total=Tirzepatide; Total=Placebo",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 26,
+      "source_ref": {
+        "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:002",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0011",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 3 Columns: Study, Event, Total, Percentage, Event, Total, Percentage Study=Jensen et al[21]; Total=Semaglutide; Total=Liraglutide Study=18; Event=21; Total=85.71; Percentage=20; Event=29; Total=68.97 Study=Ji et al[37]; Total=Semaglutide; Total=Sitagliptin",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 26,
+      "source_ref": {
+        "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:003",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0012",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 4 Columns: Study, Randomization, Deviations, Missing data, Outcome measurement, Reporting, Overall Study=Inagaki et al[17]; Randomization=Randomized; Deviations=Low risk; Missing data=Low risk; Outcome measurement=Low risk; Reporting=Low risk; Overall=Low risk Study=Lingvay et al[18]; Randomization=Randomized; Deviations=Some concerns; Missing data=Low risk; Outcome measurement=Low risk; Reporting=Low risk; Overall=Some concerns Study=Elkind-Hirsch et al[19]; Randomization=Randomized; Deviations=Low risk; Missing data=Some concerns; Outcome measurement=Low risk; Reporting=Low risk; Overall=Some concerns",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 60,
+      "source_ref": {
+        "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:004",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0013",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Figure 5. The proportion of patients who lost weight while taking tirzepatide or other drugs. CI = confidence interval. Columns: Study or Subgroup, Experimental, Control, Weight, Odds Ratio M-H, Random, 95% CI, Odds Ratio M-H, Random, 95% CI Study or Subgroup=Events; Experimental=Total; Control=Events; Weight=Total Study or Subgroup=Inagaki et al. 2022; Experimental=97; Control=159; Weight=17; Odds Ratio M-H, Random, 95% CI=159; Odds Ratio M-H, Random, 95% CI=49.2%; 13.07 [7.20,23.70] Study or Subgroup=Lingway et al. 2023; Experimental=286; Control=461; Weight=235; Odds Ratio M-H, Random, 95% CI=461; Odds Ratio M-H, Random, 95% CI=50.8%; 1.57 [1.21,2.04]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 90,
+      "source_ref": {
+        "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:005",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0014",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. Columns: Study or Subgroup, Experimental, Control, Weight, Odds Ratio M-H, Random, 95% CI, Odds Ratio M-H, Random, 95% CI Study or Subgroup=Events; Experimental=Total; Control=Events; Weight=Total Study or Subgroup=Jensen et al. 2023; Experimental=20; Control=29; Weight=18; Odds Ratio M-H, Random, 95% CI=21; Odds Ratio M-H, Random, 95% CI=33.2%; 0.37 [0.09,1.58] Study or Subgroup=Rubino et al. 2022; Experimental=30; Control=117; Weight=83; Odds Ratio M-H, Random, 95% CI=117; Odds Ratio M-H, Random, 95% CI=39.4%; 0.14 [0.08,0.25]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 90,
+      "source_ref": {
+        "table_id": "6b096273-6ddd-406f-838d-753be2b99ff0:table:006",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0015",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 1. Flowchart of included studies. Figure type: flowchart",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 9,
+      "source_ref": {
+        "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:001",
+        "figure_type": "flowchart",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0016",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 2. Forest plot (the rate of weight loss of the GLP-1 agonists group and the placebo group). CI = confidence interval, GLP-1 = glucagon-like peptide-1, M-H = Mantel-Haenszel. Figure type: forest_plot",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 32,
+      "source_ref": {
+        "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:002",
+        "figure_type": "forest_plot",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0017",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure3.Thepercentage ofpeople who lost weight after taking either semaglutide or other agents Figure 3. The percentage of people who lost weight after taking either semaglutide or other agents. CI = confidence interval. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 35,
+      "source_ref": {
+        "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:003",
+        "figure_type": "other",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0018",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 4. The percentage of people who lost weight after taking either dulaglutide or other agents. CI = confidence interval. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 23,
+      "source_ref": {
+        "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:004",
+        "figure_type": "other",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0019",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 7. SUCRA ranking of treatments in network meta-analysis. SUCRA = surface under the cumulative ranking curve. Figure type: ranking_chart",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 20,
+      "source_ref": {
+        "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:005",
+        "figure_type": "ranking_chart",
+        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+        "section_type": "DISCUSSION"
+      }
+    }
+  ],
+  "summary": {
+    "chunk_count": 19,
+    "by_source_type": {
+      "section": 8,
+      "table": 6,
+      "figure": 5
+    },
+    "priority_section_chunk_count": 8
+  }
+}

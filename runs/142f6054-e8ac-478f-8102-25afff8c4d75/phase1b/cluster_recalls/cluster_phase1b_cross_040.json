@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.631,
+      "content": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patien",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.629,
+      "content": "A pooled proportion was performed to assess those who did not achieve weight reduction in patients with obesity and patients with T2DM. The dose of semaglutide standardized for this analysis was 2.4 ~ m g in patients without T2DM and 1 mg in patients with T2DM.11-19 Among the patients without T2DM, 14.1% 95% confidence interval [CI]: 12.2-16.2; I 2:44.7% ) and 30.1% 95% CI: 25.6-35.0; I 2:81.6% ) did not achieve 25% or 210% weight reduction. Lastly, among the patients with T2DM, 46.1% 95% CI: 42.9-49.3; I 2:76.4% ) did not achieve 25% weight reduction (Table 1). Subsequently, the proportion of patients who did not achieve 15% and 20% weight reduction was evaluated, with results ranging between 50% - 70% in patients without T2DM and 90% - 95% in patients with T2DM (Table S4). Only one study had assessed patients with obesity and T2DM (STEP 2) treated with 2.4 m g of semaglutide and report",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0004",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:012"
+    },
+    {
+      "type": "chunk",
+      "score": 0.615,
+      "content": "This meta-analysis provides a different perspective for evaluating the magnitude of suboptimal responses to semaglutide in patients with obesity and with and without type 2 diabetes. While it builds upon previously published RCTs, its key distinction lies in the analytical focus, specifically the systematic evaluation of the limitations in achieving core therapeutic endpoints directly associated with the metabolic actions of semaglutide. Importantly, this study does not seek to detract from the substantial body of evidence supporting semaglutide’s clinical utility, which remains one of the major revolutions in metabolic care of the 21 ^ s t century, but rather to draw attention to the unmet need that still exists, while also alerting clinicians to an important subgroup of patients who may have a suboptimal response and thus require additional care without stigmatizing these patients. Eme",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0009",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.612,
+      "content": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a subst",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008"
+    },
+    {
+      "type": "table",
+      "score": 0.603,
+      "content": "Table 1. Pooled prevalence of suboptimal therapeutic response in weight reduction Columns: , Sample size, n, Studies, n, ≥5% Weight reduction (%) (95% CI), I² (%), Subgroup difference, Sample size, n, Studies, n, ≥10% Weight reduction (%) (95% CI), I² (%), Subgroup difference Non-DM Overall; Sample size, n=3,179; Studies, n=9; ≥5% Weight reduction (%) (95% CI)=14.06 (12.19-16.17); I² (%)=44.7; Subgroup difference=-; Sample size, n=3,179; Studies, n=9; ≥10% Weight reduction (%) (95% CI)=30.09 (25.57-35.03); I² (%)=81.6; Subgroup difference=- Duration of the study",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0016",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.574,
+      "content": "Outcomes data for type 2 diabetes were considered for the group of obesity medications in aggregate. The panel acknowledges that drugs in the GLP-1 ( + ) category demonstrate superiority for glycemic control (hemoglobin A1c), MACE, and mortality. In adults with overweight or obesity and type 2 diabetes: • Mean weight change (kg): Obesity medications may result in a trivial reduction in body weight (mean difference 0.21 ~ k g lower; 95% CI 0.27 to 0.14 lower; low certainty; 10 studies, n = 4024. ). • Body weight percentage change: Obesity medications may result in a small reduction in body weight percentage (mean difference 2.67% points lower; 95% CI 3.00 to 2.58 lower; low certainty; 13 studies, n = 5322 ). • Weight loss 5% : Obesity medications probably result in a large increase in the proportion achieving 5% weight loss (about 329 more per 1000;95% CI 237 to 439 more; moderate certain",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0024",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:031"
+    },
+    {
+      "type": "figure",
+      "score": 0.564,
+      "content": "Pooled prevalence of patients failing to achieve weight loss and glycemic targets following semaglutide therapy. (A) Overall pooled prevalence. (B) Studies with duration 52 weeks. Figure type: other",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0023",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.559,
+      "content": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studi",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "table",
+      "score": 0.555,
+      "content": "Figure 5. The proportion of patients who lost weight while taking tirzepatide or other drugs. CI = confidence interval. Columns: Study or Subgroup, Experimental, Control, Weight, Odds Ratio M-H, Random, 95% CI, Odds Ratio M-H, Random, 95% CI Study or Subgroup=Events; Experimental=Total; Control=Events; Weight=Total Study or Subgroup=Inagaki et al. 2022; Experimental=97; Control=159; Weight=17; Odds Ratio M-H, Random, 95% CI=159; Odds Ratio M-H, Random, 95% CI=49.2%; 13.07 [7.20,23.70] Study or Subgroup=Lingway et al. 2023; Experimental=286; Control=461; Weight=235; Odds Ratio M-H, Random, 95% CI=461; Odds Ratio M-H, Random, 95% CI=50.8%; 1.57 [1.21,2.04]",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0013",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "chunk",
+      "score": 0.552,
+      "content": "An analysis to determine the efficacy of semaglutide in patients with T2DM was performed. Studies included for this analysis were mostly from the SUSTAIN trials.20-39 The dose of semaglutide standardized for this analysis was 1 mg weekly, and it was compared to the standard level of care with oral antidiabetic medications or basal insulin. Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , respectively (Table 2) (Figure 2).",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0005",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013"
+    }
+  ],
+  "claim_ids": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:006"
+  ],
+  "cluster_id": "phase1b:cross:040",
+  "source_papers": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+  ]
+}

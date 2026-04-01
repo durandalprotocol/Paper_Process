@@ -1,0 +1,249 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+  "items": [
+    {
+      "html": "<table><tr><td colspan=\"3\">SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.</td></tr><tr><td>Renal Lifecycle Trial</td><td>Echocardiography sub-study</td><td>Cardiac MRI sub-study</td></tr><tr><td>N ~ 1750\n• Advanced CKD (eGFR ≤ 25)\n• Hemodialysis or peritoneal dialysis\n• Kidney transplant recipients (eGFR ≤ 45)</td><td>N = 100\nPeritoneal dialysis</td><td>N = 250\nAdvanced CKD, HD/PD, kidney transplant</td></tr><tr><td>Dapagliflozin 10 mg daily\n1:1\nPlacebo</td><td>Echocardiography\nBaseline and 6 months\n(and 12 months if still on PD)</td><td>Cardiac MRI\nBaseline and 12 months</td></tr><tr><td>Composite outcome\n• All-cause mortality\n• Hospitalization for heart failure\n• Kidney failure</td><td>Primary outcome\nCardiac function at 6 months\n(left ventricular global longitudinal strain)</td><td>Primary outcome\nCardiac structure at 12 months\n(indexed left ventricular mass)</td></tr></table>",
+      "rows": [
+        [
+          "Renal Lifecycle Trial",
+          "Echocardiography sub-study",
+          "Cardiac MRI sub-study"
+        ],
+        [
+          "N ~ 1750 • Advanced CKD (eGFR ≤ 25) • Hemodialysis or peritoneal dialysis • Kidney transplant recipients (eGFR ≤ 45)",
+          "N = 100 Peritoneal dialysis",
+          "N = 250 Advanced CKD, HD/PD, kidney transplant"
+        ],
+        [
+          "Dapagliflozin 10 mg daily 1:1 Placebo",
+          "Echocardiography Baseline and 6 months (and 12 months if still on PD)",
+          "Cardiac MRI Baseline and 12 months"
+        ],
+        [
+          "Composite outcome • All-cause mortality • Hospitalization for heart failure • Kidney failure",
+          "Primary outcome Cardiac function at 6 months (left ventricular global longitudinal strain)",
+          "Primary outcome Cardiac structure at 12 months (indexed left ventricular mass)"
+        ]
+      ],
+      "caption": "GRAPHICAL ABSTRACT",
+      "headers": [
+        "SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD."
+      ],
+      "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:001",
+      "row_count": 4,
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004",
+      "column_count": 3,
+      "section_type": "ABSTRACT",
+      "source_lines": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "text_summary": "GRAPHICAL ABSTRACT Columns: SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD. SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=Renal Lifecycle Trial; Echocardiography sub-study; Cardiac MRI sub-study SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=N ~ 1750 • Advanced CKD (eGFR ≤ 25) • Hemodialysis or peritoneal dialysis • Kidney transplant recipients (eGFR ≤ 45); N = 100 Peritoneal dialysis; N = 250 Advanced CKD, HD/PD, kidney transplant SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=Dapagliflozin 10 mg daily 1:1 Placebo; Echocardiography Baseline and 6 months (and 12 months if still on PD); Cardiac MRI Baseline and 12 months"
+    },
+    {
+      "html": "<table><tr><td>Inclusion criteria\nTo be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata:\n· Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening.\n· HD and PD patients (at least 3 months after start of dialysis).\n· Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation).</td></tr><tr><td>In addition, all participants must meet all criteria listed below:\n· Age ≥18 years.\n· Willing to sign informed consent.</td></tr><tr><td>Exclusion criteria\n· Mentally incapacitated subjects who are not able to sign informed consent.\n· Diagnosis of type 1 diabetes mellitus.\n· Concurrent use of a SGLT2-inhibitor.\n· History ≥2 urinary tract or genital infections within the past 6 months.\n· Life expectancy &lt;6 months, as judged by the treating physician.\n· Planned initiation of dialysis &lt;3 months or scheduled kidney transplantation &lt;6 months.\n· Initiation or intensification of systemic immunosuppressive treatment for renal disease within 6 months.\n· Active malignancy, except for treated basal or squamous cell skin carcinoma.\n· History of severe hypersensitivity or hepatic impairment (Child-Pugh class C).\n· History of severe non-adherence to medical treatments or unwillingness to comply to study procedures.\n· Pregnancy or breastfeeding.\n· Presence of any non-renal organ transplant.\n· Severe lactose intolerance.</td></tr><tr><td>Additional exclusion criteria for the cardiac MRI sub-study:\n· Severe claustrophobia.\n· Absolute contra-indication for cardiac MRI.</td></tr></table>",
+      "rows": [
+        [
+          "In addition, all participants must meet all criteria listed below: · Age ≥18 years. · Willing to sign informed consent."
+        ],
+        [
+          "Exclusion criteria · Mentally incapacitated subjects who are not able to sign informed consent. · Diagnosis of type 1 diabetes mellitus. · Concurrent use of a SGLT2-inhibitor. · History ≥2 urinary tract or genital infections within the past 6 months. · Life expectancy <6 months, as judged by the treating physician. · Planned initiation of dialysis <3 months or scheduled kidney transplantation <6 months. · Initiation or intensification of systemic immunosuppressive treatment for renal disease within 6 months. · Active malignancy, except for treated basal or squamous cell skin carcinoma. · History of severe hypersensitivity or hepatic impairment (Child-Pugh class C). · History of severe non-adherence to medical treatments or unwillingness to comply to study procedures. · Pregnancy or breastfeeding. · Presence of any non-renal organ transplant. · Severe lactose intolerance."
+        ],
+        [
+          "Additional exclusion criteria for the cardiac MRI sub-study: · Severe claustrophobia. · Absolute contra-indication for cardiac MRI."
+        ]
+      ],
+      "caption": "Table 1: Inclusion and exclusion criteria Renal Lifecycle Trial and Cardiac Imaging Sub-studiesa.",
+      "headers": [
+        "Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation)."
+      ],
+      "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:002",
+      "row_count": 3,
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019",
+      "column_count": 1,
+      "section_type": "OTHER",
+      "source_lines": [
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "text_summary": "Table 1: Inclusion and exclusion criteria Renal Lifecycle Trial and Cardiac Imaging Sub-studiesa. Columns: Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation). Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation).=In addition, all participants must meet all criteria listed below: · Age ≥18 years. · Willing to sign informed consent. Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation).=Exclusion criteria · Mentally incapacitated subjects who are not able to sign informed consent. · Diagnosis of type 1 diabetes mellitus. · Concurrent use of a SGLT2-inhibitor. · History ≥2 urinary tract or genital infections within the past 6 months. · Life expectancy <6 months, as judged by the treating physician. · Planned initiation of dialysis <3 months or scheduled kidney transplantation <6 months. · Initiation or intensification of systemic immunosuppressive treatment for renal disease within 6 months. · Active malignancy, except for treated basal or squamous cell skin carcinoma. · History of severe hypersensitivity or hepatic impairment (Child-Pugh class C). · History of severe non-adherence to medical treatments or unwillingness to comply to study procedures. · Pregnancy or breastfeeding. · Presence of any non-renal organ transplant. · Severe lactose intolerance. Inclusion criteria To be eligible for the Renal Lifecycle Trial, participants must meet the criteria for one of three of the following strata: · Advanced CKD patients (eGFR ≤25 ml/min/1.73 m²), who have been on a stable dose of a renin-angiotensin-aldosterone system inhibitor ≥4 weeks before screening. · HD and PD patients (at least 3 months after start of dialysis). · Kidney transplant recipients with an eGFR ≤45 ml/min/1.73 m² (at least 6 months after transplantation).=Additional exclusion criteria for the cardiac MRI sub-study: · Severe claustrophobia. · Absolute contra-indication for cardiac MRI."
+    },
+    {
+      "html": "<table><tr><td>Study</td><td>Country</td><td>Design</td><td>N</td><td>Study population</td><td>Intervention</td><td>Primary outcome</td><td>Secondary \\( outcomes^a \\)</td></tr><tr><td>NCT05179668 (DAPA-HD)</td><td>Austria</td><td>Double-blind single-center RCT</td><td>108</td><td>Maintenance HD AND BMI &lt;45 kg/m2</td><td>Dapagliflozin 10 mg/day OR placebo for 6 months</td><td>LVMi (cardiac MRI) at 6 months</td><td>At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis</td></tr><tr><td>NCT06182839 (CARe-MRI)</td><td>Canada</td><td>Double-blind single-center RCT</td><td>92</td><td>eGFR &lt;20 ml/min/1.73 m2OR HD/PD &lt;6 months AND 1. LVM &gt;130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR &gt;200 mg/gc</td><td>Canagliflozin 300 mg/day OR placebo for 12 months</td><td>LVM to volume ratio (cardiac MRI) at 12 months</td><td>At 12 months: cardiac MRI: LV and atrial volumes, LV-strain, myocardial edema, fibrosis and oxygenation reserve, Other: MACE, all-cause mortality, progression to kidney failure; 6MWT, KCCQ, dyspnea score and NT-proBNP</td></tr><tr><td>NCT06249932 (EMPA-RRED)</td><td>Taiwan</td><td>Single-blind two-center RCT</td><td>95</td><td>Maintenance HD AND LV-EF &lt;50%</td><td>Empagliflozin 25 mg/day OR placebo for 24 weeks</td><td>LV mass (cardiac MRIb) at 24 weeks</td><td>At 24 weeks: cardiac MRIb: LVMi, LVESVi, LVEDVi, LAVi, LVEF, GLS TTEb: LVESVi, LVEDVi, LAVi, LVEF, LVMi, GLS, LV RWT, E/A ratio, DT, TRPG Other: NT-proBNP, KCCQ, MACE, all-cause mortality, hospitalization for heart failure</td></tr><tr><td>NCT06249945 (EMPA-PRED)</td><td>Taiwan</td><td>Single-blind two-center RCT</td><td>150</td><td>Maintenance HD AND HFrEF (≥5 on HFA-PEFF diagnostic algorithm)</td><td>Empagliflozin 25 mg/d OR placebo for 24 weeks</td><td>E/A ratio (TTEb) at 24 weeks</td><td>At 24 weeks: TTEb: LVESVi, LVEDVi, LAVi, LVEF, LVMi, GLS, LA-strain, DT, DT LV RWT, TRPG Other: NT-proBNP, KCCQ, 6MWT, all-cause mortality, hospitalization for heart failure</td></tr><tr><td>DARE-ESKD-2 [38]</td><td>Brazil</td><td>Open-label single-center RCT</td><td>80</td><td>Maintenance HD/PD</td><td>Dapagliflozin 10 mg/d OR standard treatment for 24 weeks</td><td>NT-proBNP at 24 weeks</td><td>At 24 weeks: TTE: LVMi, LVEF, LV diameters, E/e&#x27;-ratio, GLS Other: CV-death, hospitalization for heart failure</td></tr><tr><td>NCT06365541</td><td>China</td><td>Open-label single-center Prospective</td><td>40</td><td>Maintenance HD AND a diagnosis of HF (LVEF ≤40%) OR NT-proBNP &gt;12.000 pg/ml</td><td>Dapagliflozin 10 mg/d OR standard treatment for 6 months</td><td>NT-proBNP at 3 and 6 months AND LVEFd at 3 and 6 months</td><td>None described</td></tr><tr><td>NCT06140537</td><td>United States</td><td>Double-blind single-center RCT</td><td>80</td><td>Kidney transplant recipients with eGFR 30-90 ml/min/1.73 m2 AND T2DM OR NODAT</td><td>Dapagliflozin 10 mg/d OR placebo for 12 months</td><td>Albuminuria at 12 months</td><td>At 12 months: cardiac MRI: LVM</td></tr></table>",
+      "rows": [
+        [
+          "NCT05179668 (DAPA-HD)",
+          "Austria",
+          "Double-blind single-center RCT",
+          "108",
+          "Maintenance HD AND BMI <45 kg/m2",
+          "Dapagliflozin 10 mg/day OR placebo for 6 months",
+          "LVMi (cardiac MRI) at 6 months",
+          "At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis"
+        ],
+        [
+          "NCT06182839 (CARe-MRI)",
+          "Canada",
+          "Double-blind single-center RCT",
+          "92",
+          "eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc",
+          "Canagliflozin 300 mg/day OR placebo for 12 months",
+          "LVM to volume ratio (cardiac MRI) at 12 months",
+          "At 12 months: cardiac MRI: LV and atrial volumes, LV-strain, myocardial edema, fibrosis and oxygenation reserve, Other: MACE, all-cause mortality, progression to kidney failure; 6MWT, KCCQ, dyspnea score and NT-proBNP"
+        ],
+        [
+          "NCT06249932 (EMPA-RRED)",
+          "Taiwan",
+          "Single-blind two-center RCT",
+          "95",
+          "Maintenance HD AND LV-EF <50%",
+          "Empagliflozin 25 mg/day OR placebo for 24 weeks",
+          "LV mass (cardiac MRIb) at 24 weeks",
+          "At 24 weeks: cardiac MRIb: LVMi, LVESVi, LVEDVi, LAVi, LVEF, GLS TTEb: LVESVi, LVEDVi, LAVi, LVEF, LVMi, GLS, LV RWT, E/A ratio, DT, TRPG Other: NT-proBNP, KCCQ, MACE, all-cause mortality, hospitalization for heart failure"
+        ],
+        [
+          "NCT06249945 (EMPA-PRED)",
+          "Taiwan",
+          "Single-blind two-center RCT",
+          "150",
+          "Maintenance HD AND HFrEF (≥5 on HFA-PEFF diagnostic algorithm)",
+          "Empagliflozin 25 mg/d OR placebo for 24 weeks",
+          "E/A ratio (TTEb) at 24 weeks",
+          "At 24 weeks: TTEb: LVESVi, LVEDVi, LAVi, LVEF, LVMi, GLS, LA-strain, DT, DT LV RWT, TRPG Other: NT-proBNP, KCCQ, 6MWT, all-cause mortality, hospitalization for heart failure"
+        ],
+        [
+          "DARE-ESKD-2 [38]",
+          "Brazil",
+          "Open-label single-center RCT",
+          "80",
+          "Maintenance HD/PD",
+          "Dapagliflozin 10 mg/d OR standard treatment for 24 weeks",
+          "NT-proBNP at 24 weeks",
+          "At 24 weeks: TTE: LVMi, LVEF, LV diameters, E/e'-ratio, GLS Other: CV-death, hospitalization for heart failure"
+        ],
+        [
+          "NCT06365541",
+          "China",
+          "Open-label single-center Prospective",
+          "40",
+          "Maintenance HD AND a diagnosis of HF (LVEF ≤40%) OR NT-proBNP >12.000 pg/ml",
+          "Dapagliflozin 10 mg/d OR standard treatment for 6 months",
+          "NT-proBNP at 3 and 6 months AND LVEFd at 3 and 6 months",
+          "None described"
+        ],
+        [
+          "NCT06140537",
+          "United States",
+          "Double-blind single-center RCT",
+          "80",
+          "Kidney transplant recipients with eGFR 30-90 ml/min/1.73 m2 AND T2DM OR NODAT",
+          "Dapagliflozin 10 mg/d OR placebo for 12 months",
+          "Albuminuria at 12 months",
+          "At 12 months: cardiac MRI: LVM"
+        ]
+      ],
+      "caption": "cipients.",
+      "headers": [
+        "Study",
+        "Country",
+        "Design",
+        "N",
+        "Study population",
+        "Intervention",
+        "Primary outcome",
+        "Secondary \\( outcomes^a \\)"
+      ],
+      "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:003",
+      "row_count": 7,
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "column_count": 8,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        257
+      ],
+      "text_summary": "cipients. Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT05179668 (DAPA-HD); Country=Austria; Design=Double-blind single-center RCT; N=108; Study population=Maintenance HD AND BMI <45 kg/m2; Intervention=Dapagliflozin 10 mg/day OR placebo for 6 months; Primary outcome=LVMi (cardiac MRI) at 6 months; Secondary \\( outcomes^a \\)=At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis Study=NCT06182839 (CARe-MRI); Country=Canada; Design=Double-blind single-center RCT; N=92; Study population=eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc; Intervention=Canagliflozin 300 mg/day OR placebo for 12 months; Primary outcome=LVM to volume ratio (cardiac MRI) at 12 months; Secondary \\( outcomes^a \\)=At 12 months: cardiac MRI: LV and atrial volumes, LV-strain, myocardial edema, fibrosis and oxygenation reserve, Other: MACE, all-cause mortality, progression to kidney failure; 6MWT, KCCQ, dyspnea score and NT-proBNP Study=NCT06249932 (EMPA-RRED); Country=Taiwan; Design=Single-blind two-center RCT; N=95; Study population=Maintenance HD AND LV-EF <50%; Intervention=Empagliflozin 25 mg/day OR placebo for 24 weeks; Primary outcome=LV mass (cardiac MRIb) at 24 weeks; Secondary \\( outcomes^a \\)=At 24 weeks: cardiac MRIb: LVMi, LVESVi, LVEDVi, LAVi, LVEF, GLS TTEb: LVESVi, LVEDVi, LAVi, LVEF, LVMi, GLS, LV RWT, E/A ratio, DT, TRPG Other: NT-proBNP, KCCQ, MACE, all-cause mortality, hospitalization for heart failure"
+    },
+    {
+      "html": "<table><tr><td>Study</td><td>Country</td><td>Design</td><td>N</td><td>Study population</td><td>Intervention</td><td>Primary outcome</td><td>Secondary \\( outcomes^a \\)</td></tr><tr><td>NCT04906213 (CREST-KT)</td><td>United States</td><td>Double-blind single-center RCT</td><td>72</td><td>Kidney transplant recipients with eGFR ≥30 ml/min/1.73 m²</td><td>Empagliflozin 10 mg/day OR placebo</td><td>eGFR after 18 months AND cardiac structure (3D-TTE)</td><td>None described</td></tr><tr><td>NCT05938712 (HALLMARK)</td><td>Canada</td><td>Open-label single-center RCT</td><td>20</td><td>kidney transplant recipients with eGFR ≥20 ml/min/1.73 m²</td><td>Dapagliflozin 10 mg/day OR semaglutide up-titrated as tolerated from 0.25 mg to 1 mg once weekly</td><td>Proximal tubular natriuresis at 12 weeks</td><td>At 12 weeks: TTE: diastolic function</td></tr></table>",
+      "rows": [
+        [
+          "NCT04906213 (CREST-KT)",
+          "United States",
+          "Double-blind single-center RCT",
+          "72",
+          "Kidney transplant recipients with eGFR ≥30 ml/min/1.73 m²",
+          "Empagliflozin 10 mg/day OR placebo",
+          "eGFR after 18 months AND cardiac structure (3D-TTE)",
+          "None described"
+        ],
+        [
+          "NCT05938712 (HALLMARK)",
+          "Canada",
+          "Open-label single-center RCT",
+          "20",
+          "kidney transplant recipients with eGFR ≥20 ml/min/1.73 m²",
+          "Dapagliflozin 10 mg/day OR semaglutide up-titrated as tolerated from 0.25 mg to 1 mg once weekly",
+          "Proximal tubular natriuresis at 12 weeks",
+          "At 12 weeks: TTE: diastolic function"
+        ]
+      ],
+      "caption": "Table 2: Continued",
+      "headers": [
+        "Study",
+        "Country",
+        "Design",
+        "N",
+        "Study population",
+        "Intervention",
+        "Primary outcome",
+        "Secondary \\( outcomes^a \\)"
+      ],
+      "table_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:table:004",
+      "row_count": 2,
+      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "column_count": 8,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        261
+      ],
+      "text_summary": "Table 2: Continued Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT04906213 (CREST-KT); Country=United States; Design=Double-blind single-center RCT; N=72; Study population=Kidney transplant recipients with eGFR ≥30 ml/min/1.73 m²; Intervention=Empagliflozin 10 mg/day OR placebo; Primary outcome=eGFR after 18 months AND cardiac structure (3D-TTE); Secondary \\( outcomes^a \\)=None described Study=NCT05938712 (HALLMARK); Country=Canada; Design=Open-label single-center RCT; N=20; Study population=kidney transplant recipients with eGFR ≥20 ml/min/1.73 m²; Intervention=Dapagliflozin 10 mg/day OR semaglutide up-titrated as tolerated from 0.25 mg to 1 mg once weekly; Primary outcome=Proximal tubular natriuresis at 12 weeks; Secondary \\( outcomes^a \\)=At 12 weeks: TTE: diastolic function"
+    }
+  ]
+}

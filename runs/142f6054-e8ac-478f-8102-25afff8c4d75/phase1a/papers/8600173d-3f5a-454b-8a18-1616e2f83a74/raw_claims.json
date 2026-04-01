@@ -1,0 +1,297 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+  "phase": "phase1a",
+  "generated_at": "2026-04-01T02:10:16Z",
+  "items": [
+    {
+      "drugs": [
+        "dapagliflozin"
+      ],
+      "score": 0.97,
+      "stats": [
+        "0.75% vs 3.14%",
+        "P=0.002"
+      ],
+      "char_end": 1009,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:001",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 870,
+      "claim_text": "The test group demonstrated significantly lower rates of genital fungal infections compared to controls.",
+      "claim_type": "safety",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+      "exact_quote": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "dapagliflozin"
+      ],
+      "score": 0.95,
+      "stats": [
+        "72.75% vs 63.23%",
+        "P<0.001"
+      ],
+      "char_end": 1114,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:002",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 1010,
+      "claim_text": "The test group showed higher dapagliflozin adherence rates compared with controls.",
+      "claim_type": "comparison",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+      "exact_quote": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [],
+      "score": 0.86,
+      "stats": [],
+      "char_end": 1569,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0014",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:003",
+      "degraded": false,
+      "sig_flag": "not_applicable",
+      "strength": "weak",
+      "direction": "neutral",
+      "char_start": 1426,
+      "claim_text": "The 1-year follow-up period may be insufficient to capture long-term intervention effects on medication adherence and clinical outcomes.",
+      "claim_type": "limitation",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "exact_quote": "Moreover, the 1-year follow-up period may be insufcient to capture long-term intervention efects on medication adherence and clinical outcomes.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "dapaglifozin"
+      ],
+      "score": 0.96,
+      "stats": [],
+      "char_end": 720,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:004",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 507,
+      "claim_text": "In the cohort, the test group had significantly reduced medication concerns and stronger necessity beliefs about dapaglifozin, resulting in superior medication adherence compared with controls.",
+      "claim_type": "comparison",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "exact_quote": "In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "dapaglifozin"
+      ],
+      "score": 0.84,
+      "stats": [
+        "{'stat': 'chi-square', 'value': '13.94'}",
+        "{'stat': 'P', 'value': '<0.001'}"
+      ],
+      "char_end": 319,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:005",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "At 1 year, the test group had a higher proportion of patients with good medication adherence than the control group, and the difference was statistically significant.",
+      "claim_type": "comparison",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022",
+      "exact_quote": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "dapaglifozin"
+      ],
+      "score": 0.96,
+      "stats": [],
+      "char_end": 156,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:006",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "Active self-initiated external genital cleaning post-urination improves medication adherence to dapaglifozin among male heart failure patients.",
+      "claim_type": "efficacy",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025",
+      "exact_quote": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients.",
+      "section_type": "CONCLUSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "dapaglifozin"
+      ],
+      "score": 0.82,
+      "stats": [],
+      "char_end": 316,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:007",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 157,
+      "claim_text": "The intervention is effective in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs.",
+      "claim_type": "efficacy",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025",
+      "exact_quote": "Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs.",
+      "section_type": "CONCLUSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [
+        "dapaglifozin"
+      ],
+      "score": 0.87,
+      "stats": [
+        "t=14.65",
+        "P<0.001",
+        "t=-6.69",
+        "P<0.001",
+        "t=11.38",
+        "P<0.001"
+      ],
+      "char_end": 1506,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:008",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "mixed",
+      "char_start": 876,
+      "claim_text": "Medication beliefs apprehension scores differed significantly after 1 year of treatment, with the control group scoring higher than the test group; the control group’s apprehension increased while the test group’s apprehension decreased.",
+      "claim_type": "comparison",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+      "exact_quote": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "5 (0.75%) vs 21 (3.14%)",
+        "χ² = 10.07",
+        "P = 0.002"
+      ],
+      "char_end": 260,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:009",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "The test group had a significantly lower incidence of male genital fungal infections than the control group over 1 year.",
+      "claim_type": "efficacy",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:020",
+      "exact_quote": "During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control group, and the diference was statistically signifcant ( ² = 10.07 , P = 0.002 ) ).",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [],
+      "score": 0.88,
+      "stats": [],
+      "char_end": 490,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0018",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:010",
+      "degraded": false,
+      "sig_flag": "not_applicable",
+      "strength": "moderate",
+      "direction": "neutral",
+      "char_start": 417,
+      "claim_text": "A 1-year follow-up period may be insufficient to capture long-term adherence patterns.",
+      "claim_type": "limitation",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:024",
+      "exact_quote": "the 1-year follow-up period may not capture long-term adherence patterns.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1",
+      "extraction_method": "live-llm"
+    },
+    {
+      "drugs": [],
+      "score": 0.93,
+      "stats": [
+        "RR 0.24, 95% CI 0.08 to 0.67"
+      ],
+      "char_end": 336,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:011",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "strong",
+      "direction": "positive",
+      "char_start": 294,
+      "claim_text": "External genital cleaning reduced genital fungal infection risk during follow-up (RR 0.24, 95% CI 0.08 to 0.67).",
+      "claim_type": "comparison",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:020",
+      "exact_quote": "risk ratio (RR), was 0.2495% CI: 0.08-0.67",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "posthoc-heuristic"
+    },
+    {
+      "drugs": [],
+      "score": 0.92,
+      "stats": [
+        "Cohen's d 0.21, 95% CI 0.12 to 0.30"
+      ],
+      "char_end": 388,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:012",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 351,
+      "claim_text": "External genital cleaning had a small-to-medium positive effect on dapagliflozin adherence (Cohen's d 0.21, 95% CI 0.12 to 0.30).",
+      "claim_type": "comparison",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022",
+      "exact_quote": "Cohen’s d , was 0.2195% CI: 0.12-0.30",
+      "section_type": "OTHER",
+      "provider_tier": "L1",
+      "extraction_method": "posthoc-heuristic"
+    }
+  ],
+  "summary": {
+    "claim_count": 12
+  },
+  "authority": {
+    "mode": "db_projection",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "phase": "phase1",
+    "artifact_name": "paper/8600173d-3f5a-454b-8a18-1616e2f83a74/extraction",
+    "projection_source": "phase1.paper_extractions",
+    "generated_at": "2026-04-01T02:11:49Z"
+  }
+}

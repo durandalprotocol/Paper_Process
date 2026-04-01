@@ -1,0 +1,360 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+  "items": [
+    {
+      "html": "<table><tr><td rowspan=\"2\">Characteristic</td><td colspan=\"2\">High insulin resistance (eGDR &lt; 8 mg/kg/min)</td><td colspan=\"2\">Low insulin resistance (eGDR ≥ 8 mg/kg/min)</td></tr><tr><td>No. (%) of patients on ticagrelor-ASA n = 1568</td><td>No. (%) of patients on clopidogrel-ASA n = 1554</td><td>No. (%) of patients on ticagrelor-ASA n = 925</td><td>No. (%) of patients on clopidogrel-ASA n = 907</td></tr><tr><td>Age, yr, median (IQR)</td><td>65.4 (57.3-71.7)</td><td>65.1 (57.1-71.4)</td><td>64.4 (56.9-72.4)</td><td>64.4 (56.7-71.8)</td></tr><tr><td>Sex, female</td><td>584 (37.2)</td><td>585 (37.6)</td><td>279 (30.2)</td><td>258 (28.4)</td></tr><tr><td>Ethnicity, Han</td><td>1538 (98.1)</td><td>1525 (98.1)</td><td>906 (97.9)</td><td>883 (97.4)</td></tr><tr><td>Blood pressure, mm Hg, median (IQR)</td><td></td><td></td><td></td><td></td></tr><tr><td>Systolic</td><td>150 (140-165)</td><td>150 (138-164)</td><td>141 (130-157)</td><td>143 (130-158)</td></tr><tr><td>Diastolic</td><td>89 (80-96)</td><td>87.5 (80-96)</td><td>83.5 (78-91.5)</td><td>84.5 (78-92.5)</td></tr><tr><td>BMI</td><td>25.1 (23.4-27.2)</td><td>24.8 (23.1-27.2)</td><td>23.5 (21.5-25.5)</td><td>23.7 (21.5-25.4)</td></tr><tr><td>HbA1c, %</td><td>6.1 (5.6-7.7)</td><td>6.1 (5.6-7.5)</td><td>5.7 (5.4-6.3)</td><td>5.7 (5.4-6.3)</td></tr><tr><td>Medical history</td><td></td><td></td><td></td><td></td></tr><tr><td>Hypertension</td><td>1478 (94.3)</td><td>1463 (94.1)</td><td>60 (6.5)</td><td>61 (6.7)</td></tr><tr><td>Diabetes mellitus</td><td>529 (33.7)</td><td>478 (30.8)</td><td>141 (15.2)</td><td>133 (14.7)</td></tr><tr><td>Dyslipidemia</td><td>196 (12.5)</td><td>180 (11.6)</td><td>47 (5.1)</td><td>52 (5.7)</td></tr><tr><td>Previous ischemic stroke</td><td>390 (24.9)</td><td>392 (25.2)</td><td>131 (14.2)</td><td>145 (16.0)</td></tr><tr><td>Previous TIA</td><td>23 (1.5)</td><td>19 (1.2)</td><td>10 (1.1)</td><td>12 (1.3)</td></tr><tr><td>Myocardial infarction</td><td>30 (1.9)</td><td>23 (1.5)</td><td>11 (1.2)</td><td>8 (0.9)</td></tr><tr><td>Current smoker</td><td>416 (26.5)</td><td>437 (28.1)</td><td>354 (38.3)</td><td>326 (35.9)</td></tr><tr><td>CYP2C19 loss-of-function allele carrier type</td><td></td><td></td><td></td><td></td></tr><tr><td>Intermediate metabolizers</td><td>1207 (77.0)</td><td>1204 (77.5)</td><td>716 (77.4)</td><td>713 (78.6)</td></tr><tr><td>Poor metabolizers</td><td>361 (23.0)</td><td>350 (22.5)</td><td>209 (22.6)</td><td>194 (21.4)</td></tr><tr><td>Median time from symptom onset to randomization, h</td><td></td><td></td><td></td><td></td></tr><tr><td>&lt; 12</td><td>635 (40.5)</td><td>642 (41.3)</td><td>385 (41.6)</td><td>358 (39.5)</td></tr><tr><td>≥ 12</td><td>933 (59.5)</td><td>912 (58.7)</td><td>540 (58.4)</td><td>549 (60.5)</td></tr><tr><td>Qualifying event</td><td></td><td></td><td></td><td></td></tr><tr><td>Ischemic stroke</td><td>1241 (79.1)</td><td>1231 (79.2)</td><td>751 (81.2)</td><td>734 (80.9)</td></tr><tr><td>TIA</td><td>327 (20.9)</td><td>323 (20.8)</td><td>174 (18.8)</td><td>173 (19.1)</td></tr><tr><td>NIHSS score in patients with qualifying ischemic stroke, median (IQR)*</td><td>2 (1-3)</td><td>2 (1-3)</td><td>2 (1-3)</td><td>2 (1-3)</td></tr><tr><td>ABCD2score in patients with qualifying TIA, median (IQR)†</td><td>5 (4-5)</td><td>4 (4-5)</td><td>4 (4-5)</td><td>4 (4-5)</td></tr><tr><td>Previous antiplatelet therapy‡</td><td>230 (14.7)</td><td>222 (14.3)</td><td>67 (7.2)</td><td>65 (7.2)</td></tr><tr><td>Previous lipid-lowering therapy‡</td><td>161 (10.3)</td><td>151 (9.7)</td><td>33 (3.6)</td><td>44 (4.9)</td></tr><tr><td>Symptomatic ICAS</td><td>674 (46.0)</td><td>647 (44.9)</td><td>293 (33.8)</td><td>282 (33.2)</td></tr><tr><td>Symptomatic ECAS</td><td>134 (9.1)</td><td>129 (9.0)</td><td>85 (9.8)</td><td>67 (7.9)</td></tr></table>",
+      "rows": [
+        [
+          "No. (%) of patients on ticagrelor-ASA n = 1568",
+          "No. (%) of patients on clopidogrel-ASA n = 1554",
+          "No. (%) of patients on ticagrelor-ASA n = 925",
+          "No. (%) of patients on clopidogrel-ASA n = 907"
+        ],
+        [
+          "Age, yr, median (IQR)",
+          "65.4 (57.3-71.7)",
+          "65.1 (57.1-71.4)",
+          "64.4 (56.9-72.4)",
+          "64.4 (56.7-71.8)"
+        ],
+        [
+          "Sex, female",
+          "584 (37.2)",
+          "585 (37.6)",
+          "279 (30.2)",
+          "258 (28.4)"
+        ],
+        [
+          "Ethnicity, Han",
+          "1538 (98.1)",
+          "1525 (98.1)",
+          "906 (97.9)",
+          "883 (97.4)"
+        ],
+        [
+          "Blood pressure, mm Hg, median (IQR)",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Systolic",
+          "150 (140-165)",
+          "150 (138-164)",
+          "141 (130-157)",
+          "143 (130-158)"
+        ],
+        [
+          "Diastolic",
+          "89 (80-96)",
+          "87.5 (80-96)",
+          "83.5 (78-91.5)",
+          "84.5 (78-92.5)"
+        ],
+        [
+          "BMI",
+          "25.1 (23.4-27.2)",
+          "24.8 (23.1-27.2)",
+          "23.5 (21.5-25.5)",
+          "23.7 (21.5-25.4)"
+        ],
+        [
+          "HbA1c, %",
+          "6.1 (5.6-7.7)",
+          "6.1 (5.6-7.5)",
+          "5.7 (5.4-6.3)",
+          "5.7 (5.4-6.3)"
+        ],
+        [
+          "Medical history",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Hypertension",
+          "1478 (94.3)",
+          "1463 (94.1)",
+          "60 (6.5)",
+          "61 (6.7)"
+        ],
+        [
+          "Diabetes mellitus",
+          "529 (33.7)",
+          "478 (30.8)",
+          "141 (15.2)",
+          "133 (14.7)"
+        ],
+        [
+          "Dyslipidemia",
+          "196 (12.5)",
+          "180 (11.6)",
+          "47 (5.1)",
+          "52 (5.7)"
+        ],
+        [
+          "Previous ischemic stroke",
+          "390 (24.9)",
+          "392 (25.2)",
+          "131 (14.2)",
+          "145 (16.0)"
+        ],
+        [
+          "Previous TIA",
+          "23 (1.5)",
+          "19 (1.2)",
+          "10 (1.1)",
+          "12 (1.3)"
+        ],
+        [
+          "Myocardial infarction",
+          "30 (1.9)",
+          "23 (1.5)",
+          "11 (1.2)",
+          "8 (0.9)"
+        ],
+        [
+          "Current smoker",
+          "416 (26.5)",
+          "437 (28.1)",
+          "354 (38.3)",
+          "326 (35.9)"
+        ],
+        [
+          "CYP2C19 loss-of-function allele carrier type",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Intermediate metabolizers",
+          "1207 (77.0)",
+          "1204 (77.5)",
+          "716 (77.4)",
+          "713 (78.6)"
+        ],
+        [
+          "Poor metabolizers",
+          "361 (23.0)",
+          "350 (22.5)",
+          "209 (22.6)",
+          "194 (21.4)"
+        ],
+        [
+          "Median time from symptom onset to randomization, h",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "< 12",
+          "635 (40.5)",
+          "642 (41.3)",
+          "385 (41.6)",
+          "358 (39.5)"
+        ],
+        [
+          "≥ 12",
+          "933 (59.5)",
+          "912 (58.7)",
+          "540 (58.4)",
+          "549 (60.5)"
+        ],
+        [
+          "Qualifying event",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Ischemic stroke",
+          "1241 (79.1)",
+          "1231 (79.2)",
+          "751 (81.2)",
+          "734 (80.9)"
+        ],
+        [
+          "TIA",
+          "327 (20.9)",
+          "323 (20.8)",
+          "174 (18.8)",
+          "173 (19.1)"
+        ],
+        [
+          "NIHSS score in patients with qualifying ischemic stroke, median (IQR)*",
+          "2 (1-3)",
+          "2 (1-3)",
+          "2 (1-3)",
+          "2 (1-3)"
+        ],
+        [
+          "ABCD2score in patients with qualifying TIA, median (IQR)†",
+          "5 (4-5)",
+          "4 (4-5)",
+          "4 (4-5)",
+          "4 (4-5)"
+        ],
+        [
+          "Previous antiplatelet therapy‡",
+          "230 (14.7)",
+          "222 (14.3)",
+          "67 (7.2)",
+          "65 (7.2)"
+        ],
+        [
+          "Previous lipid-lowering therapy‡",
+          "161 (10.3)",
+          "151 (9.7)",
+          "33 (3.6)",
+          "44 (4.9)"
+        ],
+        [
+          "Symptomatic ICAS",
+          "674 (46.0)",
+          "647 (44.9)",
+          "293 (33.8)",
+          "282 (33.2)"
+        ],
+        [
+          "Symptomatic ECAS",
+          "134 (9.1)",
+          "129 (9.0)",
+          "85 (9.8)",
+          "67 (7.9)"
+        ]
+      ],
+      "caption": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W",
+      "headers": [
+        "Characteristic",
+        "High insulin resistance (eGDR < 8 mg/kg/min)",
+        "Low insulin resistance (eGDR ≥ 8 mg/kg/min)"
+      ],
+      "table_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:table:001",
+      "row_count": 32,
+      "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+      "column_count": 5,
+      "section_type": "OTHER",
+      "source_lines": [
+        51
+      ],
+      "text_summary": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W Columns: Characteristic, High insulin resistance (eGDR < 8 mg/kg/min), Low insulin resistance (eGDR ≥ 8 mg/kg/min) Characteristic=No. (%) of patients on ticagrelor-ASA n = 1568; High insulin resistance (eGDR < 8 mg/kg/min)=No. (%) of patients on clopidogrel-ASA n = 1554; Low insulin resistance (eGDR ≥ 8 mg/kg/min)=No. (%) of patients on ticagrelor-ASA n = 925; No. (%) of patients on clopidogrel-ASA n = 907 Characteristic=Age, yr, median (IQR); High insulin resistance (eGDR < 8 mg/kg/min)=65.4 (57.3-71.7); Low insulin resistance (eGDR ≥ 8 mg/kg/min)=65.1 (57.1-71.4); 64.4 (56.9-72.4); 64.4 (56.7-71.8) Characteristic=Sex, female; High insulin resistance (eGDR < 8 mg/kg/min)=584 (37.2); Low insulin resistance (eGDR ≥ 8 mg/kg/min)=585 (37.6); 279 (30.2); 258 (28.4)"
+    },
+    {
+      "html": "<table><tr><td rowspan=\"2\">Outcome</td><td colspan=\"3\">High insulin resistance (eGDR &lt; 8 mg/kg/min) n = 3122</td><td colspan=\"3\">Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832</td><td rowspan=\"2\">pinteration</td></tr><tr><td>No. (%) of patients on ticagrelor-ASA with event* n = 1568</td><td>No. (%) of patients on clopidogrel-ASA with event* n = 1554</td><td>HR (95% CI)</td><td>No. (%) of patients on ticagrelor-ASA with event* n = 925</td><td>No. (%) of patients on clopidogrel-ASA with event* n = 907</td><td>HR (95% CI)</td></tr><tr><td colspan=\"8\">Primary outcome</td></tr><tr><td>Stroke</td><td>120 (7.7)</td><td>120 (7.7)</td><td>0.96 (0.74-1.24)</td><td>36 (3.9)</td><td>71 (7.8)</td><td>0.52 (0.34-0.79)</td><td>0.01</td></tr><tr><td colspan=\"8\">Secondary outcome</td></tr><tr><td>Stroke within 30 d</td><td>94 (6.0)</td><td>94 (6.0)</td><td>0.97 (0.73-1.30)</td><td>31 (3.4)</td><td>65 (7.2)</td><td>0.49 (0.31-0.76)</td><td>0.01</td></tr><tr><td>Composite vascular events†</td><td>138 (8.8)</td><td>149 (9.6)</td><td>0.90 (0.71-1.14)</td><td>51 (5.5)</td><td>83 (9.2)</td><td>0.62 (0.43-0.89)</td><td>0.08</td></tr><tr><td>Ischemic stroke</td><td>119 (7.6)</td><td>117 (7.5)</td><td>0.97 (0.75-1.26)</td><td>35 (3.8)</td><td>69 (7.6)</td><td>0.52 (0.34-0.79)</td><td>0.01</td></tr><tr><td colspan=\"8\">Primary safety outcome</td></tr><tr><td>Severe or moderate bleeding‡</td><td>5 (0.3)</td><td>6 (0.4)</td><td>0.88 (0.27-2.87)</td><td>2 (0.2)</td><td>3 (0.3)</td><td>0.69 (0.11-4.27)</td><td>0.8</td></tr><tr><td colspan=\"8\">Secondary safety outcome</td></tr><tr><td>Any bleeding</td><td>94 (6.0)</td><td>47 (3.0)</td><td>1.98 (1.38-2.85)</td><td>45 (4.9)</td><td>18 (2.0)</td><td>2.61 (1.45-4.68)</td><td>0.5</td></tr><tr><td>Death</td><td>6 (0.4)</td><td>7 (0.5)</td><td>0.90 (0.30-2.69)</td><td>2 (0.2)</td><td>4 (0.4)</td><td>0.57 (0.10-3.30)</td><td>0.6</td></tr></table>",
+      "rows": [
+        [
+          "No. (%) of patients on ticagrelor-ASA with event* n = 1568",
+          "No. (%) of patients on clopidogrel-ASA with event* n = 1554",
+          "HR (95% CI)",
+          "No. (%) of patients on ticagrelor-ASA with event* n = 925",
+          "No. (%) of patients on clopidogrel-ASA with event* n = 907",
+          "HR (95% CI)"
+        ],
+        [
+          "Primary outcome"
+        ],
+        [
+          "Stroke",
+          "120 (7.7)",
+          "120 (7.7)",
+          "0.96 (0.74-1.24)",
+          "36 (3.9)",
+          "71 (7.8)",
+          "0.52 (0.34-0.79)",
+          "0.01"
+        ],
+        [
+          "Secondary outcome"
+        ],
+        [
+          "Stroke within 30 d",
+          "94 (6.0)",
+          "94 (6.0)",
+          "0.97 (0.73-1.30)",
+          "31 (3.4)",
+          "65 (7.2)",
+          "0.49 (0.31-0.76)",
+          "0.01"
+        ],
+        [
+          "Composite vascular events†",
+          "138 (8.8)",
+          "149 (9.6)",
+          "0.90 (0.71-1.14)",
+          "51 (5.5)",
+          "83 (9.2)",
+          "0.62 (0.43-0.89)",
+          "0.08"
+        ],
+        [
+          "Ischemic stroke",
+          "119 (7.6)",
+          "117 (7.5)",
+          "0.97 (0.75-1.26)",
+          "35 (3.8)",
+          "69 (7.6)",
+          "0.52 (0.34-0.79)",
+          "0.01"
+        ],
+        [
+          "Primary safety outcome"
+        ],
+        [
+          "Severe or moderate bleeding‡",
+          "5 (0.3)",
+          "6 (0.4)",
+          "0.88 (0.27-2.87)",
+          "2 (0.2)",
+          "3 (0.3)",
+          "0.69 (0.11-4.27)",
+          "0.8"
+        ],
+        [
+          "Secondary safety outcome"
+        ],
+        [
+          "Any bleeding",
+          "94 (6.0)",
+          "47 (3.0)",
+          "1.98 (1.38-2.85)",
+          "45 (4.9)",
+          "18 (2.0)",
+          "2.61 (1.45-4.68)",
+          "0.5"
+        ],
+        [
+          "Death",
+          "6 (0.4)",
+          "7 (0.5)",
+          "0.90 (0.30-2.69)",
+          "2 (0.2)",
+          "4 (0.4)",
+          "0.57 (0.10-3.30)",
+          "0.6"
+        ]
+      ],
+      "caption": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W",
+      "headers": [
+        "Outcome",
+        "High insulin resistance (eGDR < 8 mg/kg/min) n = 3122",
+        "Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832",
+        "pinteration"
+      ],
+      "table_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:table:002",
+      "row_count": 12,
+      "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+      "column_count": 8,
+      "section_type": "OTHER",
+      "source_lines": [
+        51
+      ],
+      "text_summary": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W Columns: Outcome, High insulin resistance (eGDR < 8 mg/kg/min) n = 3122, Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832, pinteration Outcome=No. (%) of patients on ticagrelor-ASA with event* n = 1568; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=No. (%) of patients on clopidogrel-ASA with event* n = 1554; Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832=HR (95% CI); pinteration=No. (%) of patients on ticagrelor-ASA with event* n = 925; No. (%) of patients on clopidogrel-ASA with event* n = 907; HR (95% CI) Outcome=Primary outcome Outcome=Stroke; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=120 (7.7); Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832=120 (7.7); pinteration=0.96 (0.74-1.24); 36 (3.9); 71 (7.8); 0.52 (0.34-0.79); 0.01"
+    }
+  ]
+}

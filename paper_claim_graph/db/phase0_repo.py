@@ -9,6 +9,14 @@ from paper_claim_graph.db.base import BaseRepository, RepositorySurface, TableBi
 class Phase0Repository(BaseRepository):
     PROJECTION_META_BLOCK_ID = "__phase0_projection__"
 
+    @staticmethod
+    def _decode_jsonb_payload(value: Any) -> Any:
+        if isinstance(value, (dict, list)):
+            return value
+        if value is None:
+            return None
+        return json.loads(str(value))
+
     surface = RepositorySurface(
         repository="Phase0Repository",
         tables=(
@@ -499,7 +507,7 @@ class Phase0Repository(BaseRepository):
             cls._load_rows_sql(table_name, id_column),
             {"run_id": run_id, "paper_id": paper_id},
         )
-        return [json.loads(str(row[2])) for row in cursor.fetchall()]
+        return [cls._decode_jsonb_payload(row[2]) for row in cursor.fetchall()]
 
     @classmethod
     def load_phase0_projection(
@@ -521,7 +529,7 @@ class Phase0Repository(BaseRepository):
             )
             if projection_row is None:
                 return None
-            projection_meta = json.loads(str(projection_row[2]))
+            projection_meta = cls._decode_jsonb_payload(projection_row[2])
             text_rows = cls._load_wrapped_items(
                 cursor,
                 table_name="text_blocks",

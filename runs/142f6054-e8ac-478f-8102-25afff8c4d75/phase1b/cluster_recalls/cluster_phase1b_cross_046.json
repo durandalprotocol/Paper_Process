@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.836,
+      "content": "Two studies have analyzed the efficacy of semaglutide in patients with MASH, fibrosis stage F2-F3. Binary outcomes were unable to be pooled as each study had a different dosing schedule (daily vs. weekly). Among the patients with stage F2 or F3 fibrosis treated with 0.4 mg daily, the proportion of those who did not achieve MASH resolution with no worsening of fibrosis was 41.0% at 72 weeks.40 Among those treated with 2.4 mg weekly, 37.0% of patients with F2 or F3 fibrosis did not achieve MASH resolution with no worsening of fibrosis at 240 weeks.7 One study of semaglutide with 2.4 ~ m g weekly in MASH-related cirrhosis showed no significant difference in the proportion of patients with an improvement in liver fibrosis of one stage or more without worsening of MASH ( 11.0% ) compared to placebo ( 29.0% ) at 48 weeks.41",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0006",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:014"
+    },
+    {
+      "type": "chunk",
+      "score": 0.744,
+      "content": "The authors note that earlier studies commonly used the term nonalcoholic fatty liver disease (NAFLD) and nonalcoholic steatohepatitis (NASH), whereas updated nomenclature has shifted to metabolic dysfunction-associated steatotic liver disease (MASLD) and steatohepatitis (MASH). These conditions can be thought of as a continuum starting with fatty liver (MASLD) and progressing in a subset of individuals to include hepatic tissue inflammation, hepatocellular damage, and fibrosis. In this review, we include studies reporting outcomes for reduction in fatty liver and MASH, retaining the terminology reported in the original studies when describing their findings, while otherwise using the current terminology where appropriate. It should be noted that the GLP-1 receptor agonist semaglutide currently has FDA approval only for the treatment of MASH. In adults with overweight or obesity and MASL",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0020",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:028"
+    },
+    {
+      "type": "chunk",
+      "score": 0.715,
+      "content": "TOS, OMA,and OAC suggest using GLP-1 receptor agonists or GLP-1/GIP receptor dual agonists in adults aged 18 years or older to reduce liver fat and treat metabolic dysfunction-associated steatohepatitis (MASH) (conditional recommendation for the intervention; low certainty of the evidence). Remarks: Semaglutide is not FDA approved for treatment of MASLD without MASH.",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0032",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:037"
+    },
+    {
+      "type": "chunk",
+      "score": 0.681,
+      "content": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patien",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.649,
+      "content": "An initial search from Medline and Embase and an independent search yielded management and its associated metabolic comorbidities in the past decade. Among the many GLP-1 RAs introduced, semaglutide produced by Novo Nordisk was the major game changer to the metabolic disease industry. Initially approved for the management of T2DM, semaglutide was later approved for chronic weight management in patients with obesity and obesity-related complications, with or without T2DM. Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in oth",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011"
+    },
+    {
+      "type": "chunk",
+      "score": 0.629,
+      "content": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studi",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.616,
+      "content": "Pooled prevalence of patients with type 2 diabetes who did not achieve HbA1c targets of 6.5% and 7% following semaglutide treatment. Results are stratified by study duration and sample size. High between-study heterogeneity highlights variability in glycemic response, with a substantial proportion of patients failing to reach guideline-recommended HbA1c thresholds despite therapy. medication, does not work when it is discontinued, as shown in the post hoc analysis of the STEP 1 trial, with two-thirds of the initial weight reduction regained after 1 year of discontinuation, with most cardiometabolic improvements reverting toward baseline.48 Thus, semaglutide cannot cure the disease of obesity but rather can maintain control of the disease as shown in STEP 5.15 AEs resulting in the 7.4% of patients who discontinued trial medication were predominantly gastrointestinal. Although the specific",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.61,
+      "content": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably resul",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030"
+    },
+    {
+      "type": "chunk",
+      "score": 0.591,
+      "content": "An analysis to determine the efficacy of semaglutide in patients with T2DM was performed. Studies included for this analysis were mostly from the SUSTAIN trials.20-39 The dose of semaglutide standardized for this analysis was 1 mg weekly, and it was compared to the standard level of care with oral antidiabetic medications or basal insulin. Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , respectively (Table 2) (Figure 2).",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0005",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013"
+    },
+    {
+      "type": "chunk",
+      "score": 0.591,
+      "content": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a subst",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008"
+    }
+  ],
+  "claim_ids": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:012"
+  ],
+  "cluster_id": "phase1b:cross:046",
+  "source_papers": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+  ]
+}

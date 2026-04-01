@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.655,
+      "content": "Due to limited evidence, we are uncertain if text messaging reduces medication adherence, fatal and non-fatal cardiovascular events, and combined cardiovascular events in people with cardiovascular diseases when compared to usual care. Furthermore, text messaging may result in little or no eDect on low-density lipoprotein cholesterol, blood pressure, and heart rate compared to usual care. The included studies were of low methodological quality, and no studies assessed the eDects of text messaging in low-income countries or beyond the 12-month follow-up. Long-term and high-quality randomised trials are needed, particularly in low-income countries.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0008",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:019"
+    },
+    {
+      "type": "chunk",
+      "score": 0.634,
+      "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+    },
+    {
+      "type": "chunk",
+      "score": 0.628,
+      "content": "We found very low-certainty evidence that text messaging may have little to no eDect on combined CVD events. Only one study reported combined CVD events, and did not find evidence of a diDerence between groups.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0005",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.62,
+      "content": "We found very low-certainty evidence that text messaging may have little to no eDect on non-fatal cardiovascular events. Two studies reported non-fatal cardiovascular events, neither of which found evidence of a diDerence between groups.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0004",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:014"
+    },
+    {
+      "type": "chunk",
+      "score": 0.589,
+      "content": "Overall, the summary of findings table shows evidence varying between low and very low certainty. The included studies were of poor methodological quality, with each study having at least one risk of bias domain judged as unclear or high risk. All studies were at high risk of bias for blinding of participants and personnel (performance bias). Eleven out of 18 studies were at either high or unclear risk of bias for blinding of outcome assessors (detection bias). Only eight studies were at low risk for both allocation concealment and random sequence generation. Hence, we downgraded the certainty of evidence for all outcomes by one level, as the results of the meta-analysis may have been influenced by the low quality of the included studies. Sensitivity analysis removing low-quality studies revealed little to no eDect for text messaging on LDL cholesterol, SBP, DBP, and heart rate. However,",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0030",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:101"
+    },
+    {
+      "type": "table",
+      "score": 0.587,
+      "content": "Comparison: usual care Columns: Outcomes, Anticipated absolute effects, Relative effect (95% CI), No. of partici- pants (studies), Certainty of the evidence (GRADE) Outcomes=Risk with usual care; Anticipated absolute effects=Risk with text messaging interven- tions Outcomes=Medication adherence (self-reported adherence, questionnaire, tablet counts, medication event monitoring systems, pharm- macy prescription data) Follow-up: range 1 to 12 months; Anticipated absolute effects=10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as pres",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029"
+    },
+    {
+      "type": "chunk",
+      "score": 0.583,
+      "content": "Text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (odds ratio 0.83,95% confidence interval (CI) 0.47 to 1.45;4 studies, 1654 participants; low-certainty evidence).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0003",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:013"
+    },
+    {
+      "type": "chunk",
+      "score": 0.582,
+      "content": "Meta-analysis for combined CVD event was not possible because of the lack of reported data. Based on one study, we found very low-certainty evidence that text messaging may have little to no eDect on combined CVD event. Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088"
+    },
+    {
+      "type": "chunk",
+      "score": 0.579,
+      "content": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (OR 0.83,95% CI 0.47 to 1.45;12 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.1). When using a fixed-eDect model in our sensitivity analysis, the estimate was exactly the same as the results from a random-eDects model (OR 0.83,95% CI 0.47 to 1.45; | 2 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.2).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0019",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:086"
+    },
+    {
+      "type": "chunk",
+      "score": 0.559,
+      "content": "Four studies stated that bi-directional text messaging was employed, and a response from the participants was required (Chow 2022; Dale 2015a; Kamal 2015; Park 2014a). Nine studies stated that unidirectional text messaging was employed (Bae 2021; Bermon 2021; Chen 2019; Chow 2015; Khonsari 2015; Maddison 2021; Pandey 2017; Passaglia 2021; Ross 2021). Two studies stated that messages were predominately unidirectional, with some messages assessing medication usage and blood pressure/glucose level measurements bidirectional (Huo 2019; Zheng 2019). Three studies did not provide information on whether the messages were bi-directional or unidirectional (Fang 2016; Ni 2022; Quilici 2013). Thirteen studies provided details on the template texts used for the text messages (Chen 2019; Chow 2015; Chow 2022; Dale 2015a; Huo 2019; Khonsari 2015; Maddison 2021; Ni 2022; Pandey 2017; Park 2014a; Passag",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0013",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:066"
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:021"
+  ],
+  "cluster_id": "phase1b:cross:018",
+  "source_papers": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ]
+}

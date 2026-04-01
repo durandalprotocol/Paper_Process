@@ -1,0 +1,925 @@
+## Claim Cluster 1
+Core claim: In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.
+Type: efficacy
+Direction: positive
+Global confidence: 0.764
+
+Supporting papers:
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149
+  - Stance: REFINE
+  - Claim: Semaglutide is associated with a reduction in major adverse cardiovascular events (MACE), about 20% in pooled analyses or roughly 16 fewer events per 1,000 in one study, suggesting cardiometabolic risk reduction in addition to weight loss.
+  - Quote: Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer.
+  - Data points: approximately 20%
+  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012, chars=672-887
+  - Evidence:
+    - Quote: Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer.
+      Data points: approximately 20%
+      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012, chars=672-887
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
+  - Stance: REFINE
+  - Claim: In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to achieve 10% weight loss versus 30.1% in non-T2DM groups.
+  - Quote: Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM.
+  - Data points: 79.8%, 30.1%
+  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001, chars=620-843
+  - Evidence:
+    - Quote: Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM.
+      Data points: 79.8%, 30.1%
+      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001, chars=620-843
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
+  - Stance: REFINE
+  - Claim: The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.
+  - Quote: The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.
+  - Data points: 46% remission at 12 months, 36% remission at 24 months, >80% remission among those who achieved 15 kg weight loss
+  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286
+  - Evidence:
+    - Quote: The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.
+      Data points: 46% remission at 12 months, 36% remission at 24 months, >80% remission among those who achieved 15 kg weight loss
+      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0
+  - Stance: REFINE
+  - Claim: In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.
+  - Quote: Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .
+  - Data points: 78.54% (3231/4114) vs 26.53% (772/2910), pooled odds ratio: 11.3795% confidence interval: 8.10-15.98, P < .0001, I² = 82%
+  - Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:002; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:002, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001, chars=367-635
+  - Evidence:
+    - Quote: Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% .
+      Data points: 78.54% (3231/4114) vs 26.53% (772/2910), pooled odds ratio: 11.3795% confidence interval: 8.10-15.98, P < .0001, I² = 82%
+      Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:002; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:002, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001, chars=367-635
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3
+  - Stance: REFINE
+  - Claim: In this meta-analysis, liraglutide 1.8 mg resulted in a mean weight reduction of -2.81 kg compared with OADs, which is more substantial than the -2.56 kg reduction reported in a prior meta-analysis when OADs were used.
+  - Quote: In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.
+  - Data points: -2.81kg, -2.56kg
+  - Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010, chars=638-850
+  - Evidence:
+    - Quote: In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.
+      Data points: -2.81kg, -2.56kg
+      Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010, chars=638-850
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 2}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_authoritative_triage': 1}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: needs_authoritative_triage :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002 :: In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
+
+Cross-paper relation narrative:
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:030 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['Liraglutide']; anchors=['weight_loss']; topics=[]; similarity=0.98
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:030 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['Liraglutide']; anchors=['weight_loss']; topics=[]; similarity=0.98
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:047 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.98
+- AGREE :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:001 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:030 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['Liraglutide']; anchors=['weight_loss']; topics=[]; similarity=0.98
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['about', 'semaglutide'] at token_overlap=0.048, sequence=0.041, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.779
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.074, sequence=0.136, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.666
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.080, sequence=0.041, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.657
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.074, sequence=0.005, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.653
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'more'] at token_overlap=0.111, sequence=0.075, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.622
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.062, sequence=0.071, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.617
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['tirzepatide'] anchors ['weight_loss'] and shared tokens ['tirzepatide'] at token_overlap=0.045, sequence=0.160, directions positive/positive.
+  - Shared surface: drugs=['tirzepatide']; anchors=['weight_loss']; topics=[]; similarity=0.616
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.077, sequence=0.038, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.615
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.067, sequence=0.051, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.615
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['diabetes', 'studies', 'type'] at token_overlap=0.091, sequence=0.053, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=['diabetes']; similarity=0.614
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.043, sequence=0.121, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.611
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.071, sequence=0.005, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.611
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.062, sequence=0.005, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.61
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.524, sequence=0.326).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.605
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.524, sequence=0.326).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.605
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.045, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.602
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.045, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.602
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.385, sequence=0.167).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.575
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.385, sequence=0.167).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.575
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['tirzepatide'] anchors ['weight_loss'] and shared tokens ['tirzepatide'] at token_overlap=0.033, sequence=0.089, directions positive/positive.
+  - Shared surface: drugs=['tirzepatide']; anchors=['weight_loss']; topics=[]; similarity=0.566
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.087, sequence=0.028, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.565
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.061, sequence=0.043, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.564
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.280, sequence=0.137).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.562
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.032, sequence=0.059, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.562
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.280, sequence=0.137).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.562
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['analyses', 'semaglutide'] at token_overlap=0.045, sequence=0.042, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.562
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['analyses', 'semaglutide'] at token_overlap=0.045, sequence=0.042, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.562
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.290, sequence=0.122).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.561
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.290, sequence=0.122).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.561
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.207, sequence=0.160).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.557
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.207, sequence=0.160).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.557
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.192, sequence=0.152).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.554
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.192, sequence=0.152).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.554
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'more'] at token_overlap=0.091, sequence=0.040, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.546
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.083, sequence=0.031, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.544
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.188, sequence=0.039).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.543
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.188, sequence=0.039).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.543
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.053, sequence=0.039, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.542
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.071, sequence=0.018, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.541
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.095, sequence=0.050).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.535
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.093, sequence=0.050).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.534
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['among', 'studies', 'who'] at token_overlap=0.077, sequence=0.054, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.533
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['studies'] at token_overlap=0.029, sequence=0.077, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.531
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.095, sequence=0.019).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.531
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.095, sequence=0.019).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.531
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.095, sequence=0.019).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.531
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.095, sequence=0.019).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.531
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['substantial'] at token_overlap=0.027, sequence=0.070, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.53
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.048, sequence=0.053).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.53
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.043, sequence=0.057).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.53
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.040, sequence=0.059).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.53
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.037, sequence=0.058).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.53
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.043, sequence=0.044).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.529
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.040, sequence=0.051).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.529
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.045, sequence=0.031).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.528
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:008 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.040, sequence=0.036).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.528
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.032, sequence=0.052).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.528
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.020, sequence=0.054).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.527
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.037, sequence=0.034).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.527
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.061).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.526
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.063).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.526
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.027, sequence=0.035).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.526
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.027, sequence=0.035).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.526
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.040, sequence=0.006).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['studies'] at token_overlap=0.029, sequence=0.019, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.054).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.042, sequence=0.012).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.020, sequence=0.035).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.053).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.032, sequence=0.018).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- AGREE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieved'] at token_overlap=0.034, sequence=0.019, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.052).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.525
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.030, sequence=0.009).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.030, sequence=0.009).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['studies'] at token_overlap=0.026, sequence=0.011, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['studies'] at token_overlap=0.027, sequence=0.012, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.039, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.032, sequence=0.008).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.038).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.038).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.037).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.524
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['studies'] at token_overlap=0.023, sequence=0.011, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.523
+- AGREE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['studies'] at token_overlap=0.027, sequence=0.005, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.523
+- AGREE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['studies'] at token_overlap=0.027, sequence=0.005, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.523
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.018).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.022).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.021).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.021).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.023, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- AGREE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.023, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- AGREE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.020, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.024).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.522
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.006).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.521
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.008).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.521
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.005).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.521
+- AGREE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.011, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.521
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.005).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.52
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.005).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.52
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['diabetes', 'type'] at token_overlap=0.065, sequence=0.068, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=['diabetes']; similarity=0.513
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['diabetes', 'type'] at token_overlap=0.080, sequence=0.031, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=['diabetes']; similarity=0.511
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.083, sequence=0.119).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.49
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.086, sequence=0.024).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.481
+- REFINE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['reported', 'substantial'] at token_overlap=0.059, sequence=0.055, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.481
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.040, sequence=0.063).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.48
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.040, sequence=0.051).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.479
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.067, sequence=0.024).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.479
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:001 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.067, sequence=0.024).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.479
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.067, sequence=0.014).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.478
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.043, sequence=0.039).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.478
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.043, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.478
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.030, sequence=0.046).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.478
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.059, sequence=0.024).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.478
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.059, sequence=0.023).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.478
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.059, sequence=0.023).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.478
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.034, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.477
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.043, sequence=0.029).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.477
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.040, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.477
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.034, sequence=0.026).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.476
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.032, sequence=0.025).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.476
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.036, sequence=0.022).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.476
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.027, sequence=0.029).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.476
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.034, sequence=0.025).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.476
+- REFINE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['rates'] at token_overlap=0.037, sequence=0.024, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.476
+- REFINE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['who'] at token_overlap=0.034, sequence=0.026, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.476
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.030, sequence=0.025).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.475
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.037).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.474
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.037).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.474
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.040).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.474
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.040).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.474
+- REFINE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['among'] at token_overlap=0.027, sequence=0.013, directions positive/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.474
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.030, sequence=0.014).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.474
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.473
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.031).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.473
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.473
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.028).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.473
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:008 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.026).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.473
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.017).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.472
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.023).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.472
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.016).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.472
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.022).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.472
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.011).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.471
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['among', 'diabetes', 'rates', 'type'] at token_overlap=0.100, sequence=0.050, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=['diabetes']; similarity=0.465
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['cardiovascular', 'semaglutide'] at token_overlap=0.045, sequence=0.090, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.464
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving', 'diabetes', 'type'] at token_overlap=0.086, sequence=0.041, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=['diabetes']; similarity=0.463
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['cardiovascular', 'semaglutide'] at token_overlap=0.045, sequence=0.080, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.463
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['cardiovascular', 'semaglutide'] at token_overlap=0.045, sequence=0.080, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.463
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['cardiovascular', 'semaglutide'] at token_overlap=0.045, sequence=0.080, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.463
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['analyses', 'not', 'pooled', 'semaglutide'] at token_overlap=0.087, sequence=0.018, directions positive/negative.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.46
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.029, sequence=0.052, directions positive/negative.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.458
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.032, sequence=0.052, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.458
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.032, sequence=0.052, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.458
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['among', 'analyses', 'semaglutide'] at token_overlap=0.081, sequence=0.044, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.433
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['across'] at token_overlap=0.050, sequence=0.078, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.433
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists', 'semaglutide'] anchors ['weight_loss'] and shared tokens ['agonist', 'agonists', 'glp', 'semaglutide'] at token_overlap=0.087, sequence=0.068, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists', 'semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.432
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists', 'semaglutide'] anchors ['weight_loss'] and shared tokens ['agonist', 'agonists', 'glp', 'semaglutide'] at token_overlap=0.087, sequence=0.068, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists', 'semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.432
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['proportion', 'semaglutide'] at token_overlap=0.059, sequence=0.053, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.431
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.023, sequence=0.078, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.43
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['analysis'] at token_overlap=0.024, sequence=0.073, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.43
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['body'] at token_overlap=0.040, sequence=0.050, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.429
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.032, sequence=0.062, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.429
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.075, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.428
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['body'] at token_overlap=0.038, sequence=0.036, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.427
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['rates'] at token_overlap=0.034, sequence=0.033, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.427
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['had'] at token_overlap=0.025, sequence=0.048, directions negative/mixed.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.427
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['total'] at token_overlap=0.029, sequence=0.030, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.426
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['body'] at token_overlap=0.045, sequence=0.011, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.426
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.065).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.426
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['body'] at token_overlap=0.031, sequence=0.016, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.425
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['rates'] at token_overlap=0.030, sequence=0.015, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.425
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.048, directions neutral/mixed.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.425
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.054).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.425
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.036, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.424
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['not'] at token_overlap=0.025, sequence=0.015, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.424
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.040, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.424
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.039, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.424
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.039, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.424
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.030, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.423
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.027, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.423
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.032, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.423
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.027).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.423
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['tirzepatide'] anchors ['weight_loss'] and shared tokens ['tirzepatide'] at token_overlap=0.038, sequence=0.148, directions positive/positive.
+  - Shared surface: drugs=['tirzepatide']; anchors=['weight_loss']; topics=[]; similarity=0.394
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide', 'tirzepatide'] anchors ['weight_loss'] and shared tokens ['semaglutide', 'tirzepatide'] at token_overlap=0.071, sequence=0.082, directions positive/positive.
+  - Shared surface: drugs=['semaglutide', 'tirzepatide']; anchors=['weight_loss']; topics=[]; similarity=0.39
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.041, sequence=0.084, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.387
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.041, sequence=0.084, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.387
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.037, sequence=0.064, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.385
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.016, sequence=0.082, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.385
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.016, sequence=0.082, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.385
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.016, sequence=0.082, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.385
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving', 'obesity', 'proportion', 'studies'] at token_overlap=0.105, sequence=0.024, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.383
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.016, sequence=0.061, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.383
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving', 'obesity', 'proportion', 'studies'] at token_overlap=0.100, sequence=0.029, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.383
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving', 'obesity', 'proportion', 'studies'] at token_overlap=0.100, sequence=0.029, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.383
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving', 'obesity', 'proportion', 'studies'] at token_overlap=0.100, sequence=0.024, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.382
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving'] at token_overlap=0.026, sequence=0.084, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.381
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.021, sequence=0.032, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.38
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['obesity', 'semaglutide', 'studies'] at token_overlap=0.077, sequence=0.020, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.38
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.021, sequence=0.032, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.38
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['analyses', 'not', 'pooled', 'semaglutide'] at token_overlap=0.083, sequence=0.015, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.38
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.024, sequence=0.024, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.38
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.024, sequence=0.024, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.38
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['analysis'] at token_overlap=0.027, sequence=0.068, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.38
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:008 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.029, sequence=0.058).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.379
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['across', 'proportion'] at token_overlap=0.059, sequence=0.033, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.379
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:001 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.029, sequence=0.058).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.379
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.031, sequence=0.051).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.378
+- REFINE :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['trial'] at token_overlap=0.026, sequence=0.055, directions positive/mixed.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.378
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['obesity', 'studies'] at token_overlap=0.045, sequence=0.026, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.377
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['obesity', 'studies'] at token_overlap=0.042, sequence=0.033, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.377
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.025, sequence=0.042).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.377
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['pooled'] at token_overlap=0.032, sequence=0.035, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.377
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.073, directions negative/mixed.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.377
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:004 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.031, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['obesity', 'studies'] at token_overlap=0.051, sequence=0.011, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.032, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.022, sequence=0.042).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['rcts'] at token_overlap=0.030, sequence=0.033, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.022, sequence=0.042).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['rates', 'studies'] at token_overlap=0.043, sequence=0.014, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['obesity'] at token_overlap=0.023, sequence=0.025, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.047).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['obesity'] at token_overlap=0.023, sequence=0.026, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['among'] at token_overlap=0.023, sequence=0.028, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['obesity', 'studies'] at token_overlap=0.043, sequence=0.005, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.026, sequence=0.026).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:016 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['not', 'semaglutide'] at token_overlap=0.037, sequence=0.013, directions positive/neutral.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.047, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.049).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:006 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.041).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.374
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.038, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.374
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.040, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.374
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving'] at token_overlap=0.026, sequence=0.017, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.374
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['rcts'] at token_overlap=0.030, sequence=0.005, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.374
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['achieving'] at token_overlap=0.026, sequence=0.017, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.374
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:008 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.040).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.374
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.028).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.373
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.033).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.373
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.026, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.373
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.031, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.373
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens ['analysis'] at token_overlap=0.027, sequence=0.005, directions neutral/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.373
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:003 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.019, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.372
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:010 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.024, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.372
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.020, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.372
+- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs [] anchors ['weight_loss'] and shared tokens [] at token_overlap=0.000, sequence=0.015, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.372
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.000, sequence=0.024).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.372
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide', 'tirzepatide'] anchors ['weight_loss'] and shared tokens ['semaglutide', 'tirzepatide'] at token_overlap=0.056, sequence=0.135, directions positive/positive.
+  - Shared surface: drugs=['semaglutide', 'tirzepatide']; anchors=['weight_loss']; topics=[]; similarity=0.369
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013
+  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.020, sequence=0.023, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.367
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.048, sequence=0.075, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.346
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:013
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.048, sequence=0.075, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.346
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.024, sequence=0.048, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.341
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.024, sequence=0.048, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.341
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.040, sequence=0.025, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.34
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.040, sequence=0.025, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.34
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.037, sequence=0.032, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.34
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.037, sequence=0.032, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.34
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.050, sequence=0.009, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.339
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.048, sequence=0.005, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.339
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:008
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.050, sequence=0.009, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.339
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:010
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.048, sequence=0.005, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.339
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonist', 'agonists', 'glp'] at token_overlap=0.081, sequence=0.012, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.322
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:005
+  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonist', 'agonists', 'glp'] at token_overlap=0.081, sequence=0.012, directions positive/positive.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.322
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.188, sequence=0.012).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.32
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['weight_loss'], token_overlap=0.188, sequence=0.012).
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.32
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists', 'placebo'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'value'] at token_overlap=0.107, sequence=0.070, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists', 'placebo']; anchors=['weight_loss']; topics=[]; similarity=0.318
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists', 'placebo'] anchors ['weight_loss'] and shared tokens ['agonists', 'analysis', 'glp', 'ras'] at token_overlap=0.129, sequence=0.108, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists', 'placebo']; anchors=['weight_loss']; topics=[]; similarity=0.299
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:008 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists', 'placebo'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.065, sequence=0.070, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists', 'placebo']; anchors=['weight_loss']; topics=[]; similarity=0.288
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists', 'placebo'] anchors ['weight_loss'] and shared tokens ['agonists', 'analysis', 'glp'] at token_overlap=0.094, sequence=0.039, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists', 'placebo']; anchors=['weight_loss']; topics=[]; similarity=0.288
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'achieve' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.034, sequence=0.074, directions negative/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.286
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.040, sequence=0.058, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.285
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:011
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.040, sequence=0.058, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.285
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'greater', 'other', 'semaglutide', 'showed'] at token_overlap=0.171, sequence=0.069, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.266
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'achieve' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['among', 'analyses', 'other', 'semaglutide'] at token_overlap=0.118, sequence=0.065, directions negative/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.252
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.030, sequence=0.069, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.243
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:012
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.030, sequence=0.069, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.243
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.050, sequence=0.081, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.226
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.050, sequence=0.081, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.226
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.049, sequence=0.037, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.209
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.049, sequence=0.037, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.209
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:007
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.044, sequence=0.036, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.208
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
+  - Explanation: Shared theme 'weight_loss_effect' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp'] at token_overlap=0.044, sequence=0.036, directions positive/negative.
+  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.208

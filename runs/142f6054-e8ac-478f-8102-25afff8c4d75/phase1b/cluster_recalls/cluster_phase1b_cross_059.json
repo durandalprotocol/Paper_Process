@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.846,
+      "content": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways. These approaches can deliver improvements in fibre-related appetite and weight control,83-85 as well as additional metabolic benefits, including improvements in blood pressure, lipid profi",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.791,
+      "content": "Landmark studies have demonstrated that dietary ILIs produce remission rates through weight loss, with uptake in health services. The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and T A B L E 2 Sample size. sustainable remission in the Canadian context, the intervention may be scalable within the publi",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.722,
+      "content": "Aims: As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting 15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population. Materials and Methods: The REPAIR trial is a prospective, randomised, 2-arm, openlabel, blinded-endpoint efficacy trial. Participants will include 160 adults with ",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004"
+    },
+    {
+      "type": "chunk",
+      "score": 0.602,
+      "content": "The primary outcome is the proportion achieving diabetes remission (defined as an HbA1c < 6.5% without glucose-lowering medication for ≥3-months) at 52 weeks.63 HbA1c will be assessed using capillary blood and the Roche Cobas b101 system. The key secondary outcome is the proportion achieving 15% weight loss from baseline at 52 weeks. Body weight will be assessed fasting and by beam scale. Safety outcomes include symptoms questionnaires and adverse events. Serious adverse events will be reported to all REBs within 7 days.",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0010",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.592,
+      "content": "Obesity is a complicated disease defined by excessive fat buildup that is caused by genetic, environmental, and other influences. Obesity has increased morbidity, disability, and mortality in recent years, posing a significant threat to people’s health and lives while also raising public health care costs. Previous research suggests that weight loss can greatly reduce the risk of obesity-related comorbidities and chronic Figure3.Thepercentage ofpeople who lost weight after taking either semaglutide or other agents Figure 3. The percentage of people who lost weight after taking either semaglutide or other agents. CI = confidence interval. diseases.[38] Diet management, moderate exercise, behavior modification programs, bariatric surgery, and prescription drug therapy are the most common strategies to help patients lose weight. Anti-obesity medications, for example, have good compliance ra",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0005",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "chunk",
+      "score": 0.59,
+      "content": "The REPAIR trial was designed with consideration of potential challenges. To mitigate challenges in participant recruitment, recruitment is planned across a broad catchment area and will use multiple platforms to enhance representativeness. To support adherence to the ILI, the intervention includes provision of the TDR and key Portfolio Diet foods with review of food records by dietitians and heart rate/physical activity monitors with review of exercise diaries by kinesiologists, and a structured educational curriculum and digital support tools designed with integration of behaviour change theories to enhance participant retention and success. To address the role of adherence, these measures, enhanced with objective biomarkers of adherence across key dietary components, will be included in analyses. To mitigate bias, outcome assessors and statisticians will be blinded throughout. The REP",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0013",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+    },
+    {
+      "type": "chunk",
+      "score": 0.589,
+      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "chunk",
+      "score": 0.582,
+      "content": "An initial search from Medline and Embase and an independent search yielded management and its associated metabolic comorbidities in the past decade. Among the many GLP-1 RAs introduced, semaglutide produced by Novo Nordisk was the major game changer to the metabolic disease industry. Initially approved for the management of T2DM, semaglutide was later approved for chronic weight management in patients with obesity and obesity-related complications, with or without T2DM. Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in oth",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011"
+    },
+    {
+      "type": "chunk",
+      "score": 0.581,
+      "content": "The ILI will consist of a 12-week weight loss phase using a plantbased TDR, followed by a 40-week weight loss maintenance phase beginning with an 8-week stepped-food reintroduction on a plantbased diet. Plant-based diets can encompass a spectrum of dietary patterns50 where foods of animal origin are completely or mostly excluded.51 For this study, the plant-based intervention will be based on the Portfolio Diet as it provides a quantitative framework for the intake of plant-based foods, particularly for protein. The core pillars of the Portfolio Diet are plant protein (50 g/day from soy and/or dietary pulses), nuts and seeds ( 45 \\ g/d a y ) , viscous fibre (20 g/day), plant sterols ( 2 ~ g/d a y ) , and monounsaturated fatty acids ( 45 \\ g/d a y ) . The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has be",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
+      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016"
+    },
+    {
+      "type": "chunk",
+      "score": 0.575,
+      "content": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patien",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    }
+  ],
+  "claim_ids": [
+    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009"
+  ],
+  "cluster_id": "phase1b:cross:059",
+  "source_papers": [
+    "43f27450-d478-44c8-a971-ab65e99e00b4"
+  ]
+}

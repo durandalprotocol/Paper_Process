@@ -1,0 +1,413 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "items": [
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a substantial subset of patients has suboptimal weight or glycemic improvements or discontinues therapy. This study was registered with PROSPERO (CRD420251086132).",
+      "char_start": 0,
+      "char_end": 1056,
+      "word_count": 150,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+        "heading": "SUMMARY",
+        "heading_norm": "summary",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "An initial search from Medline and Embase and an independent search yielded management and its associated metabolic comorbidities in the past decade. Among the many GLP-1 RAs introduced, semaglutide produced by Novo Nordisk was the major game changer to the metabolic disease industry. Initially approved for the management of T2DM, semaglutide was later approved for chronic weight management in patients with obesity and obesity-related complications, with or without T2DM. Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in other chronic conditions.8 Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.9 Subsequently, the effects of semaglutide have also been shown to reduce major adverse cardiovascular events10 and have recently been shown to improve liver fibrosis in metabolic dysfunction-associated steatohepatitis (MASH).7 Although numerous randomized controlled trials (RCTs) and",
+      "char_start": 0,
+      "char_end": 1439,
+      "word_count": 198,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+        "heading": "Search results",
+        "heading_norm": "search results",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "3,264 studies. After removing duplicates, 2,597 articles were included in the screening process. After the removal of 2,142 studies (the studies were not RCTs or not related to the outcomes required for the analysis), 455 full-text studies were assessed for eligibility. In total, 33 articles were included in the meta-analysis after 422 studies were further excluded for not meeting the inclusion criteria after detailed scrutiny (Figure 1). The outcomes of 21,023 patients using semaglutide were extracted from these studies, and the mean time from study enrollment to last follow-up was 59 weeks. Overall, the included studies focused on the efficacy of semaglutide in total body weight reduction and HbA1c reduction in patients with obesity and T2DM, respectively. The summarized characteristics of each study can be found in Table S2. The complete risk of bias in the included trials was low across all studies (Tables S3 and S6). Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
+      "char_start": 1443,
+      "char_end": 2478,
+      "word_count": 162,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+        "heading": "Search results",
+        "heading_norm": "search results",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0004",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:012",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "A pooled proportion was performed to assess those who did not achieve weight reduction in patients with obesity and patients with T2DM. The dose of semaglutide standardized for this analysis was 2.4 ~ m g in patients without T2DM and 1 mg in patients with T2DM.11-19 Among the patients without T2DM, 14.1% 95% confidence interval [CI]: 12.2-16.2; I 2:44.7% ) and 30.1% 95% CI: 25.6-35.0; I 2:81.6% ) did not achieve 25% or 210% weight reduction. Lastly, among the patients with T2DM, 46.1% 95% CI: 42.9-49.3; I 2:76.4% ) did not achieve 25% weight reduction (Table 1). Subsequently, the proportion of patients who did not achieve 15% and 20% weight reduction was evaluated, with results ranging between 50% - 70% in patients without T2DM and 90% - 95% in patients with T2DM (Table S4). Only one study had assessed patients with obesity and T2DM (STEP 2) treated with 2.4 m g of semaglutide and reported that 31.2% and 54.4% did not achieve 25% and 210% weight reduction, respectively.20",
+      "char_start": 0,
+      "char_end": 986,
+      "word_count": 168,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:012",
+        "heading": "Suboptimal treatment effects in weight reduction",
+        "heading_norm": "suboptimal treatment effects in weight reduction",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0005",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "An analysis to determine the efficacy of semaglutide in patients with T2DM was performed. Studies included for this analysis were mostly from the SUSTAIN trials.20-39 The dose of semaglutide standardized for this analysis was 1 mg weekly, and it was compared to the standard level of care with oral antidiabetic medications or basal insulin. Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , respectively (Table 2) (Figure 2).",
+      "char_start": 0,
+      "char_end": 553,
+      "word_count": 95,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013",
+        "heading": "HbA1c reduction below 7% and 6.5%",
+        "heading_norm": "hba1c reduction below 7% and 6.5%",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0006",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:014",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Two studies have analyzed the efficacy of semaglutide in patients with MASH, fibrosis stage F2-F3. Binary outcomes were unable to be pooled as each study had a different dosing schedule (daily vs. weekly). Among the patients with stage F2 or F3 fibrosis treated with 0.4 mg daily, the proportion of those who did not achieve MASH resolution with no worsening of fibrosis was 41.0% at 72 weeks.40 Among those treated with 2.4 mg weekly, 37.0% of patients with F2 or F3 fibrosis did not achieve MASH resolution with no worsening of fibrosis at 240 weeks.7 One study of semaglutide with 2.4 ~ m g weekly in MASH-related cirrhosis showed no significant difference in the proportion of patients with an improvement in liver fibrosis of one stage or more without worsening of MASH ( 11.0% ) compared to placebo ( 29.0% ) at 48 weeks.41",
+      "char_start": 0,
+      "char_end": 829,
+      "word_count": 144,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:014",
+        "heading": "MASH-related outcomes",
+        "heading_norm": "mash-related outcomes",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0007",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:015",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "One study analyzed the efficacy of semaglutide specifically in patients with chronic kidney disease and T2DM. The primary outcome was major kidney disease events, a composite of the onset of kidney failure, a sustained 50% or greater reduction in estimated glomular filtration rate (eGFR) from baseline, or death from kidney-related or cardiovascular causes. Overall, 18.7% of patients deteriorated to meet the primary outcome. 9.3% , 5.2% , and 4.9% met the criteria of a persistent 250% reduction from baseline in eGFR, a persistent e G F R < 15 m L/m i n/1.73 m ² , and initiation of kidney replacement therapy, respectively. 39",
+      "char_start": 0,
+      "char_end": 631,
+      "word_count": 104,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:015",
+        "heading": "Renal-related outcomes",
+        "heading_norm": "renal-related outcomes",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0008",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Discontinuation rates of semaglutide due to overall adverse events (AEs) and gastrointestinal-related AEs were 7.4% ( 95% CI 6.0-9.2; I 2:93.6% ) and 4.7% ( 95% CI: 3.7-5.9; I 2:89.6% ), respectively. Most common AEs observed throughout the trials were nausea ( 21.8% [ 95% CI: 16.9-27.7; I 2:97.6% ] ), diarrhea 13.5% [ 95% CI: 10.5-17.3; I 2:96.6% ] ]), constipation ( 9.8% [ 95% CI: 6.5-14.5; | ² : 97.0% ] ), and vomiting ( 9.4% [ 95% CI: 7.0-12.4; I 2:96.2% ] ). Such AEs were more noticeable in patients without T2DM, nausea ( 32.0% [ 95% CI: 20.9-45.6; I 2:98.9% ] _ i ), diarrhea ( 19.9% [ 95% CI: 13.5-28.4; I 2:98.5% ] ), constipation ( 19.6% [ 95% CI: 13.1-28.3; I 2:98.5% ] ]), and vomiting ( 14.1% [ 95% CI: 9.1-21.2; I2:98.5% ] ). Gallbladder-related AEs and hepatic AEs ranged between 1% and 2% in general and subgroups. Acute pancreatitis was infrequent, occurring in < 1% of all groups (Figure 3) (Table S5).",
+      "char_start": 0,
+      "char_end": 925,
+      "word_count": 170,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016",
+        "heading": "Adverse reactions",
+        "heading_norm": "adverse reactions",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0009",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "This meta-analysis provides a different perspective for evaluating the magnitude of suboptimal responses to semaglutide in patients with obesity and with and without type 2 diabetes. While it builds upon previously published RCTs, its key distinction lies in the analytical focus, specifically the systematic evaluation of the limitations in achieving core therapeutic endpoints directly associated with the metabolic actions of semaglutide. Importantly, this study does not seek to detract from the substantial body of evidence supporting semaglutide’s clinical utility, which remains one of the major revolutions in metabolic care of the 21 ^ s t century, but rather to draw attention to the unmet need that still exists, while also alerting clinicians to an important subgroup of patients who may have a suboptimal response and thus require additional care without stigmatizing these patients. Emerging evidence has also suggested that weight loss therapeutics may be modulated by genetic variations.42 Furthermore, some alleles, such as Gly168Ser and Thr370Met, have shown novel insight guiding future research studies into establishing possible management of patients with suboptimal response.43 However, the lack of weight loss remains significantly different between patients with and without T2DM.",
+      "char_start": 0,
+      "char_end": 1305,
+      "word_count": 188,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.7,40 Importantly, a large proportion of patients have a combined metabolic milieu and cannot be examined in isolation.46 In a recent meta-analysis of MASH prevalence, over 28.8% had a B 11 > 27 \\ k g/m ² and were afflicted by T2DM, while 45.7% had obesity with concomitant T2DM.47 Importantly, semaglutide, similar to most chronic Pooled prevalence of patients fai l i ng to ach ieve 25% and 210% total body weig ht red uction fol lowi ng semag l utide therapy stratified by d iabetes status (non- D M vs. D M) . Su bg rou p analyses are fu rther categorized by study d u ration and trial sam ple size, with correspond i ng 95% confidence i ntervals and heterogeneity esti mates ( 1 ² ) . Patients with type 2 d iabetes demonstrated consistently h ig her rates of su bopti mal weig ht loss com pared to those without d iabetes , i nd icati ng d ifferential therapeutic response across metabol ic popu lations .",
+      "char_start": 1307,
+      "char_end": 3120,
+      "word_count": 305,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Pooled prevalence of patients with type 2 diabetes who did not achieve HbA1c targets of 6.5% and 7% following semaglutide treatment. Results are stratified by study duration and sample size. High between-study heterogeneity highlights variability in glycemic response, with a substantial proportion of patients failing to reach guideline-recommended HbA1c thresholds despite therapy. medication, does not work when it is discontinued, as shown in the post hoc analysis of the STEP 1 trial, with two-thirds of the initial weight reduction regained after 1 year of discontinuation, with most cardiometabolic improvements reverting toward baseline.48 Thus, semaglutide cannot cure the disease of obesity but rather can maintain control of the disease as shown in STEP 5.15 AEs resulting in the 7.4% of patients who discontinued trial medication were predominantly gastrointestinal. Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) . These events were more frequent in people without diabetes, where nausea alone affected up to 32% of patients but resulted in discontinuation in only 5% of patients. Other AEs, including gallbladder and hepatic events, occurred in 1% - 2% of cases, while acute pancreatitis was rare ( < 1% ) . Beyond those reported in RCTs, semaglutide has also been shown to reduce muscle mass, with approximately 20% - 40% of total weight loss attributable to muscle",
+      "char_start": 3288,
+      "char_end": 4871,
+      "word_count": 248,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studies have even proved the benefit of semaglutide in reducing the risk of first-time Alzheimer’s disease and craving in alcohol use disorder.53,54 Collectively, these developments illustrate the evolving role of semaglutide and its analogs in addressing complex, Pooled prevalence of patients failing to achieve weight loss and glycemic targets following semaglutide therapy. (A) Overall pooled prevalence. (B) Studies with duration 52 weeks. (C) Studies with duration > 52 weeks Outcomes include 25% and 210% weight reduction and HbA1c thresholds of 6.5% and 7% . Blue bars denote semaglutide 2.4 mg/week, and red bars denote semaglutide 1 mg/week. Higher rates of suboptimal response are observed in patients with type 2 diabetes and shorter treatment durations.",
+      "char_start": 4874,
+      "char_end": 6535,
+      "word_count": 238,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0013",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Pooled Prevalence of Adverse Effects with Semaglutide Figure 3. Pooled prevalence of adverse effects with semaglutide Pooled prevalence of adverse events associated with semaglutide, stratified by dose (2.4 mg/week and 1 mg/week) and overall cohort. Gastrointestinal events, including nausea, diarrhea, constipation, and vomiting, represent the most common adverse effects. Less frequent events include gallbladder-related disorders, hepatic complications, allergic reactions, and acute pancreatitis. A higher adverse event burden is observed at the 2.4 mg/week dose. overlapping domains of metabolic, cardiovascular, neurocognitive, and addictive disorders, signaling a paradigm shift in how we approach chronic disease management. Together, this makes it more important to understand why some patients do not respond and how this can be addressed.",
+      "char_start": 6658,
+      "char_end": 7507,
+      "word_count": 114,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "heading": "DISCUSSION",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0014",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:018",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The current study presents the most recent updates on semaglutide in patients with different underlying conditions. However, there are several limitations. Inherent heterogeneity was also present due to the presence of different antidiabetic medications, baseline BMI, and other comorbidities. Although the present study reports substantial heterogeneity, | ² , a surrogate measure of absolute heterogeneity, has been shown to be artificially inflated in studies of larger sample sizes.55 A large sample from the studies originated from North America, for which our results should be interpreted with caution. As this is a metadata approach, subgroup analysis required beyond the information presented in the included trials is limited. Furthermore, the present study was unable to account for other factors that might mitigate or aggravate the effect of semaglutide. For instance, the different doses of semaglutide in the treatment of T2DM or obesity might have further mitigated its effect. Additionally, the discontinuation data were self-reported, predisposing our analysis to potential reporting bias. Nonetheless, the granularity of our result can exemplify the real-life circumstance in which patients with obesity or T2DM have suboptimal responses to treatment with semaglutide due to external reasons.",
+      "char_start": 0,
+      "char_end": 1311,
+      "word_count": 188,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:018",
+        "heading": "Limitations of the study",
+        "heading_norm": "limitations of the study",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0015",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:019",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Semaglutide represents a paradigm-shifting advancement in medicine with significant implications on the management of metabolic diseases. The efficacy in inducing sustained weight loss, enhancing glycemic control, and improving a spectrum of cardiometabolic risk factors is well established and continues to reshape clinical practice. However, while the therapeutic benefits are substantial, it is equally important to recognize that a significant proportion of patients may experience variable clinical responses or discontinue treatment due to AEs, even within the context of well-controlled RCTs. As such, a nuanced and comprehensive understanding of both the transformative potential and the clinical limitation of semaglutide is essential for guiding future research, optimizing patient selection, and maximizing long-term outcomes in the field of metabolic disease. Treating patients with suboptimal responses needs to be done with empathy while we wait for a better understanding of the potential biology resulting in suboptimal responses and the next generation of obesity medications.",
+      "char_start": 0,
+      "char_end": 1093,
+      "word_count": 150,
+      "source_ref": {
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:019",
+        "heading": "Conclusion",
+        "heading_norm": "conclusion",
+        "section_type": "CONCLUSION",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0016",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 1. Pooled prevalence of suboptimal therapeutic response in weight reduction Columns: , Sample size, n, Studies, n, ≥5% Weight reduction (%) (95% CI), I² (%), Subgroup difference, Sample size, n, Studies, n, ≥10% Weight reduction (%) (95% CI), I² (%), Subgroup difference Non-DM Overall; Sample size, n=3,179; Studies, n=9; ≥5% Weight reduction (%) (95% CI)=14.06 (12.19-16.17); I² (%)=44.7; Subgroup difference=-; Sample size, n=3,179; Studies, n=9; ≥10% Weight reduction (%) (95% CI)=30.09 (25.57-35.03); I² (%)=81.6; Subgroup difference=- Duration of the study",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 81,
+      "source_ref": {
+        "table_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:table:001",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0017",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 2. Pooled prevalence of suboptimal therapeutic response in HbA1c reduction Columns: , Sample size, n, Studies, n, HbA1c ≤ 6.5% (%) (95% CI), I² (%), Subgroup difference, Sample size, n, Studies, n, HbA1c ≤ 7% (%) (95% CI), I² (%), Subgroup difference Overall; Sample size, n=5,470; Studies, n=17; HbA1c ≤ 6.5% (%) (95% CI)=38.34 (30.82-46.45); I² (%)=96.30; Subgroup difference=-; Sample size, n=5,470; Studies, n=17; HbA1c ≤ 7% (%) (95% CI)=22.47 (17.00-29.09); I² (%)=95.70; Subgroup difference=- Duration of the study - ≤52 weeks; Sample size, n=4,040; Studies, n=13; HbA1c ≤ 6.5% (%) (95% CI)=39.08 (29.88-49.12); I² (%)=96.4; Subgroup difference=0.7057; Sample size, n=4,040; Studies, n=13; HbA1c ≤ 7% (%) (95% CI)=22.80 (16.25-31.01); I² (%)=96.0; Subgroup difference=0.8107",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 115,
+      "source_ref": {
+        "table_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:table:002",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0018",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:031",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "KEY RESOURCES TABLE Columns: REAGENT or RESOURCE, SOURCE, IDENTIFIER REAGENT or RESOURCE=Software and algorithms REAGENT or RESOURCE=RStudio; SOURCE=Posit; IDENTIFIER=https://posit.co/download/rstudio-mobile/ REAGENT or RESOURCE=STATA; SOURCE=STATA; IDENTIFIER=https://www.stata.com/",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 24,
+      "source_ref": {
+        "table_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:table:003",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:031",
+        "section_type": "METHODS"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0019",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:001",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Graphical abstract Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 5,
+      "source_ref": {
+        "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:001",
+        "figure_type": "other",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:001",
+        "section_type": "TITLE"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0020",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:009",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Flow diagram outlining the systematic identification, screening, eligibility assessment, and inclusion of randomized controlled trials evaluating semaglutide. From 3,264 records identified across Medline and Embase, 33 studies met inclusion criteria and were incorporated into the final meta-analysis, with exclusion reasons detailed at each stage. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 47,
+      "source_ref": {
+        "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:002",
+        "figure_type": "other",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:009",
+        "section_type": "INTRO"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0021",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure extracted from 7ae558a252bb80bcb120eb616419f2cdffbab413de3eee4204361dffd058a798.jpg Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 7,
+      "source_ref": {
+        "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:003",
+        "figure_type": "other",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0022",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 2. Pooled prevalence of suboptimal therapeutic response of semaglutide in weight reduction and HbA1c reduction Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 19,
+      "source_ref": {
+        "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:004",
+        "figure_type": "other",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0023",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Pooled prevalence of patients failing to achieve weight loss and glycemic targets following semaglutide therapy. (A) Overall pooled prevalence. (B) Studies with duration 52 weeks. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 28,
+      "source_ref": {
+        "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:005",
+        "figure_type": "other",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0024",
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Pooled Prevalence of Adverse Effects with Semaglutide Figure 3. Pooled prevalence of adverse effects with semaglutide Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 19,
+      "source_ref": {
+        "figure_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:figure:006",
+        "figure_type": "other",
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "section_type": "DISCUSSION"
+      }
+    }
+  ],
+  "summary": {
+    "chunk_count": 24,
+    "by_source_type": {
+      "section": 15,
+      "table": 3,
+      "figure": 6
+    },
+    "priority_section_chunk_count": 15
+  }
+}

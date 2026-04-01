@@ -1,0 +1,43 @@
+## Claim Cluster 52
+Core claim: In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used as the primary cardiac endpoint.
+Type: limitation
+Direction: neutral
+Global confidence: 0.656
+
+Supporting papers:
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826
+  - Stance: AGREE
+  - Claim: In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used as the primary cardiac endpoint.
+  - Quote: Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint
+  - Data points: none
+  - Provenance: source_type=text; source_id=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034; precise_location=section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=831-1058
+  - Evidence:
+    - Quote: Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint
+      Data points: none
+      Provenance: source_type=text; source_id=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034; precise_location=section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=831-1058
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[insufficient_semantic_overlap] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.
+  - Nearby authoritative surface example: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004 :: Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:005 :: Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization re...
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1}
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:007 :: Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005 :: At 1 year, the dapaglifozin test group had a higher proportion of patients with good medication adherence than the control group, and the difference was statistically significant.
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004 :: In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
+
+Cross-paper relation narrative:
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

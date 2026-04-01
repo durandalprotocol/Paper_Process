@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.765,
+      "content": "The cardiac MRI sub-study will establish whether dapagliflozin slows left ventricular hypertrophy progression in 250 participants from the overall Renal Lifecycle Trial study population. Left ventricular hypertrophy, present even in early CKD and worsening with progressing to kidney failure [43,44], is a strong predictor for major adverse cardiovascular events, all-cause and cardiovascular mortality [17,45,46]. Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]. Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+    },
+    {
+      "type": "chunk",
+      "score": 0.708,
+      "content": "Finally, a subset of participants treated with PD will undergo both echocardiography and cardiac MRI, allowing us to explore whether changes in myocardial function, as measured with LV-GLS, are associated with concurrent changes in cardiac structure, as measured with LVMi, after 12 months. This provides a unique opportunity to analyze the relationship between cardiac function and structure in dialysis treated patients and how this is affected by dapagliflozin. This will provide insight in the value of cardiac MRI and less costly and more accessible echocardiographic techniques to identify patients at the highest heart failure risk and those that may benefit from SGLT2-inhibition induced cardio-protection. This may result in an easily applicable means for personalized care for patients with advanced CKD, a highly heterogeneous patient group. In conclusion, the Renal Lifecycle Trial cardia",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0026",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+    },
+    {
+      "type": "table",
+      "score": 0.669,
+      "content": "cipients. Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT05179668 (DAPA-HD); Country=Austria; Design=Double-blind single-center RCT; N=108; Study population=Maintenance HD AND BMI <45 kg/m2; Intervention=Dapagliflozin 10 mg/day OR placebo for 6 months; Primary outcome=LVMi (cardiac MRI) at 6 months; Secondary \\( outcomes^a \\)=At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis Study=NCT06182839 (CARe-MRI); Country=Canada; Design=Double-blind single-center RCT; N=92; Study population=eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc; Intervention=Canagliflozin 300 mg/day OR placebo for 12 months; Primary outcome=LVM to volume ratio (cardiac MRI) at 12 ",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0029",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+    },
+    {
+      "type": "chunk",
+      "score": 0.657,
+      "content": "SGLT2-inhibitors have an acceptable risk profile and improve survival, kidney, and CV outcomes in cardio-kidney-metabolic disease [5,32]. The ongoing Renal Lifecycle Trial is investigating whether these benefits extend to patients with advanced CKD, who face the highest cardiovascular burden and mortality risks [10]. Preclinical studies support cardiovascular efficacy of SGLT2-inhibitors, regardless of kidney function, through kidneyindependent cardiac mechanisms [13,15]. The two cardiac imaging sub-studies will generate novel clinical knowledge on SGLT2- inhibition induced cardio-modulation in advanced CKD. This is a unique opportunity, as such a large international trial is unlikely to be repeated in this population, due to the modest cost- benefit ratio for manufacturers, compared to the large populations with cardio-kidney-metabolic disease and less advanced CKD, in which SGLT2-inhib",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0022",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+    },
+    {
+      "type": "chunk",
+      "score": 0.654,
+      "content": "The two sub-studies were independently conceived and designed and investigate different potential cardiac effects of SGLT2-inhibition in patients with advanced CKD. The cardiac MRI sub-study focuses on changes in cardiac structure and the echocardiography on changes in cardiac function, respectively. The sub-studies were integrated within the Renal Lifecycle Trial to maximize scientific yield, as both sub-studies will generate complementary mechanistic insights in terms of cardiac effects accomplished by SGLT2-inhibition in patients with advanced CKD. The echocardiography sub-study exclusively enrolls patients treated with dialysis, as these patients mostly lack (substantial) residual kidney function, allowing us to study the (largely) kidney-independent effects of SGLT2-inhibition on cardiac function. Furthermore, to allow for consistent longitudinal assessment of cardiac functional par",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0009",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:012"
+    },
+    {
+      "type": "chunk",
+      "score": 0.651,
+      "content": "The cardiac echography sub-study of the Renal Lifecycle Trial will evaluate the impact of SGLT2-inhibitors on cardiac function in patients receiving peritoneal dialysis (PD). . The cardiac magnetic resonance imaging sub-study will assess the impact of SGLT2-inhibitors on cardiac remodeling in a broader cohort with advanced chronic kidney disease (CKD).",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0005",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:007"
+    },
+    {
+      "type": "chunk",
+      "score": 0.649,
+      "content": "Background. Patients with chronic kidney disease (CKD) are frequently hospitalized for heart failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors improve cardiorenal outcomes in CKD and heart failure, at least in estimated glomerular filtration rate (eGFR) ranges 20 - 60 \\ m l/m i n/1.73 \\ m ² , possibly through direct cardiac effects. In the cardiac imaging sub-studies of the Renal Lifecycle Trial, we aim to establish the effects of SGLT2-inhibition on cardiac structure and function in patients with advanced CKD, kidney failure and in kidney transplant recipients. Methods. In the Renal Lifecycle Trial, patients with advanced CKD (eGFR 25 \\ m l/m i n/1.73 \\ m ² . ), those treated with hemodialysis or peritoneal dialysis (PD) or kidney transplant recipients (eGFR 45 \\ m l/m i n/1.73 \\ m ² ) ), are randomized to receive either dapagliflozin or placebo. The echocardiography sub-study",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0001",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:003"
+    },
+    {
+      "type": "table",
+      "score": 0.638,
+      "content": "GRAPHICAL ABSTRACT Columns: SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD. SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=Renal Lifecycle Trial; Echocardiography sub-study; Cardiac MRI sub-study SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=N ~ 1750 • Advanced CKD (eGFR ≤ 25) • Hemodialysis or peritoneal dialysis • Kidney transplant recipients (eGFR ≤ 45); N = 100 Peritoneal dialysis; N",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0027",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004"
+    },
+    {
+      "type": "chunk",
+      "score": 0.628,
+      "content": "Secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters: non-indexed LVM, indexed left atrial volume, non-indexed left atrial volume, indexed left and right ventricular end-diastolic volume, indexed left and right ventricular end systolic volume, and ejection fraction.",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0017",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:025"
+    },
+    {
+      "type": "chunk",
+      "score": 0.626,
+      "content": "A noncontrast cardiac MRI is performed at the participating sites using the locally available 1.5 or 3 Tesla scanner. The scanprotocol is electrocardiogram-gated and according to the standardized cine imaging protocol. In short, imaging includes apical four-, three-, and two-chamber views and a full short-axis cinestack covering the entire heart in systole and diastole. Scans are conducted fasting and, in HD patients, within 24 hours postdialysis to approximate the patient’s dry-weight. All cardiac MRI data will be pseudonymized and sent for artificial intelligence aAdapted from Bakker et al. [10] Abbreviations: CKD, chronic kidney disease; eGFR, estimated glomerular filtration rate; HD, hemodialysis; MRI, magnetic resonance imaging; PD, peritoneal dialysis; SGLT2, sodium-glucose co-transporter 2. based blinded analysis by a central core laboratory (MYCARDIUM AI Ltd, UK). The primary obj",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0015",
+      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019"
+    }
+  ],
+  "claim_ids": [
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:010"
+  ],
+  "cluster_id": "phase1b:cross:088",
+  "source_papers": [
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+  ]
+}

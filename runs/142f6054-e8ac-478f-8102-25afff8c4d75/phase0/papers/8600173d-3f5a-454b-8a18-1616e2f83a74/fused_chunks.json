@@ -1,0 +1,416 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:07:09Z",
+  "items": [
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Background While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients. Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy. The test group performed simple external genital cleaning posturination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ). Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ). Conclusion Post-urination external genital cleaning signifcantly improves dapaglifozin medication adherence in male heart failure patients. Keywords External genital cleansing behaviour, Male heart failure patients, Dapaglifozin, Medication adherence Handling editor: Aleksandra Klisic.",
+      "char_start": 0,
+      "char_end": 1401,
+      "word_count": 183,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+        "heading": "Abstract",
+        "heading_norm": "abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0002",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "*Correspondence: Bin Zhu lzlinzhiqiu@163.com 1 Department of Cardiovascular Medicine,Luzhou Hospital of Traditional Chinese Medicine, Southwest Medical University, No. 11, Jiangyang South Road, Jiangyang District, Luzhou 646000, Sichuan Province, China 2 Department of Cardiovascular Medicine, Wuhan Red Cross Hospital, 392 Hong Kong Road, Jianghan District, Wuhan 430015, Hubei, China 3 Department of Medicine, Suining Central Hospital, 127 Desheng West Road, Funshan District, Suining 629000, Sichuan, China 4 Department of Internal Medicine, Lu County Hospital of Traditional Chinese Medicine, Jinxiu Road, Yunjin Town, Luzhou 646102, Sichuan, China 5 Department of Cardiovascular and Cerebrovascular Medicine, Naxi District Hospital of Traditional Chinese Medicine, No. 22, Section 1, Yunxi Road, Anfu Street, Naxi District, Luzhou 646300, Sichuan, China 6 Department of Internal Medicine, The Second People’s Hospital of Naxi District, 168 Yongning Street, Guiguo Town, Naxi District, Luzhou 646300, Sichuan, China 7 School of Bioscience and Technology, Chengdu Medical College, Chengdu 610050, Sichuan, China",
+      "char_start": 1407,
+      "char_end": 2521,
+      "word_count": 149,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+        "heading": "Abstract",
+        "heading_norm": "abstract",
+        "section_type": "ABSTRACT",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0003",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:009",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "(1) Male patients aged 18-80 years with diagnosed heart failure; (2) established on guideline-directed medical therapy (GDMT) for 3 months, including dapaglifozin 10 \\ m g once daily (AstraZeneca Pharmaceuticals, Inc.); (3) appropriate device therapy (ICD/ CRT) when indicated according to current heart failure guidelines.",
+      "char_start": 0,
+      "char_end": 323,
+      "word_count": 45,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:009",
+        "heading": "Inclusion criteria",
+        "heading_norm": "inclusion criteria",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0004",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:010",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "(1) History of genital fungal infection within 1 year prior to enrollment; (2) prolonged systemic antibiotic therapy; (3) chronic systemic glucocorticoid therapy; (4) active malignancy; (5) unresolved obstructive urological conditions; (6) end-stage renal disease (ESRD); (7) cognitive disorders including Alzheimer’s disease; (8) Parkinson’s disease; (9) history of frequent urinary catheterization 3 times/year); (10) inability to provide informed consent; (11) participation in other clinical trials; (12) HbA1c > 8.5% for patients with comorbid diabetes mellitus. Te study protocol was approved by the Ethics Committee of Luzhou Hospital of Traditional Chinese Medicine (Approval No. 2022-KY-002). Written informed consent was obtained from all participants.",
+      "char_start": 0,
+      "char_end": 762,
+      "word_count": 101,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:010",
+        "heading": "Exclusion criteria",
+        "heading_norm": "exclusion criteria",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0005",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:013",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "In both groups, patients underwent monthly dermatological assessments. Genital fungal infections were evaluated based on a combination of clinical presentation and mycological laboratory tests [13]. Clinically, infections were identifed through symptoms such as itching, erythema, and discomfort in the genital region. To confrm the diagnosis and exclude other potential causes, laboratory tests were performed, including microscopy of skin scrapings, fungal cultures, and polymerase chain reaction (PCR) assays for fungal DNA, which provided defnitive evidence of fungal infection.",
+      "char_start": 0,
+      "char_end": 582,
+      "word_count": 77,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:013",
+        "heading": "Incidence of genital fungal infections",
+        "heading_norm": "incidence of genital fungal infections",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0006",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:014",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Patients’ beliefs about dapaglifozin were assessed by cardiovascular physicians using the Beliefs about Medicines Questionnaire-Specifc (BMQ-Specifc) before the study began and after the 1-year clinical period. Te BMQ-Specifc comprises two dimensions: beliefs about medication necessity and beliefs about medication concerns, refecting the patient’s perceived beneft-risk balance of treatment. Te questionnaire includes 10 items scored on a 5-point Likert scale, ranging from 1 (“Strongly Disagree”) to 5 (“Strongly Agree”). Each dimension is scored between 5 and 25 points. Te total score is calculated as the necessity score minus the concern score, ranging from - 20 to 20. A positive total score indicates that the patient perceives the necessity of medication as outweighing their concerns, with higher scores refecting stronger belief in the medication [14,15].",
+      "char_start": 0,
+      "char_end": 867,
+      "word_count": 123,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:014",
+        "heading": "Patient medication beliefs",
+        "heading_norm": "patient medication beliefs",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0007",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Medication adherence to dapaglifozin was evaluated at the end of the 1-year study period using the 8-Item Morisky Medication Adherence Scale (MMAS-8), administered by cardiovascular physicians in both groups. Te MMAS-8 includes eight items that assess various medication-taking behaviors, such as forgetting doses, carelessness, and discontinuing medication when feeling better or worse. Items 1-7 are dichotomous (yes/ no, scored as 0/1), and item 8 uses a 5-point Likert scale. Total scores range from 0 to 8, with scores below 6 indicating poor adherence and scores of 6 or above indicating good adherence [16,17].",
+      "char_start": 0,
+      "char_end": 617,
+      "word_count": 93,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015",
+        "heading": "Dapaglifozin medication adherence",
+        "heading_norm": "dapaglifozin medication adherence",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0008",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:018",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Among the 1350 participants initially randomized, 1337 completed the study. In the test group ( n = 673 ) ), fve participants were excluded from analysis: two were lost to follow-up, two died from acute heart failure exacerbation, and one died from surgical complications, resulting in 668 completed cases. In the control group ( n = 677 ) ), eight participants were excluded: three were lost to follow-up, three died from acute heart failure exacerbation, and two died from surgical complications, yielding 669 completed cases.",
+      "char_start": 0,
+      "char_end": 528,
+      "word_count": 85,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:018",
+        "heading": "Patient fow and follow‑up",
+        "heading_norm": "patient fow and follow‑up",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0009",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:019",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "A total of 1337 participants were included in the fnal analysis, with 669 ( 50.03% ) in the control group and 668 ( 49.96% ) in the test group. Baseline characteristics showed a mean age of 62.4312.61 years, with an obesity prevalence of 33.96% . Circumcision was reported in 4.94% of participants. At enrollment, the New York Heart Association (NYHA) functional classifcation was predominantly Class II ( 87.51% ) ). Heart failure classifcation was primarily preserved ejection fraction (HFpEF, 45.50% ), followed by reduced ejection fraction (HFrEF, 40.39% ). Comorbidities included type 2 diabetes mellitus ( 34.18% ) , urinary tract obstructive disease ( 38.37% ) , and chronic renal insufciency ( 17.13% ) . Comparability analysis demonstrated no statistically signifcant diferences in baseline characteristics between the control and test groups P > 0.05 for all variables), confrming good baseline balance between the two groups. Detailed baseline data are presented in Table 1.",
+      "char_start": 0,
+      "char_end": 985,
+      "word_count": 153,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:019",
+        "heading": "Baseline characteristics and comparability",
+        "heading_norm": "baseline characteristics and comparability",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:020",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control group, and the diference was statistically signifcant ( ² = 10.07 , P = 0.002 ) ). Te efect size, calculated as the risk ratio (RR), was 0.2495% CI: 0.08-0.67), indicating a signifcant reduction in the incidence of genital fungal infections in the test group compared to the control group. See Table 2 for details.",
+      "char_start": 0,
+      "char_end": 492,
+      "word_count": 90,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:020",
+        "heading": "Incidence of genital fungal infections in men",
+        "heading_norm": "incidence of genital fungal infections in men",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Te baseline diference between the total scores of the medication belief-specifc scale between the two groups was not statistically signifcant Z = 0.54 , P = 0.558 ), and after the frst year of treatment the experimental group was higher than the control group (9.00 vs. 8.00), and the diference was statistically signifcant ( Z = - 9.83 , P < 0.001 ~ , ~ ), with the total scores of the control and experimental groups being higher than the baseline totals at Represents Fisher’s exact probability method the end of the frst year (8.00 vs. 7.00 and 9.00 vs. 7.00) and the diference was statistically signifcant Z = 3.29 P < 0.001 and Z = - 6.90 , P < 0.001 ). Te diferences in the medication belief necessity dimension scores at baseline, at 1 year of treatment, and at 1 year of treatment for both groups compared to baseline were not statistically signifcant ( P > 0.05 ) . Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ). See Table 3 for details.\n\nTotal scor = Medication belief necessity dimension score—medication belief concern dimension score",
+      "char_start": 0,
+      "char_end": 1897,
+      "word_count": 293,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+        "heading": "Patient beliefs about dapaglifozin administration",
+        "heading_norm": "patient beliefs about dapaglifozin administration",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "char_start": 0,
+      "char_end": 496,
+      "word_count": 84,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022",
+        "heading": "Adherence to dapaglifozin in men with heart failure",
+        "heading_norm": "adherence to dapaglifozin in men with heart failure",
+        "section_type": "OTHER",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0013",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Tis study demonstrates that simple external genital cleansing after urination signifcantly reduces the incidence of genital fungal infections in male heart failure patients treated with dapaglifozin over a 1-year period. Genital fungal infections represent a well-established adverse efect of SGLT2i therapy, primarily attributable to increased urinary glucose excretion creating a favorable environment for fungal growth [18]. Consistent with previous research, our fndings confrm that SGLT2i like dapaglifozin elevate the risk of genital infections, particularly in male diabetic patients [18]. Notably, these infections may present subclinically and remain undetectable without laboratory confrmation, yet still contribute to patient discomfort and medication concerns. In our investigation, we employed comprehensive clinical evaluation complemented by laboratory methods including microscopy and fungal cultures to detect both overt and subclinical infections. Te therapeutic benefts of dapaglifozin extend beyond glucose modulation to encompass signifcant cardiovascular and electrophysiological advantages. Emerging evidence indicates that SGLT2i improve atrial electromechanical function, thereby reducing arrhythmia risk and enhancing overall cardiac performance. As demonstrated by Ziyrek et al. [10], SGLT2i combined with metformin signifcantly improved P - -wave indices and atrial electromechanics in type 2 diabetes patients. Tese fndings substantiate the rationale for maintaining dapaglifozin therapy, not only for heart failure symptom control but also for cardiovascular protection, reinforcing the importance of treatment persistence.",
+      "char_start": 0,
+      "char_end": 1653,
+      "word_count": 210,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0014",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Furthermore, dapaglifozin plays a pivotal role in renal protection, particularly crucial for HFrEF management. Te renal safety profle of dapaglifozin has been extensively validated, with multiple studies confrming its kidney-protective properties despite systemic physiological alterations. Recent research by Tezcan and Büyükterzi [11] examining Ramadan fasting’s efects on blood pressure and renal function in hypertensive patients underscores how metabolic factors infuence renal safety. Tese observations align with the nephroprotective efects observed in SGLT2i users, providing additional reassurance regarding long-term medication safety. When interpreting our results, several methodological considerations warrant attention. Te open-label design introduces potential performance bias, as participants were aware of their group assignment, which might have infuenced behavioral patterns, particularly in the test group. Additionally, self-reported adherence to the cleansing protocol may be subject to recall bias. Although blinded outcome assessment mitigated observer bias, these limitations should be considered when generalizing our fndings. Te generalizability of our results requires careful consideration. Conducted exclusively in Chinese male heart failure patients, our fndings, while signifcant within this demographic, may not directly translate to populations with diferent ethnic or cultural backgrounds. Moreover, the 1-year follow-up period may be insufcient to capture long-term intervention efects on medication adherence and clinical outcomes. Future studies with extended follow-up durations and more diverse populations are necessary to establish broader applicability.",
+      "char_start": 1657,
+      "char_end": 3354,
+      "word_count": 214,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0015",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Preventing SGLT2i discontinuation remains a critical clinical priority, given that side efects like genital infections contribute signifcantly to treatment cessation. Our fndings indicate that patient education emphasizing hygiene practices and the preventive role of external genital cleansing can efectively mitigate concerns regarding medication side efects, thereby improving adherence. Te signifcantly higher medication adherence observed in the test group underscores the value of addressing patient concerns through structured education protocols. An optimal patient education framework should comprehensively address dapaglifozin’s benefts, potential adverse efects, and the crucial role of hygiene in preventing genital fungal infections. By emphasizing these elements, healthcare providers can foster patient confdence in treatment regimens, ultimately enhancing adherence and clinical outcomes. Proactive management of genital infection concerns, as implemented in our study, can positively infuence patients’ psychological attitudes toward medication, reducing side efect apprehension and promoting long-term adherence. Medication adherence is particularly crucial in chronic conditions such as heart failure, especially for patients using SGLT2i. Existing evidence consistently demonstrates that medication beliefs substantially infuence adherence behaviors. Ho et al. [14] established that hypertension patients’ beliefs in medication efcacy directly correlated with improved adherence and blood pressure control, suggesting similar mechanisms may operate in heart failure patients using dapaglifozin. Our results align with this concept, as genital fungal infections—frequently associated with embarrassment— markedly afected patients’ attitudes and adherence. Male patients who perceived themselves as capable of preventing infections through hygiene measures demonstrated stronger belief in medication benefts, resulting in improved adherence [19].",
+      "char_start": 3428,
+      "char_end": 5393,
+      "word_count": 242,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0016",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Anatomical characteristics of male genitalia, including urethral length and potential for incomplete urinary drainage, inherently predispose to infections. Tis vulnerability is compounded by the immune dysfunction prevalent in heart failure patients [18]. Additionally, heart failure patients frequently experience lower urinary tract symptoms such as overactive bladder, which promotes urinary retention and further elevates fungal infection risk [20]. Tese factors collectively underscore the importance of early intervention and consistent genital hygiene to prevent infections and maintain dapaglifozin adherence. Other urological conditions, including urinary incontinence and detrusor muscle impairment, may contribute to residual urine accumulation, creating environments conducive to fungal proliferation. Comprehensive management of these conditions can substantially reduce genital fungal infection risk and improve overall health outcomes. Terapeutic approaches for lower urinary tract symptoms in heart failure patients require careful balancing of medications that might exacerbate these conditions against the necessity to prevent infections associated with residual urine [21]. Trough promoting complete bladder emptying and maintaining genital hygiene, our intervention aimed to minimize fungal infection risk—which, if unaddressed, not only causes physical discomfort but also erodes treatment confdence. Te apprehension surrounding genital infections may prompt therapy discontinuation or non-adherence, ultimately compromising dapaglifozin’s therapeutic benefts.",
+      "char_start": 5397,
+      "char_end": 6978,
+      "word_count": 193,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Recent investigations have further elucidated the association between SGLT2i and genital mycotic infections. Banerjee et al. [22] identifed baseline predictors for these infections in men with type 2 diabetes, while Yang et al. [23] established a broader epidemiological link through analysis of the FDA Adverse Event Reporting System. Kumar et al. [24] documented severe infections including Candida tropicalis fungemia, highlighting the necessity for vigilant fungal infection monitoring in SGLT2i users. In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
+      "char_start": 6982,
+      "char_end": 7702,
+      "word_count": 96,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0018",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:024",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Several limitations should be acknowledged. First, the single-blind design may introduce performance bias as participants were aware of their group allocation. Second, compliance with the cleaning intervention was assessed through self-report, which may be subject to recall bias. Tird, the study was conducted exclusively in Chinese male patients, potentially limiting generalizability to other populations. Fourth, the 1-year follow-up period may not capture long-term adherence patterns. Fifth, we did not assess the economic impact or quality of life measures related to the intervention. Finally, the diference between intervention and control groups may appear modest, requiring larger studies to confrm clinical signifcance.",
+      "char_start": 0,
+      "char_end": 731,
+      "word_count": 100,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:024",
+        "heading": "Limitations",
+        "heading_norm": "limitations",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients. Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs. Given its feasibility, cost-efectiveness, and clinical efcacy, this practice warrants widespread implementation in clinical settings.",
+      "char_start": 0,
+      "char_end": 450,
+      "word_count": 49,
+      "source_ref": {
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025",
+        "heading": "Conclusion",
+        "heading_norm": "conclusion",
+        "section_type": "CONCLUSION",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0020",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 1 Baseline quantifcation Columns: Variant, (Grand) total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Age (years); (Grand) total=62.43 ± 12.61; Control group (n = 669)=62.22 ± 12.63; Test group (n = 668)=62.64 ± 12.60; Statistic=t = -0.61; P=0.543 Variant=Obese; Statistic=χ²=0.13; P=0.714 Variant=No; (Grand) total=883 (66.04); Control group (n = 669)=445 (66.52); Test group (n = 668)=438 (65.57)",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 63,
+      "source_ref": {
+        "table_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:table:001",
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+        "section_type": "OTHER"
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0021",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 2 Diferential analysis of the incidence of fungal infections Columns: Variant, (Grand) total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Incidence of genital fungal infections; Statistic=χ2= 10.07; P=0.002 Variant=No; (Grand) total=1311 (98.06); Control group (n = 669)=664 (99.25); Test group (n = 668)=647 (96.86) Variant=Yes; (Grand) total=26 (1.94); Control group (n = 669)=5 (0.75); Test group (n = 668)=21 (3.14)",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 66,
+      "source_ref": {
+        "table_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:table:002",
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+        "section_type": "OTHER"
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0022",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 3 Analysis of variance between the two groups of patients taking medication beliefs between groups and within groups as well as full year versus baseline Columns: Variant, Base line, One year, Statistic, P Variant=Medication taking belief necessity dimension score Variant=Control group; Base line=17.41 ± 3.68; One year=17.58 ± 3.69; Statistic=t=-0.85; P=0.398 Variant=Test group; Base line=17.49 ± 3.78; One year=17.60 ± 3.78; Statistic=t=-0.52; P=0.602",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 64,
+      "source_ref": {
+        "table_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:table:003",
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+        "section_type": "OTHER"
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 60,
+      "source_ref": {
+        "table_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:table:004",
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0024",
+      "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:003",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure extracted from d79e9d1135470844e55304946ed337630a3210e5ceb35ad6bb3f63e5e3cb3c23.jpg Figure type: other Description: An icon with a circular border and a ribbon inside, with the text 'Check for updates' below it.",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 26,
+      "source_ref": {
+        "figure_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:figure:001",
+        "figure_type": "other",
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:003",
+        "section_type": "TITLE"
+      }
+    }
+  ],
+  "summary": {
+    "chunk_count": 24,
+    "by_source_type": {
+      "section": 19,
+      "table": 4,
+      "figure": 1
+    },
+    "priority_section_chunk_count": 19
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "type": "efficacy",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "evidences": [
+        {
+          "text": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis).",
+          "type": "empirical",
+          "quote": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis).",
+          "strength": 3,
+          "datapoints": [],
+          "provenance": {
+            "char_end": 393,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
+            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+            "char_start": 0,
+            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+            "source_type": "text",
+            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=0-393"
+          }
+        }
+      ],
+      "claim_text": "In the meta-analysis, liraglutide was associated with weight reduction, with comparator-specific effects: 1.2 mg showed significant reductions versus OADs and placebo but not versus GLTs, while 1.8 mg showed a significant reduction versus GLTs and a robust reduction in sensitivity analysis.",
+      "datapoints": [],
+      "provenance": {
+        "char_end": 393,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
+        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "char_start": 0,
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "source_type": "text",
+        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=0-393"
+      },
+      "exact_quote": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis).",
+      "is_full_text": true,
+      "local_confidence": 0.788,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011"
+  ],
+  "direction": "positive",
+  "paper_ids": [
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+  ],
+  "singleton": true,
+  "cluster_id": 71,
+  "representative": "In the meta-analysis, liraglutide was associated with weight reduction, with comparator-specific effects: 1.2 mg showed significant reductions versus OADs and placebo but not versus GLTs, while 1.8 mg showed a significant reduction versus GLTs and a robust reduction in sensitivity analysis.",
+  "section_contract": {
+    "core_claim": "In the meta-analysis, liraglutide was associated with weight reduction, with comparator-specific effects: 1.2 mg showed significant reductions versus OADs and placebo but not versus GLTs, while 1.8 mg showed a significant reduction versus GLTs and a robust reduction in sensitivity analysis.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "evidences": [
+          {
+            "text": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis).",
+            "type": "empirical",
+            "quote": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis).",
+            "strength": 3,
+            "datapoints": [],
+            "provenance": {
+              "char_end": 393,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
+              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+              "char_start": 0,
+              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+              "source_type": "text",
+              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=0-393"
+            }
+          }
+        ],
+        "claim_text": "In the meta-analysis, liraglutide was associated with weight reduction, with comparator-specific effects: 1.2 mg showed significant reductions versus OADs and placebo but not versus GLTs, while 1.8 mg showed a significant reduction versus GLTs and a robust reduction in sensitivity analysis.",
+        "datapoints": [],
+        "provenance": {
+          "char_end": 393,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
+          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+          "char_start": 0,
+          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+          "source_type": "text",
+          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=0-393"
+        },
+        "exact_quote": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis).",
+        "is_full_text": true,
+        "local_confidence": 0.788,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.023,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "placebo",
+            "semaglutide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:017",
+          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+          "claim_text": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "weight_loss_vs_placebo",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 6,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "liraglutide",
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.15,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.052,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "SGLT2 inhibitors",
+            "liraglutide",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "triage_reviewable",
+            "drugs": [
+              "SGLT2 inhibitors",
+              "dapagliflozin",
+              "placebo"
+            ],
+            "reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "category": "needs_authoritative_triage",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+            "topic_terms": [
+              "heart_failure"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "functional_capacity",
+            "outcome_anchors": [
+              "functional_capacity"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.035,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "HBM9378",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
+          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+          "claim_text": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 3,
+    "dominant_evidence_type": "empirical"
+  },
+  "global_confidence": 0.788
+}

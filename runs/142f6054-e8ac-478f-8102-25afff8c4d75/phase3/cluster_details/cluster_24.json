@@ -1,0 +1,461 @@
+{
+  "type": "efficacy",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "evidences": [
+        {
+          "text": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604 ) . • Body weight % change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852 ) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906 ) ).",
+          "type": "statistical",
+          "quote": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604 ) . • Body weight % change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852 ) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906 ) ).",
+          "strength": 4,
+          "datapoints": [
+            "mean difference 1.61",
+            "95% CI 43 to 16",
+            "95% CI 8.75 to 8.28",
+            "95%",
+            "9%",
+            "8.52%",
+            "1 study",
+            "n = 17",
+            "n = 14",
+            "n = 13"
+          ],
+          "provenance": {
+            "char_end": 1517,
+            "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
+            "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+            "char_start": 0,
+            "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+            "source_type": "text",
+            "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+            "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:030, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0023, chars=0-1517"
+          }
+        }
+      ],
+      "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major adverse cardiovascular events, heart failure events, and all-cause mortality; may reduce cardiovascular death; may slightly reduce serious adverse events; and it produces substantial weight loss with a small improvement in health-related quality of life.",
+      "datapoints": [
+        "mean difference 1.61",
+        "95% CI 43 to 16",
+        "95% CI 8.75 to 8.28",
+        "95%",
+        "9%",
+        "8.52%",
+        "1 study",
+        "n = 17",
+        "n = 14",
+        "n = 13"
+      ],
+      "provenance": {
+        "char_end": 1517,
+        "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
+        "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+        "char_start": 0,
+        "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+        "source_type": "text",
+        "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+        "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:030, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0023, chars=0-1517"
+      },
+      "exact_quote": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604 ) . • Body weight % change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852 ) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906 ) ).",
+      "is_full_text": true,
+      "local_confidence": 0.58,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149:final:011"
+  ],
+  "direction": "positive",
+  "paper_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149"
+  ],
+  "singleton": true,
+  "cluster_id": 24,
+  "representative": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major adverse cardiovascular events, heart failure events, and all-cause mortality; may reduce cardiovascular death; may slightly reduce serious adverse events; and it produces substantial weight loss with a small improvement in health-related quality of life.",
+  "section_contract": {
+    "core_claim": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major adverse cardiovascular events, heart failure events, and all-cause mortality; may reduce cardiovascular death; may slightly reduce serious adverse events; and it produces substantial weight loss with a small improvement in health-related quality of life.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "evidences": [
+          {
+            "text": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604 ) . • Body weight % change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852 ) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906 ) ).",
+            "type": "statistical",
+            "quote": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604 ) . • Body weight % change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852 ) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906 ) ).",
+            "strength": 4,
+            "datapoints": [
+              "mean difference 1.61",
+              "95% CI 43 to 16",
+              "95% CI 8.75 to 8.28",
+              "95%",
+              "9%",
+              "8.52%",
+              "1 study",
+              "n = 17",
+              "n = 14",
+              "n = 13"
+            ],
+            "provenance": {
+              "char_end": 1517,
+              "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
+              "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+              "char_start": 0,
+              "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+              "source_type": "text",
+              "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+              "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:030, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0023, chars=0-1517"
+            }
+          }
+        ],
+        "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major adverse cardiovascular events, heart failure events, and all-cause mortality; may reduce cardiovascular death; may slightly reduce serious adverse events; and it produces substantial weight loss with a small improvement in health-related quality of life.",
+        "datapoints": [
+          "mean difference 1.61",
+          "95% CI 43 to 16",
+          "95% CI 8.75 to 8.28",
+          "95%",
+          "9%",
+          "8.52%",
+          "1 study",
+          "n = 17",
+          "n = 14",
+          "n = 13"
+        ],
+        "provenance": {
+          "char_end": 1517,
+          "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
+          "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+          "char_start": 0,
+          "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+          "source_type": "text",
+          "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+          "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:030, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0023, chars=0-1517"
+        },
+        "exact_quote": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably results in a trivial or small reduction of serious adverse events (30 fewer patients per 1000;95% CI 43 to 16 less; very low certainty; 1 study, n = 17,604 ) . • Body weight % change): Probably results in a large percentage of weight loss, with about 9% points more body weight lost than control (mean difference - 8.52% points; 95% CI 8.75 to 8.28 less; moderate certainty; 1 study, n = 14,852 ) • Health-related quality of life (0-100 scale): Probably leads to a small improvement in health-related quality of life (mean difference 1.61 points; 95% CI from 1.23 to 1.98 more; moderate certainty; 1 study, n = 13,906 ) ).",
+        "is_full_text": true,
+        "local_confidence": 0.58,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [
+              "semaglutide"
+            ],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
+            "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
+            "claim_type": "efficacy",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "heart_failure",
+              "quality_of_life"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "quality_of_life",
+            "outcome_anchors": [
+              "quality_of_life",
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:006",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          },
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:005",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...",
+            "claim_type": "epidemiological",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "diabetes"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          },
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...",
+            "claim_type": "efficacy",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "diabetes"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_contract_change": 6
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "heart_failure"
+          ],
+          "token_overlap": 0.048,
+          "topic_overlap": 0.5,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.011,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "SGLT2 inhibitors",
+            "dapagliflozin"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+          "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+          "claim_text": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantl...",
+          "claim_type": "safety",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "heart_failure"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "infection_outcomes",
+          "outcome_anchors": [
+            "infection"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "triage_reviewable",
+            "drugs": [],
+            "reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "category": "needs_authoritative_triage",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "A pooled analysis of DEFINE-HF and PRESERVED-HF reported improvements in KCCQ scores regardless of ejection fraction.",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=0, anchors=1, topics=2), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+            "topic_terms": [
+              "heart_failure",
+              "quality_of_life"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "quality_of_life",
+            "outcome_anchors": [
+              "quality_of_life"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          },
+          {
+            "lane": "triage_reviewable",
+            "drugs": [
+              "SGLT2 inhibitors",
+              "dapagliflozin",
+              "placebo"
+            ],
+            "reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "category": "needs_authoritative_triage",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+            "topic_terms": [
+              "heart_failure"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "functional_capacity",
+            "outcome_anchors": [
+              "functional_capacity"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          },
+          {
+            "lane": "excluded",
+            "drugs": [
+              "SGLT2 inhibitors"
+            ],
+            "reason": "supplementary_method_safe_local_or_background",
+            "category": "safe_to_exclude_from_cross_paper",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...",
+            "claim_type": "limitation",
+            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
+            "topic_terms": [
+              "cardiac_structure",
+              "diabetes",
+              "heart_failure"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "cardiac_structure",
+            "outcome_anchors": [
+              "cardiac_structure"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 2,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.041,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.011,
+          "shared_anchors": [
+            "weight_loss"
+          ]
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "Liraglutide 1.8mg",
+            "OADs"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+          "claim_text": "In this meta-analysis, liraglutide 1.8 mg resulted in a mean weight reduction of -2.81 kg compared with OADs, which is more substantial than the -2.56 kg reduction reported in a...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
+  },
+  "global_confidence": 0.58
+}

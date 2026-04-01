@@ -1,0 +1,407 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+  "items": [
+    {
+      "html": "<table><tr><td></td><td>Sample size, n</td><td>Studies, n</td><td>≥5% Weight reduction (%) (95% CI)</td><td>I² (%)</td><td>Subgroup difference</td><td>Sample size, n</td><td>Studies, n</td><td>≥10% Weight reduction (%) (95% CI)</td><td>I² (%)</td><td>Subgroup difference</td></tr><tr><td colspan=\"11\">Non-DM</td></tr><tr><td>Overall</td><td>3,179</td><td>9</td><td>14.06 (12.19-16.17)</td><td>44.7</td><td>-</td><td>3,179</td><td>9</td><td>30.09 (25.57-35.03)</td><td>81.6</td><td>-</td></tr><tr><td colspan=\"11\">Duration of the study</td></tr><tr><td>- ≤52 weeks</td><td>367</td><td>2</td><td>14.44 (2.49-52.69)</td><td>0</td><td>0.9620</td><td>367</td><td>2</td><td>32.12 (5.28-80.09)</td><td>74.4</td><td>0.7343</td></tr><tr><td>- &gt;52 weeks</td><td>2,812</td><td>7</td><td>14.16 (11.73-16.98)</td><td>58.2</td><td></td><td>2,812</td><td>7</td><td>29.69 (24.25-35.78)</td><td>83.9</td><td></td></tr><tr><td colspan=\"11\">Sample size</td></tr><tr><td>- n ≤ 200</td><td>583</td><td>4</td><td>16.81 (11.61-23.71)</td><td>48.1</td><td>0.2082</td><td>583</td><td>4</td><td>33.53 (25.03-43.25)</td><td>63.2</td><td>0.4332</td></tr><tr><td>- 200 &lt; n ≤ 500</td><td>864</td><td>3</td><td>13.66 (9.36-19.50)</td><td>0</td><td></td><td>864</td><td>3</td><td>29.87 (19.21-43.28)</td><td>79.6</td><td></td></tr><tr><td>- n &gt; 500</td><td>1,732</td><td>2</td><td>12.93 (5.64-26.95)</td><td>39.7</td><td></td><td>1,732</td><td>2</td><td>25.84 (3.23-78.44)</td><td>94.3</td><td></td></tr><tr><td colspan=\"11\">DM</td></tr><tr><td>Overall</td><td>5,524</td><td>18</td><td>46.07 (42.88-49.29)</td><td>79.4</td><td>-</td><td>5,455</td><td>17</td><td>79.77 (77.27-82.06)</td><td>76.3</td><td>-</td></tr><tr><td colspan=\"11\">Duration of the study</td></tr><tr><td>- ≤52 weeks</td><td>4,090</td><td>14</td><td>46.35 (42.52-50.22)</td><td>79.0</td><td>0.7715</td><td>4,021</td><td>13</td><td>80.62 (77.74-83.20)</td><td>74.7</td><td>0.1876</td></tr><tr><td>- &gt;52 weeks</td><td>1,434</td><td>4</td><td>45.17 (36.41-54.24)</td><td>82.3</td><td></td><td>1,434</td><td>4</td><td>77.10 (70.21-82.79)</td><td>74.3</td><td></td></tr><tr><td colspan=\"11\">Sample size</td></tr><tr><td>- n ≤ 200</td><td>633</td><td>6</td><td>46.25 (36.18-56.63)</td><td>76.7</td><td>0.9595</td><td>564</td><td>5</td><td>82.33 (75.43-87.61)</td><td>53.0</td><td>0.6440</td></tr><tr><td>- 200 &lt; n ≤ 300</td><td>1,121</td><td>4</td><td>44.79 (35.78-54.14)</td><td>79.6</td><td></td><td>1,121</td><td>4</td><td>80.33 (73.10-85.98)</td><td>74.9</td><td></td></tr><tr><td>- 300 &lt; n ≤ 400</td><td>1,134</td><td>3</td><td>47.00 (39.86-54.27)</td><td>48.3</td><td></td><td>1,134</td><td>3</td><td>78.07 (62.30-88.47)</td><td>88.4</td><td></td></tr><tr><td>- n &gt; 400</td><td>2,636</td><td>5</td><td>46.38 (39.12-53.79)</td><td>89.8</td><td></td><td>2,636</td><td>5</td><td>78.75 (73.57-83.14)</td><td>83.9</td><td></td></tr></table>",
+      "rows": [
+        [
+          "Non-DM"
+        ],
+        [
+          "Overall",
+          "3,179",
+          "9",
+          "14.06 (12.19-16.17)",
+          "44.7",
+          "-",
+          "3,179",
+          "9",
+          "30.09 (25.57-35.03)",
+          "81.6",
+          "-"
+        ],
+        [
+          "Duration of the study"
+        ],
+        [
+          "- ≤52 weeks",
+          "367",
+          "2",
+          "14.44 (2.49-52.69)",
+          "0",
+          "0.9620",
+          "367",
+          "2",
+          "32.12 (5.28-80.09)",
+          "74.4",
+          "0.7343"
+        ],
+        [
+          "- >52 weeks",
+          "2,812",
+          "7",
+          "14.16 (11.73-16.98)",
+          "58.2",
+          "",
+          "2,812",
+          "7",
+          "29.69 (24.25-35.78)",
+          "83.9",
+          ""
+        ],
+        [
+          "Sample size"
+        ],
+        [
+          "- n ≤ 200",
+          "583",
+          "4",
+          "16.81 (11.61-23.71)",
+          "48.1",
+          "0.2082",
+          "583",
+          "4",
+          "33.53 (25.03-43.25)",
+          "63.2",
+          "0.4332"
+        ],
+        [
+          "- 200 < n ≤ 500",
+          "864",
+          "3",
+          "13.66 (9.36-19.50)",
+          "0",
+          "",
+          "864",
+          "3",
+          "29.87 (19.21-43.28)",
+          "79.6",
+          ""
+        ],
+        [
+          "- n > 500",
+          "1,732",
+          "2",
+          "12.93 (5.64-26.95)",
+          "39.7",
+          "",
+          "1,732",
+          "2",
+          "25.84 (3.23-78.44)",
+          "94.3",
+          ""
+        ],
+        [
+          "DM"
+        ],
+        [
+          "Overall",
+          "5,524",
+          "18",
+          "46.07 (42.88-49.29)",
+          "79.4",
+          "-",
+          "5,455",
+          "17",
+          "79.77 (77.27-82.06)",
+          "76.3",
+          "-"
+        ],
+        [
+          "Duration of the study"
+        ],
+        [
+          "- ≤52 weeks",
+          "4,090",
+          "14",
+          "46.35 (42.52-50.22)",
+          "79.0",
+          "0.7715",
+          "4,021",
+          "13",
+          "80.62 (77.74-83.20)",
+          "74.7",
+          "0.1876"
+        ],
+        [
+          "- >52 weeks",
+          "1,434",
+          "4",
+          "45.17 (36.41-54.24)",
+          "82.3",
+          "",
+          "1,434",
+          "4",
+          "77.10 (70.21-82.79)",
+          "74.3",
+          ""
+        ],
+        [
+          "Sample size"
+        ],
+        [
+          "- n ≤ 200",
+          "633",
+          "6",
+          "46.25 (36.18-56.63)",
+          "76.7",
+          "0.9595",
+          "564",
+          "5",
+          "82.33 (75.43-87.61)",
+          "53.0",
+          "0.6440"
+        ],
+        [
+          "- 200 < n ≤ 300",
+          "1,121",
+          "4",
+          "44.79 (35.78-54.14)",
+          "79.6",
+          "",
+          "1,121",
+          "4",
+          "80.33 (73.10-85.98)",
+          "74.9",
+          ""
+        ],
+        [
+          "- 300 < n ≤ 400",
+          "1,134",
+          "3",
+          "47.00 (39.86-54.27)",
+          "48.3",
+          "",
+          "1,134",
+          "3",
+          "78.07 (62.30-88.47)",
+          "88.4",
+          ""
+        ],
+        [
+          "- n > 400",
+          "2,636",
+          "5",
+          "46.38 (39.12-53.79)",
+          "89.8",
+          "",
+          "2,636",
+          "5",
+          "78.75 (73.57-83.14)",
+          "83.9",
+          ""
+        ]
+      ],
+      "caption": "Table 1. Pooled prevalence of suboptimal therapeutic response in weight reduction",
+      "headers": [
+        "",
+        "Sample size, n",
+        "Studies, n",
+        "≥5% Weight reduction (%) (95% CI)",
+        "I² (%)",
+        "Subgroup difference",
+        "Sample size, n",
+        "Studies, n",
+        "≥10% Weight reduction (%) (95% CI)",
+        "I² (%)",
+        "Subgroup difference"
+      ],
+      "table_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:table:001",
+      "row_count": 19,
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "column_count": 11,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        143
+      ],
+      "text_summary": "Table 1. Pooled prevalence of suboptimal therapeutic response in weight reduction Columns: , Sample size, n, Studies, n, ≥5% Weight reduction (%) (95% CI), I² (%), Subgroup difference, Sample size, n, Studies, n, ≥10% Weight reduction (%) (95% CI), I² (%), Subgroup difference Non-DM Overall; Sample size, n=3,179; Studies, n=9; ≥5% Weight reduction (%) (95% CI)=14.06 (12.19-16.17); I² (%)=44.7; Subgroup difference=-; Sample size, n=3,179; Studies, n=9; ≥10% Weight reduction (%) (95% CI)=30.09 (25.57-35.03); I² (%)=81.6; Subgroup difference=- Duration of the study"
+    },
+    {
+      "html": "<table><tr><td></td><td>Sample size, n</td><td>Studies, n</td><td>HbA1c ≤ 6.5% (%) (95% CI)</td><td>I² (%)</td><td>Subgroup difference</td><td>Sample size, n</td><td>Studies, n</td><td>HbA1c ≤ 7% (%) (95% CI)</td><td>I² (%)</td><td>Subgroup difference</td></tr><tr><td>Overall</td><td>5,470</td><td>17</td><td>38.34 (30.82-46.45)</td><td>96.30</td><td>-</td><td>5,470</td><td>17</td><td>22.47 (17.00-29.09)</td><td>95.70</td><td>-</td></tr><tr><td colspan=\"11\">Duration of the study</td></tr><tr><td>- ≤52 weeks</td><td>4,040</td><td>13</td><td>39.08 (29.88-49.12)</td><td>96.4</td><td>0.7057</td><td>4,040</td><td>13</td><td>22.80 (16.25-31.01)</td><td>96.0</td><td>0.8107</td></tr><tr><td>- &gt;52 weeks</td><td>1,430</td><td>4</td><td>35.93 (19.22-56.92)</td><td>95.8</td><td></td><td>1,430</td><td>4</td><td>21.41 (9.38-41.76)</td><td>93.6</td><td></td></tr><tr><td colspan=\"11\">Sample size</td></tr><tr><td>- n ≤ 200</td><td>583</td><td>5</td><td>28.74 (14.47-49.02)</td><td>89.1</td><td>0.0198</td><td>583</td><td>5</td><td>15.22 (6.77-30.76)</td><td>81.8</td><td>0.0038</td></tr><tr><td>- 200 &lt; n ≤ 300</td><td>1,121</td><td>4</td><td>31.27 (20.19-45.00)</td><td>89.0</td><td></td><td>1,121</td><td>4</td><td>16.38 (9.63-26.50)</td><td>81.4</td><td></td></tr><tr><td>- 300 &lt; n ≤ 400</td><td>1,130</td><td>3</td><td>44.32 (36.58-52.34)</td><td>56.9</td><td></td><td>1,130</td><td>3</td><td>29.45 (22.00-38.19)</td><td>65.7</td><td></td></tr><tr><td>- n &gt; 400</td><td>2,636</td><td>5</td><td>50.45 (33.11-67.67)</td><td>98.1</td><td></td><td>2,636</td><td>5</td><td>32.66 (19.87-48.69)</td><td>97.6</td><td></td></tr></table>",
+      "rows": [
+        [
+          "Overall",
+          "5,470",
+          "17",
+          "38.34 (30.82-46.45)",
+          "96.30",
+          "-",
+          "5,470",
+          "17",
+          "22.47 (17.00-29.09)",
+          "95.70",
+          "-"
+        ],
+        [
+          "Duration of the study"
+        ],
+        [
+          "- ≤52 weeks",
+          "4,040",
+          "13",
+          "39.08 (29.88-49.12)",
+          "96.4",
+          "0.7057",
+          "4,040",
+          "13",
+          "22.80 (16.25-31.01)",
+          "96.0",
+          "0.8107"
+        ],
+        [
+          "- >52 weeks",
+          "1,430",
+          "4",
+          "35.93 (19.22-56.92)",
+          "95.8",
+          "",
+          "1,430",
+          "4",
+          "21.41 (9.38-41.76)",
+          "93.6",
+          ""
+        ],
+        [
+          "Sample size"
+        ],
+        [
+          "- n ≤ 200",
+          "583",
+          "5",
+          "28.74 (14.47-49.02)",
+          "89.1",
+          "0.0198",
+          "583",
+          "5",
+          "15.22 (6.77-30.76)",
+          "81.8",
+          "0.0038"
+        ],
+        [
+          "- 200 < n ≤ 300",
+          "1,121",
+          "4",
+          "31.27 (20.19-45.00)",
+          "89.0",
+          "",
+          "1,121",
+          "4",
+          "16.38 (9.63-26.50)",
+          "81.4",
+          ""
+        ],
+        [
+          "- 300 < n ≤ 400",
+          "1,130",
+          "3",
+          "44.32 (36.58-52.34)",
+          "56.9",
+          "",
+          "1,130",
+          "3",
+          "29.45 (22.00-38.19)",
+          "65.7",
+          ""
+        ],
+        [
+          "- n > 400",
+          "2,636",
+          "5",
+          "50.45 (33.11-67.67)",
+          "98.1",
+          "",
+          "2,636",
+          "5",
+          "32.66 (19.87-48.69)",
+          "97.6",
+          ""
+        ]
+      ],
+      "caption": "Table 2. Pooled prevalence of suboptimal therapeutic response in HbA1c reduction",
+      "headers": [
+        "",
+        "Sample size, n",
+        "Studies, n",
+        "HbA1c ≤ 6.5% (%) (95% CI)",
+        "I² (%)",
+        "Subgroup difference",
+        "Sample size, n",
+        "Studies, n",
+        "HbA1c ≤ 7% (%) (95% CI)",
+        "I² (%)",
+        "Subgroup difference"
+      ],
+      "table_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:table:002",
+      "row_count": 9,
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+      "column_count": 11,
+      "section_type": "DISCUSSION",
+      "source_lines": [
+        149
+      ],
+      "text_summary": "Table 2. Pooled prevalence of suboptimal therapeutic response in HbA1c reduction Columns: , Sample size, n, Studies, n, HbA1c ≤ 6.5% (%) (95% CI), I² (%), Subgroup difference, Sample size, n, Studies, n, HbA1c ≤ 7% (%) (95% CI), I² (%), Subgroup difference Overall; Sample size, n=5,470; Studies, n=17; HbA1c ≤ 6.5% (%) (95% CI)=38.34 (30.82-46.45); I² (%)=96.30; Subgroup difference=-; Sample size, n=5,470; Studies, n=17; HbA1c ≤ 7% (%) (95% CI)=22.47 (17.00-29.09); I² (%)=95.70; Subgroup difference=- Duration of the study - ≤52 weeks; Sample size, n=4,040; Studies, n=13; HbA1c ≤ 6.5% (%) (95% CI)=39.08 (29.88-49.12); I² (%)=96.4; Subgroup difference=0.7057; Sample size, n=4,040; Studies, n=13; HbA1c ≤ 7% (%) (95% CI)=22.80 (16.25-31.01); I² (%)=96.0; Subgroup difference=0.8107"
+    },
+    {
+      "html": "<table><tr><td>REAGENT or RESOURCE</td><td>SOURCE</td><td>IDENTIFIER</td></tr><tr><td colspan=\"3\">Software and algorithms</td></tr><tr><td>RStudio</td><td>Posit</td><td>https://posit.co/download/rstudio-mobile/</td></tr><tr><td>STATA</td><td>STATA</td><td>https://www.stata.com/</td></tr><tr><td>Medline (Ovid)</td><td>U.S. National Library of Medicine</td><td>https://www.wolterskluwer.com/en/solutions/ovid/ovid-medline-901</td></tr><tr><td>Embase (Ovid)</td><td>Elsevier</td><td>https://www.wolterskluwer.com/en/solutions/ovid/embase-903</td></tr><tr><td>BioRender</td><td>bioRender</td><td>https://www.biorender.com/</td></tr><tr><td colspan=\"3\">Other</td></tr><tr><td>Outcomes of the randomized controlled trials included in this study</td><td>NIH National Library of Medicine</td><td>https://clinicaltrials.gov/</td></tr><tr><td>Published randomized controlled trials for extraction of data</td><td>PubMed</td><td>https://pubmed.ncbi.nlm.nih.gov/</td></tr></table>",
+      "rows": [
+        [
+          "Software and algorithms"
+        ],
+        [
+          "RStudio",
+          "Posit",
+          "https://posit.co/download/rstudio-mobile/"
+        ],
+        [
+          "STATA",
+          "STATA",
+          "https://www.stata.com/"
+        ],
+        [
+          "Medline (Ovid)",
+          "U.S. National Library of Medicine",
+          "https://www.wolterskluwer.com/en/solutions/ovid/ovid-medline-901"
+        ],
+        [
+          "Embase (Ovid)",
+          "Elsevier",
+          "https://www.wolterskluwer.com/en/solutions/ovid/embase-903"
+        ],
+        [
+          "BioRender",
+          "bioRender",
+          "https://www.biorender.com/"
+        ],
+        [
+          "Other"
+        ],
+        [
+          "Outcomes of the randomized controlled trials included in this study",
+          "NIH National Library of Medicine",
+          "https://clinicaltrials.gov/"
+        ],
+        [
+          "Published randomized controlled trials for extraction of data",
+          "PubMed",
+          "https://pubmed.ncbi.nlm.nih.gov/"
+        ]
+      ],
+      "caption": "KEY RESOURCES TABLE",
+      "headers": [
+        "REAGENT or RESOURCE",
+        "SOURCE",
+        "IDENTIFIER"
+      ],
+      "table_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:table:003",
+      "row_count": 9,
+      "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:031",
+      "column_count": 3,
+      "section_type": "METHODS",
+      "source_lines": [
+        274
+      ],
+      "text_summary": "KEY RESOURCES TABLE Columns: REAGENT or RESOURCE, SOURCE, IDENTIFIER REAGENT or RESOURCE=Software and algorithms REAGENT or RESOURCE=RStudio; SOURCE=Posit; IDENTIFIER=https://posit.co/download/rstudio-mobile/ REAGENT or RESOURCE=STATA; SOURCE=STATA; IDENTIFIER=https://www.stata.com/"
+    }
+  ]
+}

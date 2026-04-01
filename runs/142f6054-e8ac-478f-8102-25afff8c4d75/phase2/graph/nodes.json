@@ -1,0 +1,2946 @@
+[
+  {
+    "label": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "At six months, the intervention group had a greater medication adherence score than usual care.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Dale 2015a followed up 116 participants for six months and found that participants in the intervention group had a greater medication adherence score (mean diDerence (MD) 0.58,95% ",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:001",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "At eight weeks, the control group had a 4.09-fold higher risk of low medication adherence than the intervention group (RR 4.09, 95% CI 1.82 to 9.18; p < 0.001).",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Khonsari 2015 (62 participants) reported that \"the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the interve",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:002",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Mobile text messaging may have little or no effect on medication adherence for secondary prevention of cardiovascular disease compared with usual care, though the evidence is very ",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "There appears to be little or no diDerence between mobile text messaging and usual care in improving medication adherence for secondary prevention of CVD.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:003",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "limitation_signal"
+  },
+  {
+    "label": "In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:004",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "At 90 days, Ni 2022 found that the intervention group had a significantly greater reduction in medication non-adherence score than the control group (mean decrease −1.58 vs −0.08; ",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:005",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "At 60 days, Ross 2021 found no difference in medication adherence scores between intervention and control groups.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Ross 2021 showed no diDerences in medication adherence scores between intervention and control groups at 60 days (MD −0.3,95% CI −0.83 to 0.23; P = 0.27).",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:006",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Improvement in medication adherence was observed in 10 of the 18 included studies.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Of the 18 studies, improvement in medication adherence were observed in 10 studies (Bae 2021; Chen 2019; Dale 2015a; Fang 2016; Kamal 2015; Khonsari 2015; Ni 2022; Pandey 2017; Par",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:007",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:082",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "There was significant heterogeneity across studies in how medication adherence was measured and when it was assessed.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "methodological",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "We found significant heterogeneity amongst studies in terms of measurement approach and timing of assessment.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:008",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:082",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Across 18 studies, mobile phone text messaging showed mixed effects on medication adherence versus usual care: 10 studies reported a beneficial effect, while 8 found either a reduc",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "mixed",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Ten out of 18 studies showed a beneficial eDect of mobile phone text messaging for medication adherence compared to usual care, whereas the other eight studies showed either a redu",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:009",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:012",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Overall, the evidence is very uncertain about the effects of mobile phone text messaging on medication adherence compared with usual care.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Overall, the evidence is very uncertain about the eDects of mobile phone text messaging for medication adherence when compared to usual care.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:010",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:012",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Compared with usual care, text messaging showed little to no effect on systolic blood pressure and diastolic blood pressure in random-effects meta-analyses; fixed-effect sensitivit",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "efficacy"
+  },
+  {
+    "label": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:011",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Text messaging may have little to no effect on heart rate compared with usual care, but the evidence is very uncertain.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:012",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "efficacy"
+  },
+  {
+    "label": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.74",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:012",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Text messaging may have little to no effect on LDL cholesterol compared with usual care.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:013",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "efficacy"
+  },
+  {
+    "label": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:013",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In fixed-effect sensitivity analysis, text messaging may slightly reduce LDL cholesterol compared with usual care, but the evidence is very uncertain.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:014",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "efficacy"
+  },
+  {
+    "label": "When using a fixed-eDect model in our sensitivity analysis, we found that the evidence is very uncertain for the eDect of text messaging on LDL cholesterol compared to usual care (",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:014",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Text messaging may have little to no effect on non-fatal cardiovascular events compared with usual care.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:015",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "cardiovascular"
+  },
+  {
+    "label": "We found very lowcertainty evidence that text messaging may have little to no eDect on non-fatal cardiovascular events.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:015",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:016",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "The review assessed all included studies as high risk of bias because each had at least one domain judged unclear or high risk.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:017",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "methodological",
+    "section_type": "RESULTS",
+    "theme_bucket": "all"
+  },
+  {
+    "label": "We assessed risk of bias for all studies as high, as all studies had at least one domain at unclear or high risk of bias.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:017",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "No included study evaluated text messaging beyond 12 months, limiting long-term conclusions.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:018",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "limitation_signal"
+  },
+  {
+    "label": "no studies assessed the eDects of text messaging in low-income countries or beyond the 12-month follow-up.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:018",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:019",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In Quilici 2013, text messaging might reduce medication non-adherence versus control/usual care, based on objective aspirin adherence measured by platelet function testing (OR 0.43",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Quilici 2013 also objectively measured aspirin adherence by platelet function testing. They found that text messaging might result in a reduction in non-adherence to medication (OR",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:019",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not ",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:020",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "The review's evidence base did not establish applicability to low-income countries, limiting generalizability.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:021",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "limitation_signal"
+  },
+  {
+    "label": "It is therefore unclear whether the results would apply to low-income countries.",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:021",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In 18 randomized controlled trials (8136 participants) of people with cardiovascular disease, text messaging versus usual care showed mixed effects on medication adherence: 10 stud",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "METADATA",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either ",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:022",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:023",
+    "degraded": false,
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "methodological",
+    "section_type": "RESULTS",
+    "theme_bucket": "difference"
+  },
+  {
+    "label": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
+    "stance": "support",
+    "node_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final-evidence:023",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with mon",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:001",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "bupropion"
+  },
+  {
+    "label": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:001",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "No direct evidence was identified to demonstrate a significant additive benefit of intensive behavioral therapy (IBT) alongside GLP-1 therapy.",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:002",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "gap",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "additive"
+  },
+  {
+    "label": "First, regarding the use of intensive behavioral therapy (IBT) alongside GLP-1 ( + ) , no direct evidence was identified to demonstrate a significant additive benefit.",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:002",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:043",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Some FDA-approved obesity medications can be effective for long-term use, with continued treatment supporting substantial weight loss and a small increase in serious adverse events",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:003",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Obesity medications are safe and effective when used long-term.",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:003",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:043",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In adults with overweight or obesity, semaglutide probably causes a large reduction in body weight (about 12.3 kg on average).",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:004",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Semaglutide probably results in a large reduction in body weight, by about 12.3 k g on average (mean difference 12.27 kg lower; 95% CI 12.77 to 12.62 lower; moderate certainty; 7 s",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:004",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:020",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization requi",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:005",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "OTHER",
+    "theme_bucket": "limitation_signal"
+  },
+  {
+    "label": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, w",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:005",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In adults with overweight or obesity and type 2 diabetes, obesity medications probably result in a large increase in the proportion achieving 5% weight loss.",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:006",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Obesity medications probably result in a large increase in the proportion achieving 5% weight loss (about 329 more per 1000;95% CI 237 to 439 more; moderate certainty; 9 studies, n",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:006",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:031",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In adults with overweight or obesity and MASLD/MASH, GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000; 95% CI 106 to 713 mo",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:007",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Resolution of fatty liver/MASH: GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000;95% CI 106 to 713 more; very low certainty",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:007",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:028",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In adults with overweight or obesity, liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss, but the certainty of evidence is low.",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:008",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; ",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:008",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:019",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In adults with overweight or obesity and HFpEF, GLP-1 receptor agonists probably produce a small reduction in composite heart failure events.",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:009",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; ",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:009",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:027",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Tirzepatide probably results in a large reduction in body weight percentage in adults with overweight or obesity.",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:010",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Tirzepatide probably results in a large reduction in body weight percentage (mean difference 11.92% points lower; 95% CI 11.98 to 11.85 lower; high certainty; 5 studies, n = 2525 )",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:010",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:021",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major ad",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "quality_of_life"
+  },
+  {
+    "label": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small r",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:011",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may moderately reduce overall osteoarthritis symptoms as measured by the WOMAC total score.",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:012",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mea",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:012",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Among adults with obesity who were initially treated with an obesity medication for at least 1 year, continuing treatment leads to greater body weight reduction than stopping treat",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:013",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Body weight: Results in a large reduction in body weight, of about 16 kg more than stopping treatment (mean difference 16.38 k g lower; 95% CI 17.41 to 15.36 lower; high certainty;",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:013",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:023",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, there",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:014",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "mechanism",
+    "section_type": "RESULTS",
+    "theme_bucket": "mechanism"
+  },
+  {
+    "label": "Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological co",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:014",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic par",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:015",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:015",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Semaglutide is associated with a reduction in major adverse cardiovascular events (MACE), about 20% in pooled analyses or roughly 16 fewer events per 1,000 in one study, suggesting",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:016",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:016",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final:017",
+    "degraded": false,
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "weight_loss_vs_placebo"
+  },
+  {
+    "label": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+    "stance": "support",
+    "node_id": "047df938-9adf-4249-b4ff-f329659c4149:final-evidence:017",
+    "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major ad",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "quality_of_life"
+  },
+  {
+    "label": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small r",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:001",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "The review reported a risk-of-bias summary for the included trials, but the individual studies showed mixed low, unclear, and high risk-of-bias judgments across domains rather than",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:002",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "methodological",
+    "section_type": "RESULTS",
+    "theme_bucket": "across"
+  },
+  {
+    "label": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:002",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "The meta-analysis found no publication bias.",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:003",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "methodological",
+    "section_type": "RESULTS",
+    "theme_bucket": "analyses"
+  },
+  {
+    "label": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:003",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In pooled semaglutide analyses, substantial proportions of patients failed to reach weight-loss targets: 46.1% of patients with T2DM did not achieve 25% weight reduction, and among",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "achieve"
+  },
+  {
+    "label": "Lastly, among the patients with T2DM, 46.1% 95% CI: 42.9-49.3; I 2:76.4% ) did not achieve 25% weight reduction (Table 1).",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:004",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:012",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In a pooled analysis of 5,470 patients with T2DM treated with semaglutide (mostly 1 mg weekly), 38.3% did not achieve HbA1c reduction below 6.5% and 22.5% did not achieve HbA1c red",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , res",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:005",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to achi",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compar",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:006",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively.",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:007",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively.",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:007",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "RESULTS",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "Discontinuation rates of semaglutide due to overall adverse events (AEs) and gastrointestinal-related AEs were 7.4% ( 95% CI 6.0-9.2; I 2:93.6% ) and 4.7% ( 95% CI: 3.7-5.9; I 2:89",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:008",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In pooled semaglutide trial data, gastrointestinal adverse events—nausea, diarrhea, constipation, and vomiting—were reported at higher pooled prevalence in patients without type 2 ",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:009",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "RESULTS",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "Such AEs were more noticeable in patients without T2DM, nausea ( 32.0% [ 95% CI: 20.9-45.6; I 2:98.9% ] _ i ), diarrhea ( 19.9% [ 95% CI: 13.5-28.4; I 2:98.5% ] ), constipation ( 1",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:009",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, there",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "mechanism",
+    "section_type": "RESULTS",
+    "theme_bucket": "mechanism"
+  },
+  {
+    "label": "Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological co",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:010",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic par",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:011",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients a",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "between"
+  },
+  {
+    "label": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; further",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:012",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Semaglutide is associated with a reduction in major adverse cardiovascular events (MACE), about 20% in pooled analyses or roughly 16 fewer events per 1,000 in one study, suggesting",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:013",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:013",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Across semaglutide trials, gastrointestinal adverse events were the most common, with nausea most frequent (21.8%), followed by diarrhea (13.5%), constipation (9.8%), and vomiting ",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:014",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% )",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:014",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In semaglutide trials, gallbladder-related and hepatic adverse events were uncommon at about 1% to 2% of cases, and acute pancreatitis was rare at <1%.",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:015",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "Other AEs, including gallbladder and hepatic events, occurred in 1% - 2% of cases, while acute pancreatitis was rare ( < 1% ) .",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:015",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In a meta-analysis of semaglutide obesity studies, the proportion of patients not achieving specified weight-loss thresholds differed significantly between those with and without T",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:016",
+    "degraded": false,
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "However, the lack of weight loss remains significantly different between patients with and without T2DM.",
+    "stance": "support",
+    "node_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final-evidence:016",
+    "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "In the REPAIR randomized trial, adults with type 2 diabetes are randomized to standard of care or a 52-week, 2-phase plant-based intensive lifestyle intervention targeting 15% weig",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:001",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, follo",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:001",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "The Diabetes Prevention Program (DPP) was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years, and Look AHEAD reported 11% remission after 1 year.",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:002",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "efficacy"
+  },
+  {
+    "label": "This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:002",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36%",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:003",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other card",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:004",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned with",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:005",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:005",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, then",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:006",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for wei",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:006",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Participants’ individualized weight-maintenance calorie goals were calculated using the Mifflin St. Jeor equation based on age, sex, weight, and height with adjustment for physical",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:007",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "OTHER",
+    "theme_bucket": "activity"
+  },
+  {
+    "label": "Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainde",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:007",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) ",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:008",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "OTHER",
+    "theme_bucket": "advised"
+  },
+  {
+    "label": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day wit",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:008",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In type 2 diabetes, remission has become a therapeutic goal, and intensive lifestyle interventions targeting about 15% weight loss, along with bariatric surgery, are presented as e",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:009",
+    "degraded": false,
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "mechanism",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effe",
+    "stance": "support",
+    "node_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-evidence:009",
+    "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+    "node_type": "evidence",
+    "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "In adults with overweight or obesity, liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss, but the certainty of evidence is low.",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:001",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; ",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:001",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:019",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, there",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:002",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "mechanism",
+    "section_type": "RESULTS",
+    "theme_bucket": "mechanism"
+  },
+  {
+    "label": "Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological co",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:002",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic par",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:003",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:003",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:004",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "weight_loss_vs_placebo"
+  },
+  {
+    "label": "Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:004",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In placebo-controlled trials, GLP-1 receptor agonists were associated with a significantly higher likelihood of weight loss than placebo.",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:005",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ).",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:005",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In one included study, dulaglutide was less effective for weight reduction than the comparator drug studied.",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:006",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "The research revealed that dulaglutide is less effective in reducing weight than other drugs (OR: 0.11, CI: 0.06-0.19, P value < . 0001 ).",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:006",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight red",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:007",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:008",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910)",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:008",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:009",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively).",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:009",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "A meta-analysis of 16 placebo-controlled randomized controlled trials involving 7,024 participants found that GLP-1 receptor agonists significantly increased the likelihood of weig",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:010",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "This meta-analysis of 16 RCTs involving 7024 participants found that GLP-1 agonists effectively lowered body weight compared with placebo.",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:010",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In the cited Lingvay et al. study, a higher proportion of tirzepatide users lost weight than semaglutide users (62% vs 51%).",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:011",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Lingvay et al found that 62% of those who used tirzepatide and 51% of those who used semaglutide lost weight.[18]",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:011",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In RCT meta-analyses, semaglutide and tirzepatide ranked highest and showed greater weight-loss efficacy than other GLP-1-based agents; tirzepatide is a dual GIP/GLP-1 receptor ago",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:012",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists.",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:012",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In a meta-analysis of randomized controlled trials, GLP-1 receptor agonists are more effective than placebo for inducing weight loss.",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:013",
+    "degraded": false,
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo.",
+    "stance": "support",
+    "node_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final-evidence:013",
+    "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantly l",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "infection_outcomes"
+  },
+  {
+    "label": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:001",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In the 1-year dapagliflozin study, the test group had significantly higher medication adherence than controls (72.75% vs 63.23%).",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:002",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "A 1-year follow-up period may not capture long-term adherence patterns.",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Moreover, the 1-year follow-up period may be insufcient to capture long-term intervention efects on medication adherence and clinical outcomes.",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:003",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In male heart failure patients on dapagliflozin, post-urination external genital cleaning was associated with better medication adherence versus routine care and with reduced medic",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medicatio",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:004",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "At 1 year, the dapaglifozin test group had a higher proportion of patients with good medication adherence than the control group, and the difference was statistically significant.",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "OTHER",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherenc",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:005",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Active self-initiated external genital cleaning after urination significantly improves dapagliflozin medication adherence in male heart failure patients, likely by reducing genital",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients.",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:006",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In male heart failure patients treated with dapaglifozin, post-urination external genital cleaning was effective in reducing genital fungal infections while also alleviating medica",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:007",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "infection_outcomes"
+  },
+  {
+    "label": "Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs.",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:007",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In the dapagliflozin study, the BMQ-Specific medication-belief total score differed significantly after 1 year, and both groups’ scores were higher than baseline; the source excerp",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:008",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "mixed",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "OTHER",
+    "theme_bucket": "medication_beliefs"
+  },
+  {
+    "label": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group aft",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:008",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In male heart failure patients receiving dapagliflozin, simple post-urination external genital cleaning was reported to significantly reduce the 1-year incidence of male genital fu",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:009",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "infection_outcomes"
+  },
+  {
+    "label": "During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control gr",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:009",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:020",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "A 1-year follow-up period may be insufficient to capture long-term adherence patterns.",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:010",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "the 1-year follow-up period may not capture long-term adherence patterns.",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:010",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:024",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In a multicenter randomized, single-blind, parallel-controlled study of male heart failure patients receiving dapagliflozin, post-urination external genital cleaning significantly ",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:011",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "OTHER",
+    "theme_bucket": "infection_outcomes"
+  },
+  {
+    "label": "risk ratio (RR), was 0.2495% CI: 0.08-0.67",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:011",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:020",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In a 1-year multicenter randomized single-blind parallel-controlled study of male heart failure patients on dapagliflozin, post-urination external genital cleaning improved medicat",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012",
+    "degraded": false,
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "OTHER",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "Cohen’s d , was 0.2195% CI: 0.12-0.30",
+    "stance": "support",
+    "node_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final-evidence:012",
+    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "node_type": "evidence",
+    "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "A meta-analysis of 26 studies found no significant change in left ventricular mass index (LVMi) after kidney transplantation, but the evidence is limited by methodological limitati",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:001",
+    "degraded": false,
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "cardiac_structure"
+  },
+  {
+    "label": "meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation",
+    "stance": "support",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-evidence:001",
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_type": "evidence",
+    "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
+    "degraded": false,
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "direction": "mixed",
+    "node_type": "claim",
+    "claim_type": "gap",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "gap"
+  },
+  {
+    "label": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction)",
+    "stance": "support",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-evidence:002",
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_type": "evidence",
+    "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used as ",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003",
+    "degraded": false,
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "limitation_signal"
+  },
+  {
+    "label": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) ",
+    "stance": "support",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-evidence:003",
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_type": "evidence",
+    "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+    "degraded": false,
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "functional_capacity"
+  },
+  {
+    "label": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo",
+    "stance": "support",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-evidence:004",
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_type": "evidence",
+    "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "A pooled analysis of DEFINE-HF and PRESERVED-HF reported improvements in KCCQ scores regardless of ejection fraction.",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005",
+    "degraded": false,
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "quality_of_life"
+  },
+  {
+    "label": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+    "stance": "support",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-evidence:005",
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_type": "evidence",
+    "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some tria",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
+    "degraded": false,
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "limitation",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "cardiac_structure"
+  },
+  {
+    "label": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have",
+    "stance": "support",
+    "node_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final-evidence:006",
+    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+    "node_type": "evidence",
+    "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "In this phase 1 study of healthy Chinese subjects, HBM9378 had a comparable overall TEAE incidence to placebo, with no evidence of increased safety risk.",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:001",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "The incidence of TEAEs in the HBM9378 dose groups was the same compared to that in the placebo group.",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:001",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:002",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events ",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "OTHER",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:003",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In healthy subjects, following single subcutaneous doses of HBM9378 from 20 mg to 900 mg, exposure (Cmax and AUC) increased near dose-proportionally with dose escalation.",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:004",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:004",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "HBM9378 had a mean half-life of 55.0–65.8 days, substantially longer than the reported half-life of tezepelumab (19.9–25.7 days).",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:005",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days).",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:005",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In healthy Chinese subjects, HBM9378 was safe and well tolerated after single subcutaneous dosing, and its long half-life may allow less frequent dosing and potentially improve adh",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "medication_adherence"
+  },
+  {
+    "label": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:006",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "The low incidence of anti-drug antibodies (ADA) suggests immunogenicity had minimal impact on the pharmacokinetic (PK) profile of HBM9378.",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:007",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "mechanism",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:007",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In a single-dose subcutaneous PK study of HBM9378, the coefficient of variation was low to moderate: CV% for Cmax ranged from 12.68% to 32.57%, and CV% for AUC (AUC_last and AUC_0-",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:008",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "OTHER",
+    "theme_bucket": "auc"
+  },
+  {
+    "label": "The coefficient of variation (CV%) of C_ max for HBM9378 ranged from 12.68% to 32.57%, and for AUC (both AUC_ last and AUC_ 0 - ) ranged from 13.40% to 26.70%, indicating low to mo",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:008",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "All 50 enrolled subjects completed administration of HBM9378 or placebo, yielding 100% treatment compliance with no interruptions in dosing.",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:009",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_vs_placebo"
+  },
+  {
+    "label": "All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing.",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:009",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:013",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In healthy subjects receiving single subcutaneous doses of HBM9378 from 20 to 900 mg, exposure (Cmax and AUC) increased in a near dose-proportional manner.",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:010",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "OTHER",
+    "theme_bucket": "auc"
+  },
+  {
+    "label": "The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max ",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:010",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatme",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:011",
+    "degraded": false,
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "OTHER",
+    "theme_bucket": "ada"
+  },
+  {
+    "label": "The overall incidence of ADA was 5.0% (2/40).",
+    "stance": "support",
+    "node_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final-evidence:011",
+    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+    "node_type": "evidence",
+    "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "In adults with overweight or obesity, liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss, but the certainty of evidence is low.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; ",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:001",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:019",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight red",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "agent_superiority"
+  },
+  {
+    "label": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:002",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas liraglu",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "mixed",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "limitation_signal"
+  },
+  {
+    "label": "Liraglutide 1.8mg exhibited significant reduction in weight when compared to other GLTs, with a mean difference of -2.30kg ([95% CI: -3.51, -1.09] , p = 0.0002 ) (Figure 3E), and a",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:003",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:004",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In subgroup analyses, liraglutide 1.2 mg was associated with a significantly smaller reduction in fasting plasma glucose than sulfonylureas and other GLP-1 receptor agonists.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "negative",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.2",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:005",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Liraglutide 1.8 mg significantly reduced weight relative to GLTs.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:006",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "30kg"
+  },
+  {
+    "label": "Similarly, for liraglutide 1.8mg , the original pooled analysis demonstrated a significant weight reduction relative to GLTs (mean difference: -2.30kg , [95% CI -3.51 to -1.09]; p ",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:006",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Liraglutide 1.2 mg produced a non-significant reduction in weight versus GLTs.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:007",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "24kg"
+  },
+  {
+    "label": "For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ).",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:007",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "There was no statistically significant difference in HbA1c reduction between liraglutide 1.8 mg and sulfonylureas.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "The difference in HbA1c reduction between liraglutide 1.2mg and sulfonylureas was not statistically significant (mean difference: -0.17% ; 95% CI: -0.49 to 0.16; p = 0.32 ).",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:008",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were ",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "mechanism",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), ",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:009",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo, while the pooled comparison versus OADs showed a non-significant reduction.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:010",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "RESULTS",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:010",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In the meta-analysis, liraglutide was associated with weight reduction, with comparator-specific effects: 1.2 mg showed significant reductions versus OADs and placebo but not versu",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "RESULTS",
+    "theme_bucket": "weight_loss_vs_placebo"
+  },
+  {
+    "label": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Lirag",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:011",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:012",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "methodological",
+    "section_type": "RESULTS",
+    "theme_bucket": "difference"
+  },
+  {
+    "label": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:012",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In this meta-analysis, liraglutide 1.8 mg resulted in a mean weight reduction of -2.81 kg compared with OADs, which is more substantial than the -2.56 kg reduction reported in a pr",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior me",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:013",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compare",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:014",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:015",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In a meta-analysis of liraglutide, the 1.8 mg dose significantly reduced both weight and HbA1c versus some comparators, and the 1.2 mg dose also showed significant weight and HbA1c",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "glycemic_control"
+  },
+  {
+    "label": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy wi",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:016",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "The meta-analysis addresses a critical evidence gap by providing a dose-specific evaluation of liraglutide 1.2 mg and 1.8 mg.",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:017",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "gap",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "2mg"
+  },
+  {
+    "label": "This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful in",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:017",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In the SCALE trial, liraglutide 1.8 mg produced a mean weight loss of 4.7% versus 6.0% with 3.0 mg, indicating that the lower dose had nearly equivalent weight-loss efficacy despit",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018",
+    "degraded": false,
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "direction": "mixed",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "DISCUSSION",
+    "theme_bucket": "weight_loss_effect"
+  },
+  {
+    "label": "the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equiva",
+    "stance": "support",
+    "node_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final-evidence:018",
+    "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+    "node_type": "evidence",
+    "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "paper",
+    "paper_weight": 1.0,
+    "is_abstract_only": false
+  },
+  {
+    "label": "In a post hoc analysis of CHANCE-2 among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA's benefit over clopidogrel-ASA for recurrent stroke increased as",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "stroke_outcomes"
+  },
+  {
+    "label": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 )",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:001",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In CHANCE-2, ticagrelor-ASA was more effective than clopidogrel-ASA for 90-day secondary prevention after minor ischemic stroke or TIA in CYP2C19 loss-of-function allele carriers, ",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "stroke_outcomes"
+  },
+  {
+    "label": "The Clopidogrel in High-Risk Patients with Acute Nondisabling Cerebrovascular Events II (CHANCE-2) trial showed that ticagrelor- ASA was more effective than clopidogrel-ASA for sec",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:002",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without incre",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "CONCLUSION",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that p",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:003",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a reduced risk of recurrent stroke in the low-insulin-resistance subgroup compa",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "efficacy",
+    "section_type": "OTHER",
+    "theme_bucket": "stroke_outcomes"
+  },
+  {
+    "label": "Overall, ticagrelor-ASA was associated with a20%reduced risk of recurrent stroke among included patients, compared with clopidogrel-ASA (HR 0.80,95%CI 0.65 to 0.99; Appendix 1, Tab",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:004",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a significantly lower 90-day recurrent stroke risk than clopidogrel-ASA in patient",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:005",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "mixed",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "OTHER",
+    "theme_bucket": "stroke_outcomes"
+  },
+  {
+    "label": "Compared with clopidogrel-ASA, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group (71[ 7.8% ]v. 36\\left[ 3.9% \\rig",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:005",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In a post hoc subgroup analysis of CHANCE-2 in CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA reduced 90-day recurrent stroke versus clopidogrel-ASA in ",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "mixed",
+    "node_type": "claim",
+    "claim_type": "comparison",
+    "section_type": "OTHER",
+    "theme_bucket": "stroke_outcomes"
+  },
+  {
+    "label": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:006",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "Within 90 days, severe or moderate bleeding rates were similar between ticagrelor-ASA and clopidogrel-ASA, with no evidence that insulin resistance status modified bleeding risk.",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "neutral",
+    "node_type": "claim",
+    "claim_type": "safety",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "safety_signal"
+  },
+  {
+    "label": "Rates of severe or moderate bleeding were similar regardless of treatment or insulin resistance group (p for interaction = 0.8 )",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:007",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+    "evidence_type": "statistical"
+  },
+  {
+    "label": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, patients with low insulin resistance had greater benefit from ticagrelor-ASA than fro",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008",
+    "degraded": false,
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "direction": "positive",
+    "node_type": "claim",
+    "claim_type": "epidemiological",
+    "section_type": "ABSTRACT",
+    "theme_bucket": "stroke_outcomes"
+  },
+  {
+    "label": "Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.",
+    "stance": "support",
+    "node_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final-evidence:008",
+    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+    "node_type": "evidence",
+    "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+    "evidence_type": "empirical"
+  },
+  {
+    "label": "mobile text messaging",
+    "node_id": "drug:mobile_text_messaging",
+    "drug_name": "mobile text messaging",
+    "node_type": "drug"
+  },
+  {
+    "label": "text messaging",
+    "node_id": "drug:text_messaging",
+    "drug_name": "text messaging",
+    "node_type": "drug"
+  },
+  {
+    "label": "bupropion-naltrexone",
+    "node_id": "drug:bupropion-naltrexone",
+    "drug_name": "bupropion-naltrexone",
+    "node_type": "drug"
+  },
+  {
+    "label": "semaglutide",
+    "node_id": "drug:semaglutide",
+    "drug_name": "semaglutide",
+    "node_type": "drug"
+  },
+  {
+    "label": "setmelanotide",
+    "node_id": "drug:setmelanotide",
+    "drug_name": "setmelanotide",
+    "node_type": "drug"
+  },
+  {
+    "label": "tirzepatide",
+    "node_id": "drug:tirzepatide",
+    "drug_name": "tirzepatide",
+    "node_type": "drug"
+  },
+  {
+    "label": "GLP-1 receptor agonists",
+    "node_id": "drug:glp-1_receptor_agonists",
+    "drug_name": "GLP-1 receptor agonists",
+    "node_type": "drug"
+  },
+  {
+    "label": "obesity medications",
+    "node_id": "drug:obesity_medications",
+    "drug_name": "obesity medications",
+    "node_type": "drug"
+  },
+  {
+    "label": "GLP-1 treatment",
+    "node_id": "drug:glp-1_treatment",
+    "drug_name": "GLP-1 treatment",
+    "node_type": "drug"
+  },
+  {
+    "label": "Liraglutide",
+    "node_id": "drug:liraglutide",
+    "drug_name": "Liraglutide",
+    "node_type": "drug"
+  },
+  {
+    "label": "obesity medication",
+    "node_id": "drug:obesity_medication",
+    "drug_name": "obesity medication",
+    "node_type": "drug"
+  },
+  {
+    "label": "placebo",
+    "node_id": "drug:placebo",
+    "drug_name": "placebo",
+    "node_type": "drug"
+  },
+  {
+    "label": "GLP-1 agonist",
+    "node_id": "drug:glp-1_agonist",
+    "drug_name": "GLP-1 agonist",
+    "node_type": "drug"
+  },
+  {
+    "label": "dulaglutide",
+    "node_id": "drug:dulaglutide",
+    "drug_name": "dulaglutide",
+    "node_type": "drug"
+  },
+  {
+    "label": "mazdutide",
+    "node_id": "drug:mazdutide",
+    "drug_name": "mazdutide",
+    "node_type": "drug"
+  },
+  {
+    "label": "SGLT2 inhibitors",
+    "node_id": "drug:sglt2_inhibitors",
+    "drug_name": "SGLT2 inhibitors",
+    "node_type": "drug"
+  },
+  {
+    "label": "dapagliflozin",
+    "node_id": "drug:dapagliflozin",
+    "drug_name": "dapagliflozin",
+    "node_type": "drug"
+  },
+  {
+    "label": "HBM9378",
+    "node_id": "drug:hbm9378",
+    "drug_name": "HBM9378",
+    "node_type": "drug"
+  },
+  {
+    "label": "tezepelumab",
+    "node_id": "drug:tezepelumab",
+    "drug_name": "tezepelumab",
+    "node_type": "drug"
+  },
+  {
+    "label": "DPP-4 inhibitors",
+    "node_id": "drug:dpp-4_inhibitors",
+    "drug_name": "DPP-4 inhibitors",
+    "node_type": "drug"
+  },
+  {
+    "label": "GLTs",
+    "node_id": "drug:glts",
+    "drug_name": "GLTs",
+    "node_type": "drug"
+  },
+  {
+    "label": "Liraglutide 1.2mg",
+    "node_id": "drug:liraglutide_1.2mg",
+    "drug_name": "Liraglutide 1.2mg",
+    "node_type": "drug"
+  },
+  {
+    "label": "Liraglutide 1.8mg",
+    "node_id": "drug:liraglutide_1.8mg",
+    "drug_name": "Liraglutide 1.8mg",
+    "node_type": "drug"
+  },
+  {
+    "label": "OADs",
+    "node_id": "drug:oads",
+    "drug_name": "OADs",
+    "node_type": "drug"
+  },
+  {
+    "label": "insulin",
+    "node_id": "drug:insulin",
+    "drug_name": "insulin",
+    "node_type": "drug"
+  },
+  {
+    "label": "sulfonylureas",
+    "node_id": "drug:sulfonylureas",
+    "drug_name": "sulfonylureas",
+    "node_type": "drug"
+  },
+  {
+    "label": "liraglutide 1.2 mg",
+    "node_id": "drug:liraglutide_1.2_mg",
+    "drug_name": "liraglutide 1.2 mg",
+    "node_type": "drug"
+  },
+  {
+    "label": "other GLP-1 RAs",
+    "node_id": "drug:other_glp-1_ras",
+    "drug_name": "other GLP-1 RAs",
+    "node_type": "drug"
+  },
+  {
+    "label": "liraglutide 1.8 mg",
+    "node_id": "drug:liraglutide_1.8_mg",
+    "drug_name": "liraglutide 1.8 mg",
+    "node_type": "drug"
+  },
+  {
+    "label": "liraglutide 3.0 mg",
+    "node_id": "drug:liraglutide_3.0_mg",
+    "drug_name": "liraglutide 3.0 mg",
+    "node_type": "drug"
+  },
+  {
+    "label": "clopidogrel",
+    "node_id": "drug:clopidogrel",
+    "drug_name": "clopidogrel",
+    "node_type": "drug"
+  },
+  {
+    "label": "clopidogrel-ASA",
+    "node_id": "drug:clopidogrel-asa",
+    "drug_name": "clopidogrel-ASA",
+    "node_type": "drug"
+  },
+  {
+    "label": "ticagrelor",
+    "node_id": "drug:ticagrelor",
+    "drug_name": "ticagrelor",
+    "node_type": "drug"
+  },
+  {
+    "label": "ticagrelor-ASA",
+    "node_id": "drug:ticagrelor-asa",
+    "drug_name": "ticagrelor-ASA",
+    "node_type": "drug"
+  }
+]

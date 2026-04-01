@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.897,
+      "content": "In adults with overweight or obesity and osteoarthritis: • Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ). • Pain (WOMAC pain score): GLP-1 treatment probably reduces pain scores, with fewer people having a pain outcome (about 274 fewer per 1000 with an unfavorable outcome; 95% CI 128 fewer to 467 fewer per 1000; moderate certainty; 1 study, n = 362 ). • Weight loss 5% : GLP-1 treatment probably results in a large increase in the proportion achieving at least 5% weight loss (about 415 more per 1000;95% CI 231 to 670 more; moderate certainty; 2 studies, n = 529 ). • Weight loss 10% : GLP-1 treatment probably results in a large increase in the proportion achieving a",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0022",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029"
+    },
+    {
+      "type": "chunk",
+      "score": 0.73,
+      "content": "TOS,OMA,and OAC suggest using GLP-1 receptor agonists compared to lifestyle interventions/placebo in adults aged 18 years or older with osteoarthritis (conditional recommendation for the intervention; low certainty of the evidence).",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0033",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:038"
+    },
+    {
+      "type": "chunk",
+      "score": 0.699,
+      "content": "In adults with overweight or obesity and OSA: • Apnea-hypopnea index (severity of OSA): GLP-1 ( + ) treatment probably reduces the apnea-hypopnea index (about 10 events per hour, meaning fewer breathing interruptions during sleep; mean difference 9.70 points lower; 95% CI 12.10 to 7.30 lower; moderatecertainty evidence; 3 studies, n = 747 ). • Serious adverse events: GLP-1 ( + ) treatment may result in a trivial reduction in serious adverse events (about 9 fewer events per 1000;95% CI 29 fewer to 36 more per 1000; low certainty evidence; 2 studies, n = 812 ). • Weight change ( % ) : GLP-1 ( + ) treatment probably results in a large reduction in percentage weight loss, of about 17% points more body weight lost compared with control (mean difference 16.74% points lower; 95% CI 18.11 to 15.36 lower; moderate-certainty evidence; 1 study, n = 469. ).",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0018",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:026"
+    },
+    {
+      "type": "chunk",
+      "score": 0.673,
+      "content": "• Serious adverse events: GLP-1 treatment may result in little to no effect in serious adverse events (about 41 more per 1000;95% CI 25 fewer to 160 more; very low certainty; 3 studies, n = 442 ). • Health-related quality of life: GLP-1 treatment may lead to a small improvement in quality of life (mean difference 2.49 points higher; 95% CI 0.62 to 4.34 higher; low certainty; 2 studies, n = 339 ).",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0021",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:028"
+    },
+    {
+      "type": "chunk",
+      "score": 0.643,
+      "content": "In adults with overweight or obesity and HFpEF: • Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; high certainty; 1 study, n = 17,604 ) . • Heart failure hospitalization: GLP-1 receptor agonists probably result in a small reduction in heart failure requiring hospitalization (about 3 fewer per 1000;95% CI 5 fewer to 1 more; moderate certainty; 1 study, n = 17,604 ) ). • Cardiovascular death: GLP-1 receptor agonists probably result in a small reduction in cardiovascular death (about 4 fewer per 1000;95% CI 8 fewer to 1 more; moderate cer-tainty; 3 studies, n = 18,864). • All-cause mortality: GLP-1 receptor agonists probably lead to a small reduction in all-cause mortality (about 8 fewer per 1000;95% CI 14 fewer to 3 fewer; high certainty; 3 studies, n = 18,864",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0019",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:027"
+    },
+    {
+      "type": "chunk",
+      "score": 0.63,
+      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002"
+    },
+    {
+      "type": "chunk",
+      "score": 0.625,
+      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+    },
+    {
+      "type": "chunk",
+      "score": 0.623,
+      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "chunk",
+      "score": 0.622,
+      "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+    },
+    {
+      "type": "chunk",
+      "score": 0.617,
+      "content": "Outcomes data for type 2 diabetes were considered for the group of obesity medications in aggregate. The panel acknowledges that drugs in the GLP-1 ( + ) category demonstrate superiority for glycemic control (hemoglobin A1c), MACE, and mortality. In adults with overweight or obesity and type 2 diabetes: • Mean weight change (kg): Obesity medications may result in a trivial reduction in body weight (mean difference 0.21 ~ k g lower; 95% CI 0.27 to 0.14 lower; low certainty; 10 studies, n = 4024. ). • Body weight percentage change: Obesity medications may result in a small reduction in body weight percentage (mean difference 2.67% points lower; 95% CI 3.00 to 2.58 lower; low certainty; 13 studies, n = 5322 ). • Weight loss 5% : Obesity medications probably result in a large increase in the proportion achieving 5% weight loss (about 329 more per 1000;95% CI 237 to 439 more; moderate certain",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0024",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:031"
+    }
+  ],
+  "claim_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149:claim:012"
+  ],
+  "cluster_id": "phase1b:cross:034",
+  "source_papers": [
+    "047df938-9adf-4249-b4ff-f329659c4149"
+  ]
+}

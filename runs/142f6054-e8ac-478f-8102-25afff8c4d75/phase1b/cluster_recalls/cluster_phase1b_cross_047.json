@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.788,
+      "content": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably resul",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030"
+    },
+    {
+      "type": "chunk",
+      "score": 0.738,
+      "content": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studi",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.702,
+      "content": "Semaglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2021 and is administered subcutaneously once weekly. In adults with overweight or obesity: • Body weight (kg): Semaglutide probably results in a large reduction in body weight, by about 12.3 k g on average (mean difference 12.27 kg lower; 95% CI 12.77 to 12.62 lower; moderate certainty; 7 studies, n = 4051 ), • Body weight ( % ) : Semaglutide probably results in a large reduction in body weight, corresponding to an 8.6% to point greater loss in body weight (mean difference 8.61% points lower; 95% CI 8.84 to 8.37 lower; low certainty; 2 studies, n = 15,225 , ). • Weight loss 5% : Semaglutide probably results in a lar",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0012",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:020"
+    },
+    {
+      "type": "chunk",
+      "score": 0.702,
+      "content": "Semaglutide represents a paradigm-shifting advancement in medicine with significant implications on the management of metabolic diseases. The efficacy in inducing sustained weight loss, enhancing glycemic control, and improving a spectrum of cardiometabolic risk factors is well established and continues to reshape clinical practice. However, while the therapeutic benefits are substantial, it is equally important to recognize that a significant proportion of patients may experience variable clinical responses or discontinue treatment due to AEs, even within the context of well-controlled RCTs. As such, a nuanced and comprehensive understanding of both the transformative potential and the clinical limitation of semaglutide is essential for guiding future research, optimizing patient selection, and maximizing long-term outcomes in the field of metabolic disease. Treating patients with subop",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0015",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:019"
+    },
+    {
+      "type": "chunk",
+      "score": 0.692,
+      "content": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a subst",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008"
+    },
+    {
+      "type": "chunk",
+      "score": 0.662,
+      "content": "An initial search from Medline and Embase and an independent search yielded management and its associated metabolic comorbidities in the past decade. Among the many GLP-1 RAs introduced, semaglutide produced by Novo Nordisk was the major game changer to the metabolic disease industry. Initially approved for the management of T2DM, semaglutide was later approved for chronic weight management in patients with obesity and obesity-related complications, with or without T2DM. Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in oth",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011"
+    },
+    {
+      "type": "chunk",
+      "score": 0.656,
+      "content": "Pooled prevalence of patients with type 2 diabetes who did not achieve HbA1c targets of 6.5% and 7% following semaglutide treatment. Results are stratified by study duration and sample size. High between-study heterogeneity highlights variability in glycemic response, with a substantial proportion of patients failing to reach guideline-recommended HbA1c thresholds despite therapy. medication, does not work when it is discontinued, as shown in the post hoc analysis of the STEP 1 trial, with two-thirds of the initial weight reduction regained after 1 year of discontinuation, with most cardiometabolic improvements reverting toward baseline.48 Thus, semaglutide cannot cure the disease of obesity but rather can maintain control of the disease as shown in STEP 5.15 AEs resulting in the 7.4% of patients who discontinued trial medication were predominantly gastrointestinal. Although the specific",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.655,
+      "content": "3,264 studies. After removing duplicates, 2,597 articles were included in the screening process. After the removal of 2,142 studies (the studies were not RCTs or not related to the outcomes required for the analysis), 455 full-text studies were assessed for eligibility. In total, 33 articles were included in the meta-analysis after 422 studies were further excluded for not meeting the inclusion criteria after detailed scrutiny (Figure 1). The outcomes of 21,023 patients using semaglutide were extracted from these studies, and the mean time from study enrollment to last follow-up was 59 weeks. Overall, the included studies focused on the efficacy of semaglutide in total body weight reduction and HbA1c reduction in patients with obesity and T2DM, respectively. The summarized characteristics of each study can be found in Table S2. The complete risk of bias in the included trials was low acr",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011"
+    },
+    {
+      "type": "chunk",
+      "score": 0.643,
+      "content": "Pooled Prevalence of Adverse Effects with Semaglutide Figure 3. Pooled prevalence of adverse effects with semaglutide Pooled prevalence of adverse events associated with semaglutide, stratified by dose (2.4 mg/week and 1 mg/week) and overall cohort. Gastrointestinal events, including nausea, diarrhea, constipation, and vomiting, represent the most common adverse effects. Less frequent events include gallbladder-related disorders, hepatic complications, allergic reactions, and acute pancreatitis. A higher adverse event burden is observed at the 2.4 mg/week dose. overlapping domains of metabolic, cardiovascular, neurocognitive, and addictive disorders, signaling a paradigm shift in how we approach chronic disease management. Together, this makes it more important to understand why some patients do not respond and how this can be addressed.",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0013",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.637,
+      "content": "One study analyzed the efficacy of semaglutide specifically in patients with chronic kidney disease and T2DM. The primary outcome was major kidney disease events, a composite of the onset of kidney failure, a sustained 50% or greater reduction in estimated glomular filtration rate (eGFR) from baseline, or death from kidney-related or cardiovascular causes. Overall, 18.7% of patients deteriorated to meet the primary outcome. 9.3% , 5.2% , and 4.9% met the criteria of a persistent 250% reduction from baseline in eGFR, a persistent e G F R < 15 m L/m i n/1.73 m ² , and initiation of kidney replacement therapy, respectively. 39",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0007",
+      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:015"
+    }
+  ],
+  "claim_ids": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:013"
+  ],
+  "cluster_id": "phase1b:cross:047",
+  "source_papers": [
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+  ]
+}

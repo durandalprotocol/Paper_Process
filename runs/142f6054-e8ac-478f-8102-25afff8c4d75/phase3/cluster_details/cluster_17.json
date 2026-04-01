@@ -1,0 +1,310 @@
+{
+  "type": "comparison",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "evidences": [
+        {
+          "text": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+          "type": "statistical",
+          "quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+          "strength": 4,
+          "datapoints": [
+            "P = 0.87",
+            "RR 1.02",
+            "95% CI 0.81 to 1.28",
+            "18.2%",
+            "17.9%",
+            "95%"
+          ],
+          "provenance": {
+            "char_end": 425,
+            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+            "char_start": 220,
+            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+            "source_type": "text",
+            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
+          }
+        }
+      ],
+      "claim_text": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
+      "datapoints": [
+        "P = 0.87",
+        "RR 1.02",
+        "95% CI 0.81 to 1.28",
+        "18.2%",
+        "17.9%",
+        "95%"
+      ],
+      "provenance": {
+        "char_end": 425,
+        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+        "char_start": 220,
+        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+        "source_type": "text",
+        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
+      },
+      "exact_quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+      "is_full_text": true,
+      "local_confidence": 0.865,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020"
+  ],
+  "direction": "neutral",
+  "paper_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ],
+  "singleton": true,
+  "cluster_id": 17,
+  "representative": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
+  "section_contract": {
+    "core_claim": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "evidences": [
+          {
+            "text": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+            "type": "statistical",
+            "quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+            "strength": 4,
+            "datapoints": [
+              "P = 0.87",
+              "RR 1.02",
+              "95% CI 0.81 to 1.28",
+              "18.2%",
+              "17.9%",
+              "95%"
+            ],
+            "provenance": {
+              "char_end": 425,
+              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+              "char_start": 220,
+              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+              "source_type": "text",
+              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
+            }
+          }
+        ],
+        "claim_text": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
+        "datapoints": [
+          "P = 0.87",
+          "RR 1.02",
+          "95% CI 0.81 to 1.28",
+          "18.2%",
+          "17.9%",
+          "95%"
+        ],
+        "provenance": {
+          "char_end": 425,
+          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+          "char_start": 220,
+          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+          "source_type": "text",
+          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
+        },
+        "exact_quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+        "is_full_text": true,
+        "local_confidence": 0.865,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 6,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "insufficient_semantic_overlap",
+          "sequence_score": 0.057,
+          "shared_anchors": []
+        },
+        "reason_code": "insufficient_semantic_overlap",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide",
+            "tirzepatide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:009",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 2,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.059,
+          "topic_overlap": 0.0,
+          "blocked_reason": "insufficient_semantic_overlap",
+          "sequence_score": 0.03,
+          "shared_anchors": []
+        },
+        "reason_code": "insufficient_semantic_overlap",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "HBM9378",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
+          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+          "claim_text": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.02,
+          "topic_overlap": 0.0,
+          "blocked_reason": "insufficient_semantic_overlap",
+          "sequence_score": 0.033,
+          "shared_anchors": []
+        },
+        "reason_code": "insufficient_semantic_overlap",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "SGLT2 inhibitors",
+            "liraglutide",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+          "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 2
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
+  },
+  "global_confidence": 0.865
+}

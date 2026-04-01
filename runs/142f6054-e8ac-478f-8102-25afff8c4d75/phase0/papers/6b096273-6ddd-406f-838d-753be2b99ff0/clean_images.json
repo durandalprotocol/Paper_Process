@@ -1,0 +1,142 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "source_paths": {
+    "images_dir": "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 5/5 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 5,
+    "successful_live_calls": 5
+  },
+  "items": [
+    {
+      "file": "610efbc8ec98d79de063c0c1792ff51d2f1e6d8843e56325e4c410e72f079795.jpg",
+      "type": "flowchart",
+      "label": "Figure 1. Flowchart of included studies.",
+      "caption": "Figure 1. Flowchart of included studies.",
+      "degraded": false,
+      "image_id": "610efbc8ec98d79de063c0c1792ff51d2f1e6d8843e56325e4c410e72f079795",
+      "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:001",
+      "conclusion": "",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+      "data_points": [],
+      "description": "",
+      "figure_type": "flowchart",
+      "image_paths": [
+        "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images/610efbc8ec98d79de063c0c1792ff51d2f1e6d8843e56325e4c410e72f079795.jpg"
+      ],
+      "source_line": 72,
+      "section_type": "RESULTS",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "277776ae83c69d53ba3033b734e9a9e42e3aaf3b6565a64eb6b28dae59d6197e.jpg",
+      "type": "forest_plot",
+      "label": "Figure 2. Forest plot (the rate of weight loss of the GLP-1 agonists group and t",
+      "caption": "Figure 2. Forest plot (the rate of weight loss of the GLP-1 agonists group and the placebo group). CI = confidence interval, GLP-1 = glucagon-like peptide-1, M-H = Mantel-Haenszel.",
+      "degraded": false,
+      "image_id": "277776ae83c69d53ba3033b734e9a9e42e3aaf3b6565a64eb6b28dae59d6197e",
+      "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:002",
+      "conclusion": "",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "data_points": [],
+      "description": "",
+      "figure_type": "forest_plot",
+      "image_paths": [
+        "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images/277776ae83c69d53ba3033b734e9a9e42e3aaf3b6565a64eb6b28dae59d6197e.jpg"
+      ],
+      "source_line": 120,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "202ce8521de250c47c0d57e0e77cfefea766752c3d3a256a695160f19e858ac2.jpg",
+      "type": "other",
+      "label": "Figure3.Thepercentage ofpeople who lost weight after taking either semaglutide o",
+      "caption": "Figure3.Thepercentage ofpeople who lost weight after taking either semaglutide or other agents Figure 3. The percentage of people who lost weight after taking either semaglutide or other agents. CI = confidence interval.",
+      "degraded": false,
+      "image_id": "202ce8521de250c47c0d57e0e77cfefea766752c3d3a256a695160f19e858ac2",
+      "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:003",
+      "conclusion": "",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images/202ce8521de250c47c0d57e0e77cfefea766752c3d3a256a695160f19e858ac2.jpg"
+      ],
+      "source_line": 123,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "c0e2bb13088055857d4a5dfa7fdfa874c843d4cbcda810f96dca33bd79728ccb.jpg",
+      "type": "other",
+      "label": "Figure 4. The percentage of people who lost weight after taking either dulagluti",
+      "caption": "Figure 4. The percentage of people who lost weight after taking either dulaglutide or other agents. CI = confidence interval.",
+      "degraded": false,
+      "image_id": "c0e2bb13088055857d4a5dfa7fdfa874c843d4cbcda810f96dca33bd79728ccb",
+      "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:004",
+      "conclusion": "",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images/c0e2bb13088055857d4a5dfa7fdfa874c843d4cbcda810f96dca33bd79728ccb.jpg"
+      ],
+      "source_line": 127,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "efed442e8c581bc1b584b7d3b0b0764a1c035bf10cba718a0e4a9f442d4d49f8.jpg",
+      "type": "ranking_chart",
+      "label": "Figure 7. SUCRA ranking of treatments in network meta-analysis. SUCRA = surface ",
+      "caption": "Figure 7. SUCRA ranking of treatments in network meta-analysis. SUCRA = surface under the cumulative ranking curve.",
+      "degraded": false,
+      "image_id": "efed442e8c581bc1b584b7d3b0b0764a1c035bf10cba718a0e4a9f442d4d49f8",
+      "figure_id": "6b096273-6ddd-406f-838d-753be2b99ff0:figure:005",
+      "conclusion": "",
+      "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010",
+      "data_points": [],
+      "description": "",
+      "figure_type": "ranking_chart",
+      "image_paths": [
+        "paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/images/efed442e8c581bc1b584b7d3b0b0764a1c035bf10cba718a0e4a9f442d4d49f8.jpg"
+      ],
+      "source_line": 146,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 11,
+    "figure_count": 5,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 5,
+    "matched_image_count": 5,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 6
+  }
+}

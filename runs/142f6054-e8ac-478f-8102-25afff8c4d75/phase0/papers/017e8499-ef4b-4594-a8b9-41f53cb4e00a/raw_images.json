@@ -1,0 +1,226 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "source_paths": {
+    "images_dir": "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 9/9 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 9,
+    "successful_live_calls": 9
+  },
+  "items": [
+    {
+      "file": "79c259e6f29f7b6db5dd26538e4e227ee56e2e4338ab53398647c9f00b0a4198.jpg",
+      "type": "other",
+      "label": "Figure 1. Study flow diagram.",
+      "caption": "Figure 1. Study flow diagram.",
+      "degraded": false,
+      "image_id": "79c259e6f29f7b6db5dd26538e4e227ee56e2e4338ab53398647c9f00b0a4198",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:001",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:062",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/79c259e6f29f7b6db5dd26538e4e227ee56e2e4338ab53398647c9f00b0a4198.jpg"
+      ],
+      "source_line": 431,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "bda3ec64944dd54a12e871d99704b51bf8d7c01f04b7c9501ffdf5f50f678f84.jpg",
+      "type": "other",
+      "label": "Figure 2. Risk of bias graph",
+      "caption": "Figure 2. Risk of bias graph: review authors' judgements about each risk of bias item presented as percentages across all included studies.",
+      "degraded": false,
+      "image_id": "bda3ec64944dd54a12e871d99704b51bf8d7c01f04b7c9501ffdf5f50f678f84",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:002",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:074",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/bda3ec64944dd54a12e871d99704b51bf8d7c01f04b7c9501ffdf5f50f678f84.jpg"
+      ],
+      "source_line": 534,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "5ff63eb463b9c42632d5fba721c930f6e7c206e0ebd65e763c3b9c8b1e3a56e3.jpg",
+      "type": "other",
+      "label": "Figure 3. Risk of bias summary",
+      "caption": "Figure 3. Risk of bias summary: review authors' judgements about each risk of bias item for each included study.",
+      "degraded": false,
+      "image_id": "5ff63eb463b9c42632d5fba721c930f6e7c206e0ebd65e763c3b9c8b1e3a56e3",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:003",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:074",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/5ff63eb463b9c42632d5fba721c930f6e7c206e0ebd65e763c3b9c8b1e3a56e3.jpg"
+      ],
+      "source_line": 537,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "66253e144edc1d251f050c23f3ab320f62235f9b0582a5ed192ef97fd8805b5e.jpg",
+      "type": "other",
+      "label": "Figure 3. (Continued)",
+      "caption": "Figure 3. (Continued)",
+      "degraded": false,
+      "image_id": "66253e144edc1d251f050c23f3ab320f62235f9b0582a5ed192ef97fd8805b5e",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:004",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:074",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/66253e144edc1d251f050c23f3ab320f62235f9b0582a5ed192ef97fd8805b5e.jpg"
+      ],
+      "source_line": 540,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "7f3a0d234553e303b2f5d92e9ee8bc1b3858b285d7652d42cf3be90c7ede36d9.jpg",
+      "type": "other",
+      "label": "Ta ble 1. SM S develop me nt (Continue d)",
+      "caption": "Ta ble 1. SM S develop me nt (Continue d)",
+      "degraded": false,
+      "image_id": "7f3a0d234553e303b2f5d92e9ee8bc1b3858b285d7652d42cf3be90c7ede36d9",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:005",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256",
+      "data_points": [],
+      "description": "A blue circle with a purple line through the center. The purple line has a series of vertical bars of varying heights on the right side, and a dot on the left side.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/7f3a0d234553e303b2f5d92e9ee8bc1b3858b285d7652d42cf3be90c7ede36d9.jpg"
+      ],
+      "source_line": 2102,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "1a9b72666672540908b6f374fdce04b8d4736749ea762cd2b314517b067dca7d.jpg",
+      "type": "other",
+      "label": "Ta ble 1. SM S develop me nt (Continue d)",
+      "caption": "Ta ble 1. SM S develop me nt (Continue d)",
+      "degraded": false,
+      "image_id": "1a9b72666672540908b6f374fdce04b8d4736749ea762cd2b314517b067dca7d",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:006",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256",
+      "data_points": [],
+      "description": "A blue circle with a purple line through the middle. The purple line has a series of vertical bars of increasing height to the right of a dot.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/1a9b72666672540908b6f374fdce04b8d4736749ea762cd2b314517b067dca7d.jpg"
+      ],
+      "source_line": 2112,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "0b21e1ef1af717704a623b377852ab84f68d8f7c6d503af9a407b6cb29593b6f.jpg",
+      "type": "other",
+      "label": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti ",
+      "caption": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued )",
+      "degraded": false,
+      "image_id": "0b21e1ef1af717704a623b377852ab84f68d8f7c6d503af9a407b6cb29593b6f",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:007",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256",
+      "data_points": [],
+      "description": "A blue circle with a purple line through the middle. On the purple line are several vertical bars of varying heights.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/0b21e1ef1af717704a623b377852ab84f68d8f7c6d503af9a407b6cb29593b6f.jpg"
+      ],
+      "source_line": 2137,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "2422d595328af95f161fdecf7d7d9635dd3dccdea9e2d93bb512117e2aa042f7.jpg",
+      "type": "other",
+      "label": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti ",
+      "caption": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued )",
+      "degraded": false,
+      "image_id": "2422d595328af95f161fdecf7d7d9635dd3dccdea9e2d93bb512117e2aa042f7",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:008",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256",
+      "data_points": [],
+      "description": "A blue circle with a purple line through the middle. On the purple line are several vertical bars of varying heights.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/2422d595328af95f161fdecf7d7d9635dd3dccdea9e2d93bb512117e2aa042f7.jpg"
+      ],
+      "source_line": 2151,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "1df32d617c31276173b3457c8e678ea40e58d9934fa988d3f9e84f9a67710ce8.jpg",
+      "type": "other",
+      "label": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti ",
+      "caption": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued )",
+      "degraded": false,
+      "image_id": "1df32d617c31276173b3457c8e678ea40e58d9934fa988d3f9e84f9a67710ce8",
+      "figure_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:figure:009",
+      "conclusion": "",
+      "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256",
+      "data_points": [],
+      "description": "A blue circle with a purple line through the middle. On the purple line are several vertical bars of varying heights.",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/017e8499-ef4b-4594-a8b9-41f53cb4e00a/parse/mineru/images/1df32d617c31276173b3457c8e678ea40e58d9934fa988d3f9e84f9a67710ce8.jpg"
+      ],
+      "source_line": 2165,
+      "section_type": "METADATA",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 113,
+    "figure_count": 9,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 9,
+    "matched_image_count": 9,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 104
+  }
+}

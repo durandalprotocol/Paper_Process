@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.558,
+      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002"
+    },
+    {
+      "type": "chunk",
+      "score": 0.537,
+      "content": "• Serious adverse events: GLP-1 treatment may result in little to no effect in serious adverse events (about 41 more per 1000;95% CI 25 fewer to 160 more; very low certainty; 3 studies, n = 442 ). • Health-related quality of life: GLP-1 treatment may lead to a small improvement in quality of life (mean difference 2.49 points higher; 95% CI 0.62 to 4.34 higher; low certainty; 2 studies, n = 339 ).",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0021",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:028"
+    },
+    {
+      "type": "chunk",
+      "score": 0.534,
+      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+    },
+    {
+      "type": "chunk",
+      "score": 0.53,
+      "content": "TOS,OMA,and OAC suggest using GLP-1 receptor agonists compared to lifestyle interventions/placebo in adults aged 18 years or older with osteoarthritis (conditional recommendation for the intervention; low certainty of the evidence).",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0033",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:038"
+    },
+    {
+      "type": "chunk",
+      "score": 0.53,
+      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+    },
+    {
+      "type": "chunk",
+      "score": 0.528,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014"
+    },
+    {
+      "type": "chunk",
+      "score": 0.515,
+      "content": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38,12.45] (Figure 5A), with a comparable p -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59,7.64], p = 0.82 ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.23]; p < 0.00001 ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, p = 0.18 ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006",
+      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+    },
+    {
+      "type": "chunk",
+      "score": 0.512,
+      "content": "In adults with overweight or obesity and HFpEF: • Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; high certainty; 1 study, n = 17,604 ) . • Heart failure hospitalization: GLP-1 receptor agonists probably result in a small reduction in heart failure requiring hospitalization (about 3 fewer per 1000;95% CI 5 fewer to 1 more; moderate certainty; 1 study, n = 17,604 ) ). • Cardiovascular death: GLP-1 receptor agonists probably result in a small reduction in cardiovascular death (about 4 fewer per 1000;95% CI 8 fewer to 1 more; moderate cer-tainty; 3 studies, n = 18,864). • All-cause mortality: GLP-1 receptor agonists probably lead to a small reduction in all-cause mortality (about 8 fewer per 1000;95% CI 14 fewer to 3 fewer; high certainty; 3 studies, n = 18,864",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0019",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:027"
+    },
+    {
+      "type": "chunk",
+      "score": 0.512,
+      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011"
+    },
+    {
+      "type": "chunk",
+      "score": 0.504,
+      "content": "• Obesity is a chronic, often progressive, disease requiring sustained and comprehensive treatment. Obesity medications are safe and effective when used long-term. • Quality of life, management of obesity complications, and long-term weight maintenance are as important as initial weight reduction. • Obesity care should be collaborative, individualized, accessible, and stigma-free. world evidence is needed to examine access, or lack thereof, on health equity. Implementation research should also test strategies to improve access, manage long-term therapy, and integrate obesity medications into routine obesity care while addressing affordability and equity. Three initially formulated PICO questions were ultimately excluded from formal recommendation development due to insufficient evidence, though each highlights important gaps and priorities for future research. First, regarding the use of",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0038",
+      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:043"
+    }
+  ],
+  "claim_ids": [
+    "047df938-9adf-4249-b4ff-f329659c4149:claim:002"
+  ],
+  "cluster_id": "phase1b:cross:024",
+  "source_papers": [
+    "047df938-9adf-4249-b4ff-f329659c4149"
+  ]
+}

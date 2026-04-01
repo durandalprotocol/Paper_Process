@@ -1,0 +1,167 @@
+## Claim Cluster 2
+Core claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
+Type: efficacy
+Direction: positive
+Global confidence: 0.894
+
+Supporting papers:
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149
+  - Stance: AGREE
+  - Claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
+  - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+  - Data points: none
+  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+  - Evidence:
+    - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+      Data points: none
+      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
+  - Stance: AGREE
+  - Claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
+  - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+  - Data points: none
+  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+  - Evidence:
+    - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+      Data points: none
+      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0
+  - Stance: AGREE
+  - Claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
+  - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+  - Data points: none
+  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+  - Evidence:
+    - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+      Data points: none
+      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_contract_change': 6}
+  - Nearby excluded FinalClaims:
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:005 :: needs_contract_change :: In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:004 :: needs_contract_change :: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 2}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008 :: There was no statistically significant difference in HbA1c reduction between liraglutide 1.8 mg and sulfonylureas.
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
+
+Cross-paper relation narrative:
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:045 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['semaglutide']; anchors=['glycemic_control', 'weight_loss']; topics=[]; similarity=0.98
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:045 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['semaglutide']; anchors=['glycemic_control', 'weight_loss']; topics=[]; similarity=0.98
+- AGREE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:045 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['semaglutide']; anchors=['glycemic_control', 'weight_loss']; topics=[]; similarity=0.98
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.038, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.427
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.038, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.427
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.038, sequence=0.032).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.427
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.027, sequence=0.026).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.425
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.027, sequence=0.026).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.425
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.027, sequence=0.026).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.425
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.015).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.422
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.015).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.422
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.015).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.422
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'achieve' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.069, directions negative/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.36
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.020, directions positive/negative.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.355
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005
+  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['glycemic', 'semaglutide'] at token_overlap=0.053, sequence=0.041, directions positive/negative.
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.329
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['glycemic', 'semaglutide'] at token_overlap=0.053, sequence=0.014, directions negative/positive.
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.327
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
+  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.084, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.288
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.084, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.288
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.084, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.288
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.034, sequence=0.057, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.284
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.034, sequence=0.057, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.284
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.042, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.283
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.042, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.283
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
+  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.042, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.283
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.023).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.018).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.023).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.018).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.023).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.018).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.008).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.271
+- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.008).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.271
+- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004
+  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.008).
+  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.271
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
+  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.015, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.267
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
+  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.015, directions positive/positive.
+  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.267

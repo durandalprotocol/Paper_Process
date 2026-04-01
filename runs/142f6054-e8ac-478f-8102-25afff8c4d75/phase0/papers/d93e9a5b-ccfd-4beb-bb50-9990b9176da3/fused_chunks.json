@@ -1,0 +1,784 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:07:16Z",
+  "items": [
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "char_start": 0,
+      "char_end": 491,
+      "word_count": 75,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014",
+        "heading": "Efficacy Outcomes",
+        "heading_norm": "efficacy outcomes",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical significance (Figure 3D). Liraglutide 1.8mg exhibited significant reduction in weight when compared to other GLTs, with a mean difference of -2.30kg ([95% CI: -3.51, -1.09] , p = 0.0002 ) (Figure 3E), and against the placebo arm, with a mean difference of -1.93kg ([95% CI: -2.23, -1.63] , p < 0.00001 ). (Figure 3F) Additionally, Liraglutide 1.8mg demonstrated statistically significant reductions in weight compared to OADs, with a mean difference of -2.81kg ([95% CI: -4.53, -1.09] , p = 0.001 ) (Figure 3G). Liraglutide 1.8mg sub-group showed significant weight reduction versus insulin (mean difference: -5.37kg [95% CI: -5.67, -5.07] ; p < 0.00001 ), DPP-4 inhibitors (mean difference: -2.95kg [95% CI: -4.36, -1.55] ; p < 0.0001 ), and sulfonylureas (mean difference: -2.57kg [95% CI: -4.99, -0.14] ; p = 0.04 ). Comparison with other GLP-1 RAs demonstrated no statistically significant difference (mean difference: -0.48kg [95% CI: -1.78,0.83] ; p = 0.47 ). (Figure 3H) Heterogeneity was observed across the studies, ranging from [I^2 = 0% to 100%] , and _ A ^2 values ranged from",
+      "char_start": 0,
+      "char_end": 1981,
+      "word_count": 311,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "heading": "Weight Reduction",
+        "heading_norm": "weight reduction",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis). Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7]. The reduction in weight observed with Liraglutide against all comparators in consideration is explained using a forest plot.",
+      "char_start": 2059,
+      "char_end": 2657,
+      "word_count": 97,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "heading": "Weight Reduction",
+        "heading_norm": "weight reduction",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0004",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Liraglutide 1.2mg demonstrated a comparable mean reduction in HbA1c levels relative to GLTs (mean difference: -0.09% , [95% CI: -0.28,0.11], p = 0.39 (Figure 4A). Statistically significant mean reductions were observed compared to OADs (mean difference: -0.24% , [95% CI: -0.45, -0.03], p = 0.02 (Figure 4B) and against the placebo arm, with a (mean difference of -1.05% , [95% CI: -1.15, -0.95], p < 0.00001 (Figure 4C). In subgroup analyses, liraglutide 1.2mg demonstrated significantly greater HbA1c reduction compared to DPP-4 inhibitors (mean difference: -0.27% ; 95% CI: -0.32 to -0.22; p < 0.00001 ) and SGLT2 inhibitors (mean difference: -0.36% ; 95% CI: -0.42 to -0.30; p < 3A 3B 3C 3D 3E 3F 3G 3H Figure 4 Liraglutide MA Forest Plots - Glycated Haemoglobin (HbA1c). (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OAD, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg (Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8 mg (Subgroup analysis). Note: Mean difference shown with 95% CI using random-effects model. 0.00001). However, in Other GLP-1RAs (semaglutide) demonstrated statistically significant HbA1c reduction than liraglutide 1.2mg (mean difference: +0.60% ; 95% CI: 0.44 to 0.76; p < 0.00001 ). The difference in HbA1c reduction between liraglutide 1.2mg and sulfonylureas was not statistically significant (mean difference: -0.17% ; 95% CI: -0.49 to 0.16; p = 0.32 ). (Figure 4D).",
+      "char_start": 0,
+      "char_end": 1513,
+      "word_count": 241,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "heading": "Glycemic Control",
+        "heading_norm": "glycemic control",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G). Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
+      "char_start": 1871,
+      "char_end": 2994,
+      "word_count": 163,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "heading": "Glycemic Control",
+        "heading_norm": "glycemic control",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38,12.45] (Figure 5A), with a comparable p -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59,7.64], p = 0.82 ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.23]; p < 0.00001 ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, p = 0.18 ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32.98,2.10], P = 0.08 ). (Figure 5D and E) Furthermore, in subgroup analysis liraglutide 1.8 mg demonstrated a significant reduction in FPG compared to sulfonylureas (mean difference: -10.81 [95% CI: -11.09, -10.53]; p < 0.00001 ). However, when compared with other GLP-1 RAs, results were mixed and overall non-significant (mean difference: -4.65 [95% CI: -14.18,4.88]; p = 0.34 ), with high heterogeneity across studies.(Figure 5F) For PPG (mg/dL) analysis due to the availability of only two studies, the data of GLTs and Placebo were combined, Liraglutide 1.8 mg versus GLTs + placebo presented a mean difference of -12.90 ([95% CI: -48.25,22.44], p = 0.47 ) (Figure 5G). High heterogeneity was observed in all comparisons, with I^2 values ranging from 78% to 100% and Tau^2 values ranging from [57.20 to 557.54] and hence random effects model were used.",
+      "char_start": 2996,
+      "char_end": 4752,
+      "word_count": 290,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "heading": "Glycemic Control",
+        "heading_norm": "glycemic control",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0007",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:017",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Liraglutide 1.2mg demonstrated significantly lower odds of nausea compared to other GLP-1RAs with an odds ratio of 0.66 ([95% CI: 0.44,0.97], p = 0.03 ) and with no observed heterogeneity ( I^2 = 0% ), (Figure 6A) Liraglutide 1.8mg exhibited numerically lower incidence of nausea relative to other GLP-1RAs, with an odds ratio of 1.37 ([95% CI: 0.87,2.16], p = 0.17 ) with substantial heterogeneity ( I^2 = 87% ). (Figure 6C) For vomiting, Liraglutide 1.2mg and 1.8mg demonstrated no significant differences compared to other GLP-1RAs (OR 0.71 [95% CI: 0.41,1.23], p = 0.23 and 1.13 [95% CI: 0.67,1.91], p = 0.64 ) respectively. (Figure 6B and D). The safety assessment of Liraglutide 1.2mg and 1.8mg with respect to the GI ADRs, against the comparators, are represented using a forest plot.",
+      "char_start": 0,
+      "char_end": 791,
+      "word_count": 131,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:017",
+        "heading": "Safety Outcomes",
+        "heading_norm": "safety outcomes",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Sensitivity analysis using the LOO approach was conducted for the primary outcome of weight reduction to assess the stability of the pooled estimates for both liraglutide dose groups. For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ). Following LOO analysis, the effect estimate remained comparable (-1.50kg , [95% CI -3.40 to 0.39]; p = 0.12 ), indicating that the overall finding was not driven by any individual study (Supplementary Figure 1). Similarly, for liraglutide 1.8mg , the original pooled analysis demonstrated a significant weight reduction relative to GLTs (mean difference: -2.30kg , [95% CI -3.51 to -1.09]; p = 0.0002 ). After sequentially removing the study, effect size remained robust (-2.17kg [95% CI -3.42 to -0.91]; p = 0.0007 ), confirming the consistency and reliability of the treatment effect (Supplementary Figure 2). Overall, the LOO sensitivity analyses support the robustness of the primary outcome findings for both liraglutide 1.2mg and 1.8mg 4A 4B 4C 4D 4E Figure 5 Liraglutide MA Forest Plots - Fasting Plasma Glucose (FPG) and Post Prandial Glucose (PPG). (A) Liraglutide 1.2mg v/s GLTs, (B) Liraglutide 1.2mg v/s OAD, (C) Liraglutide 1.2mg (Subgroup analysis), (D) Liraglutide 1.8mg v/s GLTs, (E) Liraglutide 1.8mg vs Placebo, (F) Liraglutide 1.8mg (Subgroup analysis), (G) Liraglutide 1.8mg v/s GLT + Placebo.\n\nNote: Mean difference shown with 95% CI using random-effects model.",
+      "char_start": 0,
+      "char_end": 1568,
+      "word_count": 239,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "heading": "Sensitivity Analysis",
+        "heading_norm": "sensitivity analysis",
+        "section_type": "RESULTS",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reduction in weight (emphasizing its effectiveness in weight management within this class of medications. However, in several placebo studies, participants received concomitant GLTs, which may have attenuated the observed weight differences and led to an underestimation of the intervention's true effect. In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively. Notably sub-group analysis revealed, a significant advantage was observed over insulin (mean difference: -0.51% ; 95% CI: -0.95 to -0.07 ), and numerically greater reductions were seen compared to DPP-4 inhibitors, sulfonylureas, and other GLP-1 RAs, although these did not reach statistical significance individually. In addition, Liraglutide 1.2mg and 1.8mg exhibited numerically lower incidence of nausea. For vomiting, Liraglutide 1.2mg and 1.8mg demonstrated no significant differences compared to other GLP-1RAs.",
+      "char_start": 0,
+      "char_end": 1889,
+      "word_count": 259,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide 3mg on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both 1.2mg and 1.8mg Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of 3mg Liraglutide for weight management.[39,40] In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weight reduction observed with the lower doses of Liraglutide in Indian cohorts, where 5A 5B 5C 5D Figure 6 Liraglutide MA Forest Plots - Adverse Drug Reactions (ADR's). (A) Nausea - Liraglutide 1.2 mg v/s other GLP-IRA, (B) Vomiting - Liraglutide 1.2 mg v/s other GLP-IRA, (C) Nausea - Liraglutide 1.8 mg v/s other GLP-IRA, (D) Vomiting - Liraglutide 1.8 mg v/s other GLP-IRA. Note: Mean difference shown with 95% CI using random-effects model. Figure 7 Liraglutide MA Forest Plots - Funnel plots. (A) Funnel plot for studies comparing Weight reduction, (B) Funnel plot for studies comparing HbA1c reduction. Notes: Funnel plot assessing publication bias for studies comparing weight reduction with liraglutide versus glucose-lowering therapies (GLTs). Each circle represents an individual study. The vertical dashed line indicates the pooled mean difference (MD), and the y-axis shows the standard error [SE(MD)]. Symmetry suggests low risk of publication bias; asymmetry may indicate potential bias.",
+      "char_start": 1891,
+      "char_end": 3788,
+      "word_count": 279,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "a 10.46% weight (kg) over nine months was reported. ^ 42 Moreover, the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy. ^ 1 Collectively, these findings highlight the compelling evidence for the effectiveness of Liraglutide 1.8mg in achieving sustained weight reduction in the South Asian demographic. In the context of the ethnic minority phenotype of T2DM, a unique challenge arises due to the prevalence of lean fat body mass with abdominal obesity or adiposity in this population.[43-47] This distinctive body composition, characterized by a higher prevalence of subcutaneous abdominal fat despite a leaner overall body mass, presents a complex scenario for managing T2DM in Asian-Indian individuals.[48-51] The use of 3mg Liraglutide has been widely beneficial and commonly employed in Western and Latin American populations with T2DM, who typically have higher baseline weights compared to their Asian-Indian counterparts.[52] Its efficacy in these phenotypes is well-established, demonstrating effectiveness in managing T2DM and promoting weight reduction.[53] Asians generally exhibit lower muscle mass compared to other ethnic groups. Consequently, significant weight loss in this population may result in a disproportionate reduction in muscle mass, highlighting the risk of sarcopenia and related functional impairments.[54] Therefore, it is crucial to tailor weight loss interventions to preserve muscle mass in Asian population. Furthermore, if the higher dose of liraglutide (3 mg) were to be utilized in the Asian-Indian population, there is a notable concern regarding the potential for an increased incidence and severity of ADRs.[42,55,56] This risk is further compounded by the differences in drug metabolism and response patterns observed in Asian populations compared to Western populations, emphasizing the importance of tailoring treatment strategies to specific ethnic phenotypes to optimize efficacy and safety outcomes.[57-60]",
+      "char_start": 4121,
+      "char_end": 6215,
+      "word_count": 300,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0012",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Gastro Intestinal adverse effects with Liraglutide are transient and consistent with those typically associated with other GLP-1RAs, during the initial days of treatment. Nausea and vomiting associated with Liraglutide are dose dependent. The adherence with GLP1RAs is low, possibly due to the adverse events and costs. Similarly, liraglutide is considered a more reasonable option over other GLP1RAs. Therefore, it is plausible that utilizing lower doses and lower cost biosimilars GLP1RAs. However, it is important to contextualize these AEs within the broader clinical benefits of Liraglutide. Despite the higher incidence of nausea and vomiting, the significant weight reduction and improvements in glycemic control offered by Liraglutide 1.8mg provide a favorable overall benefit-risk profile.",
+      "char_start": 6219,
+      "char_end": 7017,
+      "word_count": 112,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0013",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "The meta-analysis on the efficacy and safety of lower doses of Liraglutide provides substantial evidence for its use in weight reduction and glycemic control, particularly in people who are overweight or slightly obese such as Asian population where abdominal adiposity poses a significant challenge. By incorporating data from RCTs with varying durations and patient profiles, our study offers a unique and comprehensive analysis that sets it apart from existing meta-analyses and pooled analyses available. This meta-analysis suggests that clinicians may consider lower doses of liraglutide as pragmatic options to optimize both glycemic control and weight reduction, particularly in Asian and lean-fat phenotypes. This fills a critical gap, as no previous meta-analysis comprehensively covered the glycemic control and weight reduction properties of Liraglutide 1.2mg compared to 1.8mg in T2DM patients. The strength of our study lies in the rigorous methodology employed for selecting and evaluating eligible studies, ensuring a robust analysis of low dose Liraglutide's effects over time. Limitations include high heterogeneity and the lack of meta-regression. Additionally, our search strategy did not include major databases such as Embase, Scopus, and Web of Science, which may have resulted in the omission of relevant studies and contributed to potential publication bias. Although we performed leave-one-out sensitivity analysis for key findings; however, this could not be applied to outcomes with fewer than five studies, which limited our ability to fully evaluate the robustness of those pooled estimates. However, our meta-analysis complements existing literature on the importance of using tailored diabetic management strategies in this specific demographic. This suggests that with proper management strategies, the therapeutic advantages of Liraglutide 1.8mg can be maximized.",
+      "char_start": 7019,
+      "char_end": 8915,
+      "word_count": 269,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "heading": "Discussion",
+        "heading_norm": "discussion",
+        "section_type": "DISCUSSION",
+        "priority": 2
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+      "source_type": "section",
+      "chunk_type": "section",
+      "text": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
+      "char_start": 0,
+      "char_end": 867,
+      "word_count": 115,
+      "source_ref": {
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+        "heading": "Conclusion",
+        "heading_norm": "conclusion",
+        "section_type": "CONCLUSION",
+        "priority": 1
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0015",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:010",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "7B Columns: Intention-to-treat, Unique ID, Study ID, Experimental, Comparator, Outcome, Weight, D1, D2, D3, D4, D5, Overall,  Intention-to-treat=1; Unique ID=NCT02461589; Study ID=Semaglutide; Experimental=Liraglutide, Placebo; Comparator=HbA1c reduction(primary), Body; Outcome=1; Weight=+; D1=+; D2=+; D3=+; D4=+; D5=+; Overall=+; Low risk Intention-to-treat=2; Unique ID=ChCTR2000035091; Study ID=Liraglutide + Metformin; Experimental=Placebo + Metformin; Comparator=Reduction in IHL (primary); SAT, VAT,; Outcome=1; Weight=+; D1=!; D2=+; D3=+; D4=+; D5=!; Overall=!; Some concerns Intention-to-treat=3; Unique ID=NCT01617434; Study ID=Liraglutide 1.8 mg/day + basal insulin ±; Experimental=Placebo + basal insulin ± metformin; Comparator=Change in HbA1c(primary), body; Outcome=1; Weight=+; D1=+; D2=+; D3=+; D4=+; D5=!; Overall=!; High risk",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 94,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:001",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:010",
+        "section_type": "METHODS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0016",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table I The Characteristics of the Included Studies for the Meta-Analysis Columns: Sr No, Study, Name, Trial Design, Patient Population, Duration (Weeks), Sample Size, Efficacy Endpoints, Safety Endpoints Sr No=Liraglutide; Study=Comparator ARM; Name=HbA1c; Trial Design=FPG; Patient Population=PPG; Duration (Weeks)=Weight; Sample Size=Nausea; Efficacy Endpoints=Vomiting Sr No=1; Study=A 26- Week Randomized Controlled Trial of Semaglutide Once Daily Versus Liraglutide and Placebo in Patients With Type 2 Diabetes Suboptimally Controlled on Diet and Exercise With or Without Metformin .; Name=Desouza et al 201812; Trial Design=Randomized, double blind trial; Patient Population=T2DM; Duration (Weeks)=26; Sample Size=1.2mg, 64;1.8mg, 65; Efficacy Endpoints=Semaglutide - 0.05mg, 64; Semaglutide - 0.1mg, 63; Semaglutide - 0.2mg, 65; Semaglutide - 0.3mg, 63; Semaglutide - flexible dose, 64; Placebo, 129; Safety Endpoints=NO; NO; NO; NO; YES; YES Sr No=2; Study=Liraglutide or insulin glargine treatments improves hepatic fat in obese patients with type 2 diabetes and nonalcoholic fatty liver disease in twenty-six weeks: A randomized placebo-controlled trial; Name=Guo et al 202013; Trial Design=Single-center, prospective, randomized placebo-controlled study; Patient Population=T2DM + NAFLD under metformin monotherapy >3 months; Duration (Weeks)=26; Sample Size=1.8mg, 32; Efficacy Endpoints=Glargine 10IU, 32; Placebo, 32; Safety Endpoints=YES; NO; NO; YES; NO; NO",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 190,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:002",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0017",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table I (Continued). Columns: Sr No, Study, Name, Trial Design, Patient Population, Duration (Weeks), Sample Size, Efficacy Endpoints, Safety Endpoints Sr No=Liraglutide; Study=Comparator ARM; Name=HbA1c; Trial Design=FPG; Patient Population=PPG; Duration (Weeks)=Weight; Sample Size=Nausea; Efficacy Endpoints=Vomiting Sr No=7; Study=Efficacy and safety over 26 weeks of an oral treatment strategy including sitagliptin compared with an injectable treatment strategy with liraglutide in patients with type 2 diabetes mellitus inadequately controlled on metformin: a randomised clinical trial.; Name=Charbonnel et al 201323; Trial Design=Multinational, randomised, open label, active-controlled, parallel-arm study; Patient Population=T2DM + metformin >12 weeks; Duration (Weeks)=26; Sample Size=1.8mg, 327; Efficacy Endpoints=Sitagliptin 100mg/day, 326; Safety Endpoints=YES; NO; NO; YES; NO; NO Sr No=8; Study=A Randomized, Open-Label, Parallel-Arm Study Comparing the Effect of Once-Weekly Dulaglutide With Once-Daily Liraglutide in Patients With Type 2 Diabetes (AWARD-6); Name=Dungan et al 201424; Trial Design=Randomized, Parallel Assignment, Open label; Patient Population=T2DM; Duration (Weeks)=26; Sample Size=1.8mg, 300; Efficacy Endpoints=Dulaglutide 1.2mg, 299; Safety Endpoints=YES; YES; YES; YES; YES; YES",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 158,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:003",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0018",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Table I (Continued). Columns: Sr No, Study, Name, Trial Design, Patient Population, Duration (Weeks), Sample Size, Efficacy Endpoints, Safety Endpoints Sr No=Liraglutide; Study=Comparator ARM; Name=HbA1c; Trial Design=FPG; Patient Population=PPG; Duration (Weeks)=Weight; Sample Size=Nausea; Efficacy Endpoints=Vomiting Sr No=18; Study=Efficacy and safety comparison of add-on therapy with liraglutide, saxagliptin and vildagliptin, all in combination with current conventional oral hypoglycemic agents therapy in poorly controlled Chinese type 2 diabetes.; Name=C J Li et al 201433; Trial Design=Randomized, open-label, parallel clinical trial; Patient Population=T2DM + metformin/sulphonylurea for >6 months or <10 year; Duration (Weeks)=24; Sample Size=1.2mg, 68; Efficacy Endpoints=Saxagliptin 5mg, 68; Vildagliptin 50mg, 67; Safety Endpoints=YES; YES; NO; YES; NO; NO Sr No=19; Study=Magnetic Resonance Assessment of Victoza Efficacy in the Regression of Cardiovascular Dysfunction In Type 2 Diabetes Mellitus; Name=Bizino et al 201914; Trial Design=Randomized, parallel assigned, quadruple masked; Patient Population=T2DM + metformin, and/or sulfonylurea derivative (SUD) and/or insulin.; Duration (Weeks)=26; Sample Size=1.8mg, 22; Efficacy Endpoints=Placebo, 28; Safety Endpoints=YES; NO; NO; YES; NO; NO",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 161,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:004",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0019",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2A Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total; Weight Study or Subgroup=C J Li et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-6; GLTs=0.75; Weight=68; Mean difference IV, Random, 95% CI=-0.9; Mean difference IV, Random, 95% CI=0.55; 68; 20.1%; -5.10 [-5.32, -4.88] Study or Subgroup=Caephorn et al 2020 (Semaglutide); Liraglutide 1.2 mg=-2; GLTs=4.1; Weight=287; Mean difference IV, Random, 95% CI=-5.8; Mean difference IV, Random, 95% CI=4.7; 290; 19.5%; 3.60 [3.08,4.52]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 102,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:005",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0020",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2B Columns: Study or Subgroup, Liraglutide 1.2 mg, OAD, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; OAD=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=C J Li et al 2014 (Vildagliplin); Liraglutide 1.2 mg=-6; OAD=0.75; Weight=68; Mean difference IV, Random, 95% CI=-0.9; Mean difference IV, Random, 95% CI=0.55; 68; 25.0%; -5.10 [-5.32, -4.88] Study or Subgroup=Garber et al 2009 (Glimepiride); Liraglutide 1.2 mg=-2.05; OAD=0.28; Weight=251; Mean difference IV, Random, 95% CI=-1.12; Mean difference IV, Random, 95% CI=0.27; 248; 25.1%; -0.93 [-0.98, -0.88]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 102,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:006",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0021",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2C Columns: Study or Subgroup, Liraglutide 1.2mg, Placebo, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2mg=SD; Placebo=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Nauck et al 2009 (Placebo); Liraglutide 1.2mg=-2.6; Placebo=0.2; Weight=242; Mean difference IV, Random, 95% CI=-1.5; Mean difference IV, Random, 95% CI=0.3; 121; 50.0%; -1.10 [-1.16, -1.04] Study or Subgroup=Zinman et al 2009 (Placebo); Liraglutide 1.2mg=-1; Placebo=0.3; Weight=177; Mean difference IV, Random, 95% CI=-0.6; Mean difference IV, Random, 95% CI=0.3; 177; 50.0%; -0.40 [-0.46, -0.34]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 96,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:007",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0022",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2D Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Mean difference, Mean difference Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Mean difference=Mean; Mean difference=SD; Total; Weight; IV, Random, 95% CI; IV, Random, 95% CI Study or Subgroup=6.1.1 Liraglutide 1.2 mg vs DPP4i Study or Subgroup=C J Li et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-6; GLTs=0.75; Mean difference=68; Mean difference=-0.9; 0.55; 68; 20.1%; -5.10 [-5.32, -4.88]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 65,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:008",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0023",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2E Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, IV, Random, 95% CI, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=-3.57; GLTs=3.6; Weight=450; IV, Random, 95% CI=-2.68; Mean difference IV, Random, 95% CI=2.67; Mean difference IV, Random, 95% CI=461; 8.7%; -0.89 [-1.30, -0.48] Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-2.8; GLTs=2.75; Weight=327; IV, Random, 95% CI=-0.4; Mean difference IV, Random, 95% CI=0.4; Mean difference IV, Random, 95% CI=326; 8.7%; -2.40 [-2.70, -2.10]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 108,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:009",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0024",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2F Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=7.2.1 Liraglutide 1.8 mg vs Placebo Study or Subgroup=Ahmann et al 2015 (Placebo); Liraglutide 1.8 mg=-3.5; Placebo=3.15; Weight=226; Mean difference IV, Random, 95% CI=-0.4; Mean difference IV, Random, 95% CI=3.1; 225; 15.6%; -3.10 [-3.68, -2.52]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 79,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:010",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0025",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2G Columns: Study or Subgroup, Liraglutide 1.8 mg, OAD, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; OAD=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-2.8; OAD=2.75; Weight=327; Mean difference IV, Random, 95% CI=-0.4; Mean difference IV, Random, 95% CI=0.4; 326; 25.9%; -2.40 [-2.70, -2.10] Study or Subgroup=Garber et al 2009 (Glinipirede); Liraglutide 1.8 mg=-2.45; OAD=0.28; Weight=247; Mean difference IV, Random, 95% CI=-1.12; Mean difference IV, Random, 95% CI=0.27; 248; 26.1%; -1.33 [-1.38, -1.28]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 100,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:011",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0026",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "2H Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; IV, Random, 95% CI=Total Study or Subgroup=7.1.1 Liraglutide 1.8 mg v/s Insulin Study or Subgroup=Guo et al 2020 (Insulin Glargine); Liraglutide 1.8 mg=-5.1; GLTs=4.3; Weight=32; Mean difference IV, Random, 95% CI=-0.9; IV, Random, 95% CI=3.6; 32; 7.2%; -4.20 [-6.14, -2.26]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 74,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:012",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0027",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3A Columns: Study or Subgroup, Lirglitide 1.2 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, IV, Random, 95% CI Study or Subgroup=Mean; Lirglitide 1.2 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; IV, Random, 95% CI=Total Study or Subgroup=C J Li et al 2014 (Vildagliptin); Lirglitide 1.2 mg=-1.5; GLTs=0.16; Weight=68; Mean difference IV, Random, 95% CI=-1.23; IV, Random, 95% CI=0.12; 68; 20.3%; -0.27 [-0.32, -0.22] Study or Subgroup=Capecshorn et al 2020 (Semaglutide); Lirglitide 1.2 mg=-1.1; GLTs=1; Weight=287; Mean difference IV, Random, 95% CI=-1.7; IV, Random, 95% CI=0.9; 290; 18.3%; 0.60 [0.44,0.76]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 93,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:013",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0028",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3B Columns: Study or Subgroup, Lirglitide 1.2 mg, OAD, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Lirglitide 1.2 mg=SD; OAD=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=C J Li et al 2014 (Vildagliptin); Lirglitide 1.2 mg=-1.5; OAD=0.16; Weight=68; Mean difference IV, Random, 95% CI=-1.23; Mean difference IV, Random, 95% CI=0.12; 68; 24.9%; -0.27 [-0.32, -0.22] Study or Subgroup=Garber et al 2009 (Glimepiride); Lirglitide 1.2 mg=-0.84; OAD=0.08; Weight=251; Mean difference IV, Random, 95% CI=-0.51; Mean difference IV, Random, 95% CI=0.08; 248; 25.2%; -0.33 [-0.34, -0.32]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 102,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:014",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0029",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3C Columns: Study or Subgroup, Liraglutide 1.2 mg, Placebo, Weight, Mean difference IV, Random, 95% CI, IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; Placebo=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; IV, Random, 95% CI=Total Study or Subgroup=4.2.1 Liraglutide 1.2 mg vs Placebo Study or Subgroup=Nauck et al 2009 (Placebo); Liraglutide 1.2 mg=-1; Placebo=0.1; Weight=242; Mean difference IV, Random, 95% CI=0.1; IV, Random, 95% CI=0.1; 121; 49.9%; -1.10 [-1.12, -1.08]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 73,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:015",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0030",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3D Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Mean difference IV, Random, 95% CI=Mean; Mean difference IV, Random, 95% CI=SD; Total; Weight Study or Subgroup=4.1.1 Liraglutide 1.2 mg vs DPP4i Study or Subgroup=C J Li et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-1.5; GLTs=0.16; Mean difference IV, Random, 95% CI=68; Mean difference IV, Random, 95% CI=-1.23; 0.12; 68; 20.3%; -0.27 [-0.32, -0.22]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 81,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:016",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0031",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3E Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=-1.48; GLTs=0.1; Weight=450; Mean difference IV, Random, 95% CI=-1.28; Mean difference IV, Random, 95% CI=0.1; 461; 11.9%; -0.20 [-0.21, -0.19] Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-1.4; GLTs=0.1; Weight=327; Mean difference IV, Random, 95% CI=-1.3; Mean difference IV, Random, 95% CI=0.1; 326; 11.9%; -0.10 [-0.12, -0.08]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 100,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:017",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0032",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3F Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Mean difference, IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Mean difference=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total; Weight Study or Subgroup=Bizino et al 2019 (Placebo); Liraglutide 1.8 mg=-1.1; Placebo=1; Mean difference=22; IV, Random, 95% CI=-0.7; Mean difference IV, Random, 95% CI=0.9; 28; 13.6%; -0.40 [-0.93,0.13] Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-1; Placebo=0.9; Mean difference=24; IV, Random, 95% CI=-0.7; Mean difference IV, Random, 95% CI=1.3; 24; 13.0%; -0.30 [-0.93,0.33]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 95,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:018",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0033",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3G Columns: Study or Subgroup, Liraglutide 1.8 mg, OAD, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; OAD=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-1.4; OAD=0.1; Weight=327; Mean difference IV, Random, 95% CI=-1.3; Mean difference IV, Random, 95% CI=0.1; 326; 25.2%; -0.10 [-0.12, -0.08] Study or Subgroup=Garber et al 2009 (Glinipiride); Liraglutide 1.8 mg=-1.14; OAD=0.08; Weight=247; Mean difference IV, Random, 95% CI=-0.51; Mean difference IV, Random, 95% CI=0.08; 248; 25.2%; -0.63 [-0.64, -0.62]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 100,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:019",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0034",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "3H Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=5.6.1 Liraglutide 1.8 mg vs DPP4i Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-1.4; GLTs=0.1; Weight=327; IV, Random, 95% CI=-1.3; Mean difference IV, Random, 95% CI=0.1; 326; 11.9%; -0.10 [-0.12, -0.08]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 73,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:020",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0035",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "4A Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=C J Li et al 2014 (Vidagliptin); Liraglutide 1.2 mg=-40.18; GLTs=3.42; Weight=68; Mean difference IV, Random, 95% CI=-32.97; Mean difference IV, Random, 95% CI=3.42; 68; 26.0%; -7.21 [-8.36, -6.06] Study or Subgroup=Cahehorn et al 2020 (Semaglutide); Liraglutide 1.2 mg=-26.3; GLTs=43.6; Weight=287; Mean difference IV, Random, 95% CI=-47.74; Mean difference IV, Random, 95% CI=39.45; 290; 22.4%; 21.44 [14.65,28.23]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 101,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:021",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0036",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "4B Columns: Study or Subgroup, Liraglutide 1.2 mg, OAD, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; OAD=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=C J L et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-40.18; OAD=3.42; Weight=68; Mean difference IV, Random, 95% CI=-32.97; Mean difference IV, Random, 95% CI=3.42; 68; 33.6%; -7.21 [-8.36, -6.06] Study or Subgroup=Garber et al 2011 (Glimepiride); Liraglutide 1.2 mg=-11.35; OAD=9.72; Weight=251; Mean difference IV, Random, 95% CI=-17.83; Mean difference IV, Random, 95% CI=9.72; 248; 33.3%; 6.48 [4.77,8.19]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 101,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:022",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0037",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "4C Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; IV, Random, 95% CI=Total Study or Subgroup=2.3.1 Liraglutide 1.2 mg vs DPP4i Study or Subgroup=C J Li et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-40.18; GLTs=3.42; Weight=68; Mean difference IV, Random, 95% CI=-32.97; IV, Random, 95% CI=3.42; 68; 26.0%; -7.21 [-8.36, -6.06]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 75,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:023",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0038",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "4D Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=-29.09; GLTs=3.6; Weight=232; Mean difference IV, Random, 95% CI=-10.81; Mean difference IV, Random, 95% CI=3.6; 232; 20.0%; -18.28 [-18.94, -17.62]; * Study or Subgroup=Dungan et al 2014 (Dulaglutide); Liraglutide 1.8 mg=-34.25; GLTs=2.11; Weight=300; Mean difference IV, Random, 95% CI=-34.81; Mean difference IV, Random, 95% CI=2.13; 299; 20.0%; 0.56 [0.22,0.90]; *",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 101,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:024",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0039",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "4E Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Total Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Total Weight=Mean; Mean difference IV, Random, 95% CI=SD Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-23.42; Placebo=30.63; Total Weight=24; Mean difference IV, Random, 95% CI=-7.2; Mean difference IV, Random, 95% CI=36; 24; 29.1%; -16.22 [-35.13, -2.69] Study or Subgroup=Lind et al 2015 (Placebo); Liraglutide 1.8 mg=-35.13; Placebo=61.44; Total Weight=58; Mean difference IV, Random, 95% CI=-1.08; Mean difference IV, Random, 95% CI=53.69; 55; 26.8%; -34.05 [-55.30, -12.80]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 98,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:025",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0040",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Figure 5 Continued. Columns: Study or Subgroup, Liraglutide 1.8 mg, Mean, GLTs, Total, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Mean=Total; GLTs=SD; Total=Total Study or Subgroup=3.4.1 Liraglutide 1.8 mg vs Sultonylureas Study or Subgroup=Nauck et al 2009 (Glimepiride); Liraglutide 1.8 mg=-30.63; Mean=1.8; GLTs=242; Total=-19.82; Weight=1.26; Mean difference IV, Random, 95% CI=242; Mean difference IV, Random, 95% CI=20.0%; -10.81 [-11.09, -10.53]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 72,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:026",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0041",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "Figure 5 Continued. Columns: Study or Subgroup, Liraglutide 1.8 mg, Anti-diabetic agents + placebo, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Anti-diabetic agents + placebo=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Dungan et al 2014 (Dulaglutide); Liraglutide 1.8 mg=-43.78; Anti-diabetic agents + placebo=1.62; Weight=300; Mean difference IV, Random, 95% CI=-46.12; Mean difference IV, Random, 95% CI=1.62; 299; 58.3%; 2.34 [2.08,2.60] Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-39.64; Anti-diabetic agents + placebo=45.04; Weight=24; Mean difference IV, Random, 95% CI=-5.4; Mean difference IV, Random, 95% CI=57.65; 24; 41.7%; -34.24 [-63.51, -4.97]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 113,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:027",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021",
+        "section_type": "RESULTS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0042",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "5A Columns: Study or Subgroup, Liraglutide 1.2 mg, other GLP-1RA, Weight, Odds ratio M-H, Fixed, 95% CI, Odds ratio M-H, Fixed, 95% CI Study or Subgroup=Events; Liraglutide 1.2 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Capehorn et al 2020 (Semaglutide); Liraglutide 1.2 mg=45; other GLP-1RA=287; Weight=62; Odds ratio M-H, Fixed, 95% CI=290; Odds ratio M-H, Fixed, 95% CI=82.8%; 0.68 [0.45,1.05] Study or Subgroup=Desouza et al 2018 (Semaglutide); Liraglutide 1.2 mg=7; other GLP-1RA=64; Weight=12; Odds ratio M-H, Fixed, 95% CI=63; Odds ratio M-H, Fixed, 95% CI=17.2%; 0.52 [0.19,1.43]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 86,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:028",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0043",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "5B Columns: Study or Subgroup, Liraglutide 1.2 mg, other GLP-1RA, Weight, Odds ratio M-H, Fixed, 95% CI, Odds ratio M-H, Fixed, 95% CI Study or Subgroup=Events; Liraglutide 1.2 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Capehorn et al 2020 (Semaglutide); Liraglutide 1.2 mg=23; other GLP-1RA=287; Weight=29; Odds ratio M-H, Fixed, 95% CI=290; Odds ratio M-H, Fixed, 95% CI=87.0%; 0.78 [0.44,1.39] Study or Subgroup=Desouza et al 2018 (Semaglutide); Liraglutide 1.2 mg=1; other GLP-1RA=64; Weight=4; Odds ratio M-H, Fixed, 95% CI=63; Odds ratio M-H, Fixed, 95% CI=13.0%; 0.23 [0.03,2.16]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 86,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:029",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0044",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "5C Columns: Study or Subgroup, Liraglutide 1.8 mg, other GLP-1RA, Weight, Odds ratio IV, Random, 95% CI, Odds ratio IV, Random, 95% CI Study or Subgroup=Events; Liraglutide 1.8 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Buse et al 2009 (Exenatide); Liraglutide 1.8 mg=60; other GLP-1RA=232; Weight=65; Odds ratio IV, Random, 95% CI=232; Odds ratio IV, Random, 95% CI=14.9%; 0.90 [0.59,1.35] Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=93; other GLP-1RA=450; Weight=43; Odds ratio IV, Random, 95% CI=461; Odds ratio IV, Random, 95% CI=15.1%; 2.53 [1.72,3.73]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 86,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:030",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0045",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "table",
+      "chunk_type": "table",
+      "text": "5D Columns: Study or Subgroup, Liraglutide 1.8 mg, other GLP-1RA, Weight, Odds ratio IV, Random, 95% CI, Odds ratio IV, Random, 95% CI Study or Subgroup=Events; Liraglutide 1.8 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Buse et al 2009 (Exenatide); Liraglutide 1.8 mg=14; other GLP-1RA=232; Weight=23; Odds ratio IV, Random, 95% CI=232; Odds ratio IV, Random, 95% CI=14.6%; 0.58 [0.29,1.16] Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=48; other GLP-1RA=450; Weight=17; Odds ratio IV, Random, 95% CI=461; Odds ratio IV, Random, 95% CI=15.9%; 3.12 [1.76,5.51]",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 86,
+      "source_ref": {
+        "table_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:table:031",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0046",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:005",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 1 Identification of studies via databases and registers. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 12,
+      "source_ref": {
+        "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:001",
+        "figure_type": "other",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:005",
+        "section_type": "METHODS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0047",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:010",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 2 Liraglutide MA ROB. (A) Risk of Bias assessment Table of all the included studies. (B) Summary figure for risk of Bias assessment of all the included studies. Notes: Risk of bias assessment of all included studies evaluating liraglutide, conducted using the Cochrane Risk of Bias tool. Domains assessed include random sequence generation, allocation concealment, blinding of participants and personnel, blinding of outcome assessment, incomplete outcome data, selective reporting, and other sources of bias. Green (+): low risk; yellow (?): unclear risk; red (-): high risk. Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 90,
+      "source_ref": {
+        "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:002",
+        "figure_type": "other",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:010",
+        "section_type": "METHODS"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0048",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure extracted from e89d59a6b8d1fbcac2962ed7aad63fdb9a0652d0abe15a29381420da7ede24df.jpg Figure type: other",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 7,
+      "source_ref": {
+        "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:003",
+        "figure_type": "other",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "section_type": "DISCUSSION"
+      }
+    },
+    {
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0049",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "source_type": "figure",
+      "chunk_type": "figure",
+      "text": "Figure 7 Liraglutide MA Forest Plots - Funnel plots. (A) Funnel plot for studies comparing Weight reduction, (B) Funnel plot for studies comparing HbA1c reduction. Notes: Funnel plot assessing publication bias for studies comparing weight reduction with liraglutide versus glucose-lowering therapies (GLTs). Each circle represents an individual study. The vertical dashed line indicates the pooled mean difference (MD), and the y-axis shows the standard error [SE(MD)]. Symmetry suggests low risk of publication bias; asymmetry may indicate potential bias. Figure type: forest_plot",
+      "char_start": null,
+      "char_end": null,
+      "word_count": 81,
+      "source_ref": {
+        "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:004",
+        "figure_type": "forest_plot",
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "section_type": "DISCUSSION"
+      }
+    }
+  ],
+  "summary": {
+    "chunk_count": 49,
+    "by_source_type": {
+      "section": 14,
+      "table": 31,
+      "figure": 4
+    },
+    "priority_section_chunk_count": 14
+  }
+}

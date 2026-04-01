@@ -1,0 +1,58 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:07:19Z",
+  "source_paths": {
+    "images_dir": "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 1/1 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 1,
+    "successful_live_calls": 1
+  },
+  "items": [
+    {
+      "file": "745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b.jpg",
+      "type": "other",
+      "label": "Figure 1",
+      "caption": "Figure extracted from 745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b.jpg",
+      "degraded": false,
+      "image_id": "745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b",
+      "figure_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:figure:001",
+      "conclusion": "",
+      "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/d9d50700-a37f-4efe-857a-06d0ef06ca1c/parse/mineru/images/745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b.jpg"
+      ],
+      "source_line": 51,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 8,
+    "figure_count": 1,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 1,
+    "matched_image_count": 1,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 7
+  }
+}

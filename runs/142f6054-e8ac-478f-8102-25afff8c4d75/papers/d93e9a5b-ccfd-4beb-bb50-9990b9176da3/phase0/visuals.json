@@ -1,0 +1,121 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:07:16Z",
+  "source_paths": {
+    "images_dir": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 4/4 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 4,
+    "successful_live_calls": 4
+  },
+  "items": [
+    {
+      "file": "29d358328ea5d070caf3b34c882d0d72ce9a7b03e3c49d06fddea353c803fccc.jpg",
+      "type": "other",
+      "label": "Figure 1 Identification of studies via databases and registers.",
+      "caption": "Figure 1 Identification of studies via databases and registers.",
+      "degraded": false,
+      "image_id": "29d358328ea5d070caf3b34c882d0d72ce9a7b03e3c49d06fddea353c803fccc",
+      "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:001",
+      "conclusion": "",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:005",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/images/29d358328ea5d070caf3b34c882d0d72ce9a7b03e3c49d06fddea353c803fccc.jpg"
+      ],
+      "source_line": 45,
+      "section_type": "METHODS",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "5c9d105c518774b6e09f9b8369e2643aaadecade8f6a9a0996321d1c4cf1940e.jpg",
+      "type": "other",
+      "label": "Figure 2 Liraglutide MA ROB. (A) Risk of Bias assessment Table of all the includ",
+      "caption": "Figure 2 Liraglutide MA ROB. (A) Risk of Bias assessment Table of all the included studies. (B) Summary figure for risk of Bias assessment of all the included studies. Notes: Risk of bias assessment of all included studies evaluating liraglutide, conducted using the Cochrane Risk of Bias tool. Domains assessed include random sequence generation, allocation concealment, blinding of participants and personnel, blinding of outcome assessment, incomplete outcome data, selective reporting, and other sources of bias. Green (+): low risk; yellow (?): unclear risk; red (-): high risk.",
+      "degraded": false,
+      "image_id": "5c9d105c518774b6e09f9b8369e2643aaadecade8f6a9a0996321d1c4cf1940e",
+      "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:002",
+      "conclusion": "",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:010",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/images/5c9d105c518774b6e09f9b8369e2643aaadecade8f6a9a0996321d1c4cf1940e.jpg"
+      ],
+      "source_line": 75,
+      "section_type": "METHODS",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "e89d59a6b8d1fbcac2962ed7aad63fdb9a0652d0abe15a29381420da7ede24df.jpg",
+      "type": "other",
+      "label": "Figure 3",
+      "caption": "Figure extracted from e89d59a6b8d1fbcac2962ed7aad63fdb9a0652d0abe15a29381420da7ede24df.jpg",
+      "degraded": false,
+      "image_id": "e89d59a6b8d1fbcac2962ed7aad63fdb9a0652d0abe15a29381420da7ede24df",
+      "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:003",
+      "conclusion": "",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/images/e89d59a6b8d1fbcac2962ed7aad63fdb9a0652d0abe15a29381420da7ede24df.jpg"
+      ],
+      "source_line": 334,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "efe214f96cc78ae817e9a6cff3234ab924e55b275ea5d124e3155b907e41b7dc.jpg",
+      "type": "forest_plot",
+      "label": "Figure 7 Liraglutide MA Forest Plots - Funnel plots. (A) Funnel plot for studies",
+      "caption": "Figure 7 Liraglutide MA Forest Plots - Funnel plots. (A) Funnel plot for studies comparing Weight reduction, (B) Funnel plot for studies comparing HbA1c reduction. Notes: Funnel plot assessing publication bias for studies comparing weight reduction with liraglutide versus glucose-lowering therapies (GLTs). Each circle represents an individual study. The vertical dashed line indicates the pooled mean difference (MD), and the y-axis shows the standard error [SE(MD)]. Symmetry suggests low risk of publication bias; asymmetry may indicate potential bias.",
+      "degraded": false,
+      "image_id": "efe214f96cc78ae817e9a6cff3234ab924e55b275ea5d124e3155b907e41b7dc",
+      "figure_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:figure:004",
+      "conclusion": "",
+      "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+      "data_points": [],
+      "description": "",
+      "figure_type": "forest_plot",
+      "image_paths": [
+        "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/parse/mineru/images/efe214f96cc78ae817e9a6cff3234ab924e55b275ea5d124e3155b907e41b7dc.jpg"
+      ],
+      "source_line": 336,
+      "section_type": "DISCUSSION",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 37,
+    "figure_count": 4,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 4,
+    "matched_image_count": 4,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 33
+  }
+}

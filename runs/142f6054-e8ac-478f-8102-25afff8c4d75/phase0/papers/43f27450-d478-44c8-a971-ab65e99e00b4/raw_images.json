@@ -1,0 +1,100 @@
+{
+  "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "phase": "phase0",
+  "generated_at": "2026-04-01T02:06:55Z",
+  "source_paths": {
+    "images_dir": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images"
+  },
+  "route": {
+    "mode": "live-vision",
+    "model": "gemini-2.5-flash-lite",
+    "reason": "Live OCR enriched 3/3 figure(s) via gemini-native.",
+    "degraded": false,
+    "provider": "Foxcode",
+    "configured": true,
+    "sdk_family": "gemini-native",
+    "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+    "request_mode": "generate_content",
+    "request_path": "/models/*:generateContent",
+    "config_source": "repo_credentials",
+    "provider_tier": "OCR",
+    "failed_live_calls": 0,
+    "attempted_live_calls": 3,
+    "successful_live_calls": 3
+  },
+  "items": [
+    {
+      "file": "a70eee36b7c66fddd92865b5111a3c1615ed3cbe0add8fdedecc2d1c5d993253.jpg",
+      "type": "other",
+      "label": "F I G U R E 1 Trial design. ACR, albumin creatinine ratio; BMI, body mass index;",
+      "caption": "F I G U R E 1 Trial design. ACR, albumin creatinine ratio; BMI, body mass index; EDE-Q, eating disorder examination - questionnaire; eGFR, estimated glomerular filtration rate; EQ5D-5L, European Quality of Life 5 dimensions 5 Level version; FPG, fasting plasma glucose; HADS, Hospital Anxiety and Depression Scale; HbA1c, glycated haemoglobin; hs-CRP, high sensitivity-c-reactive protein; ILI, intensive lifestyle intervention; SDoH-G, Social Determinants of Health & Gender Questionnaire; T2D, type 2 diabetes; WC, waist circumference; Y2, year 2; Y5, year 5. a Assessments will be done at run-in an",
+      "degraded": false,
+      "image_id": "a70eee36b7c66fddd92865b5111a3c1615ed3cbe0add8fdedecc2d1c5d993253",
+      "figure_id": "43f27450-d478-44c8-a971-ab65e99e00b4:figure:001",
+      "conclusion": "",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:011",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images/a70eee36b7c66fddd92865b5111a3c1615ed3cbe0add8fdedecc2d1c5d993253.jpg"
+      ],
+      "source_line": 84,
+      "section_type": "METHODS",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "c277a617dc607332b7df48eea2927fed51dbf2eded6aee771b9b604d54c07a8a.jpg",
+      "type": "other",
+      "label": "F I G U R E 2 Recruitment flow diagram for the REPAIR trial. Participants progre",
+      "caption": "F I G U R E 2 Recruitment flow diagram for the REPAIR trial. Participants progress from advertisements and eligibility screening through consent, interviews, and a run-in period before randomisation to the intervention group ( n = 80 ) ) or control group ( n = 80 ) .a Selfadministered questionnaire; b Questionnaire completed with the help of the study staff.",
+      "degraded": false,
+      "image_id": "c277a617dc607332b7df48eea2927fed51dbf2eded6aee771b9b604d54c07a8a",
+      "figure_id": "43f27450-d478-44c8-a971-ab65e99e00b4:figure:002",
+      "conclusion": "",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images/c277a617dc607332b7df48eea2927fed51dbf2eded6aee771b9b604d54c07a8a.jpg"
+      ],
+      "source_line": 141,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    },
+    {
+      "file": "ef06090973192b39148b2f62ad6b04c9637ae0877003ef4ef2b38ef56e9f5ce2.jpg",
+      "type": "other",
+      "label": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Tota",
+      "caption": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product p",
+      "degraded": false,
+      "image_id": "ef06090973192b39148b2f62ad6b04c9637ae0877003ef4ef2b38ef56e9f5ce2",
+      "figure_id": "43f27450-d478-44c8-a971-ab65e99e00b4:figure:003",
+      "conclusion": "",
+      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+      "data_points": [],
+      "description": "",
+      "figure_type": "other",
+      "image_paths": [
+        "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images/ef06090973192b39148b2f62ad6b04c9637ae0877003ef4ef2b38ef56e9f5ce2.jpg"
+      ],
+      "source_line": 162,
+      "section_type": "OTHER",
+      "provider_tier": "OCR",
+      "extraction_method": "live-vision"
+    }
+  ],
+  "summary": {
+    "image_count": 5,
+    "figure_count": 3,
+    "canonical_role": "visuals.json",
+    "live_figure_count": 3,
+    "matched_image_count": 3,
+    "fallback_figure_count": 0,
+    "unmatched_image_count": 2
+  }
+}

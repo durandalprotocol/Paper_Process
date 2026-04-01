@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.904,
+      "content": "Text messaging may have little to no eDect on low-density lipoprotein cholesterol compared to usual care (mean diDerence (MD) −1.79 mg/ dL, 95% CI −4.71 to 1.12;8 studies, 4983 participants; very low-certainty evidence).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0006",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:016"
+    },
+    {
+      "type": "chunk",
+      "score": 0.884,
+      "content": "Of the eight studies evaluating LDL, all of them analysed LDL as a continuous outcome. Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.3), but the evidence is very uncertain. We converted mmol/L cholesterol to mg/dL using a multiplier of 38.67, as recommended by Rugge 2011. When using a fixed-eDect model in our sensitivity analysis, we found that the evidence is very uncertain for the eDect of text messaging on LDL cholesterol compared to usual care (MD −1.76 mg/dL, 95% C | - 3.49 to ^ - 0.03;12 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.4). When excluding studies at high risk of bias, the evidence is very uncertain for the eDect of text messagin",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090"
+    },
+    {
+      "type": "chunk",
+      "score": 0.784,
+      "content": "Text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (odds ratio 0.83,95% confidence interval (CI) 0.47 to 1.45;4 studies, 1654 participants; low-certainty evidence).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0003",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:013"
+    },
+    {
+      "type": "chunk",
+      "score": 0.777,
+      "content": "Due to limited evidence, we are uncertain if text messaging reduces medication adherence, fatal and non-fatal cardiovascular events, and combined cardiovascular events in people with cardiovascular diseases when compared to usual care. Furthermore, text messaging may result in little or no eDect on low-density lipoprotein cholesterol, blood pressure, and heart rate compared to usual care. The included studies were of low methodological quality, and no studies assessed the eDects of text messaging in low-income countries or beyond the 12-month follow-up. Long-term and high-quality randomised trials are needed, particularly in low-income countries.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0008",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:019"
+    },
+    {
+      "type": "chunk",
+      "score": 0.769,
+      "content": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (OR 0.83,95% CI 0.47 to 1.45;12 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.1). When using a fixed-eDect model in our sensitivity analysis, the estimate was exactly the same as the results from a random-eDects model (OR 0.83,95% CI 0.47 to 1.45; | 2 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.2).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0019",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:086"
+    },
+    {
+      "type": "chunk",
+      "score": 0.765,
+      "content": "We found very low-certainty evidence that text messaging may have little to no eDect on combined CVD events. Only one study reported combined CVD events, and did not find evidence of a diDerence between groups.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0005",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:015"
+    },
+    {
+      "type": "chunk",
+      "score": 0.764,
+      "content": "Text messaging may have little to no eDect on systolic blood pressure (MD −0.93 mmHg, 95% CI −3.55 to 1.69;8 studies, 5173 participants; very low-certainty evidence) and diastolic blood pressure (MD −1.00 mmHg, 95% CI −2.49 to 0.50;5 studies, 3137 participants; very lowcertainty evidence) when compared to usual care. Text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute, 95% CI −1.74 to 0.82;4 studies, 2946 participants; very low-certainty evidence).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0007",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:017"
+    },
+    {
+      "type": "chunk",
+      "score": 0.76,
+      "content": "Meta-analysis for combined CVD event was not possible because of the lack of reported data. Based on one study, we found very low-certainty evidence that text messaging may have little to no eDect on combined CVD event. Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088"
+    },
+    {
+      "type": "table",
+      "score": 0.755,
+      "content": "Comparison 1. Text messaging versus usual care Columns: Outcome or subgroup title, No. of studies, No. of partici-pants, Statistical method, Effect size Outcome or subgroup title=1.1 Fatal cardiovascular events; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Random, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.2 Fatal cardiovascular events: sensitivity analysis using fixed-effect model; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Fixed, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.3 Low-density lipoprotein cholesterol; No. of studies=8; No. of partici-pants=4983; Statistical method=Mean Difference (IV, Ran-dom, 95% CI); Effect size=-1.79 [-4.71,1.12]",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0080",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:254"
+    },
+    {
+      "type": "chunk",
+      "score": 0.745,
+      "content": "We found very low-certainty evidence that text messaging may have little to no eDect on non-fatal cardiovascular events. Two studies reported non-fatal cardiovascular events, neither of which found evidence of a diDerence between groups.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0004",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:014"
+    }
+  ],
+  "claim_ids": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:016"
+  ],
+  "cluster_id": "phase1b:cross:013",
+  "source_papers": [
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+  ]
+}

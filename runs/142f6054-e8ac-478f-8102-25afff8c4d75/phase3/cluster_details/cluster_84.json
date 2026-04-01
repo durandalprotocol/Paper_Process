@@ -1,0 +1,200 @@
+{
+  "type": "epidemiological",
+  "by_paper": [
+    {
+      "stance": "AGREE",
+      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "evidences": [
+        {
+          "text": "Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.",
+          "type": "empirical",
+          "quote": "Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.",
+          "strength": 3,
+          "datapoints": [],
+          "provenance": {
+            "char_end": 1598,
+            "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
+            "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+            "char_start": 1501,
+            "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+            "source_type": "text",
+            "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+            "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=1501-1598"
+          }
+        }
+      ],
+      "claim_text": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, patients with low insulin resistance had greater benefit from ticagrelor-ASA than from clopidogrel-ASA, suggesting that insulin resistance assessed by eGDR and other convenient clinical parameters may help guide individualized antiplatelet therapy.",
+      "datapoints": [],
+      "provenance": {
+        "char_end": 1598,
+        "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
+        "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+        "char_start": 1501,
+        "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+        "source_type": "text",
+        "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+        "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=1501-1598"
+      },
+      "exact_quote": "Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.",
+      "is_full_text": true,
+      "local_confidence": 0.742,
+      "relation_diagnostics": []
+    }
+  ],
+  "claim_ids": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008"
+  ],
+  "direction": "positive",
+  "paper_ids": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+  ],
+  "singleton": true,
+  "cluster_id": 84,
+  "representative": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, patients with low insulin resistance had greater benefit from ticagrelor-ASA than from clopidogrel-ASA, suggesting that insulin resistance assessed by eGDR and other convenient clinical parameters may help guide individualized antiplatelet therapy.",
+  "section_contract": {
+    "core_claim": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, patients with low insulin resistance had greater benefit from ticagrelor-ASA than from clopidogrel-ASA, suggesting that insulin resistance assessed by eGDR and other convenient clinical parameters may help guide individualized antiplatelet therapy.",
+    "opposing_papers": [],
+    "supporting_papers": [
+      {
+        "stance": "AGREE",
+        "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:008",
+        "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+        "evidences": [
+          {
+            "text": "Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.",
+            "type": "empirical",
+            "quote": "Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.",
+            "strength": 3,
+            "datapoints": [],
+            "provenance": {
+              "char_end": 1598,
+              "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
+              "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+              "char_start": 1501,
+              "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+              "source_type": "text",
+              "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+              "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=1501-1598"
+            }
+          }
+        ],
+        "claim_text": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, patients with low insulin resistance had greater benefit from ticagrelor-ASA than from clopidogrel-ASA, suggesting that insulin resistance assessed by eGDR and other convenient clinical parameters may help guide individualized antiplatelet therapy.",
+        "datapoints": [],
+        "provenance": {
+          "char_end": 1598,
+          "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
+          "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+          "char_start": 1501,
+          "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+          "source_type": "text",
+          "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+          "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=1501-1598"
+        },
+        "exact_quote": "Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.",
+        "is_full_text": true,
+        "local_confidence": 0.742,
+        "relation_diagnostics": []
+      }
+    ],
+    "unrelated_or_absent_papers": [
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 6,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 2,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 2,
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      }
+    ]
+  },
+  "cross_paper_stats": {
+    "papers_agree": 1,
+    "papers_refine": 0,
+    "agreement_ratio": 1.0,
+    "is_controversial": false,
+    "papers_contradict": 0,
+    "papers_not_mentioned": 9,
+    "avg_evidence_strength": 3,
+    "dominant_evidence_type": "empirical"
+  },
+  "global_confidence": 0.742
+}

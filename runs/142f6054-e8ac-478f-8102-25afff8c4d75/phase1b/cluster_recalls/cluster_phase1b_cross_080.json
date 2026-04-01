@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.689,
+      "content": "During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control group, and the diference was statistically signifcant ( ² = 10.07 , P = 0.002 ) ). Te efect size, calculated as the risk ratio (RR), was 0.2495% CI: 0.08-0.67), indicating a signifcant reduction in the incidence of genital fungal infections in the test group compared to the control group. See Table 2 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:020"
+    },
+    {
+      "type": "chunk",
+      "score": 0.604,
+      "content": "Background While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients. Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy. The test group performed simple external genital cleaning posturination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated si",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004"
+    },
+    {
+      "type": "chunk",
+      "score": 0.586,
+      "content": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients. Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs. Given its feasibility, cost-efectiveness, and clinical efcacy, this practice warrants widespread implementation in clinical settings.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025"
+    },
+    {
+      "type": "chunk",
+      "score": 0.568,
+      "content": "Tis study demonstrates that simple external genital cleansing after urination signifcantly reduces the incidence of genital fungal infections in male heart failure patients treated with dapaglifozin over a 1-year period. Genital fungal infections represent a well-established adverse efect of SGLT2i therapy, primarily attributable to increased urinary glucose excretion creating a favorable environment for fungal growth [18]. Consistent with previous research, our fndings confrm that SGLT2i like dapaglifozin elevate the risk of genital infections, particularly in male diabetic patients [18]. Notably, these infections may present subclinically and remain undetectable without laboratory confrmation, yet still contribute to patient discomfort and medication concerns. In our investigation, we employed comprehensive clinical evaluation complemented by laboratory methods including microscopy and",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0013",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.541,
+      "content": "In both groups, patients underwent monthly dermatological assessments. Genital fungal infections were evaluated based on a combination of clinical presentation and mycological laboratory tests [13]. Clinically, infections were identifed through symptoms such as itching, erythema, and discomfort in the genital region. To confrm the diagnosis and exclude other potential causes, laboratory tests were performed, including microscopy of skin scrapings, fungal cultures, and polymerase chain reaction (PCR) assays for fungal DNA, which provided defnitive evidence of fungal infection.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0005",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:013"
+    },
+    {
+      "type": "chunk",
+      "score": 0.528,
+      "content": "Anatomical characteristics of male genitalia, including urethral length and potential for incomplete urinary drainage, inherently predispose to infections. Tis vulnerability is compounded by the immune dysfunction prevalent in heart failure patients [18]. Additionally, heart failure patients frequently experience lower urinary tract symptoms such as overactive bladder, which promotes urinary retention and further elevates fungal infection risk [20]. Tese factors collectively underscore the importance of early intervention and consistent genital hygiene to prevent infections and maintain dapaglifozin adherence. Other urological conditions, including urinary incontinence and detrusor muscle impairment, may contribute to residual urine accumulation, creating environments conducive to fungal proliferation. Comprehensive management of these conditions can substantially reduce genital fungal i",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0016",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "table",
+      "score": 0.496,
+      "content": "Table 2 Diferential analysis of the incidence of fungal infections Columns: Variant, (Grand) total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Incidence of genital fungal infections; Statistic=χ2= 10.07; P=0.002 Variant=No; (Grand) total=1311 (98.06); Control group (n = 669)=664 (99.25); Test group (n = 668)=647 (96.86) Variant=Yes; (Grand) total=26 (1.94); Control group (n = 669)=5 (0.75); Test group (n = 668)=21 (3.14)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0021",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021"
+    },
+    {
+      "type": "chunk",
+      "score": 0.475,
+      "content": "Recent investigations have further elucidated the association between SGLT2i and genital mycotic infections. Banerjee et al. [22] identifed baseline predictors for these infections in men with type 2 diabetes, while Yang et al. [23] established a broader epidemiological link through analysis of the FDA Adverse Event Reporting System. Kumar et al. [24] documented severe infections including Candida tropicalis fungemia, highlighting the necessity for vigilant fungal infection monitoring in SGLT2i users. In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.473,
+      "content": "Preventing SGLT2i discontinuation remains a critical clinical priority, given that side efects like genital infections contribute signifcantly to treatment cessation. Our fndings indicate that patient education emphasizing hygiene practices and the preventive role of external genital cleansing can efectively mitigate concerns regarding medication side efects, thereby improving adherence. Te signifcantly higher medication adherence observed in the test group underscores the value of addressing patient concerns through structured education protocols. An optimal patient education framework should comprehensively address dapaglifozin’s benefts, potential adverse efects, and the crucial role of hygiene in preventing genital fungal infections. By emphasizing these elements, healthcare providers can foster patient confdence in treatment regimens, ultimately enhancing adherence and clinical outc",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0015",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.404,
+      "content": "(1) History of genital fungal infection within 1 year prior to enrollment; (2) prolonged systemic antibiotic therapy; (3) chronic systemic glucocorticoid therapy; (4) active malignancy; (5) unresolved obstructive urological conditions; (6) end-stage renal disease (ESRD); (7) cognitive disorders including Alzheimer’s disease; (8) Parkinson’s disease; (9) history of frequent urinary catheterization 3 times/year); (10) inability to provide informed consent; (11) participation in other clinical trials; (12) HbA1c > 8.5% for patients with comorbid diabetes mellitus. Te study protocol was approved by the Ethics Committee of Luzhou Hospital of Traditional Chinese Medicine (Approval No. 2022-KY-002). Written informed consent was obtained from all participants.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0004",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:010"
+    }
+  ],
+  "claim_ids": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:011"
+  ],
+  "cluster_id": "phase1b:cross:080",
+  "source_papers": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+  ]
+}

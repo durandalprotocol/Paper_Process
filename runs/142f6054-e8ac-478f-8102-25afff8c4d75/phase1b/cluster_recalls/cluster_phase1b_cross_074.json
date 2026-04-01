@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.793,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022"
+    },
+    {
+      "type": "table",
+      "score": 0.786,
+      "content": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+    },
+    {
+      "type": "chunk",
+      "score": 0.657,
+      "content": "study also reported that the proportion of participants with low adherence at two-month follow-up was 16.1% in the intervention group and 58.1% in the control group. Park 2014a, with the shortest follow-up of 30 days and 28 participants analysed in each group, reported a baseline MMAS-8 score of 6.20 (SD 1.66) for the intervention group and 5.85 (SD 2.10) for the control group. At follow-up, the score had risen for both groups, but was higher for the control group at 6.73 (SD 1.49) than for the intervention group at 6.43 (SD 1.22) (no P value reported). Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ). Passaglia 2021 reported no diDerence in the proportion of participants who adhered to the medications between intervention ( 88% ) and control ",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0016",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
+    },
+    {
+      "type": "table",
+      "score": 0.646,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month, -, Categori-cal, 6 months, 377, 98.2%, 350, 92.1%, Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001 Bermon 2021; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=Medication adherence; -=Medica-tion Adher-ence Re-report Scale-5 (high score indicates better adherence); Categori-cal=Continu-ous; 6 months=1 month; 377=462; 98.2%=Mean dif-ference (SD) = -0.02 (3.4); 350=468; 92.1%=Mean dif-ference (SD) = 0.2 (3.7); Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001=Adjusted mean difference -0.01,95% CI -0.40 to 0.40; P = 0.96 Subjective medica-tion intake compli-ance; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=-; -=",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0102",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "chunk",
+      "score": 0.645,
+      "content": "Medication adherence to dapaglifozin was evaluated at the end of the 1-year study period using the 8-Item Morisky Medication Adherence Scale (MMAS-8), administered by cardiovascular physicians in both groups. Te MMAS-8 includes eight items that assess various medication-taking behaviors, such as forgetting doses, carelessness, and discontinuing medication when feeling better or worse. Items 1-7 are dichotomous (yes/ no, scored as 0/1), and item 8 uses a 5-point Likert scale. Total scores range from 0 to 8, with scores below 6 indicating poor adherence and scores of 6 or above indicating good adherence [16,17].",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0007",
+      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015"
+    },
+    {
+      "type": "table",
+      "score": 0.636,
+      "content": "Table 2. Overview of the trial results for medication adherence Columns: Study, Outcome measure, Scale used/measure-tool, Continu-ous/cat-egorical data, Time point (months), Number in inter-vention group, Interv-vention group ef-fect, Number in control group, Control group ef-fect, Narrative results Study=Bae 2021; Outcome measure=Medication adherence; Scale used/measure-tool=6-item Modi- fied Morisky Scale (high score indi-; Continu-ous/cat-egorical data=Continu-ous; Time point (months)=6 months; Number in inter-vention group=377; Interv-vention group ef-fect=Median (IQR) = 5 (5 to 5); Number in control group=350; Control group ef-fect=Median (IQR) = 5 (5 to 5); Narrative results=Mean difference 0.07,95% CI -0.03 to 0.16; P = 0.19",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0101",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "table",
+      "score": 0.626,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , , Adherence Scale (high score indi-cates better adherence), , , , medium adherence = 19.4%; low adherence = 16.1%, , medium adherence = 29%; low adherence = 58.1%, vention group (RR 4.09,95% CI 1.82 to 9.18). Maddison 2021; Medication adherence; Adherence Scale (high score indi-cates better adherence)=8-item Morisky Medication Adherence Scale (High score indi-cates worse adherence); Continuous; 12 months; 153; medium adherence = 19.4%; low adherence = 16.1%=Not reported; 153; medium adherence = 29%; low adherence = 58.1%=Not reported; vention group (RR 4.09,95% CI 1.82 to 9.18).=Adjusted mean difference 0.30,95% CI 0.01 to 0.59; P = 0.04 Medication adherence - aspirin + statin + blood pressure-lowering drug (ACE inhibitor, ARB, beta-blocker); Medication posses-sion ratio by linking communi-t",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0105",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "table",
+      "score": 0.626,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , , , , , , doses: 88.0 (14.0), , doses: 72.4 (27.4), doses: 88.0 (14.0)=Per cent doses taken on schedule: 86.2 (15.4); doses: 72.4 (27.4)=Per cent doses taken on schedule: 69.0 (29.2) Medication adherence - statins; doses: 88.0 (14.0)=Mean doses taken: 27.7 (4.2); doses: 72.4 (27.4)=Mean doses taken: 25 (6.4); No difference between groups for statin medication doses: 88.0 (14.0)=Per cent doses tak- en: 92.4 (14); doses: 72.4 (27.4)=Per cent doses tak- en: 83.3 (21.3)",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0107",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "table",
+      "score": 0.616,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , , Cates worse adherence), , , , , , , Huo 2019; Medication - ACE inhibitor/ARB; Cates worse adherence)=-; Categorical; 6 months; 251; 47%; 251; 42.6%; There was no difference in the proportion of participants who took ACE inhibitor/ARB (P = 0.32). Medication - aspirin; 86.5%; 87.7%; There was no difference in the proportion of participants who took aspirin (P = 0.69). Medication - beta-blocker; 62.2%; 58.2%; There was no difference in the proportion of participants who took beta-blocker (P = 0.36).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0104",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    },
+    {
+      "type": "table",
+      "score": 0.609,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , doses in the past 30 days) Medication adherence - aspirin; doses in the past 30 days)=Platelet function testing; Categorical; 1 month; 250; 94.8%; 249; 88.8% Ross 2021; doses in the past 30 days)=Medication adherence; 8-item Morisky Medication Adherence Scale (high score indi-cates better adherence); Continuous; 2 months; 32; Mean (95% CI) = 6.75 (6.34 to 7.16); 36; Mean (95% CI) = 7.05 (6.72 to 7.38) Proportion of high medication adherence; doses in the past 30 days)=Categorical; 2 months; 32; 34%; 36; 42%",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0108",
+      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+    }
+  ],
+  "claim_ids": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:005"
+  ],
+  "cluster_id": "phase1b:cross:074",
+  "source_papers": [
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+  ]
+}
