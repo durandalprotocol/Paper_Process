@@ -3595,6 +3595,7 @@ def run_phase2(
     run_id: str,
     relation_timeout_sec: int | None = None,
     feedback_timeout_sec: int | None = None,
+    l2_concurrency_limit: int | None = None,
     force: bool = False,
 ) -> str:
     config = load_config()
@@ -3614,6 +3615,7 @@ def run_phase2(
         {
             "relation_timeout_sec": relation_timeout_sec,
             "feedback_timeout_sec": feedback_timeout_sec,
+            "l2_concurrency_limit": l2_concurrency_limit,
         },
     )
     run_dir = Path(manifest["workspace_root"])
@@ -3628,6 +3630,7 @@ def run_phase2(
         paper_count=len(manifest["papers"]),
         relation_timeout_sec=relation_timeout_sec,
         feedback_timeout_sec=feedback_timeout_sec,
+        l2_concurrency_limit=l2_concurrency_limit,
     )
     try:
         _validate_phase1_for_phase2(manifest, run_dir)
@@ -3652,6 +3655,7 @@ def run_phase2(
         config_groups=config["groups"],
         relation_timeout_sec=relation_timeout_sec or 90,
         feedback_timeout_sec=feedback_timeout_sec or 90,
+        l2_concurrency_limit=l2_concurrency_limit,
     )
     graph = build_graph(
         run_id,
@@ -3748,6 +3752,7 @@ def run_phase2(
         {
             "relation_count": relations.get("summary", {}).get("relation_count", 0),
             "relation_timeout_sec": relation_timeout_sec or 90,
+            "l2_concurrency_limit": l2_concurrency_limit,
         },
         provider_tier=str(
             relations.get("route", {}).get("provider_tier") or "aggregated"
@@ -4031,6 +4036,7 @@ def run_all(
     phase1_timeout_sec: int | None = None,
     relation_timeout_sec: int | None = None,
     feedback_timeout_sec: int | None = None,
+    l2_concurrency_limit: int | None = None,
     report_timeout_sec: int | None = None,
 ) -> str:
     run_id = run_phase0(
@@ -4056,6 +4062,7 @@ def run_all(
         run_id,
         relation_timeout_sec=relation_timeout_sec,
         feedback_timeout_sec=feedback_timeout_sec,
+        l2_concurrency_limit=l2_concurrency_limit,
     )
     run_phase3(run_id, report_timeout_sec=report_timeout_sec)
     return run_id
@@ -4117,6 +4124,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser_phase2.add_argument("--run-id", required=True)
     parser_phase2.add_argument("--relation-timeout-sec", type=int, default=None)
     parser_phase2.add_argument("--feedback-timeout-sec", type=int, default=None)
+    parser_phase2.add_argument("--l2-concurrency-limit", type=int, default=None)
     parser_phase2.add_argument("--force", action="store_true")
 
     parser_phase3 = subparsers.add_parser("phase3")
@@ -4153,6 +4161,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser_run_all.add_argument("--phase1-timeout-sec", type=int, default=None)
     parser_run_all.add_argument("--relation-timeout-sec", type=int, default=None)
     parser_run_all.add_argument("--feedback-timeout-sec", type=int, default=None)
+    parser_run_all.add_argument("--l2-concurrency-limit", type=int, default=None)
     parser_run_all.add_argument("--report-timeout-sec", type=int, default=None)
 
     return parser
@@ -4216,6 +4225,7 @@ def main() -> int:
             args.run_id,
             relation_timeout_sec=args.relation_timeout_sec,
             feedback_timeout_sec=args.feedback_timeout_sec,
+            l2_concurrency_limit=args.l2_concurrency_limit,
             force=args.force,
         )
     elif args.command == "phase3":
@@ -4249,6 +4259,7 @@ def main() -> int:
             args.phase1_timeout_sec,
             args.relation_timeout_sec,
             args.feedback_timeout_sec,
+            args.l2_concurrency_limit,
             args.report_timeout_sec,
         )
     return 0

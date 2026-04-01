@@ -186,6 +186,10 @@ def _resume_command(
             command.extend(
                 ["--feedback-timeout-sec", str(controls["feedback_timeout_sec"])]
             )
+        if controls.get("l2_concurrency_limit") is not None:
+            command.extend(
+                ["--l2-concurrency-limit", str(controls["l2_concurrency_limit"])]
+            )
     elif next_phase == "phase3" and controls.get("report_timeout_sec") is not None:
         command.extend(["--report-timeout-sec", str(controls["report_timeout_sec"])])
     return " ".join(command)

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import re
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
@@ -17,6 +18,9 @@ from paper_claim_graph.providers.openai_compatible import (
 )
 
 VALID_RELATIONS = {"AGREE", "CONTRADICT", "REFINE", "INDEPENDENT"}
+DEFAULT_L2_RELATION_PARALLELISM = max(
+    1, int(os.environ.get("PAPER_CLAIM_GRAPH_L2_RELATION_PARALLELISM") or 64)
+)
 STOPWORDS = {
     "a",
     "an",
@@ -1217,6 +1221,189 @@ def _heuristic_contradiction_analysis(item: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _resolve_l2_parallelism(
+    requested_limit: int | None,
+    work_count: int,
+    live_ready: bool,
+) -> int:
+    if work_count <= 0:
+        return 0
+    if not live_ready:
+        return 1
+    if requested_limit is None:
+        return min(work_count, DEFAULT_L2_RELATION_PARALLELISM)
+    return max(1, min(requested_limit, work_count))
+
+
+def _classify_candidate_pair(
+    index: int,
+    left: dict[str, Any],
+    right: dict[str, Any],
+    similarity: float,
+    *,
+    live_l2: dict[str, Any],
+    relation_timeout_sec: int,
+) -> dict[str, Any]:
+    edge_type = "EQUIVALENT" if similarity > 0.9 else "SIMILAR"
+    viability_passed, viability_detail = explain_relation_viability(left, right)
+    relation, explanation, confidence = _heuristic_relation(left, right, similarity)
+    heuristic_relation = relation
+    heuristic_explanation = explanation
+    heuristic_confidence = confidence
+    used_live = False
+    live_relation_payload: dict[str, Any] | None = None
+    attempted_live_calls = 0
+    successful_live_calls = 0
+    failed_live_calls = 0
+    provider_tiers_used: list[str] = []
+    if edge_type == "SIMILAR" and live_l2.get("live_ready"):
+        route = build_llm_tier_route("L2", live_l2)
+        attempted_live_calls += 1
+        provider_tiers_used.append("L2")
+        try:
+            payload_json, _meta = _call_live_json(
+                route,
+                live_l2,
+                _relation_prompt(left, right, similarity),
+                ("relation", "explanation", "confidence"),
+                timeout_sec=relation_timeout_sec,
+            )
+            live_relation, live_explanation, live_confidence = (
+                _normalize_relation_payload(
+                    payload_json, relation, explanation, confidence
+                )
+            )
+            relation = live_relation
+            explanation = live_explanation
+            confidence = live_confidence
+            live_relation_payload = {
+                "relation": live_relation,
+                "explanation": live_explanation,
+                "confidence": live_confidence,
+            }
+            successful_live_calls += 1
+            used_live = True
+        except Exception:
+            failed_live_calls += 1
+    quality_flags: list[str] = []
+    if similarity > 0.85 and relation == "INDEPENDENT":
+        quality_flags.append("suspicious_independent")
+    item = {
+        "relation_id": f"relation:{index + 1:03d}",
+        "source_claim_id": left["claim_id"],
+        "target_claim_id": right["claim_id"],
+        "source_paper_id": left["paper_id"],
+        "target_paper_id": right["paper_id"],
+        "edge_type": edge_type,
+        "relation": relation,
+        "similarity": similarity,
+        "confidence": confidence,
+        "explanation": explanation,
+        "quality_flags": quality_flags,
+        "used_live_route": used_live,
+        "theme_bucket": left["theme_bucket"],
+        "authoritative_relation_source": "live_l2" if used_live else "heuristic",
+        "classification_basis": {
+            "seed": _pair_audit_surface(
+                left,
+                right,
+                similarity=similarity,
+                seed_detail=explain_candidate_seed(left, right)[1],
+                viability_detail=viability_detail,
+            ),
+            "heuristic": {
+                "relation": heuristic_relation,
+                "explanation": heuristic_explanation,
+                "confidence": heuristic_confidence,
+                "viability_passed": viability_passed,
+            },
+            "live_suggestion": live_relation_payload,
+        },
+    }
+    contradiction_input = None
+    if relation == "CONTRADICT":
+        contradiction_input = {
+            "claim_a": {
+                "id": left["claim_id"],
+                "text": left["claim"].get("claim_text"),
+                "paper_id": left["paper_id"],
+            },
+            "claim_b": {
+                "id": right["claim_id"],
+                "text": right["claim"].get("claim_text"),
+                "paper_id": right["paper_id"],
+            },
+            "explanation": explanation,
+        }
+    return {
+        "index": index,
+        "item": item,
+        "contradiction_input": contradiction_input,
+        "attempted_live_calls": attempted_live_calls,
+        "successful_live_calls": successful_live_calls,
+        "failed_live_calls": failed_live_calls,
+        "provider_tiers_used": provider_tiers_used,
+    }
+
+
+def _analyze_contradiction(
+    contradiction: dict[str, Any],
+    *,
+    live_l2: dict[str, Any],
+    feedback_timeout_sec: int,
+) -> dict[str, Any]:
+    analysis = _heuristic_contradiction_analysis(contradiction)
+    attempted_feedback_calls = 0
+    successful_feedback_calls = 0
+    failed_live_calls = 0
+    provider_tiers_used: list[str] = []
+    if live_l2.get("live_ready"):
+        route = build_llm_tier_route("L2", live_l2)
+        attempted_feedback_calls += 1
+        provider_tiers_used.append("L2")
+        try:
+            payload_json, _meta = _call_live_contradiction_json(
+                route,
+                live_l2,
+                _contradiction_prompt(contradiction),
+                timeout_sec=feedback_timeout_sec,
+            )
+            analysis = {
+                "claim_a": contradiction["claim_a"],
+                "claim_b": contradiction["claim_b"],
+                "contradiction_type": str(
+                    payload_json.get("contradiction_type") or "direct"
+                ),
+                "root_cause": re.sub(
+                    r"\s+", " ", str(payload_json.get("root_cause") or "")
+                ).strip()
+                or analysis["root_cause"],
+                "possible_reasons": [
+                    re.sub(r"\s+", " ", str(item)).strip()
+                    for item in payload_json.get("possible_reasons", [])
+                    if str(item).strip()
+                ]
+                or analysis["possible_reasons"],
+                "resolution": str(payload_json.get("resolution") or "unresolved"),
+                "conditions": [
+                    re.sub(r"\s+", " ", str(item)).strip()
+                    for item in payload_json.get("conditions", [])
+                    if str(item).strip()
+                ],
+                "degraded": False,
+            }
+            successful_feedback_calls += 1
+        except Exception:
+            failed_live_calls += 1
+    return {
+        "analysis": analysis,
+        "attempted_feedback_calls": attempted_feedback_calls,
+        "successful_feedback_calls": successful_feedback_calls,
+        "failed_live_calls": failed_live_calls,
+        "provider_tiers_used": provider_tiers_used,
+    }
+
+
 def resolve_cross_paper_relations(
     run_id: str,
     generated_at: str,
@@ -1224,6 +1411,7 @@ def resolve_cross_paper_relations(
     config_groups: dict[str, dict[str, Any]] | None = None,
     relation_timeout_sec: int = 90,
     feedback_timeout_sec: int = 90,
+    l2_concurrency_limit: int | None = None,
 ) -> dict[str, Any]:
     records = [
         build_claim_record(paper_id, claim)
@@ -1246,139 +1434,118 @@ def resolve_cross_paper_relations(
         "feedback_timeout_sec": feedback_timeout_sec,
     }
     live_l2 = (config_groups or {}).get("L2", {})
-    items: list[dict[str, Any]] = []
-    contradiction_inputs: list[dict[str, Any]] = []
-    for left, right, similarity in candidate_pairs:
-        edge_type = "EQUIVALENT" if similarity > 0.9 else "SIMILAR"
-        viability_passed, viability_detail = explain_relation_viability(left, right)
-        relation, explanation, confidence = _heuristic_relation(left, right, similarity)
-        heuristic_relation = relation
-        heuristic_explanation = explanation
-        heuristic_confidence = confidence
-        used_live = False
-        live_relation_payload: dict[str, Any] | None = None
-        if edge_type == "SIMILAR" and live_l2.get("live_ready"):
-            route = build_llm_tier_route("L2", live_l2)
-            route_summary["attempted_live_calls"] += 1
-            route_summary["provider_tiers_used"].append("L2")
-            try:
-                payload_json, _meta = _call_live_json(
-                    route,
-                    live_l2,
-                    _relation_prompt(left, right, similarity),
-                    ("relation", "explanation", "confidence"),
-                    timeout_sec=relation_timeout_sec,
-                )
-                live_relation, live_explanation, live_confidence = (
-                    _normalize_relation_payload(
-                        payload_json, relation, explanation, confidence
-                    )
-                )
-                live_relation_payload = {
-                    "relation": live_relation,
-                    "explanation": live_explanation,
-                    "confidence": live_confidence,
-                }
-                route_summary["successful_live_calls"] += 1
-                used_live = True
-            except Exception:
-                route_summary["failed_live_calls"] += 1
-        quality_flags: list[str] = []
-        if similarity > 0.85 and relation == "INDEPENDENT":
-            quality_flags.append("suspicious_independent")
-        item = {
-            "relation_id": f"relation:{len(items) + 1:03d}",
-            "source_claim_id": left["claim_id"],
-            "target_claim_id": right["claim_id"],
-            "source_paper_id": left["paper_id"],
-            "target_paper_id": right["paper_id"],
-            "edge_type": edge_type,
-            "relation": relation,
-            "similarity": similarity,
-            "confidence": confidence,
-            "explanation": explanation,
-            "quality_flags": quality_flags,
-            "used_live_route": used_live,
-            "theme_bucket": left["theme_bucket"],
-            "authoritative_relation_source": "heuristic",
-            "classification_basis": {
-                "seed": _pair_audit_surface(
-                    left,
-                    right,
-                    similarity=similarity,
-                    seed_detail=explain_candidate_seed(left, right)[1],
-                    viability_detail=viability_detail,
-                ),
-                "heuristic": {
-                    "relation": heuristic_relation,
-                    "explanation": heuristic_explanation,
-                    "confidence": heuristic_confidence,
-                    "viability_passed": viability_passed,
-                },
-                "live_suggestion": live_relation_payload,
-            },
-        }
-        items.append(item)
-        if relation == "CONTRADICT":
-            contradiction_inputs.append(
-                {
-                    "claim_a": {
-                        "id": left["claim_id"],
-                        "text": left["claim"].get("claim_text"),
-                        "paper_id": left["paper_id"],
-                    },
-                    "claim_b": {
-                        "id": right["claim_id"],
-                        "text": right["claim"].get("claim_text"),
-                        "paper_id": right["paper_id"],
-                    },
-                    "explanation": explanation,
-                }
+    resolved_l2_concurrency_limit = _resolve_l2_parallelism(
+        l2_concurrency_limit,
+        len(candidate_pairs),
+        bool(live_l2.get("live_ready")),
+    )
+    route_summary["l2_concurrency_limit"] = resolved_l2_concurrency_limit
+    relation_results: list[dict[str, Any]] = []
+    candidate_inputs = [
+        (index, left, right, similarity)
+        for index, (left, right, similarity) in enumerate(candidate_pairs)
+    ]
+    if resolved_l2_concurrency_limit <= 1:
+        relation_results = [
+            _classify_candidate_pair(
+                index,
+                left,
+                right,
+                similarity,
+                live_l2=live_l2,
+                relation_timeout_sec=relation_timeout_sec,
             )
-    contradiction_analyses: list[dict[str, Any]] = []
-    for contradiction in contradiction_inputs[:4]:
-        analysis = _heuristic_contradiction_analysis(contradiction)
-        if live_l2.get("live_ready"):
-            route = build_llm_tier_route("L2", live_l2)
-            route_summary["attempted_feedback_calls"] += 1
-            route_summary["provider_tiers_used"].append("L2")
-            try:
-                payload_json, _meta = _call_live_contradiction_json(
-                    route,
-                    live_l2,
-                    _contradiction_prompt(contradiction),
-                    timeout_sec=feedback_timeout_sec,
-                )
-                analysis = {
-                    "claim_a": contradiction["claim_a"],
-                    "claim_b": contradiction["claim_b"],
-                    "contradiction_type": str(
-                        payload_json.get("contradiction_type") or "direct"
+            for index, left, right, similarity in candidate_inputs
+        ]
+    else:
+        with ThreadPoolExecutor(max_workers=resolved_l2_concurrency_limit) as executor:
+            relation_results = list(
+                executor.map(
+                    lambda payload: _classify_candidate_pair(
+                        payload[0],
+                        payload[1],
+                        payload[2],
+                        payload[3],
+                        live_l2=live_l2,
+                        relation_timeout_sec=relation_timeout_sec,
                     ),
-                    "root_cause": re.sub(
-                        r"\s+", " ", str(payload_json.get("root_cause") or "")
-                    ).strip()
-                    or analysis["root_cause"],
-                    "possible_reasons": [
-                        re.sub(r"\s+", " ", str(item)).strip()
-                        for item in payload_json.get("possible_reasons", [])
-                        if str(item).strip()
-                    ]
-                    or analysis["possible_reasons"],
-                    "resolution": str(payload_json.get("resolution") or "unresolved"),
-                    "conditions": [
-                        re.sub(r"\s+", " ", str(item)).strip()
-                        for item in payload_json.get("conditions", [])
-                        if str(item).strip()
-                    ],
-                    "degraded": False,
-                }
-                route_summary["successful_feedback_calls"] += 1
-            except Exception:
-                route_summary["failed_live_calls"] += 1
-        contradiction_analyses.append(analysis)
+                    candidate_inputs,
+                )
+            )
+    relation_results.sort(key=lambda item: item["index"])
+    items = [result["item"] for result in relation_results]
+    contradiction_inputs = [
+        result["contradiction_input"]
+        for result in relation_results
+        if result.get("contradiction_input")
+    ]
+    route_summary["attempted_live_calls"] = sum(
+        int(result.get("attempted_live_calls", 0)) for result in relation_results
+    )
+    route_summary["successful_live_calls"] = sum(
+        int(result.get("successful_live_calls", 0)) for result in relation_results
+    )
+    route_summary["failed_live_calls"] = sum(
+        int(result.get("failed_live_calls", 0)) for result in relation_results
+    )
+    route_summary["provider_tiers_used"] = sorted(
+        {
+            tier
+            for result in relation_results
+            for tier in result.get("provider_tiers_used", [])
+        }
+    )
+    contradiction_analyses: list[dict[str, Any]] = []
+    contradiction_inputs = contradiction_inputs[:4]
+    resolved_feedback_concurrency_limit = _resolve_l2_parallelism(
+        l2_concurrency_limit,
+        len(contradiction_inputs),
+        bool(live_l2.get("live_ready")),
+    )
+    route_summary["feedback_l2_concurrency_limit"] = resolved_feedback_concurrency_limit
+    contradiction_results: list[dict[str, Any]] = []
+    if resolved_feedback_concurrency_limit <= 1:
+        contradiction_results = [
+            _analyze_contradiction(
+                contradiction,
+                live_l2=live_l2,
+                feedback_timeout_sec=feedback_timeout_sec,
+            )
+            for contradiction in contradiction_inputs
+        ]
+    else:
+        with ThreadPoolExecutor(
+            max_workers=resolved_feedback_concurrency_limit
+        ) as executor:
+            contradiction_results = list(
+                executor.map(
+                    lambda contradiction: _analyze_contradiction(
+                        contradiction,
+                        live_l2=live_l2,
+                        feedback_timeout_sec=feedback_timeout_sec,
+                    ),
+                    contradiction_inputs,
+                )
+            )
+    contradiction_analyses = [result["analysis"] for result in contradiction_results]
+    route_summary["attempted_feedback_calls"] = sum(
+        int(result.get("attempted_feedback_calls", 0))
+        for result in contradiction_results
+    )
+    route_summary["successful_feedback_calls"] = sum(
+        int(result.get("successful_feedback_calls", 0))
+        for result in contradiction_results
+    )
+    route_summary["failed_live_calls"] += sum(
+        int(result.get("failed_live_calls", 0)) for result in contradiction_results
+    )
     route_summary["provider_tiers_used"] = sorted(
         set(route_summary["provider_tiers_used"])
+        | {
+            tier
+            for result in contradiction_results
+            for tier in result.get("provider_tiers_used", [])
+        }
     )
     route_summary["provider_tier"] = (
         route_summary["provider_tiers_used"][0]
