@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from server.core.settings import MineruSettings, load_settings
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 
 
@@ -21,12 +22,76 @@ class MineruBundleInspection:
     parse_task_id: str | None
 
 
+@dataclass(frozen=True)
+class MineruExecutionPlan:
+    route: str
+    provider: str
+    precise_mode_enabled: bool
+    live_api_key_present: bool
+    ready: bool
+    reason: str
+
+
+class MineruClientRouter:
+    def __init__(
+        self,
+        *,
+        settings: MineruSettings | None = None,
+        local_client: "LocalMineruBundleClient" | None = None,
+    ) -> None:
+        self.settings = settings or load_settings().mineru
+        self.local_client = local_client or LocalMineruBundleClient()
+
+    def plan(self, *, paper_id: str, reuse_candidate: bool) -> MineruExecutionPlan:
+        inspection = (
+            self.local_client.inspect_bundle(paper_id) if reuse_candidate else None
+        )
+        if (
+            inspection is not None
+            and inspection.parse_markdown_ready
+            and inspection.parse_structured_ready
+        ):
+            return MineruExecutionPlan(
+                route="local_reuse",
+                provider=self.settings.provider,
+                precise_mode_enabled=self.settings.precise_mode_enabled,
+                live_api_key_present=self.settings.api_key_present,
+                ready=True,
+                reason="existing mineru bundle satisfies structured authority requirements",
+            )
+        if self.settings.precise_mode_enabled and self.settings.api_key_present:
+            return MineruExecutionPlan(
+                route="live_precise_upload",
+                provider=self.settings.provider,
+                precise_mode_enabled=True,
+                live_api_key_present=True,
+                ready=False,
+                reason="precise mode configured; live upload seam is available but not implemented in this round",
+            )
+        return MineruExecutionPlan(
+            route="unavailable",
+            provider=self.settings.provider,
+            precise_mode_enabled=self.settings.precise_mode_enabled,
+            live_api_key_present=self.settings.api_key_present,
+            ready=False,
+            reason="no reusable bundle and live precise MinerU config is incomplete",
+        )
+
+    def summarize_settings(self) -> dict[str, object]:
+        return self.settings.summary()
+
+
 class LocalMineruBundleClient:
     def __init__(self, workspace: PaperAssetWorkspace | None = None) -> None:
         self.workspace = workspace or PaperAssetWorkspace.from_settings()
 
     def inspect_bundle(self, paper_id: str) -> MineruBundleInspection:
-        manifest = self.workspace.load_parse_manifest(paper_id)
+        manifest_path = self.workspace.parse_manifest_path(paper_id)
+        manifest = (
+            self.workspace.load_parse_manifest(paper_id)
+            if manifest_path.exists()
+            else {}
+        )
         files = self.workspace.list_bundle_files(paper_id)
         parse_root = self.workspace.parse_root(paper_id)
         structured_files = self._structured_file_index(files)

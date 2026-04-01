@@ -852,8 +852,9 @@ def run_create(
     network_worker_limit: int | None = None,
 ) -> dict[str, Any]:
     run_id = run_id or new_run_id()
-    papers = discover_papers(
-        input_root,
+    papers = _load_or_seed_db_indexed_phase0_papers(
+        run_id=run_id,
+        input_root=input_root,
         paper_limit=paper_limit,
         paper_id=paper_id,
         paper_ids=_load_paper_ids_file(paper_ids_file),
@@ -886,6 +887,123 @@ def run_create(
     payload = get_run_control_status(run_id)
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return payload
+
+
+def _seed_upstream_authority_for_phase0(
+    *,
+    run_id: str,
+    input_root: str,
+    paper_limit: int | None,
+    paper_id: str | None,
+    paper_ids: list[str] | None,
+) -> dict[str, Any]:
+    from server.orchestrator.pipeline import ArchitectAdditionPipeline
+
+    pipeline = ArchitectAdditionPipeline.build(
+        paper_assets_root=Path(input_root), repository_mode="postgres"
+    )
+    query = paper_id or (
+        paper_ids[0] if paper_ids else "structured-preprocess-bootstrap"
+    )
+    return pipeline.seed_upstream_authority(
+        run_id=run_id,
+        query=query,
+        paper_limit=paper_limit,
+        prefer_paper_id=paper_id,
+        paper_ids=paper_ids,
+    )
+
+
+def _load_db_indexed_phase0_papers(
+    *,
+    run_id: str,
+    paper_limit: int | None,
+    paper_id: str | None,
+    paper_ids: list[str] | None,
+) -> list[dict[str, Any]]:
+    filters = ["links.run_id = %s::uuid"]
+    params: list[Any] = [run_id]
+    if paper_id:
+        filters.append("links.paper_id = %s::uuid")
+        params.append(paper_id)
+    if paper_ids:
+        filters.append("links.paper_id::text = ANY(%s)")
+        params.append(paper_ids)
+    limit_sql = ""
+    if paper_limit:
+        limit_sql = " LIMIT %s"
+        params.append(paper_limit)
+    sql = f"""
+        SELECT
+            links.paper_id::text,
+            bundles.workspace_path,
+            COALESCE(bundles.image_count, 0) AS image_count
+        FROM run_paper_links_paper_retrieval AS links
+        JOIN parse_bundles_mineru_structured_extraction AS bundles
+          ON bundles.paper_id = links.paper_id
+        WHERE {" AND ".join(filters)}
+        ORDER BY links.retrieval_rank ASC, links.created_at ASC
+        {limit_sql}
+    """
+    with connect_database() as connection, connection.cursor() as cursor:
+        cursor.execute(sql, params)
+        rows = cursor.fetchall()
+    papers: list[dict[str, Any]] = []
+    for paper_id_value, workspace_path, image_count in rows:
+        parse_root = Path(str(workspace_path))
+        paper_root = parse_root.parent.parent
+        papers.append(
+            {
+                "paper_id": str(paper_id_value),
+                "input_paths": {
+                    "content_path": _as_posix(paper_root / "content" / "content.json"),
+                    "markdown_path": _as_posix(parse_root / "full.md"),
+                    "layout_path": _as_posix(parse_root / "layout.json"),
+                    "parse_manifest_path": _as_posix(
+                        paper_root / "parse" / "parse-artifact-manifest.json"
+                    ),
+                    "images_dir": _as_posix(parse_root / "images"),
+                },
+                "image_count": int(image_count or 0),
+            }
+        )
+    return papers
+
+
+def _load_or_seed_db_indexed_phase0_papers(
+    *,
+    run_id: str,
+    input_root: str,
+    paper_limit: int | None,
+    paper_id: str | None,
+    paper_ids: list[str] | None,
+) -> list[dict[str, Any]]:
+    papers = _load_db_indexed_phase0_papers(
+        run_id=run_id,
+        paper_limit=paper_limit,
+        paper_id=paper_id,
+        paper_ids=paper_ids,
+    )
+    if papers:
+        return papers
+    _seed_upstream_authority_for_phase0(
+        run_id=run_id,
+        input_root=input_root,
+        paper_limit=paper_limit,
+        paper_id=paper_id,
+        paper_ids=paper_ids,
+    )
+    papers = _load_db_indexed_phase0_papers(
+        run_id=run_id,
+        paper_limit=paper_limit,
+        paper_id=paper_id,
+        paper_ids=paper_ids,
+    )
+    if not papers:
+        raise FileNotFoundError(
+            f"No DB-indexed parse authority found for run_id={run_id}"
+        )
+    return papers
 
 
 def run_status(run_id: str) -> dict[str, Any]:
@@ -2591,8 +2709,9 @@ def run_phase0(
     run_id = run_id or new_run_id()
     phase_started_perf = perf_counter()
     config = load_config()
-    papers = discover_papers(
-        input_root,
+    papers = _load_or_seed_db_indexed_phase0_papers(
+        run_id=run_id,
+        input_root=input_root,
         paper_limit=paper_limit,
         paper_id=paper_id,
         paper_ids=_load_paper_ids_file(paper_ids_file),

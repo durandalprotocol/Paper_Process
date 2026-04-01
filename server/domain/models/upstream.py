@@ -16,7 +16,7 @@ def utc_now() -> str:
 
 
 @dataclass(slots=True)
-class PaperRecord:
+class PapersPaperRetrievalRecord:
     paper_id: str
     pmid: str | None
     pmcid: str | None
@@ -36,7 +36,7 @@ class PaperRecord:
 
 
 @dataclass(slots=True)
-class RunPaperLinkRecord:
+class RunPaperLinksPaperRetrievalRecord:
     id: str
     run_id: str
     paper_id: str
@@ -61,7 +61,7 @@ class RunPaperLinkRecord:
 
 
 @dataclass(slots=True)
-class PaperContentRecord:
+class PaperContentsContentAcquisitionRecord:
     id: str
     paper_id: str
     source_basis: str
@@ -82,7 +82,7 @@ class PaperContentRecord:
 
 
 @dataclass(slots=True)
-class PluginPreparedAssetRecord:
+class PluginPreparedAssetsAssetNormalizationRecord:
     id: str
     run_id: str
     paper_id: str
@@ -102,7 +102,7 @@ class PluginPreparedAssetRecord:
 
 
 @dataclass(slots=True)
-class PluginPreprocessJobRecord:
+class PluginPreprocessJobsAssetNormalizationRecord:
     preprocess_job_id: str
     run_id: str
     paper_id: str
@@ -117,7 +117,7 @@ class PluginPreprocessJobRecord:
 
 
 @dataclass(slots=True)
-class ParseInputManifestRecord:
+class ParseInputManifestsAssetNormalizationRecord:
     input_manifest_id: str
     run_id: str
     paper_id: str
@@ -133,7 +133,7 @@ class ParseInputManifestRecord:
 
 
 @dataclass(slots=True)
-class PaperParseRecord:
+class PaperParsesMineruStructuredExtractionRecord:
     id: str
     paper_id: str
     parse_provider: str
@@ -150,7 +150,7 @@ class PaperParseRecord:
 
 
 @dataclass(slots=True)
-class ParseBundleRecord:
+class ParseBundlesMineruStructuredExtractionRecord:
     paper_id: str
     parse_provider: str
     parse_task_id: str | None
@@ -167,3 +167,14 @@ class ParseBundleRecord:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+@dataclass(slots=True)
+class StructuredPreprocessAuthoritySource:
+    paper_id: str
+    content_path: str
+    markdown_path: str
+    layout_path: str
+    parse_manifest_path: str
+    images_dir: str
+    image_count: int

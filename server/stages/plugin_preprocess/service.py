@@ -3,9 +3,9 @@ from __future__ import annotations
 from uuid import uuid4
 
 from server.domain.models.upstream import (
-    ParseInputManifestRecord,
-    PluginPreparedAssetRecord,
-    PluginPreprocessJobRecord,
+    ParseInputManifestsAssetNormalizationRecord,
+    PluginPreparedAssetsAssetNormalizationRecord,
+    PluginPreprocessJobsAssetNormalizationRecord,
 )
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 
@@ -16,7 +16,7 @@ class PluginPreprocessService:
 
     def run(
         self, *, run_id: str, paper_id: str, repository
-    ) -> ParseInputManifestRecord:
+    ) -> ParseInputManifestsAssetNormalizationRecord:
         pdf_path = self.workspace.content_pdf_path(paper_id)
         parse_root = self.workspace.parse_root(paper_id)
         manifest_payload = {
@@ -30,7 +30,7 @@ class PluginPreprocessService:
                 "layout.json",
             ],
         }
-        prepared = PluginPreparedAssetRecord(
+        prepared = PluginPreparedAssetsAssetNormalizationRecord(
             id=str(uuid4()),
             run_id=run_id,
             paper_id=paper_id,
@@ -45,8 +45,8 @@ class PluginPreprocessService:
             degraded_flags={},
             input_manifest=manifest_payload,
         )
-        repository.upsert_plugin_prepared_asset(prepared)
-        job = PluginPreprocessJobRecord(
+        repository.upsert_plugin_prepared_assets_asset_normalization(prepared)
+        job = PluginPreprocessJobsAssetNormalizationRecord(
             preprocess_job_id=str(uuid4()),
             run_id=run_id,
             paper_id=paper_id,
@@ -56,8 +56,8 @@ class PluginPreprocessService:
             notes="normalized existing paper-assets layout for parse authority",
             completed_at=prepared.updated_at,
         )
-        repository.upsert_plugin_preprocess_job(job)
-        input_manifest = ParseInputManifestRecord(
+        repository.upsert_plugin_preprocess_jobs_asset_normalization(job)
+        input_manifest = ParseInputManifestsAssetNormalizationRecord(
             input_manifest_id=str(uuid4()),
             run_id=run_id,
             paper_id=paper_id,
@@ -66,5 +66,5 @@ class PluginPreprocessService:
             parse_reuse_candidate=prepared.parse_reuse_candidate,
             manifest_payload=manifest_payload,
         )
-        repository.upsert_parse_input_manifest(input_manifest)
+        repository.upsert_parse_input_manifests_asset_normalization(input_manifest)
         return input_manifest

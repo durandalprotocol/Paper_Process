@@ -1,18 +1,23 @@
 from __future__ import annotations
 
-from dataclasses import asdict
+import json
 from typing import Any
 
+from paper_claim_graph.db.connection import connect_database
 from server.domain.models.upstream import (
-    PaperContentRecord,
-    PaperParseRecord,
-    PaperRecord,
-    ParseBundleRecord,
-    ParseInputManifestRecord,
-    PluginPreparedAssetRecord,
-    PluginPreprocessJobRecord,
-    RunPaperLinkRecord,
+    PaperContentsContentAcquisitionRecord,
+    PaperParsesMineruStructuredExtractionRecord,
+    PapersPaperRetrievalRecord,
+    ParseBundlesMineruStructuredExtractionRecord,
+    ParseInputManifestsAssetNormalizationRecord,
+    PluginPreparedAssetsAssetNormalizationRecord,
+    PluginPreprocessJobsAssetNormalizationRecord,
+    RunPaperLinksPaperRetrievalRecord,
 )
+
+
+def _json_dump(payload: dict[str, Any]) -> str:
+    return json.dumps(payload, ensure_ascii=False)
 
 
 class InMemoryUpstreamAuthorityRepository:
@@ -26,28 +31,42 @@ class InMemoryUpstreamAuthorityRepository:
         self._paper_parses: dict[str, dict[str, Any]] = {}
         self._parse_bundles: dict[str, dict[str, Any]] = {}
 
-    def upsert_paper(self, record: PaperRecord) -> None:
+    def upsert_papers_paper_retrieval(self, record: PapersPaperRetrievalRecord) -> None:
         self._papers[record.paper_id] = record.to_dict()
 
-    def upsert_run_paper_link(self, record: RunPaperLinkRecord) -> None:
+    def upsert_run_paper_links_paper_retrieval(
+        self, record: RunPaperLinksPaperRetrievalRecord
+    ) -> None:
         self._run_paper_links[(record.run_id, record.paper_id)] = record.to_dict()
 
-    def upsert_paper_content(self, record: PaperContentRecord) -> None:
+    def upsert_paper_contents_content_acquisition(
+        self, record: PaperContentsContentAcquisitionRecord
+    ) -> None:
         self._paper_contents[record.paper_id] = record.to_dict()
 
-    def upsert_plugin_prepared_asset(self, record: PluginPreparedAssetRecord) -> None:
+    def upsert_plugin_prepared_assets_asset_normalization(
+        self, record: PluginPreparedAssetsAssetNormalizationRecord
+    ) -> None:
         self._prepared_assets[(record.run_id, record.paper_id)] = record.to_dict()
 
-    def upsert_plugin_preprocess_job(self, record: PluginPreprocessJobRecord) -> None:
+    def upsert_plugin_preprocess_jobs_asset_normalization(
+        self, record: PluginPreprocessJobsAssetNormalizationRecord
+    ) -> None:
         self._preprocess_jobs[record.preprocess_job_id] = record.to_dict()
 
-    def upsert_parse_input_manifest(self, record: ParseInputManifestRecord) -> None:
+    def upsert_parse_input_manifests_asset_normalization(
+        self, record: ParseInputManifestsAssetNormalizationRecord
+    ) -> None:
         self._input_manifests[(record.run_id, record.paper_id)] = record.to_dict()
 
-    def upsert_paper_parse(self, record: PaperParseRecord) -> None:
+    def upsert_paper_parses_mineru_structured_extraction(
+        self, record: PaperParsesMineruStructuredExtractionRecord
+    ) -> None:
         self._paper_parses[record.paper_id] = record.to_dict()
 
-    def upsert_parse_bundle(self, record: ParseBundleRecord) -> None:
+    def upsert_parse_bundles_mineru_structured_extraction(
+        self, record: ParseBundlesMineruStructuredExtractionRecord
+    ) -> None:
         self._parse_bundles[record.paper_id] = record.to_dict()
 
     def snapshot(self) -> dict[str, list[dict[str, Any]]]:
@@ -71,3 +90,368 @@ class InMemoryUpstreamAuthorityRepository:
                 self._parse_bundles.values()
             ),
         }
+
+
+class PostgresUpstreamAuthorityRepository:
+    def upsert_papers_paper_retrieval(self, record: PapersPaperRetrievalRecord) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO papers_paper_retrieval (
+                    paper_id, pmid, pmcid, doi, title, abstract, journal,
+                    publication_date, canonical_key, dedup_hash, metadata_status,
+                    created_at, updated_at
+                ) VALUES (
+                    %s::uuid, %s, %s, %s, %s, %s, %s,
+                    %s, %s, %s, %s, %s::timestamptz, %s::timestamptz
+                )
+                ON CONFLICT (paper_id) DO UPDATE SET
+                    pmid = EXCLUDED.pmid,
+                    pmcid = EXCLUDED.pmcid,
+                    doi = EXCLUDED.doi,
+                    title = EXCLUDED.title,
+                    abstract = EXCLUDED.abstract,
+                    journal = EXCLUDED.journal,
+                    publication_date = EXCLUDED.publication_date,
+                    canonical_key = EXCLUDED.canonical_key,
+                    dedup_hash = EXCLUDED.dedup_hash,
+                    metadata_status = EXCLUDED.metadata_status,
+                    updated_at = EXCLUDED.updated_at
+                """,
+                (
+                    payload["paper_id"],
+                    payload["pmid"],
+                    payload["pmcid"],
+                    payload["doi"],
+                    payload["title"],
+                    payload["abstract"],
+                    payload["journal"],
+                    payload["publication_date"],
+                    payload["canonical_key"],
+                    payload["dedup_hash"],
+                    payload["metadata_status"],
+                    payload["created_at"],
+                    payload["updated_at"],
+                ),
+            )
+            connection.commit()
+
+    def upsert_run_paper_links_paper_retrieval(
+        self, record: RunPaperLinksPaperRetrievalRecord
+    ) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO run_paper_links_paper_retrieval (
+                    id, run_id, paper_id, source, source_id, retrieval_rank,
+                    selection_status, source_basis, content_status, parse_status,
+                    extraction_status, score_snapshot, asset_reuse_status,
+                    created_at, updated_at
+                ) VALUES (
+                    %s::uuid, %s::uuid, %s::uuid, %s, %s, %s,
+                    %s, %s, %s, %s,
+                    %s, %s::jsonb, %s,
+                    %s::timestamptz, %s::timestamptz
+                )
+                ON CONFLICT (run_id, paper_id) DO UPDATE SET
+                    source = EXCLUDED.source,
+                    source_id = EXCLUDED.source_id,
+                    retrieval_rank = EXCLUDED.retrieval_rank,
+                    selection_status = EXCLUDED.selection_status,
+                    source_basis = EXCLUDED.source_basis,
+                    content_status = EXCLUDED.content_status,
+                    parse_status = EXCLUDED.parse_status,
+                    extraction_status = EXCLUDED.extraction_status,
+                    score_snapshot = EXCLUDED.score_snapshot,
+                    asset_reuse_status = EXCLUDED.asset_reuse_status,
+                    updated_at = EXCLUDED.updated_at
+                """,
+                (
+                    payload["id"],
+                    payload["run_id"],
+                    payload["paper_id"],
+                    payload["source"],
+                    payload["source_id"],
+                    payload["retrieval_rank"],
+                    payload["selection_status"],
+                    payload["source_basis"],
+                    payload["content_status"],
+                    payload["parse_status"],
+                    payload["extraction_status"],
+                    _json_dump(payload["score_snapshot"]),
+                    payload["asset_reuse_status"],
+                    payload["created_at"],
+                    payload["updated_at"],
+                ),
+            )
+            connection.commit()
+
+    def upsert_paper_contents_content_acquisition(
+        self, record: PaperContentsContentAcquisitionRecord
+    ) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO paper_contents_content_acquisition (
+                    id, paper_id, source_basis, abstract_text, oa_url,
+                    pdf_object_key, xml_object_key, fetch_status, provider,
+                    provider_payload_ref, created_at, updated_at
+                ) VALUES (
+                    %s::uuid, %s::uuid, %s, %s, %s,
+                    %s, %s, %s, %s,
+                    %s::jsonb, %s::timestamptz, %s::timestamptz
+                )
+                ON CONFLICT (paper_id) DO UPDATE SET
+                    source_basis = EXCLUDED.source_basis,
+                    abstract_text = EXCLUDED.abstract_text,
+                    oa_url = EXCLUDED.oa_url,
+                    pdf_object_key = EXCLUDED.pdf_object_key,
+                    xml_object_key = EXCLUDED.xml_object_key,
+                    fetch_status = EXCLUDED.fetch_status,
+                    provider = EXCLUDED.provider,
+                    provider_payload_ref = EXCLUDED.provider_payload_ref,
+                    updated_at = EXCLUDED.updated_at
+                """,
+                (
+                    payload["id"],
+                    payload["paper_id"],
+                    payload["source_basis"],
+                    payload["abstract_text"],
+                    payload["oa_url"],
+                    payload["pdf_object_key"],
+                    payload["xml_object_key"],
+                    payload["fetch_status"],
+                    payload["provider"],
+                    _json_dump(payload["provider_payload_ref"]),
+                    payload["created_at"],
+                    payload["updated_at"],
+                ),
+            )
+            connection.commit()
+
+    def upsert_plugin_prepared_assets_asset_normalization(
+        self, record: PluginPreparedAssetsAssetNormalizationRecord
+    ) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO plugin_prepared_assets_asset_normalization (
+                    id, run_id, paper_id, normalized_pdf_path, normalized_asset_root,
+                    pdf_ready, parse_reuse_candidate, reuse_decision, preprocess_flags,
+                    degraded_flags, input_manifest, created_at, updated_at
+                ) VALUES (
+                    %s::uuid, %s::uuid, %s::uuid, %s, %s,
+                    %s, %s, %s, %s::jsonb,
+                    %s::jsonb, %s::jsonb, %s::timestamptz, %s::timestamptz
+                )
+                ON CONFLICT (run_id, paper_id) DO UPDATE SET
+                    normalized_pdf_path = EXCLUDED.normalized_pdf_path,
+                    normalized_asset_root = EXCLUDED.normalized_asset_root,
+                    pdf_ready = EXCLUDED.pdf_ready,
+                    parse_reuse_candidate = EXCLUDED.parse_reuse_candidate,
+                    reuse_decision = EXCLUDED.reuse_decision,
+                    preprocess_flags = EXCLUDED.preprocess_flags,
+                    degraded_flags = EXCLUDED.degraded_flags,
+                    input_manifest = EXCLUDED.input_manifest,
+                    updated_at = EXCLUDED.updated_at
+                """,
+                (
+                    payload["id"],
+                    payload["run_id"],
+                    payload["paper_id"],
+                    payload["normalized_pdf_path"],
+                    payload["normalized_asset_root"],
+                    payload["pdf_ready"],
+                    payload["parse_reuse_candidate"],
+                    payload["reuse_decision"],
+                    _json_dump(payload["preprocess_flags"]),
+                    _json_dump(payload["degraded_flags"]),
+                    _json_dump(payload["input_manifest"]),
+                    payload["created_at"],
+                    payload["updated_at"],
+                ),
+            )
+            connection.commit()
+
+    def upsert_plugin_preprocess_jobs_asset_normalization(
+        self, record: PluginPreprocessJobsAssetNormalizationRecord
+    ) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO plugin_preprocess_jobs_asset_normalization (
+                    preprocess_job_id, run_id, paper_id, inspection_status,
+                    reuse_decision, degraded_flags, notes, completed_at
+                ) VALUES (
+                    %s::uuid, %s::uuid, %s::uuid, %s,
+                    %s, %s::jsonb, %s, %s::timestamptz
+                )
+                ON CONFLICT (preprocess_job_id) DO UPDATE SET
+                    inspection_status = EXCLUDED.inspection_status,
+                    reuse_decision = EXCLUDED.reuse_decision,
+                    degraded_flags = EXCLUDED.degraded_flags,
+                    notes = EXCLUDED.notes,
+                    completed_at = EXCLUDED.completed_at
+                """,
+                (
+                    payload["preprocess_job_id"],
+                    payload["run_id"],
+                    payload["paper_id"],
+                    payload["inspection_status"],
+                    payload["reuse_decision"],
+                    _json_dump(payload["degraded_flags"]),
+                    payload["notes"],
+                    payload["completed_at"],
+                ),
+            )
+            connection.commit()
+
+    def upsert_parse_input_manifests_asset_normalization(
+        self, record: ParseInputManifestsAssetNormalizationRecord
+    ) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO parse_input_manifests_asset_normalization (
+                    input_manifest_id, run_id, paper_id, normalized_pdf_path,
+                    normalized_asset_root, parse_reuse_candidate, manifest_payload,
+                    created_at, updated_at
+                ) VALUES (
+                    %s::uuid, %s::uuid, %s::uuid, %s,
+                    %s, %s, %s::jsonb,
+                    %s::timestamptz, %s::timestamptz
+                )
+                ON CONFLICT (run_id, paper_id) DO UPDATE SET
+                    normalized_pdf_path = EXCLUDED.normalized_pdf_path,
+                    normalized_asset_root = EXCLUDED.normalized_asset_root,
+                    parse_reuse_candidate = EXCLUDED.parse_reuse_candidate,
+                    manifest_payload = EXCLUDED.manifest_payload,
+                    updated_at = EXCLUDED.updated_at
+                """,
+                (
+                    payload["input_manifest_id"],
+                    payload["run_id"],
+                    payload["paper_id"],
+                    payload["normalized_pdf_path"],
+                    payload["normalized_asset_root"],
+                    payload["parse_reuse_candidate"],
+                    _json_dump(payload["manifest_payload"]),
+                    payload["created_at"],
+                    payload["updated_at"],
+                ),
+            )
+            connection.commit()
+
+    def upsert_paper_parses_mineru_structured_extraction(
+        self, record: PaperParsesMineruStructuredExtractionRecord
+    ) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO paper_parses_mineru_structured_extraction (
+                    id, paper_id, parse_provider, parse_task_id, parse_batch_id,
+                    parse_markdown_ready, parse_structured_ready, workspace_ref,
+                    created_at, updated_at
+                ) VALUES (
+                    %s::uuid, %s::uuid, %s, %s, %s,
+                    %s, %s, %s,
+                    %s::timestamptz, %s::timestamptz
+                )
+                ON CONFLICT (paper_id) DO UPDATE SET
+                    parse_provider = EXCLUDED.parse_provider,
+                    parse_task_id = EXCLUDED.parse_task_id,
+                    parse_batch_id = EXCLUDED.parse_batch_id,
+                    parse_markdown_ready = EXCLUDED.parse_markdown_ready,
+                    parse_structured_ready = EXCLUDED.parse_structured_ready,
+                    workspace_ref = EXCLUDED.workspace_ref,
+                    updated_at = EXCLUDED.updated_at
+                """,
+                (
+                    payload["id"],
+                    payload["paper_id"],
+                    payload["parse_provider"],
+                    payload["parse_task_id"],
+                    payload["parse_batch_id"],
+                    payload["parse_markdown_ready"],
+                    payload["parse_structured_ready"],
+                    payload["workspace_ref"],
+                    payload["created_at"],
+                    payload["updated_at"],
+                ),
+            )
+            connection.commit()
+
+    def upsert_parse_bundles_mineru_structured_extraction(
+        self, record: ParseBundlesMineruStructuredExtractionRecord
+    ) -> None:
+        payload = record.to_dict()
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO parse_bundles_mineru_structured_extraction (
+                    paper_id, parse_provider, parse_task_id, parse_batch_id,
+                    parse_markdown_ready, parse_structured_ready, result_zip_path,
+                    workspace_path, files, structured_files, image_count,
+                    table_object_count, block_object_count
+                ) VALUES (
+                    %s::uuid, %s, %s, %s,
+                    %s, %s, %s,
+                    %s, %s, %s::jsonb, %s,
+                    %s, %s
+                )
+                ON CONFLICT (paper_id) DO UPDATE SET
+                    parse_provider = EXCLUDED.parse_provider,
+                    parse_task_id = EXCLUDED.parse_task_id,
+                    parse_batch_id = EXCLUDED.parse_batch_id,
+                    parse_markdown_ready = EXCLUDED.parse_markdown_ready,
+                    parse_structured_ready = EXCLUDED.parse_structured_ready,
+                    result_zip_path = EXCLUDED.result_zip_path,
+                    workspace_path = EXCLUDED.workspace_path,
+                    files = EXCLUDED.files,
+                    structured_files = EXCLUDED.structured_files,
+                    image_count = EXCLUDED.image_count,
+                    table_object_count = EXCLUDED.table_object_count,
+                    block_object_count = EXCLUDED.block_object_count
+                """,
+                (
+                    payload["paper_id"],
+                    payload["parse_provider"],
+                    payload["parse_task_id"],
+                    payload["parse_batch_id"],
+                    payload["parse_markdown_ready"],
+                    payload["parse_structured_ready"],
+                    payload["result_zip_path"],
+                    payload["workspace_path"],
+                    payload["files"],
+                    _json_dump(payload["structured_files"]),
+                    payload["image_count"],
+                    payload["table_object_count"],
+                    payload["block_object_count"],
+                ),
+            )
+            connection.commit()
+
+    def snapshot(self) -> dict[str, list[dict[str, Any]]]:
+        table_names = [
+            "papers_paper_retrieval",
+            "run_paper_links_paper_retrieval",
+            "paper_contents_content_acquisition",
+            "plugin_prepared_assets_asset_normalization",
+            "plugin_preprocess_jobs_asset_normalization",
+            "parse_input_manifests_asset_normalization",
+            "paper_parses_mineru_structured_extraction",
+            "parse_bundles_mineru_structured_extraction",
+        ]
+        snapshot: dict[str, list[dict[str, Any]]] = {}
+        with connect_database() as connection, connection.cursor() as cursor:
+            for table_name in table_names:
+                cursor.execute(f"SELECT row_to_json(t) FROM {table_name} AS t")
+                snapshot[table_name] = [dict(row[0]) for row in cursor.fetchall()]
+        return snapshot

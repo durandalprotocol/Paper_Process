@@ -53,18 +53,25 @@ class LocalPaperAssetRetrievalClient:
         self.workspace = workspace or PaperAssetWorkspace.from_settings()
 
     def search(
-        self, *, query: str, limit: int = 1, prefer_paper_id: str | None = None
+        self,
+        *,
+        query: str,
+        limit: int = 1,
+        prefer_paper_id: str | None = None,
+        paper_ids: list[str] | None = None,
     ) -> list[RetrievedPaperSeed]:
         candidates: list[RetrievedPaperSeed] = []
-        paper_ids: list[str]
+        candidate_paper_ids: list[str]
         if prefer_paper_id:
-            paper_ids = [prefer_paper_id]
+            candidate_paper_ids = [prefer_paper_id]
+        elif paper_ids is not None:
+            candidate_paper_ids = [item for item in paper_ids if item]
         else:
-            paper_ids = [
+            candidate_paper_ids = [
                 path.name for path in self.workspace.root.iterdir() if path.is_dir()
             ]
         lowered = query.lower()
-        for paper_id in paper_ids:
+        for paper_id in candidate_paper_ids:
             content_path = self.workspace.content_json_path(paper_id)
             if not content_path.exists():
                 continue

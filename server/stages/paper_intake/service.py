@@ -8,9 +8,9 @@ from server.domain.enums.upstream import (
     SelectionStatus,
 )
 from server.domain.models.upstream import (
-    PaperContentRecord,
-    PaperRecord,
-    RunPaperLinkRecord,
+    PaperContentsContentAcquisitionRecord,
+    PapersPaperRetrievalRecord,
+    RunPaperLinksPaperRetrievalRecord,
 )
 from server.infrastructure.clients.local_retrieval import LocalPaperAssetRetrievalClient
 
@@ -26,16 +26,18 @@ class PaperIntakeService:
         query: str,
         repository,
         prefer_paper_id: str | None = None,
+        paper_ids: list[str] | None = None,
         limit: int = 1,
-    ) -> list[PaperRecord]:
+    ) -> list[PapersPaperRetrievalRecord]:
         seeds = self.retrieval_client.search(
             query=query,
             limit=limit,
             prefer_paper_id=prefer_paper_id,
+            paper_ids=paper_ids,
         )
-        records: list[PaperRecord] = []
+        records: list[PapersPaperRetrievalRecord] = []
         for rank, seed in enumerate(seeds, start=1):
-            paper = PaperRecord(
+            paper = PapersPaperRetrievalRecord(
                 paper_id=seed.paper_id,
                 pmid=seed.pmid,
                 pmcid=seed.pmcid,
@@ -48,8 +50,8 @@ class PaperIntakeService:
                 dedup_hash=seed.dedup_hash,
                 metadata_status="retrieved",
             )
-            repository.upsert_paper(paper)
-            link = RunPaperLinkRecord(
+            repository.upsert_papers_paper_retrieval(paper)
+            link = RunPaperLinksPaperRetrievalRecord(
                 id=str(uuid4()),
                 run_id=run_id,
                 paper_id=paper.paper_id,
@@ -70,8 +72,8 @@ class PaperIntakeService:
                 score_snapshot={"query": query, "retrieval_rank": rank},
                 asset_reuse_status="reused_existing_asset",
             )
-            repository.upsert_run_paper_link(link)
-            content = PaperContentRecord(
+            repository.upsert_run_paper_links_paper_retrieval(link)
+            content = PaperContentsContentAcquisitionRecord(
                 id=str(uuid4()),
                 paper_id=paper.paper_id,
                 source_basis=seed.source_basis,
@@ -87,6 +89,6 @@ class PaperIntakeService:
                 provider="local_paper_assets",
                 provider_payload_ref=seed.provider_payload_ref,
             )
-            repository.upsert_paper_content(content)
+            repository.upsert_paper_contents_content_acquisition(content)
             records.append(paper)
         return records
