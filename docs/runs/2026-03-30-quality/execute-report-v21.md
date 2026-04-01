@@ -1,5 +1,7 @@
 # execute-report-v21
 
+> Correction on 2026-04-01: this report's section 5 business accounting was invalidated by a fresh rerun after commit `1f274ab`. The current authoritative execute conclusion is `execute-report-v22.md`; do not use v21 section 5 as the fresh business truth.
+
 ## 1. 本轮输入需求 / PRD
 - 用户强制输入：直接按 `diagnosis-report-v17.md` 的 `step_1 -> step_5` 执行，重点收口 `AUDIT-V20-business-prd-cross-paper-goal-still-unmet` 与 `AUDIT-V20-execute-report-v20-artifact-and-ledger-mismatch`。
 - PRD：
