@@ -27,7 +27,7 @@ MAX_CHUNK_CHARS = 2200
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
 HEADING_ONLY_RE = re.compile(r"^[A-Z0-9][A-Za-z0-9\s.\-|:]{0,80}$")
 METADATA_LIKE_RE = re.compile(
-    r"\b(?:co-first authors?|cofirst authors?|equal contribution|author note|keywords?|correspondence|funding|acknowledg(?:e)?ments?|conflicts? of interest|disclosure)\b",
+    r"\b(?:co-first authors?|cofirst authors?|equal contribution|author note|keywords?|correspondence|funding|acknowledg(?:e)?ments?|conflicts? of interest|disclosure|data availability statement|data sharing|peer review|orcid)\b",
     re.IGNORECASE,
 )
 
@@ -372,7 +372,18 @@ def _should_skip_metadata_like_unit(unit: _Unit) -> bool:
     if unit.is_heading_only:
         return True
     lowered = text.lower()
-    if lowered.startswith(("keywords", "keyword", "correspondence", "funding")):
+    if lowered.startswith(
+        (
+            "keywords",
+            "keyword",
+            "correspondence",
+            "funding",
+            "data availability statement",
+            "data sharing",
+            "peer review",
+            "orcid",
+        )
+    ):
         return True
     return text.count(",") + text.count(";") >= 2
 
