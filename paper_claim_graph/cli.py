@@ -1715,6 +1715,42 @@ def _build_visuals_artifact(
 def _build_structured_phase0_payloads(
     *, run_id: str, paper: dict[str, Any], generated_at: str, outputs
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], str]:
+    text_rows_by_block = {row.block_id: row for row in outputs.clean_texts}
+    raw_tables_by_id = {row.raw_table_id: row for row in outputs.raw_tables}
+    raw_images_by_id = {row.raw_image_id: row for row in outputs.raw_images}
+    page_text_positions: dict[int, list[tuple[int, str]]] = {}
+    for index_row in outputs.block_index:
+        if index_row.ref_type != "text_block":
+            continue
+        page_index = index_row.payload.get("page_index")
+        if page_index is None:
+            continue
+        page_text_positions.setdefault(int(page_index), []).append(
+            (int(index_row.position), index_row.ref_id)
+        )
+    for items in page_text_positions.values():
+        items.sort(key=lambda item: item[0])
+
+    def _nearest_section_id(
+        *,
+        source_block_id: str | None,
+        page_index: int | None,
+        position_hint: int | None,
+    ) -> str | None:
+        if source_block_id:
+            return source_block_id
+        if page_index is None:
+            return None
+        candidates = page_text_positions.get(int(page_index)) or []
+        if not candidates:
+            return None
+        if position_hint is None:
+            return candidates[0][1]
+        before = [item for item in candidates if item[0] <= position_hint]
+        if before:
+            return before[-1][1]
+        return candidates[0][1]
+
     paragraphs = []
     sections = []
     for order, row in enumerate(outputs.clean_texts, start=1):
@@ -1752,18 +1788,44 @@ def _build_structured_phase0_payloads(
     tables = []
     for row in outputs.clean_tables:
         payload = row.payload or {}
+        structured_data = row.structured_data or {}
+        raw_table = raw_tables_by_id.get(row.raw_table_id)
+        source_block_id = payload.get("source_block_id") or (
+            raw_table.block_id if raw_table else None
+        )
+        page_index = payload.get("page_index") or (
+            raw_table.payload.get("page_index") if raw_table else None
+        )
+        table_position = next(
+            (
+                index_row.position
+                for index_row in outputs.block_index
+                if index_row.ref_type == "table"
+                and index_row.ref_id == row.raw_table_id
+            ),
+            None,
+        )
+        section_id = _nearest_section_id(
+            source_block_id=source_block_id,
+            page_index=page_index,
+            position_hint=table_position,
+        )
         tables.append(
             {
                 "table_id": row.clean_table_id,
                 "caption": row.caption or "table",
-                "headers": [str(item) for item in payload.get("headers", [])],
+                "headers": [str(item) for item in structured_data.get("headers", [])],
                 "rows": [
                     [str(cell) for cell in item]
-                    for item in payload.get("rows", [])
+                    for item in structured_data.get("rows", [])
                     if isinstance(item, list)
                 ],
-                "section_id": payload.get("source_block_id"),
-                "section_type": "RESULTS",
+                "section_id": section_id,
+                "section_type": (
+                    text_rows_by_block.get(section_id).section_type
+                    if section_id
+                    else "OTHER"
+                ),
                 "text_summary": row.summary,
                 "source_lines": [],
             }
@@ -1771,21 +1833,52 @@ def _build_structured_phase0_payloads(
     figures = []
     for row in outputs.clean_images:
         payload = row.payload or {}
+        structured_data = row.structured_data or {}
+        raw_image = raw_images_by_id.get(row.raw_image_id)
+        source_block_id = payload.get("source_block_id") or (
+            raw_image.block_id if raw_image else None
+        )
+        page_index = payload.get("page_index") or (
+            raw_image.payload.get("page_index") if raw_image else None
+        )
+        image_position = next(
+            (
+                index_row.position
+                for index_row in outputs.block_index
+                if index_row.ref_type == "image"
+                and index_row.ref_id == row.raw_image_id
+            ),
+            None,
+        )
+        section_id = _nearest_section_id(
+            source_block_id=source_block_id,
+            page_index=page_index,
+            position_hint=image_position,
+        )
+        image_path = str(
+            structured_data.get("relative_path")
+            or structured_data.get("image_path")
+            or (raw_image.payload.get("relative_path") if raw_image else "")
+            or (raw_image.file_path if raw_image else "")
+            or ""
+        )
         figures.append(
             {
                 "figure_id": row.clean_image_id,
                 "image_id": row.raw_image_id,
-                "file": str(payload.get("image_path") or ""),
+                "file": image_path,
                 "label": row.figure_type,
-                "caption": str(payload.get("caption") or row.description),
-                "section_id": payload.get("source_block_id"),
-                "section_type": "RESULTS",
-                "image_paths": [str(payload.get("image_path") or "")],
+                "caption": str(structured_data.get("caption") or row.description),
+                "section_id": section_id,
+                "section_type": (
+                    text_rows_by_block.get(section_id).section_type
+                    if section_id
+                    else "OTHER"
+                ),
+                "image_paths": [image_path],
                 "figure_type": row.figure_type,
                 "description": row.description,
-                "data_points": [
-                    str(item) for item in payload.get("key_datapoints", [])
-                ],
+                "data_points": [str(item) for item in row.key_datapoints],
                 "conclusion": row.description,
                 "extraction_method": "structured_preprocess_image_understanding",
                 "provider_tier": "structured_preprocess",
@@ -1852,6 +1945,9 @@ def _build_structured_phase0_payloads(
                 "word_count": len(row.fused_text.split()),
                 "source_ref": {
                     "section_id": row.block_id,
+                    "merged_section_ids": list(
+                        row.payload.get("source_block_ids") or [row.block_id]
+                    ),
                     "heading": next(
                         (
                             section["heading"]

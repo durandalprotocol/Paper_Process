@@ -39,6 +39,7 @@ def run_physical_splitting(
     raw_images: list[RawImagesPhysicalSplittingRecord] = []
     block_index: list[BlockIndexPhysicalSplittingRecord] = []
     last_text_block_by_page: dict[int, str] = {}
+    text_blocks_by_page: dict[int, list[tuple[int, str]]] = {}
     markdown_cursor = 0
     text_block_counter = 0
     table_counter = 0
@@ -80,6 +81,9 @@ def run_physical_splitting(
                 )
             )
             last_text_block_by_page[item.page_index] = block_id
+            text_blocks_by_page.setdefault(item.page_index, []).append(
+                (item.item_index, block_id)
+            )
             block_index.append(
                 BlockIndexPhysicalSplittingRecord(
                     id=_stable_uuid(run_id, paper_id, "block-index", "text", block_id),
@@ -103,7 +107,12 @@ def run_physical_splitting(
         if item_type in TABLE_TYPES:
             table_counter += 1
             raw_table_id = _stable_uuid(run_id, paper_id, "table", table_counter)
-            source_block_id = last_text_block_by_page.get(item.page_index)
+            source_block_id = _resolve_source_block_id(
+                page_index=item.page_index,
+                item_index=item.item_index,
+                last_text_block_by_page=last_text_block_by_page,
+                text_blocks_by_page=text_blocks_by_page,
+            )
             content = item.content
             raw_tables.append(
                 RawTablesPhysicalSplittingRecord(
@@ -152,7 +161,12 @@ def run_physical_splitting(
         if item_type in IMAGE_TYPES:
             image_counter += 1
             raw_image_id = _stable_uuid(run_id, paper_id, "image", image_counter)
-            source_block_id = last_text_block_by_page.get(item.page_index)
+            source_block_id = _resolve_source_block_id(
+                page_index=item.page_index,
+                item_index=item.item_index,
+                last_text_block_by_page=last_text_block_by_page,
+                text_blocks_by_page=text_blocks_by_page,
+            )
             rel_path = str(((item.content.get("image_source") or {}).get("path") or ""))
             file_path = (
                 (authority.parse_root / rel_path).as_posix()
@@ -199,6 +213,26 @@ def run_physical_splitting(
                 )
             )
     return text_blocks, raw_tables, raw_images, block_index
+
+
+def _resolve_source_block_id(
+    *,
+    page_index: int,
+    item_index: int,
+    last_text_block_by_page: dict[int, str],
+    text_blocks_by_page: dict[int, list[tuple[int, str]]],
+) -> str | None:
+    if page_index in last_text_block_by_page:
+        return last_text_block_by_page[page_index]
+    candidates = sorted(
+        text_blocks_by_page.get(page_index) or [], key=lambda item: item[0]
+    )
+    if not candidates:
+        return None
+    later = [candidate for candidate in candidates if candidate[0] >= item_index]
+    if later:
+        return later[0][1]
+    return candidates[-1][1]
 
 
 def _locate_offsets(
