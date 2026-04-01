@@ -1,0 +1,5 @@
+cluster_id | representative | p1 | p2 | p3
+--- | --- | --- | --- | ---
+1 | Drug X lowers outcome Y. | ✓ (0.9) | ✗ (0.8) | --
+2 | Drug X does not lower outcome Y. | ✗ (0.9) | ✓ (0.8) | --
+3 | Paper three unrelated finding. | -- | -- | ✓ (0.4)

@@ -1,0 +1,634 @@
+{
+  "run_id": "audit-synth",
+  "phase": "phase3",
+  "generated_at": "2026-04-01T05:35:00Z",
+  "route": {
+    "mode": "relation-connected-components",
+    "provider_tier": "heuristic",
+    "degraded": false
+  },
+  "clusters": [
+    {
+      "cluster_id": 1,
+      "representative": "Drug X lowers outcome Y.",
+      "global_confidence": 0.9,
+      "type": "efficacy",
+      "direction": "positive",
+      "claim_ids": [
+        "c1"
+      ],
+      "paper_ids": [
+        "p1",
+        "p2"
+      ],
+      "singleton": true,
+      "by_paper": [
+        {
+          "paper_id": "p1",
+          "is_full_text": true,
+          "claim_id": "c1",
+          "claim_text": "Drug X lowers outcome Y.",
+          "exact_quote": "Drug X lowers outcome Y.",
+          "datapoints": [],
+          "provenance": {
+            "source_type": "text",
+            "source_id": "",
+            "section_id": "",
+            "chunk_id": "",
+            "location_hint": "",
+            "precise_location": "chars=0-0",
+            "char_start": 0,
+            "char_end": 0
+          },
+          "local_confidence": 0.9,
+          "stance": "AGREE",
+          "evidences": [
+            {
+              "text": null,
+              "type": "text",
+              "strength": 4,
+              "quote": null,
+              "datapoints": [],
+              "provenance": {
+                "source_type": "text",
+                "source_id": "e-p1",
+                "section_id": "",
+                "chunk_id": "",
+                "location_hint": "",
+                "precise_location": "chars=0-0",
+                "char_start": 0,
+                "char_end": 0
+              }
+            }
+          ],
+          "relation_diagnostics": []
+        },
+        {
+          "paper_id": "p2",
+          "is_full_text": true,
+          "claim_id": "c2",
+          "claim_text": "Drug X does not lower outcome Y.",
+          "exact_quote": "Drug X does not lower outcome Y.",
+          "datapoints": [],
+          "provenance": {
+            "source_type": "text",
+            "source_id": "",
+            "section_id": "",
+            "chunk_id": "",
+            "location_hint": "",
+            "precise_location": "chars=0-0",
+            "char_start": 0,
+            "char_end": 0
+          },
+          "local_confidence": 0.8,
+          "stance": "CONTRADICT",
+          "evidences": [
+            {
+              "text": null,
+              "type": "text",
+              "strength": 4,
+              "quote": null,
+              "datapoints": [],
+              "provenance": {
+                "source_type": "text",
+                "source_id": "e-p2",
+                "section_id": "",
+                "chunk_id": "",
+                "location_hint": "",
+                "precise_location": "chars=0-0",
+                "char_start": 0,
+                "char_end": 0
+              }
+            }
+          ],
+          "relation_diagnostics": [
+            {
+              "relation_id": "r1",
+              "relation": "CONTRADICT",
+              "source_claim_id": "c1",
+              "target_claim_id": "c2",
+              "explanation": "Opposite direction on same outcome.",
+              "classification_basis": {
+                "seed": {
+                  "shared_surface": {
+                    "shared_drugs": [
+                      "Drug X"
+                    ],
+                    "shared_topics": [
+                      "outcome Y"
+                    ],
+                    "similarity": 0.91
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "section_contract": {
+        "core_claim": "Drug X lowers outcome Y.",
+        "supporting_papers": [
+          {
+            "paper_id": "p1",
+            "is_full_text": true,
+            "claim_id": "c1",
+            "claim_text": "Drug X lowers outcome Y.",
+            "exact_quote": "Drug X lowers outcome Y.",
+            "datapoints": [],
+            "provenance": {
+              "source_type": "text",
+              "source_id": "",
+              "section_id": "",
+              "chunk_id": "",
+              "location_hint": "",
+              "precise_location": "chars=0-0",
+              "char_start": 0,
+              "char_end": 0
+            },
+            "local_confidence": 0.9,
+            "stance": "AGREE",
+            "evidences": [
+              {
+                "text": null,
+                "type": "text",
+                "strength": 4,
+                "quote": null,
+                "datapoints": [],
+                "provenance": {
+                  "source_type": "text",
+                  "source_id": "e-p1",
+                  "section_id": "",
+                  "chunk_id": "",
+                  "location_hint": "",
+                  "precise_location": "chars=0-0",
+                  "char_start": 0,
+                  "char_end": 0
+                }
+              }
+            ],
+            "relation_diagnostics": []
+          }
+        ],
+        "opposing_papers": [
+          {
+            "paper_id": "p2",
+            "is_full_text": true,
+            "claim_id": "c2",
+            "claim_text": "Drug X does not lower outcome Y.",
+            "exact_quote": "Drug X does not lower outcome Y.",
+            "datapoints": [],
+            "provenance": {
+              "source_type": "text",
+              "source_id": "",
+              "section_id": "",
+              "chunk_id": "",
+              "location_hint": "",
+              "precise_location": "chars=0-0",
+              "char_start": 0,
+              "char_end": 0
+            },
+            "local_confidence": 0.8,
+            "stance": "CONTRADICT",
+            "evidences": [
+              {
+                "text": null,
+                "type": "text",
+                "strength": 4,
+                "quote": null,
+                "datapoints": [],
+                "provenance": {
+                  "source_type": "text",
+                  "source_id": "e-p2",
+                  "section_id": "",
+                  "chunk_id": "",
+                  "location_hint": "",
+                  "precise_location": "chars=0-0",
+                  "char_start": 0,
+                  "char_end": 0
+                }
+              }
+            ],
+            "relation_diagnostics": [
+              {
+                "relation_id": "r1",
+                "relation": "CONTRADICT",
+                "source_claim_id": "c1",
+                "target_claim_id": "c2",
+                "explanation": "Opposite direction on same outcome.",
+                "classification_basis": {
+                  "seed": {
+                    "shared_surface": {
+                      "shared_drugs": [
+                        "Drug X"
+                      ],
+                      "shared_topics": [
+                        "outcome Y"
+                      ],
+                      "similarity": 0.91
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "unrelated_or_absent_papers": [
+          {
+            "paper_id": "p3",
+            "stance": "ABSENT",
+            "reason": "No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster."
+          }
+        ]
+      },
+      "cross_paper_stats": {
+        "papers_agree": 1,
+        "papers_contradict": 1,
+        "papers_refine": 0,
+        "papers_not_mentioned": 1,
+        "agreement_ratio": 0.5,
+        "is_controversial": true,
+        "avg_evidence_strength": 4,
+        "dominant_evidence_type": "text"
+      }
+    },
+    {
+      "cluster_id": 2,
+      "representative": "Drug X does not lower outcome Y.",
+      "global_confidence": 0.8,
+      "type": "efficacy",
+      "direction": "negative",
+      "claim_ids": [
+        "c2"
+      ],
+      "paper_ids": [
+        "p1",
+        "p2"
+      ],
+      "singleton": true,
+      "by_paper": [
+        {
+          "paper_id": "p2",
+          "is_full_text": true,
+          "claim_id": "c2",
+          "claim_text": "Drug X does not lower outcome Y.",
+          "exact_quote": "Drug X does not lower outcome Y.",
+          "datapoints": [],
+          "provenance": {
+            "source_type": "text",
+            "source_id": "",
+            "section_id": "",
+            "chunk_id": "",
+            "location_hint": "",
+            "precise_location": "chars=0-0",
+            "char_start": 0,
+            "char_end": 0
+          },
+          "local_confidence": 0.8,
+          "stance": "AGREE",
+          "evidences": [
+            {
+              "text": null,
+              "type": "text",
+              "strength": 4,
+              "quote": null,
+              "datapoints": [],
+              "provenance": {
+                "source_type": "text",
+                "source_id": "e-p2",
+                "section_id": "",
+                "chunk_id": "",
+                "location_hint": "",
+                "precise_location": "chars=0-0",
+                "char_start": 0,
+                "char_end": 0
+              }
+            }
+          ],
+          "relation_diagnostics": []
+        },
+        {
+          "paper_id": "p1",
+          "is_full_text": true,
+          "claim_id": "c1",
+          "claim_text": "Drug X lowers outcome Y.",
+          "exact_quote": "Drug X lowers outcome Y.",
+          "datapoints": [],
+          "provenance": {
+            "source_type": "text",
+            "source_id": "",
+            "section_id": "",
+            "chunk_id": "",
+            "location_hint": "",
+            "precise_location": "chars=0-0",
+            "char_start": 0,
+            "char_end": 0
+          },
+          "local_confidence": 0.9,
+          "stance": "CONTRADICT",
+          "evidences": [
+            {
+              "text": null,
+              "type": "text",
+              "strength": 4,
+              "quote": null,
+              "datapoints": [],
+              "provenance": {
+                "source_type": "text",
+                "source_id": "e-p1",
+                "section_id": "",
+                "chunk_id": "",
+                "location_hint": "",
+                "precise_location": "chars=0-0",
+                "char_start": 0,
+                "char_end": 0
+              }
+            }
+          ],
+          "relation_diagnostics": [
+            {
+              "relation_id": "r1",
+              "relation": "CONTRADICT",
+              "source_claim_id": "c1",
+              "target_claim_id": "c2",
+              "explanation": "Opposite direction on same outcome.",
+              "classification_basis": {
+                "seed": {
+                  "shared_surface": {
+                    "shared_drugs": [
+                      "Drug X"
+                    ],
+                    "shared_topics": [
+                      "outcome Y"
+                    ],
+                    "similarity": 0.91
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "section_contract": {
+        "core_claim": "Drug X does not lower outcome Y.",
+        "supporting_papers": [
+          {
+            "paper_id": "p2",
+            "is_full_text": true,
+            "claim_id": "c2",
+            "claim_text": "Drug X does not lower outcome Y.",
+            "exact_quote": "Drug X does not lower outcome Y.",
+            "datapoints": [],
+            "provenance": {
+              "source_type": "text",
+              "source_id": "",
+              "section_id": "",
+              "chunk_id": "",
+              "location_hint": "",
+              "precise_location": "chars=0-0",
+              "char_start": 0,
+              "char_end": 0
+            },
+            "local_confidence": 0.8,
+            "stance": "AGREE",
+            "evidences": [
+              {
+                "text": null,
+                "type": "text",
+                "strength": 4,
+                "quote": null,
+                "datapoints": [],
+                "provenance": {
+                  "source_type": "text",
+                  "source_id": "e-p2",
+                  "section_id": "",
+                  "chunk_id": "",
+                  "location_hint": "",
+                  "precise_location": "chars=0-0",
+                  "char_start": 0,
+                  "char_end": 0
+                }
+              }
+            ],
+            "relation_diagnostics": []
+          }
+        ],
+        "opposing_papers": [
+          {
+            "paper_id": "p1",
+            "is_full_text": true,
+            "claim_id": "c1",
+            "claim_text": "Drug X lowers outcome Y.",
+            "exact_quote": "Drug X lowers outcome Y.",
+            "datapoints": [],
+            "provenance": {
+              "source_type": "text",
+              "source_id": "",
+              "section_id": "",
+              "chunk_id": "",
+              "location_hint": "",
+              "precise_location": "chars=0-0",
+              "char_start": 0,
+              "char_end": 0
+            },
+            "local_confidence": 0.9,
+            "stance": "CONTRADICT",
+            "evidences": [
+              {
+                "text": null,
+                "type": "text",
+                "strength": 4,
+                "quote": null,
+                "datapoints": [],
+                "provenance": {
+                  "source_type": "text",
+                  "source_id": "e-p1",
+                  "section_id": "",
+                  "chunk_id": "",
+                  "location_hint": "",
+                  "precise_location": "chars=0-0",
+                  "char_start": 0,
+                  "char_end": 0
+                }
+              }
+            ],
+            "relation_diagnostics": [
+              {
+                "relation_id": "r1",
+                "relation": "CONTRADICT",
+                "source_claim_id": "c1",
+                "target_claim_id": "c2",
+                "explanation": "Opposite direction on same outcome.",
+                "classification_basis": {
+                  "seed": {
+                    "shared_surface": {
+                      "shared_drugs": [
+                        "Drug X"
+                      ],
+                      "shared_topics": [
+                        "outcome Y"
+                      ],
+                      "similarity": 0.91
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "unrelated_or_absent_papers": [
+          {
+            "paper_id": "p3",
+            "stance": "ABSENT",
+            "reason": "No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster."
+          }
+        ]
+      },
+      "cross_paper_stats": {
+        "papers_agree": 1,
+        "papers_contradict": 1,
+        "papers_refine": 0,
+        "papers_not_mentioned": 1,
+        "agreement_ratio": 0.5,
+        "is_controversial": true,
+        "avg_evidence_strength": 4,
+        "dominant_evidence_type": "text"
+      }
+    },
+    {
+      "cluster_id": 3,
+      "representative": "Paper three unrelated finding.",
+      "global_confidence": 0.4,
+      "type": "gap",
+      "direction": "neutral",
+      "claim_ids": [
+        "c3"
+      ],
+      "paper_ids": [
+        "p3"
+      ],
+      "singleton": true,
+      "by_paper": [
+        {
+          "paper_id": "p3",
+          "is_full_text": true,
+          "claim_id": "c3",
+          "claim_text": "Paper three unrelated finding.",
+          "exact_quote": "Paper three unrelated finding.",
+          "datapoints": [],
+          "provenance": {
+            "source_type": "text",
+            "source_id": "",
+            "section_id": "",
+            "chunk_id": "",
+            "location_hint": "",
+            "precise_location": "chars=0-0",
+            "char_start": 0,
+            "char_end": 0
+          },
+          "local_confidence": 0.4,
+          "stance": "AGREE",
+          "evidences": [
+            {
+              "text": null,
+              "type": "text",
+              "strength": 4,
+              "quote": null,
+              "datapoints": [],
+              "provenance": {
+                "source_type": "text",
+                "source_id": "e-p3",
+                "section_id": "",
+                "chunk_id": "",
+                "location_hint": "",
+                "precise_location": "chars=0-0",
+                "char_start": 0,
+                "char_end": 0
+              }
+            }
+          ],
+          "relation_diagnostics": []
+        }
+      ],
+      "section_contract": {
+        "core_claim": "Paper three unrelated finding.",
+        "supporting_papers": [
+          {
+            "paper_id": "p3",
+            "is_full_text": true,
+            "claim_id": "c3",
+            "claim_text": "Paper three unrelated finding.",
+            "exact_quote": "Paper three unrelated finding.",
+            "datapoints": [],
+            "provenance": {
+              "source_type": "text",
+              "source_id": "",
+              "section_id": "",
+              "chunk_id": "",
+              "location_hint": "",
+              "precise_location": "chars=0-0",
+              "char_start": 0,
+              "char_end": 0
+            },
+            "local_confidence": 0.4,
+            "stance": "AGREE",
+            "evidences": [
+              {
+                "text": null,
+                "type": "text",
+                "strength": 4,
+                "quote": null,
+                "datapoints": [],
+                "provenance": {
+                  "source_type": "text",
+                  "source_id": "e-p3",
+                  "section_id": "",
+                  "chunk_id": "",
+                  "location_hint": "",
+                  "precise_location": "chars=0-0",
+                  "char_start": 0,
+                  "char_end": 0
+                }
+              }
+            ],
+            "relation_diagnostics": []
+          }
+        ],
+        "opposing_papers": [],
+        "unrelated_or_absent_papers": [
+          {
+            "paper_id": "p1",
+            "stance": "ABSENT",
+            "reason": "No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster."
+          },
+          {
+            "paper_id": "p2",
+            "stance": "ABSENT",
+            "reason": "No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster."
+          }
+        ]
+      },
+      "cross_paper_stats": {
+        "papers_agree": 1,
+        "papers_contradict": 0,
+        "papers_refine": 0,
+        "papers_not_mentioned": 2,
+        "agreement_ratio": 1.0,
+        "is_controversial": false,
+        "avg_evidence_strength": 4,
+        "dominant_evidence_type": "text"
+      }
+    }
+  ],
+  "summary": {
+    "cluster_count": 3,
+    "eligible_claim_count": 3,
+    "final_claim_count": 3,
+    "filtered_singleton_count": 3,
+    "relation_count": 1,
+    "linked_relation_count": 0,
+    "independent_relation_count": 0,
+    "claims_without_cluster_count": 0,
+    "independent_only": false,
+    "multi_paper_cluster_ratio": 0.667
+  }
+}

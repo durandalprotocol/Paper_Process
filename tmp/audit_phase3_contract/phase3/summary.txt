@@ -1,0 +1,18 @@
+{
+  "paper_count": 3,
+  "claim_count": 3,
+  "evidence_count": 3,
+  "entity_count": 0,
+  "relation_count": 1,
+  "cluster_count": 3,
+  "claims_without_cluster_count": 0,
+  "closed_loop_passed": true,
+  "dangling_evidence_count": 0,
+  "dangling_entity_link_count": 0,
+  "dangling_relation_count": 0,
+  "dangling_cluster_claim_count": 0,
+  "dangling_cluster_paper_count": 0,
+  "dangling_matrix_cluster_count": 0,
+  "section_contract_integrity_passed": true,
+  "broken_section_contract_cluster_count": 0
+}

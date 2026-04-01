@@ -1,0 +1,38 @@
+## Claim Cluster 2
+Core claim: Drug X does not lower outcome Y.
+Type: efficacy
+Direction: negative
+Global confidence: 0.8
+
+Supporting papers:
+- Paper: p2
+  - Stance: AGREE
+  - Claim: Drug X does not lower outcome Y.
+  - Quote: Drug X does not lower outcome Y.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p2; precise_location=chars=0-0
+
+Opposing papers:
+- Paper: p1
+  - Stance: CONTRADICT
+  - Claim: Drug X lowers outcome Y.
+  - Quote: Drug X lowers outcome Y.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p1; precise_location=chars=0-0
+  - Linked opposition relations:
+    - CONTRADICT :: c1 -> c2
+      Explanation: Opposite direction on same outcome.
+
+Papers without linked support/opposition:
+- Paper: p3 :: ABSENT :: No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.
+
+Cross-paper relation narrative:
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

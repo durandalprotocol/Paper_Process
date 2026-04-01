@@ -1,0 +1,46 @@
+---
+id: PaperParse
+label: P2 解析
+order: 200
+parent_id: architecture_root
+stage_type: stage
+main_semantic: PaperParse
+sub_semantic: Index
+outputs:
+  - paper_parses
+  - parse_artifacts
+---
+
+# PaperParse：P2 解析
+
+`PaperParse` 负责把全文内容资产转成正式 parse authority 层。当前 accepted 主路径是 MinerU，但本阶段的正式输出始终是一套 markdown + structured artifacts + manifest 的组合，而不是单独一个 `full.md`。
+
+## 本阶段包含的文档
+
+- `PaperParse + MineruStructuredExtraction` → [PaperParse-mineru-structured-extraction.md](./PaperParse-mineru-structured-extraction.md)
+
+## 阶段职责
+
+- 上传 PDF 到 MinerU
+- 轮询与下载 `result.zip`
+- 提取 `full.md`、`content_list_v2.json`、`layout.json`、`*_model.json`、`images/`
+- 写入 `paper_parses` 与 `parse_artifact_manifest`
+
+## 正式传递原则
+
+- 后续阶段必须从 `paper_parses.parse_artifact_manifest` 进入 parse 层。
+- runs 里的 parse 副本只用于调试，不承担正式中继。
+- structured artifacts 与 markdown 拥有同等 authority，不允许只消费 markdown。
+
+## 放行条件
+
+- `parse_provider / parse_task_id / parse_batch_id` 已写明
+- `parse_artifact_manifest` 已可定位正式 bundle
+- `parse_markdown_ready` 与 `parse_structured_ready` 状态真实可靠
+
+## authority 来源
+
+- `../index.md`
+- `../../old/Server/Medical/backtend/backend/application/services/parsing_service.py`
+- `../../old/Server/Medical/backtend/backend/infrastructure/clients/mineru_client.py`
+- `../../OCR.txt`

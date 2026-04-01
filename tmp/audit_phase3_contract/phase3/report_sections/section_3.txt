@@ -1,0 +1,27 @@
+## Claim Cluster 3
+Core claim: Paper three unrelated finding.
+Type: gap
+Direction: neutral
+Global confidence: 0.4
+
+Supporting papers:
+- Paper: p3
+  - Stance: AGREE
+  - Claim: Paper three unrelated finding.
+  - Quote: Paper three unrelated finding.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p3; precise_location=chars=0-0
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: p1 :: ABSENT :: No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.
+- Paper: p2 :: ABSENT :: No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.
+
+Cross-paper relation narrative:
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

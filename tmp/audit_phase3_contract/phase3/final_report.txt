@@ -1,0 +1,131 @@
+# Final Report
+Run ID: audit-synth
+Generated At: 2026-04-01T05:35:00Z
+## Summary
+Papers: 3
+Final claims: 3
+Cross-paper relations: 1
+
+## Review Notes
+
+## Comparison Matrix
+cluster_id | representative | p1 | p2 | p3
+--- | --- | --- | --- | ---
+1 | Drug X lowers outcome Y. | ✓ (0.9) | ✗ (0.8) | --
+2 | Drug X does not lower outcome Y. | ✗ (0.9) | ✓ (0.8) | --
+3 | Paper three unrelated finding. | -- | -- | ✓ (0.4)
+
+## Claim Sections
+## Claim Cluster 1
+Core claim: Drug X lowers outcome Y.
+Type: efficacy
+Direction: positive
+Global confidence: 0.9
+
+Supporting papers:
+- Paper: p1
+  - Stance: AGREE
+  - Claim: Drug X lowers outcome Y.
+  - Quote: Drug X lowers outcome Y.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p1; precise_location=chars=0-0
+
+Opposing papers:
+- Paper: p2
+  - Stance: CONTRADICT
+  - Claim: Drug X does not lower outcome Y.
+  - Quote: Drug X does not lower outcome Y.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p2; precise_location=chars=0-0
+  - Linked opposition relations:
+    - CONTRADICT :: c1 -> c2
+      Explanation: Opposite direction on same outcome.
+
+Papers without linked support/opposition:
+- Paper: p3 :: ABSENT :: No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.
+
+Cross-paper relation narrative:
+- CONTRADICT :: c1 -> c2
+  - Explanation: Opposite direction on same outcome.
+  - Shared surface: drugs=['Drug X']; anchors=[]; topics=['outcome Y']; similarity=0.91
+
+## Claim Cluster 2
+Core claim: Drug X does not lower outcome Y.
+Type: efficacy
+Direction: negative
+Global confidence: 0.8
+
+Supporting papers:
+- Paper: p2
+  - Stance: AGREE
+  - Claim: Drug X does not lower outcome Y.
+  - Quote: Drug X does not lower outcome Y.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p2; precise_location=chars=0-0
+
+Opposing papers:
+- Paper: p1
+  - Stance: CONTRADICT
+  - Claim: Drug X lowers outcome Y.
+  - Quote: Drug X lowers outcome Y.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p1; precise_location=chars=0-0
+  - Linked opposition relations:
+    - CONTRADICT :: c1 -> c2
+      Explanation: Opposite direction on same outcome.
+
+Papers without linked support/opposition:
+- Paper: p3 :: ABSENT :: No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.
+
+Cross-paper relation narrative:
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+
+## Claim Cluster 3
+Core claim: Paper three unrelated finding.
+Type: gap
+Direction: neutral
+Global confidence: 0.4
+
+Supporting papers:
+- Paper: p3
+  - Stance: AGREE
+  - Claim: Paper three unrelated finding.
+  - Quote: Paper three unrelated finding.
+  - Data points: none
+  - Provenance: source_type=text; source_id=; precise_location=chars=0-0
+  - Evidence:
+    - Quote: None
+      Data points: none
+      Provenance: source_type=text; source_id=e-p3; precise_location=chars=0-0
+
+Opposing papers:
+- No opposing paper claims were linked for this cluster.
+
+Papers without linked support/opposition:
+- Paper: p1 :: ABSENT :: No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.
+- Paper: p2 :: ABSENT :: No authoritative support/refine membership or contradiction link connects this paper to the current claim cluster.
+
+Cross-paper relation narrative:
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+
+## Controversy Coverage
+- No controversy clusters were detected in this run.
+
+## Coverage Check
+All final claims rendered: 3 / 3

@@ -10699,5 +10699,599 @@
     "phase": "phase3",
     "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
     "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:36Z",
+    "event_type": "lifecycle",
+    "label": "logging_ready",
+    "phase": "phase1",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_dir": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:36Z",
+    "event_type": "step",
+    "label": "phase1:resume_skip",
+    "phase": "phase1",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "artifact_count": 29
+  },
+  {
+    "timestamp": "2026-04-01T03:10:36Z",
+    "event_type": "data",
+    "label": "phase1:resume_skip",
+    "phase": "phase1",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "resume",
+    "degraded": false,
+    "payload_summary": "{reason='phase already completed; reusing authoritative snapshot', artifact_paths=['runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(108 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(108 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(108 chars)...]}"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:36Z",
+    "event_type": "lifecycle",
+    "label": "logging_finalized",
+    "phase": "phase1",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:37Z",
+    "event_type": "lifecycle",
+    "label": "logging_ready",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_dir": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:37Z",
+    "event_type": "step",
+    "label": "phase2:resume_skip",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "artifact_count": 7
+  },
+  {
+    "timestamp": "2026-04-01T03:10:37Z",
+    "event_type": "data",
+    "label": "phase2:resume_skip",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "resume",
+    "degraded": false,
+    "payload_summary": "{reason='phase already completed; reusing authoritative snapshot', artifact_paths=['runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(65 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(69 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(70 chars)...]}"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:37Z",
+    "event_type": "lifecycle",
+    "label": "logging_finalized",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:38Z",
+    "event_type": "lifecycle",
+    "label": "logging_ready",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_dir": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:38Z",
+    "event_type": "step",
+    "label": "phase3:resume_skip",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "artifact_count": 9
+  },
+  {
+    "timestamp": "2026-04-01T03:10:38Z",
+    "event_type": "data",
+    "label": "phase3:resume_skip",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "resume",
+    "degraded": false,
+    "payload_summary": "{reason='phase already completed; reusing authoritative snapshot', artifact_paths=['runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(70 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(68 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(80 chars)...]}"
+  },
+  {
+    "timestamp": "2026-04-01T03:10:38Z",
+    "event_type": "lifecycle",
+    "label": "logging_finalized",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:36Z",
+    "event_type": "lifecycle",
+    "label": "logging_ready",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_dir": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:36Z",
+    "event_type": "step",
+    "label": "phase3:start",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "paper_count": 10
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/clusters.json",
+    "payload_summary": "{artifact_name='clusters.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/matrix.json",
+    "payload_summary": "{artifact_name='matrix.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/controversy-report.json",
+    "payload_summary": "{artifact_name='controversy-report.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/review-report.json",
+    "payload_summary": "{artifact_name='review-report.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/final-output.json",
+    "payload_summary": "{artifact_name='final-output.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/claim_clusters.json",
+    "payload_summary": "{artifact_name='claim_clusters.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/comparison_matrix.txt",
+    "payload_summary": "{artifact_name='comparison_matrix.txt'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/summary.txt",
+    "payload_summary": "{artifact_name='summary.txt'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/final_report.txt",
+    "payload_summary": "{artifact_name='final_report.txt'}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:route",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "payload_summary": "{provider_tier='heuristic', mode='not-triggered', degraded=False, attempted_live_calls=0, successful_live_calls=0...}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:controversy",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "payload_summary": "{controversy_count=0, report_timeout_sec=90}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "data",
+    "label": "phase3:summary",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/controversy-report.json",
+    "payload_summary": "{clusters={cluster_count=84, eligible_claim_count=133, final_claim_count=133...}, matrix={row_count=84, column_count=10, paper_no_contribution=[]...}, report={controversy_count=0, degraded_count=0}, review_report={paper_count=10, degraded_paper_count=0, rejected_claim_count=118...}, final_output={paper_count=10, claim_count=133, evidence_count=133...}...}"
+  },
+  {
+    "timestamp": "2026-04-01T03:45:37Z",
+    "event_type": "lifecycle",
+    "label": "logging_finalized",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  {
+    "timestamp": "2026-04-01T04:02:14Z",
+    "event_type": "lifecycle",
+    "label": "logging_ready",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_dir": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75"
+  },
+  {
+    "timestamp": "2026-04-01T04:02:14Z",
+    "event_type": "step",
+    "label": "phase2:start",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "paper_count": 10,
+    "l2_concurrency_limit": 64
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:artifact",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase2/graph.json",
+    "payload_summary": "{artifact_name='graph.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:artifact",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase2/relations.json",
+    "payload_summary": "{artifact_name='relations.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:artifact",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase2/confidence.json",
+    "payload_summary": "{artifact_name='confidence.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:artifact",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/graph/nodes.json",
+    "payload_summary": "{artifact_name='nodes.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:artifact",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/graph/edges.json",
+    "payload_summary": "{artifact_name='edges.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:artifact",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/cross_paper_relations.json",
+    "payload_summary": "{artifact_name='cross_paper_relations.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:artifact",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase2/confidence_scores.json",
+    "payload_summary": "{artifact_name='confidence_scores.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:route",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "payload_summary": "{provider_tier='L2', mode='live-llm', degraded=False, attempted_live_calls=537, successful_live_calls=537...}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:relation_check",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "payload_summary": "{relation_count=550, relation_timeout_sec=90, l2_concurrency_limit=64}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:feedback_retry",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "payload_summary": "{contradiction_count=1, feedback_timeout_sec=90, successful_feedback_calls=1}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "data",
+    "label": "phase2:summary",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "L2",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase2/graph.json",
+    "payload_summary": "{node_count=310, edge_count=976, paper_count=10, claim_count=133, evidence_count=133...}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:32Z",
+    "event_type": "lifecycle",
+    "label": "logging_finalized",
+    "phase": "phase2",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:43Z",
+    "event_type": "lifecycle",
+    "label": "logging_ready",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_dir": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:43Z",
+    "event_type": "step",
+    "label": "phase3:start",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "paper_count": 10
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/clusters.json",
+    "payload_summary": "{artifact_name='clusters.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/matrix.json",
+    "payload_summary": "{artifact_name='matrix.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/controversy-report.json",
+    "payload_summary": "{artifact_name='controversy-report.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/review-report.json",
+    "payload_summary": "{artifact_name='review-report.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/final-output.json",
+    "payload_summary": "{artifact_name='final-output.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/claim_clusters.json",
+    "payload_summary": "{artifact_name='claim_clusters.json'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/comparison_matrix.txt",
+    "payload_summary": "{artifact_name='comparison_matrix.txt'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/summary.txt",
+    "payload_summary": "{artifact_name='summary.txt'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:artifact",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/final_report.txt",
+    "payload_summary": "{artifact_name='final_report.txt'}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:route",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "payload_summary": "{provider_tier='heuristic', mode='not-triggered', degraded=False, attempted_live_calls=0, successful_live_calls=0...}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:controversy",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "payload_summary": "{controversy_count=0, report_timeout_sec=90}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "data",
+    "label": "phase3:summary",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "heuristic",
+    "degraded": false,
+    "artifact_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/reports/phase3/controversy-report.json",
+    "payload_summary": "{clusters={cluster_count=81, eligible_claim_count=133, final_claim_count=133...}, matrix={row_count=81, column_count=10, paper_no_contribution=[]...}, report={controversy_count=0, degraded_count=0}, review_report={paper_count=10, degraded_paper_count=0, rejected_claim_count=118...}, final_output={paper_count=10, claim_count=133, evidence_count=133...}...}"
+  },
+  {
+    "timestamp": "2026-04-01T04:03:44Z",
+    "event_type": "lifecycle",
+    "label": "logging_finalized",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
+  },
+  {
+    "timestamp": "2026-04-01T04:10:03Z",
+    "event_type": "lifecycle",
+    "label": "logging_ready",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "log_dir": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75"
+  },
+  {
+    "timestamp": "2026-04-01T04:10:03Z",
+    "event_type": "step",
+    "label": "phase3:resume_skip",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "artifact_count": 9
+  },
+  {
+    "timestamp": "2026-04-01T04:10:03Z",
+    "event_type": "data",
+    "label": "phase3:resume_skip",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "provider_tier": "resume",
+    "degraded": false,
+    "payload_summary": "{reason='phase already completed; reusing authoritative snapshot', artifact_paths=['runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(70 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(68 chars), 'runs/142f6054-e8ac-478f-8102-25afff8c4d7'...(80 chars)...]}"
+  },
+  {
+    "timestamp": "2026-04-01T04:10:03Z",
+    "event_type": "lifecycle",
+    "label": "logging_finalized",
+    "phase": "phase3",
+    "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
+    "index_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/logs/142f6054-e8ac-478f-8102-25afff8c4d75/index.json"
   }
 ]
