@@ -52,6 +52,24 @@ METADATA_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(?:md|phd|msc|mph|rd|rn|bsc|scd)\b", re.IGNORECASE),
 )
 HEADING_ONLY_RE = re.compile(r"^[A-Z0-9][A-Za-z0-9\s\-|:]{0,80}$")
+NUMBERED_HEADING_RE = re.compile(r"^\s*\d+(?:\.\d+)*\s*[|.)-]*\s*\S")
+METADATA_NOTE_RE = re.compile(
+    r"\b(?:co-first authors?|cofirst authors?|equal contribution|equally contributed|author note|authors? note|shared first authorship)\b",
+    re.IGNORECASE,
+)
+KEYWORD_LIST_RE = re.compile(
+    r"^[A-Za-z0-9\-+/() ]+(?:\s*,\s*[A-Za-z0-9\-+/() ]+){2,}\.?$"
+)
+CAPTION_HEADING_RE = re.compile(r"^(?:FIGURE|TABLE)\s+\d+", re.IGNORECASE)
+SEMANTIC_SECTION_TYPES = {
+    "ABSTRACT",
+    "INTRO",
+    "METHODS",
+    "RESULTS",
+    "DISCUSSION",
+    "CONCLUSION",
+    "REFERENCES",
+}
 
 
 def run_text_cleaning(
@@ -70,16 +88,43 @@ def run_text_cleaning(
         ].append(index_row.ref_id)
 
     rows: list[CleanTextsTextCleaningRecord] = []
-    for block in text_blocks:
+    current_section_family: str | None = None
+    pending_metadata_heading: str | None = None
+    for block in sorted(text_blocks, key=lambda item: item.block_index):
         cleaned = _normalize_text(block.raw_text)
+        authority_type = str(block.payload.get("authority_type") or "").lower()
+        is_heading_like = _is_heading_like(cleaned, authority_type=authority_type)
         section_type = _section_type(cleaned)
-        if section_type == "OTHER" and (
-            block.block_index == 0
-            or str(block.payload.get("authority_type") or "").lower() == "title"
+        if _looks_like_metadata_block(
+            cleaned,
+            block_index=block.block_index,
+            previous_metadata_heading=pending_metadata_heading,
         ):
-            section_type = "TITLE"
-        elif _looks_like_metadata_block(cleaned, block_index=block.block_index):
             section_type = "METADATA"
+        elif section_type == "OTHER":
+            if (
+                _is_numbered_subsection_heading(cleaned, authority_type=authority_type)
+                and current_section_family in SEMANTIC_SECTION_TYPES
+            ):
+                section_type = current_section_family
+            elif (
+                current_section_family in SEMANTIC_SECTION_TYPES
+                and current_section_family != "REFERENCES"
+                and block.block_index > 0
+                and _should_inherit_section_from_context(
+                    cleaned,
+                    authority_type=authority_type,
+                    is_heading_like=is_heading_like,
+                )
+            ):
+                section_type = current_section_family
+            elif block.block_index == 0 or (
+                authority_type == "title"
+                and is_heading_like
+                and current_section_family is None
+                and block.block_index <= 12
+            ):
+                section_type = "TITLE"
         priority = _priority_for(section_type)
         analytical_value = _analytical_value(cleaned, section_type, priority)
         content_nature = _content_nature(cleaned, section_type, priority)
@@ -107,12 +152,17 @@ def run_text_cleaning(
                     "char_start": block.char_start,
                     "char_end": block.char_end,
                     "page_index": block.payload.get("page_index"),
-                    "authority_type": block.payload.get("authority_type"),
-                    "raw_heading": _raw_heading(
-                        cleaned, authority_type=block.payload.get("authority_type")
-                    ),
+                    "authority_type": authority_type,
+                    "raw_heading": _raw_heading(cleaned, authority_type=authority_type),
                 },
             )
+        )
+        if section_type in SEMANTIC_SECTION_TYPES:
+            current_section_family = section_type
+        pending_metadata_heading = (
+            _normalized_heading(cleaned)
+            if section_type == "METADATA" and is_heading_like
+            else None
         )
     return rows
 
@@ -135,15 +185,24 @@ def _normalized_heading(text: str) -> str:
     return normalize_heading_token(str(text or "")[:120])
 
 
-def _looks_like_metadata_block(cleaned_text: str, *, block_index: int) -> bool:
+def _looks_like_metadata_block(
+    cleaned_text: str,
+    *,
+    block_index: int,
+    previous_metadata_heading: str | None = None,
+) -> bool:
     lowered = cleaned_text.lower()
     if not lowered:
+        return True
+    if METADATA_NOTE_RE.search(cleaned_text):
         return True
     if any(pattern.search(cleaned_text) for pattern in METADATA_PATTERNS[:2]):
         return True
     if _normalized_heading(cleaned_text).startswith(
         ("KEYWORDS", "CORRESPONDENCE", "FUNDING", "ACKNOWLEDGMENTS", "ACKNOWLEDGEMENTS")
     ):
+        return True
+    if _inherits_metadata_heading(cleaned_text, previous_metadata_heading):
         return True
     if block_index <= 12:
         score = sum(1 for pattern in METADATA_PATTERNS if pattern.search(cleaned_text))
@@ -170,6 +229,68 @@ def _looks_like_metadata_block(cleaned_text: str, *, block_index: int) -> bool:
         return True
     if re.search(r"\bdoi\b", lowered):
         return True
+    return False
+
+
+def _inherits_metadata_heading(
+    cleaned_text: str, previous_metadata_heading: str | None
+) -> bool:
+    if previous_metadata_heading not in {
+        "KEYWORDS",
+        "KEYWORD",
+        "CORRESPONDENCE",
+        "FUNDING",
+        "FUNDING INFORMATION",
+        "ACKNOWLEDGMENTS",
+        "ACKNOWLEDGEMENTS",
+        "AUTHOR CONTRIBUTIONS",
+        "SUPPORTING INFORMATION",
+    }:
+        return False
+    normalized = cleaned_text.strip().strip(".;")
+    if not normalized or len(normalized) > 240:
+        return False
+    if KEYWORD_LIST_RE.match(normalized):
+        return True
+    return bool(
+        re.search(r"(?:^|[,;])\s*[A-Za-z][A-Za-z\- ]{2,}(?:[,;]|$)", normalized)
+        and normalized.count(",") + normalized.count(";") >= 2
+    )
+
+
+def _is_numbered_subsection_heading(cleaned_text: str, *, authority_type: str) -> bool:
+    if authority_type != "title":
+        return False
+    return bool(NUMBERED_HEADING_RE.match(cleaned_text.strip()))
+
+
+def _is_heading_like(cleaned_text: str, *, authority_type: str) -> bool:
+    if authority_type == "title":
+        return True
+    return _is_heading_only(cleaned_text)
+
+
+def _should_inherit_section_from_context(
+    cleaned_text: str, *, authority_type: str, is_heading_like: bool
+) -> bool:
+    if not is_heading_like:
+        return True
+    normalized = cleaned_text.strip()
+    if authority_type != "title":
+        return False
+    if CAPTION_HEADING_RE.match(normalized):
+        return True
+    if _is_numbered_subsection_heading(normalized, authority_type=authority_type):
+        return True
+    return False
+
+
+def _is_heading_only(text: str) -> bool:
+    normalized = str(text or "").strip()
+    if not normalized:
+        return True
+    if len(normalized) <= 120 and HEADING_ONLY_RE.match(normalized):
+        return not bool(re.search(r"[.!?]", normalized))
     return False
 
 

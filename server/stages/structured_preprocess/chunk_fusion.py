@@ -25,7 +25,11 @@ MIN_CHUNK_CHARS = 200
 TARGET_CHUNK_CHARS = 1200
 MAX_CHUNK_CHARS = 2200
 SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9])")
-HEADING_ONLY_RE = re.compile(r"^[A-Z0-9][A-Za-z0-9\s\-|:]{0,80}$")
+HEADING_ONLY_RE = re.compile(r"^[A-Z0-9][A-Za-z0-9\s.\-|:]{0,80}$")
+METADATA_LIKE_RE = re.compile(
+    r"\b(?:co-first authors?|cofirst authors?|equal contribution|author note|keywords?|correspondence|funding|acknowledg(?:e)?ments?|conflicts? of interest|disclosure)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(slots=True)
@@ -180,11 +184,14 @@ def run_chunk_fusion(
         buffer = _Buffer()
 
     for unit in units:
+        if _should_skip_metadata_like_unit(unit):
+            flush_buffer()
+            continue
         if not buffer.units:
             buffer.append(unit)
             continue
         section_changed = unit.section_type != buffer.section_type
-        if unit.is_heading_only and buffer.length >= MIN_CHUNK_CHARS:
+        if unit.is_heading_only:
             flush_buffer()
         elif (
             section_changed
@@ -313,6 +320,22 @@ def _is_heading_only(text: str) -> bool:
     if len(normalized) <= 120 and HEADING_ONLY_RE.match(normalized):
         return not bool(re.search(r"[.!?]", normalized))
     return False
+
+
+def _should_skip_metadata_like_unit(unit: _Unit) -> bool:
+    if unit.section_type == "METADATA" or unit.content_nature == "metadata":
+        return True
+    text = unit.fused_text.strip()
+    if not text or len(text) > 320:
+        return False
+    if not METADATA_LIKE_RE.search(text):
+        return False
+    if unit.is_heading_only:
+        return True
+    lowered = text.lower()
+    if lowered.startswith(("keywords", "keyword", "correspondence", "funding")):
+        return True
+    return text.count(",") + text.count(";") >= 2
 
 
 def _compact_support_note(text: str | None) -> str:
