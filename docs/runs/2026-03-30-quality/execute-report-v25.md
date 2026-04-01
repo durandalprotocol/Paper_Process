@@ -96,7 +96,7 @@
 - 这不是 scope 没切开的旧问题；scope 已切开，当前 blocker 已转成 **larger-corpus relation/cluster 质量审查问题**。
 
 ## 6. 本轮 commit hash 与回退点说明
-- 代码与 authoritative run 产物提交：`TO_FILL_AFTER_COMMIT`
+- 代码与 authoritative run 产物提交：`d74188f` (`switch authoritative run to expanded paper corpus`)
 - 回退边界：回退该提交会同时撤销：
   - JSONB phase0 DB-projection 修复
   - 10-paper scope inventory / paper list
