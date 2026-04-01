@@ -7,10 +7,11 @@ stage_type: stage
 main_semantic: ReportAssemble
 sub_semantic: Index
 outputs:
-  - claim_clusters
-  - comparison_matrix
-  - controversy_reports
-  - final_report
+  - claim_clusters_claim_cluster_building
+  - cluster_details_representative_claim_writing
+  - comparison_matrix_comparison_matrix_building
+  - controversy_reports_controversy_report_writing
+  - final_reports_final_report_assembly
 ---
 
 # ReportAssemble：报告聚合输出
@@ -33,16 +34,20 @@ outputs:
 - 写争议报告与不确定性说明
 - 拼装 final report
 
+## 对象生命周期
+
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `claim_clusters_claim_cluster_building`、`cluster_details_representative_claim_writing`、`comparison_matrix_comparison_matrix_building`、`controversy_reports_controversy_report_writing`、`final_reports_final_report_assembly`。
+
 ## 正式传递原则
 
 - 数据库是唯一正式转递源。
-- `claim_clusters / comparison_matrix / controversy_reports / final_reports` 是最终结构化交付层。
+- `claim_clusters_claim_cluster_building / cluster_details_representative_claim_writing / comparison_matrix_comparison_matrix_building / controversy_reports_controversy_report_writing / final_reports_final_report_assembly` 是最终结构化交付层。
 - 文本报告文件、导出副本、可视化快照都只是对正式结构化结果的渲染与调试产物。
 
 ## 交付条件
 
 - 最终报告中的每个结论块都能回链到正式结构化对象
-- comparison matrix、controversy report 与 final report 之间不存在相互矛盾的 active 集合
+- comparison matrix、controversy report 与 `final_reports_final_report_assembly` 之间不存在相互矛盾的 active 集合
 - uncertainty、degraded、coverage gap 没有被静默删除
 
 ## authority 来源

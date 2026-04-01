@@ -22,11 +22,11 @@ sub_semantic: ConfidencePropagation
 
 ## 输入对象
 
-- `GraphNodes[]`
-- `GraphEdges[]`
-- `CrossPaperRelations[]`
-- `FinalClaims[]`
-- `FinalEvidences[]`
+- `graph_nodes_graph_construction[]`
+- `graph_edges_graph_construction[]`
+- `cross_paper_relations_cross_paper_relation_judgement[]`
+- `final_claims_semantic_deduplication[]`
+- `final_evidences_semantic_deduplication[]`
 
 ## 核心任务
 
@@ -38,7 +38,7 @@ sub_semantic: ConfidencePropagation
 
 ## 输出对象
 
-### ConfidenceScores[]
+### confidence_scores_confidence_propagation[]
 
 ```text
 { score_id, run_id,
@@ -57,13 +57,15 @@ sub_semantic: ConfidencePropagation
 Graph + Relations + Evidence Weights
   -> local score initialization
   -> iterative propagation
-  -> ConfidenceScores[]
+  -> confidence_scores_confidence_propagation[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `confidence_scores`
+- `confidence_scores_confidence_propagation`
 
 ### 建议关键列
 - `score_id`
@@ -108,44 +110,16 @@ Graph + Relations + Evidence Weights
 
 ## 数据库细化
 
-### confidence_scores
-```text
-confidence_scores
-  id UUID PK
-  run_id UUID FK -> runs
-  final_claim_id UUID FK -> final_claims
-  local_score REAL
-  global_confidence REAL
-  confidence_stable BOOLEAN
-  strength_weight REAL
-  evidence_level_coeff REAL
-  sig_flag_coeff REAL
-  quality_penalty REAL
-  n_supporting INT
-  n_contradicting INT
-  n_cross_agree INT
-  n_cross_contradict INT
-  UNIQUE (run_id, final_claim_id)
-```
-
-### robustness_checks
-```text
-robustness_checks
-  id UUID PK
-  run_id UUID FK -> runs
-  iteration INT
-  perturbation_pct REAL
-  kendall_tau REAL
-  is_stable BOOLEAN
-  rank_changes JSONB
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `confidence_scores`: `(run_id, final_claim_id)`。
+- `confidence_scores_confidence_propagation`: `(run_id, final_claim_id)`。
 - `robustness_checks`: 可按 `(run_id, iteration, perturbation_pct)` 防止重复校验记录。
 
 ## 恢复语义细化
 
 - 关系边或证据边变化时，所有受影响 claim 的 confidence 必须重算。
-- 若算法参数变化（阻尼、惩罚、系数），应 run 级整体重算 `confidence_scores`，不能局部 patch。
+- 若算法参数变化（阻尼、惩罚、系数），应 run 级整体重算 `confidence_scores_confidence_propagation`，不能局部 patch。
+

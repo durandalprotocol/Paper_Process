@@ -9,8 +9,8 @@ sub_semantic: PaperRetrieval
 inputs:
   - retrieval_request
 outputs:
-  - papers
-  - run_paper_links
+  - papers_paper_retrieval
+  - run_paper_links_paper_retrieval
 ---
 
 # PaperIntake + PaperRetrieval
@@ -23,8 +23,8 @@ outputs:
 - 获取 PubMed 候选集
 - 提取 PMID / PMCID / DOI / title 等标识
 - 归一成稳定 `canonical_key`
-- 建立可跨 run 复用的 `papers` 主记录
-- 建立本轮 run 的 `run_paper_links`
+- 建立可跨 run 复用的 `papers_paper_retrieval` 主记录
+- 建立本轮 run 的 `run_paper_links_paper_retrieval`
 
 引用关系统一写成语义名 + md 链接：
 - 下游模块：`PaperIntake + ContentAcquisition` → [PaperIntake-content-acquisition.md](./PaperIntake-content-acquisition.md)
@@ -54,20 +54,20 @@ RetrievalRequest
 3. 调用 PubMed summary / abstract 补齐 metadata
 4. 从 `articleids` 中提取 `doi`、`pmcid`
 5. 生成 `canonical_key` 与 `dedup_hash`
-6. upsert `papers`
-7. upsert `run_paper_links`
+6. upsert `papers_paper_retrieval`
+7. upsert `run_paper_links_paper_retrieval`
 8. 为后续内容获取阶段补齐 `source_basis=abstract_only` 的默认初始状态
 
 ## 输出对象
 
-### Papers[]
+### papers_paper_retrieval[]
 
 ```text
 { paper_id, pmid, pmcid, doi, title, abstract, journal,
   publication_date, canonical_key, dedup_hash, metadata_status }
 ```
 
-### RunPaperLinks[]
+### run_paper_links_paper_retrieval[]
 
 ```text
 { run_id, paper_id, source, source_id, retrieval_rank,
@@ -85,53 +85,17 @@ RetrievalRequest
   -> PubMed summaries / abstracts
   -> canonical key resolve
   -> papers
-  -> run_paper_links
+  -> run_paper_links_paper_retrieval
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `papers`
-- `run_paper_links`
+- `papers_paper_retrieval`
+- `run_paper_links_paper_retrieval`
 
-### papers 细化
-```text
-papers
-  paper_id UUID PK
-  pmid TEXT NULL
-  pmcid TEXT NULL
-  doi TEXT NULL
-  title TEXT NOT NULL
-  abstract TEXT NULL
-  journal TEXT NULL
-  publication_date TEXT NULL
-  canonical_key TEXT UNIQUE NOT NULL
-  dedup_hash TEXT NULL
-  metadata_status TEXT NOT NULL
-  created_at TIMESTAMPTZ
-  updated_at TIMESTAMPTZ
-```
-
-### run_paper_links 细化
-```text
-run_paper_links
-  id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  source TEXT
-  source_id TEXT
-  retrieval_rank INT
-  selection_status TEXT
-  source_basis TEXT
-  content_status TEXT
-  parse_status TEXT
-  extraction_status TEXT
-  score_snapshot JSONB
-  asset_reuse_status TEXT
-  created_at TIMESTAMPTZ
-  updated_at TIMESTAMPTZ
-  UNIQUE (run_id, paper_id)
-```
 
 ## 幂等设计
 
@@ -140,7 +104,7 @@ run_paper_links
 - canonical key 优先级：`pmid > pmcid > doi > hashed_title`
 - 同一 canonical key 再次出现时，不新建 paper，只更新元信息
 
-### run_paper_links
+### run_paper_links_paper_retrieval
 - 唯一键：`(run_id, paper_id)`
 - 同一 run 重跑 retrieval 时，覆盖 `retrieval_rank / selection_status / score_snapshot / asset_reuse_status`
 
@@ -168,7 +132,7 @@ run_paper_links
 
 ## failure_conditions
 
-- 检索结果已返回，但 `papers` 与 `run_paper_links` 未完整落库
+- 检索结果已返回，但 `papers_paper_retrieval` 与 `run_paper_links_paper_retrieval` 未完整落库
 - 同一篇论文在一个 run 内被重复创建多个 `paper_id`
 - 检索元数据明显缺损，却仍被当成正常 full candidate 放行
 
@@ -178,3 +142,4 @@ run_paper_links
 - `./index.md`
 - `../../old/Server/Medical/backtend/backend/application/services/retrieval_service.py`
 - `../../old/Server/Medical/backtend/backend/infrastructure/db/models.py`
+

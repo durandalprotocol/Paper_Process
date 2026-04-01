@@ -22,9 +22,9 @@ sub_semantic: ClaimClusterBuilding
 
 ## 输入对象
 
-- active `FinalClaims[]`
-- `CrossPaperRelations[]`
-- `ConfidenceScores[]`
+- active `final_claims_semantic_deduplication[]`
+- `cross_paper_relations_cross_paper_relation_judgement[]`
+- `confidence_scores_confidence_propagation[]`
 
 ## 核心任务
 
@@ -34,7 +34,7 @@ sub_semantic: ClaimClusterBuilding
 
 ## 输出对象
 
-### ClaimClusters[]
+### claim_clusters_claim_cluster_building[]
 
 ```text
 { cluster_id, run_id,
@@ -49,15 +49,17 @@ sub_semantic: ClaimClusterBuilding
 ## 数据流
 
 ```text
-FinalClaims + CrossPaperRelations + ConfidenceScores
+final_claims_semantic_deduplication + cross_paper_relations_cross_paper_relation_judgement + confidence_scores_confidence_propagation
   -> cluster construction
-  -> ClaimClusters[]
+  -> claim_clusters_claim_cluster_building[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `claim_clusters`
+- `claim_clusters_claim_cluster_building`
 
 ### 建议关键列
 - `cluster_id`
@@ -99,32 +101,12 @@ FinalClaims + CrossPaperRelations + ConfidenceScores
 
 ## 数据库细化
 
-### claim_clusters
-```text
-claim_clusters
-  cluster_id UUID PK
-  run_id UUID FK -> runs
-  cluster_index INT
-  representative_claim_id UUID FK -> final_claims
-  global_confidence REAL
-  evidence_level_summary evidence_level
-  n_papers_supporting INT
-  n_papers_contradicting INT
-  consistency_score REAL
-  UNIQUE (run_id, cluster_index)
-```
-
-### cluster_members
-```text
-cluster_members
-  cluster_id UUID FK -> claim_clusters
-  final_claim_id UUID FK -> final_claims
-  UNIQUE (cluster_id, final_claim_id)
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `claim_clusters`: `(run_id, cluster_index)`。
+- `claim_clusters_claim_cluster_building`: `(run_id, cluster_index)`。
 - `cluster_members`: `(cluster_id, final_claim_id)`。
 - 若 representative 选择变化，可覆盖 `representative_claim_id/global_confidence/consistency_score`，不必新增 cluster。
 
@@ -132,3 +114,5 @@ cluster_members
 
 - 关系图或 confidence 变化后，cluster 分配必须重建。
 - cluster membership 变化会直接使 `RepresentativeClaimWriting/ComparisonMatrixBuilding/ControversyReportWriting/FinalReportAssembly` 失效。
+
+

@@ -12,7 +12,7 @@ sub_semantic: FinalReportAssembly
 
 ## 模块定位
 
-`FinalReportAssembly` 是最终交付组装层。它不再创造新的分析事实，而是把已经过图、聚类、矩阵、争议整理后的内容编排成最终人类可读报告。
+`FinalReportAssembly` 是最终交付组装层。它不再创造新的分析事实，而是把已经过图、聚类、矩阵、争议整理后的内容编排成唯一正式最终报告对象，并按需导出人类可读报告文件。
 
 ## 模型 / 执行者
 
@@ -23,12 +23,12 @@ sub_semantic: FinalReportAssembly
 
 ## 输入对象
 
-- `ClaimClusters[]`
-- `ClusterDetails[]`
-- `ComparisonMatrixRows[]`
-- `ControversyReports[]`
-- `ConfidenceScores[]`
-- `FinalEvidences[]`
+- `claim_clusters_claim_cluster_building[]`
+- `cluster_details_representative_claim_writing[]`
+- `comparison_matrix_comparison_matrix_building[]`
+- `controversy_reports_controversy_report_writing[]`
+- `confidence_scores_confidence_propagation[]`
+- `final_evidences_semantic_deduplication[]`
 
 ## 核心任务
 
@@ -36,11 +36,12 @@ sub_semantic: FinalReportAssembly
 2. 按 aggregate confidence 排列论点簇
 3. 嵌入 comparison matrix 视角
 4. 插入 controversy 专题
-5. 拼装成最终 `final_report.txt` 或等价结构化报告对象
+5. 拼装成唯一正式 `final_reports_final_report_assembly`
+6. 导出 `final_report.txt` 作为渲染副本（如需要）
 
 ## 输出对象
 
-### ReviewReport[] / FinalReport
+### final_reports_final_report_assembly[]
 
 ```text
 { report_id, run_id,
@@ -56,19 +57,21 @@ sub_semantic: FinalReportAssembly
 ## 数据流
 
 ```text
-ClaimClusters + ClusterDetails + ComparisonMatrix + ControversyReports
+claim_clusters_claim_cluster_building + cluster_details_representative_claim_writing + comparison_matrix_comparison_matrix_building + controversy_reports_controversy_report_writing
   -> code assembly + L2 summary writing
-  -> final_report.txt / review_report
+  -> final_reports_final_report_assembly
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `review_report`
+- `final_reports_final_report_assembly`
 
 ### 文件输出
 - `reports/{run_id}/final_report.txt`
-- 可选 `reports/{run_id}/comparison_matrix.json`
+- 可选 `reports/{run_id}/comparison_matrix_comparison_matrix_building.json`
 - 可选 `reports/{run_id}/controversy_report.json`
 
 ### 建议关键列
@@ -101,7 +104,7 @@ ClaimClusters + ClusterDetails + ComparisonMatrix + ControversyReports
 
 ## 质量要求
 
-- final report 必须可读且可回链
+- `final_reports_final_report_assembly` 必须可读且可回链
 - 报告中的每个主要结论都能追到 claim / evidence / paper
 - 降级必须公开暴露，不允许静默降级
 
@@ -114,37 +117,18 @@ ClaimClusters + ClusterDetails + ComparisonMatrix + ControversyReports
 
 ## 数据库细化
 
-### report_sections
-```text
-report_sections
-  section_id UUID PK
-  run_id UUID FK -> runs
-  cluster_id UUID FK -> claim_clusters
-  section_index INT
-  section_text TEXT
-  UNIQUE (run_id, cluster_id)
-```
-
-### final_reports
-```text
-final_reports
-  report_id UUID PK
-  run_id UUID FK -> runs
-  summary_text TEXT
-  full_report TEXT
-  metadata JSONB
-  audit_summary JSONB
-```
-
-当前文稿中的 `review_report` / `final_report.txt` 语义，应以 `report_sections + final_reports` 为落库主形态，文件输出只是一份导出副本。
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `report_sections`: `(run_id, cluster_id)`。
-- `final_reports`: 建议 `(run_id)` 保持一轮 run 只有一个当前 final report。
-- 文件输出 `reports/{run_id}/final_report.txt` 必须和 `final_reports.full_report` 保持一致。
+- `report_sections_final_report_assembly`: `(run_id, cluster_id)`。
+- `final_reports_final_report_assembly`: 建议 `(run_id)` 保持一轮 run 只有一个当前 final report。
+- 文件输出 `reports/{run_id}/final_report.txt` 必须和 `final_reports_final_report_assembly.full_report` 保持一致。
 
 ## 恢复语义细化
 
-- 只要 cluster、matrix 或 controversy 任一变化，`report_sections` 与 `final_reports` 都必须整体重建。
+- 只要 cluster、matrix 或 controversy 任一变化，`report_sections_final_report_assembly` 与 `final_reports_final_report_assembly` 都必须整体重建。
 - 不允许只更新头部摘要而保留旧正文。
+
+

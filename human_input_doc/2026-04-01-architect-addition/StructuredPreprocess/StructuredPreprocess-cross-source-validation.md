@@ -22,21 +22,21 @@ sub_semantic: CrossSourceValidation
 
 ## 输入对象
 
-- `CleanTexts[]`
-- `CleanTables[]`
-- `CleanImages[]`
-- `FusedChunks[]`
+- `clean_texts_text_cleaning[]`
+- `clean_tables_table_structuring[]`
+- `clean_images_image_understanding[]`
+- `fused_chunks_chunk_fusion[]`
 
 ## 核心任务
 
 1. 找出文本中引用表格/图像但内容不一致的区域
 2. 检测表格数字与正文数字是否明显冲突
 3. 检测图片结论与正文论述是否矛盾
-4. 输出 `CrossSourceFlags[]`，供后续提取与审核阶段使用
+4. 输出 `cross_source_flags_cross_source_validation[]`，供后续提取与审核阶段使用
 
 ## 输出对象
 
-### CrossSourceFlags[]
+### cross_source_flags_cross_source_validation[]
 
 ```text
 { flag_id, run_id, paper_id,
@@ -58,18 +58,19 @@ sub_semantic: CrossSourceValidation
 ## 数据流
 
 ```text
-CleanTexts + CleanTables + CleanImages + FusedChunks
+clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_understanding + fused_chunks_chunk_fusion
   -> cross-source comparison
-  -> CrossSourceFlags[]
+  -> cross_source_flags_cross_source_validation[]
 ```
 
 这些 flags 不直接改写 chunk，而是在后续 extraction / review 阶段提供风险上下文。
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- 建议新增 `cross_source_flags`
-- 若暂不新增，可挂在 `clean_texts` / `fused_chunks` 的 JSONB 风险字段中，但不推荐长期如此
+- `cross_source_flags_cross_source_validation`
 
 ### 建议字段
 - `flag_id`
@@ -112,25 +113,8 @@ CleanTexts + CleanTables + CleanImages + FusedChunks
 
 ## 数据库细化
 
-### cross_source_flags
-```text
-cross_source_flags
-  flag_id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  chunk_id UUID FK -> fused_chunks
-  data_point TEXT
-  text_value TEXT
-  table_value TEXT
-  figure_value TEXT
-  status cross_source_status
-  note TEXT
-  created_at TIMESTAMPTZ
-```
-
-### 索引
-- `idx_csf_chunk (run_id, chunk_id)`
-- `idx_csf_status (run_id, status)`
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
@@ -139,5 +123,7 @@ cross_source_flags
 
 ## 恢复语义细化
 
-- 跨源校验规则变化时应重跑受影响 paper 的全部 `cross_source_flags`。
+- 跨源校验规则变化时应重跑受影响 paper 的全部 `cross_source_flags_cross_source_validation`。
 - `WideRecall` 和 `ReviewApplication` 应总是读取当前 active flags，而不是旧 snapshot。
+
+

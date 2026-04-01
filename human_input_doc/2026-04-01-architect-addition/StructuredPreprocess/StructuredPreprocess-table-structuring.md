@@ -19,13 +19,13 @@ sub_semantic: TableStructuring
 ## 模型 / 并发
 
 - 模型：L1
-- 并发：全部 `RawTables` 可 table 级并行
+- 并发：全部 `raw_tables_physical_splitting` 可 table 级并行
 - 依赖：`StructuredPreprocess + PhysicalSplitting` → [StructuredPreprocess-physical-splitting.md](./StructuredPreprocess-physical-splitting.md)
 
 ## 输入对象
 
-- `RawTables[]`
-- 关联 `TextBlocks`（用于表题与上下文）
+- `raw_tables_physical_splitting[]`
+- 关联 `text_blocks_physical_splitting`（用于表题与上下文）
 
 ## 核心任务
 
@@ -38,7 +38,7 @@ sub_semantic: TableStructuring
 
 ## 输出对象
 
-### CleanTables[]
+### clean_tables_table_structuring[]
 
 ```text
 { raw_table_id, table_id, run_id, paper_id,
@@ -53,19 +53,21 @@ sub_semantic: TableStructuring
 ## 数据流
 
 ```text
-RawTables[]
+raw_tables_physical_splitting[]
   -> structure parsing
   -> numeric normalization
   -> text_summary generation
-  -> CleanTables[]
+  -> clean_tables_table_structuring[]
 ```
 
-`CleanTables[]` 一方面会被 `ChunkFusion` 转为 table chunks，另一方面会在 FinalClaimExtract evidence 检索中直接参与召回。
+`clean_tables_table_structuring[]` 一方面会被 `ChunkFusion` 转为 table chunks，另一方面会在 FinalClaimExtract evidence 检索中直接参与召回。
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `clean_tables`
+- `clean_tables_table_structuring`
 
 ### 建议字段
 - `table_id`
@@ -112,36 +114,12 @@ RawTables[]
 
 ## 数据库细化
 
-### clean_tables
-```text
-clean_tables
-  clean_table_id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  raw_table_id UUID FK -> raw_tables
-  table_type table_type
-  caption TEXT
-  summary TEXT
-  structured_data JSONB
-  key_datapoints JSONB
-  text_rendering TEXT
-  created_at TIMESTAMPTZ
-  UNIQUE (run_id, raw_table_id)
-```
-
-### table_vectors（下游向量层）
-```text
-table_vectors
-  id UUID PK
-  run_id UUID FK
-  clean_table_id UUID FK -> clean_tables
-  embedding vector(3072)
-  UNIQUE (run_id, clean_table_id)
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `clean_tables` 以 `(run_id, raw_table_id)` 唯一。
+- `clean_tables_table_structuring` 以 `(run_id, raw_table_id)` 唯一。
 - 表格结构、摘要、关键数据点三者必须同步覆盖，不能只更新其中一部分。
 - `table_vectors` 与当前 `clean_table_id` 一一对应。
 
@@ -149,3 +127,5 @@ table_vectors
 
 - 若表格解析器升级，应对 paper 级 `clean_tables` 全量重算。
 - `text_rendering` 或 `summary` 变化必须使 `ChunkFusion` 和 `WideRecall / EmbeddingClusterRecall` 的表格召回路径失效重建。
+
+

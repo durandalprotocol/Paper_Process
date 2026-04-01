@@ -28,6 +28,11 @@ outputs:
 - 提到上游模块或下游模块时，必须附上跨目录 md 链接。
 - 抽象执行位只保留在本文件的编排表里，不进入其他文档正文命名。
 
+### 对象命名规则
+- 正式对象统一按 `主对象_阶段子语义` 命名。
+- 同一个正式对象在全文中只保留一个主名，不再并列使用裸名、旧名和临时名。
+- 对象生命周期必须在《对象周期表》中统一维护，并在各 stage `index.md` 中显式回指。
+
 ### Parse authority 原则
 - `full.md`
 - `content_list_v2.json`
@@ -37,11 +42,18 @@ outputs:
 
 以上对象共同构成正式 parse authority，任何后续阶段都不得只消费 `full.md` 并忽略 structured artifacts。
 
+### MinerU 初始产物原则
+- MinerU 的正式初始产物目录形态以 `paper-assets/{paper_id}/parse/mineru/` 为准。
+- `PaperParse` 首次生产时就必须直接输出这种目录结构，而不是先落临时结构再由下游整理。
+- 后续阶段必须先通过正式对象定位该目录，再消费其中的 `full.md / content_list_v2.json / layout.json / *_model.json / images/`。
+
 ## 全文档编排索引（按 order 排序）
 
 | order | 主语义 + 子语义 | md 链接 | 作用 |
 |---|---|---|---|
-| 10 | StaticFileTree + FilesystemLayout | [static-file-tree.md](./static-file-tree.md) | 程序脚本静态文件树与拆分约束 |
+| 10 | StaticFileTree + ProgramScriptLayout | [static-file-tree.md](./static-file-tree.md) | 程序脚本静态文件树与拆分约束 |
+| 15 | ObjectLifecycleTable + UnifiedObjectLifecycle | [object-lifecycle-table.md](./object-lifecycle-table.md) | 正式对象、生命周期与阶段归属统一口径 |
+| 16 | PSQLSchemaRegistry + UnifiedDatabaseContract | [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md) | PostgreSQL / PSQL schema 统一注册口径 |
 | 20 | AcceptanceStandards + NaturalLanguageRubric | [acceptance-standards.md](./acceptance-standards.md) | 文档集自然语言验收标准 |
 | 100 | PaperIntake + Index | [PaperIntake/index.md](./PaperIntake/index.md) | 论文入口准备总控 |
 | 101 | PaperIntake + PaperRetrieval | [PaperIntake/PaperIntake-paper-retrieval.md](./PaperIntake/PaperIntake-paper-retrieval.md) | 检索候选论文并 canonical 化 |
@@ -90,56 +102,18 @@ PaperIntake
 
 ## 全局正式表分层
 
-### 入口与内容层
-- `papers`
-- `run_paper_links`
-- `paper_contents`
-- `paper_parses`
-- `plugin_prepared_assets`
+全局正式对象、对象生命周期与阶段归属统一收敛到 [object-lifecycle-table.md](./object-lifecycle-table.md)。本节不再重复维护独立对象清单，避免与各阶段 `outputs`、模块 `数据库写入` 和审计口径发生漂移。
 
-### 结构化预处理层
-- `text_blocks`
-- `raw_tables`
-- `raw_images`
-- `block_index`
-- `clean_texts`
-- `clean_tables`
-- `clean_images`
-- `fused_chunks`
-- `cross_source_flags`
-
-### 论点与证据层
-- `raw_claims`
-- `claim_statistics`
-- `entities`
-- `claim_vectors`
-- `intra_clusters`
-- `cross_clusters`
-- `cluster_recalls`
-- `coverage_gaps`
-- `merged_claims`
-- `merged_claim_sources`
-- `normalized_claims`
-- `review_results`
-- `review_notes`
-- `final_claims`
-- `final_evidences`
-- `dedup_candidates`
-- `dedup_groups`
-- `dedup_removals`
-
-### 图与报告层
-- `graph_nodes`
-- `graph_edges`
-- `cross_paper_relations`
-- `confidence_scores`
-- `claim_clusters`
-- `comparison_matrix`
-- `controversy_reports`
-- `final_reports`
+- 正式对象命名以《对象周期表》为唯一口径。
+- 各阶段 `index.md` 只保留本阶段重点对象引用，不再重复展开生命周期表。
+- 各模块 `数据库写入` 只保留写入范围、字段建议与幂等约束；对象归属与正式性统一回指《对象周期表》。
+- PostgreSQL / PSQL schema 的正式表与字段定义统一以 [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md) 为准。
+- 本节不再保留任何独立的对象枚举或表名列表。
 
 ## 补充文档
 
+- [object-lifecycle-table.md](./object-lifecycle-table.md)
+- [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md)
 - [static-file-tree.md](./static-file-tree.md)
 - [acceptance-standards.md](./acceptance-standards.md)
 

@@ -12,19 +12,19 @@ sub_semantic: GraphConstruction
 
 ## 模块定位
 
-`GraphConstruction` 负责把 final claim 层、evidence 层和 entity 层装配成正式图结构。它不做复杂语义推理，而是完成节点、边、边权基础构建，为 `CrossPaperRelationJudgement/ConfidencePropagation` 提供可运算图。
+`GraphConstruction` 负责把 dedup 后 final claim 层、final evidence 层和正式 entity registry 层装配成正式图结构。它不做复杂语义推理，而是完成节点、边、边权基础构建，为 `CrossPaperRelationJudgement/ConfidencePropagation` 提供可运算图。
 
 ## 执行者
 
 - 类型：纯代码
 - 并发：paper 级和 claim 级可并行
-- 依赖：`FinalClaimExtract + ReviewApplication` → [FinalClaimExtract-review-application.md](../FinalClaimExtract/FinalClaimExtract-review-application.md)，`FinalClaimExtract + SemanticDeduplication` → [FinalClaimExtract-semantic-deduplication.md](../FinalClaimExtract/FinalClaimExtract-semantic-deduplication.md)
+- 依赖：`FinalClaimExtract + ClaimNormalization` → [../FinalClaimExtract/FinalClaimExtract-claim-normalization.md](../FinalClaimExtract/FinalClaimExtract-claim-normalization.md)，`FinalClaimExtract + SemanticDeduplication` → [../FinalClaimExtract/FinalClaimExtract-semantic-deduplication.md](../FinalClaimExtract/FinalClaimExtract-semantic-deduplication.md)
 
 ## 输入对象
 
-- active `FinalClaims[]`
-- `FinalEvidences[]`
-- normalized `Entities[]`
+- active `final_claims_semantic_deduplication[]`（来自 `final_claims_semantic_deduplication`）
+- `final_evidences_semantic_deduplication[]`（来自 `final_evidences_semantic_deduplication`）
+- normalized `entity_registry_claim_normalization[]`（来自 `entity_registry_claim_normalization`）
 - paper 元信息
 
 ## 核心任务
@@ -36,13 +36,13 @@ sub_semantic: GraphConstruction
 
 ## 输出对象
 
-### GraphNodes[]
+### graph_nodes_graph_construction[]
 
 ```text
 { node_id, run_id, node_type, source_object_id, paper_id, payload_ref }
 ```
 
-### GraphEdges[]
+### graph_edges_graph_construction[]
 
 ```text
 { edge_id, run_id, edge_type,
@@ -55,7 +55,7 @@ sub_semantic: GraphConstruction
 ## 数据流
 
 ```text
-FinalClaims + FinalEvidences + Entities
+final_claims_semantic_deduplication + final_evidences_semantic_deduplication + entity_registry_claim_normalization
   -> node construction
   -> edge construction
   -> weighted graph
@@ -63,19 +63,21 @@ FinalClaims + FinalEvidences + Entities
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `graph_nodes`
-- `graph_edges`
+- `graph_nodes_graph_construction`
+- `graph_edges_graph_construction`
 
 ### 建议关键列
-- `graph_nodes(node_id, run_id, node_type, source_object_id, paper_id)`
-- `graph_edges(edge_id, run_id, edge_type, src_node_id, dst_node_id, weight, weight_reason)`
+- `graph_nodes_graph_construction(node_id, run_id, node_type, source_object_id, paper_id)`
+- `graph_edges_graph_construction(edge_id, run_id, edge_type, src_node_id, dst_node_id, weight, weight_reason)`
 
 ## 幂等设计
 
 - node 唯一键：`(run_id, node_type, source_object_id)`
 - edge 唯一键：`(run_id, edge_type, src_node_id, dst_node_id)`
-- 重跑 `GraphConstruction` 时覆盖 graph_nodes / graph_edges 的该 run 版本
+- 重跑 `GraphConstruction` 时覆盖 `graph_nodes_graph_construction / graph_edges_graph_construction` 的该 run 版本
 
 ## 失败处理与恢复
 
@@ -89,7 +91,7 @@ FinalClaims + FinalEvidences + Entities
 
 ## 质量要求
 
-- 节点数量、边数量与上游 final claims / evidences / entities 数量必须对得上
+- 节点数量、边数量与上游 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization` 数量必须对得上
 - 边权必须可解释，不能是黑盒魔法常数
 
 ## authority 来源
@@ -100,37 +102,18 @@ FinalClaims + FinalEvidences + Entities
 
 ## 数据库细化
 
-### graph_nodes
-```text
-graph_nodes
-  node_id UUID PK
-  run_id UUID FK -> runs
-  node_type graph_node_type
-  ref_id UUID
-  label TEXT
-  properties JSONB
-  UNIQUE (run_id, node_type, ref_id)
-```
-
-### graph_edges
-```text
-graph_edges
-  edge_id UUID PK
-  run_id UUID FK -> runs
-  source_id UUID FK -> graph_nodes
-  target_id UUID FK -> graph_nodes
-  edge_type graph_edge_type
-  weight REAL
-  properties JSONB
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `graph_nodes`: `(run_id, node_type, ref_id)`。
-- `graph_edges`: 建议逻辑唯一键为 `(run_id, source_id, target_id, edge_type)`。
+- `graph_nodes_graph_construction`: `(run_id, node_type, ref_id)`。
+- `graph_edges_graph_construction`: 建议逻辑唯一键为 `(run_id, source_id, target_id, edge_type)`。
 - 若边权重重算，只覆盖 `weight/properties`，不生成新 edge。
 
 ## 恢复语义细化
 
 - final claim、final evidence、entity registry 任一变化都会使对应 graph nodes/edges 失效。
 - graph rebuild 应以 run 为单位整体覆盖，不建议在旧图上局部 patch 边集合。
+
+

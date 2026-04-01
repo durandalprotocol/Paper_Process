@@ -7,8 +7,9 @@ stage_type: stage
 main_semantic: FinalClaimExtract
 sub_semantic: Index
 outputs:
-  - final_claims
-  - final_evidences
+  - entity_registry_claim_normalization
+  - final_claims_semantic_deduplication
+  - final_evidences_semantic_deduplication
 ---
 
 # FinalClaimExtract：最终论点提取
@@ -30,13 +31,17 @@ outputs:
 - 用向量聚类与 coverage gap 回补漏召回
 - 归并并精炼多路召回结果
 - 规范化 claim 与 entity
-- 通过审核形成正式 `final_claims / final_evidences`
+- 通过审核形成 reviewed 层
 - 做最后一轮语义去重并保留 lineage
+
+## 对象生命周期
+
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `entity_registry_claim_normalization`、`final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`，其余中间对象也统一以《对象周期表》为准。
 
 ## 正式传递原则
 
 - 数据库是唯一正式转递源。
-- `final_claims / final_evidences` 是 `ClaimRelationBuild` 的唯一正式 claim 层。
+- `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization` 是 `ClaimRelationBuild` 的唯一正式输入层。
 - extraction / review / cluster 调试副本仅用于核对，不承担业务中继。
 
 ## 放行条件

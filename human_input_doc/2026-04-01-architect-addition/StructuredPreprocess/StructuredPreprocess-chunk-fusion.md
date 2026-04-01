@@ -12,7 +12,7 @@ sub_semantic: ChunkFusion
 
 ## 模块定位
 
-`ChunkFusion` 是 StructuredPreprocess 的统一融合器。它把 `TextCleaning / ImageUnderstanding / TableStructuring` 的文本、图像、表格三路结果，结合 `PhysicalSplitting` 的物理顺序索引，合成为后续分析只需要面对的一套统一语义入口：`FusedChunks[]`。
+`ChunkFusion` 是 StructuredPreprocess 的统一融合器。它把 `TextCleaning / ImageUnderstanding / TableStructuring` 的文本、图像、表格三路结果，结合 `PhysicalSplitting` 的物理顺序索引，合成为后续分析只需要面对的一套统一语义入口：`fused_chunks_chunk_fusion[]`。
 
 ## 执行者
 
@@ -22,24 +22,24 @@ sub_semantic: ChunkFusion
 
 ## 输入对象
 
-- `CleanTexts[]`
-- `CleanImages[]`
-- `CleanTables[]`
-- `BlockIndex`
+- `clean_texts_text_cleaning[]`
+- `clean_images_image_understanding[]`
+- `clean_tables_table_structuring[]`
+- `block_index_physical_splitting[]`
 
 ## 核心任务
 
-1. 按 `BlockIndex` 恢复物理顺序
+1. 按 `block_index_physical_splitting` 恢复物理顺序
 2. 过滤 `priority=0` 文本块
 3. 把表格摘要转成 table chunks
 4. 把图像摘要转成 figure chunks
 5. 对文本块做 chunk merge/split
 6. 附加 section_type、priority、has_stats、source references 等元数据
-7. 形成统一 `FusedChunks[]`
+7. 形成统一 `fused_chunks_chunk_fusion[]`
 
 ## 输出对象
 
-### FusedChunks[]
+### fused_chunks_chunk_fusion[]
 
 ```text
 { chunk_id, run_id, paper_id,
@@ -64,18 +64,20 @@ sub_semantic: ChunkFusion
 ## 数据流
 
 ```text
-CleanTexts + CleanTables + CleanImages + BlockIndex
+clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_understanding + block_index_physical_splitting
   -> ordered fusion
   -> split/merge normalization
-  -> FusedChunks[]
+  -> fused_chunks_chunk_fusion[]
 ```
 
-`FusedChunks[]` 是整个后续分析阶段的统一消费对象。FinalClaimExtract 默认不再直接读 `full.md`。
+`fused_chunks_chunk_fusion[]` 是整个后续分析阶段的统一消费对象。FinalClaimExtract 默认不再直接读 `full.md`。
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `fused_chunks`
+- `fused_chunks_chunk_fusion`
 
 ### 建议字段
 - `chunk_id`
@@ -112,7 +114,7 @@ CleanTexts + CleanTables + CleanImages + BlockIndex
 
 ## 质量要求
 
-- `FusedChunks[]` 必须是单一主入口
+- `fused_chunks_chunk_fusion[]` 必须是单一主入口
 - 不能把图表信息留在旁路而不进入 chunk 层
 - chunk 切分既不能过碎，也不能糊成超长块失去检索价值
 
@@ -124,42 +126,17 @@ CleanTexts + CleanTables + CleanImages + BlockIndex
 
 ## 数据库细化
 
-### fused_chunks
-```text
-fused_chunks
-  chunk_id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  block_id UUID FK -> text_blocks
-  raw_text TEXT
-  fused_text TEXT
-  section_type section_type
-  analytical_value analytical_value
-  content_nature content_nature
-  embedded_tables UUID[]
-  embedded_figures UUID[]
-  char_start INT
-  char_end INT
-  created_at TIMESTAMPTZ
-  UNIQUE (run_id, block_id)
-```
-
-### chunk_vectors（下游向量层）
-```text
-chunk_vectors
-  id UUID PK
-  run_id UUID FK
-  chunk_id UUID FK -> fused_chunks
-  embedding vector(3072)
-  UNIQUE (run_id, chunk_id)
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `fused_chunks` 按 `(run_id, block_id)` 唯一，意味着每个原始 block 在当前 run 中只对应一个 fused chunk 主结果。
+- `fused_chunks_chunk_fusion` 按 `(run_id, block_id)` 唯一，意味着每个原始 block 在当前 run 中只对应一个 fused chunk 主结果。
 - 若未来允许一个 block 裂变多个 chunk，则需把唯一键上调到 `(run_id, paper_id, chunk_order)`，但当前文稿先按 `StorgePRD-v2` 对齐。
 
 ## 恢复语义细化
 
-- TextCleaning / ImageUnderstanding / TableStructuring 任一路变化都必须重建受影响 block 的 `fused_chunks`。
+- TextCleaning / ImageUnderstanding / TableStructuring 任一路变化都必须重建受影响 block 的 `fused_chunks_chunk_fusion`。
 - `chunk_vectors` 必须跟随 `fused_text` 变化一起失效与重算。
+
+

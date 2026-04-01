@@ -22,11 +22,11 @@ sub_semantic: ComparisonMatrixBuilding
 
 ## 输入对象
 
-- `ClaimClusters[]`
-- `ClusterDetails[]`
-- `CrossPaperRelations[]`
-- `FinalClaims[]`
-- `ConfidenceScores[]`
+- `claim_clusters_claim_cluster_building[]`
+- `cluster_details_representative_claim_writing[]`
+- `cross_paper_relations_cross_paper_relation_judgement[]`
+- `final_claims_semantic_deduplication[]`
+- `confidence_scores_confidence_propagation[]`
 
 ## 核心任务
 
@@ -37,7 +37,7 @@ sub_semantic: ComparisonMatrixBuilding
 
 ## 输出对象
 
-### ComparisonMatrixRows[]
+### comparison_matrix_comparison_matrix_building[]
 
 ```text
 { row_id, run_id,
@@ -52,15 +52,17 @@ sub_semantic: ComparisonMatrixBuilding
 ## 数据流
 
 ```text
-ClaimClusters + ClusterDetails + FinalClaims + Relations
+claim_clusters_claim_cluster_building + cluster_details_representative_claim_writing + final_claims_semantic_deduplication + cross_paper_relations_cross_paper_relation_judgement
   -> matrix assembly
-  -> ComparisonMatrixRows[]
+  -> comparison_matrix_comparison_matrix_building[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `comparison_matrix`
+- `comparison_matrix_comparison_matrix_building`
 
 ### 建议关键列
 - `row_id`
@@ -100,26 +102,17 @@ ClaimClusters + ClusterDetails + FinalClaims + Relations
 
 ## 数据库细化
 
-### comparison_matrix
-```text
-comparison_matrix
-  id UUID PK
-  run_id UUID FK -> runs
-  cluster_id UUID FK -> claim_clusters
-  paper_id UUID FK -> papers
-  stance comparison_stance
-  claim_text TEXT
-  evidence_level evidence_level
-  created_at TIMESTAMPTZ
-  UNIQUE (run_id, cluster_id, paper_id)
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `comparison_matrix`: `(run_id, cluster_id, paper_id)`。
+- `comparison_matrix_comparison_matrix_building`: `(run_id, cluster_id, paper_id)`。
 - 若矩阵规则变化，应整体覆盖受影响 run 的 matrix cells，不保留旧 cell。
 
 ## 恢复语义细化
 
 - cluster membership、representative 或 stance 规则变化都必须触发 matrix 重建。
 - final report 组装必须读取当前 active matrix，而不是历史快照。
+
+

@@ -19,13 +19,13 @@ sub_semantic: TextCleaning
 ## 模型 / 并发
 
 - 模型：L1
-- 并发：全部 `TextBlocks` 可 block 级并行
+- 并发：全部 `text_blocks_physical_splitting` 可 block 级并行
 - 依赖：`StructuredPreprocess + PhysicalSplitting` → [StructuredPreprocess-physical-splitting.md](./StructuredPreprocess-physical-splitting.md)
 
 ## 输入对象
 
 ### 来自 PhysicalSplitting
-- `TextBlocks[]`
+- `text_blocks_physical_splitting[]`
 - `BlockIndex`
 
 ## L1 任务
@@ -40,7 +40,7 @@ sub_semantic: TextCleaning
 
 ## 输出对象
 
-### CleanTexts[]
+### clean_texts_text_cleaning[]
 
 ```text
 { block_id, run_id, paper_id,
@@ -63,20 +63,22 @@ sub_semantic: TextCleaning
 ## 数据流
 
 ```text
-TextBlocks[]
+text_blocks_physical_splitting[]
   -> L1 text cleaning + section typing + analytical classification
-  -> CleanTexts[]
+  -> clean_texts_text_cleaning[]
 ```
 
-`CleanTexts[]` 是 StructuredPreprocess 文本主通道的正式输出，也是 `ChunkFusion` 合并与 `WideRecall` 提取的重要基础。
+`clean_texts_text_cleaning[]` 是 StructuredPreprocess 文本主通道的正式输出，也是 `ChunkFusion` 合并与 `WideRecall` 提取的重要基础。
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `clean_texts`
+- `clean_texts_text_cleaning`
 
 ### 建议字段
-- `clean_texts(block_id PK/FK to text_blocks)`
+- `clean_texts_text_cleaning(block_id PK/FK to text_blocks_physical_splitting)`
 - `run_id`
 - `paper_id`
 - `cleaned_text`
@@ -89,7 +91,7 @@ TextBlocks[]
 - `quality_flags JSONB`
 
 ### 写入顺序
-- 以 `block_id` 为粒度，对每个 block upsert `clean_texts`
+- 以 `block_id` 为粒度，对每个 block upsert `clean_texts_text_cleaning`
 
 ## 幂等设计
 
@@ -123,33 +125,12 @@ TextBlocks[]
 
 ## 数据库细化
 
-### clean_texts
-```text
-clean_texts
-  clean_text_id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  block_id UUID FK -> text_blocks
-  cleaned_text TEXT
-  section_type section_type
-  analytical_value analytical_value
-  content_nature content_nature
-  table_slots JSONB
-  figure_slots JSONB
-  created_at TIMESTAMPTZ
-  UNIQUE (run_id, block_id)
-```
-
-### 相关枚举
-- `section_type`
-- `analytical_value`
-- `content_nature`
-
-这些枚举应与 DB schema 中的 ENUM 保持一致，而不是只存在代码里。
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `clean_texts` 以 `(run_id, block_id)` 作为唯一键，确保同一原始 block 只存在一个当前 clean 结果。
+- `clean_texts_text_cleaning` 以 `(run_id, block_id)` 作为唯一键，确保同一原始 block 只存在一个当前 clean 结果。
 - `table_slots` / `figure_slots` 更新必须与 `cleaned_text` 同步覆盖，避免文本和 slots 版本错位。
 
 ## 恢复语义细化
@@ -157,3 +138,5 @@ clean_texts
 - 单个 block 清洗失败允许 block 级重试。
 - 若 section_type 或 analytical_value 规则整体变化，应对同一 paper 全量重跑 `TextCleaning`，不要只局部修补少数 block。
 - `TextCleaning` 结果变化后，`ChunkFusion` 的 `fused_chunks` 必须重建。
+
+

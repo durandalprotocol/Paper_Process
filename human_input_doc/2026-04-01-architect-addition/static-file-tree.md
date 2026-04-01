@@ -8,282 +8,246 @@ main_semantic: StaticFileTree
 sub_semantic: ProgramScriptLayout
 ---
 
-# 程序脚本静态文件树
+# 内部程序静态文件树
 
-本文件描述的不是文档目录，而是**建议实现的程序脚本文件树**。它的目标是把系统拆到足够细，避免任何一个脚本膨胀成几千行的巨型文件。
+本文件只描述**内部实现所需的最小程序文件树**。
+
+当前明确约束：
+- 不考虑对外发布目录
+- 不保留任何测试、测试占位、测试目录
+- 不保留任何兼容层、shim 层、过渡层
+- 不精确规定最终真实文件名，只规定**文件夹层级**与 **`[module-x].py` 占位方式**
+- 目标是让静态树足够约束实现拆分，但不把命名提前锁死
 
 ---
 
 ## 总体约束
 
-### 1. 单文件最大行数
+### 1. 单文件行数预算
 
-- 任意 `.py` / `.ts` / `.tsx` / `.sql` / `.sh` / `.ps1` 脚本文件**最多 1000 行**。
-- 若一个文件接近 800 行，就应当主动拆分，不允许等到 1200~3000 行后再补救。
-- 任何核心业务模块都不能以“先写进一个大文件里，后面再拆”为默认策略。
+- 任意 `.py` / `.ts` / `.tsx` / `.sql` / `.sh` / `.ps1` 文件最多 **1000 行**。
+- 接近 **800 行** 就应主动拆分，不允许先堆成巨型文件再补救。
+- 编排、规则、对象定义、存储读写、外部 provider 调用必须拆开。
 
 ### 2. 拆分原则
 
 - 一个文件只承载一个稳定职责。
-- API 路由、编排、领域对象、数据库、provider、worker、规则函数、prompt 模板必须分开。
-- 若同一阶段下存在多种对象处理路径，必须拆成多个脚本，而不是塞进一个“万能 service”。
+- API 路由、application service、domain model、repository、storage、worker 入口必须分层。
+- 若同一阶段下存在多个稳定子语义，优先按子语义拆文件，而不是塞进一个万能 service。
+- 静态树只约束到“文件夹 + 占位模块”粒度，不提前锁死精确文件名。
 
-### 3. 正式数据边界
+### 3. 正式对象与资产边界
 
-- 数据库是唯一正式转递源。
-- `runs/` 只用于调试、副本、核查、排障。
-- `paper-assets/` 承担可复用资产缓存，但结构化正式状态仍需回写数据库。
+- 正式对象命名统一按 `主对象_阶段子语义`。
+- 正式结构化状态、对象索引、阶段状态以数据库为主。
+- `paper-assets/{paper_id}/parse/mineru/` 是 `MineruStructuredExtraction` 首次生产时就必须直接落成的**正式 parse bundle**。
+- 后续阶段必须先通过 `paper_parses_mineru_structured_extraction` / `parse_bundles_mineru_structured_extraction` 定位该目录，再消费 bundle 内容。
+- `runs/` 只保存调试、副本、日志、排障快照，不承担正式中继。
+
+### 4. 不保留测试层
+
+- 不创建 `tests/`、`test/`、`__tests__/`、`fixtures/`、`mocks/`、`testdata/` 等目录。
+- 不保留任何测试占位文件、样例测试、回归测试空壳。
+- 若未来确有验证需要，也应通过真实入口脚本或运行产物校验完成，而不是先在静态树里预留测试骨架。
+
+### 5. 扁平化原则
+
+- 不保留 `app/`、`backend/`、`src/` 之间互相套壳的结构。
+- 正式程序根目录只保留**一套主实现根**。
+- 不为了“以后可能兼容旧系统”而预留平行入口、兼容入口、转发入口。
+- 能直接放在一层文件夹解决的，不再额外套一层“语义重复”的目录。
 
 ---
 
-## 建议程序文件树
+## 建议最小内部文件树
 
 ```text
 project-root/
-├─ app/
-│  └─ main.py                                  # 兼容入口，仅负责暴露 app
-├─ backend/
+├─ server/
 │  ├─ api/
-│  │  ├─ app_factory.py                        # create_app / middleware / router mount
-│  │  ├─ dependencies/
-│  │  │  ├─ db_session.py                      # DB session 注入
-│  │  │  ├─ request_context.py                 # request_id / run_id / auth context
-│  │  │  └─ services.py                        # service locator / DI glue
-│  │  ├─ routes/
-│  │  │  ├─ health_routes.py                   # /health
-│  │  │  ├─ run_routes.py                      # /runs create/status/retry/cancel
-│  │  │  ├─ run_paper_routes.py                # /runs/{id}/papers / extraction / summary
-│  │  │  ├─ paper_asset_routes.py              # /papers/{paper_id} / claims / relations
-│  │  │  └─ debug_routes.py                    # debug / internal only
-│  │  └─ presenters/
-│  │     ├─ run_presenter.py                   # run response shaping
-│  │     ├─ paper_presenter.py                 # paper asset response shaping
-│  │     └─ report_presenter.py                # report / matrix / controversy response shaping
-│  ├─ application/
-│  │  ├─ orchestrator/
-│  │  │  ├─ run_orchestrator.py                # 总编排入口
-│  │  │  ├─ phase_gatekeeper.py                # 阶段放行 / blocked 检查
-│  │  │  └─ rerun_planner.py                   # paper 级 / run 级重跑规划
-│  │  ├─ services/
-│  │  │  ├─ intake/
-│  │  │  │  ├─ paper_retrieval_service.py      # PaperIntake + PaperRetrieval
-│  │  │  │  ├─ content_acquisition_service.py  # PaperIntake + ContentAcquisition
-│  │  │  │  └─ query_builder.py                # retrieval query build / normalization
-│  │  │  ├─ plugin_preprocess/
-│  │  │  │  ├─ asset_normalization_service.py  # PluginPreprocess + AssetNormalization
-│  │  │  │  ├─ pdf_inspector.py                # PDF existence / shape / checksum
-│  │  │  │  └─ parse_reuse_decider.py          # parse reuse or rerun decision
-│  │  │  ├─ parse/
-│  │  │  │  ├─ mineru_parse_service.py         # PaperParse + MineruStructuredExtraction
-│  │  │  │  ├─ parse_manifest_builder.py       # parse_artifact_manifest build
-│  │  │  │  └─ parse_bundle_validator.py       # bundle completeness validation
-│  │  │  ├─ structured_preprocess/
-│  │  │  │  ├─ physical_splitting_service.py   # StructuredPreprocess + PhysicalSplitting
-│  │  │  │  ├─ text_cleaning_service.py        # StructuredPreprocess + TextCleaning
-│  │  │  │  ├─ image_understanding_service.py  # StructuredPreprocess + ImageUnderstanding
-│  │  │  │  ├─ table_structuring_service.py    # StructuredPreprocess + TableStructuring
-│  │  │  │  ├─ chunk_fusion_service.py         # StructuredPreprocess + ChunkFusion
-│  │  │  │  └─ cross_source_validation_service.py # StructuredPreprocess + CrossSourceValidation
-│  │  │  ├─ final_claim_extract/
-│  │  │  │  ├─ wide_recall_service.py          # FinalClaimExtract + WideRecall
-│  │  │  │  ├─ embedding_cluster_recall_service.py # FinalClaimExtract + EmbeddingClusterRecall
-│  │  │  │  ├─ merge_refinement_service.py     # FinalClaimExtract + MergeRefinement
-│  │  │  │  ├─ claim_normalization_service.py  # FinalClaimExtract + ClaimNormalization
-│  │  │  │  ├─ review_application_service.py   # FinalClaimExtract + ReviewApplication
-│  │  │  │  └─ semantic_deduplication_service.py # FinalClaimExtract + SemanticDeduplication
-│  │  │  ├─ claim_relation_build/
-│  │  │  │  ├─ graph_construction_service.py   # ClaimRelationBuild + GraphConstruction
-│  │  │  │  ├─ cross_paper_relation_service.py # ClaimRelationBuild + CrossPaperRelationJudgement
-│  │  │  │  ├─ confidence_propagation_service.py # ClaimRelationBuild + ConfidencePropagation
-│  │  │  │  └─ feedback_orchestration_service.py # ClaimRelationBuild + FeedbackOrchestration
-│  │  │  └─ report_assemble/
-│  │  │     ├─ claim_cluster_building_service.py # ReportAssemble + ClaimClusterBuilding
-│  │  │     ├─ representative_claim_writing_service.py # ReportAssemble + RepresentativeClaimWriting
-│  │  │     ├─ comparison_matrix_service.py    # ReportAssemble + ComparisonMatrixBuilding
-│  │  │     ├─ controversy_report_service.py   # ReportAssemble + ControversyReportWriting
-│  │  │     └─ final_report_assembly_service.py # ReportAssemble + FinalReportAssembly
-│  │  ├─ rules/
-│  │  │  ├─ latex_cleaning_rules.py            # LaTeX / OCR / token cleaning rules
-│  │  │  ├─ section_classification_rules.py    # 章节识别规则
-│  │  │  ├─ table_linearization_rules.py       # 表格转文本规则
-│  │  │  ├─ figure_slot_rules.py               # 图片 / 图注 slot 对齐规则
-│  │  │  └─ confidence_rules.py                # confidence rule priors / penalties
-│  │  └─ prompts/
-│  │     ├─ wide_recall_prompts.py             # wide recall prompts
-│  │     ├─ merge_refinement_prompts.py        # merge refinement prompts
-│  │     ├─ review_prompts.py                  # review prompts
-│  │     ├─ relation_judge_prompts.py          # relation judge prompts
-│  │     └─ report_writer_prompts.py           # report writing prompts
+│  │  ├─ [module-1].py
+│  │  ├─ [module-2].py
+│  │  └─ [module-3].py
+│  │
+│  ├─ orchestrator/
+│  │  ├─ [module-1].py
+│  │  ├─ [module-2].py
+│  │  └─ [module-3].py
+│  │
+│  ├─ stages/
+│  │  ├─ paper_intake/
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
+│  │  │  └─ [module-3].py
+│  │  │
+│  │  ├─ plugin_preprocess/
+│  │  │  ├─ [module-1].py
+│  │  │  └─ [module-2].py
+│  │  │
+│  │  ├─ paper_parse/
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
+│  │  │  └─ [module-3].py
+│  │  │
+│  │  ├─ structured_preprocess/
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
+│  │  │  ├─ [module-3].py
+│  │  │  ├─ [module-4].py
+│  │  │  ├─ [module-5].py
+│  │  │  └─ [module-6].py
+│  │  │
+│  │  ├─ final_claim_extract/
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
+│  │  │  ├─ [module-3].py
+│  │  │  ├─ [module-4].py
+│  │  │  ├─ [module-5].py
+│  │  │  └─ [module-6].py
+│  │  │
+│  │  ├─ claim_relation_build/
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
+│  │  │  ├─ [module-3].py
+│  │  │  └─ [module-4].py
+│  │  │
+│  │  └─ report_assemble/
+│  │     ├─ [module-1].py
+│  │     ├─ [module-2].py
+│  │     ├─ [module-3].py
+│  │     ├─ [module-4].py
+│  │     └─ [module-5].py
+│  │
 │  ├─ domain/
 │  │  ├─ enums/
-│  │  │  ├─ claim_enums.py                     # claim_type / direction / strength
-│  │  │  ├─ evidence_enums.py                  # evidence stance / source type
-│  │  │  ├─ relation_enums.py                  # agree / contradict / refine / independent
-│  │  │  └─ quality_enums.py                   # quality flags / blocked reasons
+│  │  │  ├─ [module-1].py
+│  │  │  └─ [module-2].py
 │  │  ├─ models/
-│  │  │  ├─ paper_models.py                    # paper / content / parse domain models
-│  │  │  ├─ preprocess_models.py               # block / table / image / chunk models
-│  │  │  ├─ claim_models.py                    # claim / evidence / entity models
-│  │  │  ├─ graph_models.py                    # graph / relation / confidence models
-│  │  │  └─ report_models.py                   # cluster / matrix / controversy / final report models
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
+│  │  │  ├─ [module-3].py
+│  │  │  └─ [module-4].py
 │  │  └─ contracts/
-│  │     ├─ intake_contracts.py                # intake I/O contracts
-│  │     ├─ parse_contracts.py                 # parse manifest / parse file contracts
-│  │     ├─ preprocess_contracts.py            # preprocess outputs contracts
-│  │     ├─ claim_contracts.py                 # claim/evidence contracts
-│  │     ├─ relation_contracts.py              # relation/confidence contracts
-│  │     └─ report_contracts.py                # report output contracts
+│  │     ├─ [module-1].py
+│  │     ├─ [module-2].py
+│  │     ├─ [module-3].py
+│  │     └─ [module-4].py
+│  │
 │  ├─ infrastructure/
 │  │  ├─ db/
-│  │  │  ├─ base.py                            # SQLAlchemy base / metadata
-│  │  │  ├─ session.py                         # async session factory
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
 │  │  │  ├─ models/
-│  │  │  │  ├─ run_models.py                   # runs / run_events / run_paper_links
-│  │  │  │  ├─ paper_models.py                 # papers / paper_contents / paper_parses
-│  │  │  │  ├─ preprocess_models.py            # text_blocks / raw_tables / raw_images / clean_* / fused_chunks
-│  │  │  │  ├─ claim_models.py                 # raw_claims / final_claims / evidences / entities / dedup_*
-│  │  │  │  ├─ relation_models.py              # graph_* / cross_paper_relations / confidence_scores
-│  │  │  │  └─ report_models.py                # claim_clusters / comparison_matrix / controversy_reports / final_reports
+│  │  │  │  ├─ [module-1].py
+│  │  │  │  ├─ [module-2].py
+│  │  │  │  ├─ [module-3].py
+│  │  │  │  └─ [module-4].py
 │  │  │  ├─ repositories/
-│  │  │  │  ├─ run_repository.py               # run state read/write
-│  │  │  │  ├─ paper_repository.py             # paper asset read/write
-│  │  │  │  ├─ preprocess_repository.py        # preprocess objects read/write
-│  │  │  │  ├─ claim_repository.py             # claim/evidence/entity read/write
-│  │  │  │  ├─ relation_repository.py          # graph/relation/confidence read/write
-│  │  │  │  └─ report_repository.py            # cluster/matrix/report read/write
+│  │  │  │  ├─ [module-1].py
+│  │  │  │  ├─ [module-2].py
+│  │  │  │  ├─ [module-3].py
+│  │  │  │  └─ [module-4].py
 │  │  │  └─ migrations/
-│  │  │     ├─ versions/
-│  │  │     └─ env.py
+│  │  │     └─ versions/
+│  │  │
 │  │  ├─ clients/
-│  │  │  ├─ pubmed_client.py                   # PubMed search / summary / abstract
-│  │  │  ├─ pmc_client.py                      # PMC mapping / pdf fetch
-│  │  │  ├─ mineru_client.py                   # MinerU upload / poll / download
-│  │  │  ├─ embedding_client.py                # embedding provider
-│  │  │  └─ llm_client.py                      # LLM provider wrapper
-│  │  ├─ storage/
-│  │  │  ├─ workspace_fs.py                    # runs / paper-assets file layout helpers
-│  │  │  ├─ parse_asset_store.py               # parse bundle save/load
-│  │  │  ├─ report_asset_store.py              # report outputs save/load
-│  │  │  └─ checksum_store.py                  # asset checksum / reuse cache helpers
-│  │  └─ queue/
-│  │     ├─ celery_app.py                      # celery app init
-│  │     ├─ routing.py                         # task routing / queue names
-│  │     └─ retry_policy.py                    # retry / backoff rules
+│  │  │  ├─ [module-1].py
+│  │  │  ├─ [module-2].py
+│  │  │  ├─ [module-3].py
+│  │  │  └─ [module-4].py
+│  │  │
+│  │  └─ storage/
+│  │     ├─ [module-1].py
+│  │     ├─ [module-2].py
+│  │     └─ [module-3].py
+│  │
 │  ├─ workers/
-│  │  ├─ tasks/
-│  │  │  ├─ intake_tasks.py                    # retrieval / content tasks
-│  │  │  ├─ parse_tasks.py                     # plugin_pre / parse tasks
-│  │  │  ├─ preprocess_tasks.py                # preprocess tasks
-│  │  │  ├─ claim_tasks.py                     # claim extraction tasks
-│  │  │  ├─ relation_tasks.py                  # relation/confidence tasks
-│  │  │  └─ report_tasks.py                    # cluster/report tasks
-│  │  └─ task_entrypoints/
-│  │     ├─ run_task_entry.py                  # run pipeline entry
-│  │     ├─ paper_task_entry.py                # single paper entry
-│  │     └─ rerun_task_entry.py                # rerun / partial rebuild entry
+│  │  ├─ [module-1].py
+│  │  ├─ [module-2].py
+│  │  └─ [module-3].py
+│  │
 │  └─ core/
-│     ├─ config.py                             # settings / env
-│     ├─ logging.py                            # structured logging helpers
-│     ├─ validation.py                         # contract validation
-│     ├─ line_budget.py                        # 单文件行数预算检查规则
-│     └─ errors.py                             # shared exception taxonomy
+│     ├─ [module-1].py
+│     ├─ [module-2].py
+│     ├─ [module-3].py
+│     └─ [module-4].py
+│
 ├─ scripts/
-│  ├─ check_line_budget.py                     # 检查脚本文件是否超过 1000 行
-│  ├─ export_openapi.py                        # 导出 openapi
-│  ├─ rebuild_report_snapshot.py               # 重建报告副本
-│  └─ verify_parse_bundle.py                   # 校验 parse bundle 完整性
-├─ tests/
-│  ├─ unit/
-│  │  ├─ intake/
-│  │  ├─ parse/
-│  │  ├─ preprocess/
-│  │  ├─ claim/
-│  │  ├─ relation/
-│  │  └─ report/
-│  ├─ integration/
-│  │  ├─ intake_flow_test.py
-│  │  ├─ parse_flow_test.py
-│  │  ├─ preprocess_flow_test.py
-│  │  ├─ claim_flow_test.py
-│  │  ├─ relation_flow_test.py
-│  │  └─ report_flow_test.py
-│  └─ regression/
-│     ├─ end_to_end_report_test.py
-│     └─ structured_lineage_test.py
-├─ openapi/
-│  └─ openapi.yaml
-├─ schemas/
-│  ├─ run_create_request.json
-│  ├─ paper_asset_response.json
-│  ├─ claim_response.json
-│  ├─ relation_response.json
-│  └─ report_response.json
+│  ├─ [module-1].py
+│  ├─ [module-2].py
+│  └─ [module-3].py
+│
 ├─ paper-assets/
 │  └─ {paper_id}/
-│     ├─ content/
-│     ├─ parse/
-│     ├─ claims/
-│     └─ reports/
+│     ├─ source/
+│     └─ parse/
+│        └─ mineru/
+│           ├─ full.md
+│           ├─ content_list_v2.json
+│           ├─ layout.json
+│           ├─ *_content_list.json
+│           ├─ *_model.json
+│           ├─ *_origin.pdf
+│           ├─ result.zip
+│           └─ images/
+│
 ├─ runs/
 │  └─ {run_id}/
 │     ├─ logs/
-│     ├─ papers/
-│     ├─ summary/
-│     └─ debug/
+│     ├─ debug/
+│     └─ snapshots/
+│
 └─ docs/
-   ├─ shared/
-   ├─ api/
    └─ runs/
 ```
 
 ---
 
-## 静态树约束细化
+## 静态树补充约束
 
-### 1. service 层约束
-- 任一 `*_service.py` 最多 1000 行。
-- 若某阶段逻辑超过 1000 行，必须继续拆成：
-  - orchestration service
-  - normalizer / builder / validator
-  - rule helpers
-  - prompt / render helpers
+### 1. stage 层
 
-### 2. repository 层约束
-- 任一 repository 文件只处理一个稳定对象域。
-- 不允许一个 `repository.py` 同时塞 run、paper、claim、graph、report 全部读写。
+- `server/stages/` 按主阶段拆文件夹，不允许把多个主阶段混写在同一目录。
+- 每个阶段目录下只放该阶段直接拥有的子语义模块。
+- 若某阶段内部模块继续膨胀，应优先在该阶段目录内继续拆 `[module-x].py`，而不是把逻辑抽到含义模糊的 `utils.py` 大杂烩。
 
-### 3. db models 层约束
-- ORM model 必须按对象域拆分。
-- 不允许把所有表都写进一个 `models.py` 里。
+### 2. service / orchestrator 层
 
-### 4. worker 层约束
-- task 文件按阶段拆分。
-- 不允许一个 `tasks.py` 串起 intake、parse、preprocess、claim、relation、report 全链路。
+- 编排层与阶段实现层分开。
+- `orchestrator/` 只负责 run 级推进、阶段衔接、blocked 判断、重跑规划。
+- `stages/` 只负责具体业务语义，不承担全链路调度。
+- 不允许在单个 orchestrator 文件中混入 provider 调用、SQL 细节、对象清洗规则。
 
-### 5. tests 层约束
-- 单测按阶段与对象域拆分。
-- integration 测试按链路拆分。
-- regression 测试只放跨阶段闭环验证，不承载细碎单元逻辑。
+### 3. repository 与 ORM 层
 
-### 6. line budget 强制检查
-- 项目应提供 `scripts/check_line_budget.py`。
-- CI 或本地验收必须检查脚本文件行数是否超过 1000 行。
-- 超过上限的文件默认视为结构设计失败，而不是“后面再整理”。
+- repository 按稳定对象域拆分，不能把 run、paper、claim、report 混进同一个仓储文件。
+- ORM model 注释、命名、对象分组要与正式对象名保持一致。
+- 不再使用缺少阶段后缀的裸对象名，正式主名必须显式带阶段子语义。
+- `models/` 与 `repositories/` 都必须继续遵守单文件 1000 行上限。
 
----
+### 4. parse 资产层
 
-## 与正式数据边界的关系
+- `MineruStructuredExtraction` 首次成功时就必须直接写入 `paper-assets/{paper_id}/parse/mineru/`。
+- 不允许先落临时 parse 目录，再由后处理重排成正式目录。
+- 下游必须同时可读取 `full.md`、结构化 json 与 `images/`，不能只依赖 markdown。
 
-- `backend/infrastructure/db/models/*` 与 `repositories/*` 对应正式结构化数据面。
-- `paper-assets/` 保存可复用的大对象资产。
-- `runs/` 只保存调试副本、日志、导出快照和排障信息。
-- 后续阶段之间的正式传递，一律以 DB 主表为准，不能绕过 DB 直接串 `runs/` 文件。
+### 5. runs 与 docs 层
+
+- `runs/` 仅用于日志、调试快照、人工核查副本。
+- `docs/runs/` 只沉淀运行过程文档，不承担业务正式数据传递。
+- 最终对人展示的报告文件只是 `final_reports_final_report_assembly` 的渲染结果，不额外形成一套平行正式结构。
+
+### 6. 扁平化边界
+
+- 不保留 `app/`、`backend/`、`src/` 三套并存结构。
+- 不保留“兼容旧入口”“兼容旧部署”“兼容旧包名”的过渡层目录。
+- 若某一层级不提供独立稳定语义，就不应保留该层目录。
+- 静态树的目标是约束真实实现，而不是为未来想象中的迁移成本预留空壳。
 
 ## authority 来源
 
 - `./index.md`
-- `../architecturePRD.md`
-- `../20260328-quality_/architecturePRD-v3.md`
-- `../20260328-quality_/StorgePRD-v2.md`
-- `../../old/Server/Medical/backtend/README.md`
-- `../../old/Server/Medical/backtend/backend/`
+- `./PaperParse/index.md`
+- `./FinalClaimExtract/index.md`
+- `./ClaimRelationBuild/index.md`
+- `./ReportAssemble/index.md`

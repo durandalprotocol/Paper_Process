@@ -7,18 +7,18 @@ stage_type: module
 main_semantic: PaperParse
 sub_semantic: MineruStructuredExtraction
 inputs:
-  - paper_contents
-  - plugin_prepared_assets
+  - paper_contents_content_acquisition
+  - plugin_prepared_assets_asset_normalization
 outputs:
-  - paper_parses
-  - parse_artifact_manifest
+  - paper_parses_mineru_structured_extraction
+  - parse_bundles_mineru_structured_extraction
 ---
 
 # PaperParse + MineruStructuredExtraction
 
 ## 模块定位
 
-`MineruStructuredExtraction` 是正式解析入口。它的职责不是简单下载一个 `full.md`，而是把 MinerU 的结果组装成一个可被后续阶段稳定消费的 parse authority 层。
+`MineruStructuredExtraction` 是正式解析入口。它的职责不是简单下载一个 `full.md`，而是把 MinerU 的结果直接落成 `paper-assets/{paper_id}/parse/mineru/` 目录，并登记成可被后续阶段稳定消费的正式 parse authority 层。
 
 引用关系统一写成语义名 + md 链接：
 - 上游模块：`PluginPreprocess + AssetNormalization` → [../PluginPreprocess/PluginPreprocess-asset-normalization.md](../PluginPreprocess/PluginPreprocess-asset-normalization.md)
@@ -32,9 +32,9 @@ outputs:
 
 ## 上游依赖
 
-- `paper_contents`
-- `plugin_prepared_assets`
-- `paper_parses`（若已有 reuse candidate）
+- `paper_contents_content_acquisition`
+- `plugin_prepared_assets_asset_normalization`
+- `paper_parses_mineru_structured_extraction`（若已有 reuse candidate）
 - MinerU API token / base_url / poll config
 
 ## 输入对象
@@ -52,31 +52,30 @@ ParseInputBundle
 4. 上传 PDF
 5. 轮询批次结果
 6. 下载 `result.zip`
-7. 解压并枚举正式产物文件
-8. 写入 `paper_parses.parse_artifact_manifest`
-9. 回写 `run_paper_links.parse_status`
+7. 解压并整理到 `paper-assets/{paper_id}/parse/mineru/`
+8. 写入 `paper_parses_mineru_structured_extraction`
+9. 回写 `run_paper_links_paper_retrieval.parse_status`
 10. 导出 runs 调试副本，但不让 runs 成为正式输入
 
 ## 输出对象
 
-### ParseArtifactManifest
+### paper_parses_mineru_structured_extraction
 
 ```text
 { parse_provider, parse_task_id, parse_batch_id,
   parse_markdown_ready, parse_structured_ready,
-  result_zip_path, workspace_path, files[] }
+  bundle_root, result_zip_path, workspace_path, files[] }
 ```
 
-### 正式 parse 文件集
+### parse_bundles_mineru_structured_extraction
 
 ```text
-ParseFiles
-  - full.md
-  - content_list_v2.json
-  - layout.json
-  - *_model.json
-  - images/*
-  - result.zip
+{ bundle_root,
+  files: [full.md, content_list_v2.json, layout.json, *_model.json, images/*, result.zip],
+  structured_files: [],
+  image_count,
+  table_object_count,
+  block_object_count }
 ```
 
 ## 数据流
@@ -87,53 +86,23 @@ pdf asset
   -> upload
   -> poll result
   -> download result.zip
-  -> extract files
-  -> parse_artifact_manifest
-  -> paper_parses
+  -> normalize to paper-assets/{paper_id}/parse/mineru/
+  -> paper_parses_mineru_structured_extraction
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `paper_parses`
-- `run_paper_links`（`parse_status` 回写）
+- `paper_parses_mineru_structured_extraction`
+- `parse_bundles_mineru_structured_extraction`
+- `run_paper_links_paper_retrieval`（`parse_status` 回写）
 
-### paper_parses 细化
-```text
-paper_parses
-  id UUID PK
-  paper_id UUID FK -> papers UNIQUE
-  parse_provider TEXT NULL
-  parse_task_id TEXT NULL
-  parse_batch_id TEXT NULL
-  parse_artifact_manifest JSONB NULL
-  parse_markdown_ready BOOLEAN
-  parse_structured_ready BOOLEAN
-  workspace_ref TEXT NULL
-  created_at TIMESTAMPTZ
-  updated_at TIMESTAMPTZ
-```
-
-### parse_artifact_manifest 建议字段
-```text
-parse_artifact_manifest
-  parse_provider TEXT
-  parse_task_id TEXT
-  parse_batch_id TEXT
-  parse_markdown_ready BOOLEAN
-  parse_structured_ready BOOLEAN
-  result_zip_path TEXT
-  workspace_path TEXT
-  files TEXT[]
-  structured_files JSONB
-  image_count INT
-  table_object_count INT NULL
-  block_object_count INT NULL
-```
 
 ## 幂等设计
 
-- `paper_parses` 逻辑唯一键：`paper_id`
+- `paper_parses_mineru_structured_extraction` 逻辑唯一键：`paper_id`
 - 同一 paper 重跑 parse 时覆盖 `parse_task_id / parse_batch_id / manifest / ready flags`
 - 同一批次重复轮询只更新状态，不重复生成新 paper_parse 记录
 - reuse path 必须基于 manifest 完整性校验，而不是仅检查目录存在
@@ -164,7 +133,7 @@ parse_artifact_manifest
 
 ## failure_conditions
 
-- `paper_parses` 已写成功，但 bundle 文件集不完整
+- `paper_parses_mineru_structured_extraction` 已写成功，但 bundle 文件集不完整
 - structured 文件缺失却仍然放行为完整 parse
 - downstream 只能从 runs 副本找到文件，无法从正式 parse manifest 找到
 

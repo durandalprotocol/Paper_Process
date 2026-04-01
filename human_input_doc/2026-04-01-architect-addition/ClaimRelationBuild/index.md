@@ -7,10 +7,11 @@ stage_type: stage
 main_semantic: ClaimRelationBuild
 sub_semantic: Index
 outputs:
-  - graph_nodes
-  - graph_edges
-  - cross_paper_relations
-  - confidence_scores
+  - graph_nodes_graph_construction
+  - graph_edges_graph_construction
+  - cross_paper_relations_cross_paper_relation_judgement
+  - confidence_scores_confidence_propagation
+  - feedback_tasks_feedback_orchestration
 ---
 
 # ClaimRelationBuild：论点关系建模
@@ -26,15 +27,19 @@ outputs:
 
 ## 阶段职责
 
-- 基于 final claims / evidences / entities 构建正式图
+- 基于 dedup 后 final claims / evidences / entity registry 构建正式图
 - 对跨论文 support / contradiction / overlap 做精判
 - 传播可解释 confidence
 - 发现 coverage gap 与结构性空洞并回流提取阶段
 
+## 对象生命周期
+
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `graph_nodes_graph_construction`、`graph_edges_graph_construction`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`feedback_tasks_feedback_orchestration`。
+
 ## 正式传递原则
 
 - 数据库是唯一正式转递源。
-- `graph_nodes / graph_edges / cross_paper_relations / confidence_scores` 是 `ReportAssemble` 的唯一正式图层输入。
+- `graph_nodes_graph_construction / graph_edges_graph_construction / cross_paper_relations_cross_paper_relation_judgement / confidence_scores_confidence_propagation` 是 `ReportAssemble` 的唯一正式图层输入。
 - runs 中的图快照、反馈清单只用于调试与审查。
 
 ## 放行条件

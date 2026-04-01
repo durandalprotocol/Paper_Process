@@ -23,9 +23,9 @@ sub_semantic: CrossPaperRelationJudgement
 
 ## 输入对象
 
-- `GraphNodes[]` / `GraphEdges[]`
-- active `FinalClaims[]`
-- `claim_vectors`
+- `graph_nodes_graph_construction[]` / `graph_edges_graph_construction[]`
+- active `final_claims_semantic_deduplication[]`
+- `claim_vectors_embedding_cluster_recall`
 - cross-paper candidate pairs
 
 ## 核心任务
@@ -38,7 +38,7 @@ sub_semantic: CrossPaperRelationJudgement
 
 ## 输出对象
 
-### CrossPaperRelations[]
+### cross_paper_relations_cross_paper_relation_judgement[]
 
 ```text
 { relation_id, run_id,
@@ -53,16 +53,18 @@ sub_semantic: CrossPaperRelationJudgement
 ## 数据流
 
 ```text
-FinalClaims + claim_vectors + graph context
+final_claims_semantic_deduplication + claim_vectors_embedding_cluster_recall + graph context
   -> candidate pair generation
   -> L2 semantic relation judgment
-  -> CrossPaperRelations[]
+  -> cross_paper_relations_cross_paper_relation_judgement[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `cross_paper_relations`
+- `cross_paper_relations_cross_paper_relation_judgement`
 
 ### 建议关键列
 - `relation_id`
@@ -106,20 +108,8 @@ FinalClaims + claim_vectors + graph context
 
 ## 数据库细化
 
-### cross_paper_relations
-```text
-cross_paper_relations
-  relation_id UUID PK
-  run_id UUID FK -> runs
-  claim_a_id UUID FK -> final_claims
-  claim_b_id UUID FK -> final_claims
-  relation cross_paper_relation
-  contradiction_type contradiction_type
-  explanation TEXT
-  dimension_comparison JSONB
-  model_role TEXT
-  CHECK (claim_a_id < claim_b_id)
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
@@ -130,3 +120,5 @@ cross_paper_relations
 
 - final claim 向量或候选 pair 集变化后，cross-paper relation 必须整体重判受影响 pair。
 - `CrossPaperRelationJudgement` 结果变化会直接使 `ConfidencePropagation/FeedbackOrchestration/ClaimClusterBuilding/ControversyReportWriting` 失效。
+
+

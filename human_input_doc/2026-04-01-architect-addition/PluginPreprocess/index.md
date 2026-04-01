@@ -7,7 +7,9 @@ stage_type: stage
 main_semantic: PluginPreprocess
 sub_semantic: Index
 outputs:
-  - plugin_prepared_assets
+  - plugin_prepared_assets_asset_normalization
+  - plugin_preprocess_jobs_asset_normalization
+  - parse_input_manifests_asset_normalization
 ---
 
 # PluginPreprocess：插件预处理
@@ -28,15 +30,19 @@ outputs:
 ## 阶段输入
 
 - `papers`
-- `paper_contents`
-- `paper_parses`
+- `paper_contents_content_acquisition`
+- `paper_parses_mineru_structured_extraction`
 - 文件系统中的 PDF 与历史 parse bundle
 
 ## 阶段输出
 
-- `plugin_prepared_assets`
-- `plugin_preprocess_jobs`
-- parse 输入 manifest
+- `plugin_prepared_assets_asset_normalization`
+- `plugin_preprocess_jobs_asset_normalization`
+- `parse_input_manifests_asset_normalization`
+
+## 对象生命周期
+
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `plugin_prepared_assets_asset_normalization`、`plugin_preprocess_jobs_asset_normalization`、`parse_input_manifests_asset_normalization`。
 
 ## 正式传递原则
 

@@ -19,14 +19,14 @@ sub_semantic: ImageUnderstanding
 ## 模型 / 并发
 
 - 模型：OCR + L1
-- 并发：全部 `RawImages` 可 image 级并行
+- 并发：全部 `raw_images_physical_splitting` 可 image 级并行
 - 依赖：`StructuredPreprocess + PhysicalSplitting` → [StructuredPreprocess-physical-splitting.md](./StructuredPreprocess-physical-splitting.md)
 
 ## 输入对象
 
-- `RawImages[]`
+- `raw_images_physical_splitting[]`
 - `BlockIndex`
-- 相关 `TextBlocks`（用于定位图注上下文）
+- 相关 `text_blocks_physical_splitting`（用于定位图注上下文）
 
 ## 核心任务
 
@@ -40,7 +40,7 @@ sub_semantic: ImageUnderstanding
 
 ## 输出对象
 
-### CleanImages[]
+### clean_images_image_understanding[]
 
 ```text
 { raw_image_id, image_id, run_id, paper_id,
@@ -67,19 +67,21 @@ sub_semantic: ImageUnderstanding
 ## 数据流
 
 ```text
-RawImages[]
+raw_images_physical_splitting[]
   -> caption pairing
   -> OCR / visual parse
   -> typed image summary
-  -> CleanImages[]
+  -> clean_images_image_understanding[]
 ```
 
-`CleanImages[]` 将被 `ChunkFusion` 转为 figure chunks，并被 `CrossSourceValidation` 用于跨源校验。
+`clean_images_image_understanding[]` 将被 `ChunkFusion` 转为 figure chunks，并被 `CrossSourceValidation` 用于跨源校验。
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `clean_images`
+- `clean_images_image_understanding`
 
 ### 建议字段
 - `image_id`
@@ -98,7 +100,7 @@ RawImages[]
 
 - 唯一键建议：`(run_id, raw_image_id)` 或 `(run_id, paper_id, image_order)`
 - 图像重跑应覆盖旧解析结果
-- 不允许对同一图像追加多个 `CleanImages` 版本而不清理旧版本
+- 不允许对同一图像追加多个 `clean_images_image_understanding` 版本而不清理旧版本
 
 ## 失败处理与恢复
 
@@ -126,40 +128,17 @@ RawImages[]
 
 ## 数据库细化
 
-### clean_images
-```text
-clean_images
-  clean_image_id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  raw_image_id UUID FK -> raw_images
-  figure_type figure_type
-  has_data BOOLEAN
-  description TEXT
-  structured_data JSONB
-  key_datapoints JSONB
-  text_rendering TEXT
-  extraction_confidence REAL CHECK 0..1
-  created_at TIMESTAMPTZ
-  UNIQUE (run_id, raw_image_id)
-```
-
-### image_vectors（下游向量层）
-```text
-image_vectors
-  id UUID PK
-  run_id UUID FK
-  clean_image_id UUID FK -> clean_images
-  embedding vector(3072)
-  UNIQUE (run_id, clean_image_id)
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `clean_images` 以 `(run_id, raw_image_id)` 唯一，保证同一原始图像只有一个当前解析结果。
+- `clean_images_image_understanding` 以 `(run_id, raw_image_id)` 唯一，保证同一原始图像只有一个当前解析结果。
 - `image_vectors` 以 `(run_id, clean_image_id)` 唯一，保证向量与当前 clean image 绑定。
 
 ## 恢复语义细化
 
 - 若 OCR、caption pairing 或 figure_type 逻辑变化，应对受影响 paper 全量重跑 `ImageUnderstanding`。
 - `ImageUnderstanding` 重跑后，`ChunkFusion`、`CrossSourceValidation`、`WideRecall`、`EmbeddingClusterRecall` 的图像相关路径必须视为失效。
+
+

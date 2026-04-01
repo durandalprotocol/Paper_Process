@@ -22,12 +22,12 @@ sub_semantic: FeedbackOrchestration
 
 ## 输入对象
 
-- `GraphNodes[]`
-- `GraphEdges[]`
-- `CrossPaperRelations[]`
-- `ConfidenceScores[]`
-- `CoverageGaps[]`
-- `CrossSourceFlags[]`
+- `graph_nodes_graph_construction[]`
+- `graph_edges_graph_construction[]`
+- `cross_paper_relations_cross_paper_relation_judgement[]`
+- `confidence_scores_confidence_propagation[]`
+- `coverage_gaps_embedding_cluster_recall[]`
+- `cross_source_flags_cross_source_validation[]`
 
 ## 核心任务
 
@@ -39,7 +39,7 @@ sub_semantic: FeedbackOrchestration
 
 ## 输出对象
 
-### FeedbackTasks[]
+### feedback_tasks_feedback_orchestration[]
 
 ```text
 { feedback_task_id, run_id,
@@ -57,17 +57,18 @@ sub_semantic: FeedbackOrchestration
 ## 数据流
 
 ```text
-Graph + Relations + Confidence + Coverage + CrossSourceFlags
+graph_nodes_graph_construction + graph_edges_graph_construction + cross_paper_relations_cross_paper_relation_judgement + confidence_scores_confidence_propagation + coverage_gaps_embedding_cluster_recall + cross_source_flags_cross_source_validation
   -> anomaly detection
-  -> FeedbackTasks[]
+  -> feedback_tasks_feedback_orchestration[]
   -> FinalClaimExtract targeted rebuild
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- 建议新增 `feedback_tasks`
-- 若暂不新增，可复用 `coverage_gaps` / `review_notes` 的任务字段，但长期不建议这样做
+- `feedback_tasks_feedback_orchestration`
 
 ### 建议关键列
 - `feedback_task_id`
@@ -114,26 +115,8 @@ Graph + Relations + Confidence + Coverage + CrossSourceFlags
 
 ## 数据库细化
 
-### 反馈任务建议表
-```text
-feedback_tasks
-  feedback_task_id UUID PK
-  run_id UUID FK -> runs
-  target_phase TEXT
-  target_module TEXT
-  target_paper_ids JSONB
-  target_claim_ids JSONB
-  trigger_type TEXT
-  trigger_evidence JSONB
-  suggested_scope TEXT
-  priority INT
-  status TEXT
-  UNIQUE (run_id, trigger_type, suggested_scope, status)  -- 逻辑建议
-```
-
-### 若暂不新增表
-- 最低限度也应把反馈状态挂在 `coverage_gaps`、`review_notes` 或独立 orchestration 状态表中。
-- 但长期应有独立 `feedback_tasks`，否则无法清晰审计回流闭环。
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
@@ -144,3 +127,5 @@ feedback_tasks
 
 - 任务关闭条件必须与真正的上游重建绑定。
 - 已关闭任务若因新一轮图重算再次触发，应复开或生成新版本，而不是默默覆盖历史。
+
+

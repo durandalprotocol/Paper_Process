@@ -7,8 +7,8 @@ stage_type: stage
 main_semantic: PaperParse
 sub_semantic: Index
 outputs:
-  - paper_parses
-  - parse_artifacts
+  - paper_parses_mineru_structured_extraction
+  - parse_bundles_mineru_structured_extraction
 ---
 
 # PaperParse：P2 解析
@@ -24,18 +24,23 @@ outputs:
 - 上传 PDF 到 MinerU
 - 轮询与下载 `result.zip`
 - 提取 `full.md`、`content_list_v2.json`、`layout.json`、`*_model.json`、`images/`
-- 写入 `paper_parses` 与 `parse_artifact_manifest`
+- 直接落成 `paper-assets/{paper_id}/parse/mineru/`
+- 写入 `paper_parses_mineru_structured_extraction`
+
+## 对象生命周期
+
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `paper_parses_mineru_structured_extraction`、`parse_bundles_mineru_structured_extraction`。
 
 ## 正式传递原则
 
-- 后续阶段必须从 `paper_parses.parse_artifact_manifest` 进入 parse 层。
+- 后续阶段必须先通过 `paper_parses_mineru_structured_extraction` 定位 `paper-assets/{paper_id}/parse/mineru/`，再进入 parse 层。
 - runs 里的 parse 副本只用于调试，不承担正式中继。
 - structured artifacts 与 markdown 拥有同等 authority，不允许只消费 markdown。
 
 ## 放行条件
 
 - `parse_provider / parse_task_id / parse_batch_id` 已写明
-- `parse_artifact_manifest` 已可定位正式 bundle
+- `paper-assets/{paper_id}/parse/mineru/` 已可定位正式 bundle
 - `parse_markdown_ready` 与 `parse_structured_ready` 状态真实可靠
 
 ## authority 来源

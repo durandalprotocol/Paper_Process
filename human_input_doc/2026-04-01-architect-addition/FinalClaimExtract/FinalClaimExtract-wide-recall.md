@@ -30,10 +30,10 @@ sub_semantic: WideRecall
 
 ## 输入对象
 
-- `FusedChunks[]`
-- `CrossSourceFlags[]`
-- `CleanTables[]`
-- `CleanImages[]`
+- `fused_chunks_chunk_fusion[]`
+- `cross_source_flags_cross_source_validation[]`
+- `clean_tables_table_structuring[]`
+- `clean_images_image_understanding[]`
 
 ## 核心任务
 
@@ -42,10 +42,11 @@ sub_semantic: WideRecall
 3. 抽取干预、结局、人群、设计类型等实体
 4. 保留足够的 exact quote、source chunk、section type、stats 信息
 5. 记录 skipped / degraded / rejected 结果，避免静默丢失
+6. 本模块只产出候选层，不产出正式 `final_*`
 
 ## 输出对象
 
-### RawClaims[]
+### raw_claims_wide_recall[]
 
 ```text
 { raw_claim_id, run_id, paper_id,
@@ -60,7 +61,7 @@ sub_semantic: WideRecall
   quality_flags: [] }
 ```
 
-### Evidences[]
+### evidence_candidates_wide_recall[]
 
 ```text
 { evidence_id, run_id, paper_id,
@@ -75,7 +76,7 @@ sub_semantic: WideRecall
   quality_flags: [] }
 ```
 
-### Entities[]
+### entity_mentions_wide_recall[]
 
 ```text
 { entity_id, run_id, paper_id,
@@ -90,28 +91,30 @@ sub_semantic: WideRecall
 ## 数据流
 
 ```text
-FusedChunks[]
+fused_chunks_chunk_fusion[]
   -> claim extraction
-  -> RawClaims[]
+  -> raw_claims_wide_recall[]
   -> evidence recall/extract
-  -> Evidences[]
+  -> evidence_candidates_wide_recall[]
   -> entity extract
-  -> Entities[]
+  -> entity_mentions_wide_recall[]
 ```
 
 `WideRecall` 结束后，系统拥有宽口径 raw claim 层，但还没有完成去重、归并、规范化和审核。
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `raw_claims`
-- `evidences`
-- `entities`
+- `raw_claims_wide_recall`
+- `evidence_candidates_wide_recall`
+- `entity_mentions_wide_recall`
 
 ### 建议关键列
-- `raw_claims(raw_claim_id, run_id, paper_id, source_chunk_id, claim_text, claim_type, direction, sig_flag, exact_quote, provider_tier)`
-- `evidences(evidence_id, run_id, raw_claim_id, source_chunk_id, stance, evidence_type, strength, exact_quote)`
-- `entities(entity_id, run_id, paper_id, raw_claim_id, canonical_name, entity_type, source_chunk_id)`
+- `raw_claims_wide_recall(raw_claim_id, run_id, paper_id, source_chunk_id, claim_text, claim_type, direction, sig_flag, exact_quote, provider_tier)`
+- `evidence_candidates_wide_recall(evidence_candidate_id, run_id, raw_claim_id, source_chunk_id, stance, evidence_type, strength, exact_quote)`
+- `entity_mentions_wide_recall(entity_mention_id, run_id, paper_id, raw_claim_id, canonical_name, entity_type, source_chunk_id)`
 
 ## 幂等设计
 
@@ -156,56 +159,17 @@ FusedChunks[]
 
 ## 数据库细化
 
-### raw_claims
-```text
-raw_claims
-  raw_claim_id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  chunk_id UUID FK -> fused_chunks
-  claim_text TEXT
-  claim_type claim_type
-  direction claim_direction
-  exact_quote TEXT
-  drugs TEXT[]
-  outcomes TEXT[]
-  populations TEXT[]
-  strength evidence_strength
-  significance sig_flag
-  data_source data_source_type
-  conflict_warnings JSONB
-  is_supplement BOOLEAN DEFAULT FALSE
-  created_at TIMESTAMPTZ
-```
-
-### claim_statistics
-```text
-claim_statistics
-  stat_id UUID PK
-  run_id UUID FK
-  raw_claim_id UUID FK -> raw_claims
-  value TEXT
-  unit TEXT
-  context TEXT
-  source_type data_source_type
-  source_id UUID
-  location TEXT
-  cross_source_status cross_source_status
-  created_at TIMESTAMPTZ
-```
-
-### WideRecall 实际写入对象
-- `raw_claims`
-- `claim_statistics`
-- 原始 evidence 候选信息最终在 MergeRefinement 的 `evidences` 体系内沉淀，但 WideRecall 阶段至少要保留足够中间上下文以供后续 merge/review。
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `raw_claims` 建议逻辑唯一键：`(run_id, paper_id, chunk_id, claim_text)` 或更稳妥地用 `(run_id, paper_id, chunk_id, claim_order)`。
-- `claim_statistics` 建议逻辑唯一键：`(run_id, raw_claim_id, value, context, source_type, source_id)`。
+- `raw_claims_wide_recall` 建议逻辑唯一键：`(run_id, paper_id, chunk_id, claim_text)` 或更稳妥地用 `(run_id, paper_id, chunk_id, claim_order)`。
+- `claim_statistics_wide_recall` 建议逻辑唯一键：`(run_id, raw_claim_id, value, context, source_type, source_id)`。
 - `is_supplement=TRUE` 的二次提取 claim 不能覆盖一轮正常提取 claim，二者必须可区分。
 
 ## 恢复语义细化
 
-- 单 chunk 重跑 WideRecall 时，应先清理该 chunk 关联的 `raw_claims` 与 `claim_statistics`，再重写。
+- 单 chunk 重跑 WideRecall 时，应先清理该 chunk 关联的 `raw_claims_wide_recall` 与 `claim_statistics_wide_recall`，再重写。
 - 若 `CrossSourceValidation` 产出的 cross-source flags 变化，相关 chunk 的 WideRecall 结果需要重算，以更新 `conflict_warnings`。
+

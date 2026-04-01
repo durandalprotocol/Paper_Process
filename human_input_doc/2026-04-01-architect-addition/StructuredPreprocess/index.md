@@ -7,13 +7,15 @@ stage_type: stage
 main_semantic: StructuredPreprocess
 sub_semantic: Index
 outputs:
-  - text_blocks
-  - raw_tables
-  - raw_images
-  - clean_texts
-  - clean_tables
-  - clean_images
-  - fused_chunks
+  - text_blocks_physical_splitting
+  - raw_tables_physical_splitting
+  - raw_images_physical_splitting
+  - block_index_physical_splitting
+  - clean_texts_text_cleaning
+  - clean_tables_table_structuring
+  - clean_images_image_understanding
+  - fused_chunks_chunk_fusion
+  - cross_source_flags_cross_source_validation
 ---
 
 # StructuredPreprocess：结构化预处理
@@ -37,16 +39,20 @@ outputs:
 - 统一合并为 `fused_chunks`
 - 为跨源冲突打标
 
+## 对象生命周期
+
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `text_blocks_physical_splitting`、`raw_tables_physical_splitting`、`raw_images_physical_splitting`、`block_index_physical_splitting`、`clean_texts_text_cleaning`、`clean_tables_table_structuring`、`clean_images_image_understanding`、`fused_chunks_chunk_fusion`、`cross_source_flags_cross_source_validation`。
+
 ## 正式传递原则
 
 - 数据库是唯一正式转递源。
-- `fused_chunks / clean_tables / clean_images / cross_source_flags` 是 `FinalClaimExtract` 的正式输入。
+- `fused_chunks_chunk_fusion / clean_tables_table_structuring / clean_images_image_understanding / cross_source_flags_cross_source_validation` 是 `FinalClaimExtract` 的正式输入。
 - runs 副本仅供调试核对，不承担业务中继。
 
 ## 放行条件
 
 - text/table/image 三路结果都已显式进入 DB
-- `fused_chunks` 已具备稳定 lineage 与 source 回链
+- `fused_chunks_chunk_fusion` 已具备稳定 lineage 与 source 回链
 - 关键跨源冲突已显式打标而不是被吞掉
 
 ## authority 来源

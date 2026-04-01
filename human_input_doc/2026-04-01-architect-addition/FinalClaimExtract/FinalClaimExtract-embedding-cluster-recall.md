@@ -30,10 +30,10 @@ sub_semantic: EmbeddingClusterRecall
 
 ## 输入对象
 
-- `RawClaims[]`
-- `FusedChunks[]`
-- `Evidences[]`
-- `claim_vectors`（如不存在则本模块先生成）
+- `raw_claims_wide_recall[]`
+- `fused_chunks_chunk_fusion[]`
+- `evidence_candidates_wide_recall[]`
+- `claim_vectors_embedding_cluster_recall`（如不存在则本模块先生成）
 
 ## 核心任务
 
@@ -45,7 +45,17 @@ sub_semantic: EmbeddingClusterRecall
 
 ## 输出对象
 
-### IntraClusters[]
+### claim_vectors_embedding_cluster_recall[]
+
+```text
+{ id, run_id,
+  raw_claim_id,
+  embedding,
+  embedding_model,
+  vector_version }
+```
+
+### intra_clusters_embedding_cluster_recall[]
 
 ```text
 { intra_cluster_id, run_id, paper_id,
@@ -54,7 +64,7 @@ sub_semantic: EmbeddingClusterRecall
   cohesion_score }
 ```
 
-### CrossClusters[]
+### cross_clusters_embedding_cluster_recall[]
 
 ```text
 { cross_cluster_id, run_id,
@@ -63,7 +73,7 @@ sub_semantic: EmbeddingClusterRecall
   candidate_relation }
 ```
 
-### ClusterRecalls[]
+### cluster_recalls_embedding_cluster_recall[]
 
 ```text
 { recall_id, run_id,
@@ -74,7 +84,7 @@ sub_semantic: EmbeddingClusterRecall
   recall_reason }
 ```
 
-### CoverageGaps[]
+### coverage_gaps_embedding_cluster_recall[]
 
 ```text
 { gap_id, run_id, paper_id,
@@ -87,29 +97,31 @@ sub_semantic: EmbeddingClusterRecall
 ## 数据流
 
 ```text
-RawClaims[]
+raw_claims_wide_recall[]
   -> embeddings
   -> intra clustering
   -> cross-paper similarity candidates
   -> ANN recall candidates
-  -> CoverageGaps[] + ClusterRecalls[]
+  -> coverage_gaps_embedding_cluster_recall[] + cluster_recalls_embedding_cluster_recall[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `claim_vectors`
-- `intra_clusters`
-- `cross_clusters`
-- `cluster_recalls`
-- `coverage_gaps`
+- `claim_vectors_embedding_cluster_recall`
+- `intra_clusters_embedding_cluster_recall`
+- `cross_clusters_embedding_cluster_recall`
+- `cluster_recalls_embedding_cluster_recall`
+- `coverage_gaps_embedding_cluster_recall`
 
 ### 建议关键列
-- `claim_vectors(id, run_id, raw_claim_id, embedding)`
-- `intra_clusters(intra_cluster_id, run_id, paper_id, member_raw_claim_ids)`
-- `cross_clusters(cross_cluster_id, run_id, member_raw_claim_ids, similarity_band)`
-- `cluster_recalls(recall_id, run_id, target_cluster_id, candidate_chunk_ids, recall_reason)`
-- `coverage_gaps(gap_id, run_id, paper_id, gap_type, target_area, severity)`
+- `claim_vectors_embedding_cluster_recall(id, run_id, raw_claim_id, embedding)`
+- `intra_clusters_embedding_cluster_recall(intra_cluster_id, run_id, paper_id, member_raw_claim_ids)`
+- `cross_clusters_embedding_cluster_recall(cross_cluster_id, run_id, member_raw_claim_ids, similarity_band)`
+- `cluster_recalls_embedding_cluster_recall(recall_id, run_id, target_cluster_id, candidate_chunk_ids, recall_reason)`
+- `coverage_gaps_embedding_cluster_recall(gap_id, run_id, paper_id, gap_type, target_area, severity)`
 
 ## 幂等设计
 
@@ -144,72 +156,20 @@ RawClaims[]
 
 ## 数据库细化
 
-### 向量层
-```text
-claim_vectors
-  id UUID PK
-  run_id UUID FK -> runs
-  raw_claim_id UUID FK -> raw_claims
-  embedding vector(3072)
-  UNIQUE (run_id, raw_claim_id)
-```
-
-### 聚类层
-```text
-intra_clusters
-  intra_cluster_id UUID PK
-  run_id UUID FK
-  paper_id UUID FK
-  cluster_index INT
-  UNIQUE (run_id, paper_id, cluster_index)
-
-intra_cluster_members
-  intra_cluster_id UUID FK -> intra_clusters
-  raw_claim_id UUID FK -> raw_claims
-  similarity_to_centroid REAL
-  UNIQUE (intra_cluster_id, raw_claim_id)
-
-cross_clusters
-  cross_cluster_id UUID PK
-  run_id UUID FK
-  cluster_index INT
-  cluster_type cluster_type
-  UNIQUE (run_id, cluster_index)
-
-cross_cluster_members
-  cross_cluster_id UUID FK -> cross_clusters
-  raw_claim_id UUID FK -> raw_claims
-  similarity_to_centroid REAL
-  UNIQUE (cross_cluster_id, raw_claim_id)
-```
-
-### 仲裁与召回层
-```text
-intra_arbitration_log
-cross_arbitration_log
-coverage_gaps
-supplement_extractions
-cluster_recalls
-```
-
-其中 `cluster_recalls` 的关键列为：
-- `cross_cluster_id`
-- `recall_type`
-- `source_type`
-- `source_id`
-- `score`
-- `content_snapshot`
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `claim_vectors`: `(run_id, raw_claim_id)`
-- `intra_clusters`: `(run_id, paper_id, cluster_index)`
-- `cross_clusters`: `(run_id, cluster_index)`
-- `coverage_gaps`: 可按 `(run_id, chunk_id)` 保持当前唯一分析结果
-- `supplement_extractions`: 可按 `(run_id, gap_id, raw_claim_id)` 去重
-- `cluster_recalls`: 建议按 `(run_id, cross_cluster_id, source_type, source_id, recall_type)` 去重
+- `claim_vectors_embedding_cluster_recall`: `(run_id, raw_claim_id)`
+- `intra_clusters_embedding_cluster_recall`: `(run_id, paper_id, cluster_index)`
+- `cross_clusters_embedding_cluster_recall`: `(run_id, cluster_index)`
+- `coverage_gaps_embedding_cluster_recall`: 可按 `(run_id, chunk_id)` 保持当前唯一分析结果
+- `supplement_extractions_embedding_cluster_recall`: 可按 `(run_id, gap_id, raw_claim_id)` 去重
+- `cluster_recalls_embedding_cluster_recall`: 建议按 `(run_id, cross_cluster_id, source_type, source_id, recall_type)` 去重
 
 ## 恢复语义细化
 
 - claim embedding 变化会使 intra/cross cluster、recall、coverage gap 整体失效。
 - 若 threshold 或 arbitration 规则变化，应 paper 级或 run 级整体重跑 EmbeddingClusterRecall，而不是局部 patch 某几个 cluster。
+

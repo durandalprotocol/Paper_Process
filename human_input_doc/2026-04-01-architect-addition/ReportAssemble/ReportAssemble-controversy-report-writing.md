@@ -22,11 +22,11 @@ sub_semantic: ControversyReportWriting
 
 ## 输入对象
 
-- `CrossPaperRelations[]`
-- `ClaimClusters[]`
-- `ClusterDetails[]`
-- `FinalEvidences[]`
-- `ConfidenceScores[]`
+- `cross_paper_relations_cross_paper_relation_judgement[]`
+- `claim_clusters_claim_cluster_building[]`
+- `cluster_details_representative_claim_writing[]`
+- `final_evidences_semantic_deduplication[]`
+- `confidence_scores_confidence_propagation[]`
 
 ## 核心任务
 
@@ -36,7 +36,7 @@ sub_semantic: ControversyReportWriting
 
 ## 输出对象
 
-### ControversyReports[]
+### controversy_reports_controversy_report_writing[]
 
 ```text
 { controversy_id, run_id,
@@ -54,16 +54,18 @@ sub_semantic: ControversyReportWriting
 ## 数据流
 
 ```text
-CrossPaperRelations + ClusterDetails + Evidences
+cross_paper_relations_cross_paper_relation_judgement + cluster_details_representative_claim_writing + final_evidences_semantic_deduplication
   -> controversy grouping
   -> controversy narrative writing
-  -> ControversyReports[]
+  -> controversy_reports_controversy_report_writing[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `controversy_report`
+- `controversy_reports_controversy_report_writing`
 
 ### 建议关键列
 - `controversy_id`
@@ -106,33 +108,17 @@ CrossPaperRelations + ClusterDetails + Evidences
 
 ## 数据库细化
 
-### controversy_reports
-```text
-controversy_reports
-  controversy_id UUID PK
-  run_id UUID FK -> runs
-  relation_id UUID FK -> cross_paper_relations
-  severity controversy_severity
-  claim_a_id UUID FK -> final_claims
-  claim_a_text TEXT
-  claim_a_paper UUID FK -> papers
-  claim_a_confidence REAL
-  claim_b_id UUID FK -> final_claims
-  claim_b_text TEXT
-  claim_b_paper UUID FK -> papers
-  claim_b_confidence REAL
-  contradiction_type contradiction_type
-  explanation TEXT
-  dimension_comparison JSONB
-  report_text TEXT
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `controversy_reports`: 可按 `(run_id, relation_id)` 保证一条 cross-paper contradiction 只有一个当前 controversy narrative。
+- `controversy_reports_controversy_report_writing`: 可按 `(run_id, relation_id)` 保证一条 cross-paper contradiction 只有一个当前 controversy narrative。
 - 若严重度或 explanation 重算，应 update 当前记录，不生成重复 controversy。
 
 ## 恢复语义细化
 
-- 只要 `cross_paper_relations` 中的 contradiction 判定变化，相关 controversy 就必须重建。
+- 只要 `cross_paper_relations_cross_paper_relation_judgement` 中的 contradiction 判定变化，相关 controversy 就必须重建。
 - controversy narrative 变化会直接影响 `FinalReportAssembly` 最终报告顺序与摘要内容。
+
+

@@ -14,6 +14,8 @@ sub_semantic: MergeRefinement
 
 `MergeRefinement` 负责把 `EmbeddingClusterRecall` 给出的 cluster 候选归并成语义更稳定、更原子、对下游更友好的中间 claim 层。它不是简单 dedup，而是带语义约束的 merge + refine。
 
+本模块只拥有 `merged_claims_merge_refinement` 中间层，不负责定义正式 `final_*`、正式 `entity_registry_*`。
+
 ## 模型 / 并发
 
 - 模型：L2
@@ -22,11 +24,11 @@ sub_semantic: MergeRefinement
 
 ## 输入对象
 
-- `IntraClusters[]`
-- `CrossClusters[]`（作为参考，不直接做最终跨论文关系）
-- `ClusterRecalls[]`
-- `RawClaims[]`
-- `Evidences[]`
+- `intra_clusters_embedding_cluster_recall[]`
+- `cross_clusters_embedding_cluster_recall[]`（作为参考，不直接做最终跨论文关系）
+- `cluster_recalls_embedding_cluster_recall[]`
+- `raw_claims_wide_recall[]`
+- `evidence_candidates_wide_recall[]`
 
 ## 核心任务
 
@@ -38,7 +40,7 @@ sub_semantic: MergeRefinement
 
 ## 输出对象
 
-### MergedClaims[]
+### merged_claims_merge_refinement[]
 
 ```text
 { merged_claim_id, run_id,
@@ -55,18 +57,20 @@ sub_semantic: MergeRefinement
 ## 数据流
 
 ```text
-IntraClusters + RawClaims + Evidences + ClusterRecalls
+intra_clusters_embedding_cluster_recall + raw_claims_wide_recall + evidence_candidates_wide_recall + cluster_recalls_embedding_cluster_recall
   -> cluster-wise semantic merge
-  -> MergedClaims[]
+  -> merged_claims_merge_refinement[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `merged_claims`
+- `merged_claims_merge_refinement`
 
 ### 建议关键列
-- `merged_claims(merged_claim_id, run_id, source_raw_claim_ids, merged_claim_text, claim_type, direction, sig_flag, evidence_refs, merge_reason)`
+- `merged_claims_merge_refinement(merged_claim_id, run_id, source_raw_claim_ids, merged_claim_text, claim_type, direction, sig_flag, evidence_refs, merge_reason)`
 
 ## 幂等设计
 
@@ -96,83 +100,19 @@ IntraClusters + RawClaims + Evidences + ClusterRecalls
 
 ## 数据库细化
 
-### merged_claims
-```text
-merged_claims
-  merged_claim_id UUID PK
-  run_id UUID FK -> runs
-  cross_cluster_id UUID FK -> cross_clusters
-  claim_text TEXT
-  claim_type claim_type
-  direction claim_direction
-  strength evidence_strength
-  significance sig_flag
-  exact_quote TEXT
-  drugs TEXT[]
-  outcomes TEXT[]
-  populations TEXT[]
-  source_papers UUID[]
-  data_sources data_source_type[]
-  conflict_notes TEXT[]
-  validation_notes TEXT
-```
-
-### 溯源与统计
-```text
-merged_claim_sources
-  merged_claim_id UUID FK -> merged_claims
-  raw_claim_id UUID FK -> raw_claims
-  UNIQUE (merged_claim_id, raw_claim_id)
-
-merged_statistics
-  stat_id UUID PK
-  run_id UUID FK
-  merged_claim_id UUID FK -> merged_claims
-  value TEXT
-  unit TEXT
-  context TEXT
-  source_type data_source_type
-  source_id UUID
-  location TEXT
-  cross_source_status cross_source_status
-  verified BOOLEAN
-  verification_note TEXT
-```
-
-### evidence / entities
-```text
-evidences
-  evidence_id UUID PK
-  run_id UUID FK
-  merged_claim_id UUID FK -> merged_claims
-  content TEXT
-  source_id UUID
-  source_type data_source_type
-  stance evidence_stance
-  strength REAL
-  paper_id UUID
-
-entities
-  entity_id UUID PK
-  run_id UUID FK
-  name TEXT
-  type entity_type
-  aliases TEXT[]
-
-entity_claims
-  entity_id UUID FK -> entities
-  merged_claim_id UUID FK -> merged_claims
-  UNIQUE (entity_id, merged_claim_id)
-```
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `merged_claims` 建议逻辑唯一键：`(run_id, cross_cluster_id)`。
-- `merged_claim_sources` 用 `(merged_claim_id, raw_claim_id)` 保证来源边唯一。
+- `merged_claims_merge_refinement` 建议逻辑唯一键：`(run_id, cross_cluster_id)`。
+- `merged_claim_sources_merge_refinement` 用 `(merged_claim_id, raw_claim_id)` 保证来源边唯一。
 - `merged_statistics` 建议按 `(run_id, merged_claim_id, value, context, source_type, source_id)` 去重。
 - `entity_claims` 用 `(entity_id, merged_claim_id)` 防止重复关联。
 
 ## 恢复语义细化
 
-- EmbeddingClusterRecall cluster 成员变化后，对应 `merged_claims` 必须整体重建。
-- merged claim 重建时，相关 `evidences/entities` 也要跟着失效并重写，不能沿用旧 merged_claim_id 的子对象。
+- EmbeddingClusterRecall cluster 成员变化后，对应 `merged_claims_merge_refinement` 必须整体重建。
+- merged claim 重建时，相关 evidence 候选 / entity registry 关联也要跟着失效并重写，不能沿用旧 merged_claim_id 的子对象。
+
+

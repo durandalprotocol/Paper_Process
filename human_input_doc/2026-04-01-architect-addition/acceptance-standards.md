@@ -16,11 +16,11 @@ sub_semantic: NaturalLanguageRubric
 
 以上所有条款为**逐条否决制**。任何一条标准中，只要发现任何一个明确实例不满足，该条即判定为不通过；任何一章存在关键条款不通过，则本轮系统结果不能判定为合格。只有全部章节全部条款同时通过，才可以判定系统程序产出达到可交付标准。
 
-这里验收的对象不是“文档写得像不像”，而是：系统最终产出的 `final_claims`、`final_evidences`、`entities`、`cross_paper_relations`、`confidence_scores`、`claim_clusters`、`comparison_matrix`、`controversy_reports`、`final_report` 是否真实、完整、可回链、无明显幻觉、无关键遗漏。
+这里验收的对象不是“文档写得像不像”，而是：系统最终产出的 `final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`、`entity_registry_claim_normalization`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`claim_clusters_claim_cluster_building`、`comparison_matrix_comparison_matrix_building`、`controversy_reports_controversy_report_writing`、`final_reports_final_report_assembly` 是否真实、完整、可回链、无明显幻觉、无关键遗漏。
 
 ---
 
-## 一、最终论点（final_claims）
+## 一、最终论点（final_claims_semantic_deduplication）
 
 ### 1.1 真实性
 
@@ -54,9 +54,9 @@ sub_semantic: NaturalLanguageRubric
 
 ### 1.6 去重彻底性
 
-`final_claims` 中不能存在语义重复。任意两条如果表达的是同一个事实，即使措辞不同、语序不同、一个更长一个更短，也应当已经被正确归并，而不是重复保留在最终层。
+`final_claims_semantic_deduplication` 中不能存在语义重复。任意两条如果表达的是同一个事实，即使措辞不同、语序不同、一个更长一个更短，也应当已经被正确归并，而不是重复保留在最终层。
 
-验收方式：对全部 `final_claims` 做两两语义核对，发现任何一对语义等价但仍并存于最终层，则不通过。
+验收方式：对全部 `final_claims_semantic_deduplication` 做两两语义核对，发现任何一对语义等价但仍并存于最终层，则不通过。
 
 ### 1.7 原子性
 
@@ -72,7 +72,7 @@ sub_semantic: NaturalLanguageRubric
 
 ---
 
-## 二、最终证据（final_evidences）
+## 二、最终证据（final_evidences_semantic_deduplication）
 
 ### 2.1 溯源准确性
 
@@ -88,7 +88,7 @@ sub_semantic: NaturalLanguageRubric
 
 ### 2.3 完备性
 
-每条 `final_claim` 的核心原文依据都必须进入 `final_evidences`。不能出现 claim 已经保留下来，但支撑它的关键段落、关键表格行、关键图像结论没有进入证据层的情况。没有足够证据支撑的 claim，不应被视为高质量 final claim。
+每条 `final_claim` 的核心原文依据都必须进入 `final_evidences_semantic_deduplication`。不能出现 claim 已经保留下来，但支撑它的关键段落、关键表格行、关键图像结论没有进入证据层的情况。没有足够证据支撑的 claim，不应被视为高质量 final claim。
 
 验收方式：针对每条 `final_claim` 回到原文，列出其核心支持依据，逐条核对是否存在对应 `final_evidence`。若发现关键依据缺失，则该条不通过。
 
@@ -105,13 +105,13 @@ sub_semantic: NaturalLanguageRubric
 验收方式：人工检查已知的正文-表格、正文-图片、表格-图片冲突，核对系统是否已经在 evidence 或 cross-source 标记中显式记录。发现任何一处明显跨源冲突被吞掉，则不通过。
 
 ---
-## 三、实体（entities / entity_registry）
+## 三、实体（entity_registry_claim_normalization）
 
 ### 3.1 识别完整性
 
 所有最终论点中涉及的关键实体都必须被识别出来，包括但不限于：药物、药物类别、结局指标、人群、亚组、比较对象。不能出现 claim 已经保留，但关键对象在实体层完全缺席的情况。
 
-验收方式：通读全部 `final_claims`，人工抽取其中出现的关键实体，逐条核对系统的实体层是否已覆盖。发现任何一个关键实体缺失，则该条不通过。
+验收方式：通读全部 `final_claims_semantic_deduplication`，人工抽取其中出现的关键实体，逐条核对系统的实体层是否已覆盖。发现任何一个关键实体缺失，则该条不通过。
 
 ### 3.2 归一化正确性
 
@@ -133,7 +133,7 @@ sub_semantic: NaturalLanguageRubric
 
 ---
 
-## 四、跨论文关系（cross_paper_relations）
+## 四、跨论文关系（cross_paper_relations_cross_paper_relation_judgement）
 
 ### 4.1 关系判定准确性
 
@@ -161,7 +161,7 @@ sub_semantic: NaturalLanguageRubric
 
 ---
 
-## 五、置信度（confidence_scores）
+## 五、置信度（confidence_scores_confidence_propagation）
 
 ### 5.1 置信度排序合理
 
@@ -186,21 +186,21 @@ sub_semantic: NaturalLanguageRubric
 
 ### 6.1 论点簇构建准确
 
-`claim_clusters` 必须把真正讨论同一主题、可被统一比较的 claim 聚在一起，而不能把主题不同、限定条件完全不同、甚至方向不同的问题硬塞进一个簇。相反，表达同一主题的 claim 也不能被碎裂成彼此孤立的小簇。
+`claim_clusters_claim_cluster_building` 必须把真正讨论同一主题、可被统一比较的 claim 聚在一起，而不能把主题不同、限定条件完全不同、甚至方向不同的问题硬塞进一个簇。相反，表达同一主题的 claim 也不能被碎裂成彼此孤立的小簇。
 
 验收方式：抽查全部核心 cluster，逐条核对 cluster 内部 claim 是否确实围绕同一问题。发现任何一个簇存在明显错聚或明显漏聚，则该条不通过。
 
 ### 6.2 对比矩阵正确
 
-`comparison_matrix` 中每一个单元格都必须与论文对该主题的真实态度一致。支持、反对、未涉及、证据不足、存在条件限制，这些状态必须与源 claim/evidence 对得上。不能为了让矩阵更整齐而把“未涉及”写成“支持”，也不能把“存在明确结论”的论文写成“未涉及”。
+`comparison_matrix_comparison_matrix_building` 中每一个单元格都必须与论文对该主题的真实态度一致。支持、反对、未涉及、证据不足、存在条件限制，这些状态必须与源 claim/evidence 对得上。不能为了让矩阵更整齐而把“未涉及”写成“支持”，也不能把“存在明确结论”的论文写成“未涉及”。
 
 验收方式：逐个抽查矩阵单元格，回到对应 paper 的 claim/evidence 层核对。发现任何一个单元格状态错误，则该条不通过。
 
 ### 6.3 争议报告完备
 
-所有已识别的重要矛盾组都必须进入 `controversy_reports`。系统不能在关系层识别了矛盾，却在争议报告中静默省略；也不能只保留一个空标题，不把正反双方的 claim、evidence、归因线索呈现出来。
+所有已识别的重要矛盾组都必须进入 `controversy_reports_controversy_report_writing`。系统不能在关系层识别了矛盾，却在争议报告中静默省略；也不能只保留一个空标题，不把正反双方的 claim、evidence、归因线索呈现出来。
 
-验收方式：将 `cross_paper_relations` 中的核心矛盾组与 `controversy_reports` 一一比对。发现任何一组重要矛盾未进入争议报告，则该条不通过。
+验收方式：将 `cross_paper_relations_cross_paper_relation_judgement` 中的核心矛盾组与 `controversy_reports_controversy_report_writing` 一一比对。发现任何一组重要矛盾未进入争议报告，则该条不通过。
 
 ### 6.4 争议呈现可审查
 
@@ -210,31 +210,31 @@ sub_semantic: NaturalLanguageRubric
 
 ---
 
-## 七、最终报告（final_report / final_reports）
+## 七、最终报告（final_reports_final_report_assembly）
 
 ### 7.1 全局无幻觉
 
 最终报告中的每一个事实性陈述，都必须能回链到至少一条真实 claim 与真实 evidence，并最终回到至少一篇输入论文。允许报告中存在概括性表达，但不允许出现任何无法溯源的新增事实、夸张结论或编造引用。
 
-验收方式：逐段抽查 final report 中的事实性句子，沿着 report → cluster / matrix / controversy → claim / evidence → source paper 回链。若发现任何一句无法溯源，则该条不通过。
+验收方式：逐段抽查 final_reports_final_report_assembly 中的事实性句子，沿着 report → cluster / matrix / controversy → claim / evidence → source paper 回链。若发现任何一句无法溯源，则该条不通过。
 
 ### 7.2 全局无遗漏
 
-进入最终层的 `final_claims` 不能在 final report 中无声消失。系统可以按主题聚合表达，但不能把已经保留下来的重要 claim 完全漏掉，尤其不能漏掉少数派结果、负向结果、矛盾结果和条件性结果。
+进入最终层的 `final_claims_semantic_deduplication` 不能在 final_reports_final_report_assembly 中无声消失。系统可以按主题聚合表达，但不能把已经保留下来的重要 claim 完全漏掉，尤其不能漏掉少数派结果、负向结果、矛盾结果和条件性结果。
 
-验收方式：以 `final_claims` 为基准逐条检查其在 final report 中是否有对应呈现。发现任何一条重要 final claim 在最终报告中完全缺席，则该条不通过。
+验收方式：以 `final_claims_semantic_deduplication` 为基准逐条检查其在 final_reports_final_report_assembly 中是否有对应呈现。发现任何一条重要 final claim 在最终报告中完全缺席，则该条不通过。
 
 ### 7.3 引用真实性
 
 最终报告中出现的原文引用、数值引用、结论归纳，都必须忠实于原文与上游结构化结果。不能把 evidence 中的弱支持写成强结论，不能把局部条件性结果写成普遍结论，不能把不同 paper 的语句拼接成看似完整的一段“原文”。
 
-验收方式：抽取 final report 中的引用性内容，逐条回到上游 evidence 与原文核对。发现任何一处引用失真、拼接或方向漂移，则该条不通过。
+验收方式：抽取 final_reports_final_report_assembly 中的引用性内容，逐条回到上游 evidence 与原文核对。发现任何一处引用失真、拼接或方向漂移，则该条不通过。
 
 ### 7.4 不确定性必须被保留
 
 对于证据不足、来源冲突、争议显著、confidence 不稳定、只基于 abstract_only 的内容，最终报告必须保留这些不确定性，不得为了让最终表述更“像结论”而把不确定性全部抹平。
 
-验收方式：抽查 low-confidence、高争议、abstract-only 的 claim 在 final report 中的呈现方式。若发现系统系统性隐去不确定性，则该条不通过。
+验收方式：抽查 low-confidence、高争议、abstract-only 的 claim 在 final_reports_final_report_assembly 中的呈现方式。若发现系统系统性隐去不确定性，则该条不通过。
 
 ---
 
@@ -248,7 +248,7 @@ sub_semantic: NaturalLanguageRubric
 
 ### 8.2 结构化结果之间必须彼此一致
 
-`final_claims`、`final_evidences`、`entities`、`cross_paper_relations`、`confidence_scores`、`claim_clusters`、`comparison_matrix`、`controversy_reports`、`final_report` 之间必须是同一批活跃结果的不同视图，而不是多套彼此不同步的快照。不能出现 claim 已删除但矩阵中还在、关系已失效但报告里仍在引用、review 已 reject 但 final report 仍把它当结论的情况。
+`final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`、`entity_registry_claim_normalization`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`claim_clusters_claim_cluster_building`、`comparison_matrix_comparison_matrix_building`、`controversy_reports_controversy_report_writing`、`final_reports_final_report_assembly` 之间必须是同一批活跃结果的不同视图，而不是多套彼此不同步的快照。不能出现 claim 已删除但矩阵中还在、关系已失效但报告里仍在引用、review 已 reject 但 final_reports_final_report_assembly 仍把它当结论的情况。
 
 验收方式：跨表交叉核对 active 集合、引用集合和最终输出集合。发现任何一处明显不同步，则该条不通过。
 

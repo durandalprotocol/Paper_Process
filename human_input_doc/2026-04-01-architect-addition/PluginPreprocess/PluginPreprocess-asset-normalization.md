@@ -7,12 +7,13 @@ stage_type: module
 main_semantic: PluginPreprocess
 sub_semantic: AssetNormalization
 inputs:
-  - papers
-  - paper_contents
-  - paper_parses
+  - papers_paper_retrieval
+  - paper_contents_content_acquisition
+  - paper_parses_mineru_structured_extraction
 outputs:
-  - plugin_prepared_assets
-  - preprocess_decisions
+  - plugin_prepared_assets_asset_normalization
+  - plugin_preprocess_jobs_asset_normalization
+  - parse_input_manifests_asset_normalization
 ---
 
 # PluginPreprocess + AssetNormalization
@@ -33,63 +34,69 @@ outputs:
 
 ## 上游依赖
 
-- `papers`
-- `paper_contents`
-- `paper_parses`（若已有历史 parse 产物）
+- `papers_paper_retrieval`
+- `paper_contents_content_acquisition`
+- `paper_parses_mineru_structured_extraction`（若已有历史 parse 产物）
 - 文件系统中的 PDF、旧 parse bundle、调试副本
 
 ## 核心任务
 
-1. 校验 `paper_contents.pdf_object_key` 是否真实存在
-2. 若已存在 `paper_parses.parse_artifact_manifest`，校验其 bundle 完整性
+1. 校验 `paper_contents_content_acquisition.pdf_object_key` 是否真实存在
+2. 若已存在 `paper_parses_mineru_structured_extraction`，校验其 bundle 完整性
 3. 对 PDF 做插件化预处理入口：路径归一、文件名稳定化、必要的预修复
 4. 生成统一的 parser input manifest
 5. 显式判断：直接复用 parse / 需要重跑 parse / 输入不合格阻断
 
 ## 输出对象
 
+### plugin_prepared_assets_asset_normalization[]
+
 ```text
-PluginPreparedAssets[]
   { paper_id, input_manifest_id, pdf_ready, parse_reuse_candidate,
     normalized_pdf_path, normalized_asset_root, preprocess_flags[],
     degraded_flags[], reuse_decision, notes }
 ```
 
+### plugin_preprocess_jobs_asset_normalization[]
+
+```text
+{ preprocess_job_id, run_id, paper_id,
+  inspection_status,
+  reuse_decision,
+  degraded_flags: [],
+  notes,
+  completed_at }
+```
+
+### parse_input_manifests_asset_normalization[]
+
+```text
+{ input_manifest_id, run_id, paper_id,
+  normalized_pdf_path,
+  normalized_asset_root,
+  parse_reuse_candidate,
+  manifest_payload }
+```
+
 ## 数据流
 
 ```text
-paper_contents + paper_parses + filesystem assets
+paper_contents_content_acquisition + paper_parses_mineru_structured_extraction + filesystem assets
   -> asset inspection
   -> plugin normalization / repair
   -> preprocess decision
-  -> plugin_prepared_assets
+  -> plugin_prepared_assets_asset_normalization
 ```
 
 ## 数据库写入
 
-### 主表
-- `plugin_prepared_assets`
-- `plugin_preprocess_jobs`
-- 可选回写：`paper_parses` 的输入 manifest 字段
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
 
-### plugin_prepared_assets 细化
-```text
-plugin_prepared_assets
-  id UUID PK
-  run_id UUID FK -> runs
-  paper_id UUID FK -> papers
-  normalized_pdf_path TEXT NULL
-  normalized_asset_root TEXT NULL
-  pdf_ready BOOLEAN
-  parse_reuse_candidate BOOLEAN
-  reuse_decision TEXT
-  preprocess_flags JSONB
-  degraded_flags JSONB
-  input_manifest JSONB
-  created_at TIMESTAMPTZ
-  updated_at TIMESTAMPTZ
-  UNIQUE (run_id, paper_id)
-```
+### 主表
+- `plugin_prepared_assets_asset_normalization`
+- `plugin_preprocess_jobs_asset_normalization`
+- `parse_input_manifests_asset_normalization`
+
 
 ## 幂等设计
 
@@ -128,3 +135,4 @@ plugin_prepared_assets
 - `./index.md`
 - `../../old/Server/Medical/backtend/backend/application/services/parsing_service.py`
 - `../../old/Server/Medical/backtend/backend/application/services/content_service.py`
+

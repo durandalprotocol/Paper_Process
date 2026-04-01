@@ -22,11 +22,11 @@ sub_semantic: RepresentativeClaimWriting
 
 ## 输入对象
 
-- `ClaimClusters[]`
-- `FinalClaims[]`
-- `FinalEvidences[]`
-- `ConfidenceScores[]`
-- `Entities[]`
+- `claim_clusters_claim_cluster_building[]`
+- `final_claims_semantic_deduplication[]`
+- `final_evidences_semantic_deduplication[]`
+- `confidence_scores_confidence_propagation[]`
+- `entity_registry_claim_normalization[]`
 
 ## 核心任务
 
@@ -36,7 +36,7 @@ sub_semantic: RepresentativeClaimWriting
 
 ## 输出对象
 
-### ClusterDetails[]
+### cluster_details_representative_claim_writing[]
 
 ```text
 { cluster_id, run_id,
@@ -54,15 +54,17 @@ sub_semantic: RepresentativeClaimWriting
 ## 数据流
 
 ```text
-ClaimClusters + FinalClaims + Evidences + Confidence
+claim_clusters_claim_cluster_building + final_claims_semantic_deduplication + final_evidences_semantic_deduplication + confidence_scores_confidence_propagation
   -> representative claim generation
-  -> ClusterDetails[]
+  -> cluster_details_representative_claim_writing[]
 ```
 
 ## 数据库写入
 
+正式对象主名、对象归属与生命周期统一以 [对象周期表](../object-lifecycle-table.md) 为准；数据库落库表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。以下仅保留本模块的写入范围、状态回写、幂等与恢复语义。
+
 ### 主表
-- `cluster_details`
+- `cluster_details_representative_claim_writing`
 
 ### 建议关键列
 - `cluster_id`
@@ -105,28 +107,16 @@ ClaimClusters + FinalClaims + Evidences + Confidence
 
 ## 数据库细化
 
-### cluster_paper_details / cluster_details 语义层
-```text
-cluster_paper_details
-  id UUID PK
-  run_id UUID FK -> runs
-  cluster_id UUID FK -> claim_clusters
-  paper_id UUID FK -> papers
-  claim_text TEXT
-  exact_quote TEXT
-  study_design study_design
-  evidence_level evidence_level
-  final_claim_id UUID FK -> final_claims
-  UNIQUE (cluster_id, paper_id)
-```
-
-当前文稿中的 `ClusterDetails[]` 应对齐到这个粒度：不仅要有 representative 文本，还要有每篇论文在该 cluster 中的表达细节。
+- 该模块涉及的正式 PSQL 表、字段、类型、约束、JSONB 承载与审计字段统一以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+- 本文不再重复展开 schema 细节，避免与统一 registry 发生漂移。
 
 ## 幂等键细化
 
-- `cluster_paper_details`: `(cluster_id, paper_id)`。
+- `cluster_paper_details_representative_claim_writing`: `(cluster_id, paper_id)`。
 - 若同一 paper 在同一 cluster 内有多条 claim，需在写入前先完成 paper 内聚合或改为显式多行设计；当前按 `StorgePRD-v2` 采用单 paper 单 detail。
 
 ## 恢复语义细化
 
-- representative 文本更新时，应同步校对 `cluster_paper_details` 的 paper-level 明细，不允许代表性说法与 paper-level 内容脱节。
+- representative 文本更新时，应同步校对 `cluster_paper_details_representative_claim_writing` 的 paper-level 明细，不允许代表性说法与 paper-level 内容脱节。
+
+

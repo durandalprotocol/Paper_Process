@@ -1,20 +1,23 @@
 {
   "workflow": "execute-audit",
-  "phase": "executing",
-  "task_topic": "quality",
+  "phase": "auditing",
+  "task_topic": "architect-addition",
   "prd_paths": [
-    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\20260328-quality-v4.md",
-    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\architecturePRD-v3.md",
-    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\architecturePRD-v3.md",
-    "E:\\Workspace\\LLM_process\\human_input_doc\\20260328-quality_\\StorgePRD-v2.md"
+    "E:\\Workspace\\LLM_process\\human_input_doc\\2026-04-01-architect-addition\\index.md",
+    "E:\\Workspace\\LLM_process\\human_input_doc\\2026-04-01-architect-addition\\acceptance-standards.md",
+    "E:\\Workspace\\LLM_process\\human_input_doc\\2026-04-01-architect-addition\\static-file-tree.md",
+    "E:\\Workspace\\LLM_process\\human_input_doc\\2026-04-01-architect-addition\\object-lifecycle-table.md",
+    "E:\\Workspace\\LLM_process\\human_input_doc\\2026-04-01-architect-addition\\PSQL-Schema-Registry.md"
   ],
-  "execute_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-03-30-quality\\execute-report-v26.md",
-  "audit_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-03-30-quality\\audit-report-v26.md",
-  "diagnosis_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-03-30-quality\\diagnosis-report-v22.md",
-  "latest_blocking_issues": [],
-  "last_commit_hash": "04e4a96",
+  "execute_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-04-01-architect-addition\\execute-report-v1.md",
+  "audit_report_path": null,
+  "diagnosis_report_path": "E:\\Workspace\\LLM_process\\docs\\runs\\2026-04-01-architect-addition\\diagnosis-report-v1.md",
+  "latest_blocking_issues": [
+    "新上游约束已切换到 human_input_doc/2026-04-01-architect-addition/；当前主断裂点是缺少 PaperIntake/PluginPreprocess/PaperParse 正式上游链路，以及 server/ 分层骨架与 DB-first 对象口径未落地。"
+  ],
+  "last_commit_hash": "530601e03500e360f1dddcac84e3725e0fe482a5",
   "allowed_next_agents": [
     "python",
-    "python-execute"
+    "python-audit"
   ]
 }
