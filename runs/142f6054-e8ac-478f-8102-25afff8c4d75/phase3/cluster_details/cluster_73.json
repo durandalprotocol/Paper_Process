@@ -1,115 +1,111 @@
 {
-  "type": "efficacy",
+  "type": "comparison",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
       "evidences": [
         {
-          "text": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
+          "text": "the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy.",
           "type": "statistical",
-          "quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
+          "quote": "the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy.",
           "strength": 4,
           "datapoints": [
-            "-1.24kg",
-            "2.46kg",
-            "-0.75kg"
+            "4.7%",
+            "6.0%"
           ],
           "provenance": {
-            "char_end": 294,
-            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+            "char_end": 261,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
             "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-            "char_start": 0,
+            "char_start": 67,
             "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
             "source_type": "text",
             "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011, chars=67-261"
           }
         }
       ],
-      "claim_text": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
+      "claim_text": "In the SCALE trial, liraglutide 1.8 mg produced a mean weight loss of 4.7% versus 6.0% with 3.0 mg, indicating that the lower dose had nearly equivalent weight-loss efficacy despite somewhat less reduction than the higher dose.",
       "datapoints": [
-        "-1.24kg",
-        "2.46kg",
-        "-0.75kg"
+        "4.7%",
+        "6.0%"
       ],
       "provenance": {
-        "char_end": 294,
-        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+        "char_end": 261,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
         "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-        "char_start": 0,
+        "char_start": 67,
         "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
         "source_type": "text",
         "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011, chars=67-261"
       },
-      "exact_quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
+      "exact_quote": "the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy.",
       "is_full_text": true,
-      "local_confidence": 0.74,
+      "local_confidence": 0.734,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018"
   ],
-  "direction": "positive",
+  "direction": "mixed",
   "paper_ids": [
     "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
   ],
   "singleton": true,
   "cluster_id": 73,
-  "representative": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
+  "representative": "In the SCALE trial, liraglutide 1.8 mg produced a mean weight loss of 4.7% versus 6.0% with 3.0 mg, indicating that the lower dose had nearly equivalent weight-loss efficacy despite somewhat less reduction than the higher dose.",
   "section_contract": {
-    "core_claim": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
+    "core_claim": "In the SCALE trial, liraglutide 1.8 mg produced a mean weight loss of 4.7% versus 6.0% with 3.0 mg, indicating that the lower dose had nearly equivalent weight-loss efficacy despite somewhat less reduction than the higher dose.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014",
+        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "evidences": [
           {
-            "text": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
+            "text": "the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy.",
             "type": "statistical",
-            "quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
+            "quote": "the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy.",
             "strength": 4,
             "datapoints": [
-              "-1.24kg",
-              "2.46kg",
-              "-0.75kg"
+              "4.7%",
+              "6.0%"
             ],
             "provenance": {
-              "char_end": 294,
-              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+              "char_end": 261,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
               "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-              "char_start": 0,
+              "char_start": 67,
               "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
               "source_type": "text",
               "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011, chars=67-261"
             }
           }
         ],
-        "claim_text": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
+        "claim_text": "In the SCALE trial, liraglutide 1.8 mg produced a mean weight loss of 4.7% versus 6.0% with 3.0 mg, indicating that the lower dose had nearly equivalent weight-loss efficacy despite somewhat less reduction than the higher dose.",
         "datapoints": [
-          "-1.24kg",
-          "2.46kg",
-          "-0.75kg"
+          "4.7%",
+          "6.0%"
         ],
         "provenance": {
-          "char_end": 294,
-          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+          "char_end": 261,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
           "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-          "char_start": 0,
+          "char_start": 67,
           "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
           "source_type": "text",
           "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
-          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011, chars=67-261"
         },
-        "exact_quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
+        "exact_quote": "the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy.",
         "is_full_text": true,
-        "local_confidence": 0.74,
+        "local_confidence": 0.734,
         "relation_diagnostics": []
       }
     ],
@@ -120,8 +116,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -133,32 +127,33 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.027,
+          "token_overlap": 0.032,
           "topic_overlap": 0.0,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.036,
+          "sequence_score": 0.027,
           "shared_anchors": [
-            "glycemic_control"
+            "weight_loss"
           ]
         },
         "reason_code": "disjoint_drugs",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
-            "semaglutide"
+            "tirzepatide"
           ],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:015",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:010",
           "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...",
+          "claim_text": "Tirzepatide probably results in a large reduction in body weight percentage in adults with overweight or obesity.",
           "claim_type": "efficacy",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "glycemic_control",
+          "topic_terms": [
+            "obesity"
+          ],
+          "section_type": "OTHER",
+          "theme_bucket": "weight_loss_effect",
           "outcome_anchors": [
-            "glycemic_control",
             "weight_loss"
           ],
           "extraction_method": "live-llm"
@@ -169,18 +164,78 @@
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
         "stance": "ABSENT",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-        "reason_code": "no_comparable_cross_paper_surface",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:006",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...",
+            "claim_type": "comparison",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          },
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:005",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...",
+            "claim_type": "epidemiological",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "diabetes",
+              "obesity"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          },
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...",
+            "claim_type": "efficacy",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "cardiovascular_disease",
+              "diabetes"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "lipids",
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          }
+        ],
         "excluded_category_counts": {
-          "needs_contract_change": 6,
-          "safe_to_exclude_from_cross_paper": 1
+          "needs_contract_change": 4
         }
       },
       {
@@ -191,32 +246,32 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.027,
+          "token_overlap": 0.0,
           "topic_overlap": 0.0,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.036,
+          "sequence_score": 0.023,
           "shared_anchors": [
-            "glycemic_control"
+            "weight_loss"
           ]
         },
         "reason_code": "disjoint_drugs",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
-            "semaglutide"
+            "GLP-1 receptor agonists",
+            "placebo"
           ],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:003",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:008",
           "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-          "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...",
+          "claim_text": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
           "claim_type": "efficacy",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
           "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "glycemic_control",
+          "section_type": "ABSTRACT",
+          "theme_bucket": "weight_loss_effect",
           "outcome_anchors": [
-            "glycemic_control",
             "weight_loss"
           ],
           "extraction_method": "live-llm"
@@ -228,79 +283,27 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
-        }
-      },
-      {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
-        "stance": "ABSENT",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "triage_reviewable",
-            "drugs": [
-              "SGLT2 inhibitors",
-              "dapagliflozin",
-              "placebo"
-            ],
-            "reason": "supplementary_method_relation_facing_claim_requires_triage",
-            "category": "needs_authoritative_triage",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
-            "claim_type": "comparison",
-            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
-            "topic_terms": [
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "functional_capacity",
-            "outcome_anchors": [
-              "functional_capacity"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          }
-        ],
-        "excluded_category_counts": {
           "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "placebo"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.0,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.015,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "HBM9378",
-            "placebo"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
-          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-          "claim_text": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "DISCUSSION",
-          "theme_bucket": "agent_superiority",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
         }
       },
       {
@@ -308,10 +311,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -325,5 +325,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.74
+  "global_confidence": 0.734
 }

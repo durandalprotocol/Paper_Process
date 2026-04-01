@@ -1,43 +1,44 @@
 ## Claim Cluster 32
-Core claim: Across semaglutide trials, gastrointestinal adverse events were the most common, with nausea most frequent (21.8%), followed by diarrhea (13.5%), constipation (9.8%), and vomiting (9.4%).
-Type: safety
+Core claim: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other cardiometabolic benefits independent of weight loss.
+Type: efficacy
 Direction: negative
-Global confidence: 0.72
+Global confidence: 0.535
 
 Supporting papers:
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
   - Stance: AGREE
-  - Claim: Across semaglutide trials, gastrointestinal adverse events were the most common, with nausea most frequent (21.8%), followed by diarrhea (13.5%), constipation (9.8%), and vomiting (9.4%).
-  - Quote: Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .
-  - Data points: nausea 21.8%, diarrhea 13.5%, constipation 9.8%, vomiting 9.4%
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011, chars=879-1130
+  - Claim: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other cardiometabolic benefits independent of weight loss.
+  - Quote: The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.
+  - Data points: 30%
+  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:016; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:016, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004, chars=761-1474
   - Evidence:
-    - Quote: Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .
-      Data points: nausea 21.8%, diarrhea 13.5%, constipation 9.8%, vomiting 9.4%
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011, chars=879-1130
+    - Quote: The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.
+      Data points: 30%
+      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:016; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:016, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004, chars=761-1474
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:001 :: The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with...
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:009 :: In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 1}
+  - Nearby excluded FinalClaims:
+    - 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020 :: safe_to_exclude_from_cross_paper :: Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:001 :: In this phase 1 study of healthy Chinese subjects, HBM9378 had a comparable overall TEAE incidence to placebo, with no evidence of increased safety risk.
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
-- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003 :: In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without in...
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 2}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006 :: safe_to_exclude_from_cross_paper :: Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002 :: safe_to_exclude_from_cross_paper :: Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 
 Cross-paper relation narrative:
 - No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

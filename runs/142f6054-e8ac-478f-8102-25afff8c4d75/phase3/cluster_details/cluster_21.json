@@ -3,51 +3,51 @@
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:001",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:012",
       "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
       "evidences": [
         {
-          "text": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+          "text": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).",
           "type": "statistical",
-          "quote": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+          "quote": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).",
           "strength": 4,
           "datapoints": [
-            "moderate-certainty evidence"
+            "{'measure': 'WOMAC total score', 'effect': 'mean difference', 'value': '-8.16 points', 'ci': '95% CI -11.90 to -4.40', 'certainty': 'very low', 'studies': 2, 'n': 560}"
           ],
           "provenance": {
-            "char_end": 929,
-            "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
-            "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-            "char_start": 792,
-            "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
+            "char_end": 334,
+            "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0022",
+            "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+            "char_start": 59,
+            "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
             "source_type": "text",
-            "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-            "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:002, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0001, chars=792-929"
+            "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+            "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:029, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0022, chars=59-334"
           }
         }
       ],
-      "claim_text": "The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with monogenic obesity syndromes, citing moderate-certainty evidence.",
+      "claim_text": "In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may moderately reduce overall osteoarthritis symptoms as measured by the WOMAC total score.",
       "datapoints": [
-        "moderate-certainty evidence"
+        "{'measure': 'WOMAC total score', 'effect': 'mean difference', 'value': '-8.16 points', 'ci': '95% CI -11.90 to -4.40', 'certainty': 'very low', 'studies': 2, 'n': 560}"
       ],
       "provenance": {
-        "char_end": 929,
-        "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
-        "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-        "char_start": 792,
-        "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
+        "char_end": 334,
+        "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0022",
+        "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+        "char_start": 59,
+        "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
         "source_type": "text",
-        "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-        "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:002, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0001, chars=792-929"
+        "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+        "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:029, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0022, chars=59-334"
       },
-      "exact_quote": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+      "exact_quote": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).",
       "is_full_text": true,
-      "local_confidence": 0.82,
+      "local_confidence": 0.582,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "047df938-9adf-4249-b4ff-f329659c4149:final:001"
+    "047df938-9adf-4249-b4ff-f329659c4149:final:012"
   ],
   "direction": "positive",
   "paper_ids": [
@@ -55,53 +55,53 @@
   ],
   "singleton": true,
   "cluster_id": 21,
-  "representative": "The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with monogenic obesity syndromes, citing moderate-certainty evidence.",
+  "representative": "In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may moderately reduce overall osteoarthritis symptoms as measured by the WOMAC total score.",
   "section_contract": {
-    "core_claim": "The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with monogenic obesity syndromes, citing moderate-certainty evidence.",
+    "core_claim": "In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may moderately reduce overall osteoarthritis symptoms as measured by the WOMAC total score.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:001",
+        "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:012",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "evidences": [
           {
-            "text": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+            "text": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).",
             "type": "statistical",
-            "quote": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+            "quote": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).",
             "strength": 4,
             "datapoints": [
-              "moderate-certainty evidence"
+              "{'measure': 'WOMAC total score', 'effect': 'mean difference', 'value': '-8.16 points', 'ci': '95% CI -11.90 to -4.40', 'certainty': 'very low', 'studies': 2, 'n': 560}"
             ],
             "provenance": {
-              "char_end": 929,
-              "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
-              "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-              "char_start": 792,
-              "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
+              "char_end": 334,
+              "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0022",
+              "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+              "char_start": 59,
+              "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
               "source_type": "text",
-              "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-              "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:002, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0001, chars=792-929"
+              "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+              "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:029, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0022, chars=59-334"
             }
           }
         ],
-        "claim_text": "The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with monogenic obesity syndromes, citing moderate-certainty evidence.",
+        "claim_text": "In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may moderately reduce overall osteoarthritis symptoms as measured by the WOMAC total score.",
         "datapoints": [
-          "moderate-certainty evidence"
+          "{'measure': 'WOMAC total score', 'effect': 'mean difference', 'value': '-8.16 points', 'ci': '95% CI -11.90 to -4.40', 'certainty': 'very low', 'studies': 2, 'n': 560}"
         ],
         "provenance": {
-          "char_end": 929,
-          "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
-          "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-          "char_start": 792,
-          "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
+          "char_end": 334,
+          "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0022",
+          "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+          "char_start": 59,
+          "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
           "source_type": "text",
-          "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:002",
-          "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:002, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0001, chars=792-929"
+          "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:029",
+          "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:029, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0022, chars=59-334"
         },
-        "exact_quote": "Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.",
+        "exact_quote": "Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).",
         "is_full_text": true,
-        "local_confidence": 0.82,
+        "local_confidence": 0.582,
         "relation_diagnostics": []
       }
     ],
@@ -112,45 +112,15 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
-            "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
@@ -158,6 +128,27 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "excluded_claims_outside_authoritative_surface",
         "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:005",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...",
+            "claim_type": "epidemiological",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "diabetes",
+              "obesity"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          },
           {
             "lane": "excluded",
             "drugs": [],
@@ -181,44 +172,26 @@
             "drugs": [],
             "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
             "category": "needs_contract_change",
-            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:005",
-            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-            "claim_text": "In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...",
-            "claim_type": "epidemiological",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "diabetes"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "weight_loss_effect",
-            "outcome_anchors": [
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
             "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
             "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
             "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...",
             "claim_type": "efficacy",
             "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
             "topic_terms": [
+              "cardiovascular_disease",
               "diabetes"
             ],
             "section_type": "OTHER",
             "theme_bucket": "weight_loss_effect",
             "outcome_anchors": [
+              "lipids",
               "weight_loss"
             ],
             "extraction_method": "auditable-empty-live-fallback"
           }
         ],
         "excluded_category_counts": {
-          "needs_contract_change": 6
+          "needs_contract_change": 4
         }
       },
       {
@@ -234,7 +207,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -243,7 +216,7 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -258,42 +231,13 @@
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.0,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.014,
-          "shared_anchors": [
-            "weight_loss"
-          ]
-        },
-        "reason_code": "disjoint_drugs",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "Liraglutide 1.8mg",
-            "OADs"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013",
-          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-          "claim_text": "In this meta-analysis, liraglutide 1.8 mg resulted in a mean weight reduction of -2.81 kg compared with OADs, which is more substantial than the -2.56 kg reduction reported in a...",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "DISCUSSION",
-          "theme_bucket": "weight_loss_effect",
-          "outcome_anchors": [
-            "weight_loss"
-          ],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
@@ -301,10 +245,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -318,5 +259,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.82
+  "global_confidence": 0.582
 }

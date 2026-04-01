@@ -1,44 +1,55 @@
 ## Claim Cluster 19
-Core claim: In 18 randomized controlled trials (8136 participants) of people with cardiovascular disease, text messaging versus usual care showed mixed effects on medication adherence: 10 studies reported benefit, 8 reported no difference or worse adherence, and the overall evidence was very uncertain because adherence measures varied widely and meta-analysis was not possible.
-Type: comparison
-Direction: neutral
-Global confidence: 0.553
+Core claim: In adults with overweight or obesity and MASLD/MASH, GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000; 95% CI 106 to 713 more; very low certainty; 3 studies, n = 290).
+Type: efficacy
+Direction: positive
+Global confidence: 0.579
 
 Supporting papers:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149
   - Stance: AGREE
-  - Claim: In 18 randomized controlled trials (8136 participants) of people with cardiovascular disease, text messaging versus usual care showed mixed effects on medication adherence: 10 studies reported benefit, 8 reported no difference or worse adherence, and the overall evidence was very uncertain because adherence measures varied widely and meta-analysis was not possible.
-  - Quote: 10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)
-  - Data points: P = 0.02, P = 0.01, MD varied from 0.54 to 1.50, RR 1.10, RR 1.14, OR 0.43, OR 0.37, RR 4.09, OR 0.34, 12.0%, 9.7%, 95%, 18 studies, 8 studies, 10 studies, 4 studies, 3 studies, 2 studies, 1 study, 18 RCTs
-  - Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032, chars=482-1432
+  - Claim: In adults with overweight or obesity and MASLD/MASH, GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000; 95% CI 106 to 713 more; very low certainty; 3 studies, n = 290).
+  - Quote: Resolution of fatty liver/MASH: GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000;95% CI 106 to 713 more; very low certainty; 3 studies, n = 290).
+  - Data points: about 323 more per 1000, 95% CI 106 to 713 more, very low certainty, 3 studies, n = 290
+  - Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:028; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:028, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0020, chars=910-1112
   - Evidence:
-    - Quote: 10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as prescribed (RR 1.10, RR 1.14, OR 0.43, and OR 0.37, respectively). 3 studies found an improved medication adherence score with text messaging (MD varied from 0.54 to 1.50). 2 studies found that text mes- saging reduced the risk of being low adherent (RR 4.09) or non-adherent (OR 0.34). 1 study found that text messaging improved the percentage of correct doses taken by 12.0% (P = 0.02) and percentage of prescribed doses taken on schedule by 9.7% (P = 0.01).; Relative effect (95% CI)=-; No. of partici- pants (studies)=8136 (18 RCTs)
-      Data points: P = 0.02, P = 0.01, MD varied from 0.54 to 1.50, RR 1.10, RR 1.14, OR 0.43, OR 0.37, RR 4.09, OR 0.34, 12.0%, 9.7%, 95%, 18 studies, 8 studies, 10 studies, 4 studies, 3 studies, 2 studies, 1 study, 18 RCTs
-      Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032, chars=482-1432
+    - Quote: Resolution of fatty liver/MASH: GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000;95% CI 106 to 713 more; very low certainty; 3 studies, n = 290).
+      Data points: about 323 more per 1000, 95% CI 106 to 713 more, very low certainty, 3 studies, n = 290
+      Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:028; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:028, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0020, chars=910-1112
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
 - Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 1}
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_contract_change': 4}
   - Nearby excluded FinalClaims:
-    - 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012 :: needs_contract_change :: In a 1-year multicenter randomized single-blind parallel-controlled study of male heart failure patients on dapagliflozin, post-urination external genital cleaning improved medi...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:005 :: needs_contract_change :: In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:004 :: needs_contract_change :: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1}
 - Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
 - Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: The first claim concerns GLP-1 therapy improving fatty liver/MASH resolution, while the second concerns intensive lifestyle intervention inducing type 2 diabetes remission. They address different diseases, interventions, and outcomes.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.39
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:001
+  - Explanation: One claim concerns GLP-1 treatment efficacy for fatty liver/MASH, while the other describes the design of a lifestyle intervention trial in type 2 diabetes; they address different conclusions.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.277
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The first claim concerns GLP-1 treatment improving fatty liver/MASH resolution, while the second compares two liraglutide doses for weight loss. They address different outcomes and conclusions.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.275
+- REFINE :: 047df938-9adf-4249-b4ff-f329659c4149:final:007 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012
+  - Explanation: Claim B is a more specific version of claim A: it focuses on semaglutide in non-cirrhotic MASH trials and gives particular histologic response rates, while A makes a broader GLP-1 treatment claim in MASLD/MASH.
+  - Shared surface: drugs=[]; anchors=['fibrosis']; topics=['mash']; similarity=0.251

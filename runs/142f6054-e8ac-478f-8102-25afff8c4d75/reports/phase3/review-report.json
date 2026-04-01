@@ -2228,14 +2228,14 @@
     "entities_without_links_count": 0,
     "claims_without_evidence_count": 0
   },
-  "generated_at": "2026-04-01T02:57:24Z",
+  "generated_at": "2026-04-01T04:03:43Z",
   "authority": {
     "mode": "db_projection",
     "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
     "phase": "phase3",
     "artifact_name": "review-report",
     "projection_source": "phase3.artifacts",
-    "generated_at": "2026-04-01T02:57:24Z",
+    "generated_at": "2026-04-01T04:03:43Z",
     "upstream_snapshots": {
       "phase1": "phase1.paper_extractions",
       "phase2": "phase2.artifacts"

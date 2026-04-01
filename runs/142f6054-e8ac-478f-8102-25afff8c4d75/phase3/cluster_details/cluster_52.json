@@ -1,99 +1,119 @@
 {
-  "type": "limitation",
+  "type": "comparison",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:004",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
       "evidences": [
         {
-          "text": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint",
-          "type": "empirical",
-          "quote": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint",
-          "strength": 3,
-          "datapoints": [],
+          "text": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
+          "type": "statistical",
+          "quote": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
+          "strength": 4,
+          "datapoints": [
+            "20mg",
+            "900mg",
+            "C_max",
+            "AUC"
+          ],
           "provenance": {
-            "char_end": 1058,
-            "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-            "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-            "char_start": 831,
-            "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "char_end": 205,
+            "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+            "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+            "char_start": 68,
+            "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
             "source_type": "text",
-            "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-            "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=831-1058"
+            "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+            "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014, chars=68-205"
           }
         }
       ],
-      "claim_text": "In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used as the primary cardiac endpoint.",
-      "datapoints": [],
+      "claim_text": "In healthy subjects, following single subcutaneous doses of HBM9378 from 20 mg to 900 mg, exposure (Cmax and AUC) increased near dose-proportionally with dose escalation.",
+      "datapoints": [
+        "20mg",
+        "900mg",
+        "C_max",
+        "AUC"
+      ],
       "provenance": {
-        "char_end": 1058,
-        "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-        "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-        "char_start": 831,
-        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "char_end": 205,
+        "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+        "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+        "char_start": 68,
+        "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
         "source_type": "text",
-        "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-        "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=831-1058"
+        "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+        "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014, chars=68-205"
       },
-      "exact_quote": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint",
+      "exact_quote": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
       "is_full_text": true,
-      "local_confidence": 0.656,
+      "local_confidence": 0.78,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:004"
   ],
-  "direction": "neutral",
+  "direction": "positive",
   "paper_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
   ],
   "singleton": true,
   "cluster_id": 52,
-  "representative": "In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used as the primary cardiac endpoint.",
+  "representative": "In healthy subjects, following single subcutaneous doses of HBM9378 from 20 mg to 900 mg, exposure (Cmax and AUC) increased near dose-proportionally with dose escalation.",
   "section_contract": {
-    "core_claim": "In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used as the primary cardiac endpoint.",
+    "core_claim": "In healthy subjects, following single subcutaneous doses of HBM9378 from 20 mg to 900 mg, exposure (Cmax and AUC) increased near dose-proportionally with dose escalation.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:004",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
         "evidences": [
           {
-            "text": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint",
-            "type": "empirical",
-            "quote": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint",
-            "strength": 3,
-            "datapoints": [],
+            "text": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
+            "type": "statistical",
+            "quote": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
+            "strength": 4,
+            "datapoints": [
+              "20mg",
+              "900mg",
+              "C_max",
+              "AUC"
+            ],
             "provenance": {
-              "char_end": 1058,
-              "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-              "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-              "char_start": 831,
-              "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "char_end": 205,
+              "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+              "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+              "char_start": 68,
+              "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
               "source_type": "text",
-              "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-              "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=831-1058"
+              "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+              "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014, chars=68-205"
             }
           }
         ],
-        "claim_text": "In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used as the primary cardiac endpoint.",
-        "datapoints": [],
+        "claim_text": "In healthy subjects, following single subcutaneous doses of HBM9378 from 20 mg to 900 mg, exposure (Cmax and AUC) increased near dose-proportionally with dose escalation.",
+        "datapoints": [
+          "20mg",
+          "900mg",
+          "C_max",
+          "AUC"
+        ],
         "provenance": {
-          "char_end": 1058,
-          "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-          "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-          "char_start": 831,
-          "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "char_end": 205,
+          "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+          "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+          "char_start": 68,
+          "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
           "source_type": "text",
-          "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-          "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=831-1058"
+          "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018",
+          "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014, chars=68-205"
         },
-        "exact_quote": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint",
+        "exact_quote": "Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation.",
         "is_full_text": true,
-        "local_confidence": 0.656,
+        "local_confidence": 0.78,
         "relation_diagnostics": []
       }
     ],
@@ -118,60 +138,33 @@
           "drugs": [],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004",
+          "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016",
           "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-          "claim_text": "Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.",
-          "claim_type": "limitation",
+          "claim_text": "Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.",
+          "claim_type": "comparison",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
           "topic_terms": [],
-          "section_type": "DISCUSSION",
-          "theme_bucket": "limitation_signal",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
-        }
-      },
-      {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
-        "stance": "ABSENT",
-        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.0,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.014,
-          "shared_anchors": []
-        },
-        "reason_code": "disjoint_drugs",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "GLP-1 receptor agonists"
+          "section_type": "RESULTS",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "cardiovascular_events"
           ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:005",
-          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization re...",
-          "claim_type": "limitation",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "OTHER",
-          "theme_bucket": "limitation_signal",
-          "outcome_anchors": [],
           "extraction_method": "live-llm"
         }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -179,27 +172,81 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
         "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "SGLT2 inhibitors"
-          ],
+          "same_theme": true,
+          "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.036,
+          "token_overlap": 0.0,
           "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.078,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.043,
           "shared_anchors": []
         },
-        "reason_code": "drug_only_without_outcome_alignment",
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide",
+            "tirzepatide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:009",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.015,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_drugs",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
@@ -210,8 +257,8 @@
           ],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
-          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
           "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...",
           "claim_type": "comparison",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
@@ -225,105 +272,11 @@
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
-        "stance": "ABSENT",
-        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "SGLT2 inhibitors"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.064,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.026,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "SGLT2 inhibitors",
-            "dapagliflozin"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005",
-          "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-          "claim_text": "At 1 year, the dapaglifozin test group had a higher proportion of patients with good medication adherence than the control group, and the difference was statistically significant.",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [
-            "medication_adherence"
-          ],
-          "section_type": "OTHER",
-          "theme_bucket": "medication_adherence",
-          "outcome_anchors": [
-            "adherence"
-          ],
-          "extraction_method": "live-llm"
-        }
-      },
-      {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
-        "stance": "ABSENT",
-        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "safe_to_exclude_from_cross_paper": 2
-        }
-      },
-      {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
-        "stance": "ABSENT",
-        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "SGLT2 inhibitors"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.049,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.043,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "DPP-4 inhibitors",
-            "SGLT2 inhibitors",
-            "liraglutide 1.2 mg"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004",
-          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-          "claim_text": "In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "glycemic_control",
-          "outcome_anchors": [
-            "glycemic_control"
-          ],
-          "extraction_method": "live-llm"
-        }
-      },
-      {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -334,8 +287,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.656
+  "global_confidence": 0.78
 }

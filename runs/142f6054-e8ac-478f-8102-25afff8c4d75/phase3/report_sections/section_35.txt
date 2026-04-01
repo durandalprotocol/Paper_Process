@@ -1,45 +1,39 @@
 ## Claim Cluster 35
-Core claim: The Diabetes Prevention Program (DPP) was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years, and Look AHEAD reported 11% remission after 1 year.
-Type: efficacy
-Direction: positive
-Global confidence: 0.698
+Core claim: Participants’ individualized weight-maintenance calorie goals were calculated using the Mifflin St. Jeor equation based on age, sex, weight, and height with adjustment for physical activity, and participants had the option to remain on 1 TDR product per day for the remainder of the trial.
+Type: epidemiological
+Direction: neutral
+Global confidence: 0.473
 
 Supporting papers:
 - Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
   - Stance: AGREE
-  - Claim: The Diabetes Prevention Program (DPP) was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years, and Look AHEAD reported 11% remission after 1 year.
-  - Quote: This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.
-  - Data points: 58% reduction in incidence after 2.8 years, 11% remission after 1 year
-  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=1357-1515
+  - Claim: Participants’ individualized weight-maintenance calorie goals were calculated using the Mifflin St. Jeor equation based on age, sex, weight, and height with adjustment for physical activity, and participants had the option to remain on 1 TDR product per day for the remainder of the trial.
+  - Quote: Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.
+  - Data points: 55 Participants
+  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:018; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:018, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006, chars=519-714
   - Evidence:
-    - Quote: This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.
-      Data points: 58% reduction in incidence after 2.8 years, 11% remission after 1 year
-      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=1357-1515
+    - Quote: Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.
+      Data points: 55 Participants
+      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:018; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:018, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006, chars=519-714
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[insufficient_semantic_overlap] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.
-  - Nearby authoritative surface example: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011 :: Compared with usual care, text messaging showed little to no effect on systolic blood pressure and diastolic blood pressure in random-effects meta-analyses; fixed-effect sensiti...
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[theme_mismatch] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.
-  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:006 :: In adults with overweight or obesity and type 2 diabetes, obesity medications probably result in a large increase in the proportion achieving 5% weight loss.
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[theme_mismatch] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.
-  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 :: In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to a...
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'safe_to_exclude_from_cross_paper': 2}
-  - Nearby excluded FinalClaims:
-    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006 :: safe_to_exclude_from_cross_paper :: Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...
-    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002 :: safe_to_exclude_from_cross_paper :: Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
 - Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
 - No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

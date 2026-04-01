@@ -1,69 +1,57 @@
 {
-  "type": "mechanism",
+  "type": "efficacy",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
       "evidences": [
         {
-          "text": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
+          "text": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
           "type": "statistical",
-          "quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
+          "quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
           "strength": 4,
           "datapoints": [
-            "p = 0.02",
-            "p = 0.11",
-            "p = 0.32",
-            "0.51%",
-            "95%",
-            "0.25%",
-            "0.32%",
-            "0.11%",
-            "100%"
+            "-1.24kg",
+            "2.46kg",
+            "-0.75kg"
           ],
           "provenance": {
-            "char_end": 1123,
-            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-            "char_start": 476,
-            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+            "char_end": 294,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+            "char_start": 0,
+            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
             "source_type": "text",
-            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
+            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
           }
         }
       ],
-      "claim_text": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
+      "claim_text": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
       "datapoints": [
-        "p = 0.02",
-        "p = 0.11",
-        "p = 0.32",
-        "0.51%",
-        "95%",
-        "0.25%",
-        "0.32%",
-        "0.11%",
-        "100%"
+        "-1.24kg",
+        "2.46kg",
+        "-0.75kg"
       ],
       "provenance": {
-        "char_end": 1123,
-        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-        "char_start": 476,
-        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "char_end": 294,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "char_start": 0,
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
         "source_type": "text",
-        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
+        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
       },
-      "exact_quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
+      "exact_quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
       "is_full_text": true,
-      "local_confidence": 0.873,
+      "local_confidence": 0.86,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014"
   ],
   "direction": "positive",
   "paper_ids": [
@@ -71,69 +59,57 @@
   ],
   "singleton": true,
   "cluster_id": 69,
-  "representative": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
+  "representative": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
   "section_contract": {
-    "core_claim": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
+    "core_claim": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009",
+        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "evidences": [
           {
-            "text": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
+            "text": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
             "type": "statistical",
-            "quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
+            "quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
             "strength": 4,
             "datapoints": [
-              "p = 0.02",
-              "p = 0.11",
-              "p = 0.32",
-              "0.51%",
-              "95%",
-              "0.25%",
-              "0.32%",
-              "0.11%",
-              "100%"
+              "-1.24kg",
+              "2.46kg",
+              "-0.75kg"
             ],
             "provenance": {
-              "char_end": 1123,
-              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-              "char_start": 476,
-              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+              "char_end": 294,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+              "char_start": 0,
+              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
               "source_type": "text",
-              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
+              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
             }
           }
         ],
-        "claim_text": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
+        "claim_text": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
         "datapoints": [
-          "p = 0.02",
-          "p = 0.11",
-          "p = 0.32",
-          "0.51%",
-          "95%",
-          "0.25%",
-          "0.32%",
-          "0.11%",
-          "100%"
+          "-1.24kg",
+          "2.46kg",
+          "-0.75kg"
         ],
         "provenance": {
-          "char_end": 1123,
-          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-          "char_start": 476,
-          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+          "char_end": 294,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+          "char_start": 0,
+          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
           "source_type": "text",
-          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
+          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=0-294"
         },
-        "exact_quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
+        "exact_quote": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints.",
         "is_full_text": true,
-        "local_confidence": 0.873,
+        "local_confidence": 0.86,
         "relation_diagnostics": []
       }
     ],
@@ -144,8 +120,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -157,10 +131,10 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.0,
+          "token_overlap": 0.027,
           "topic_overlap": 0.0,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.014,
+          "sequence_score": 0.036,
           "shared_anchors": [
             "glycemic_control"
           ]
@@ -193,9 +167,7 @@
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -203,7 +175,7 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
@@ -215,10 +187,10 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.0,
+          "token_overlap": 0.027,
           "topic_overlap": 0.0,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.014,
+          "sequence_score": 0.036,
           "shared_anchors": [
             "glycemic_control"
           ]
@@ -252,27 +224,88 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
-          "safe_to_exclude_from_cross_paper": 4
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.011,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "SGLT2 inhibitors",
+            "dapagliflozin",
+            "placebo"
+          ],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+          "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+          "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+          "claim_type": "comparison",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "heart_failure"
+          ],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "functional_capacity",
+          "outcome_anchors": [
+            "functional_capacity"
+          ],
+          "extraction_method": "posthoc-heuristic"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "safe_to_exclude_from_cross_paper": 2
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.015,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "HBM9378",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
+          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+          "claim_text": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "adverse_events"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
@@ -280,10 +313,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -297,5 +327,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.873
+  "global_confidence": 0.86
 }

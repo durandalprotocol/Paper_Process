@@ -1,53 +1,55 @@
 {
-  "type": "comparison",
+  "type": "efficacy",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001",
+      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004",
       "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
       "evidences": [
         {
-          "text": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 )",
+          "text": "Overall, ticagrelor-ASA was associated with a20%reduced risk of recurrent stroke among included patients, compared with clopidogrel-ASA (HR 0.80,95%CI 0.65 to 0.99; Appendix 1, Table S2).",
           "type": "statistical",
-          "quote": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 )",
+          "quote": "Overall, ticagrelor-ASA was associated with a20%reduced risk of recurrent stroke among included patients, compared with clopidogrel-ASA (HR 0.80,95%CI 0.65 to 0.99; Appendix 1, Table S2).",
           "strength": 4,
           "datapoints": [
-            "p for interaction = 0.03"
+            "HR 0.80",
+            "95% CI 0.65 to 0.99"
           ],
           "provenance": {
-            "char_end": 1151,
-            "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
-            "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-            "char_start": 991,
-            "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+            "char_end": 2442,
+            "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007",
+            "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+            "char_start": 2255,
+            "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
             "source_type": "text",
-            "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-            "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=991-1151"
+            "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+            "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007, chars=2255-2442"
           }
         }
       ],
-      "claim_text": "In a post hoc analysis of CHANCE-2 among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA's benefit over clopidogrel-ASA for recurrent stroke increased as insulin resistance decreased, with the benefit concentrated in the low-insulin-resistance subgroup and a significant interaction by insulin resistance status.",
+      "claim_text": "Among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a reduced risk of recurrent stroke in the low-insulin-resistance subgroup compared with clopidogrel-ASA.",
       "datapoints": [
-        "p for interaction = 0.03"
+        "HR 0.80",
+        "95% CI 0.65 to 0.99"
       ],
       "provenance": {
-        "char_end": 1151,
-        "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
-        "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-        "char_start": 991,
-        "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+        "char_end": 2442,
+        "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007",
+        "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+        "char_start": 2255,
+        "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
         "source_type": "text",
-        "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-        "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=991-1151"
+        "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+        "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007, chars=2255-2442"
       },
-      "exact_quote": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 )",
+      "exact_quote": "Overall, ticagrelor-ASA was associated with a20%reduced risk of recurrent stroke among included patients, compared with clopidogrel-ASA (HR 0.80,95%CI 0.65 to 0.99; Appendix 1, Table S2).",
       "is_full_text": true,
-      "local_confidence": 0.855,
+      "local_confidence": 0.55,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001"
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004"
   ],
   "direction": "positive",
   "paper_ids": [
@@ -55,53 +57,55 @@
   ],
   "singleton": true,
   "cluster_id": 77,
-  "representative": "In a post hoc analysis of CHANCE-2 among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA's benefit over clopidogrel-ASA for recurrent stroke increased as insulin resistance decreased, with the benefit concentrated in the low-insulin-resistance subgroup and a significant interaction by insulin resistance status.",
+  "representative": "Among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a reduced risk of recurrent stroke in the low-insulin-resistance subgroup compared with clopidogrel-ASA.",
   "section_contract": {
-    "core_claim": "In a post hoc analysis of CHANCE-2 among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA's benefit over clopidogrel-ASA for recurrent stroke increased as insulin resistance decreased, with the benefit concentrated in the low-insulin-resistance subgroup and a significant interaction by insulin resistance status.",
+    "core_claim": "Among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a reduced risk of recurrent stroke in the low-insulin-resistance subgroup compared with clopidogrel-ASA.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:001",
+        "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "evidences": [
           {
-            "text": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 )",
+            "text": "Overall, ticagrelor-ASA was associated with a20%reduced risk of recurrent stroke among included patients, compared with clopidogrel-ASA (HR 0.80,95%CI 0.65 to 0.99; Appendix 1, Table S2).",
             "type": "statistical",
-            "quote": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 )",
+            "quote": "Overall, ticagrelor-ASA was associated with a20%reduced risk of recurrent stroke among included patients, compared with clopidogrel-ASA (HR 0.80,95%CI 0.65 to 0.99; Appendix 1, Table S2).",
             "strength": 4,
             "datapoints": [
-              "p for interaction = 0.03"
+              "HR 0.80",
+              "95% CI 0.65 to 0.99"
             ],
             "provenance": {
-              "char_end": 1151,
-              "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
-              "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-              "char_start": 991,
-              "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+              "char_end": 2442,
+              "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007",
+              "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+              "char_start": 2255,
+              "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
               "source_type": "text",
-              "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-              "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=991-1151"
+              "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+              "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007, chars=2255-2442"
             }
           }
         ],
-        "claim_text": "In a post hoc analysis of CHANCE-2 among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA's benefit over clopidogrel-ASA for recurrent stroke increased as insulin resistance decreased, with the benefit concentrated in the low-insulin-resistance subgroup and a significant interaction by insulin resistance status.",
+        "claim_text": "Among CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a reduced risk of recurrent stroke in the low-insulin-resistance subgroup compared with clopidogrel-ASA.",
         "datapoints": [
-          "p for interaction = 0.03"
+          "HR 0.80",
+          "95% CI 0.65 to 0.99"
         ],
         "provenance": {
-          "char_end": 1151,
-          "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
-          "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-          "char_start": 991,
-          "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
+          "char_end": 2442,
+          "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007",
+          "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+          "char_start": 2255,
+          "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
           "source_type": "text",
-          "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002",
-          "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=991-1151"
+          "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+          "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007, chars=2255-2442"
         },
-        "exact_quote": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 )",
+        "exact_quote": "Overall, ticagrelor-ASA was associated with a20%reduced risk of recurrent stroke among included patients, compared with clopidogrel-ASA (HR 0.80,95%CI 0.65 to 0.99; Appendix 1, Table S2).",
         "is_full_text": true,
-        "local_confidence": 0.855,
+        "local_confidence": 0.55,
         "relation_diagnostics": []
       }
     ],
@@ -112,8 +116,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -122,18 +124,14 @@
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -141,7 +139,7 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
@@ -158,7 +156,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -167,7 +165,7 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -187,7 +185,6 @@
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2,
           "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 1
         }
@@ -204,5 +201,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.855
+  "global_confidence": 0.55
 }

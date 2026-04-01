@@ -1,107 +1,139 @@
 {
-  "type": "epidemiological",
+  "type": "mechanism",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:011",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
       "evidences": [
         {
-          "text": "The overall incidence of ADA was 5.0% (2/40).",
+          "text": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
           "type": "statistical",
-          "quote": "The overall incidence of ADA was 5.0% (2/40).",
+          "quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
           "strength": 4,
           "datapoints": [
-            "5.0%"
+            "p = 0.02",
+            "p = 0.11",
+            "p = 0.32",
+            "0.51%",
+            "95%",
+            "0.25%",
+            "0.32%",
+            "0.11%",
+            "100%"
           ],
           "provenance": {
-            "char_end": 408,
-            "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
-            "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-            "char_start": 363,
-            "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+            "char_end": 1123,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
+            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+            "char_start": 476,
+            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
             "source_type": "text",
-            "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-            "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
+            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
           }
         }
       ],
-      "claim_text": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
+      "claim_text": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
       "datapoints": [
-        "5.0%"
+        "p = 0.02",
+        "p = 0.11",
+        "p = 0.32",
+        "0.51%",
+        "95%",
+        "0.25%",
+        "0.32%",
+        "0.11%",
+        "100%"
       ],
       "provenance": {
-        "char_end": 408,
-        "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
-        "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-        "char_start": 363,
-        "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+        "char_end": 1123,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
+        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "char_start": 476,
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
         "source_type": "text",
-        "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-        "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
+        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
       },
-      "exact_quote": "The overall incidence of ADA was 5.0% (2/40).",
+      "exact_quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
       "is_full_text": true,
-      "local_confidence": 0.551,
+      "local_confidence": 0.873,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:011"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009"
   ],
   "direction": "positive",
   "paper_ids": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
   ],
   "singleton": true,
   "cluster_id": 65,
-  "representative": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
+  "representative": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
   "section_contract": {
-    "core_claim": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
+    "core_claim": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:011",
-        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "evidences": [
           {
-            "text": "The overall incidence of ADA was 5.0% (2/40).",
+            "text": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
             "type": "statistical",
-            "quote": "The overall incidence of ADA was 5.0% (2/40).",
+            "quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
             "strength": 4,
             "datapoints": [
-              "5.0%"
+              "p = 0.02",
+              "p = 0.11",
+              "p = 0.32",
+              "0.51%",
+              "95%",
+              "0.25%",
+              "0.32%",
+              "0.11%",
+              "100%"
             ],
             "provenance": {
-              "char_end": 408,
-              "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
-              "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-              "char_start": 363,
-              "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+              "char_end": 1123,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
+              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+              "char_start": 476,
+              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
               "source_type": "text",
-              "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-              "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
+              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
             }
           }
         ],
-        "claim_text": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
+        "claim_text": "In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.",
         "datapoints": [
-          "5.0%"
+          "p = 0.02",
+          "p = 0.11",
+          "p = 0.32",
+          "0.51%",
+          "95%",
+          "0.25%",
+          "0.32%",
+          "0.11%",
+          "100%"
         ],
         "provenance": {
-          "char_end": 408,
-          "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
-          "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-          "char_start": 363,
-          "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+          "char_end": 1123,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
+          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+          "char_start": 476,
+          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
           "source_type": "text",
-          "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
-          "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
+          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123"
         },
-        "exact_quote": "The overall incidence of ADA was 5.0% (2/40).",
+        "exact_quote": "Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\) [95% CI: \\(-0.32,0.10\\)]; \\(p = 0.32\\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \\([I^2 = 68 - 100%]\\) and \\( Tau ^2\\) ranging from [0.04 to 0.75].",
         "is_full_text": true,
-        "local_confidence": 0.551,
+        "local_confidence": 0.873,
         "relation_diagnostics": []
       }
     ],
@@ -112,18 +144,46 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.014,
+          "shared_anchors": [
+            "glycemic_control"
+          ]
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:015",
+          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+          "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "glycemic_control",
+          "outcome_anchors": [
+            "glycemic_control",
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
@@ -131,9 +191,7 @@
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -141,16 +199,48 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {}
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.014,
+          "shared_anchors": [
+            "glycemic_control"
+          ]
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:003",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "glycemic_control",
+          "outcome_anchors": [
+            "glycemic_control",
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -158,7 +248,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -167,19 +257,18 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2,
-          "needs_authoritative_triage": 1,
-          "safe_to_exclude_from_cross_paper": 1
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
         }
       },
       {
@@ -187,10 +276,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -204,5 +290,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.551
+  "global_confidence": 0.873
 }

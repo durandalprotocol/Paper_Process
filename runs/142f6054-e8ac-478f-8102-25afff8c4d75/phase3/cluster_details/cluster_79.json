@@ -3,97 +3,97 @@
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003",
+      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006",
       "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
       "evidences": [
         {
-          "text": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy.",
+          "text": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
           "type": "empirical",
-          "quote": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy.",
+          "quote": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
           "strength": 3,
           "datapoints": [],
           "provenance": {
-            "char_end": 364,
-            "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014",
-            "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-            "char_start": 0,
-            "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
+            "char_end": 437,
+            "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
+            "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+            "char_start": 164,
+            "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
             "source_type": "text",
-            "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-            "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014, chars=0-364"
+            "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+            "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012, chars=164-437"
           }
         }
       ],
-      "claim_text": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without increased bleeding versus clopidogrel plus aspirin, with benefit limited to patients with low insulin resistance.",
+      "claim_text": "In a post hoc subgroup analysis of CHANCE-2 in CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA reduced 90-day recurrent stroke versus clopidogrel-ASA in patients with low insulin resistance (measured by eGDR), but showed no benefit in those with high insulin resistance.",
       "datapoints": [],
       "provenance": {
-        "char_end": 364,
-        "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014",
-        "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-        "char_start": 0,
-        "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
+        "char_end": 437,
+        "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
+        "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+        "char_start": 164,
+        "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
         "source_type": "text",
-        "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-        "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014, chars=0-364"
+        "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+        "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012, chars=164-437"
       },
-      "exact_quote": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy.",
+      "exact_quote": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
       "is_full_text": true,
-      "local_confidence": 0.799,
+      "local_confidence": 0.505,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003"
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006"
   ],
-  "direction": "positive",
+  "direction": "mixed",
   "paper_ids": [
     "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
   ],
   "singleton": true,
   "cluster_id": 79,
-  "representative": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without increased bleeding versus clopidogrel plus aspirin, with benefit limited to patients with low insulin resistance.",
+  "representative": "In a post hoc subgroup analysis of CHANCE-2 in CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA reduced 90-day recurrent stroke versus clopidogrel-ASA in patients with low insulin resistance (measured by eGDR), but showed no benefit in those with high insulin resistance.",
   "section_contract": {
-    "core_claim": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without increased bleeding versus clopidogrel plus aspirin, with benefit limited to patients with low insulin resistance.",
+    "core_claim": "In a post hoc subgroup analysis of CHANCE-2 in CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA reduced 90-day recurrent stroke versus clopidogrel-ASA in patients with low insulin resistance (measured by eGDR), but showed no benefit in those with high insulin resistance.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003",
+        "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:006",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "evidences": [
           {
-            "text": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy.",
+            "text": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
             "type": "empirical",
-            "quote": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy.",
+            "quote": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
             "strength": 3,
             "datapoints": [],
             "provenance": {
-              "char_end": 364,
-              "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014",
-              "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-              "char_start": 0,
-              "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
+              "char_end": 437,
+              "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
+              "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+              "char_start": 164,
+              "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
               "source_type": "text",
-              "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-              "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014, chars=0-364"
+              "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+              "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012, chars=164-437"
             }
           }
         ],
-        "claim_text": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without increased bleeding versus clopidogrel plus aspirin, with benefit limited to patients with low insulin resistance.",
+        "claim_text": "In a post hoc subgroup analysis of CHANCE-2 in CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA reduced 90-day recurrent stroke versus clopidogrel-ASA in patients with low insulin resistance (measured by eGDR), but showed no benefit in those with high insulin resistance.",
         "datapoints": [],
         "provenance": {
-          "char_end": 364,
-          "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014",
-          "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-          "char_start": 0,
-          "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
+          "char_end": 437,
+          "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
+          "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+          "char_start": 164,
+          "section_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
           "source_type": "text",
-          "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007",
-          "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014, chars=0-364"
+          "location_hint": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006",
+          "precise_location": "section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012, chars=164-437"
         },
-        "exact_quote": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy.",
+        "exact_quote": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
         "is_full_text": true,
-        "local_confidence": 0.799,
+        "local_confidence": 0.505,
         "relation_diagnostics": []
       }
     ],
@@ -104,8 +104,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -114,43 +112,14 @@
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.02,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.019,
-          "shared_anchors": []
-        },
-        "reason_code": "disjoint_drugs",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "semaglutide"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008",
-          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-          "claim_text": "In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.",
-          "claim_type": "safety",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "safety_signal",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -158,7 +127,7 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
@@ -175,7 +144,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -184,43 +153,18 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.038,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.045,
-          "shared_anchors": []
-        },
-        "reason_code": "disjoint_drugs",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "HBM9378",
-            "placebo"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:001",
-          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-          "claim_text": "In this phase 1 study of healthy Chinese subjects, HBM9378 had a comparable overall TEAE incidence to placebo, with no evidence of increased safety risk.",
-          "claim_type": "safety",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "DISCUSSION",
-          "theme_bucket": "safety_signal",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
         }
       },
       {
@@ -229,7 +173,6 @@
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2,
           "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 1
         }
@@ -246,5 +189,5 @@
     "avg_evidence_strength": 3,
     "dominant_evidence_type": "empirical"
   },
-  "global_confidence": 0.799
+  "global_confidence": 0.505
 }

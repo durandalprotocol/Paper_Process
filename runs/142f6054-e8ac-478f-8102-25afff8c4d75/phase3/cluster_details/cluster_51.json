@@ -1,99 +1,107 @@
 {
-  "type": "gap",
+  "type": "safety",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
       "evidences": [
         {
-          "text": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
-          "type": "empirical",
-          "quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
-          "strength": 3,
-          "datapoints": [],
+          "text": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+          "type": "statistical",
+          "quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+          "strength": 4,
+          "datapoints": [
+            "or 2"
+          ],
           "provenance": {
-            "char_end": 830,
-            "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-            "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-            "char_start": 547,
-            "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "char_end": 353,
+            "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
+            "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+            "char_start": 207,
+            "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
             "source_type": "text",
-            "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-            "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
+            "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+            "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
           }
         }
       ],
-      "claim_text": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
-      "datapoints": [],
+      "claim_text": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
+      "datapoints": [
+        "or 2"
+      ],
       "provenance": {
-        "char_end": 830,
-        "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-        "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-        "char_start": 547,
-        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "char_end": 353,
+        "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
+        "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+        "char_start": 207,
+        "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
         "source_type": "text",
-        "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-        "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
+        "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+        "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
       },
-      "exact_quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+      "exact_quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
       "is_full_text": true,
-      "local_confidence": 0.646,
+      "local_confidence": 0.551,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003"
   ],
-  "direction": "mixed",
+  "direction": "positive",
   "paper_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
   ],
   "singleton": true,
   "cluster_id": 51,
-  "representative": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
+  "representative": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
   "section_contract": {
-    "core_claim": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
+    "core_claim": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
         "evidences": [
           {
-            "text": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
-            "type": "empirical",
-            "quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
-            "strength": 3,
-            "datapoints": [],
+            "text": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+            "type": "statistical",
+            "quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+            "strength": 4,
+            "datapoints": [
+              "or 2"
+            ],
             "provenance": {
-              "char_end": 830,
-              "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-              "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-              "char_start": 547,
-              "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "char_end": 353,
+              "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
+              "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+              "char_start": 207,
+              "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
               "source_type": "text",
-              "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-              "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
+              "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+              "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
             }
           }
         ],
-        "claim_text": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
-        "datapoints": [],
+        "claim_text": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
+        "datapoints": [
+          "or 2"
+        ],
         "provenance": {
-          "char_end": 830,
-          "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-          "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-          "char_start": 547,
-          "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "char_end": 353,
+          "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
+          "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+          "char_start": 207,
+          "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
           "source_type": "text",
-          "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-          "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
+          "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+          "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
         },
-        "exact_quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+        "exact_quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
         "is_full_text": true,
-        "local_confidence": 0.646,
+        "local_confidence": 0.551,
         "relation_diagnostics": []
       }
     ],
@@ -104,8 +112,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -116,150 +122,126 @@
         "viability": {
           "same_theme": false,
           "shared_drugs": [],
-          "shared_topics": [
-            "diabetes"
-          ],
-          "token_overlap": 0.068,
-          "topic_overlap": 0.333,
+          "shared_topics": [],
+          "token_overlap": 0.044,
+          "topic_overlap": 0.0,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.026,
-          "shared_anchors": []
+          "sequence_score": 0.006,
+          "shared_anchors": [
+            "adverse_events"
+          ]
         },
         "reason_code": "disjoint_drugs",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
-            "obesity medications"
+            "semaglutide"
           ],
-          "reason": "authoritative_live_or_reviewed_claim",
+          "reason": "supplementary_method_strong_relation_surface",
           "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:006",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
           "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "In adults with overweight or obesity and type 2 diabetes, obesity medications probably result in a large increase in the proportion achieving 5% weight loss.",
+          "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
           "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
           "topic_terms": [
-            "diabetes"
+            "cardiovascular_disease",
+            "heart_failure",
+            "obesity",
+            "quality_of_life"
           ],
           "section_type": "OTHER",
-          "theme_bucket": "weight_loss_effect",
+          "theme_bucket": "quality_of_life",
           "outcome_anchors": [
+            "adverse_events",
+            "cardiovascular_events",
+            "quality_of_life",
             "weight_loss"
           ],
-          "extraction_method": "live-llm"
+          "extraction_method": "auditable-empty-live-fallback"
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "viability": {
-          "same_theme": false,
+          "same_theme": true,
           "shared_drugs": [],
-          "shared_topics": [
-            "diabetes"
-          ],
-          "token_overlap": 0.078,
-          "topic_overlap": 0.333,
-          "blocked_reason": "theme_mismatch",
-          "sequence_score": 0.016,
-          "shared_anchors": []
+          "shared_topics": [],
+          "token_overlap": 0.07,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.015,
+          "shared_anchors": [
+            "adverse_events"
+          ]
         },
-        "reason_code": "theme_mismatch",
+        "reason_code": "disjoint_drugs",
         "authoritative_example": {
           "lane": "authoritative_included",
-          "drugs": [],
+          "drugs": [
+            "semaglutide"
+          ],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006",
+          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008",
           "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-          "claim_text": "In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to a...",
-          "claim_type": "comparison",
+          "claim_text": "In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.",
+          "claim_type": "safety",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [
-            "diabetes"
-          ],
-          "section_type": "ABSTRACT",
-          "theme_bucket": "weight_loss_effect",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "safety_signal",
           "outcome_anchors": [
-            "weight_loss"
+            "adverse_events"
           ],
           "extraction_method": "live-llm"
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [],
-          "shared_topics": [
-            "diabetes"
-          ],
-          "token_overlap": 0.082,
-          "topic_overlap": 0.333,
-          "blocked_reason": "theme_mismatch",
-          "sequence_score": 0.079,
-          "shared_anchors": []
-        },
-        "reason_code": "theme_mismatch",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
-          "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-          "claim_text": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months,...",
-          "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [
-            "diabetes"
-          ],
-          "section_type": "DISCUSSION",
-          "theme_bucket": "weight_loss_effect",
-          "outcome_anchors": [
-            "weight_loss"
-          ],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 4,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
         "viability": {
           "same_theme": false,
           "shared_drugs": [
-            "SGLT2 inhibitors"
+            "placebo"
           ],
           "shared_topics": [],
-          "token_overlap": 0.057,
+          "token_overlap": 0.024,
           "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.054,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.029,
           "shared_anchors": []
         },
-        "reason_code": "drug_only_without_outcome_alignment",
+        "reason_code": "disjoint_outcomes",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
             "GLP-1 receptor agonists",
-            "SGLT2 inhibitors",
-            "liraglutide",
             "placebo"
           ],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:008",
           "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-          "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...",
-          "claim_type": "comparison",
+          "claim_text": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
+          "claim_type": "efficacy",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
           "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "agent_superiority",
+          "section_type": "ABSTRACT",
+          "theme_bucket": "weight_loss_effect",
           "outcome_anchors": [
             "weight_loss"
           ],
@@ -267,106 +249,122 @@
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "viability": {
           "same_theme": false,
           "shared_drugs": [
-            "SGLT2 inhibitors"
+            "placebo"
           ],
-          "shared_topics": [
-            "heart_failure"
-          ],
-          "token_overlap": 0.094,
-          "topic_overlap": 0.333,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.027,
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.013,
           "shared_anchors": []
         },
-        "reason_code": "drug_only_without_outcome_alignment",
+        "reason_code": "disjoint_outcomes",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
             "SGLT2 inhibitors",
-            "dapagliflozin"
+            "dapagliflozin",
+            "placebo"
           ],
-          "reason": "authoritative_live_or_reviewed_claim",
+          "reason": "supplementary_method_strong_relation_surface",
           "category": "authoritative_included",
-          "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
-          "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-          "claim_text": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantl...",
-          "claim_type": "safety",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+          "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+          "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+          "claim_type": "comparison",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
           "topic_terms": [
             "heart_failure"
           ],
-          "section_type": "ABSTRACT",
-          "theme_bucket": "infection_outcomes",
+          "section_type": "DISCUSSION",
+          "theme_bucket": "functional_capacity",
           "outcome_anchors": [
-            "infection"
+            "functional_capacity"
           ],
-          "extraction_method": "live-llm"
+          "extraction_method": "posthoc-heuristic"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
-        "stance": "ABSENT",
-        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "safe_to_exclude_from_cross_paper": 2
-        }
-      },
-      {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "SGLT2 inhibitors"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.05,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.032,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "DPP-4 inhibitors",
-            "SGLT2 inhibitors",
-            "liraglutide 1.2 mg"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004",
-          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-          "claim_text": "In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "glycemic_control",
-          "outcome_anchors": [
-            "glycemic_control"
-          ],
-          "extraction_method": "live-llm"
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "triage_reviewable",
+            "drugs": [
+              "liraglutide",
+              "placebo"
+            ],
+            "reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "category": "needs_authoritative_triage",
+            "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011",
+            "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+            "claim_text": "In the meta-analysis, liraglutide was associated with weight reduction, with comparator-specific effects: 1.2 mg showed significant reductions versus OADs and placebo but not ve...",
+            "claim_type": "efficacy",
+            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=RESULTS, drugs=2, anchors=0, topics=0), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+            "topic_terms": [],
+            "section_type": "RESULTS",
+            "theme_bucket": "weight_loss_vs_placebo",
+            "outcome_anchors": [],
+            "extraction_method": "auditable-empty-live-fallback"
+          }
+        ],
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.038,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.022,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007",
+          "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "claim_text": "Within 90 days, severe or moderate bleeding rates were similar between ticagrelor-ASA and clopidogrel-ASA, with no evidence that insulin resistance status modified bleeding risk.",
+          "claim_type": "safety",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "antiplatelet_therapy",
+            "insulin_resistance"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "safety_signal",
+          "outcome_anchors": [
+            "bleeding",
+            "insulin_resistance"
+          ],
+          "extraction_method": "posthoc-heuristic"
         }
       }
     ]
@@ -378,8 +376,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.646
+  "global_confidence": 0.551
 }

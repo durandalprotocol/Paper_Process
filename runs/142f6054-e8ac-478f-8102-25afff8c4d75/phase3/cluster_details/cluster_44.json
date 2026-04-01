@@ -1,111 +1,99 @@
 {
-  "type": "safety",
+  "type": "gap",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
       "evidences": [
         {
-          "text": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
-          "type": "statistical",
-          "quote": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
-          "strength": 4,
-          "datapoints": [
-            "0.75% vs 3.14%",
-            "P=0.002"
-          ],
+          "text": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+          "type": "empirical",
+          "quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+          "strength": 3,
+          "datapoints": [],
           "provenance": {
-            "char_end": 1009,
-            "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
-            "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-            "char_start": 870,
-            "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+            "char_end": 830,
+            "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+            "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "char_start": 547,
+            "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
             "source_type": "text",
-            "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-            "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=870-1009"
+            "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
           }
         }
       ],
-      "claim_text": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantly lower incidence of genital fungal infections compared with routine care.",
-      "datapoints": [
-        "0.75% vs 3.14%",
-        "P=0.002"
-      ],
+      "claim_text": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
+      "datapoints": [],
       "provenance": {
-        "char_end": 1009,
-        "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
-        "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-        "char_start": 870,
-        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+        "char_end": 830,
+        "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+        "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "char_start": 547,
+        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
         "source_type": "text",
-        "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-        "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=870-1009"
+        "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
       },
-      "exact_quote": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
+      "exact_quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
       "is_full_text": true,
-      "local_confidence": 0.856,
+      "local_confidence": 0.646,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002"
   ],
-  "direction": "positive",
+  "direction": "mixed",
   "paper_ids": [
-    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
   ],
   "singleton": true,
   "cluster_id": 44,
-  "representative": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantly lower incidence of genital fungal infections compared with routine care.",
+  "representative": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
   "section_contract": {
-    "core_claim": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantly lower incidence of genital fungal infections compared with routine care.",
+    "core_claim": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
-        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "evidences": [
           {
-            "text": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
-            "type": "statistical",
-            "quote": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
-            "strength": 4,
-            "datapoints": [
-              "0.75% vs 3.14%",
-              "P=0.002"
-            ],
+            "text": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+            "type": "empirical",
+            "quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+            "strength": 3,
+            "datapoints": [],
             "provenance": {
-              "char_end": 1009,
-              "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
-              "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-              "char_start": 870,
-              "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+              "char_end": 830,
+              "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+              "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "char_start": 547,
+              "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
               "source_type": "text",
-              "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-              "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=870-1009"
+              "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
             }
           }
         ],
-        "claim_text": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantly lower incidence of genital fungal infections compared with routine care.",
-        "datapoints": [
-          "0.75% vs 3.14%",
-          "P=0.002"
-        ],
+        "claim_text": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in CKD or kidney failure remain unknown.",
+        "datapoints": [],
         "provenance": {
-          "char_end": 1009,
-          "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
-          "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-          "char_start": 870,
-          "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+          "char_end": 830,
+          "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+          "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "char_start": 547,
+          "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
           "source_type": "text",
-          "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
-          "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=870-1009"
+          "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023, chars=547-830"
         },
-        "exact_quote": "The test group demonstrated signifcantly lower rates of genital fungal infections compared to controls ( 0.75% vs. 3.14% , , P = 0.002 , ).",
+        "exact_quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
         "is_full_text": true,
-        "local_confidence": 0.856,
+        "local_confidence": 0.646,
         "relation_diagnostics": []
       }
     ],
@@ -116,8 +104,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -129,29 +115,30 @@
           "same_theme": false,
           "shared_drugs": [],
           "shared_topics": [
-            "heart_failure"
+            "diabetes"
           ],
-          "token_overlap": 0.048,
-          "topic_overlap": 1.0,
+          "token_overlap": 0.068,
+          "topic_overlap": 0.25,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.022,
+          "sequence_score": 0.026,
           "shared_anchors": []
         },
         "reason_code": "disjoint_drugs",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
-            "GLP-1 receptor agonists"
+            "obesity medications"
           ],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:009",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:006",
           "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "In adults with overweight or obesity and HFpEF, GLP-1 receptor agonists probably produce a small reduction in composite heart failure events.",
+          "claim_text": "In adults with overweight or obesity and type 2 diabetes, obesity medications probably result in a large increase in the proportion achieving 5% weight loss.",
           "claim_type": "efficacy",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
           "topic_terms": [
-            "heart_failure"
+            "diabetes",
+            "obesity"
           ],
           "section_type": "OTHER",
           "theme_bucket": "weight_loss_effect",
@@ -162,52 +149,84 @@
         }
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
-            "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "diabetes"
+          ],
+          "token_overlap": 0.078,
+          "topic_overlap": 0.333,
+          "blocked_reason": "theme_mismatch",
+          "sequence_score": 0.016,
+          "shared_anchors": []
+        },
+        "reason_code": "theme_mismatch",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006",
+          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+          "claim_text": "In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to a...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "diabetes"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.",
         "stance": "ABSENT",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 6,
-          "safe_to_exclude_from_cross_paper": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "diabetes"
+          ],
+          "token_overlap": 0.082,
+          "topic_overlap": 0.333,
+          "blocked_reason": "theme_mismatch",
+          "sequence_score": 0.079,
+          "shared_anchors": []
+        },
+        "reason_code": "theme_mismatch",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+          "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+          "claim_text": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months,...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "diabetes"
+          ],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "diabetes_remission",
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
         "viability": {
@@ -216,13 +235,13 @@
             "SGLT2 inhibitors"
           ],
           "shared_topics": [],
-          "token_overlap": 0.042,
+          "token_overlap": 0.057,
           "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_outcomes",
-          "sequence_score": 0.042,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.054,
           "shared_anchors": []
         },
-        "reason_code": "disjoint_outcomes",
+        "reason_code": "drug_only_without_outcome_alignment",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
@@ -248,85 +267,46 @@
         }
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
         "stance": "ABSENT",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "triage_reviewable",
-            "drugs": [
-              "SGLT2 inhibitors",
-              "dapagliflozin",
-              "placebo"
-            ],
-            "reason": "supplementary_method_relation_facing_claim_requires_triage",
-            "category": "needs_authoritative_triage",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
-            "claim_type": "comparison",
-            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
-            "topic_terms": [
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "functional_capacity",
-            "outcome_anchors": [
-              "functional_capacity"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [
-              "SGLT2 inhibitors"
-            ],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...",
-            "claim_type": "limitation",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [
-              "cardiac_structure",
-              "diabetes",
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "cardiac_structure",
-            "outcome_anchors": [
-              "cardiac_structure"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [
-              "SGLT2 inhibitors"
-            ],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...",
-            "claim_type": "gap",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [
-              "chronic_kidney_disease",
-              "diabetes",
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "gap",
-            "outcome_anchors": [],
-            "extraction_method": "posthoc-heuristic"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
-          "safe_to_exclude_from_cross_paper": 3
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "SGLT2 inhibitors"
+          ],
+          "shared_topics": [
+            "heart_failure"
+          ],
+          "token_overlap": 0.094,
+          "topic_overlap": 0.333,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.027,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "SGLT2 inhibitors",
+            "dapagliflozin"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
+          "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+          "claim_text": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantl...",
+          "claim_type": "safety",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "heart_failure"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "infection_outcomes",
+          "outcome_anchors": [
+            "infection"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
@@ -340,7 +320,7 @@
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "viability": {
@@ -349,13 +329,13 @@
             "SGLT2 inhibitors"
           ],
           "shared_topics": [],
-          "token_overlap": 0.059,
+          "token_overlap": 0.05,
           "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_outcomes",
-          "sequence_score": 0.074,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.032,
           "shared_anchors": []
         },
-        "reason_code": "disjoint_outcomes",
+        "reason_code": "drug_only_without_outcome_alignment",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
@@ -384,10 +364,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -398,8 +375,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 4,
-    "dominant_evidence_type": "statistical"
+    "avg_evidence_strength": 3,
+    "dominant_evidence_type": "empirical"
   },
-  "global_confidence": 0.856
+  "global_confidence": 0.646
 }

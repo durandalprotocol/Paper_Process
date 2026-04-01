@@ -3,97 +3,105 @@
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:021",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:005",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
       "evidences": [
         {
-          "text": "It is therefore unclear whether the results would apply to low-income countries.",
-          "type": "empirical",
-          "quote": "It is therefore unclear whether the results would apply to low-income countries.",
-          "strength": 3,
-          "datapoints": [],
+          "text": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, with Medicare part D requiring 100% of GLP-1 receptor agonist prescriptions to undergo prior authorization [33].",
+          "type": "statistical",
+          "quote": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, with Medicare part D requiring 100% of GLP-1 receptor agonist prescriptions to undergo prior authorization [33].",
+          "strength": 4,
+          "datapoints": [
+            "100%"
+          ],
           "provenance": {
-            "char_end": 1496,
-            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026",
-            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-            "char_start": 1416,
-            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+            "char_end": 1872,
+            "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0035",
+            "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+            "char_start": 1581,
+            "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
             "source_type": "text",
-            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026, chars=1416-1496"
+            "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+            "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:040, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0035, chars=1581-1872"
           }
         }
       ],
-      "claim_text": "The review's evidence base did not establish applicability to low-income countries, limiting generalizability.",
-      "datapoints": [],
+      "claim_text": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization requirements for GLP-1 receptor agonist prescriptions.",
+      "datapoints": [
+        "100%"
+      ],
       "provenance": {
-        "char_end": 1496,
-        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026",
-        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-        "char_start": 1416,
-        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+        "char_end": 1872,
+        "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0035",
+        "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+        "char_start": 1581,
+        "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
         "source_type": "text",
-        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026, chars=1416-1496"
+        "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+        "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:040, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0035, chars=1581-1872"
       },
-      "exact_quote": "It is therefore unclear whether the results would apply to low-income countries.",
+      "exact_quote": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, with Medicare part D requiring 100% of GLP-1 receptor agonist prescriptions to undergo prior authorization [33].",
       "is_full_text": true,
-      "local_confidence": 0.659,
+      "local_confidence": 0.551,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:021"
+    "047df938-9adf-4249-b4ff-f329659c4149:final:005"
   ],
   "direction": "negative",
   "paper_ids": [
-    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+    "047df938-9adf-4249-b4ff-f329659c4149"
   ],
   "singleton": true,
   "cluster_id": 18,
-  "representative": "The review's evidence base did not establish applicability to low-income countries, limiting generalizability.",
+  "representative": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization requirements for GLP-1 receptor agonist prescriptions.",
   "section_contract": {
-    "core_claim": "The review's evidence base did not establish applicability to low-income countries, limiting generalizability.",
+    "core_claim": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization requirements for GLP-1 receptor agonist prescriptions.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:021",
-        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:005",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "evidences": [
           {
-            "text": "It is therefore unclear whether the results would apply to low-income countries.",
-            "type": "empirical",
-            "quote": "It is therefore unclear whether the results would apply to low-income countries.",
-            "strength": 3,
-            "datapoints": [],
+            "text": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, with Medicare part D requiring 100% of GLP-1 receptor agonist prescriptions to undergo prior authorization [33].",
+            "type": "statistical",
+            "quote": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, with Medicare part D requiring 100% of GLP-1 receptor agonist prescriptions to undergo prior authorization [33].",
+            "strength": 4,
+            "datapoints": [
+              "100%"
+            ],
             "provenance": {
-              "char_end": 1496,
-              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026",
-              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-              "char_start": 1416,
-              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+              "char_end": 1872,
+              "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0035",
+              "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+              "char_start": 1581,
+              "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
               "source_type": "text",
-              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026, chars=1416-1496"
+              "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+              "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:040, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0035, chars=1581-1872"
             }
           }
         ],
-        "claim_text": "The review's evidence base did not establish applicability to low-income countries, limiting generalizability.",
-        "datapoints": [],
+        "claim_text": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization requirements for GLP-1 receptor agonist prescriptions.",
+        "datapoints": [
+          "100%"
+        ],
         "provenance": {
-          "char_end": 1496,
-          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026",
-          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-          "char_start": 1416,
-          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+          "char_end": 1872,
+          "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0035",
+          "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+          "char_start": 1581,
+          "section_id": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
           "source_type": "text",
-          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0026, chars=1416-1496"
+          "location_hint": "047df938-9adf-4249-b4ff-f329659c4149:section:040",
+          "precise_location": "section=047df938-9adf-4249-b4ff-f329659c4149:section:040, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0035, chars=1581-1872"
         },
-        "exact_quote": "It is therefore unclear whether the results would apply to low-income countries.",
+        "exact_quote": "Currently, resources needed to support medical weight management are considered substantial due to obfuscated health care costs, high list prices [32], and administrative burden, with Medicare part D requiring 100% of GLP-1 receptor agonist prescriptions to undergo prior authorization [33].",
         "is_full_text": true,
-        "local_confidence": 0.659,
+        "local_confidence": 0.551,
         "relation_diagnostics": []
       }
     ],
@@ -101,44 +109,72 @@
       {
         "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
         "stance": "ABSENT",
-        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "viability": {
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.0,
+          "token_overlap": 0.023,
           "topic_overlap": 0.0,
           "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.028,
+          "sequence_score": 0.013,
           "shared_anchors": []
         },
         "reason_code": "insufficient_semantic_overlap",
         "authoritative_example": {
           "lane": "authoritative_included",
-          "drugs": [
-            "GLP-1 receptor agonists"
-          ],
+          "drugs": [],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:005",
-          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization re...",
+          "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004",
+          "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+          "claim_text": "Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.",
           "claim_type": "limitation",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
           "topic_terms": [],
-          "section_type": "OTHER",
+          "section_type": "DISCUSSION",
           "theme_bucket": "limitation_signal",
           "outcome_anchors": [],
           "extraction_method": "live-llm"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "GLP-1 receptor agonists"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.051,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.025,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "semaglutide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010",
+          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+          "claim_text": "Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, th...",
+          "claim_type": "mechanism",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "mechanism",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
@@ -147,16 +183,48 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {}
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "GLP-1 receptor agonists"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.056,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.064,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:008",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -164,7 +232,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -209,20 +277,22 @@
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "viability": {
           "same_theme": true,
-          "shared_drugs": [],
+          "shared_drugs": [
+            "GLP-1 receptor agonists"
+          ],
           "shared_topics": [],
-          "token_overlap": 0.0,
+          "token_overlap": 0.032,
           "topic_overlap": 0.0,
-          "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.016,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.021,
           "shared_anchors": []
         },
-        "reason_code": "insufficient_semantic_overlap",
+        "reason_code": "drug_only_without_outcome_alignment",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
@@ -257,10 +327,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -271,8 +338,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.659
+  "global_confidence": 0.551
 }

@@ -1,49 +1,44 @@
 ## Claim Cluster 41
-Core claim: In type 2 diabetes, remission has become a therapeutic goal, and intensive lifestyle interventions targeting about 15% weight loss, along with bariatric surgery, are presented as effective strategies to achieve remission. The proposed mechanism is weight-loss–mediated reversal of the twin-cycle process via loss of ectopic fat in the liver and pancreas, restoring hepatic insulin sensitivity and beta-cell function, while plant-based dietary patterns and behavioural strategies may also support weight-loss–dependent and weight-loss–independent pathways.
-Type: mechanism
+Core claim: In male heart failure patients receiving dapagliflozin, simple post-urination external genital cleaning was reported to significantly reduce the 1-year incidence of male genital fungal infections compared with routine care/control, although the source contains an internal inconsistency in the reported group counts.
+Type: efficacy
 Direction: positive
-Global confidence: 0.723
+Global confidence: 0.566
 
 Supporting papers:
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74
   - Stance: AGREE
-  - Claim: In type 2 diabetes, remission has become a therapeutic goal, and intensive lifestyle interventions targeting about 15% weight loss, along with bariatric surgery, are presented as effective strategies to achieve remission. The proposed mechanism is weight-loss–mediated reversal of the twin-cycle process via loss of ectopic fat in the liver and pancreas, restoring hepatic insulin sensitivity and beta-cell function, while plant-based dietary patterns and behavioural strategies may also support weight-loss–dependent and weight-loss–independent pathways.
-  - Quote: With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways.
-  - Data points: 15%
-  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011, chars=0-711
+  - Claim: In male heart failure patients receiving dapagliflozin, simple post-urination external genital cleaning was reported to significantly reduce the 1-year incidence of male genital fungal infections compared with routine care/control, although the source contains an internal inconsistency in the reported group counts.
+  - Quote: During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control group, and the diference was statistically signifcant ( ² = 10.07 , P = 0.002 ) ).
+  - Data points: 5 (0.75%) vs 21 (3.14%), χ² = 10.07, P = 0.002
+  - Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:020; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:020, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010, chars=0-260
   - Evidence:
-    - Quote: With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways.
-      Data points: 15%
-      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011, chars=0-711
+    - Quote: During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control group, and the diference was statistically signifcant ( ² = 10.07 , P = 0.002 ) ).
+      Data points: 5 (0.75%) vs 21 (3.14%), χ² = 10.07, P = 0.002
+      Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:020; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:020, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010, chars=0-260
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 1}
-  - Nearby excluded FinalClaims:
-    - 047df938-9adf-4249-b4ff-f329659c4149:final:011 :: needs_contract_change :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 1}
-  - Nearby excluded FinalClaims:
-    - 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001 :: needs_contract_change :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'safe_to_exclude_from_cross_paper': 2}
-  - Nearby excluded FinalClaims:
-    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006 :: safe_to_exclude_from_cross_paper :: Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...
-    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002 :: safe_to_exclude_from_cross_paper :: Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:011 :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001 :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:007 :: Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004 :: In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:009 -> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004
+  - Explanation: The first claim concerns a hygiene intervention reducing genital fungal infections in dapagliflozin users, while the second concerns dapagliflozin improving 6MWT distance versus placebo in HFpEF; they address different outcomes and interventions.
+  - Shared surface: drugs=['SGLT2 inhibitors', 'dapagliflozin']; anchors=[]; topics=['heart_failure']; similarity=0.316

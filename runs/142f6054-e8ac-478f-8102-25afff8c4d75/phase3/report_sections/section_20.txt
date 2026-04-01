@@ -1,44 +1,52 @@
 ## Claim Cluster 20
-Core claim: For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.
-Type: methodological
-Direction: neutral
-Global confidence: 0.867
+Core claim: In adults with overweight or obesity and HFpEF, GLP-1 receptor agonists probably produce a small reduction in composite heart failure events.
+Type: efficacy
+Direction: positive
+Global confidence: 0.585
 
 Supporting papers:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149
   - Stance: AGREE
-  - Claim: For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.
-  - Quote: Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].
-  - Data points: 95%
-  - Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=394-473
+  - Claim: In adults with overweight or obesity and HFpEF, GLP-1 receptor agonists probably produce a small reduction in composite heart failure events.
+  - Quote: Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; high certainty; 1 study, n = 17,604 ) .
+  - Data points: about 7 fewer per 1000, 95% CI 12 fewer to 1 fewer, high certainty, 1 study, n = 17,604
+  - Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:027; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:027, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0019, chars=50-269
   - Evidence:
-    - Quote: Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].
-      Data points: 95%
-      Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=394-473
+    - Quote: Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; high certainty; 1 study, n = 17,604 ) .
+      Data points: about 7 fewer per 1000, 95% CI 12 fewer to 1 fewer, high certainty, 1 study, n = 17,604
+      Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:027; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:027, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0019, chars=50-269
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
 - Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_contract_change': 4}
+  - Nearby excluded FinalClaims:
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:005 :: needs_contract_change :: In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:004 :: needs_contract_change :: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...
 - Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:001 :: In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantl...
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'safe_to_exclude_from_cross_paper': 1}
-  - Nearby excluded FinalClaims:
-    - d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:012 :: safe_to_exclude_from_cross_paper :: For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: The first claim concerns GLP-1 receptor agonists reducing heart failure events in HFpEF, whereas the second concerns intensive lifestyle intervention causing type 2 diabetes remission. They address different interventions and different outcomes.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.424
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:001
+  - Explanation: The first claim is about GLP-1 receptor agonists reducing heart failure events in HFpEF, while the second describes the design of a plant-based lifestyle trial in type 2 diabetes. They address different interventions and outcomes.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.376
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:009 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: Claim A concerns GLP-1 receptor agonists reducing composite heart failure events in HFpEF, while claim B compares two liraglutide doses for weight loss efficacy. They address different outcomes and conclusions.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.373

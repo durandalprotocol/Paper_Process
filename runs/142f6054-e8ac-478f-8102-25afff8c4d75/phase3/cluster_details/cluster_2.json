@@ -2,341 +2,326 @@
   "type": "efficacy",
   "by_paper": [
     {
-      "stance": "AGREE",
-      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:015",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "stance": "REFINE",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "evidences": [
         {
-          "text": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-          "type": "empirical",
-          "quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-          "strength": 3,
-          "datapoints": [],
+          "text": "Khonsari 2015 (62 participants) reported that \"the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) \" at eight weeks' follow-up.",
+          "type": "statistical",
+          "quote": "Khonsari 2015 (62 participants) reported that \"the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) \" at eight weeks' follow-up.",
+          "strength": 4,
+          "datapoints": [
+            "RR 4.09",
+            "95% CI 1.82 to 9.18",
+            "p < 0.001"
+          ],
           "provenance": {
-            "char_end": 648,
-            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "char_start": 476,
-            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+            "char_end": 2068,
+            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
+            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+            "char_start": 1788,
+            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
             "source_type": "text",
-            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015, chars=1788-2068"
           }
         }
       ],
-      "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
-      "datapoints": [],
+      "claim_text": "At eight weeks, the control group had a 4.09-fold higher risk of low medication adherence than the intervention group (RR 4.09, 95% CI 1.82 to 9.18; p < 0.001).",
+      "datapoints": [
+        "RR 4.09",
+        "95% CI 1.82 to 9.18",
+        "p < 0.001"
+      ],
       "provenance": {
-        "char_end": 648,
-        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "char_start": 476,
-        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+        "char_end": 2068,
+        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
+        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+        "char_start": 1788,
+        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
         "source_type": "text",
-        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015, chars=1788-2068"
       },
-      "exact_quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+      "exact_quote": "Khonsari 2015 (62 participants) reported that \"the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) \" at eight weeks' follow-up.",
       "is_full_text": true,
-      "local_confidence": 0.895,
+      "local_confidence": 0.979,
       "relation_diagnostics": []
     },
     {
-      "stance": "AGREE",
-      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "stance": "REFINE",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
       "evidences": [
         {
-          "text": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-          "type": "empirical",
-          "quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-          "strength": 3,
-          "datapoints": [],
+          "text": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).",
+          "type": "statistical",
+          "quote": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).",
+          "strength": 4,
+          "datapoints": [
+            "72.75% vs 63.23%",
+            "P<0.001"
+          ],
           "provenance": {
-            "char_end": 648,
-            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "char_start": 476,
-            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+            "char_end": 1114,
+            "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+            "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+            "char_start": 1010,
+            "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
             "source_type": "text",
-            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+            "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+            "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114"
           }
         }
       ],
-      "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
-      "datapoints": [],
+      "claim_text": "In the 1-year dapagliflozin study, the test group had significantly higher medication adherence than controls (72.75% vs 63.23%).",
+      "datapoints": [
+        "72.75% vs 63.23%",
+        "P<0.001"
+      ],
       "provenance": {
-        "char_end": 648,
-        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "char_start": 476,
-        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+        "char_end": 1114,
+        "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+        "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+        "char_start": 1010,
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
         "source_type": "text",
-        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+        "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+        "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114"
       },
-      "exact_quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+      "exact_quote": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).",
       "is_full_text": true,
-      "local_confidence": 0.894,
+      "local_confidence": 0.924,
       "relation_diagnostics": []
     },
     {
-      "stance": "AGREE",
-      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:003",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "stance": "REFINE",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
       "evidences": [
         {
-          "text": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+          "text": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.",
           "type": "empirical",
-          "quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+          "quote": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.",
           "strength": 3,
           "datapoints": [],
           "provenance": {
-            "char_end": 648,
-            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "char_start": 476,
-            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+            "char_end": 181,
+            "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+            "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+            "char_start": 0,
+            "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
             "source_type": "text",
-            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+            "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+            "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181"
           }
         }
       ],
-      "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
+      "claim_text": "In healthy Chinese subjects, HBM9378 was safe and well tolerated after single subcutaneous dosing, and its long half-life may allow less frequent dosing and potentially improve adherence compared with existing therapies such as tezepelumab.",
       "datapoints": [],
       "provenance": {
-        "char_end": 648,
-        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "char_start": 476,
-        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+        "char_end": 181,
+        "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+        "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+        "char_start": 0,
+        "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
         "source_type": "text",
-        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+        "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+        "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181"
       },
-      "exact_quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+      "exact_quote": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.",
       "is_full_text": true,
-      "local_confidence": 0.892,
+      "local_confidence": 0.826,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "047df938-9adf-4249-b4ff-f329659c4149:final:015",
-    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011",
-    "6b096273-6ddd-406f-838d-753be2b99ff0:final:003"
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019",
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:002",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:004",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:006",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:010",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:012",
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006"
   ],
   "direction": "positive",
   "paper_ids": [
-    "047df938-9adf-4249-b4ff-f329659c4149",
-    "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-    "6b096273-6ddd-406f-838d-753be2b99ff0"
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "8600173d-3f5a-454b-8a18-1616e2f83a74",
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
   ],
   "cluster_id": 2,
-  "representative": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
+  "representative": "At eight weeks, the control group had a 4.09-fold higher risk of low medication adherence than the intervention group (RR 4.09, 95% CI 1.82 to 9.18; p < 0.001).",
   "section_contract": {
-    "core_claim": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
+    "core_claim": "At eight weeks, the control group had a 4.09-fold higher risk of low medication adherence than the intervention group (RR 4.09, 95% CI 1.82 to 9.18; p < 0.001).",
     "opposing_papers": [],
     "supporting_papers": [
       {
-        "stance": "AGREE",
-        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "stance": "REFINE",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "evidences": [
           {
-            "text": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-            "type": "empirical",
-            "quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-            "strength": 3,
-            "datapoints": [],
+            "text": "Khonsari 2015 (62 participants) reported that \"the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) \" at eight weeks' follow-up.",
+            "type": "statistical",
+            "quote": "Khonsari 2015 (62 participants) reported that \"the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) \" at eight weeks' follow-up.",
+            "strength": 4,
+            "datapoints": [
+              "RR 4.09",
+              "95% CI 1.82 to 9.18",
+              "p < 0.001"
+            ],
             "provenance": {
-              "char_end": 648,
-              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "char_start": 476,
-              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+              "char_end": 2068,
+              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
+              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+              "char_start": 1788,
+              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
               "source_type": "text",
-              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015, chars=1788-2068"
             }
           }
         ],
-        "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
-        "datapoints": [],
+        "claim_text": "At eight weeks, the control group had a 4.09-fold higher risk of low medication adherence than the intervention group (RR 4.09, 95% CI 1.82 to 9.18; p < 0.001).",
+        "datapoints": [
+          "RR 4.09",
+          "95% CI 1.82 to 9.18",
+          "p < 0.001"
+        ],
         "provenance": {
-          "char_end": 648,
-          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "char_start": 476,
-          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+          "char_end": 2068,
+          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
+          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+          "char_start": 1788,
+          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
           "source_type": "text",
-          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083",
+          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015, chars=1788-2068"
         },
-        "exact_quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters."
+        "exact_quote": "Khonsari 2015 (62 participants) reported that \"the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) \" at eight weeks' follow-up."
       },
       {
-        "stance": "AGREE",
-        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "stance": "REFINE",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "evidences": [
           {
-            "text": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-            "type": "empirical",
-            "quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
-            "strength": 3,
-            "datapoints": [],
+            "text": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).",
+            "type": "statistical",
+            "quote": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).",
+            "strength": 4,
+            "datapoints": [
+              "72.75% vs 63.23%",
+              "P<0.001"
+            ],
             "provenance": {
-              "char_end": 648,
-              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "char_start": 476,
-              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+              "char_end": 1114,
+              "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+              "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+              "char_start": 1010,
+              "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
               "source_type": "text",
-              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+              "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+              "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114"
             }
           }
         ],
-        "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
-        "datapoints": [],
+        "claim_text": "In the 1-year dapagliflozin study, the test group had significantly higher medication adherence than controls (72.75% vs 63.23%).",
+        "datapoints": [
+          "72.75% vs 63.23%",
+          "P<0.001"
+        ],
         "provenance": {
-          "char_end": 648,
-          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "char_start": 476,
-          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+          "char_end": 1114,
+          "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+          "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+          "char_start": 1010,
+          "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
           "source_type": "text",
-          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+          "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004",
+          "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114"
         },
-        "exact_quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters."
+        "exact_quote": "Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 )."
       },
       {
-        "stance": "AGREE",
-        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "stance": "REFINE",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
         "evidences": [
           {
-            "text": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+            "text": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.",
             "type": "empirical",
-            "quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.",
+            "quote": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.",
             "strength": 3,
             "datapoints": [],
             "provenance": {
-              "char_end": 648,
-              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "char_start": 476,
-              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+              "char_end": 181,
+              "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+              "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+              "char_start": 0,
+              "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
               "source_type": "text",
-              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+              "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+              "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181"
             }
           }
         ],
-        "claim_text": "Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.",
+        "claim_text": "In healthy Chinese subjects, HBM9378 was safe and well tolerated after single subcutaneous dosing, and its long half-life may allow less frequent dosing and potentially improve adherence compared with existing therapies such as tezepelumab.",
         "datapoints": [],
         "provenance": {
-          "char_end": 648,
-          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "char_start": 476,
-          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+          "char_end": 181,
+          "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+          "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+          "char_start": 0,
+          "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
           "source_type": "text",
-          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648"
+          "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+          "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181"
         },
-        "exact_quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters."
+        "exact_quote": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies."
       }
     ],
     "unrelated_or_absent_papers": [
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
-          "safe_to_exclude_from_cross_paper": 4
-        }
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:006",
-            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-            "claim_text": "In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...",
-            "claim_type": "comparison",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [],
-            "section_type": "OTHER",
-            "theme_bucket": "weight_loss_effect",
-            "outcome_anchors": [
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:005",
-            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-            "claim_text": "In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...",
-            "claim_type": "epidemiological",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "diabetes"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "weight_loss_effect",
-            "outcome_anchors": [
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
-            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-            "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "diabetes"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "weight_loss_effect",
-            "outcome_anchors": [
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
+        "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6
+          "needs_contract_change": 4,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 2
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -344,57 +329,18 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "safe_to_exclude_from_cross_paper": 2
-        }
-      },
-      {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
-        "stance": "ABSENT",
-        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.0,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.018,
-          "shared_anchors": [
-            "glycemic_control"
-          ]
-        },
-        "reason_code": "disjoint_drugs",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "liraglutide 1.2mg",
-            "sulfonylureas"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008",
-          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-          "claim_text": "There was no statistically significant difference in HbA1c reduction between liraglutide 1.8 mg and sulfonylureas.",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "glycemic_control",
-          "outcome_anchors": [
-            "glycemic_control"
-          ],
-          "extraction_method": "live-llm"
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
@@ -402,22 +348,19 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
   "cross_paper_stats": {
-    "papers_agree": 3,
-    "papers_refine": 0,
-    "agreement_ratio": 1.0,
+    "papers_agree": 0,
+    "papers_refine": 3,
+    "agreement_ratio": 0.0,
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 7,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 3.667,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.894
+  "global_confidence": 0.83
 }

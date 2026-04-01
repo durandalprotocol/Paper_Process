@@ -1,106 +1,42 @@
 ## Claim Cluster 4
-Core claim: Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, thereby improving appetite control and producing weight loss.
-Type: mechanism
-Direction: positive
-Global confidence: 0.873
+Core claim: Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.
+Type: limitation
+Direction: neutral
+Global confidence: 0.661
 
 Supporting papers:
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a
   - Stance: AGREE
-  - Claim: Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, thereby improving appetite control and producing weight loss.
-  - Quote: Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.
+  - Claim: Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.
+  - Quote: In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.
   - Data points: none
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=924-1154
+  - Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028, chars=646-771
   - Evidence:
-    - Quote: Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.
+    - Quote: In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.
       Data points: none
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=924-1154
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
-  - Stance: AGREE
-  - Claim: Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, thereby improving appetite control and producing weight loss.
-  - Quote: Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.
-  - Data points: none
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=924-1154
-  - Evidence:
-    - Quote: Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.
-      Data points: none
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=924-1154
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0
-  - Stance: AGREE
-  - Claim: Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, thereby improving appetite control and producing weight loss.
-  - Quote: Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.
-  - Data points: none
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=924-1154
-  - Evidence:
-    - Quote: Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.
-      Data points: none
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=924-1154
+      Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028, chars=646-771
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 6}
-  - Nearby excluded FinalClaims:
-    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
-    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:005 :: needs_contract_change :: In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...
-    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:004 :: needs_contract_change :: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[insufficient_semantic_overlap] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:005 :: Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization re...
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 1}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003 :: safe_to_exclude_from_cross_paper :: In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used...
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 1}
-  - Nearby excluded FinalClaims:
-    - d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:009 :: needs_contract_change :: In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists we...
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[insufficient_semantic_overlap] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
-  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:044 and remained aligned after Phase1D review.
-  - Shared surface: drugs=['GLP-1 receptor agonists', 'semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.98
-- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
-  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:044 and remained aligned after Phase1D review.
-  - Shared surface: drugs=['GLP-1 receptor agonists', 'semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.98
-- AGREE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
-  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:044 and remained aligned after Phase1D review.
-  - Shared surface: drugs=['GLP-1 receptor agonists', 'semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.98
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
-  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.022, sequence=0.053, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.341
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
-  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.022, sequence=0.053, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.341
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
-  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.019, sequence=0.037, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.306
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
-  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.019, sequence=0.037, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.306
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
-  - Explanation: Shared theme 'achieve' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.019, sequence=0.068, directions negative/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.284
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004
-  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.019, sequence=0.004, directions positive/negative.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.277
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:007
-  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'semaglutide'] at token_overlap=0.056, sequence=0.051, directions positive/negative.
-  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.211
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
-  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'semaglutide'] at token_overlap=0.056, sequence=0.051, directions positive/negative.
-  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.211
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:007
-  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'semaglutide'] at token_overlap=0.056, sequence=0.051, directions positive/negative.
-  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.211
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
-  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'semaglutide'] at token_overlap=0.056, sequence=0.051, directions positive/negative.
-  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.211
-- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:002 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002
-  - Explanation: Shared theme 'mechanism' with shared drugs ['GLP-1 receptor agonists'] anchors ['weight_loss'] and shared tokens ['agonists', 'glp', 'semaglutide'] at token_overlap=0.056, sequence=0.051, directions positive/negative.
-  - Shared surface: drugs=['GLP-1 receptor agonists']; anchors=['weight_loss']; topics=[]; similarity=0.211
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

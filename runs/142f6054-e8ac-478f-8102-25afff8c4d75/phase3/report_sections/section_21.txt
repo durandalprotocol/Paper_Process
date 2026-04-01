@@ -1,53 +1,52 @@
 ## Claim Cluster 21
-Core claim: The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with monogenic obesity syndromes, citing moderate-certainty evidence.
+Core claim: In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may moderately reduce overall osteoarthritis symptoms as measured by the WOMAC total score.
 Type: efficacy
 Direction: positive
-Global confidence: 0.82
+Global confidence: 0.582
 
 Supporting papers:
 - Paper: 047df938-9adf-4249-b4ff-f329659c4149
   - Stance: AGREE
-  - Claim: The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with monogenic obesity syndromes, citing moderate-certainty evidence.
-  - Quote: Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.
-  - Data points: moderate-certainty evidence
-  - Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:002; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:002, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0001, chars=792-929
+  - Claim: In adults with overweight or obesity and osteoarthritis, GLP-1 treatment may moderately reduce overall osteoarthritis symptoms as measured by the WOMAC total score.
+  - Quote: Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).
+  - Data points: {'measure': 'WOMAC total score', 'effect': 'mean difference', 'value': '-8.16 points', 'ci': '95% CI -11.90 to -4.40', 'certainty': 'very low', 'studies': 2, 'n': 560}
+  - Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:029; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:029, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0022, chars=59-334
   - Evidence:
-    - Quote: Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence.
-      Data points: moderate-certainty evidence
-      Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:002; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:002, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0001, chars=792-929
+    - Quote: Overall osteoarthritis symptoms (WOMAC total, 0-96): GLP-1 treatment may result in a moderate reduction of overall symptoms, with about 8 points lower on the WOMAC total score (mean difference - 8.16 points; 95% CI − 11.90 to − 4.40; very low certainty; 2 studies, n = 560 ).
+      Data points: {'measure': 'WOMAC total score', 'effect': 'mean difference', 'value': '-8.16 points', 'ci': '95% CI -11.90 to -4.40', 'certainty': 'very low', 'studies': 2, 'n': 560}
+      Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:029; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:029, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0022, chars=59-334
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 1}
-  - Nearby excluded FinalClaims:
-    - 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001 :: needs_contract_change :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 6}
+  - Excluded categories: {'needs_contract_change': 4}
   - Nearby excluded FinalClaims:
-    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
     - 43f27450-d478-44c8-a971-ab65e99e00b4:final:005 :: needs_contract_change :: In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
     - 43f27450-d478-44c8-a971-ab65e99e00b4:final:004 :: needs_contract_change :: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...
 - Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
+  - Excluded categories: {'needs_authoritative_triage': 1}
 - Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:013 :: In this meta-analysis, liraglutide 1.8 mg resulted in a mean weight reduction of -2.81 kg compared with OADs, which is more substantial than the -2.56 kg reduction reported in a...
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
-  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide', 'tirzepatide'] anchors ['weight_loss'] and shared tokens ['semaglutide', 'tirzepatide'] at token_overlap=0.062, sequence=0.049, directions positive/positive.
-  - Shared surface: drugs=['semaglutide', 'tirzepatide']; anchors=['weight_loss']; topics=[]; similarity=0.386
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004
-  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.024, sequence=0.016, directions positive/negative.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.267
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: The first claim concerns GLP-1 treatment improving osteoarthritis symptoms, while the second concerns intensive lifestyle intervention inducing type 2 diabetes remission. They address different interventions and different clinical outcomes.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.423
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:001
+  - Explanation: Claim A concerns GLP-1 treatment potentially reducing osteoarthritis symptoms, whereas claim B describes the design of a randomized lifestyle intervention trial in type 2 diabetes. They address different interventions and outcomes, so they are not directly comparable.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.378
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:012 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: Claim A concerns GLP-1 treatment improving osteoarthritis symptoms, while claim B compares two liraglutide doses for weight-loss efficacy; they address different outcomes and conclusions.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.377

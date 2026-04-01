@@ -1,42 +1,44 @@
 ## Claim Cluster 39
-Core claim: Participants’ individualized weight-maintenance calorie goals were calculated using the Mifflin St. Jeor equation based on age, sex, weight, and height with adjustment for physical activity, and participants had the option to remain on 1 TDR product per day for the remainder of the trial.
-Type: epidemiological
-Direction: neutral
-Global confidence: 0.473
+Core claim: In male heart failure patients treated with dapaglifozin, post-urination external genital cleaning was effective in reducing genital fungal infections while also alleviating medication concerns and strengthening medication beliefs.
+Type: efficacy
+Direction: positive
+Global confidence: 0.775
 
 Supporting papers:
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74
   - Stance: AGREE
-  - Claim: Participants’ individualized weight-maintenance calorie goals were calculated using the Mifflin St. Jeor equation based on age, sex, weight, and height with adjustment for physical activity, and participants had the option to remain on 1 TDR product per day for the remainder of the trial.
-  - Quote: Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.
-  - Data points: 55 Participants
-  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:018; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:018, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006, chars=519-714
+  - Claim: In male heart failure patients treated with dapaglifozin, post-urination external genital cleaning was effective in reducing genital fungal infections while also alleviating medication concerns and strengthening medication beliefs.
+  - Quote: Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs.
+  - Data points: none
+  - Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:025; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:025, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019, chars=157-316
   - Evidence:
-    - Quote: Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.
-      Data points: 55 Participants
-      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:018; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:018, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006, chars=519-714
+    - Quote: Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs.
+      Data points: none
+      Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:025; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:025, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019, chars=157-316
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:011 :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001 :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:007 :: Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004 :: In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:007 -> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004
+  - Explanation: The first claim concerns a hygiene intervention reducing genital fungal infections and improving medication perceptions in men on dapagliflozin, whereas the second concerns dapagliflozin improving exercise capacity versus placebo in HFpEF. They address different outcomes and conclusions.
+  - Shared surface: drugs=['SGLT2 inhibitors', 'dapagliflozin']; anchors=[]; topics=['heart_failure']; similarity=0.319

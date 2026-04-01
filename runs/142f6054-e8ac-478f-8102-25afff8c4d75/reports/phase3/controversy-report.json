@@ -18,7 +18,7 @@
     "controversy_count": 0
   },
   "degraded": false,
-  "generated_at": "2026-04-01T02:57:24Z",
+  "generated_at": "2026-04-01T04:03:43Z",
   "quality_flag": null,
   "controversies": [],
   "authority": {
@@ -27,7 +27,7 @@
     "phase": "phase3",
     "artifact_name": "controversy-report",
     "projection_source": "phase3.artifacts",
-    "generated_at": "2026-04-01T02:57:24Z",
+    "generated_at": "2026-04-01T04:03:43Z",
     "upstream_snapshots": {
       "phase1": "phase1.paper_extractions",
       "phase2": "phase2.artifacts"

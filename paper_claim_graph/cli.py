@@ -411,6 +411,15 @@ def run_authoritative_snapshot(
             "multi_paper_cluster_ratio": clusters.get("summary", {}).get(
                 "multi_paper_cluster_ratio", 0.0
             ),
+            "authoritative_synthesis_coverage_ratio": clusters.get(
+                "gate_summary", {}
+            ).get("authoritative_synthesis_coverage_ratio", 0.0),
+            "authoritative_linked_claim_count": clusters.get("gate_summary", {}).get(
+                "authoritative_linked_claim_count", 0
+            ),
+            "authoritative_unlinked_claim_count": clusters.get("gate_summary", {}).get(
+                "authoritative_unlinked_claim_count", 0
+            ),
         },
         "paper_pair_blocked_reasons": {
             pair.get("paper_pair"): {
@@ -2299,10 +2308,20 @@ def _evaluate_phase3_gate(
     warnings: list[str] = []
     paper_count = len(manifest["papers"])
     cluster_items = clusters.get("clusters", [])
+    gate_summary = clusters.get("gate_summary", {}) or {}
     independent_only = bool(clusters.get("summary", {}).get("independent_only"))
     relation_count = int(clusters.get("summary", {}).get("relation_count", 0))
     linked_relation_count = int(
         clusters.get("summary", {}).get("linked_relation_count", 0)
+    )
+    authoritative_multi_paper_cluster_count = int(
+        gate_summary.get("authoritative_multi_paper_cluster_count", 0)
+    )
+    authoritative_synthesis_coverage_ratio = float(
+        gate_summary.get(
+            "authoritative_synthesis_coverage_ratio",
+            clusters.get("summary", {}).get("multi_paper_cluster_ratio", 0.0),
+        )
     )
     if paper_count > 1:
         multi_paper_clusters = [
@@ -2316,11 +2335,11 @@ def _evaluate_phase3_gate(
                 warnings.append("P3-G01-honest-sparse-independent-only")
             else:
                 failures.append("P3-G01-independent-only")
-        elif linked_relation_count > 0 and not multi_paper_clusters:
+        elif linked_relation_count > 0 and authoritative_multi_paper_cluster_count <= 0:
             failures.append("P3-G01")
         elif (
-            multi_paper_clusters
-            and len(multi_paper_clusters) / max(1, len(cluster_items)) < 0.3
+            authoritative_multi_paper_cluster_count > 0
+            and authoritative_synthesis_coverage_ratio < 0.3
         ):
             failures.append("P3-G01")
     if final_output.get("summary", {}).get("claims_without_cluster_count", 0) > 0:
@@ -2426,6 +2445,11 @@ def _evaluate_phase3_gate(
             )
             if paper_count > 1
             else [],
+            "authoritative_multi_paper_cluster_count": authoritative_multi_paper_cluster_count,
+            "authoritative_synthesis_coverage_ratio": authoritative_synthesis_coverage_ratio,
+            "report_multi_paper_cluster_ratio": float(
+                clusters.get("summary", {}).get("multi_paper_cluster_ratio", 0.0)
+            ),
         },
     }
 

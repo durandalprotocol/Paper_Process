@@ -1,42 +1,40 @@
 ## Claim Cluster 81
-Core claim: In CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a significantly lower 90-day recurrent stroke risk than clopidogrel-ASA in patients with low insulin resistance, but not in patients with high insulin resistance, indicating effect modification by insulin resistance.
-Type: comparison
-Direction: mixed
-Global confidence: 0.582
+Core claim: In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, patients with low insulin resistance had greater benefit from ticagrelor-ASA than from clopidogrel-ASA, suggesting that insulin resistance assessed by eGDR and other convenient clinical parameters may help guide individualized antiplatelet therapy.
+Type: epidemiological
+Direction: positive
+Global confidence: 0.742
 
 Supporting papers:
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c
   - Stance: AGREE
-  - Claim: In CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor-ASA was associated with a significantly lower 90-day recurrent stroke risk than clopidogrel-ASA in patients with low insulin resistance, but not in patients with high insulin resistance, indicating effect modification by insulin resistance.
-  - Quote: Compared with clopidogrel-ASA, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group (71[ 7.8% ]v. 36\left[ 3.9% \right]; HR 0.52,95%CI 0.34 to 0.79), while there was no apparent difference in the high-insulin resistance group (120[ 7.7% ]v. 120[ 7.7% ]]; HR 0.96,95%CI 0.74 to 1.24;p = 0.01for interaction) (Table 2, Figure 2, and Appendix 1, Figure S2).
-  - Data points: HR 0.52, 95% CI 0.34 to 0.79, HR 0.96, 95% CI 0.74 to 1.24, p = 0.01 for interaction
-  - Provenance: source_type=text; source_id=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006; precise_location=section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0008, chars=0-418
+  - Claim: In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, patients with low insulin resistance had greater benefit from ticagrelor-ASA than from clopidogrel-ASA, suggesting that insulin resistance assessed by eGDR and other convenient clinical parameters may help guide individualized antiplatelet therapy.
+  - Quote: Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.
+  - Data points: none
+  - Provenance: source_type=text; source_id=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002; precise_location=section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=1501-1598
   - Evidence:
-    - Quote: Compared with clopidogrel-ASA, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group (71[ 7.8% ]v. 36\left[ 3.9% \right]; HR 0.52,95%CI 0.34 to 0.79), while there was no apparent difference in the high-insulin resistance group (120[ 7.7% ]v. 120[ 7.7% ]]; HR 0.96,95%CI 0.74 to 1.24;p = 0.01for interaction) (Table 2, Figure 2, and Appendix 1, Figure S2).
-      Data points: HR 0.52, 95% CI 0.34 to 0.79, HR 0.96, 95% CI 0.74 to 1.24, p = 0.01 for interaction
-      Provenance: source_type=text; source_id=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006; precise_location=section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0008, chars=0-418
+    - Quote: Insulin resistance biomarkers have a potential role in optimal selection of antiplatelet therapy.
+      Data points: none
+      Provenance: source_type=text; source_id=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002; precise_location=section=d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002, chunk=d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001, chars=1501-1598
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
 - Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
 - Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
 - Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
+  - Excluded categories: {'needs_authoritative_triage': 1}
 - Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
 - Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 
 Cross-paper relation narrative:
 - No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

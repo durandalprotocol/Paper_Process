@@ -1,53 +1,53 @@
 {
-  "type": "safety",
+  "type": "epidemiological",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:011",
       "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
       "evidences": [
         {
-          "text": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+          "text": "The overall incidence of ADA was 5.0% (2/40).",
           "type": "statistical",
-          "quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+          "quote": "The overall incidence of ADA was 5.0% (2/40).",
           "strength": 4,
           "datapoints": [
-            "or 2"
+            "5.0%"
           ],
           "provenance": {
-            "char_end": 353,
-            "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
-            "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-            "char_start": 207,
-            "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+            "char_end": 408,
+            "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
+            "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+            "char_start": 363,
+            "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
             "source_type": "text",
-            "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-            "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
+            "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+            "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
           }
         }
       ],
-      "claim_text": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
+      "claim_text": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
       "datapoints": [
-        "or 2"
+        "5.0%"
       ],
       "provenance": {
-        "char_end": 353,
-        "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
-        "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-        "char_start": 207,
-        "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+        "char_end": 408,
+        "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
+        "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+        "char_start": 363,
+        "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
         "source_type": "text",
-        "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-        "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
+        "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+        "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
       },
-      "exact_quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+      "exact_quote": "The overall incidence of ADA was 5.0% (2/40).",
       "is_full_text": true,
       "local_confidence": 0.551,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:011"
   ],
   "direction": "positive",
   "paper_ids": [
@@ -55,51 +55,51 @@
   ],
   "singleton": true,
   "cluster_id": 58,
-  "representative": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
+  "representative": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
   "section_contract": {
-    "core_claim": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
+    "core_claim": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:003",
+        "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:011",
         "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
         "evidences": [
           {
-            "text": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+            "text": "The overall incidence of ADA was 5.0% (2/40).",
             "type": "statistical",
-            "quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+            "quote": "The overall incidence of ADA was 5.0% (2/40).",
             "strength": 4,
             "datapoints": [
-              "or 2"
+              "5.0%"
             ],
             "provenance": {
-              "char_end": 353,
-              "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
-              "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-              "char_start": 207,
-              "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+              "char_end": 408,
+              "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
+              "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+              "char_start": 363,
+              "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
               "source_type": "text",
-              "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-              "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
+              "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+              "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
             }
           }
         ],
-        "claim_text": "HBM9378 was safe and well tolerated after a single subcutaneous dose of 20 to 900 mg in healthy Chinese subjects. In the HBM9378 dose groups, all treatment-emergent adverse events were Grade 1-2, with no serious adverse events, deaths, discontinuations, injection-site reactions, or evidence of increased safety risk across escalating doses.",
+        "claim_text": "Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.",
         "datapoints": [
-          "or 2"
+          "5.0%"
         ],
         "provenance": {
-          "char_end": 353,
-          "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008",
-          "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-          "char_start": 207,
-          "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
+          "char_end": 408,
+          "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
+          "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+          "char_start": 363,
+          "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
           "source_type": "text",
-          "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014",
-          "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:014, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0008, chars=207-353"
+          "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017",
+          "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408"
         },
-        "exact_quote": "All TEAEs in the HBM9378 dose groups were Grade 1 or 2 in severity; no SAEs, deaths, or TEAEs leading to discontinuation of HBM9378 were reported.",
+        "exact_quote": "The overall incidence of ADA was 5.0% (2/40).",
         "is_full_text": true,
         "local_confidence": 0.551,
         "relation_diagnostics": []
@@ -112,81 +112,22 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "placebo"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.025,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.026,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "placebo",
-            "semaglutide"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:017",
-          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.",
-          "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "weight_loss_vs_placebo",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.07,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.015,
-          "shared_anchors": []
-        },
-        "reason_code": "disjoint_drugs",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "semaglutide"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008",
-          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-          "claim_text": "In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.",
-          "claim_type": "safety",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "safety_signal",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -194,48 +135,16 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "placebo"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.024,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.029,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "GLP-1 receptor agonists",
-            "placebo"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:008",
-          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-          "claim_text": "In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.",
-          "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "ABSTRACT",
-          "theme_bucket": "weight_loss_effect",
-          "outcome_anchors": [
-            "weight_loss"
-          ],
-          "extraction_method": "live-llm"
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -243,126 +152,35 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
-        }
-      },
-      {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
-        "stance": "ABSENT",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "triage_reviewable",
-            "drugs": [
-              "SGLT2 inhibitors",
-              "dapagliflozin",
-              "placebo"
-            ],
-            "reason": "supplementary_method_relation_facing_claim_requires_triage",
-            "category": "needs_authoritative_triage",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
-            "claim_type": "comparison",
-            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
-            "topic_terms": [
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "functional_capacity",
-            "outcome_anchors": [
-              "functional_capacity"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          }
-        ],
-        "excluded_category_counts": {
           "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "placebo"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.038,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.012,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "GLTs",
-            "OADs",
-            "liraglutide 1.2 mg",
-            "placebo"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014",
-          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-          "claim_text": "Low-dose liraglutide 1.2 mg significantly reduced weight versus OADs and placebo, while the comparison with GLTs was not statistically significant.",
-          "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "DISCUSSION",
-          "theme_bucket": "glycemic_control",
-          "outcome_anchors": [
-            "glycemic_control"
-          ],
-          "extraction_method": "live-llm"
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.029,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.018,
-          "shared_anchors": []
-        },
-        "reason_code": "disjoint_drugs",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "clopidogrel-ASA",
-            "ticagrelor-ASA"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003",
-          "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-          "claim_text": "In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without in...",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [
-            "antiplatelet_therapy",
-            "stroke"
-          ],
-          "section_type": "CONCLUSION",
-          "theme_bucket": "safety_signal",
-          "outcome_anchors": [
-            "bleeding",
-            "insulin_resistance",
-            "stroke"
-          ],
-          "extraction_method": "live-llm"
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       }
     ]
   },

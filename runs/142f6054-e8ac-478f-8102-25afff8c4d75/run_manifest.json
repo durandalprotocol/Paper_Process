@@ -1,7 +1,7 @@
 {
   "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
   "created_at": "2026-04-01T02:06:55Z",
-  "updated_at": "2026-04-01T02:57:24Z",
+  "updated_at": "2026-04-01T04:03:44Z",
   "workspace_root": "runs/142f6054-e8ac-478f-8102-25afff8c4d75",
   "input_root": "paper-assets",
   "paper_manifest_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/paper-manifest.json",
@@ -1019,8 +1019,8 @@
         "failures": [],
         "warnings": [],
         "metrics": {
-          "relation_count": 425,
-          "contradiction_count": 0,
+          "relation_count": 550,
+          "contradiction_count": 1,
           "claim_count": 133,
           "converged": true
         }
@@ -1043,25 +1043,25 @@
         "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase3/final_report.txt"
       ],
       "gate": {
-        "passed": false,
-        "failures": [
-          "P3-G01"
-        ],
+        "passed": true,
+        "failures": [],
         "warnings": [
           "P3-G04"
         ],
         "metrics": {
-          "cluster_count": 84,
+          "cluster_count": 81,
           "controversy_count": 0,
           "review_rejected_claim_count": 118,
           "final_output_claim_count": 133,
           "closed_loop_passed": true,
           "independent_only_honest_sparse": false,
           "independent_only_suspicious_reasons": [
-            "live_suggestion_disagrees_with_independent",
             "missing_or_illegal_viability_reason",
             "non_independent_relation_present"
-          ]
+          ],
+          "authoritative_multi_paper_cluster_count": 3,
+          "authoritative_synthesis_coverage_ratio": 0.478,
+          "report_multi_paper_cluster_ratio": 0.037
         }
       }
     }
@@ -1083,7 +1083,8 @@
     },
     "phase2": {
       "relation_timeout_sec": null,
-      "feedback_timeout_sec": null
+      "feedback_timeout_sec": null,
+      "l2_concurrency_limit": 64
     },
     "phase3": {
       "report_timeout_sec": null
@@ -1143,11 +1144,9 @@
     "degraded": false,
     "error": ""
   },
-  "invalid_run": true,
-  "blocked_after_phase": "phase3",
-  "gate_failures": [
-    "P3-G01"
-  ],
+  "invalid_run": false,
+  "blocked_after_phase": null,
+  "gate_failures": [],
   "gate_message": "Phase3 hard gate evaluation completed.",
   "run_control": {
     "authority_mode": "db_progress",

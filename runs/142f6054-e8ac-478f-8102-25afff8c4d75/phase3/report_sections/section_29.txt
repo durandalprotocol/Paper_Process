@@ -1,43 +1,44 @@
 ## Claim Cluster 29
-Core claim: In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.
-Type: safety
-Direction: negative
-Global confidence: 0.875
+Core claim: In the REPAIR randomized trial, adults with type 2 diabetes are randomized to standard of care or a 52-week, 2-phase plant-based intensive lifestyle intervention targeting 15% weight loss: a 12-week weight-loss phase using a plant-based total diet replacement, followed by a 40-week weight-maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program and a 52-week (19-session) sustainable behaviour-change curriculum.
+Type: epidemiological
+Direction: neutral
+Global confidence: 0.793
 
 Supporting papers:
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
   - Stance: AGREE
-  - Claim: In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.
-  - Quote: Discontinuation rates of semaglutide due to overall adverse events (AEs) and gastrointestinal-related AEs were 7.4% ( 95% CI 6.0-9.2; I 2:93.6% ) and 4.7% ( 95% CI: 3.7-5.9; I 2:89.6% ), respectively.
-  - Data points: 7.4%, 95% CI 6.0-9.2, 4.7%, 95% CI 3.7-5.9
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0008, chars=0-200
+  - Claim: In the REPAIR randomized trial, adults with type 2 diabetes are randomized to standard of care or a 52-week, 2-phase plant-based intensive lifestyle intervention targeting 15% weight loss: a 12-week weight-loss phase using a plant-based total diet replacement, followed by a 40-week weight-maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program and a 52-week (19-session) sustainable behaviour-change curriculum.
+  - Quote: They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.
+  - Data points: 15%
+  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:004; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:004, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001, chars=950-1330
   - Evidence:
-    - Quote: Discontinuation rates of semaglutide due to overall adverse events (AEs) and gastrointestinal-related AEs were 7.4% ( 95% CI 6.0-9.2; I 2:93.6% ) and 4.7% ( 95% CI: 3.7-5.9; I 2:89.6% ), respectively.
-      Data points: 7.4%, 95% CI 6.0-9.2, 4.7%, 95% CI 3.7-5.9
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0008, chars=0-200
+    - Quote: They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.
+      Data points: 15%
+      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:004; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:004, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001, chars=950-1330
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:001 :: The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with...
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:009 :: In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:001 :: In this phase 1 study of healthy Chinese subjects, HBM9378 had a comparable overall TEAE incidence to placebo, with no evidence of increased safety risk.
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
-- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003 :: In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without in...
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 2}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006 :: safe_to_exclude_from_cross_paper :: Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002 :: safe_to_exclude_from_cross_paper :: Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 
 Cross-paper relation narrative:
-- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+- INDEPENDENT :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:001 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The first claim describes the design of the REPAIR lifestyle intervention trial, while the second compares weight-loss outcomes for two liraglutide doses in the SCALE trial. They concern different interventions and conclusions.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375

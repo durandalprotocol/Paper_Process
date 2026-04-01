@@ -1,72 +1,39 @@
 ## Claim Cluster 7
-Core claim: In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.
+Core claim: Text messaging may have little to no effect on heart rate compared with usual care, but the evidence is very uncertain.
 Type: efficacy
-Direction: negative
-Global confidence: 0.912
+Direction: neutral
+Global confidence: 0.866
 
 Supporting papers:
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
-  - Stance: REFINE
-  - Claim: In a pooled analysis of 5,470 patients with T2DM treated with semaglutide (mostly 1 mg weekly), 38.3% did not achieve HbA1c reduction below 6.5% and 22.5% did not achieve HbA1c reduction below 7%, indicating suboptimal glycemic response in a substantial fraction of patients.
-  - Quote: Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , respectively (Table 2) (Figure 2).
-  - Data points: 38.3%, 95% CI: 30.8-46.5, I2:96.3%, 22.5%, 95% CI: 17.0-29.1, I2:95.7%, n=5470
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0005, chars=342-553
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a
+  - Stance: AGREE
+  - Claim: Text messaging may have little to no effect on heart rate compared with usual care, but the evidence is very uncertain.
+  - Quote: Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.
+  - Data points: MD −0.46 bpm, 95% CI - 1.7495% to 0.82, 12 = 57%, 4 studies, 2946 participants
+  - Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025, chars=383-696
   - Evidence:
-    - Quote: Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , respectively (Table 2) (Figure 2).
-      Data points: 38.3%, 95% CI: 30.8-46.5, I2:96.3%, 22.5%, 95% CI: 17.0-29.1, I2:95.7%, n=5470
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:013, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0005, chars=342-553
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3
-  - Stance: REFINE
-  - Claim: In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.
-  - Quote: In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ),
-  - Data points: mean difference: -7.21 [95% CI: -8.36, -6.06]; p < 0.00001, mean difference: -2.16 [95% CI: -4.26, -0.06]; p = 0.04
-  - Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006, chars=289-492
-  - Evidence:
-    - Quote: In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ),
-      Data points: mean difference: -7.21 [95% CI: -8.36, -6.06]; p < 0.00001, mean difference: -2.16 [95% CI: -4.26, -0.06]; p = 0.04
-      Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006, chars=289-492
+    - Quote: Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.7495% to 0.82;12 = 57% ; 4 studies, 2946 participants; very low-certainty evidence; Analysis 1.13), but the evidence is very uncertain.
+      Data points: MD −0.46 bpm, 95% CI - 1.7495% to 0.82, 12 = 57%, 4 studies, 2946 participants
+      Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:094, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0025, chars=383-696
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:015 :: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 :: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
-  - Nearby authoritative surface example: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005 :: At 1 year, the dapaglifozin test group had a higher proportion of patients with good medication adherence than the control group, and the difference was statistically significant.
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 3}
-  - Nearby excluded FinalClaims:
-    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: needs_authoritative_triage :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
-    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006 :: safe_to_exclude_from_cross_paper :: Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...
-    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003 :: safe_to_exclude_from_cross_paper :: In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used...
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens [] at token_overlap=0.000, sequence=0.066, directions negative/negative.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.477
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['glycemic', 'hba1c', 'respectively'] at token_overlap=0.100, sequence=0.039, directions negative/positive.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.434
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['analysis', 'hba1c', 'not'] at token_overlap=0.061, sequence=0.045, directions negative/positive.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.431
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['analysis', 'glycemic', 'not'] at token_overlap=0.073, sequence=0.024, directions negative/positive.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.43
-- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['hba1c', 'not'] at token_overlap=0.065, sequence=0.154, directions negative/neutral.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.392
-- REFINE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens [] at token_overlap=0.000, sequence=0.070, directions negative/neutral.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.377
+- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

@@ -1,43 +1,44 @@
 ## Claim Cluster 31
-Core claim: In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.
+Core claim: The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.
 Type: efficacy
 Direction: positive
-Global confidence: 0.738
+Global confidence: 0.777
 
 Supporting papers:
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
   - Stance: AGREE
-  - Claim: In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.
-  - Quote: In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.
-  - Data points: 59% to 63%, 37% to 43%
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903
+  - Claim: The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.
+  - Quote: The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.
+  - Data points: 46% remission at 12 months, 36% remission at 24 months, >80% remission among those who achieved 15 kg weight loss
+  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286
   - Evidence:
-    - Quote: In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.
-      Data points: 59% to 63%, 37% to 43%
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903
+    - Quote: The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.
+      Data points: 46% remission at 12 months, 36% remission at 24 months, >80% remission among those who achieved 15 kg weight loss
+      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:001 :: The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with...
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:009 :: In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 2}
+  - Nearby excluded FinalClaims:
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006 :: safe_to_exclude_from_cross_paper :: Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...
+    - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002 :: safe_to_exclude_from_cross_paper :: Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+- INDEPENDENT :: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: The first claim concerns diabetes remission from intensive lifestyle intervention in DiRECT, while the second concerns comparative weight loss between two liraglutide doses in the SCALE trial. They address different interventions and outcomes, so neither supports nor disputes the other.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.278

@@ -1,46 +1,44 @@
 ## Claim Cluster 30
-Core claim: In pooled semaglutide trial data, gastrointestinal adverse events—nausea, diarrhea, constipation, and vomiting—were reported at higher pooled prevalence in patients without type 2 diabetes than in those with T2DM.
-Type: safety
-Direction: negative
-Global confidence: 0.869
+Core claim: The Diabetes Prevention Program (DPP) was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years, and Look AHEAD reported 11% remission after 1 year.
+Type: efficacy
+Direction: positive
+Global confidence: 0.698
 
 Supporting papers:
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4
   - Stance: AGREE
-  - Claim: In pooled semaglutide trial data, gastrointestinal adverse events—nausea, diarrhea, constipation, and vomiting—were reported at higher pooled prevalence in patients without type 2 diabetes than in those with T2DM.
-  - Quote: Such AEs were more noticeable in patients without T2DM, nausea ( 32.0% [ 95% CI: 20.9-45.6; I 2:98.9% ] _ i ), diarrhea ( 19.9% [ 95% CI: 13.5-28.4; I 2:98.5% ] ), constipation ( 19.6% [ 95% CI: 13.1-28.3; I 2:98.5% ] ]), and vomiting ( 14.1% [ 95% CI: 9.1-21.2; I2:98.5% ] ).
-  - Data points: nausea 32.0%, diarrhea 19.9%, constipation 19.6%, vomiting 14.1%
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0008, chars=468-744
+  - Claim: The Diabetes Prevention Program (DPP) was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years, and Look AHEAD reported 11% remission after 1 year.
+  - Quote: This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.
+  - Data points: 58% reduction in incidence after 2.8 years, 11% remission after 1 year
+  - Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=1357-1515
   - Evidence:
-    - Quote: Such AEs were more noticeable in patients without T2DM, nausea ( 32.0% [ 95% CI: 20.9-45.6; I 2:98.9% ] _ i ), diarrhea ( 19.9% [ 95% CI: 13.5-28.4; I 2:98.5% ] ), constipation ( 19.6% [ 95% CI: 13.1-28.3; I 2:98.5% ] ]), and vomiting ( 14.1% [ 95% CI: 9.1-21.2; I2:98.5% ] ).
-      Data points: nausea 32.0%, diarrhea 19.9%, constipation 19.6%, vomiting 14.1%
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0008, chars=468-744
+    - Quote: This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.
+      Data points: 58% reduction in incidence after 2.8 years, 11% remission after 1 year
+      Provenance: source_type=text; source_id=43f27450-d478-44c8-a971-ab65e99e00b4:section:031; precise_location=section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=1357-1515
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:001 :: The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with...
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[theme_mismatch] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.
-  - Nearby authoritative surface example: 43f27450-d478-44c8-a971-ab65e99e00b4:final:003 :: The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months,...
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:009 :: In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:006 :: In adults with overweight or obesity and type 2 diabetes, obesity medications probably result in a large increase in the proportion achieving 5% weight loss.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:006 :: In pooled semaglutide RCTs, individuals with type 2 diabetes mellitus had a higher rate of suboptimal weight-loss response than those without T2DM, with up to 79.8% failing to a...
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
+  - Excluded categories: {'needs_authoritative_triage': 1}
 - Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
   - Excluded categories: {'safe_to_exclude_from_cross_paper': 2}
   - Nearby excluded FinalClaims:
     - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006 :: safe_to_exclude_from_cross_paper :: Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...
     - 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002 :: safe_to_exclude_from_cross_paper :: Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...
-- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:001 :: In this phase 1 study of healthy Chinese subjects, HBM9378 had a comparable overall TEAE incidence to placebo, with no evidence of increased safety risk.
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
-- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:003 :: In a post hoc CHANCE-2 analysis of CYP2C19 loss-of-function carriers with minor stroke or TIA, ticagrelor plus aspirin was associated with lower recurrent stroke risk without in...
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 
 Cross-paper relation narrative:
 - No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

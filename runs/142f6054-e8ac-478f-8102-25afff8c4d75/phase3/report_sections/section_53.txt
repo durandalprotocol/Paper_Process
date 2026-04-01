@@ -1,45 +1,40 @@
 ## Claim Cluster 53
-Core claim: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
+Core claim: HBM9378 had a mean half-life of 55.0–65.8 days, substantially longer than the reported half-life of tezepelumab (19.9–25.7 days).
 Type: comparison
 Direction: positive
-Global confidence: 0.663
+Global confidence: 0.74
 
 Supporting papers:
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb
   - Stance: AGREE
-  - Claim: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
-  - Quote: In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo
-  - Data points: none
-  - Provenance: source_type=text; source_id=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034; precise_location=section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024, chars=1113-1216
+  - Claim: HBM9378 had a mean half-life of 55.0–65.8 days, substantially longer than the reported half-life of tezepelumab (19.9–25.7 days).
+  - Quote: The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days).
+  - Data points: 55.0-65.8 days, 19.9-25.7 days
+  - Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014, chars=206-315
   - Evidence:
-    - Quote: In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo
-      Data points: none
-      Provenance: source_type=text; source_id=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034; precise_location=section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024, chars=1113-1216
+    - Quote: The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days).
+      Data points: 55.0-65.8 days, 19.9-25.7 days
+      Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014, chars=206-315
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:017 :: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 1}
-  - Nearby excluded FinalClaims:
-    - 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001 :: needs_contract_change :: In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[insufficient_semantic_overlap] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.
+  - Nearby authoritative surface example: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016 :: Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
-  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:007 :: Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
-  - Nearby authoritative surface example: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:001 :: In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantl...
-- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002 :: In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_outcomes] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:009 :: In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
   - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002 :: Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
 - No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

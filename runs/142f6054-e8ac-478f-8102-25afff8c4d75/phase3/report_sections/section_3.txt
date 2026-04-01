@@ -1,291 +1,52 @@
 ## Claim Cluster 3
-Core claim: In Quilici 2013, text messaging might reduce medication non-adherence versus control/usual care, based on objective aspirin adherence measured by platelet function testing (OR 0.43, 95% CI 0.22 to 0.86; P = 0.01).
+Core claim: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
 Type: efficacy
 Direction: positive
-Global confidence: 0.879
+Global confidence: 0.981
 
 Supporting papers:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a
-  - Stance: REFINE
-  - Claim: In Quilici 2013, text messaging might reduce medication non-adherence versus control/usual care, based on objective aspirin adherence measured by platelet function testing (OR 0.43, 95% CI 0.22 to 0.86; P = 0.01).
-  - Quote: Quilici 2013 also objectively measured aspirin adherence by platelet function testing. They found that text messaging might result in a reduction in non-adherence to medication (OR 0.43,95% CI 0.22 to 0.86; P = 0.01)
-  - Data points: P = 0.01, OR 0.43, 95% CI 0.22 to 0.86, 95%
-  - Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0018, chars=48-264
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149
+  - Stance: AGREE
+  - Claim: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
+  - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+  - Data points: 6 trials, 79.90% vs 30.30% placebo
+  - Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
   - Evidence:
-    - Quote: Quilici 2013 also objectively measured aspirin adherence by platelet function testing. They found that text messaging might result in a reduction in non-adherence to medication (OR 0.43,95% CI 0.22 to 0.86; P = 0.01)
-      Data points: P = 0.01, OR 0.43, 95% CI 0.22 to 0.86, 95%
-      Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0018, chars=48-264
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74
-  - Stance: REFINE
-  - Claim: In the 1-year dapagliflozin study, the test group had significantly higher medication adherence than controls (72.75% vs 63.23%).
-  - Quote: Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).
-  - Data points: 72.75% vs 63.23%, P<0.001
-  - Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114
+    - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+      Data points: 6 trials, 79.90% vs 30.30% placebo
+      Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0
+  - Stance: AGREE
+  - Claim: Across six semaglutide trials, 79.9% of patients lost weight versus 30.3% on placebo.
+  - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+  - Data points: 6 trials, 79.90% vs 30.30% placebo
+  - Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
   - Evidence:
-    - Quote: Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).
-      Data points: 72.75% vs 63.23%, P<0.001
-      Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114
-- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb
-  - Stance: REFINE
-  - Claim: In healthy Chinese subjects, HBM9378 was safe and well tolerated after single subcutaneous dosing, and its long half-life may allow less frequent dosing and potentially improve adherence compared with existing therapies such as tezepelumab.
-  - Quote: HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.
-  - Data points: none
-  - Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181
-  - Evidence:
-    - Quote: HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.
-      Data points: none
-      Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181
+    - Quote: Semaglutide trials (6 trials) revealed that 79.90% of patients reduced weight against 30.30% with a placebo.
+      Data points: 6 trials, 79.90% vs 30.30% placebo
+      Provenance: source_type=text; source_id=6b096273-6ddd-406f-838d-753be2b99ff0:section:009; precise_location=section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002, chars=846-954
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008 :: In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.
 - Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1}
+- Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004 :: In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002 :: In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.040, sequence=0.181, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.622
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'control'] at token_overlap=0.056, sequence=0.015, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.607
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.031, sequence=0.025, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.606
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.034, sequence=0.019, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.605
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.021, sequence=0.027, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.605
-- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.026, sequence=0.017).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.604
-- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.023, sequence=0.006).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.603
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.048, sequence=0.197, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.574
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'control', 'had'] at token_overlap=0.088, sequence=0.138, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.573
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.038, sequence=0.188, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.573
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'may'] at token_overlap=0.065, sequence=0.160, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.572
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'had'] at token_overlap=0.095, sequence=0.070, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.567
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'intervention'] at token_overlap=0.083, sequence=0.078, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.566
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'control', 'had'] at token_overlap=0.120, sequence=0.030, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.565
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'had'] at token_overlap=0.080, sequence=0.045, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.562
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'had'] at token_overlap=0.067, sequence=0.045, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.561
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'had'] at token_overlap=0.067, sequence=0.042, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.561
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.037, sequence=0.039, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.558
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'may'] at token_overlap=0.057, sequence=0.013, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.557
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.031, sequence=0.037, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.557
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.024, sequence=0.035, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.556
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.027, sequence=0.019, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.555
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.033, sequence=0.013, directions neutral/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.555
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.024, sequence=0.015, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.554
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.022, sequence=0.014, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.554
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'showed'] at token_overlap=0.056, sequence=0.037, directions mixed/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.509
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'difference'] at token_overlap=0.049, sequence=0.024, directions mixed/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.507
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.019, sequence=0.019, directions mixed/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.504
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.048, sequence=0.321, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.487
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.032, sequence=0.267, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.48
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'follow'] at token_overlap=0.069, sequence=0.144, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.471
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'control', 'difference'] at token_overlap=0.120, sequence=0.092, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.471
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'showed'] at token_overlap=0.095, sequence=0.109, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.47
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.040, sequence=0.154, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.469
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.038, sequence=0.127, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.467
-- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.032, sequence=0.024).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.466
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'follow', 'intervention'] at token_overlap=0.094, sequence=0.054, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.465
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.028, sequence=0.126, directions mixed/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.465
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'care'] at token_overlap=0.035, sequence=0.010, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.465
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'intervention'] at token_overlap=0.071, sequence=0.061, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.463
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.037, sequence=0.085, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.462
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.031, sequence=0.080, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.461
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'intervention'] at token_overlap=0.083, sequence=0.015, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.46
-- REFINE :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'long', 'may'] at token_overlap=0.077, sequence=0.015, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.459
-- REFINE :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'long', 'may'] at token_overlap=0.086, sequence=0.000, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.459
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.033, sequence=0.034, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.457
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.043, sequence=0.014).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.456
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.038, sequence=0.018, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.456
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.030, sequence=0.018).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.455
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.029, sequence=0.021, directions positive/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.455
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.026, sequence=0.013).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.027, sequence=0.017, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.025, sequence=0.019, directions mixed/neutral.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.032, sequence=0.012, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.024, sequence=0.016, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.024, sequence=0.000, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.452
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'among'] at token_overlap=0.048, sequence=0.016, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.433
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.026, sequence=0.038, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.433
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.026, sequence=0.013, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.431
-- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.029, sequence=0.007, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.43
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'improvement'] at token_overlap=0.038, sequence=0.023, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.416
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'care'] at token_overlap=0.039, sequence=0.009, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.415
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.018, sequence=0.016, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.413
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.021, sequence=0.004, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.412
-- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.041, sequence=0.038).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.385
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.023, sequence=0.025, directions positive/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.381
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'care'] at token_overlap=0.032, sequence=0.017, directions mixed/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.365
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.022, sequence=0.022).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.331
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.029, sequence=0.011, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.331
-- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004 -> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_outcomes (shared_drugs=['SGLT2 inhibitors', 'dapagliflozin'], shared_anchors=[], token_overlap=0.140, sequence=0.053).
-  - Shared surface: drugs=['SGLT2 inhibitors', 'dapagliflozin']; anchors=[]; topics=['heart_failure']; similarity=0.326
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence', 'care'] at token_overlap=0.039, sequence=0.032, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.317
-- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['adherence'], token_overlap=0.034, sequence=0.021).
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.316
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.019, sequence=0.022, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.314
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.021, sequence=0.007, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.313
-- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006 -> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_outcomes (shared_drugs=['SGLT2 inhibitors', 'dapagliflozin'], shared_anchors=[], token_overlap=0.207, sequence=0.092).
-  - Shared surface: drugs=['SGLT2 inhibitors', 'dapagliflozin']; anchors=[]; topics=['heart_failure']; similarity=0.287
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.020, sequence=0.019, directions mixed/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.281
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.026, sequence=0.022, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.281
-- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
-  - Explanation: Shared theme 'medication_adherence' with shared drugs [] anchors ['adherence'] and shared tokens ['adherence'] at token_overlap=0.026, sequence=0.012, directions neutral/positive.
-  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.28
+- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:017 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:004
+  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:060 and remained aligned after Phase1D review.
+  - Shared surface: drugs=['placebo', 'semaglutide']; anchors=[]; topics=[]; similarity=0.98

@@ -1,167 +1,348 @@
 ## Claim Cluster 2
-Core claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
+Core claim: At eight weeks, the control group had a 4.09-fold higher risk of low medication adherence than the intervention group (RR 4.09, 95% CI 1.82 to 9.18; p < 0.001).
 Type: efficacy
 Direction: positive
-Global confidence: 0.894
+Global confidence: 0.83
 
 Supporting papers:
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149
-  - Stance: AGREE
-  - Claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
-  - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
-  - Data points: none
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a
+  - Stance: REFINE
+  - Claim: At eight weeks, the control group had a 4.09-fold higher risk of low medication adherence than the intervention group (RR 4.09, 95% CI 1.82 to 9.18; p < 0.001).
+  - Quote: Khonsari 2015 (62 participants) reported that "the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) " at eight weeks' follow-up.
+  - Data points: RR 4.09, 95% CI 1.82 to 9.18, p < 0.001
+  - Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015, chars=1788-2068
   - Evidence:
-    - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
-      Data points: none
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e
-  - Stance: AGREE
-  - Claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
-  - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
-  - Data points: none
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+    - Quote: Khonsari 2015 (62 participants) reported that "the risk of being low adherent [(score 3-8 according to Morisky 1986)] among the control group is 4.09 times greater than the intervention group (Relative Risk (RR) 4.09,95% CI 1.82 to 9.18, _ p < 0.001 ) " at eight weeks' follow-up.
+      Data points: RR 4.09, 95% CI 1.82 to 9.18, p < 0.001
+      Provenance: source_type=text; source_id=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083; precise_location=section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015, chars=1788-2068
+- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74
+  - Stance: REFINE
+  - Claim: In the 1-year dapagliflozin study, the test group had significantly higher medication adherence than controls (72.75% vs 63.23%).
+  - Quote: Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).
+  - Data points: 72.75% vs 63.23%, P<0.001
+  - Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114
   - Evidence:
-    - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
-      Data points: none
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0
-  - Stance: AGREE
-  - Claim: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic parameters.
-  - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+    - Quote: Additionally, the test group showed higher dapaglifozin adherence rates 72.75% vs. 63.23% , P < 0.001 ).
+      Data points: 72.75% vs 63.23%, P<0.001
+      Provenance: source_type=text; source_id=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004; precise_location=section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:004, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001, chars=1010-1114
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb
+  - Stance: REFINE
+  - Claim: In healthy Chinese subjects, HBM9378 was safe and well tolerated after single subcutaneous dosing, and its long half-life may allow less frequent dosing and potentially improve adherence compared with existing therapies such as tezepelumab.
+  - Quote: HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.
   - Data points: none
-  - Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+  - Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181
   - Evidence:
-    - Quote: Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.
+    - Quote: HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies.
       Data points: none
-      Provenance: source_type=text; source_id=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011; precise_location=section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002, chars=476-648
+      Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=0-181
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
-- Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
-  - Excluded categories: {'needs_contract_change': 6}
-  - Nearby excluded FinalClaims:
-    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
-    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:005 :: needs_contract_change :: In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...
-    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:004 :: needs_contract_change :: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...
-- Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
 - Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
-  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008 :: There was no statistically significant difference in HbA1c reduction between liraglutide 1.8 mg and sulfonylureas.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
-  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:045 and remained aligned after Phase1D review.
-  - Shared surface: drugs=['semaglutide']; anchors=['glycemic_control', 'weight_loss']; topics=[]; similarity=0.98
-- AGREE :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
-  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:045 and remained aligned after Phase1D review.
-  - Shared surface: drugs=['semaglutide']; anchors=['glycemic_control', 'weight_loss']; topics=[]; similarity=0.98
-- AGREE :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
-  - Explanation: Both final claims were projected from Phase1 cluster phase1b:cross:045 and remained aligned after Phase1D review.
-  - Shared surface: drugs=['semaglutide']; anchors=['glycemic_control', 'weight_loss']; topics=[]; similarity=0.98
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.038, sequence=0.032).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.427
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.038, sequence=0.032).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.427
-- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.038, sequence=0.032).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.427
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.027, sequence=0.026).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.425
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.027, sequence=0.026).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.425
-- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:014
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.027, sequence=0.026).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.425
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.015).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.422
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.015).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.422
-- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.015).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.422
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
-  - Explanation: Shared theme 'achieve' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.069, directions negative/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.36
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:004
-  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.020, directions positive/negative.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.355
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['glycemic', 'semaglutide'] at token_overlap=0.053, sequence=0.041, directions positive/negative.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.329
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
-  - Explanation: Shared theme 'glycemic_control' with shared drugs [] anchors ['glycemic_control'] and shared tokens ['glycemic', 'semaglutide'] at token_overlap=0.053, sequence=0.014, directions negative/positive.
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.327
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
-  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.084, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.288
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:014 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
-  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.084, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.288
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
-  - Explanation: Shared theme 'mechanism' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.084, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.288
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
-  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.034, sequence=0.057, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.284
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:009
-  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.034, sequence=0.057, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.284
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010
-  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.042, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.283
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
-  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.042, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.283
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:002
-  - Explanation: Shared theme 'glycemic_control' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['control', 'semaglutide'] at token_overlap=0.042, sequence=0.042, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.283
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.023).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.018).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.023).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.018).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
-- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:005
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.023).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
-- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:008
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.018).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.272
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:015 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.008).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.271
-- INDEPENDENT :: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.008).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.271
-- INDEPENDENT :: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004
-  - Explanation: The claims were kept independent because semantic-viability checks failed: disjoint_drugs (shared_drugs=[], shared_anchors=['glycemic_control'], token_overlap=0.000, sequence=0.008).
-  - Shared surface: drugs=[]; anchors=['glycemic_control']; topics=[]; similarity=0.271
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011
-  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.015, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.267
-- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:001 -> 6b096273-6ddd-406f-838d-753be2b99ff0:final:003
-  - Explanation: Shared theme 'bupropion' with shared drugs ['semaglutide'] anchors ['weight_loss'] and shared tokens ['semaglutide'] at token_overlap=0.027, sequence=0.015, directions positive/positive.
-  - Shared surface: drugs=['semaglutide']; anchors=['weight_loss']; topics=[]; similarity=0.267
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: The second claim gives a specific limitation about follow-up duration, which narrows the broader uncertainty about adherence effects in the first claim.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.622
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: Both claims conclude that an intervention improved medication adherence versus control/usual care, with statistically significant better adherence in the intervention group.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.607
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: Both claims report a positive intervention effect on medication adherence versus control: text messaging reduced non-adherence, and dapagliflozin intervention increased adherence. The specific interventions differ, but the scientific conclusion is aligned.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.606
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Both claims express uncertainty/limitations, but claim B is a specific qualification about inadequate 1-year follow-up rather than the broader uncertainty stated in claim A.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.605
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The claims concern different interventions and outcomes: one reports text messaging reducing non-adherence in aspirin users, while the other suggests HBM9378 may improve adherence indirectly via less frequent dosing. They do not make the same scientific conclusion.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.605
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The first claim reports observed higher adherence with dapagliflozin in a specific study, while the second only suggests HBM9378 may improve adherence because of longer half-life. They concern different drugs and different kinds of evidence.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.604
+- AGREE :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: Both claims support a positive effect on adherence: one reports significantly better adherence with dapagliflozin, and the other says HBM9378 may improve adherence by reducing dosing frequency.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.603
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: One claim reports a null short-term adherence outcome at 60 days, while the other is a general limitation about whether 1-year follow-up can assess long-term adherence. They address different conclusions rather than agreeing or conflicting.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.574
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: Both claims conclude that the intervention group had better medication adherence than the control group, with statistically significant differences favoring the treatment arm.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.573
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: Claim B is a specific timing-related limitation that narrows the broader methodological issue in claim A, focusing on whether a 1-year follow-up is long enough to assess adherence patterns.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.573
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: Both claims report that a behavioral/supportive intervention improved medication adherence compared with routine care or control, so their conclusions are directionally aligned despite different populations and interventions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.571
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The two claims concern different drugs, populations, and mechanisms. One reports a behavioral hygiene intervention improving adherence to dapagliflozin, while the other says HBM9378 may allow less frequent dosing and potentially better adherence. They do not directly support or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.568
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: Both claims report a positive intervention effect on medication adherence versus control, with significantly better adherence-related outcomes in the test groups. They differ in study context and duration, but the scientific conclusion is aligned.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.567
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: One claim reports a 60-day adherence outcome with no difference, while the other is a general limitation about whether 1-year follow-up is long enough to detect long-term adherence patterns. They address different conclusions rather than directly agreeing or disagreeing.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.566
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: Both claims report a statistically significant improvement in medication adherence in the intervention/test group versus control, despite using different measures and follow-up times.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.565
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: Both claims report that the intervention/test group had higher medication adherence than the comparison group, so their scientific conclusions are aligned despite different study contexts and measures.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.562
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: Both claims conclude that the intervention/test group showed better medication adherence than the control/usual care group, indicating aligned positive effects on adherence.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.561
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: Both claims conclude that the intervention/test group had better medication adherence than the control group, just reported with different measures and in different studies/timeframes.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.561
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: Claim A reports a broad review where adherence improved in 10 of 18 studies, while claim B gives one specific dapagliflozin study showing higher adherence in the treatment group. The second claim narrows the first by providing a concrete example of the same positive finding.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.558
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: Claim A summarizes that adherence improved in 10 of 18 studies, while claim B gives a specific positive result for dapagliflozin versus control at 1 year. The second claim is a narrower instance consistent with the broader review finding.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.557
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: Claim A reports a broader empirical finding that adherence improved in many included studies, while claim B narrows this to HBM9378 and frames adherence improvement as a potential benefit from longer half-life and less frequent dosing.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.556
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: Both claims support a positive effect on adherence: one reports improved medication adherence in an intervention group, and the other suggests HBM9378’s longer half-life could improve adherence by reducing dosing frequency.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.555
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Claim B is a specific limitation about follow-up duration that narrows the broader methodological point in claim A about differing timing of adherence assessment across studies.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.555
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: Both claims support improved medication adherence, with claim A reporting a measured increase and claim B suggesting a plausible adherence benefit from reduced dosing frequency.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.554
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: Both claims support a positive effect on adherence: one reports a measured reduction in low adherence with an intervention, while the other says the drug’s long half-life may enable less frequent dosing and potentially better adherence. The latter is more tentative, but not conflicting.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.554
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: The second claim qualifies the first by noting that a 1-year follow-up may miss longer-term adherence changes, which limits how strongly the near-null efficacy conclusion can be generalized.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.532
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: Claim B adds a methodological limitation that narrows the interpretation of adherence findings by noting that 1-year follow-up may miss long-term patterns, which qualifies the uncertain evidence in Claim A rather than opposing it.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.525
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: Both claims report that an intervention led to higher medication adherence than routine/usual care, with statistically significant improvement in each study.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.518
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: Both claims report that an intervention improved medication adherence relative to control/routine care, so their scientific conclusions are materially aligned despite different populations and interventions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.518
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Claim B qualifies Claim A by noting that a 1-year follow-up may miss longer-term adherence effects, so it narrows the interpretation of the observed little-or-no effect.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.517
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: Paper B gives a specific trial showing improved adherence with one intervention, which is a narrower example of the broader review-level finding in paper A that adherence improved in some included studies.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.517
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: Both claims report that an intervention led to better medication adherence than a control/routine-care condition, so their scientific conclusions are materially aligned.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.514
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Claim B adds a methodological limitation about follow-up duration, qualifying how confidently adherence effects can be interpreted, while claim A summarizes the mixed and uncertain adherence results.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.513
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: The first claim summarizes mixed effects of text messaging on adherence across studies, while the second reports a positive adherence result in a specific dapagliflozin study. They concern different interventions and conclusions, so they do not directly compare.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.509
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: The first claim evaluates text messaging interventions and reports mixed adherence effects, while the second concerns dapagliflozin/SGLT2 inhibitors and finds improved adherence. They address different interventions and do not directly compare the same conclusion.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.507
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The first claim concerns mixed effects of mobile phone text messaging on medication adherence across studies, while the second concerns HBM9378 safety and a hypothesized adherence benefit from longer dosing intervals. They address different interventions and conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.504
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: The second claim qualifies the first by noting that short follow-up may not reveal whether the observed adherence improvement persists long term.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.487
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: Claim A reports a short-term benefit of text messaging on aspirin non-adherence, while claim B qualifies that a 1-year follow-up may be too brief to assess long-term adherence patterns. The second claim narrows the scope of the first rather than opposing it.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.48
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: The 8-week adherence benefit is a short-term efficacy finding, while the other claim qualifies that longer-term adherence patterns may not be captured; it narrows the scope rather than opposing the result.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.471
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: The claims concern medication adherence but differ in study context and timepoint: one reports no difference at 60 days, while the other reports a significant benefit at 1 year. They do not directly support or refute each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.471
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: The first claim is a mixed meta-level finding about text messaging interventions, while the second is a positive result for genital cleaning in dapagliflozin-treated patients; they concern different interventions and contexts.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.471
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: The claims come from different studies and settings, and one reports no adherence difference at 60 days while the other reports higher adherence at 1 year with dapagliflozin. They are about different conclusions rather than directly agreeing or conflicting.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.47
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: The second claim does not dispute the six-month adherence benefit; it qualifies the evidence by noting that follow-up duration may be too short to assess long-term adherence patterns.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.469
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: The claims concern different interventions and contexts: text messaging in cardiovascular disease versus dapagliflozin/SGLT2 inhibitors. They address the same general outcome (medication adherence) but do not make comparable or opposing conclusions about the same treatment.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.468
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: The second claim qualifies adherence findings by noting that a 1-year follow-up may be too short to assess long-term patterns, which narrows the interpretation of the observed short-term improvements in adherence.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.467
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: The first claim evaluates text messaging interventions for medication adherence in cardiovascular disease, while the second reports higher adherence in a specific dapagliflozin study. They concern different interventions and contexts, so they do not directly compare the same scientific conclusion.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.467
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The two claims discuss different interventions and settings: dapagliflozin hygiene support in heart failure patients versus HBM9378 pharmacokinetics and speculative adherence benefits. They do not directly confirm, qualify, or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.466
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Claim A reports a short-term benefit of the intervention on adherence, while claim B qualifies that a 1-year follow-up may be too short to assess long-term adherence patterns. The second claim narrows the interpretation of the first rather than disagreeing with it.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.465
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010
+  - Explanation: The second claim does not dispute the mixed efficacy result; it qualifies it by noting that a 1-year follow-up may be too short to assess longer-term adherence patterns.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.465
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: Both claims report that a nonstandard intervention was associated with improved medication adherence versus routine care/control, although the specific interventions, drugs, and patient populations differ.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.465
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The claims concern different interventions and outcomes: text messaging for adherence in cardiovascular patients versus HBM9378 dosing frequency and potential adherence benefits in healthy subjects.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.464
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Claim A reports a short-term adherence benefit at six months, while Claim B qualifies that a 1-year follow-up may be too short to assess long-term adherence. The second claim narrows the scope rather than disagreeing with the efficacy result.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.463
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: Claim A describes methodological heterogeneity in adherence measurement across studies, while Claim B reports a specific 1-year dapagliflozin study finding higher adherence in the test group. They concern different conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.462
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: Claim A is a methodological statement about heterogeneity in adherence measurement across studies, while Claim B reports a specific 1-year treatment comparison finding for dapagliflozin. They address different conclusions and do not directly support or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.461
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: One claim reports a short-term adherence improvement, while the other notes a follow-up-duration limitation about detecting long-term patterns; they do not directly agree or disagree.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.46
+- REFINE :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: Claim A qualifies that a 1-year follow-up may be too short to assess long-term adherence, which narrows the confidence in claim B’s suggestion that HBM9378 may improve adherence over time.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.459
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:010 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: One claim is a study limitation about insufficient follow-up to assess long-term adherence, while the other is a positive inference that longer half-life may improve adherence. They concern different conclusions and neither directly negates the other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.459
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: The first claim reports that adherence improved in 10 of 18 studies, while the second qualifies adherence findings by noting that a 1-year follow-up may miss long-term patterns. The second narrows the interpretation of the first rather than opposing it.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.457
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: The first claim concerns text messaging for adherence in cardiovascular disease, while the second concerns genital cleaning for adherence in male heart failure patients on dapagliflozin. They address different interventions and settings, so neither directly supports nor contradicts the other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.457
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: The first claim is about uncertainty for text messaging interventions, while the second reports a positive adherence result for dapagliflozin in a specific study; they address different interventions and conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.456
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Claim A reports a short-term benefit of text messaging on medication adherence, while claim B qualifies such evidence by noting that a 1-year follow-up may miss long-term adherence patterns. The second claim narrows the interpretation of the first rather than opposing it.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.455
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The first claim reports no measured difference in adherence in Ross 2021, while the second makes a separate safety/pharmacokinetic inference that HBM9378 may improve adherence via less frequent dosing. They concern different studies and are not directly comparing the same outcome.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:003
+  - Explanation: Claim B qualifies the interpretation of adherence findings by noting that a 1-year follow-up may miss long-term patterns, which narrows the scope of claim A’s mixed-effect summary rather than opposing it.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: Claim A is a broad statement that evidence for text messaging to improve adherence is very uncertain, while claim B reports a specific significant benefit for dapagliflozin in one study. They concern different interventions and conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The first claim says evidence is very uncertain about text messaging improving medication adherence, while the second says HBM9378 may allow less frequent dosing and potentially improve adherence. They concern different interventions and conclusions, so they are not directly comparable.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.454
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: Claim A discusses heterogeneity in how medication adherence was measured across studies, while claim B is about HBM9378 safety and a hypothesized adherence advantage from less frequent dosing. They address different conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.452
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: Both claims support a positive effect of an intervention on medication adherence, with no substantive disagreement; claim B is a specific example in dapagliflozin patients, while claim A reports a similar adherence benefit in another study.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.433
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: Both claims support improved medication adherence, but claim_b is a specific example in a narrower population and intervention, while claim_a summarizes mixed evidence across 18 studies.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.433
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: Both claims report a positive effect on medication adherence versus usual care. The second is a more specific intervention and patient population, but the core conclusion is aligned.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.431
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: Both claims report a positive effect on medication adherence: each intervention significantly improved adherence-related outcomes versus control, so their scientific conclusions are materially aligned.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.43
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: The two claims concern medication adherence, but they evaluate different interventions in different study populations and timeframes. One reports no adherence difference at 60 days, while the other reports improved adherence with a specific hygiene intervention over 1 year, so they do not directly agree or contradict.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.423
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: The first claim is about uncertain effects of mobile phone text messaging on medication adherence, while the second is about a specific hygiene intervention improving adherence in dapagliflozin-treated heart failure patients. They concern different interventions and conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.417
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The claims address different interventions and contexts: one evaluates mobile text messaging for medication adherence, while the other discusses HBM9378 pharmacokinetics and a possible adherence advantage from less frequent dosing.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.416
+- REFINE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:007 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: Claim A reports a broad review-level finding that medication adherence improved in 10 of 18 studies, while claim B gives one specific dapagliflozin-related intervention study showing better adherence. B narrows the general pattern to a particular patient group and intervention.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.416
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: Claim A concerns heterogeneity in how adherence was measured and when it was assessed across studies, whereas claim B reports a specific intervention improving adherence in a single dapagliflozin trial. They address different scientific conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.416
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:001 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: Both claims conclude that an intervention led to better medication adherence than usual/routine care, with no substantive disagreement about the direction of effect. The second claim is about a different population and intervention and adds extra details, but the core conclusion aligns.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.415
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:002
+  - Explanation: The papers study different interventions and populations: mobile text messaging for cardiovascular medication adherence versus dapagliflozin adherence in a diabetes study. Their conclusions do not directly address the same claim.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.415
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:005
+  - Explanation: The claims concern different interventions and settings: mobile text messaging versus dapagliflozin, so their adherence findings are not directly comparable.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.414
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: Both claims report that an intervention led to better medication adherence than the control/routine-care condition, so their main scientific conclusion is aligned, not opposing or unrelated.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.413
+- AGREE :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: Both claims report a positive effect of an intervention on medication adherence compared with control/routine care, with no substantive conflict in the overall conclusion.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.412
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012
+  - Explanation: The papers assess different interventions in different patient populations and settings, so their adherence findings are not directly comparable.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.407
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006 -> d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:006
+  - Explanation: The two claims concern different interventions, drugs, and patient populations; both mention adherence, but they do not make the same scientific conclusion or directly qualify each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.385
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:019 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: The two claims concern different adherence interventions in different settings and drugs: text messaging for aspirin adherence versus genital cleaning for dapagliflozin adherence. They do not directly support, narrow, or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.381
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: The two claims concern different interventions, populations, and study contexts: text messaging across adherence studies versus genital cleaning in male heart failure patients on dapagliflozin. They do not directly support, qualify, or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.365
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: The claims concern different interventions, populations, and contexts: text messaging in cardiovascular disease versus genital cleaning support in male heart failure patients on dapagliflozin. They do not make directly comparable or opposing conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.352
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: The first claim reports no adherence benefit for an intervention in Ross 2021, while the second claims a specific hygiene intervention improves dapagliflozin adherence in a different patient group. They concern the same general outcome but different interventions and settings, so they are not directly comparable.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.331
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004 -> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004
+  - Explanation: Claim A concerns an adherence/psychosocial intervention among men taking dapagliflozin, while Claim B concerns dapagliflozin’s effect on 6MWT distance versus placebo in HFpEF. They address different outcomes and do not directly support or oppose each other.
+  - Shared surface: drugs=['SGLT2 inhibitors', 'dapagliflozin']; anchors=[]; topics=['heart_failure']; similarity=0.326
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:012 -> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004
+  - Explanation: The first claim is about an adherence intervention for dapagliflozin users, while the second is about dapagliflozin improving exercise capacity versus placebo; they address different outcomes.
+  - Shared surface: drugs=['SGLT2 inhibitors', 'dapagliflozin']; anchors=[]; topics=['heart_failure']; similarity=0.326
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: The claims concern different adherence interventions in different patient populations: mobile text messaging for cardiovascular secondary prevention versus genital cleaning to improve dapagliflozin adherence. They do not materially support or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.318
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: The claims concern different interventions and populations: text messaging for adherence versus genital cleaning in dapagliflozin users. Their conclusions do not directly compare or modify each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.317
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: Claim A is about heterogeneity in how adherence was measured and timed across studies, while claim B reports an intervention-associated improvement in adherence and concerns in one patient cohort. They address different conclusions rather than agreeing or conflicting.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.314
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:006 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: The two claims concern medication adherence but evaluate different interventions and populations, so they do not directly support or oppose each other. One reports no adherence difference, while the other reports improved adherence under a different regimen.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.313
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:004
+  - Explanation: The claims concern different adherence interventions, patient populations, and clinical contexts: mobile text messaging for secondary cardiovascular prevention versus genital cleaning support in male heart failure patients on dapagliflozin. They do not directly support or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.302
+- INDEPENDENT :: 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006 -> 9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004
+  - Explanation: Claim A concerns an adherence intervention for dapagliflozin in male heart failure patients, while claim B concerns dapagliflozin’s effect on 6MWT versus placebo in HFpEF. They address different outcomes and conclusions.
+  - Shared surface: drugs=['SGLT2 inhibitors', 'dapagliflozin']; anchors=[]; topics=['heart_failure']; similarity=0.287
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:009 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: The first claim concerns mixed effects of text messaging on medication adherence across studies, while the second concerns a specific hygiene intervention improving dapagliflozin adherence in a particular patient group. They address different interventions and conclusions.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.281
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:010 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: The claims address different adherence interventions in different contexts: text messaging vs. genital cleaning for dapagliflozin. They do not support, refine, or contradict each other directly.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.281
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:008 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: Claim A is a methodological observation about heterogeneity in adherence measurement across studies, while Claim B reports a specific intervention improving dapagliflozin adherence in male heart failure patients. They address different conclusions and do not directly support or oppose each other.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.28
+- INDEPENDENT :: 017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:022 -> 8600173d-3f5a-454b-8a18-1616e2f83a74:final:006
+  - Explanation: The first claim concerns text messaging for medication adherence in cardiovascular disease, while the second concerns genital cleaning to improve dapagliflozin adherence in male heart failure patients. They address different interventions and populations, so they do not directly agree or conflict.
+  - Shared surface: drugs=[]; anchors=['adherence']; topics=['medication_adherence']; similarity=0.266

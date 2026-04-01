@@ -1,99 +1,119 @@
 {
-  "type": "methodological",
+  "type": "safety",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:003",
+      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:014",
       "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
       "evidences": [
         {
-          "text": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
-          "type": "empirical",
-          "quote": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
-          "strength": 3,
-          "datapoints": [],
+          "text": "Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .",
+          "type": "statistical",
+          "quote": "Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .",
+          "strength": 4,
+          "datapoints": [
+            "nausea 21.8%",
+            "diarrhea 13.5%",
+            "constipation 9.8%",
+            "vomiting 9.4%"
+          ],
           "provenance": {
-            "char_end": 1035,
-            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "char_start": 936,
-            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+            "char_end": 1130,
+            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
+            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "char_start": 879,
+            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
             "source_type": "text",
-            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=936-1035"
+            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011, chars=879-1130"
           }
         }
       ],
-      "claim_text": "The meta-analysis found no publication bias.",
-      "datapoints": [],
+      "claim_text": "Across semaglutide trials, gastrointestinal adverse events were the most common, with nausea most frequent (21.8%), followed by diarrhea (13.5%), constipation (9.8%), and vomiting (9.4%).",
+      "datapoints": [
+        "nausea 21.8%",
+        "diarrhea 13.5%",
+        "constipation 9.8%",
+        "vomiting 9.4%"
+      ],
       "provenance": {
-        "char_end": 1035,
-        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "char_start": 936,
-        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+        "char_end": 1130,
+        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
+        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "char_start": 879,
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
         "source_type": "text",
-        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=936-1035"
+        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011, chars=879-1130"
       },
-      "exact_quote": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
+      "exact_quote": "Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .",
       "is_full_text": true,
-      "local_confidence": 0.792,
+      "local_confidence": 0.72,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:003"
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:014"
   ],
-  "direction": "neutral",
+  "direction": "negative",
   "paper_ids": [
     "421d9bad-3da5-45d1-80d4-fe7358168e7e"
   ],
   "singleton": true,
   "cluster_id": 27,
-  "representative": "The meta-analysis found no publication bias.",
+  "representative": "Across semaglutide trials, gastrointestinal adverse events were the most common, with nausea most frequent (21.8%), followed by diarrhea (13.5%), constipation (9.8%), and vomiting (9.4%).",
   "section_contract": {
-    "core_claim": "The meta-analysis found no publication bias.",
+    "core_claim": "Across semaglutide trials, gastrointestinal adverse events were the most common, with nausea most frequent (21.8%), followed by diarrhea (13.5%), constipation (9.8%), and vomiting (9.4%).",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:003",
+        "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:014",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "evidences": [
           {
-            "text": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
-            "type": "empirical",
-            "quote": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
-            "strength": 3,
-            "datapoints": [],
+            "text": "Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .",
+            "type": "statistical",
+            "quote": "Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .",
+            "strength": 4,
+            "datapoints": [
+              "nausea 21.8%",
+              "diarrhea 13.5%",
+              "constipation 9.8%",
+              "vomiting 9.4%"
+            ],
             "provenance": {
-              "char_end": 1035,
-              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "char_start": 936,
-              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+              "char_end": 1130,
+              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
+              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "char_start": 879,
+              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
               "source_type": "text",
-              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=936-1035"
+              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011, chars=879-1130"
             }
           }
         ],
-        "claim_text": "The meta-analysis found no publication bias.",
-        "datapoints": [],
+        "claim_text": "Across semaglutide trials, gastrointestinal adverse events were the most common, with nausea most frequent (21.8%), followed by diarrhea (13.5%), constipation (9.8%), and vomiting (9.4%).",
+        "datapoints": [
+          "nausea 21.8%",
+          "diarrhea 13.5%",
+          "constipation 9.8%",
+          "vomiting 9.4%"
+        ],
         "provenance": {
-          "char_end": 1035,
-          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "char_start": 936,
-          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+          "char_end": 1130,
+          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
+          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "char_start": 879,
+          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
           "source_type": "text",
-          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=936-1035"
+          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011, chars=879-1130"
         },
-        "exact_quote": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
+        "exact_quote": "Although the specific breakdown of which gastrointestinal events were responsible for discontinuation is not reported, the most common overall AEs were reported as nausea ( 21.8% ) , diarrhea ( 13.5% ) , constipation ( 9.8% ) , and vomiting ( 9.4% ) .",
         "is_full_text": true,
-        "local_confidence": 0.792,
+        "local_confidence": 0.72,
         "relation_diagnostics": []
       }
     ],
@@ -104,8 +124,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -114,9 +132,7 @@
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -124,16 +140,48 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {}
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "semaglutide"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.029,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.051,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide",
+            "tirzepatide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:009",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -141,7 +189,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -150,39 +198,127 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
         "stance": "ABSENT",
         "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "safe_to_exclude_from_cross_paper": 2
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.026,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.012,
+          "shared_anchors": [
+            "adverse_events"
+          ]
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "HBM9378",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:001",
+          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+          "claim_text": "In this phase 1 study of healthy Chinese subjects, HBM9378 had a comparable overall TEAE incidence to placebo, with no evidence of increased safety risk.",
+          "claim_type": "safety",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "safety_signal",
+          "outcome_anchors": [
+            "adverse_events"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 2,
-          "needs_authoritative_triage": 1,
-          "safe_to_exclude_from_cross_paper": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.061,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.013,
+          "shared_anchors": [
+            "adverse_events"
+          ]
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLTs",
+            "liraglutide 1.2mg",
+            "liraglutide 1.8mg",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:016",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+          "claim_text": "In a meta-analysis of liraglutide, the 1.8 mg dose significantly reduced both weight and HbA1c versus some comparators, and the 1.2 mg dose also showed significant weight and Hb...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "CONCLUSION",
+          "theme_bucket": "glycemic_control",
+          "outcome_anchors": [
+            "adverse_events",
+            "glycemic_control"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.025,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007",
+          "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "claim_text": "Within 90 days, severe or moderate bleeding rates were similar between ticagrelor-ASA and clopidogrel-ASA, with no evidence that insulin resistance status modified bleeding risk.",
+          "claim_type": "safety",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "antiplatelet_therapy",
+            "insulin_resistance"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "safety_signal",
+          "outcome_anchors": [
+            "bleeding",
+            "insulin_resistance"
+          ],
+          "extraction_method": "posthoc-heuristic"
         }
       }
     ]
@@ -194,8 +330,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.792
+  "global_confidence": 0.72
 }

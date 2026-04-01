@@ -1,99 +1,111 @@
 {
-  "type": "methodological",
+  "type": "efficacy",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:002",
+      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012",
       "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
       "evidences": [
         {
-          "text": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
-          "type": "empirical",
-          "quote": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
-          "strength": 3,
-          "datapoints": [],
+          "text": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+          "type": "statistical",
+          "quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+          "strength": 4,
+          "datapoints": [
+            "59% to 63%",
+            "37% to 43%"
+          ],
           "provenance": {
-            "char_end": 935,
-            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "char_start": 840,
-            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+            "char_end": 903,
+            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "char_start": 604,
+            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
             "source_type": "text",
-            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=840-935"
+            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
           }
         }
       ],
-      "claim_text": "The review reported a risk-of-bias summary for the included trials, but the individual studies showed mixed low, unclear, and high risk-of-bias judgments across domains rather than uniformly low risk across all studies.",
-      "datapoints": [],
+      "claim_text": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
+      "datapoints": [
+        "59% to 63%",
+        "37% to 43%"
+      ],
       "provenance": {
-        "char_end": 935,
-        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "char_start": 840,
-        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+        "char_end": 903,
+        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "char_start": 604,
+        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
         "source_type": "text",
-        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=840-935"
+        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
       },
-      "exact_quote": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
+      "exact_quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
       "is_full_text": true,
-      "local_confidence": 0.797,
+      "local_confidence": 0.818,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:002"
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012"
   ],
-  "direction": "neutral",
+  "direction": "positive",
   "paper_ids": [
     "421d9bad-3da5-45d1-80d4-fe7358168e7e"
   ],
   "singleton": true,
   "cluster_id": 26,
-  "representative": "The review reported a risk-of-bias summary for the included trials, but the individual studies showed mixed low, unclear, and high risk-of-bias judgments across domains rather than uniformly low risk across all studies.",
+  "representative": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
   "section_contract": {
-    "core_claim": "The review reported a risk-of-bias summary for the included trials, but the individual studies showed mixed low, unclear, and high risk-of-bias judgments across domains rather than uniformly low risk across all studies.",
+    "core_claim": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:002",
+        "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "evidences": [
           {
-            "text": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
-            "type": "empirical",
-            "quote": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
-            "strength": 3,
-            "datapoints": [],
+            "text": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+            "type": "statistical",
+            "quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+            "strength": 4,
+            "datapoints": [
+              "59% to 63%",
+              "37% to 43%"
+            ],
             "provenance": {
-              "char_end": 935,
-              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "char_start": 840,
-              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+              "char_end": 903,
+              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "char_start": 604,
+              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
               "source_type": "text",
-              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=840-935"
+              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
             }
           }
         ],
-        "claim_text": "The review reported a risk-of-bias summary for the included trials, but the individual studies showed mixed low, unclear, and high risk-of-bias judgments across domains rather than uniformly low risk across all studies.",
-        "datapoints": [],
+        "claim_text": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
+        "datapoints": [
+          "59% to 63%",
+          "37% to 43%"
+        ],
         "provenance": {
-          "char_end": 935,
-          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "char_start": 840,
-          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
+          "char_end": 903,
+          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "char_start": 604,
+          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
           "source_type": "text",
-          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011",
-          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003, chars=840-935"
+          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
         },
-        "exact_quote": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
+        "exact_quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
         "is_full_text": true,
-        "local_confidence": 0.797,
+        "local_confidence": 0.818,
         "relation_diagnostics": []
       }
     ],
@@ -104,18 +116,52 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "mash"
+          ],
+          "token_overlap": 0.086,
+          "topic_overlap": 0.5,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.027,
+          "shared_anchors": [
+            "fibrosis"
+          ]
+        },
+        "reason_code": "disjoint_drugs",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "GLP-1 treatment"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:007",
+          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+          "claim_text": "In adults with overweight or obesity and MASLD/MASH, GLP-1 treatment may result in a large increase in resolution of fatty liver/MASH (about 323 more per 1000; 95% CI 106 to 713...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [
+            "mash",
+            "obesity"
+          ],
+          "section_type": "OTHER",
+          "theme_bucket": "weight_loss_effect",
+          "outcome_anchors": [
+            "fibrosis",
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
@@ -124,16 +170,48 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {}
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "semaglutide"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.032,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.064,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide",
+            "tirzepatide"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:009",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -141,7 +219,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -150,7 +228,7 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -165,14 +243,49 @@
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 2,
-          "needs_authoritative_triage": 1,
-          "safe_to_exclude_from_cross_paper": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "semaglutide"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.038,
+          "topic_overlap": 0.0,
+          "blocked_reason": "drug_only_without_outcome_alignment",
+          "sequence_score": 0.04,
+          "shared_anchors": []
+        },
+        "reason_code": "drug_only_without_outcome_alignment",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "DPP-4 inhibitors",
+            "GLP-1 receptor agonists",
+            "GLTs",
+            "Liraglutide 1.2mg",
+            "Liraglutide 1.8mg",
+            "OADs",
+            "Placebo",
+            "insulin",
+            "placebo",
+            "semaglutide",
+            "sulfonylureas"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+          "claim_text": "In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...",
+          "claim_type": "efficacy",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "limitation_signal",
+          "outcome_anchors": [],
+          "extraction_method": "live-llm"
         }
       },
       {
@@ -180,10 +293,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -194,8 +304,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.797
+  "global_confidence": 0.818
 }

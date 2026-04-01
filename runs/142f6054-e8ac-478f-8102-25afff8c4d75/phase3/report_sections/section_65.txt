@@ -1,42 +1,41 @@
 ## Claim Cluster 65
-Core claim: Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.
-Type: epidemiological
+Core claim: In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.
+Type: mechanism
 Direction: positive
-Global confidence: 0.551
+Global confidence: 0.873
 
 Supporting papers:
-- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3
   - Stance: AGREE
-  - Claim: Following single subcutaneous injection of HBM9378 in 40 healthy subjects, the overall incidence of anti-drug antibodies (ADA) was 5.0% (2/40); both ADA-positive cases were treatment-induced and low titer, occurring in the 20 mg and 60 mg cohorts.
-  - Quote: The overall incidence of ADA was 5.0% (2/40).
-  - Data points: 5.0%
-  - Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408
+  - Claim: In subgroup analyses, liraglutide 1.8 mg significantly reduced HbA1c versus insulin, but differences versus DPP-4 inhibitors, sulfonylureas, and other GLP-1 receptor agonists were not statistically significant; heterogeneity was high across comparisons.
+  - Quote: Subgroup analysis demonstrated that Liraglutide \(1.8 mg \) significantly reduced HbA1c compared to insulin (mean difference: \(-0.51%\) [95% CI: \(-0.95, -0.07\)]; \(p = 0.02\)), while differences versus DPP-4 inhibitors (mean difference: \(-0.25%\) [95% CI: \(-0.55,0.06\)]; \(p = 0.11\)), sulfonylureas (mean difference: \(-0.32%\) [95% CI: \(-0.93,0.30\)]; \(p = 0.32\)), and other GLP-1 RAs (mean difference: \(-0.11%\) [95% CI: \(-0.32,0.10\)]; \(p = 0.32\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \([I^2 = 68 - 100%]\) and \( Tau ^2\) ranging from [0.04 to 0.75].
+  - Data points: p = 0.02, p = 0.11, p = 0.32, 0.51%, 95%, 0.25%, 0.32%, 0.11%, 100%
+  - Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123
   - Evidence:
-    - Quote: The overall incidence of ADA was 5.0% (2/40).
-      Data points: 5.0%
-      Provenance: source_type=text; source_id=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017; precise_location=section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011, chars=363-408
+    - Quote: Subgroup analysis demonstrated that Liraglutide \(1.8 mg \) significantly reduced HbA1c compared to insulin (mean difference: \(-0.51%\) [95% CI: \(-0.95, -0.07\)]; \(p = 0.02\)), while differences versus DPP-4 inhibitors (mean difference: \(-0.25%\) [95% CI: \(-0.55,0.06\)]; \(p = 0.11\)), sulfonylureas (mean difference: \(-0.32%\) [95% CI: \(-0.93,0.30\)]; \(p = 0.32\)), and other GLP-1 RAs (mean difference: \(-0.11%\) [95% CI: \(-0.32,0.10\)]; \(p = 0.32\)) were not statistically significant. (Figure 4H) Heterogeneity was observed across all the comparisons ranging from, \([I^2 = 68 - 100%]\) and \( Tau ^2\) ranging from [0.04 to 0.75].
+      Data points: p = 0.02, p = 0.11, p = 0.32, 0.51%, 95%, 0.25%, 0.32%, 0.11%, 100%
+      Provenance: source_type=text; source_id=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016; precise_location=section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=476-1123
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 047df938-9adf-4249-b4ff-f329659c4149 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 047df938-9adf-4249-b4ff-f329659c4149:final:015 :: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...
 - Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1}
 - Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 4, 'safe_to_exclude_from_cross_paper': 1}
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:003 :: Semaglutide shows positive efficacy for metabolic disease management, particularly in weight loss and glycemic control, with reported improvements in cardiovascular and hepatic...
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
+  - Excluded categories: {'needs_authoritative_triage': 1}
 - Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 1}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
+- Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+  - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
 - No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.

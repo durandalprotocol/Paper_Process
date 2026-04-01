@@ -1,49 +1,63 @@
 {
-  "type": "limitation",
+  "type": "efficacy",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:013",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "evidences": [
         {
-          "text": "In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.",
-          "type": "empirical",
-          "quote": "In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.",
-          "strength": 3,
-          "datapoints": [],
+          "text": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.3), but the evidence is very uncertain.",
+          "type": "statistical",
+          "quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.3), but the evidence is very uncertain.",
+          "strength": 4,
+          "datapoints": [
+            "MD −1.79 mg/dL",
+            "95% CI −4.71 to 1.12",
+            "I2 = 61%",
+            "8 studies",
+            "4983 participants",
+            "very low-certainty evidence"
+          ],
           "provenance": {
-            "char_end": 771,
-            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-            "char_start": 646,
-            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+            "char_end": 385,
+            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022",
+            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+            "char_start": 87,
+            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
             "source_type": "text",
-            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028, chars=646-771"
+            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022, chars=87-385"
           }
         }
       ],
-      "claim_text": "Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.",
-      "datapoints": [],
+      "claim_text": "Text messaging may have little to no effect on LDL cholesterol compared with usual care.",
+      "datapoints": [
+        "MD −1.79 mg/dL",
+        "95% CI −4.71 to 1.12",
+        "I2 = 61%",
+        "8 studies",
+        "4983 participants",
+        "very low-certainty evidence"
+      ],
       "provenance": {
-        "char_end": 771,
-        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-        "char_start": 646,
-        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+        "char_end": 385,
+        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022",
+        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+        "char_start": 87,
+        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
         "source_type": "text",
-        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028, chars=646-771"
+        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022, chars=87-385"
       },
-      "exact_quote": "In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.",
+      "exact_quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.3), but the evidence is very uncertain.",
       "is_full_text": true,
-      "local_confidence": 0.661,
+      "local_confidence": 0.871,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004"
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:013"
   ],
   "direction": "neutral",
   "paper_ids": [
@@ -51,104 +65,112 @@
   ],
   "singleton": true,
   "cluster_id": 8,
-  "representative": "Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.",
+  "representative": "Text messaging may have little to no effect on LDL cholesterol compared with usual care.",
   "section_contract": {
-    "core_claim": "Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.",
+    "core_claim": "Text messaging may have little to no effect on LDL cholesterol compared with usual care.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004",
+        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:013",
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "evidences": [
           {
-            "text": "In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.",
-            "type": "empirical",
-            "quote": "In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.",
-            "strength": 3,
-            "datapoints": [],
+            "text": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.3), but the evidence is very uncertain.",
+            "type": "statistical",
+            "quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.3), but the evidence is very uncertain.",
+            "strength": 4,
+            "datapoints": [
+              "MD −1.79 mg/dL",
+              "95% CI −4.71 to 1.12",
+              "I2 = 61%",
+              "8 studies",
+              "4983 participants",
+              "very low-certainty evidence"
+            ],
             "provenance": {
-              "char_end": 771,
-              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-              "char_start": 646,
-              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+              "char_end": 385,
+              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022",
+              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+              "char_start": 87,
+              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
               "source_type": "text",
-              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028, chars=646-771"
+              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022, chars=87-385"
             }
           }
         ],
-        "claim_text": "Across the included studies, definitions of usual care varied, and this heterogeneity was likely to influence the size of the effect estimates.",
-        "datapoints": [],
+        "claim_text": "Text messaging may have little to no effect on LDL cholesterol compared with usual care.",
+        "datapoints": [
+          "MD −1.79 mg/dL",
+          "95% CI −4.71 to 1.12",
+          "I2 = 61%",
+          "8 studies",
+          "4983 participants",
+          "very low-certainty evidence"
+        ],
         "provenance": {
-          "char_end": 771,
-          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-          "char_start": 646,
-          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
+          "char_end": 385,
+          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022",
+          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+          "char_start": 87,
+          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
           "source_type": "text",
-          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100",
-          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028, chars=646-771"
+          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090",
+          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:090, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0022, chars=87-385"
         },
-        "exact_quote": "In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates.",
+        "exact_quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2 = 61% ; 8 studies, 4983 participants; very low-certainty evidence; Analysis 1.3), but the evidence is very uncertain.",
         "is_full_text": true,
-        "local_confidence": 0.661,
+        "local_confidence": 0.871,
         "relation_diagnostics": []
       }
     ],
     "unrelated_or_absent_papers": [
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.023,
-          "topic_overlap": 0.0,
-          "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.02,
-          "shared_anchors": []
-        },
-        "reason_code": "insufficient_semantic_overlap",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "GLP-1 receptor agonists"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:005",
-          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "Medical weight management requires substantial resources due to obfuscated health care costs, high list prices, administrative burden, and Medicare Part D prior authorization re...",
-          "claim_type": "limitation",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "OTHER",
-          "theme_bucket": "limitation_signal",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
         "stance": "ABSENT",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-        "reason_code": "no_comparable_cross_paper_surface",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...",
+            "claim_type": "efficacy",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "cardiovascular_disease",
+              "diabetes"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "lipids",
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          }
+        ],
         "excluded_category_counts": {
-          "needs_contract_change": 6,
-          "safe_to_exclude_from_cross_paper": 1
+          "needs_contract_change": 1
         }
       },
       {
@@ -164,38 +186,17 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "SGLT2 inhibitors"
-            ],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used...",
-            "claim_type": "limitation",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [
-              "chronic_kidney_disease"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "limitation_signal",
-            "outcome_anchors": [],
-            "extraction_method": "posthoc-heuristic"
-          }
-        ],
+        "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "safe_to_exclude_from_cross_paper": 1
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
@@ -209,47 +210,13 @@
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.0,
-          "topic_overlap": 0.0,
-          "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.015,
-          "shared_anchors": []
-        },
-        "reason_code": "insufficient_semantic_overlap",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "DPP-4 inhibitors",
-            "GLP-1 receptor agonists",
-            "GLTs",
-            "Liraglutide 1.2mg",
-            "Liraglutide 1.8mg",
-            "OADs",
-            "Placebo",
-            "insulin",
-            "placebo",
-            "semaglutide",
-            "sulfonylureas"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003",
-          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-          "claim_text": "In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...",
-          "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "limitation_signal",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
@@ -257,10 +224,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -271,8 +235,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.661
+  "global_confidence": 0.871
 }

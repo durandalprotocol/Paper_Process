@@ -318,6 +318,44 @@ def _build_authoritative_surface_summary(
     }
 
 
+def _build_gate_summary(
+    *,
+    claim_records: dict[str, dict[str, Any]],
+    linked_claim_ids: set[str],
+    multi_paper_cluster_count: int,
+    report_cluster_count: int,
+    report_multi_paper_cluster_ratio: float,
+) -> dict[str, Any]:
+    authoritative_included_claim_ids = {
+        str(claim_id)
+        for claim_id, record in claim_records.items()
+        if record.get("relation_authority_included")
+    }
+    authoritative_linked_claim_ids = sorted(
+        authoritative_included_claim_ids
+        & {str(claim_id) for claim_id in linked_claim_ids}
+    )
+    authoritative_included_count = len(authoritative_included_claim_ids)
+    authoritative_linked_claim_count = len(authoritative_linked_claim_ids)
+    authoritative_unlinked_claim_count = max(
+        0, authoritative_included_count - authoritative_linked_claim_count
+    )
+    authoritative_synthesis_coverage_ratio = round(
+        authoritative_linked_claim_count / max(1, authoritative_included_count), 3
+    )
+    return {
+        "metric_version": "authoritative-coverage-v1",
+        "authoritative_included_claim_count": authoritative_included_count,
+        "authoritative_linked_claim_count": authoritative_linked_claim_count,
+        "authoritative_unlinked_claim_count": authoritative_unlinked_claim_count,
+        "authoritative_multi_paper_cluster_count": multi_paper_cluster_count,
+        "authoritative_synthesis_coverage_ratio": authoritative_synthesis_coverage_ratio,
+        "report_cluster_count": report_cluster_count,
+        "report_multi_paper_cluster_ratio": report_multi_paper_cluster_ratio,
+        "authoritative_linked_claim_ids": authoritative_linked_claim_ids,
+    }
+
+
 def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
     claim = record["claim"]
     if not str(claim.get("claim_text") or "").strip():
@@ -820,12 +858,22 @@ def build_clusters(
     multi_paper_clusters = sum(
         1 for cluster in clusters if len(cluster["paper_ids"]) >= 2
     )
+    report_multi_paper_cluster_ratio = round(
+        multi_paper_clusters / max(1, len(clusters)), 3
+    )
     clustered_claim_ids = {
         claim_id for cluster in clusters for claim_id in cluster.get("claim_ids", [])
     }
     claims_without_cluster_count = max(0, eligible_count - len(clustered_claim_ids))
     authoritative_surface = _build_authoritative_surface_summary(
         claim_records, paper_ids
+    )
+    gate_summary = _build_gate_summary(
+        claim_records=claim_records,
+        linked_claim_ids=linked_claim_ids,
+        multi_paper_cluster_count=multi_paper_clusters,
+        report_cluster_count=len(clusters),
+        report_multi_paper_cluster_ratio=report_multi_paper_cluster_ratio,
     )
     no_relation_surface = relation_count == 0 and multi_paper_clusters == 0
     independent_only = bool(
@@ -871,6 +919,7 @@ def build_clusters(
         },
         "clusters": clusters,
         "authoritative_surface": authoritative_surface,
+        "gate_summary": gate_summary,
         "cross_paper_contract": cross_paper_contract,
         "summary": {
             "cluster_count": len(clusters),
@@ -882,9 +931,7 @@ def build_clusters(
             "independent_relation_count": independent_relation_count,
             "claims_without_cluster_count": claims_without_cluster_count,
             "independent_only": independent_only,
-            "multi_paper_cluster_ratio": round(
-                multi_paper_clusters / max(1, len(clusters)), 3
-            ),
+            "multi_paper_cluster_ratio": report_multi_paper_cluster_ratio,
             "authoritative_included_count": authoritative_surface[
                 "authoritative_included_count"
             ],

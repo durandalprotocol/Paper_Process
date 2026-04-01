@@ -3,47 +3,61 @@
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "evidences": [
         {
-          "text": "Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups.",
-          "type": "empirical",
-          "quote": "Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups.",
-          "strength": 3,
-          "datapoints": [],
+          "text": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+          "type": "statistical",
+          "quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+          "strength": 4,
+          "datapoints": [
+            "P = 0.87",
+            "RR 1.02",
+            "95% CI 0.81 to 1.28",
+            "18.2%",
+            "17.9%",
+            "95%"
+          ],
           "provenance": {
-            "char_end": 336,
-            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020",
-            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-            "char_start": 229,
-            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
+            "char_end": 425,
+            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+            "char_start": 220,
+            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
             "source_type": "text",
-            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020, chars=229-336"
+            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
           }
         }
       ],
-      "claim_text": "Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.",
-      "datapoints": [],
+      "claim_text": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
+      "datapoints": [
+        "P = 0.87",
+        "RR 1.02",
+        "95% CI 0.81 to 1.28",
+        "18.2%",
+        "17.9%",
+        "95%"
+      ],
       "provenance": {
-        "char_end": 336,
-        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020",
-        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-        "char_start": 229,
-        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
+        "char_end": 425,
+        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+        "char_start": 220,
+        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
         "source_type": "text",
-        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020, chars=229-336"
+        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
       },
-      "exact_quote": "Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups.",
+      "exact_quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
       "is_full_text": true,
-      "local_confidence": 0.743,
+      "local_confidence": 0.865,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016"
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020"
   ],
   "direction": "neutral",
   "paper_ids": [
@@ -51,79 +65,190 @@
   ],
   "singleton": true,
   "cluster_id": 14,
-  "representative": "Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.",
+  "representative": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
   "section_contract": {
-    "core_claim": "Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.",
+    "core_claim": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016",
+        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:020",
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "evidences": [
           {
-            "text": "Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups.",
-            "type": "empirical",
-            "quote": "Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups.",
-            "strength": 3,
-            "datapoints": [],
+            "text": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+            "type": "statistical",
+            "quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
+            "strength": 4,
+            "datapoints": [
+              "P = 0.87",
+              "RR 1.02",
+              "95% CI 0.81 to 1.28",
+              "18.2%",
+              "17.9%",
+              "95%"
+            ],
             "provenance": {
-              "char_end": 336,
-              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020",
-              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-              "char_start": 229,
-              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
+              "char_end": 425,
+              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+              "char_start": 220,
+              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
               "source_type": "text",
-              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020, chars=229-336"
+              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
             }
           }
         ],
-        "claim_text": "Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.",
-        "datapoints": [],
+        "claim_text": "Text messaging may have little to no effect on combined cardiovascular disease (CVD) events compared with usual care, based on one study that found no difference between groups.",
+        "datapoints": [
+          "P = 0.87",
+          "RR 1.02",
+          "95% CI 0.81 to 1.28",
+          "18.2%",
+          "17.9%",
+          "95%"
+        ],
         "provenance": {
-          "char_end": 336,
-          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020",
-          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-          "char_start": 229,
-          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
+          "char_end": 425,
+          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
+          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+          "char_start": 220,
+          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
           "source_type": "text",
-          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087",
-          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020, chars=229-336"
+          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088",
+          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021, chars=220-425"
         },
-        "exact_quote": "Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups.",
+        "exact_quote": "Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot)",
         "is_full_text": true,
-        "local_confidence": 0.743,
+        "local_confidence": 0.865,
         "relation_diagnostics": []
       }
     ],
     "unrelated_or_absent_papers": [
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "cardiovascular_disease"
+          ],
+          "token_overlap": 0.073,
+          "topic_overlap": 0.25,
+          "blocked_reason": "theme_mismatch",
+          "sequence_score": 0.021,
+          "shared_anchors": []
+        },
+        "reason_code": "theme_mismatch",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide"
+          ],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
+          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+          "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
+          "claim_type": "efficacy",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "cardiovascular_disease",
+            "heart_failure",
+            "obesity",
+            "quality_of_life"
+          ],
+          "section_type": "OTHER",
+          "theme_bucket": "quality_of_life",
+          "outcome_anchors": [
+            "adverse_events",
+            "cardiovascular_events",
+            "quality_of_life",
+            "weight_loss"
+          ],
+          "extraction_method": "auditable-empty-live-fallback"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at theme_mismatch.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [],
+          "shared_topics": [
+            "cardiovascular_disease"
+          ],
+          "token_overlap": 0.073,
+          "topic_overlap": 0.25,
+          "blocked_reason": "theme_mismatch",
+          "sequence_score": 0.021,
+          "shared_anchors": []
+        },
+        "reason_code": "theme_mismatch",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "semaglutide"
+          ],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
+          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+          "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
+          "claim_type": "efficacy",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "cardiovascular_disease",
+            "heart_failure",
+            "obesity",
+            "quality_of_life"
+          ],
+          "section_type": "OTHER",
+          "theme_bucket": "quality_of_life",
+          "outcome_anchors": [
+            "adverse_events",
+            "cardiovascular_events",
+            "quality_of_life",
+            "weight_loss"
+          ],
+          "extraction_method": "auditable-empty-live-fallback"
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
         "stance": "ABSENT",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-        "reason_code": "no_comparable_cross_paper_surface",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [],
+            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+            "category": "needs_contract_change",
+            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+            "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...",
+            "claim_type": "efficacy",
+            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+            "topic_terms": [
+              "cardiovascular_disease",
+              "diabetes"
+            ],
+            "section_type": "OTHER",
+            "theme_bucket": "weight_loss_effect",
+            "outcome_anchors": [
+              "lipids",
+              "weight_loss"
+            ],
+            "extraction_method": "auditable-empty-live-fallback"
+          }
+        ],
         "excluded_category_counts": {
-          "needs_contract_change": 6,
-          "safe_to_exclude_from_cross_paper": 1
+          "needs_contract_change": 1
         }
       },
       {
@@ -137,7 +262,7 @@
           "token_overlap": 0.0,
           "topic_overlap": 0.0,
           "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.042,
+          "sequence_score": 0.057,
           "shared_anchors": []
         },
         "reason_code": "insufficient_semantic_overlap",
@@ -169,7 +294,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -178,7 +303,7 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -190,10 +315,10 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.038,
+          "token_overlap": 0.059,
           "topic_overlap": 0.0,
           "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.024,
+          "sequence_score": 0.03,
           "shared_anchors": []
         },
         "reason_code": "insufficient_semantic_overlap",
@@ -213,7 +338,9 @@
           "topic_terms": [],
           "section_type": "DISCUSSION",
           "theme_bucket": "agent_superiority",
-          "outcome_anchors": [],
+          "outcome_anchors": [
+            "adverse_events"
+          ],
           "extraction_method": "live-llm"
         }
       },
@@ -225,10 +352,10 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.0,
+          "token_overlap": 0.02,
           "topic_overlap": 0.0,
           "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.029,
+          "sequence_score": 0.033,
           "shared_anchors": []
         },
         "reason_code": "insufficient_semantic_overlap",
@@ -261,10 +388,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -275,8 +399,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 3,
-    "dominant_evidence_type": "empirical"
+    "avg_evidence_strength": 4,
+    "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.743
+  "global_confidence": 0.865
 }

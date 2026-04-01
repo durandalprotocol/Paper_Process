@@ -3,109 +3,113 @@
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
       "evidences": [
         {
-          "text": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+          "text": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
           "type": "statistical",
-          "quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+          "quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
           "strength": 4,
           "datapoints": [
-            "59% to 63%",
-            "37% to 43%"
+            "46% remission at 12 months",
+            "36% remission at 24 months",
+            ">80% remission among those who achieved 15 kg weight loss"
           ],
           "provenance": {
-            "char_end": 903,
-            "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
-            "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-            "char_start": 604,
-            "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+            "char_end": 286,
+            "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+            "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+            "char_start": 130,
+            "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
             "source_type": "text",
-            "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-            "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
+            "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+            "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
           }
         }
       ],
-      "claim_text": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
+      "claim_text": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.",
       "datapoints": [
-        "59% to 63%",
-        "37% to 43%"
+        "46% remission at 12 months",
+        "36% remission at 24 months",
+        ">80% remission among those who achieved 15 kg weight loss"
       ],
       "provenance": {
-        "char_end": 903,
-        "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
-        "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-        "char_start": 604,
-        "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+        "char_end": 286,
+        "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+        "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "char_start": 130,
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
         "source_type": "text",
-        "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-        "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
+        "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+        "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
       },
-      "exact_quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+      "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
       "is_full_text": true,
-      "local_confidence": 0.738,
+      "local_confidence": 0.777,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012"
+    "43f27450-d478-44c8-a971-ab65e99e00b4:final:003"
   ],
   "direction": "positive",
   "paper_ids": [
-    "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+    "43f27450-d478-44c8-a971-ab65e99e00b4"
   ],
   "singleton": true,
   "cluster_id": 31,
-  "representative": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
+  "representative": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.",
   "section_contract": {
-    "core_claim": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
+    "core_claim": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:012",
-        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "evidences": [
           {
-            "text": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+            "text": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
             "type": "statistical",
-            "quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+            "quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
             "strength": 4,
             "datapoints": [
-              "59% to 63%",
-              "37% to 43%"
+              "46% remission at 12 months",
+              "36% remission at 24 months",
+              ">80% remission among those who achieved 15 kg weight loss"
             ],
             "provenance": {
-              "char_end": 903,
-              "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
-              "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-              "char_start": 604,
-              "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+              "char_end": 286,
+              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+              "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+              "char_start": 130,
+              "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
               "source_type": "text",
-              "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-              "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
+              "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+              "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
             }
           }
         ],
-        "claim_text": "In non-cirrhosis MASH trials, semaglutide was associated with favorable efficacy, with steatohepatitis resolution without worsening of fibrosis observed in 59% to 63% of patients and fibrosis improvement without worsening of steatohepatitis observed in 37% to 43% of patients.",
+        "claim_text": "The DiRECT trial and related replication studies demonstrated substantial type 2 diabetes remission with intensive lifestyle intervention, including 46% remission at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.",
         "datapoints": [
-          "59% to 63%",
-          "37% to 43%"
+          "46% remission at 12 months",
+          "36% remission at 24 months",
+          ">80% remission among those who achieved 15 kg weight loss"
         ],
         "provenance": {
-          "char_end": 903,
-          "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
-          "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-          "char_start": 604,
-          "section_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
+          "char_end": 286,
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+          "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+          "char_start": 130,
+          "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
           "source_type": "text",
-          "location_hint": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017",
-          "precise_location": "section=421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017, chunk=421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010, chars=604-903"
+          "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+          "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:031, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012, chars=130-286"
         },
-        "exact_quote": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patients.",
+        "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
         "is_full_text": true,
-        "local_confidence": 0.738,
+        "local_confidence": 0.777,
         "relation_diagnostics": []
       }
     ],
@@ -116,100 +120,29 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
-        }
-      },
-      {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
-        "stance": "ABSENT",
-        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "semaglutide"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.026,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.026,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "bupropion-naltrexone",
-            "semaglutide",
-            "setmelanotide",
-            "tirzepatide"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:001",
-          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "The guideline panel strongly recommended bupropion-naltrexone, semaglutide, and tirzepatide for adults with overweight or obesity, and recommended setmelanotide for adults with...",
-          "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "ABSTRACT",
-          "theme_bucket": "bupropion",
-          "outcome_anchors": [
-            "weight_loss"
-          ],
-          "extraction_method": "live-llm"
         }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 6,
-          "safe_to_exclude_from_cross_paper": 1
-        }
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "semaglutide"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.032,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.064,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "semaglutide",
-            "tirzepatide"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:009",
-          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-          "claim_text": "In the network meta-analysis, tirzepatide and semaglutide ranked highest for relative weight-loss efficacy among the evaluated agents.",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "ABSTRACT",
-          "theme_bucket": "agent_superiority",
-          "outcome_anchors": [
-            "weight_loss"
-          ],
-          "extraction_method": "live-llm"
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -217,17 +150,64 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
         "stance": "ABSENT",
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "no_comparable_cross_paper_surface",
+        "reason_code": "excluded_claims_outside_authoritative_surface",
+        "excluded_claims": [
+          {
+            "lane": "excluded",
+            "drugs": [
+              "SGLT2 inhibitors"
+            ],
+            "reason": "supplementary_method_safe_local_or_background",
+            "category": "safe_to_exclude_from_cross_paper",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...",
+            "claim_type": "limitation",
+            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
+            "topic_terms": [
+              "cardiac_structure",
+              "diabetes",
+              "heart_failure"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "cardiac_structure",
+            "outcome_anchors": [
+              "cardiac_structure"
+            ],
+            "extraction_method": "posthoc-heuristic"
+          },
+          {
+            "lane": "excluded",
+            "drugs": [
+              "SGLT2 inhibitors"
+            ],
+            "reason": "supplementary_method_safe_local_or_background",
+            "category": "safe_to_exclude_from_cross_paper",
+            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
+            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+            "claim_text": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...",
+            "claim_type": "gap",
+            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
+            "topic_terms": [
+              "chronic_kidney_disease",
+              "diabetes",
+              "heart_failure"
+            ],
+            "section_type": "DISCUSSION",
+            "theme_bucket": "gap",
+            "outcome_anchors": [],
+            "extraction_method": "posthoc-heuristic"
+          }
+        ],
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
-          "safe_to_exclude_from_cross_paper": 4
+          "safe_to_exclude_from_cross_paper": 2
         }
       },
       {
@@ -241,49 +221,13 @@
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "semaglutide"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.038,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.04,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "DPP-4 inhibitors",
-            "GLP-1 receptor agonists",
-            "GLTs",
-            "Liraglutide 1.2mg",
-            "Liraglutide 1.8mg",
-            "OADs",
-            "Placebo",
-            "insulin",
-            "placebo",
-            "semaglutide",
-            "sulfonylureas"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003",
-          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-          "claim_text": "In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...",
-          "claim_type": "efficacy",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "limitation_signal",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
@@ -291,10 +235,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -308,5 +249,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.738
+  "global_confidence": 0.777
 }

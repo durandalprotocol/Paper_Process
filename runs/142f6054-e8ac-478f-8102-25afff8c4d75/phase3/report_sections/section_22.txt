@@ -1,43 +1,53 @@
 ## Claim Cluster 22
-Core claim: No direct evidence was identified to demonstrate a significant additive benefit of intensive behavioral therapy (IBT) alongside GLP-1 therapy.
-Type: gap
-Direction: neutral
-Global confidence: 0.734
+Core claim: Among adults with obesity who were initially treated with an obesity medication for at least 1 year, continuing treatment leads to greater body weight reduction than stopping treatment.
+Type: efficacy
+Direction: positive
+Global confidence: 0.592
 
 Supporting papers:
 - Paper: 047df938-9adf-4249-b4ff-f329659c4149
   - Stance: AGREE
-  - Claim: No direct evidence was identified to demonstrate a significant additive benefit of intensive behavioral therapy (IBT) alongside GLP-1 therapy.
-  - Quote: First, regarding the use of intensive behavioral therapy (IBT) alongside GLP-1 ( + ) , no direct evidence was identified to demonstrate a significant additive benefit.
-  - Data points: none
-  - Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:043; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:043, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0038, chars=873-1040
+  - Claim: Among adults with obesity who were initially treated with an obesity medication for at least 1 year, continuing treatment leads to greater body weight reduction than stopping treatment.
+  - Quote: Body weight: Results in a large reduction in body weight, of about 16 kg more than stopping treatment (mean difference 16.38 k g lower; 95% CI 17.41 to 15.36 lower; high certainty; 2 studies, n = 1473 ).
+  - Data points: mean difference 16.38 kg lower, 95% CI 17.41 to 15.36 lower, high certainty, 2 studies, n = 1473
+  - Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:023; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:023, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0015, chars=303-506
   - Evidence:
-    - Quote: First, regarding the use of intensive behavioral therapy (IBT) alongside GLP-1 ( + ) , no direct evidence was identified to demonstrate a significant additive benefit.
-      Data points: none
-      Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:043; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:043, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0038, chars=873-1040
+    - Quote: Body weight: Results in a large reduction in body weight, of about 16 kg more than stopping treatment (mean difference 16.38 k g lower; 95% CI 17.41 to 15.36 lower; high certainty; 2 studies, n = 1473 ).
+      Data points: mean difference 16.38 kg lower, 95% CI 17.41 to 15.36 lower, high certainty, 2 studies, n = 1473
+      Provenance: source_type=text; source_id=047df938-9adf-4249-b4ff-f329659c4149:section:023; precise_location=section=047df938-9adf-4249-b4ff-f329659c4149:section:023, chunk=047df938-9adf-4249-b4ff-f329659c4149:chunk:0015, chars=303-506
 
 Opposing papers:
 - No opposing paper claims were linked for this cluster.
 
 Papers without linked support/opposition:
 - Paper: 017e8499-ef4b-4594-a8b9-41f53cb4e00a :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
-- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 421d9bad-3da5-45d1-80d4-fe7358168e7e:final:010 :: Semaglutide is a GLP-1 receptor agonist that activates GLP-1 receptors in peripheral and central brain regions, including hypothalamic nuclei involved in appetite regulation, th...
-- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 6, 'safe_to_exclude_from_cross_paper': 1}
-- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:008 :: In 16 placebo-controlled trials, GLP-1 receptor agonists significantly increased the likelihood of weight loss versus placebo.
+  - Excluded categories: {'safe_to_exclude_from_cross_paper': 4}
+- Paper: 421d9bad-3da5-45d1-80d4-fe7358168e7e :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
+- Paper: 43f27450-d478-44c8-a971-ab65e99e00b4 :: ABSENT[excluded_claims_outside_authoritative_surface] :: This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.
+  - Excluded categories: {'needs_contract_change': 4}
+  - Nearby excluded FinalClaims:
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:005 :: needs_contract_change :: In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:006 :: needs_contract_change :: In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...
+    - 43f27450-d478-44c8-a971-ab65e99e00b4:final:004 :: needs_contract_change :: The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...
+- Paper: 6b096273-6ddd-406f-838d-753be2b99ff0 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: 6b096273-6ddd-406f-838d-753be2b99ff0:final:001 :: In adults with overweight or obesity, liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss, but the certainty of evidence is low.
 - Paper: 8600173d-3f5a-454b-8a18-1616e2f83a74 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 2}
+  - Excluded categories: {'needs_authoritative_triage': 1}
 - Paper: 9e4e43f4-9eb4-4a00-b531-bce32dac7826 :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_authoritative_triage': 2, 'safe_to_exclude_from_cross_paper': 4}
+  - Excluded categories: {'needs_authoritative_triage': 1, 'safe_to_exclude_from_cross_paper': 4}
 - Paper: d314718b-6bec-4967-b2f9-6bf64e6c8ecb :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
   - Excluded categories: {'needs_contract_change': 1, 'safe_to_exclude_from_cross_paper': 2}
-- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[drug_only_without_outcome_alignment] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.
-  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003 :: In this meta-analysis, liraglutide 1.8 mg was associated with significant weight reduction versus GLTs, placebo, OADs, insulin, DPP-4 inhibitors, and sulfonylureas, whereas lira...
+- Paper: d93e9a5b-ccfd-4beb-bb50-9990b9176da3 :: ABSENT[disjoint_drugs] :: This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.
+  - Nearby authoritative surface example: d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:001 :: In adults with overweight or obesity, liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss, but the certainty of evidence is low.
 - Paper: d9d50700-a37f-4efe-857a-06d0ef06ca1c :: ABSENT[no_comparable_cross_paper_surface] :: This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.
-  - Excluded categories: {'needs_contract_change': 1, 'needs_authoritative_triage': 2}
 
 Cross-paper relation narrative:
-- No authoritative AGREE/REFINE/CONTRADICT relation links this cluster to another paper; current surface remains paper-local.
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:003
+  - Explanation: The first claim is about continued obesity medication versus stopping it for greater weight loss, while the second is about diabetes remission from intensive lifestyle intervention in the DiRECT trial. They address different interventions and outcomes, so neither supports nor conflicts with the other.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.433
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> 43f27450-d478-44c8-a971-ab65e99e00b4:final:001
+  - Explanation: Claim A concerns continued obesity medication versus stopping treatment and its effect on body weight, while claim B describes the design of a randomized lifestyle intervention trial in type 2 diabetes. They address different interventions and different conclusions.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375
+- INDEPENDENT :: 047df938-9adf-4249-b4ff-f329659c4149:final:013 -> d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:018
+  - Explanation: Claim A concerns continuing an obesity medication versus stopping it, while Claim B compares two liraglutide doses and their relative weight-loss efficacy. They address different treatment questions and do not directly agree, contradict, or refine one another.
+  - Shared surface: drugs=[]; anchors=['weight_loss']; topics=[]; similarity=0.375

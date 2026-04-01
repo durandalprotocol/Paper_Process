@@ -1,107 +1,127 @@
 {
-  "type": "epidemiological",
+  "type": "comparison",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:008",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:008",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
       "evidences": [
         {
-          "text": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+          "text": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ).",
           "type": "statistical",
-          "quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+          "quote": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ).",
           "strength": 4,
           "datapoints": [
-            "or 4"
+            "t=14.65",
+            "P<0.001",
+            "t=-6.69",
+            "P<0.001",
+            "t=11.38",
+            "P<0.001"
           ],
           "provenance": {
-            "char_end": 355,
-            "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
-            "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-            "char_start": 105,
-            "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+            "char_end": 1506,
+            "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+            "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+            "char_start": 876,
+            "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
             "source_type": "text",
-            "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-            "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
+            "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+            "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:021, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011, chars=876-1506"
           }
         }
       ],
-      "claim_text": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
+      "claim_text": "In the dapagliflozin study, the BMQ-Specific medication-belief total score differed significantly after 1 year, and both groups’ scores were higher than baseline; the source excerpt does not clearly support the claim about the apprehension/concerns dimension or the stated control-vs-test direction.",
       "datapoints": [
-        "or 4"
+        "t=14.65",
+        "P<0.001",
+        "t=-6.69",
+        "P<0.001",
+        "t=11.38",
+        "P<0.001"
       ],
       "provenance": {
-        "char_end": 355,
-        "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
-        "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-        "char_start": 105,
-        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+        "char_end": 1506,
+        "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+        "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+        "char_start": 876,
+        "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
         "source_type": "text",
-        "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-        "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
+        "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+        "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:021, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011, chars=876-1506"
       },
-      "exact_quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+      "exact_quote": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ).",
       "is_full_text": true,
-      "local_confidence": 0.52,
+      "local_confidence": 0.582,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "43f27450-d478-44c8-a971-ab65e99e00b4:final:008"
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:final:008"
   ],
-  "direction": "neutral",
+  "direction": "mixed",
   "paper_ids": [
-    "43f27450-d478-44c8-a971-ab65e99e00b4"
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
   ],
   "singleton": true,
   "cluster_id": 40,
-  "representative": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
+  "representative": "In the dapagliflozin study, the BMQ-Specific medication-belief total score differed significantly after 1 year, and both groups’ scores were higher than baseline; the source excerpt does not clearly support the claim about the apprehension/concerns dimension or the stated control-vs-test direction.",
   "section_contract": {
-    "core_claim": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
+    "core_claim": "In the dapagliflozin study, the BMQ-Specific medication-belief total score differed significantly after 1 year, and both groups’ scores were higher than baseline; the source excerpt does not clearly support the claim about the apprehension/concerns dimension or the stated control-vs-test direction.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:008",
-        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+        "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:008",
+        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "evidences": [
           {
-            "text": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+            "text": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ).",
             "type": "statistical",
-            "quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+            "quote": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ).",
             "strength": 4,
             "datapoints": [
-              "or 4"
+              "t=14.65",
+              "P<0.001",
+              "t=-6.69",
+              "P<0.001",
+              "t=11.38",
+              "P<0.001"
             ],
             "provenance": {
-              "char_end": 355,
-              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
-              "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-              "char_start": 105,
-              "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+              "char_end": 1506,
+              "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+              "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+              "char_start": 876,
+              "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
               "source_type": "text",
-              "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-              "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
+              "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+              "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:021, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011, chars=876-1506"
             }
           }
         ],
-        "claim_text": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
+        "claim_text": "In the dapagliflozin study, the BMQ-Specific medication-belief total score differed significantly after 1 year, and both groups’ scores were higher than baseline; the source excerpt does not clearly support the claim about the apprehension/concerns dimension or the stated control-vs-test direction.",
         "datapoints": [
-          "or 4"
+          "t=14.65",
+          "P<0.001",
+          "t=-6.69",
+          "P<0.001",
+          "t=11.38",
+          "P<0.001"
         ],
         "provenance": {
-          "char_end": 355,
-          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
-          "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-          "char_start": 105,
-          "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+          "char_end": 1506,
+          "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+          "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+          "char_start": 876,
+          "section_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
           "source_type": "text",
-          "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
-          "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
+          "location_hint": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021",
+          "precise_location": "section=8600173d-3f5a-454b-8a18-1616e2f83a74:section:021, chunk=8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011, chars=876-1506"
         },
-        "exact_quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+        "exact_quote": "Te diference in medication beliefs apprehension score was not statistically signifcant at baseline (t=0.37, P=0.713), and was higher in the control group than in the test group after the frst year of treatment (11.31 vs. 8.56), and the difference was statistically signifcant ( t = 14.65 , P < 0.001 ), with the scores of the apprehension dimensions in the control group at the end of 1 year of treatment being higher than at baseline (11.31 vs. 10.15), and the scores of the test group was lower than baseline (8.56 vs. 10.09), and both diferences were statistically signifcant t = - 6.69 , P < 0.001 and t = 11.38 , P < 0.001 ).",
         "is_full_text": true,
-        "local_confidence": 0.52,
+        "local_confidence": 0.582,
         "relation_diagnostics": []
       }
     ],
@@ -112,105 +132,115 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
-        }
-      },
-      {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
-        "stance": "ABSENT",
-        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
-            "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
-      },
-      {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
-        "stance": "ABSENT",
-        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
-            "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
         }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 2
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
-          "safe_to_exclude_from_cross_paper": 4
+          "needs_contract_change": 4,
+          "safe_to_exclude_from_cross_paper": 1
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "SGLT2 inhibitors"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.033,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.039,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "GLP-1 receptor agonists",
+            "SGLT2 inhibitors",
+            "liraglutide",
+            "placebo"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
+          "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+          "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight...",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "agent_superiority",
+          "outcome_anchors": [
+            "weight_loss"
+          ],
+          "extraction_method": "live-llm"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "SGLT2 inhibitors",
+            "dapagliflozin"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.065,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.045,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "SGLT2 inhibitors",
+            "dapagliflozin",
+            "placebo"
+          ],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+          "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+          "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+          "claim_type": "comparison",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "heart_failure"
+          ],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "functional_capacity",
+          "outcome_anchors": [
+            "functional_capacity"
+          ],
+          "extraction_method": "posthoc-heuristic"
         }
       },
       {
@@ -224,14 +254,43 @@
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 2,
-          "needs_authoritative_triage": 1,
-          "safe_to_exclude_from_cross_paper": 1
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "SGLT2 inhibitors"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.043,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.02,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "DPP-4 inhibitors",
+            "SGLT2 inhibitors",
+            "liraglutide 1.2 mg"
+          ],
+          "reason": "authoritative_live_or_reviewed_claim",
+          "category": "authoritative_included",
+          "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:004",
+          "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+          "claim_text": "In subgroup analyses, liraglutide 1.2 mg significantly reduced fasting plasma glucose compared with DPP-4 inhibitors and SGLT2 inhibitors.",
+          "claim_type": "comparison",
+          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "glycemic_control",
+          "outcome_anchors": [
+            "glycemic_control"
+          ],
+          "extraction_method": "live-llm"
         }
       },
       {
@@ -239,10 +298,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -256,5 +312,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.52
+  "global_confidence": 0.582
 }

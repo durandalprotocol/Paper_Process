@@ -1,535 +1,199 @@
 {
-  "type": "comparison",
+  "type": "efficacy",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "evidences": [
         {
-          "text": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+          "text": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.6), but the evidence is very uncertain.",
           "type": "statistical",
-          "quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+          "quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.6), but the evidence is very uncertain.",
           "strength": 4,
           "datapoints": [
-            "OR: 0.55",
-            "CI: 0.08-3.79",
-            "P value = .54"
+            "MD -0.93 mm Hg",
+            "95% CI -3.55 to 1.69",
+            "I2 = 87%",
+            "8 studies",
+            "5173 participants",
+            "very low-certainty evidence"
           ],
           "provenance": {
-            "char_end": 1270,
-            "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-            "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-            "char_start": 1134,
-            "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+            "char_end": 738,
+            "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023",
+            "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+            "char_start": 445,
+            "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
             "source_type": "text",
-            "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-            "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
+            "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+            "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023, chars=445-738"
           }
         }
       ],
-      "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight reduction versus OADs, placebo, DPP-4 inhibitors, sulfonylureas, and SGLT2 inhibitors depending on the comparator and analysis.",
+      "claim_text": "Compared with usual care, text messaging showed little to no effect on systolic blood pressure and diastolic blood pressure in random-effects meta-analyses; fixed-effect sensitivity analyses suggested small reductions in both outcomes. The evidence was very low certainty and very uncertain.",
       "datapoints": [
-        "OR: 0.55",
-        "CI: 0.08-3.79",
-        "P value = .54"
+        "MD -0.93 mm Hg",
+        "95% CI -3.55 to 1.69",
+        "I2 = 87%",
+        "8 studies",
+        "5173 participants",
+        "very low-certainty evidence"
       ],
       "provenance": {
-        "char_end": 1270,
-        "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-        "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-        "char_start": 1134,
-        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+        "char_end": 738,
+        "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023",
+        "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+        "char_start": 445,
+        "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
         "source_type": "text",
-        "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-        "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
+        "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+        "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023, chars=445-738"
       },
-      "exact_quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+      "exact_quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.6), but the evidence is very uncertain.",
       "is_full_text": true,
-      "local_confidence": 0.96,
-      "relation_diagnostics": []
-    },
-    {
-      "stance": "AGREE",
-      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "evidences": [
-        {
-          "text": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
-          "type": "statistical",
-          "quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
-          "strength": 4,
-          "datapoints": [
-            "OR: 0.55",
-            "CI: 0.08-3.79",
-            "P value = .54"
-          ],
-          "provenance": {
-            "char_end": 1270,
-            "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-            "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-            "char_start": 1134,
-            "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-            "source_type": "text",
-            "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-            "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
-          }
-        }
-      ],
-      "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight reduction versus OADs, placebo, DPP-4 inhibitors, sulfonylureas, and SGLT2 inhibitors depending on the comparator and analysis.",
-      "datapoints": [
-        "OR: 0.55",
-        "CI: 0.08-3.79",
-        "P value = .54"
-      ],
-      "provenance": {
-        "char_end": 1270,
-        "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-        "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-        "char_start": 1134,
-        "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-        "source_type": "text",
-        "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-        "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
-      },
-      "exact_quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
-      "is_full_text": true,
-      "local_confidence": 0.938,
+      "local_confidence": 0.874,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "6b096273-6ddd-406f-838d-753be2b99ff0:final:007",
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:002"
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011"
   ],
-  "direction": "negative",
+  "direction": "neutral",
   "paper_ids": [
-    "6b096273-6ddd-406f-838d-753be2b99ff0",
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+    "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
   ],
+  "singleton": true,
   "cluster_id": 6,
-  "representative": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight reduction versus OADs, placebo, DPP-4 inhibitors, sulfonylureas, and SGLT2 inhibitors depending on the comparator and analysis.",
+  "representative": "Compared with usual care, text messaging showed little to no effect on systolic blood pressure and diastolic blood pressure in random-effects meta-analyses; fixed-effect sensitivity analyses suggested small reductions in both outcomes. The evidence was very low certainty and very uncertain.",
   "section_contract": {
-    "core_claim": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight reduction versus OADs, placebo, DPP-4 inhibitors, sulfonylureas, and SGLT2 inhibitors depending on the comparator and analysis.",
+    "core_claim": "Compared with usual care, text messaging showed little to no effect on systolic blood pressure and diastolic blood pressure in random-effects meta-analyses; fixed-effect sensitivity analyses suggested small reductions in both outcomes. The evidence was very low certainty and very uncertain.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011",
+        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "evidences": [
           {
-            "text": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+            "text": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.6), but the evidence is very uncertain.",
             "type": "statistical",
-            "quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
+            "quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.6), but the evidence is very uncertain.",
             "strength": 4,
             "datapoints": [
-              "OR: 0.55",
-              "CI: 0.08-3.79",
-              "P value = .54"
+              "MD -0.93 mm Hg",
+              "95% CI -3.55 to 1.69",
+              "I2 = 87%",
+              "8 studies",
+              "5173 participants",
+              "very low-certainty evidence"
             ],
             "provenance": {
-              "char_end": 1270,
-              "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-              "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-              "char_start": 1134,
-              "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+              "char_end": 738,
+              "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023",
+              "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+              "char_start": 445,
+              "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
               "source_type": "text",
-              "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-              "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
+              "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+              "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023, chars=445-738"
             }
           }
         ],
-        "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight reduction versus OADs, placebo, DPP-4 inhibitors, sulfonylureas, and SGLT2 inhibitors depending on the comparator and analysis.",
+        "claim_text": "Compared with usual care, text messaging showed little to no effect on systolic blood pressure and diastolic blood pressure in random-effects meta-analyses; fixed-effect sensitivity analyses suggested small reductions in both outcomes. The evidence was very low certainty and very uncertain.",
         "datapoints": [
-          "OR: 0.55",
-          "CI: 0.08-3.79",
-          "P value = .54"
+          "MD -0.93 mm Hg",
+          "95% CI -3.55 to 1.69",
+          "I2 = 87%",
+          "8 studies",
+          "5173 participants",
+          "very low-certainty evidence"
         ],
         "provenance": {
-          "char_end": 1270,
-          "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-          "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-          "char_start": 1134,
-          "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
+          "char_end": 738,
+          "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023",
+          "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+          "char_start": 445,
+          "section_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
           "source_type": "text",
-          "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-          "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
+          "location_hint": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092",
+          "precise_location": "section=017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:092, chunk=017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023, chars=445-738"
         },
-        "exact_quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 )."
-      },
-      {
-        "stance": "AGREE",
-        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-        "evidences": [
-          {
-            "text": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
-            "type": "statistical",
-            "quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 ).",
-            "strength": 4,
-            "datapoints": [
-              "OR: 0.55",
-              "CI: 0.08-3.79",
-              "P value = .54"
-            ],
-            "provenance": {
-              "char_end": 1270,
-              "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-              "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-              "char_start": 1134,
-              "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-              "source_type": "text",
-              "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-              "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
-            }
-          }
-        ],
-        "claim_text": "Liraglutide's weight-loss efficacy is comparator-dependent: it was less effective than semaglutide/other GLP-1 RAs in one meta-analysis, but showed greater or comparable weight reduction versus OADs, placebo, DPP-4 inhibitors, sulfonylureas, and SGLT2 inhibitors depending on the comparator and analysis.",
-        "datapoints": [
-          "OR: 0.55",
-          "CI: 0.08-3.79",
-          "P value = .54"
-        ],
-        "provenance": {
-          "char_end": 1270,
-          "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-          "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-          "char_start": 1134,
-          "section_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-          "source_type": "text",
-          "location_hint": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009",
-          "precise_location": "section=6b096273-6ddd-406f-838d-753be2b99ff0:section:009, chunk=6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004, chars=1134-1270"
-        },
-        "exact_quote": "The research revealed that liraglutide is less effective in reducing weight than other drugs (OR: 0.55, CI: 0.08-3.79, P value = . 54 )."
+        "exact_quote": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.6), but the evidence is very uncertain.",
+        "is_full_text": true,
+        "local_confidence": 0.874,
+        "relation_diagnostics": []
       }
     ],
     "unrelated_or_absent_papers": [
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
-        "stance": "ABSENT",
-        "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [],
-          "shared_topics": [],
-          "token_overlap": 0.0,
-          "topic_overlap": 0.0,
-          "blocked_reason": "insufficient_semantic_overlap",
-          "sequence_score": 0.019,
-          "shared_anchors": []
-        },
-        "reason_code": "insufficient_semantic_overlap",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:016",
-          "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-          "claim_text": "Text messaging may have little to no effect on non-fatal cardiovascular events; only two studies reported these events, and neither found a difference between groups.",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "RESULTS",
-          "theme_bucket": "agent_superiority",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
-        }
-      },
-      {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
-            "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
-            "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:006",
-            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-            "claim_text": "In the REPAIR trial’s plant-based intensive lifestyle intervention, participants could retain 1 total diet replacement (TDR) product per day during the remainder of the trial, t...",
-            "claim_type": "comparison",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [],
-            "section_type": "OTHER",
-            "theme_bucket": "weight_loss_effect",
-            "outcome_anchors": [
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:005",
-            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-            "claim_text": "In the REPAIR trial, participants randomized to the plant-based intensive lifestyle intervention (ILI) will receive dietary, physical activity, and behavioural support aligned w...",
-            "claim_type": "epidemiological",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "diabetes"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "weight_loss_effect",
-            "outcome_anchors": [
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
-            "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-            "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other c...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "diabetes"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "weight_loss_effect",
-            "outcome_anchors": [
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
+        "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6
+          "needs_contract_change": 4,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [
-            "SGLT2 inhibitors"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.051,
-          "topic_overlap": 0.0,
-          "blocked_reason": "disjoint_outcomes",
-          "sequence_score": 0.04,
-          "shared_anchors": []
-        },
-        "reason_code": "disjoint_outcomes",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "SGLT2 inhibitors",
-            "dapagliflozin"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:005",
-          "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-          "claim_text": "At 1 year, the dapaglifozin test group had a higher proportion of patients with good medication adherence than the control group, and the difference was statistically significant.",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [
-            "medication_adherence"
-          ],
-          "section_type": "OTHER",
-          "theme_bucket": "medication_adherence",
-          "outcome_anchors": [
-            "adherence"
-          ],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "triage_reviewable",
-            "drugs": [
-              "SGLT2 inhibitors",
-              "dapagliflozin",
-              "placebo"
-            ],
-            "reason": "supplementary_method_relation_facing_claim_requires_triage",
-            "category": "needs_authoritative_triage",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
-            "claim_type": "comparison",
-            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
-            "topic_terms": [
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "functional_capacity",
-            "outcome_anchors": [
-              "functional_capacity"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [
-              "SGLT2 inhibitors"
-            ],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...",
-            "claim_type": "limitation",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [
-              "cardiac_structure",
-              "diabetes",
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "cardiac_structure",
-            "outcome_anchors": [
-              "cardiac_structure"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [
-              "SGLT2 inhibitors"
-            ],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "In ongoing advanced-CKD SGLT2-inhibitor trials evaluating cardiac function, enrollment is largely limited to maintenance hemodialysis patients, and LV-GLS is generally not used...",
-            "claim_type": "limitation",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [
-              "chronic_kidney_disease"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "limitation_signal",
-            "outcome_anchors": [],
-            "extraction_method": "posthoc-heuristic"
-          }
-        ],
+        "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
           "needs_authoritative_triage": 1,
-          "safe_to_exclude_from_cross_paper": 3
+          "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-        "viability": {
-          "same_theme": true,
-          "shared_drugs": [
-            "placebo"
-          ],
-          "shared_topics": [],
-          "token_overlap": 0.0,
-          "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.045,
-          "shared_anchors": []
-        },
-        "reason_code": "drug_only_without_outcome_alignment",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "HBM9378",
-            "placebo"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:002",
-          "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-          "claim_text": "In this study, the overall incidence of treatment-related adverse events (TRAEs) in the HBM9378 group was the same as in the placebo group (60.0% vs 60.0%).",
-          "claim_type": "comparison",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [],
-          "section_type": "DISCUSSION",
-          "theme_bucket": "agent_superiority",
-          "outcome_anchors": [],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_contract_change": 1,
+          "safe_to_exclude_from_cross_paper": 2
+        }
+      },
+      {
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "stance": "ABSENT",
+        "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
@@ -537,22 +201,19 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
   "cross_paper_stats": {
-    "papers_agree": 2,
+    "papers_agree": 1,
     "papers_refine": 0,
     "agreement_ratio": 1.0,
     "is_controversial": false,
     "papers_contradict": 0,
-    "papers_not_mentioned": 8,
+    "papers_not_mentioned": 9,
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.949
+  "global_confidence": 0.874
 }

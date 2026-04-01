@@ -1,99 +1,99 @@
 {
-  "type": "comparison",
+  "type": "mechanism",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:007",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
       "evidences": [
         {
-          "text": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+          "text": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
           "type": "empirical",
-          "quote": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+          "quote": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
           "strength": 3,
           "datapoints": [],
           "provenance": {
-            "char_end": 1341,
-            "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-            "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-            "char_start": 1227,
-            "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+            "char_end": 264,
+            "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+            "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+            "char_start": 182,
+            "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
             "source_type": "text",
-            "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-            "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024, chars=1227-1341"
+            "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+            "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=182-264"
           }
         }
       ],
-      "claim_text": "A pooled analysis of DEFINE-HF and PRESERVED-HF reported improvements in KCCQ scores regardless of ejection fraction.",
+      "claim_text": "The low incidence of anti-drug antibodies (ADA) suggests immunogenicity had minimal impact on the pharmacokinetic (PK) profile of HBM9378.",
       "datapoints": [],
       "provenance": {
-        "char_end": 1341,
-        "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-        "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-        "char_start": 1227,
-        "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+        "char_end": 264,
+        "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+        "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+        "char_start": 182,
+        "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
         "source_type": "text",
-        "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-        "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024, chars=1227-1341"
+        "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+        "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=182-264"
       },
-      "exact_quote": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+      "exact_quote": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
       "is_full_text": true,
-      "local_confidence": 0.587,
+      "local_confidence": 0.772,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:007"
   ],
-  "direction": "positive",
+  "direction": "neutral",
   "paper_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
   ],
   "singleton": true,
   "cluster_id": 54,
-  "representative": "A pooled analysis of DEFINE-HF and PRESERVED-HF reported improvements in KCCQ scores regardless of ejection fraction.",
+  "representative": "The low incidence of anti-drug antibodies (ADA) suggests immunogenicity had minimal impact on the pharmacokinetic (PK) profile of HBM9378.",
   "section_contract": {
-    "core_claim": "A pooled analysis of DEFINE-HF and PRESERVED-HF reported improvements in KCCQ scores regardless of ejection fraction.",
+    "core_claim": "The low incidence of anti-drug antibodies (ADA) suggests immunogenicity had minimal impact on the pharmacokinetic (PK) profile of HBM9378.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "claim_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:final:007",
+        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
         "evidences": [
           {
-            "text": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+            "text": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
             "type": "empirical",
-            "quote": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+            "quote": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
             "strength": 3,
             "datapoints": [],
             "provenance": {
-              "char_end": 1341,
-              "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-              "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-              "char_start": 1227,
-              "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+              "char_end": 264,
+              "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+              "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+              "char_start": 182,
+              "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
               "source_type": "text",
-              "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-              "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024, chars=1227-1341"
+              "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+              "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=182-264"
             }
           }
         ],
-        "claim_text": "A pooled analysis of DEFINE-HF and PRESERVED-HF reported improvements in KCCQ scores regardless of ejection fraction.",
+        "claim_text": "The low incidence of anti-drug antibodies (ADA) suggests immunogenicity had minimal impact on the pharmacokinetic (PK) profile of HBM9378.",
         "datapoints": [],
         "provenance": {
-          "char_end": 1341,
-          "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-          "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-          "char_start": 1227,
-          "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+          "char_end": 264,
+          "chunk_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
+          "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+          "char_start": 182,
+          "section_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
           "source_type": "text",
-          "location_hint": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-          "precise_location": "section=9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034, chunk=9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024, chars=1227-1341"
+          "location_hint": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019",
+          "precise_location": "section=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019, chunk=d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016, chars=182-264"
         },
-        "exact_quote": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+        "exact_quote": "The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles.",
         "is_full_text": true,
-        "local_confidence": 0.587,
+        "local_confidence": 0.772,
         "relation_diagnostics": []
       }
     ],
@@ -104,84 +104,50 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_drugs.",
+        "stance": "ABSENT",
+        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "viability": {
-          "same_theme": false,
+          "same_theme": true,
           "shared_drugs": [],
-          "shared_topics": [
-            "heart_failure"
-          ],
-          "token_overlap": 0.062,
-          "topic_overlap": 0.5,
-          "blocked_reason": "disjoint_outcomes",
-          "sequence_score": 0.019,
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_drugs",
+          "sequence_score": 0.015,
           "shared_anchors": []
         },
-        "reason_code": "disjoint_outcomes",
+        "reason_code": "disjoint_drugs",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
-            "GLP-1 receptor agonists"
+            "semaglutide"
           ],
           "reason": "authoritative_live_or_reviewed_claim",
           "category": "authoritative_included",
-          "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:009",
-          "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-          "claim_text": "In adults with overweight or obesity and HFpEF, GLP-1 receptor agonists probably produce a small reduction in composite heart failure events.",
-          "claim_type": "efficacy",
+          "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:008",
+          "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+          "claim_text": "In semaglutide trials, discontinuation due to adverse events was 7.4%, with 4.7% specifically due to gastrointestinal adverse events.",
+          "claim_type": "safety",
           "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [
-            "heart_failure"
-          ],
-          "section_type": "OTHER",
-          "theme_bucket": "weight_loss_effect",
+          "topic_terms": [],
+          "section_type": "RESULTS",
+          "theme_bucket": "safety_signal",
           "outcome_anchors": [
-            "weight_loss"
+            "adverse_events"
           ],
           "extraction_method": "live-llm"
-        }
-      },
-      {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
-        "stance": "ABSENT",
-        "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
-            "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
         }
       },
       {
@@ -190,7 +156,7 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
@@ -202,54 +168,22 @@
         "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-        "viability": {
-          "same_theme": false,
-          "shared_drugs": [],
-          "shared_topics": [
-            "heart_failure"
-          ],
-          "token_overlap": 0.05,
-          "topic_overlap": 0.5,
-          "blocked_reason": "disjoint_outcomes",
-          "sequence_score": 0.006,
-          "shared_anchors": []
-        },
-        "reason_code": "disjoint_outcomes",
-        "authoritative_example": {
-          "lane": "authoritative_included",
-          "drugs": [
-            "SGLT2 inhibitors",
-            "dapagliflozin"
-          ],
-          "reason": "authoritative_live_or_reviewed_claim",
-          "category": "authoritative_included",
-          "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:001",
-          "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-          "claim_text": "In a multicenter randomized study of male heart failure patients treated with dapagliflozin, simple external genital cleansing after urination was associated with a significantl...",
-          "claim_type": "safety",
-          "explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
-          "topic_terms": [
-            "heart_failure"
-          ],
-          "section_type": "ABSTRACT",
-          "theme_bucket": "infection_outcomes",
-          "outcome_anchors": [
-            "infection"
-          ],
-          "extraction_method": "live-llm"
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {
+          "needs_authoritative_triage": 1
         }
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
-        "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "safe_to_exclude_from_cross_paper": 2
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
@@ -258,19 +192,46 @@
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2,
           "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
       {
-        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at insufficient_semantic_overlap.",
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-        "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
+        "viability": {
+          "same_theme": true,
+          "shared_drugs": [],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "insufficient_semantic_overlap",
+          "sequence_score": 0.022,
+          "shared_anchors": []
+        },
+        "reason_code": "insufficient_semantic_overlap",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007",
+          "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+          "claim_text": "Within 90 days, severe or moderate bleeding rates were similar between ticagrelor-ASA and clopidogrel-ASA, with no evidence that insulin resistance status modified bleeding risk.",
+          "claim_type": "safety",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "antiplatelet_therapy",
+            "insulin_resistance"
+          ],
+          "section_type": "ABSTRACT",
+          "theme_bucket": "safety_signal",
+          "outcome_anchors": [
+            "bleeding",
+            "insulin_resistance"
+          ],
+          "extraction_method": "posthoc-heuristic"
         }
       }
     ]
@@ -285,5 +246,5 @@
     "avg_evidence_strength": 3,
     "dominant_evidence_type": "empirical"
   },
-  "global_confidence": 0.587
+  "global_confidence": 0.772
 }

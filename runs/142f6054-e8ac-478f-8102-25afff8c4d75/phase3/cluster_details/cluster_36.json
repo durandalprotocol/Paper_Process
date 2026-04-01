@@ -1,107 +1,107 @@
 {
-  "type": "efficacy",
+  "type": "epidemiological",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:008",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
       "evidences": [
         {
-          "text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+          "text": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
           "type": "statistical",
-          "quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+          "quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
           "strength": 4,
           "datapoints": [
-            "30%"
+            "or 4"
           ],
           "provenance": {
-            "char_end": 1474,
-            "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
-            "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-            "char_start": 761,
-            "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+            "char_end": 355,
+            "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+            "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+            "char_start": 105,
+            "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
             "source_type": "text",
-            "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-            "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:016, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004, chars=761-1474"
+            "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+            "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
           }
         }
       ],
-      "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other cardiometabolic benefits independent of weight loss.",
+      "claim_text": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
       "datapoints": [
-        "30%"
+        "or 4"
       ],
       "provenance": {
-        "char_end": 1474,
-        "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
-        "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-        "char_start": 761,
-        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+        "char_end": 355,
+        "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+        "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+        "char_start": 105,
+        "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
         "source_type": "text",
-        "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-        "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:016, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004, chars=761-1474"
+        "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+        "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
       },
-      "exact_quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+      "exact_quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
       "is_full_text": true,
-      "local_confidence": 0.535,
+      "local_confidence": 0.52,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "43f27450-d478-44c8-a971-ab65e99e00b4:final:004"
+    "43f27450-d478-44c8-a971-ab65e99e00b4:final:008"
   ],
-  "direction": "negative",
+  "direction": "neutral",
   "paper_ids": [
     "43f27450-d478-44c8-a971-ab65e99e00b4"
   ],
   "singleton": true,
   "cluster_id": 36,
-  "representative": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other cardiometabolic benefits independent of weight loss.",
+  "representative": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
   "section_contract": {
-    "core_claim": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other cardiometabolic benefits independent of weight loss.",
+    "core_claim": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+        "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:008",
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "evidences": [
           {
-            "text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+            "text": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
             "type": "statistical",
-            "quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+            "quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
             "strength": 4,
             "datapoints": [
-              "30%"
+              "or 4"
             ],
             "provenance": {
-              "char_end": 1474,
-              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
-              "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-              "char_start": 761,
-              "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+              "char_end": 355,
+              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+              "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+              "char_start": 105,
+              "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
               "source_type": "text",
-              "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-              "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:016, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004, chars=761-1474"
+              "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+              "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
             }
           }
         ],
-        "claim_text": "The Portfolio Diet is recommended in Canadian and international diabetes/cardiovascular clinical practice guidelines and has been shown to lower LDL-C by up to 30%, with other cardiometabolic benefits independent of weight loss.",
+        "claim_text": "In the REPAIR trial, if a participant regains >2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction in which 1 TDR product per day is replaced each week with a meal or snack, before transitioning to the full-food diet.",
         "datapoints": [
-          "30%"
+          "or 4"
         ],
         "provenance": {
-          "char_end": 1474,
-          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
-          "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-          "char_start": 761,
-          "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+          "char_end": 355,
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+          "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+          "char_start": 105,
+          "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
           "source_type": "text",
-          "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
-          "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:016, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004, chars=761-1474"
+          "location_hint": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+          "precise_location": "section=43f27450-d478-44c8-a971-ab65e99e00b4:section:019, chunk=43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009, chars=105-355"
         },
-        "exact_quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+        "exact_quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
         "is_full_text": true,
-        "local_confidence": 0.535,
+        "local_confidence": 0.52,
         "relation_diagnostics": []
       }
     ],
@@ -112,80 +112,22 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:final:011",
-            "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "semaglutide"
-            ],
-            "reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-            "category": "needs_contract_change",
-            "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:001",
-            "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-            "claim_text": "In adults with overweight or obesity, including those with established cardiovascular disease, semaglutide is associated with cardiometabolic benefits: it probably reduces major...",
-            "claim_type": "efficacy",
-            "explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
-            "topic_terms": [
-              "heart_failure",
-              "quality_of_life"
-            ],
-            "section_type": "OTHER",
-            "theme_bucket": "quality_of_life",
-            "outcome_anchors": [
-              "quality_of_life",
-              "weight_loss"
-            ],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "reason_code": "no_comparable_cross_paper_surface",
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -200,64 +142,17 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [
-              "SGLT2 inhibitors"
-            ],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "Prior randomized trials of SGLT2 inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure have reported mixed results, with some t...",
-            "claim_type": "limitation",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [
-              "cardiac_structure",
-              "diabetes",
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "cardiac_structure",
-            "outcome_anchors": [
-              "cardiac_structure"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          },
-          {
-            "lane": "excluded",
-            "drugs": [
-              "SGLT2 inhibitors"
-            ],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:002",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "Short-term studies suggest SGLT2 inhibitors can improve LV-GLS in patients with type 2 diabetes mellitus, heart failure, or subclinical cardiac dysfunction, but their effects on...",
-            "claim_type": "gap",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [
-              "chronic_kidney_disease",
-              "diabetes",
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "gap",
-            "outcome_anchors": [],
-            "extraction_method": "posthoc-heuristic"
-          }
-        ],
+        "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "safe_to_exclude_from_cross_paper": 2
+          "needs_authoritative_triage": 1,
+          "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
@@ -276,7 +171,6 @@
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2,
           "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 1
         }
@@ -286,10 +180,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -303,5 +194,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.535
+  "global_confidence": 0.52
 }

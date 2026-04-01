@@ -1,53 +1,49 @@
 {
-  "type": "methodological",
+  "type": "gap",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:012",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:017",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
       "evidences": [
         {
-          "text": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
-          "type": "statistical",
-          "quote": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
-          "strength": 4,
-          "datapoints": [
-            "95%"
-          ],
+          "text": "This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights.",
+          "type": "empirical",
+          "quote": "This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights.",
+          "strength": 3,
+          "datapoints": [],
           "provenance": {
-            "char_end": 473,
-            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
-            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-            "char_start": 394,
-            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+            "char_end": 472,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+            "char_start": 285,
+            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
             "source_type": "text",
-            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=394-473"
+            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014, chars=285-472"
           }
         }
       ],
-      "claim_text": "For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.",
-      "datapoints": [
-        "95%"
-      ],
+      "claim_text": "The meta-analysis addresses a critical evidence gap by providing a dose-specific evaluation of liraglutide 1.2 mg and 1.8 mg.",
+      "datapoints": [],
       "provenance": {
-        "char_end": 473,
-        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
-        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-        "char_start": 394,
-        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+        "char_end": 472,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+        "char_start": 285,
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
         "source_type": "text",
-        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=394-473"
+        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014, chars=285-472"
       },
-      "exact_quote": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
+      "exact_quote": "This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights.",
       "is_full_text": true,
-      "local_confidence": 0.867,
+      "local_confidence": 0.767,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:012"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:017"
   ],
   "direction": "neutral",
   "paper_ids": [
@@ -55,82 +51,60 @@
   ],
   "singleton": true,
   "cluster_id": 72,
-  "representative": "For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.",
+  "representative": "The meta-analysis addresses a critical evidence gap by providing a dose-specific evaluation of liraglutide 1.2 mg and 1.8 mg.",
   "section_contract": {
-    "core_claim": "For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.",
+    "core_claim": "The meta-analysis addresses a critical evidence gap by providing a dose-specific evaluation of liraglutide 1.2 mg and 1.8 mg.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:012",
+        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:017",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "evidences": [
           {
-            "text": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
-            "type": "statistical",
-            "quote": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
-            "strength": 4,
-            "datapoints": [
-              "95%"
-            ],
+            "text": "This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights.",
+            "type": "empirical",
+            "quote": "This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights.",
+            "strength": 3,
+            "datapoints": [],
             "provenance": {
-              "char_end": 473,
-              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
-              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-              "char_start": 394,
-              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+              "char_end": 472,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+              "char_start": 285,
+              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
               "source_type": "text",
-              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=394-473"
+              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014, chars=285-472"
             }
           }
         ],
-        "claim_text": "For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.",
-        "datapoints": [
-          "95%"
-        ],
+        "claim_text": "The meta-analysis addresses a critical evidence gap by providing a dose-specific evaluation of liraglutide 1.2 mg and 1.8 mg.",
+        "datapoints": [],
         "provenance": {
-          "char_end": 473,
-          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
-          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-          "char_start": 394,
-          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
+          "char_end": 472,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+          "char_start": 285,
+          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
           "source_type": "text",
-          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015",
-          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003, chars=394-473"
+          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023",
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014, chars=285-472"
         },
-        "exact_quote": "Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7].",
+        "exact_quote": "This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights.",
         "is_full_text": true,
-        "local_confidence": 0.867,
+        "local_confidence": 0.767,
         "relation_diagnostics": []
       }
     ],
     "unrelated_or_absent_papers": [
       {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
+        "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "excluded",
-            "drugs": [],
-            "reason": "supplementary_method_safe_local_or_background",
-            "category": "safe_to_exclude_from_cross_paper",
-            "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:023",
-            "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-            "claim_text": "For continuous outcomes, mean difference (MD) with 95% confidence intervals was calculated, and pooling used a random-effects model.",
-            "claim_type": "methodological",
-            "explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
-            "topic_terms": [],
-            "section_type": "RESULTS",
-            "theme_bucket": "difference",
-            "outcome_anchors": [],
-            "extraction_method": "auditable-empty-live-fallback"
-          }
-        ],
+        "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "safe_to_exclude_from_cross_paper": 1
+          "safe_to_exclude_from_cross_paper": 4
         }
       },
       {
@@ -138,18 +112,14 @@
         "stance": "ABSENT",
         "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -157,7 +127,7 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
@@ -174,7 +144,7 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
+          "needs_authoritative_triage": 1
         }
       },
       {
@@ -183,7 +153,7 @@
         "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_authoritative_triage": 2,
+          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -202,10 +172,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -216,8 +183,8 @@
     "is_controversial": false,
     "papers_contradict": 0,
     "papers_not_mentioned": 9,
-    "avg_evidence_strength": 4,
-    "dominant_evidence_type": "statistical"
+    "avg_evidence_strength": 3,
+    "dominant_evidence_type": "empirical"
   },
-  "global_confidence": 0.867
+  "global_confidence": 0.767
 }

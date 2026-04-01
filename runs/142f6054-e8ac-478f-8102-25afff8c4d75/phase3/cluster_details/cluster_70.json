@@ -1,63 +1,55 @@
 {
-  "type": "epidemiological",
+  "type": "efficacy",
   "by_paper": [
     {
       "stance": "AGREE",
-      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:010",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
       "evidences": [
         {
-          "text": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G).",
+          "text": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
           "type": "statistical",
-          "quote": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G).",
+          "quote": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
           "strength": 4,
           "datapoints": [
             "p = 0.007",
-            "p = 0.005",
-            "p = 0.11",
-            "95%",
-            "0.87%",
-            "0.28%"
+            "p = 0.005"
           ],
           "provenance": {
-            "char_end": 475,
-            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-            "char_start": 0,
-            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+            "char_end": 1370,
+            "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+            "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+            "char_start": 1198,
+            "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
             "source_type": "text",
-            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=0-475"
+            "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+            "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=1198-1370"
           }
         }
       ],
-      "claim_text": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo, while the pooled comparison versus OADs showed a non-significant reduction.",
+      "claim_text": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo.",
       "datapoints": [
         "p = 0.007",
-        "p = 0.005",
-        "p = 0.11",
-        "95%",
-        "0.87%",
-        "0.28%"
+        "p = 0.005"
       ],
       "provenance": {
-        "char_end": 475,
-        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-        "char_start": 0,
-        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+        "char_end": 1370,
+        "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+        "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "char_start": 1198,
+        "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
         "source_type": "text",
-        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=0-475"
+        "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+        "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=1198-1370"
       },
-      "exact_quote": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G).",
+      "exact_quote": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
       "is_full_text": true,
-      "local_confidence": 0.869,
+      "local_confidence": 0.884,
       "relation_diagnostics": []
     }
   ],
   "claim_ids": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:010"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015"
   ],
   "direction": "positive",
   "paper_ids": [
@@ -65,63 +57,55 @@
   ],
   "singleton": true,
   "cluster_id": 70,
-  "representative": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo, while the pooled comparison versus OADs showed a non-significant reduction.",
+  "representative": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo.",
   "section_contract": {
-    "core_claim": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo, while the pooled comparison versus OADs showed a non-significant reduction.",
+    "core_claim": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo.",
     "opposing_papers": [],
     "supporting_papers": [
       {
         "stance": "AGREE",
-        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:010",
+        "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:015",
         "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
         "evidences": [
           {
-            "text": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G).",
+            "text": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
             "type": "statistical",
-            "quote": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G).",
+            "quote": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
             "strength": 4,
             "datapoints": [
               "p = 0.007",
-              "p = 0.005",
-              "p = 0.11",
-              "95%",
-              "0.87%",
-              "0.28%"
+              "p = 0.005"
             ],
             "provenance": {
-              "char_end": 475,
-              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-              "char_start": 0,
-              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+              "char_end": 1370,
+              "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+              "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+              "char_start": 1198,
+              "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
               "source_type": "text",
-              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=0-475"
+              "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+              "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=1198-1370"
             }
           }
         ],
-        "claim_text": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo, while the pooled comparison versus OADs showed a non-significant reduction.",
+        "claim_text": "Liraglutide 1.8 mg significantly reduced HbA1c versus GLTs and placebo.",
         "datapoints": [
           "p = 0.007",
-          "p = 0.005",
-          "p = 0.11",
-          "95%",
-          "0.87%",
-          "0.28%"
+          "p = 0.005"
         ],
         "provenance": {
-          "char_end": 475,
-          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-          "char_start": 0,
-          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
+          "char_end": 1370,
+          "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+          "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+          "char_start": 1198,
+          "section_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
           "source_type": "text",
-          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016",
-          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005, chars=0-475"
+          "location_hint": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022",
+          "precise_location": "section=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022, chunk=d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009, chars=1198-1370"
         },
-        "exact_quote": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G).",
+        "exact_quote": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
         "is_full_text": true,
-        "local_confidence": 0.869,
+        "local_confidence": 0.884,
         "relation_diagnostics": []
       }
     ],
@@ -132,8 +116,6 @@
         "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 1,
           "safe_to_exclude_from_cross_paper": 4
         }
       },
@@ -145,10 +127,10 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.0,
+          "token_overlap": 0.038,
           "topic_overlap": 0.0,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.013,
+          "sequence_score": 0.003,
           "shared_anchors": [
             "glycemic_control"
           ]
@@ -181,9 +163,7 @@
         "stance": "ABSENT",
         "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1
-        }
+        "excluded_category_counts": {}
       },
       {
         "reason": "This paper has no authoritative support/refine membership or contradiction link for the current cluster, and no excluded FinalClaim shares a comparable cross-paper surface with it.",
@@ -191,7 +171,7 @@
         "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 6,
+          "needs_contract_change": 4,
           "safe_to_exclude_from_cross_paper": 1
         }
       },
@@ -203,10 +183,10 @@
           "same_theme": true,
           "shared_drugs": [],
           "shared_topics": [],
-          "token_overlap": 0.0,
+          "token_overlap": 0.038,
           "topic_overlap": 0.0,
           "blocked_reason": "disjoint_drugs",
-          "sequence_score": 0.013,
+          "sequence_score": 0.003,
           "shared_anchors": [
             "glycemic_control"
           ]
@@ -240,46 +220,53 @@
         "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
         "reason_code": "no_comparable_cross_paper_surface",
         "excluded_category_counts": {
-          "needs_contract_change": 2
-        }
-      },
-      {
-        "reason": "This paper has no authoritative claim in the current cluster. Nearby FinalClaims exist, but they were intentionally kept outside the authoritative relation surface and must be explained as contract-governed absence rather than missing synthesis.",
-        "stance": "ABSENT",
-        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-        "reason_code": "excluded_claims_outside_authoritative_surface",
-        "excluded_claims": [
-          {
-            "lane": "triage_reviewable",
-            "drugs": [
-              "SGLT2 inhibitors",
-              "dapagliflozin",
-              "placebo"
-            ],
-            "reason": "supplementary_method_relation_facing_claim_requires_triage",
-            "category": "needs_authoritative_triage",
-            "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
-            "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-            "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
-            "claim_type": "comparison",
-            "explanation": "This supplementary-route claim stays report-worthy and relation-facing (section=DISCUSSION, drugs=3, anchors=1, topics=1), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
-            "topic_terms": [
-              "heart_failure"
-            ],
-            "section_type": "DISCUSSION",
-            "theme_bucket": "functional_capacity",
-            "outcome_anchors": [
-              "functional_capacity"
-            ],
-            "extraction_method": "posthoc-heuristic"
-          }
-        ],
-        "excluded_category_counts": {
           "needs_authoritative_triage": 1
         }
       },
       {
-        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at drug_only_without_outcome_alignment.",
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
+        "stance": "ABSENT",
+        "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+        "viability": {
+          "same_theme": false,
+          "shared_drugs": [
+            "placebo"
+          ],
+          "shared_topics": [],
+          "token_overlap": 0.0,
+          "topic_overlap": 0.0,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.015,
+          "shared_anchors": []
+        },
+        "reason_code": "disjoint_outcomes",
+        "authoritative_example": {
+          "lane": "authoritative_included",
+          "drugs": [
+            "SGLT2 inhibitors",
+            "dapagliflozin",
+            "placebo"
+          ],
+          "reason": "supplementary_method_strong_relation_surface",
+          "category": "authoritative_included",
+          "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:004",
+          "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+          "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance versus placebo in patients with HFpEF.",
+          "claim_type": "comparison",
+          "explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+          "topic_terms": [
+            "heart_failure"
+          ],
+          "section_type": "DISCUSSION",
+          "theme_bucket": "functional_capacity",
+          "outcome_anchors": [
+            "functional_capacity"
+          ],
+          "extraction_method": "posthoc-heuristic"
+        }
+      },
+      {
+        "reason": "This paper has authoritative claims on a nearby surface, but the current authoritative pair stays outside synthesis because the viability check blocked it at disjoint_outcomes.",
         "stance": "ABSENT",
         "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
         "viability": {
@@ -290,11 +277,11 @@
           "shared_topics": [],
           "token_overlap": 0.0,
           "topic_overlap": 0.0,
-          "blocked_reason": "drug_only_without_outcome_alignment",
-          "sequence_score": 0.019,
+          "blocked_reason": "disjoint_outcomes",
+          "sequence_score": 0.021,
           "shared_anchors": []
         },
-        "reason_code": "drug_only_without_outcome_alignment",
+        "reason_code": "disjoint_outcomes",
         "authoritative_example": {
           "lane": "authoritative_included",
           "drugs": [
@@ -311,7 +298,9 @@
           "topic_terms": [],
           "section_type": "DISCUSSION",
           "theme_bucket": "agent_superiority",
-          "outcome_anchors": [],
+          "outcome_anchors": [
+            "adverse_events"
+          ],
           "extraction_method": "live-llm"
         }
       },
@@ -320,10 +309,7 @@
         "stance": "ABSENT",
         "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
         "reason_code": "no_comparable_cross_paper_surface",
-        "excluded_category_counts": {
-          "needs_contract_change": 1,
-          "needs_authoritative_triage": 2
-        }
+        "excluded_category_counts": {}
       }
     ]
   },
@@ -337,5 +323,5 @@
     "avg_evidence_strength": 4,
     "dominant_evidence_type": "statistical"
   },
-  "global_confidence": 0.869
+  "global_confidence": 0.884
 }
