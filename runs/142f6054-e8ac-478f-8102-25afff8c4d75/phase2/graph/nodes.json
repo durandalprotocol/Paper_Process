@@ -216,7 +216,7 @@
     "node_type": "claim",
     "claim_type": "efficacy",
     "section_type": "RESULTS",
-    "theme_bucket": "efficacy"
+    "theme_bucket": "blood_pressure_control"
   },
   {
     "label": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on SBP compared to usual care (MD - 0.93 \\ m m H g , 95% CI - 3.55 to 1.69; | 2 = 87",
@@ -236,7 +236,7 @@
     "node_type": "claim",
     "claim_type": "efficacy",
     "section_type": "RESULTS",
-    "theme_bucket": "efficacy"
+    "theme_bucket": "blood_pressure_control"
   },
   {
     "label": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on heart rate compared to usual care (MD −0.46 beats per minute (bpm), 95% CI - 1.74",
@@ -256,7 +256,7 @@
     "node_type": "claim",
     "claim_type": "efficacy",
     "section_type": "RESULTS",
-    "theme_bucket": "efficacy"
+    "theme_bucket": "cardiometabolic_benefit"
   },
   {
     "label": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on LDL cholesterol compared to usual care (MD −1.79 mg/dL, 95% CI −4.71 to 1.12; | 2",
@@ -276,7 +276,7 @@
     "node_type": "claim",
     "claim_type": "efficacy",
     "section_type": "RESULTS",
-    "theme_bucket": "efficacy"
+    "theme_bucket": "cardiometabolic_benefit"
   },
   {
     "label": "When using a fixed-eDect model in our sensitivity analysis, we found that the evidence is very uncertain for the eDect of text messaging on LDL cholesterol compared to usual care (",
@@ -336,7 +336,7 @@
     "node_type": "claim",
     "claim_type": "methodological",
     "section_type": "RESULTS",
-    "theme_bucket": "all"
+    "theme_bucket": "methodological"
   },
   {
     "label": "We assessed risk of bias for all studies as high, as all studies had at least one domain at unclear or high risk of bias.",
@@ -852,7 +852,7 @@
     "node_type": "claim",
     "claim_type": "methodological",
     "section_type": "RESULTS",
-    "theme_bucket": "across"
+    "theme_bucket": "methodological"
   },
   {
     "label": "The complete risk of bias in the included trials was low across all studies (Tables S3 and S6).",
@@ -872,7 +872,7 @@
     "node_type": "claim",
     "claim_type": "methodological",
     "section_type": "RESULTS",
-    "theme_bucket": "analyses"
+    "theme_bucket": "methodological"
   },
   {
     "label": "Meta-regression analyses are summarized in Table S7, and no publication bias was found (Figure S1).",
@@ -1052,7 +1052,7 @@
     "node_type": "claim",
     "claim_type": "efficacy",
     "section_type": "DISCUSSION",
-    "theme_bucket": "between"
+    "theme_bucket": "hepatic_response"
   },
   {
     "label": "In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; further",
@@ -1180,7 +1180,7 @@
     "node_type": "claim",
     "claim_type": "efficacy",
     "section_type": "DISCUSSION",
-    "theme_bucket": "efficacy"
+    "theme_bucket": "diabetes_remission"
   },
   {
     "label": "This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.",

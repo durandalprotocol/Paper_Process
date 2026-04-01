@@ -250,17 +250,74 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     extraction_method = str(claim.get("extraction_method") or "")
     section_type = str(claim.get("section_type") or "OTHER").upper()
     claim_type = str(claim.get("claim_type") or "")
+    score = float(claim.get("score", 0.0) or 0.0)
     semantics = extract_relation_semantics(claim)
     normalized_drugs = semantics.get("normalized_drugs", [])
     outcome_anchors = semantics.get("outcome_anchors", [])
     topic_terms = semantics.get("topic_terms", [])
+    text = " ".join(
+        str(item)
+        for item in (claim.get("claim_text") or "", claim.get("exact_quote") or "")
+        if str(item).strip()
+    ).lower()
     relation_facing_section = section_type in {
         "ABSTRACT",
         "RESULTS",
         "DISCUSSION",
         "CONCLUSION",
     }
+    summary_surface_section = section_type in {"METADATA", "OTHER"}
     has_relation_surface = bool(normalized_drugs or outcome_anchors)
+    has_stable_relation_surface = bool(
+        (normalized_drugs and outcome_anchors)
+        or (outcome_anchors and topic_terms)
+        or (normalized_drugs and topic_terms)
+    )
+    observed_result_signal = any(
+        fragment in text
+        for fragment in {
+            "associated with",
+            "compared with",
+            "compared to",
+            "versus",
+            "showed",
+            "improved",
+            "reduced",
+            "increased",
+            "lower",
+            "higher",
+            "benefit",
+            "effective",
+            "significant",
+            "reported",
+            "found",
+        }
+    )
+    protocol_or_background_signal = any(
+        fragment in text
+        for fragment in {
+            "are randomized",
+            "will receive",
+            "will be initiated",
+            "therapeutic goal",
+            "recommended in",
+            "guideline",
+            "resource",
+            "administrative burden",
+        }
+    )
+    report_facing_surface = relation_facing_section or (
+        summary_surface_section
+        and observed_result_signal
+        and not protocol_or_background_signal
+    )
+    strong_authoritative_surface = (
+        report_facing_surface
+        and has_relation_surface
+        and has_stable_relation_surface
+        and claim_type not in {"limitation", "gap", "methodological"}
+        and score >= 0.7
+    )
     if extraction_method not in SUPPLEMENTARY_RELATION_METHODS:
         return {
             "relation_authority_included": True,
@@ -286,6 +343,17 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
                 "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe."
             ),
         }
+    if strong_authoritative_surface:
+        return {
+            "relation_authority_included": True,
+            "relation_authority_lane": "authoritative_included",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_category": "authoritative_included",
+            "relation_authority_reason": "supplementary_method_strong_relation_surface",
+            "relation_authority_explanation": (
+                "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage."
+            ),
+        }
     if relation_facing_section and claim_type in {"efficacy", "comparison", "safety"}:
         return {
             "relation_authority_included": False,
@@ -296,6 +364,17 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "relation_authority_explanation": (
                 "This supplementary-route claim stays report-worthy and relation-facing "
                 f"(section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit."
+            ),
+        }
+    if report_facing_surface and has_relation_surface:
+        return {
+            "relation_authority_included": False,
+            "relation_authority_lane": "triage_reviewable",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_category": "needs_authoritative_triage",
+            "relation_authority_reason": "supplementary_method_report_facing_surface_requires_triage",
+            "relation_authority_explanation": (
+                "This supplementary-route claim contributes a report-facing drug/outcome surface, but the available semantics are still too partial for direct authoritative inclusion, so it stays triage-reviewable for Phase2 coverage and blocked-reason accounting."
             ),
         }
     return {

@@ -1,6 +1,6 @@
 {
   "converged": true,
-  "max_delta": 0.00065,
+  "max_delta": 0.000713,
   "iterations": 6,
   "quality_flags": []
 }

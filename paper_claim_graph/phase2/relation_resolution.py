@@ -148,7 +148,12 @@ THERAPY_CLASS_EXPANSIONS = {
 }
 THEME_BUCKETS = {
     "agent_superiority",
+    "blood_pressure_control",
     "cardiac_structure",
+    "cardiometabolic_benefit",
+    "cardiovascular_events",
+    "diabetes_remission",
+    "hepatic_response",
     "functional_capacity",
     "glycemic_control",
     "infection_outcomes",
@@ -162,16 +167,50 @@ THEME_BUCKETS = {
     "weight_loss_effect",
     "weight_loss_vs_placebo",
 }
-GENERIC_THEME_BUCKETS = {"among", "after", "according", "analysis", "study", "results"}
+GENERIC_THEME_BUCKETS = {
+    "among",
+    "after",
+    "according",
+    "across",
+    "all",
+    "analysis",
+    "analyses",
+    "between",
+    "efficacy",
+    "results",
+    "study",
+}
 GENERIC_REVIEW_TOPICS = {
     "heart_failure",
     "diabetes",
     "chronic_kidney_disease",
+    "cardiovascular_disease",
+    "obesity",
 }
 OUTCOME_ANCHOR_PATTERNS = {
     "adherence": re.compile(r"\badherence\b", re.IGNORECASE),
+    "adverse_events": re.compile(
+        r"adverse events?|tolerability|treatment-emergent adverse|teae|trae|discontinuation due to adverse",
+        re.IGNORECASE,
+    ),
+    "blood_pressure": re.compile(
+        r"systolic blood pressure|diastolic blood pressure|\bsbp\b|\bdbp\b|blood pressure",
+        re.IGNORECASE,
+    ),
+    "cardiovascular_events": re.compile(
+        r"major adverse cardiovascular events|\bmace\b|cardiovascular events?|cardiovascular death|myocardial infarction",
+        re.IGNORECASE,
+    ),
+    "diabetes_remission": re.compile(r"\bremission\b", re.IGNORECASE),
+    "fibrosis": re.compile(
+        r"\bfibrosis\b|steatohepatitis|\bmash\b|\bnash\b", re.IGNORECASE
+    ),
     "medication_beliefs": re.compile(
         r"medication (?:concerns?|beliefs?|necessity)", re.IGNORECASE
+    ),
+    "heart_rate": re.compile(r"heart rate|\bhr\b", re.IGNORECASE),
+    "lipids": re.compile(
+        r"\bldl\b|ldl-c|cholesterol|triglycerides?|lipid", re.IGNORECASE
     ),
     "stroke": re.compile(r"\bstroke\b|\btia\b", re.IGNORECASE),
     "bleeding": re.compile(
@@ -202,16 +241,23 @@ TOPIC_TERM_PATTERNS = {
         r"\bckd\b|chronic kidney disease|kidney failure|hemodialysis|peritoneal dialysis",
         re.IGNORECASE,
     ),
+    "cardiovascular_disease": re.compile(
+        r"cardiovascular disease|\bcvd\b|cardiometabolic|atherosclerotic",
+        re.IGNORECASE,
+    ),
     "diabetes": re.compile(r"type 2 diabetes|\bt2d\b|diabetes", re.IGNORECASE),
+    "obesity": re.compile(r"overweight|obesity|body mass index|\bbmi\b", re.IGNORECASE),
     "stroke": re.compile(
         r"minor stroke|ischemic stroke|\btia\b|transient ischemic", re.IGNORECASE
     ),
+    "insulin_resistance": re.compile(r"insulin resistance", re.IGNORECASE),
     "antiplatelet_therapy": re.compile(
         r"ticagrelor|clopidogrel|dual antiplatelet", re.IGNORECASE
     ),
     "kidney_transplant": re.compile(
         r"kidney transplantation|transplant", re.IGNORECASE
     ),
+    "mash": re.compile(r"\bmash\b|\bnash\b|steatohepatitis|fibrosis", re.IGNORECASE),
     "medication_adherence": re.compile(
         r"adherence|medication adherence", re.IGNORECASE
     ),
@@ -223,11 +269,18 @@ TOPIC_TERM_PATTERNS = {
 }
 OUTCOME_THEME_MAP = {
     "adherence": "medication_adherence",
+    "adverse_events": "safety_signal",
+    "blood_pressure": "blood_pressure_control",
     "medication_beliefs": "medication_beliefs",
     "stroke": "stroke_outcomes",
     "bleeding": "safety_signal",
+    "cardiovascular_events": "cardiovascular_events",
+    "diabetes_remission": "diabetes_remission",
+    "fibrosis": "hepatic_response",
     "infection": "infection_outcomes",
     "functional_capacity": "functional_capacity",
+    "heart_rate": "blood_pressure_control",
+    "lipids": "cardiometabolic_benefit",
     "quality_of_life": "quality_of_life",
     "cardiac_structure": "cardiac_structure",
     "glycemic_control": "glycemic_control",
@@ -425,6 +478,141 @@ def claim_is_eligible_for_cross_paper(
     )
 
 
+def _refresh_relation_authority_fields(
+    claim: dict[str, Any], semantics: dict[str, Any]
+) -> dict[str, Any]:
+    extraction_method = str(claim.get("extraction_method") or "")
+    section_type = str(claim.get("section_type") or "OTHER").upper()
+    claim_type = str(claim.get("claim_type") or "")
+    score = float(claim.get("score", 0.0) or 0.0)
+    normalized_drugs = semantics.get("normalized_drugs", [])
+    outcome_anchors = semantics.get("outcome_anchors", [])
+    topic_terms = semantics.get("topic_terms", [])
+    text = " ".join(
+        str(item)
+        for item in (claim.get("claim_text") or "", claim.get("exact_quote") or "")
+        if str(item).strip()
+    ).lower()
+    relation_facing_section = section_type in {
+        "ABSTRACT",
+        "RESULTS",
+        "DISCUSSION",
+        "CONCLUSION",
+    }
+    summary_surface_section = section_type in {"METADATA", "OTHER"}
+    has_relation_surface = bool(normalized_drugs or outcome_anchors)
+    has_stable_relation_surface = bool(
+        (normalized_drugs and outcome_anchors)
+        or (outcome_anchors and topic_terms)
+        or (normalized_drugs and topic_terms)
+    )
+    observed_result_signal = any(
+        fragment in text
+        for fragment in {
+            "associated with",
+            "compared with",
+            "compared to",
+            "versus",
+            "showed",
+            "improved",
+            "reduced",
+            "increased",
+            "lower",
+            "higher",
+            "benefit",
+            "effective",
+            "significant",
+            "reported",
+            "found",
+        }
+    )
+    protocol_or_background_signal = any(
+        fragment in text
+        for fragment in {
+            "are randomized",
+            "will receive",
+            "will be initiated",
+            "therapeutic goal",
+            "recommended in",
+            "guideline",
+            "resource",
+            "administrative burden",
+        }
+    )
+    report_facing_surface = relation_facing_section or (
+        summary_surface_section
+        and observed_result_signal
+        and not protocol_or_background_signal
+    )
+    strong_authoritative_surface = (
+        report_facing_surface
+        and has_relation_surface
+        and has_stable_relation_surface
+        and claim_type not in {"limitation", "gap", "methodological"}
+        and score >= 0.7
+    )
+    if extraction_method not in {
+        "posthoc-heuristic",
+        "summary-findings-heuristic",
+        "auditable-empty-live-fallback",
+    }:
+        return {
+            "relation_authority_included": True,
+            "relation_authority_lane": "authoritative_included",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_category": "authoritative_included",
+            "relation_authority_reason": "authoritative_live_or_reviewed_claim",
+            "relation_authority_explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+        }
+    if (
+        claim_type in {"limitation", "gap", "methodological"}
+        or not has_relation_surface
+    ):
+        return {
+            "relation_authority_included": False,
+            "relation_authority_lane": "excluded",
+            "relation_authority_phase2_reviewable": False,
+            "relation_authority_category": "safe_to_exclude_from_cross_paper",
+            "relation_authority_reason": "supplementary_method_safe_local_or_background",
+            "relation_authority_explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
+        }
+    if strong_authoritative_surface:
+        return {
+            "relation_authority_included": True,
+            "relation_authority_lane": "authoritative_included",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_category": "authoritative_included",
+            "relation_authority_reason": "supplementary_method_strong_relation_surface",
+            "relation_authority_explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+        }
+    if relation_facing_section and claim_type in {"efficacy", "comparison", "safety"}:
+        return {
+            "relation_authority_included": False,
+            "relation_authority_lane": "triage_reviewable",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_category": "needs_authoritative_triage",
+            "relation_authority_reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "relation_authority_explanation": f"This supplementary-route claim stays report-worthy and relation-facing (section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+        }
+    if report_facing_surface and has_relation_surface:
+        return {
+            "relation_authority_included": False,
+            "relation_authority_lane": "triage_reviewable",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_category": "needs_authoritative_triage",
+            "relation_authority_reason": "supplementary_method_report_facing_surface_requires_triage",
+            "relation_authority_explanation": "This supplementary-route claim contributes a report-facing drug/outcome surface, but the available semantics are still too partial for direct authoritative inclusion, so it stays triage-reviewable for Phase2 coverage and blocked-reason accounting.",
+        }
+    return {
+        "relation_authority_included": False,
+        "relation_authority_lane": "excluded",
+        "relation_authority_phase2_reviewable": False,
+        "relation_authority_category": "needs_contract_change",
+        "relation_authority_reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+        "relation_authority_explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+    }
+
+
 def _theme_bucket(
     claim: dict[str, Any],
     tokens: set[str],
@@ -455,8 +643,29 @@ def _theme_bucket(
         return "agent_superiority"
     if "placebo" in {item.lower() for item in drugs}:
         return "weight_loss_vs_placebo"
+    if any(
+        token in lower
+        for token in [
+            "major adverse cardiovascular",
+            "mace",
+            "cardiovascular event",
+            "myocardial infarction",
+        ]
+    ):
+        return "cardiovascular_events"
+    if any(
+        token in lower
+        for token in ["blood pressure", "systolic", "diastolic", "heart rate"]
+    ):
+        return "blood_pressure_control"
     if any(token in lower for token in ["hba1c", "glucose", "glycemic"]):
         return "glycemic_control"
+    if any(token in lower for token in ["kccq", "quality of life"]):
+        return "quality_of_life"
+    if any(token in lower for token in ["fibrosis", "steatohepatitis", "mash", "nash"]):
+        return "hepatic_response"
+    if any(token in lower for token in ["remission"]):
+        return "diabetes_remission"
     if any(
         token in lower for token in ["weight loss", "obesity", "body weight", "bmi"]
     ):
@@ -467,13 +676,17 @@ def _theme_bucket(
     fallback_token = next(
         iter(sorted(tokens)), claim.get("claim_type", "epidemiological")
     )
-    if fallback_token in GENERIC_THEME_BUCKETS:
+    if fallback_token in GENERIC_THEME_BUCKETS or not re.search(
+        r"[a-z]", fallback_token
+    ):
         return claim.get("claim_type", "epidemiological")
     return fallback_token
 
 
 def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
     semantics = extract_relation_semantics(claim)
+    authority_fields = _refresh_relation_authority_fields(claim, semantics)
+    refreshed_claim = {**claim, **authority_fields}
     normalized_drugs = semantics["normalized_drugs"]
     normalized_text = semantics["normalized_text"]
     tokens = set(semantics["token_set"])
@@ -496,36 +709,25 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "normalized_text": normalized_text,
         "theme_bucket": theme_bucket,
         "relation_authority_included": bool(
-            claim.get("relation_authority_included", True)
+            authority_fields.get("relation_authority_included", True)
         ),
         "relation_authority_lane": str(
-            claim.get("relation_authority_lane")
-            or (
-                "triage_reviewable"
-                if claim.get("relation_authority_category")
-                == "needs_authoritative_triage"
-                else "authoritative_included"
-                if claim.get("relation_authority_included", True)
-                else "excluded"
-            )
+            authority_fields.get("relation_authority_lane") or "authoritative_included"
         ),
         "relation_authority_phase2_reviewable": bool(
-            claim.get("relation_authority_phase2_reviewable", False)
-            or claim.get("relation_authority_category") == "needs_authoritative_triage"
+            authority_fields.get("relation_authority_phase2_reviewable", False)
         ),
         "relation_authority_category": str(
-            claim.get("relation_authority_category")
-            or (
-                "authoritative_included"
-                if claim.get("relation_authority_included", True)
-                else "safe_to_exclude_from_cross_paper"
-            )
+            authority_fields.get("relation_authority_category")
+            or "authoritative_included"
         ),
-        "relation_authority_reason": str(claim.get("relation_authority_reason") or ""),
+        "relation_authority_reason": str(
+            authority_fields.get("relation_authority_reason") or ""
+        ),
         "relation_authority_explanation": str(
-            claim.get("relation_authority_explanation") or ""
+            authority_fields.get("relation_authority_explanation") or ""
         ),
-        "eligible": claim_is_eligible_for_cross_paper(claim, semantics),
+        "eligible": claim_is_eligible_for_cross_paper(refreshed_claim, semantics),
     }
 
 
