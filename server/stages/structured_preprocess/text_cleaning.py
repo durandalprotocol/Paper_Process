@@ -33,7 +33,7 @@ SECTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"^REFERENCES?(?:\b|:)"), "REFERENCES"),
     (
         re.compile(
-            r"^(?:CORRESPONDENCE|FUNDING(?:\s+INFORMATION)?|KEYWORDS?|ACKNOWLEDG(?:E)?MENTS?|AUTHOR\s+CONTRIBUTIONS?|CONFLICTS?\s+OF\s+INTEREST|DISCLOSURES?|SUPPORTING\s+INFORMATION)(?:\b|:)"
+            r"^(?:CORRESPONDENCE|FUNDING(?:\s+INFORMATION)?|KEYWORDS?|ACKNOWLEDG(?:E)?MENTS?|AUTHOR\s+CONTRIBUTIONS?|CONFLICTS?\s+OF\s+INTEREST|DISCLOSURES?|SUPPORTING\s+INFORMATION|DATA\s+AVAILABILITY\s+STATEMENT|DATA\s+SHARING|PEER\s+REVIEW|ORCID)(?:\b|:)"
         ),
         "METADATA",
     ),
@@ -41,7 +41,7 @@ SECTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 
 METADATA_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(
-        r"\b(?:correspondence|email|e-mail|funding|grant/?award|keywords?|acknowledg(?:e)?ments?|author contributions?|supporting information|conflicts? of interest|disclosure)\b",
+        r"\b(?:correspondence|email|e-mail|funding|grant/?award|keywords?|acknowledg(?:e)?ments?|author contributions?|supporting information|conflicts? of interest|disclosure|data availability statement|data sharing|peer review|orcid)\b",
         re.IGNORECASE,
     ),
     re.compile(r"@"),
@@ -199,7 +199,17 @@ def _looks_like_metadata_block(
     if any(pattern.search(cleaned_text) for pattern in METADATA_PATTERNS[:2]):
         return True
     if _normalized_heading(cleaned_text).startswith(
-        ("KEYWORDS", "CORRESPONDENCE", "FUNDING", "ACKNOWLEDGMENTS", "ACKNOWLEDGEMENTS")
+        (
+            "KEYWORDS",
+            "CORRESPONDENCE",
+            "FUNDING",
+            "ACKNOWLEDGMENTS",
+            "ACKNOWLEDGEMENTS",
+            "DATA AVAILABILITY STATEMENT",
+            "DATA SHARING",
+            "PEER REVIEW",
+            "ORCID",
+        )
     ):
         return True
     if _inherits_metadata_heading(cleaned_text, previous_metadata_heading):

@@ -1735,25 +1735,74 @@ def _build_structured_phase0_payloads(
     for items in page_text_positions.values():
         items.sort(key=lambda item: item[0])
 
-    def _nearest_section_id(
+    def _section_strength(block_id: str | None) -> tuple[int, int]:
+        row = text_rows_by_block.get(str(block_id or ""))
+        if row is None:
+            return (-1, -1)
+        section_type = str(row.section_type or "OTHER")
+        priority = int(row.priority or 0)
+        if section_type in {
+            "RESULTS",
+            "METHODS",
+            "DISCUSSION",
+            "CONCLUSION",
+            "ABSTRACT",
+            "INTRO",
+        }:
+            return (3, priority)
+        if section_type == "OTHER" and priority > 0:
+            return (2, priority)
+        if section_type == "TITLE":
+            return (0, priority)
+        return (1 if priority > 0 else 0, priority)
+
+    def _resolve_section_anchor(
         *,
         source_block_id: str | None,
         page_index: int | None,
         position_hint: int | None,
-    ) -> str | None:
-        if source_block_id:
-            return source_block_id
+    ) -> tuple[str | None, str, bool]:
+        if source_block_id and _section_strength(source_block_id) >= (2, 1):
+            return (
+                source_block_id,
+                text_rows_by_block[source_block_id].section_type,
+                False,
+            )
         if page_index is None:
-            return None
+            if source_block_id and source_block_id in text_rows_by_block:
+                return (
+                    source_block_id,
+                    text_rows_by_block[source_block_id].section_type,
+                    True,
+                )
+            return None, "UNRESOLVED", True
         candidates = page_text_positions.get(int(page_index)) or []
         if not candidates:
-            return None
-        if position_hint is None:
-            return candidates[0][1]
-        before = [item for item in candidates if item[0] <= position_hint]
-        if before:
-            return before[-1][1]
-        return candidates[0][1]
+            if source_block_id and source_block_id in text_rows_by_block:
+                return (
+                    source_block_id,
+                    text_rows_by_block[source_block_id].section_type,
+                    True,
+                )
+            return None, "UNRESOLVED", True
+        ranked: list[tuple[tuple[int, int, int], str]] = []
+        for position, candidate_block_id in candidates:
+            strength, priority = _section_strength(candidate_block_id)
+            distance = abs(
+                (position_hint if position_hint is not None else position) - position
+            )
+            ranked.append(((-strength, distance, -priority), candidate_block_id))
+        ranked.sort(key=lambda item: item[0])
+        best_block_id = ranked[0][1] if ranked else None
+        if best_block_id and best_block_id in text_rows_by_block:
+            best_row = text_rows_by_block[best_block_id]
+            degraded = _section_strength(best_block_id) < (2, 1)
+            return (
+                best_block_id,
+                best_row.section_type if not degraded else "UNRESOLVED",
+                degraded,
+            )
+        return None, "UNRESOLVED", True
 
     paragraphs = []
     sections = []
@@ -1812,7 +1861,7 @@ def _build_structured_phase0_payloads(
             ),
             None,
         )
-        section_id = _nearest_section_id(
+        section_id, section_type, degraded_section = _resolve_section_anchor(
             source_block_id=source_block_id,
             page_index=page_index,
             position_hint=table_position,
@@ -1838,12 +1887,9 @@ def _build_structured_phase0_payloads(
                 "headers": headers,
                 "rows": rows,
                 "section_id": section_id,
-                "section_type": (
-                    text_rows_by_block.get(section_id).section_type
-                    if section_id
-                    else "OTHER"
-                ),
+                "section_type": section_type,
                 "text_summary": table_summary,
+                "degraded": degraded_section,
                 "source_lines": [],
             }
         )
@@ -1867,7 +1913,7 @@ def _build_structured_phase0_payloads(
             ),
             None,
         )
-        section_id = _nearest_section_id(
+        section_id, section_type, degraded_section = _resolve_section_anchor(
             source_block_id=source_block_id,
             page_index=page_index,
             position_hint=image_position,
@@ -1893,11 +1939,7 @@ def _build_structured_phase0_payloads(
                 "label": row.figure_type,
                 "caption": caption,
                 "section_id": section_id,
-                "section_type": (
-                    text_rows_by_block.get(section_id).section_type
-                    if section_id
-                    else "OTHER"
-                ),
+                "section_type": section_type,
                 "image_paths": [image_path],
                 "figure_type": row.figure_type,
                 "description": description,
@@ -1907,7 +1949,7 @@ def _build_structured_phase0_payloads(
                 "conclusion": description,
                 "extraction_method": "structured_preprocess_image_understanding",
                 "provider_tier": "structured_preprocess",
-                "degraded": bool(payload.get("quality_flags")),
+                "degraded": bool(payload.get("quality_flags")) or degraded_section,
             }
         )
     text_payload = {

@@ -80,6 +80,12 @@ def normalize_text_surface(text: str | None) -> str:
     value = _repair_ocr_spacing(value)
     for pattern, replacement in SURFACE_SUBSTITUTIONS:
         value = pattern.sub(replacement, value)
+    value = re.sub(
+        r"\b((?:FIGURE|TABLE)\s+\d+)(?=[A-Za-z])",
+        r"\1 ",
+        value,
+        flags=re.IGNORECASE,
+    )
     value = re.sub(r"(?<=\b[A-Za-z])\s+-\s+(?=[A-Za-z]\b)", "-", value)
     value = re.sub(
         r"(?<=[A-Za-z])(?=\d{1,3}(?:[A-Za-z]{2,}|adults?|patients?|participants?|subjects?|weeks?|days?|months?|years?|modules?|dimensions)\b)",
@@ -87,13 +93,21 @@ def normalize_text_surface(text: str | None) -> str:
         value,
     )
     value = re.sub(r"(?<=\d)(?=(?:[A-Z]{2,}|[a-z]{3,})(?:\b|[A-Z]))", " ", value)
+    value = re.sub(r"(?<=\d)(?=(?:of|vs)\b)", " ", value, flags=re.IGNORECASE)
     value = re.sub(
         r"(?<=[a-z])(?=\d{1,3}(?:and|or)\b)", " ", value, flags=re.IGNORECASE
     )
     value = re.sub(r"(?<=\d)(?=(?:and|or)\b)", " ", value, flags=re.IGNORECASE)
     value = re.sub(r"(?<=[A-Za-z])(?=\d+(?:,\d+)+(?:and)?\b)", " ", value)
+    value = re.sub(r"(?<=[A-Za-z])(?=\d{1,3}\b)", " ", value)
+    value = re.sub(r"\b([A-Z]{2,})(\d{2,})\b", r"\1 \2", value)
     value = re.sub(r"(?<=\d)(?=\d{1,3}\s+among\b)", " ", value, flags=re.IGNORECASE)
-    value = re.sub(r"(?<=%)\s+\d{1,3}(?=\s+among\b)", "", value, flags=re.IGNORECASE)
+    value = re.sub(
+        r"(?<=%)\s+(?:\d\s*){1,3}(?=\s+among\b)",
+        "",
+        value,
+        flags=re.IGNORECASE,
+    )
     value = re.sub(r"(?<=\b[A-Za-z])\s+\|\s*(?=[A-Za-z])", " ", value)
     value = re.sub(r"\(\s+", "(", value)
     value = re.sub(r"\s+\)", ")", value)

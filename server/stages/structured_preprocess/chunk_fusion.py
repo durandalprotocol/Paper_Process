@@ -89,6 +89,17 @@ def run_chunk_fusion(
     raw_text_by_block = {item.block_id: item for item in text_blocks}
     table_by_raw = {item.raw_table_id: item for item in clean_tables}
     image_by_raw = {item.raw_image_id: item for item in clean_images}
+    table_refs_by_label = _build_label_lookup(
+        {raw_id: item.caption or item.summary for raw_id, item in table_by_raw.items()},
+        token="table",
+    )
+    image_refs_by_label = _build_label_lookup(
+        {
+            raw_id: item.description or item.text_rendering
+            for raw_id, item in image_by_raw.items()
+        },
+        token="figure",
+    )
     ordered = sorted(
         block_index, key=lambda item: (item.position, item.ref_type, item.ref_id)
     )
@@ -108,10 +119,38 @@ def run_chunk_fusion(
         raw_text = raw_text_by_block.get(index_row.ref_id)
         if clean_text is None or raw_text is None or clean_text.priority <= 0:
             continue
-        linked_refs = refs_by_block.get(index_row.ref_id, {"table": [], "image": []})
-        table_refs = [item for item in linked_refs["table"] if item in table_by_raw]
-        image_refs = [item for item in linked_refs["image"] if item in image_by_raw]
         text = clean_text.cleaned_text.strip()
+        linked_refs = refs_by_block.get(index_row.ref_id, {"table": [], "image": []})
+        slot_table_refs = _resolve_slot_refs(
+            text=text,
+            slots=clean_text.table_slots,
+            token="table",
+            label_lookup=table_refs_by_label,
+        )
+        slot_image_refs = _resolve_slot_refs(
+            text=text,
+            slots=clean_text.figure_slots,
+            token="figure",
+            label_lookup=image_refs_by_label,
+        )
+        table_refs = _merge_ref_ids(
+            slot_table_refs
+            or (
+                linked_refs["table"]
+                if _looks_like_visual_caption(text, token="table")
+                else []
+            ),
+            valid_refs=set(table_by_raw),
+        )
+        image_refs = _merge_ref_ids(
+            slot_image_refs
+            or (
+                linked_refs["image"]
+                if _looks_like_visual_caption(text, token="figure")
+                else []
+            ),
+            valid_refs=set(image_by_raw),
+        )
         appended_parts: list[str] = []
         table_summaries = [
             _compact_support_note(
@@ -346,3 +385,62 @@ def _compact_support_note(text: str | None) -> str:
     if sentence and len(sentence) <= 180:
         return sentence
     return normalized[:177].rstrip() + "..."
+
+
+def _merge_ref_ids(*groups: list[str], valid_refs: set[str]) -> list[str]:
+    merged: list[str] = []
+    seen: set[str] = set()
+    for group in groups:
+        for ref_id in group:
+            if ref_id in valid_refs and ref_id not in seen:
+                seen.add(ref_id)
+                merged.append(ref_id)
+    return merged
+
+
+def _build_label_lookup(
+    text_by_ref: dict[str, str], *, token: str
+) -> dict[str, list[str]]:
+    lookup: dict[str, list[str]] = {}
+    for ref_id, text in text_by_ref.items():
+        for label in _extract_reference_numbers(text, token=token):
+            lookup.setdefault(label, []).append(ref_id)
+    return lookup
+
+
+def _resolve_slot_refs(
+    *,
+    text: str,
+    slots: list[dict[str, object]],
+    token: str,
+    label_lookup: dict[str, list[str]],
+) -> list[str]:
+    resolved: list[str] = []
+    seen: set[str] = set()
+    labels = _extract_reference_numbers(text, token=token)
+    for slot in slots:
+        ref_id = str(slot.get("ref_id") or "").strip()
+        if ref_id and ref_id not in seen:
+            seen.add(ref_id)
+            resolved.append(ref_id)
+    for label in labels:
+        for ref_id in label_lookup.get(label, []):
+            if ref_id not in seen:
+                seen.add(ref_id)
+                resolved.append(ref_id)
+    return resolved
+
+
+def _extract_reference_numbers(text: str | None, *, token: str) -> list[str]:
+    normalized = normalize_text_surface(text)
+    if not normalized:
+        return []
+    pattern = re.compile(rf"\b{re.escape(token)}\s+(\d+)\b", re.IGNORECASE)
+    return list(dict.fromkeys(match.group(1) for match in pattern.finditer(normalized)))
+
+
+def _looks_like_visual_caption(text: str | None, *, token: str) -> bool:
+    normalized = normalize_text_surface(text)
+    if not normalized:
+        return False
+    return bool(re.match(rf"^{re.escape(token)}\s+\d+\b", normalized, re.IGNORECASE))

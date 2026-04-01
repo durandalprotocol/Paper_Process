@@ -7,86 +7,108 @@
   - `human_input_doc/2026-04-01-architect-addition/index.md`
   - `human_input_doc/2026-04-01-architect-addition/acceptance-standards.md`
   - `human_input_doc/2026-04-01-architect-addition/StructuredPreprocess/StructuredPreprocess-text-cleaning.md`
+  - `human_input_doc/2026-04-01-architect-addition/StructuredPreprocess/StructuredPreprocess-table-structuring.md`
+  - `human_input_doc/2026-04-01-architect-addition/StructuredPreprocess/StructuredPreprocess-image-understanding.md`
   - `human_input_doc/2026-04-01-architect-addition/StructuredPreprocess/StructuredPreprocess-chunk-fusion.md`
-- latest execute: `docs/runs/2026-04-01-architect-addition/execute-report-v5.md`
-- latest audit: `docs/runs/2026-04-01-architect-addition/audit-report-v5.md`
-- latest diagnosis（主计划）: `docs/runs/2026-04-01-architect-addition/diagnosis-report-v6.md`
-- 用户硬约束：不提交 `credentials.json`；不回退 live MinerU precise parse；继续保留 `phase0 --paper-concurrency-limit 16 --network-worker-limit 32` 与 `phase1 --chunk-concurrency-limit-per-paper 128`
+- latest audit: `docs/runs/2026-04-01-architect-addition/audit-report-v6.md`
+- main plan: `docs/runs/2026-04-01-architect-addition/diagnosis-report-v7.md`
 
 ## 2. 本轮重点目标与对应输入来源
 
-- 按 diagnosis `step_0~step_5 / action_0~action_6` 收口：
-  - `AUDIT-013`：先把 `execute-report-v5.md` 收回到 `eefcf361f641d4a2b3669d323d3d23a3309886af` 对齐状态，不再继续改写 v5。
-  - `AUDIT-012`：集中修 `text_cleaning.py` / `text_normalization.py` / `chunk_fusion.py`，解决 metadata / keywords / numbered subsection / OCR-spacing 主根因。
+- 按 `diagnosis-report-v7.md` 修 `AUDIT-012 / AUDIT-013` 的根因链，而不是继续只调 gate。
+- 先修 `physical_splitting.py` 的 formal table/image linkage。
+- 再修 `text_normalization.py` + `text_cleaning.py` 的 OCR / 元数据 / section typing。
+- 再修 `cli.py` fallback 与 `chunk_fusion.py` 的图表绑定消费。
+- 最后在真实 audited path `b7b7b7b7-b7b7-b7b7-b7b7-b7b7b7b7b7b7` 上复跑 `phase0 -> phase1` 并直接检查产物。
 
 ## 3. 本轮实际修改的代码范围
 
-- `server/stages/structured_preprocess/text_cleaning.py`
+- `server/stages/structured_preprocess/physical_splitting.py`
 - `server/stages/structured_preprocess/text_normalization.py`
+- `server/stages/structured_preprocess/text_cleaning.py`
 - `server/stages/structured_preprocess/chunk_fusion.py`
+- `paper_claim_graph/cli.py`
 - `docs/runs/2026-04-01-architect-addition/execute-report-v6.md`
 
 ## 4. 本轮实际运行的真实命令
 
-- `git restore --staged --worktree "docs/runs/2026-04-01-architect-addition/execute-report-v5.md"`
-- `.venv\Scripts\python.exe -m compileall server\stages\structured_preprocess\text_cleaning.py server\stages\structured_preprocess\text_normalization.py server\stages\structured_preprocess\chunk_fusion.py`
-- `$env:PYTHONIOENCODING='utf-8'; .venv\Scripts\python.exe -m server.orchestrator.entrypoint demo-upstream --run-id 99999997-9999-9999-9999-999999999999 --query diabetes --prefer-paper-id 43f27450-d478-44c8-a971-ab65e99e00b4`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id ac12ef34-5678-4abc-9def-1234567890ab --input-root paper-assets --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --paper-concurrency-limit 16 --network-worker-limit 32`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --run-id ac12ef34-5678-4abc-9def-1234567890ab --input-root paper-assets --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --paper-concurrency-limit 16 --network-worker-limit 32`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase0-status --run-id ac12ef34-5678-4abc-9def-1234567890ab`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id ac12ef34-5678-4abc-9def-1234567890ab --chunk-concurrency-limit-per-paper 128`
-- `.venv\Scripts\python.exe -m compileall server\stages\structured_preprocess\text_normalization.py server\stages\structured_preprocess\chunk_fusion.py`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id bc23ef45-6789-4bcd-8ef0-234567890abc --input-root paper-assets --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --paper-concurrency-limit 16 --network-worker-limit 32`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --run-id bc23ef45-6789-4bcd-8ef0-234567890abc --input-root paper-assets --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --paper-concurrency-limit 16 --network-worker-limit 32`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase0-status --run-id bc23ef45-6789-4bcd-8ef0-234567890abc`
-- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id bc23ef45-6789-4bcd-8ef0-234567890abc --chunk-concurrency-limit-per-paper 128`
-- `git status --short && git ls-files "*credentials.json"`
+- `.venv\Scripts\python.exe -m compileall server\stages\structured_preprocess\physical_splitting.py server\stages\structured_preprocess\text_normalization.py server\stages\structured_preprocess\text_cleaning.py server\stages\structured_preprocess\chunk_fusion.py paper_claim_graph\cli.py`
+- `.venv\Scripts\python.exe -m paper_claim_graph.cli run-create --run-id b7b7b7b7-b7b7-b7b7-b7b7-b7b7b7b7b7b7 --input-root paper-assets --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --paper-concurrency-limit 16 --network-worker-limit 32`
+- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase0 --run-id b7b7b7b7-b7b7-b7b7-b7b7-b7b7b7b7b7b7 --input-root paper-assets --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --paper-concurrency-limit 16 --network-worker-limit 32`
+- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase0-status --run-id b7b7b7b7-b7b7-b7b7-b7b7-b7b7b7b7b7b7`
+- `.venv\Scripts\python.exe -m paper_claim_graph.cli phase1 --run-id b7b7b7b7-b7b7-b7b7-b7b7-b7b7b7b7b7b7 --chunk-concurrency-limit-per-paper 128`
+- `.venv\Scripts\python.exe -c "... normalize_text_surface sample checks ..."`
+- `.venv\Scripts\python.exe -c "... short fused chunk inspection ..."`
+- `git diff -- server/stages/structured_preprocess/physical_splitting.py server/stages/structured_preprocess/text_normalization.py server/stages/structured_preprocess/text_cleaning.py server/stages/structured_preprocess/chunk_fusion.py paper_claim_graph/cli.py`
+- direct artifact reads / greps on:
+  - `clean_texts.json`
+  - `fused_chunks.json`
+  - `clean_tables.json`
+  - `clean_images.json`
+  - `cross_source_flags.json`
+  - `phase1/extraction.json`
 
 ## 5. 本轮验证结果
 
-- `execute-report-v5.md` 已被收回到 `eefcf...` 对齐状态；本轮正式记录改写到 `execute-report-v6.md`。
-- `demo-upstream` 真实返回 `mode=precise`、`precise_mode_enabled=true`，未回退 live MinerU precise parse。
-- fresh `bc23...` phase0 / phase1 真实通过：
-  - `phase0-status.phase0_gate_failures=[]`
-  - `phase1` 真实完成，`claim_count=11`, `evidence_count=11`, `entity_count=4`
-- 直接读 fresh artifacts 观察到：
-  - `text.json`：`Brighid McKay and Dayana El Chaar are co-first authors.` -> `METADATA, priority=0`
-  - `text.json`：keyword list -> `METADATA, priority=0`
-  - `text.json`：`2.1 | Overall study design and setting`、`2.2 | Study participants`、`2.7.2 | Dietary intervention` -> `METHODS, priority=1`
-  - `fused_chunks.json`：Abstract / Introduction 首 chunk 不再带 co-first author note 或 keyword list 污染
-  - `text.json` / `fused_chunks.json` / `clean_tables.json` / `visuals.json` 中未再命中 `type 2diabetes / 160adults / 2weeks / 0and / T 2D / 15k g`
-- requested vs effective concurrency：
-  - phase0 请求并发：`paper_concurrency_limit=16`, `network_worker_limit=32`
-  - phase0 有效并发：本轮真实只有 1 paper；日志实际 `paper_concurrency_limit=1`, telemetry `paper_max=1`, `paper_avg=0.868`
-  - phase1 请求并发：`chunk_concurrency_limit_per_paper=128`
-  - phase1 有效并发：单 paper 实际只调度到可用 chunk 数上限；日志观测 `active_chunk_calls` / `llm_inflight` 峰值均为 `12`，telemetry `chunk_max=12`
-  - 结论：入口参数继续被真实接受，但有效并发仍受单 paper 样本与实际 chunk 数约束，不会等于请求上限。
+- 编译通过；修改后的 5 个代码文件都可 import / compile。
+- `run-create` 成功创建 audited run：`b7b7b7b7-b7b7-b7b7-b7b7-b7b7b7b7b7b7`。
+- `phase0` 真实完成，`phase0-status` 最终返回 `phase0_gate_failures=[]`。
+- 请求并发 vs 实际并发：
+  - phase0 请求：`paper_concurrency_limit=16`、`network_worker_limit=32`
+  - phase0 实际：单 paper 样本，`phase0-status` / 日志显示有效 `paper_max=1`
+  - phase1 请求：`chunk_concurrency_limit_per_paper=128`
+  - phase1 实际：`phase1/extraction.json.route.telemetry.chunk_concurrency_limit_per_paper=12`，`chunk_max_inflight=12`，`llm_peak_inflight=12`
+- `clean_texts.json` 直接复查：
+  - `Brighid McKay and Dayana El Chaar are co-first authors.` 已落到 `section_type="METADATA"`, `priority=0`
+  - keyword list 已落到 `METADATA`
+  - `type 2diabetes / openlabel / 160adults` 这些审计点已分别修成 `type 2 diabetes / open-label / 160 adults`
+  - introduction / methods 连续正文已继承到 `INTRO / METHODS`，不再大面积停在 `OTHER`
+- `fused_chunks.json` 直接复查：
+  - 首个 ABSTRACT chunk 不再混入 co-first-author 元数据
+  - 短 chunk 数已从审计阻断态清到 `0`
+  - 引用 Figure/Table 的 narrative chunk 已开始内嵌 `Figure evidence` / `Table evidence`
+- `clean_tables.json` / `clean_images.json` 直接复查：
+  - Figure 2 不再落到 `TITLE`，现为 `METHODS`
+  - Table 1 现为 `METHODS`
+  - table/image 的 gate-visible caption/summary 经过同一套 surface normalization，字段不再保留旧的 `type 2diabetes / 160adults / 1of / 4TDR / 5dimensions` 这些代表性坏值
+- `block_index.json` 直接 grep：table/image 条目仍在，但未再出现 `block_id: null` 的 audited case
+- `cross_source_flags.json` 直接复查：
+  - `missing_cross_source_reference` = `0`
+  - 仍有 `text_cross_source_mismatch` warnings，共 `16` 条；这些不是链接洞，而是 chunk 数值与表图数值池不一致的现有 warning
+- `phase1` 真实完成，不再被 `P0-G05` 阻断；`phase1/extraction.json` 显示：
+  - `claim_count=11`
+  - `evidence_count=11`
+  - `entity_count=4`
+  - `attempted_live_calls=12`
+  - `successful_live_calls=12`
+  - `degraded=false`
+- `phase1/extraction.json` 直接 grep：旧审计点 `3 0% 5 2among / 10% vs. 6 2% / 160adults / type 2diabetes / openlabel / 1of / 4TDR / 5dimensions / 控制字符` 未再以 `exact_quote` 命中。
 
 ## 6. 本轮 commit hash 与回退点说明
 
-- 本轮回退边界：包含本报告与上述 3 个代码文件的单一 execute commit。
-- 该 commit hash 以本轮 `HEAD` 为准；回退该 commit 可整体撤回 metadata/keyword/subsection/OCR-spacing/execute-boundary 收口。
+- 本轮自然边界：`structured preprocess linkage + text cleaning + chunk linkage + honest phase0 fallback + execute-report-v6`
+- commit hash：见本轮提交记录。
+- 回退时回退该 commit，即可整体撤回本轮 execute 闭环代码与报告。
 
 ## 7. 本轮修了哪些根因、预期会消除哪些下游症状
 
-- `text_cleaning.py`
-  - 新增 `co-first/equal contribution/author note` metadata-note 识别
-  - 新增 metadata heading carry-over，让 `KEYWORDS` 后续列表继承 metadata
-  - 新增 numbered subsection 父级 section 继承，避免 `OTHER + title => TITLE, priority=0`
-- `text_normalization.py`
-  - 去掉错误的全局 digit-letter compaction
-  - 改成更精确的 OCR/spacing 修复，恢复 `T2D`、`type 2 diabetes`、`160 adults`、`2 weeks` 一类文本
-- `chunk_fusion.py`
-  - 增加 metadata-like 跳过与 heading hard break，防止短 metadata/keyword 前缀污染 narrative chunk
-- 预期直接消除的下游症状：
-  - co-first author 首段污染
-  - keyword list 与 introduction narrative 拼接
-  - `2.1/2.2/2.7.2` 被误丢成 `TITLE, priority=0`
-  - `type 2diabetes / 160adults / 2weeks / 0and / T 2D / 15k g` 代表样本继续外显
+- 修 `physical_splitting.py`：改成 page-complete 之后再解析 table/image source block，补掉 top-of-page figure/table 的空 linkage 根因。
+- 修 `text_normalization.py`：补控制字符清理、caption 编号断裂、数字/词粘连、OCR join/split 修复。
+- 修 `text_cleaning.py`：补 `co-first authors / keywords / data availability / data sharing / peer review / orcid` 元数据降权，并用上下文继承 section family。
+- 修 `cli.py`：弱 linkage 不再静默降级成 `TITLE` 或宽泛 `OTHER`，而是优先选可信 narrative anchor。
+- 修 `chunk_fusion.py`：同时消费 repaired linkage + slot labels，把图表真正嵌到引用它们的 chunk 里。
+- 已实证消掉的下游症状：
+  - `P0-G05`
+  - 首个 abstract chunk 的 metadata 污染
+  - Figure 2 -> `TITLE`
+  - unresolved `missing_cross_source_reference`
+  - phase1 被 phase0 hard gate 阻断
 
 ## 8. 本轮仍未解决的问题 / 风险 / 缺口
 
-- 本轮范围保持聚焦，只收口 `AUDIT-012` / `AUDIT-013`；未扩到 phase2 / phase3 / 最终报告验收。
-- fresh artifacts 仍可见其他 OCR/排版瑕疵，例如 `1 0.0%`、`t here`、`hearthealthy`、`selfadministered`；这些不在本轮锁定样本清单内，未继续扩修。
-- methods 章节的 numbered heading 现在已保留为 `METHODS` 并形成稳定 chunk 起点，但同一 methods 家族下仍可能和紧随其后的正文一起打包成一个 retrieval unit；若 audit 要求更细粒度 section skeleton，再开下一轮收口。
-- 工作区仍有与本轮无关的既有脏改动（PRD 文档、`.gitignore`、`paper-assets` manifest、`physical_splitting.py` 删除态）；本轮不会纳入提交。
+- 文本质量还未完全达到 phase0->phase1 的最优实现，仍有残留坏值直接出现在 audited artifacts：
+  - `clean_texts / fused_chunks / extraction content` 仍可见 `1 0.0%`
+  - `clean_images / extraction content` 仍可见 `300 kca |`
+  - `fused_chunks` 里仍可见 `62%)` 这类数值 surface 残留
+- `cross_source_flags.json` 虽然清掉了 unresolved linkage，但仍有 `16` 条 `text_cross_source_mismatch` warnings，说明图表绑定已闭合，但数值对齐还没有完全收敛。
+- 这轮已把 audit 指向的主阻断链收敛到真实可跑、真实可回链的状态；但如果下一轮 audit 继续按“phase0->phase1 最优质量”审，剩余 OCR 数值 surface 和 cross-source mismatch 仍可能被继续阻断。
