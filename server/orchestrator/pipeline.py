@@ -15,6 +15,10 @@ from server.infrastructure.db.repositories.upstream_authority import (
     InMemoryUpstreamAuthorityRepository,
     PostgresUpstreamAuthorityRepository,
 )
+from server.infrastructure.db.repositories.structured_preprocess import (
+    InMemoryStructuredPreprocessRepository,
+    PostgresStructuredPreprocessRepository,
+)
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 from server.stages.paper_intake.service import PaperIntakeService
 from server.stages.paper_parse.service import PaperParseService
@@ -25,6 +29,7 @@ from server.stages.structured_preprocess.consumer import StructuredPreprocessCon
 @dataclass
 class ArchitectAdditionPipeline:
     repository: object
+    structured_repository: object
     intake_service: PaperIntakeService
     preprocess_service: PluginPreprocessService
     parse_service: PaperParseService
@@ -47,16 +52,20 @@ class ArchitectAdditionPipeline:
             resolved_repository_mode == "auto" and database_ready
         ):
             repository: object = PostgresUpstreamAuthorityRepository()
+            structured_repository: object = PostgresStructuredPreprocessRepository()
         else:
             repository = InMemoryUpstreamAuthorityRepository()
+            structured_repository = InMemoryStructuredPreprocessRepository()
         return cls(
             repository=repository,
+            structured_repository=structured_repository,
             intake_service=PaperIntakeService(
                 LocalPaperAssetRetrievalClient(workspace)
             ),
             preprocess_service=PluginPreprocessService(workspace),
             parse_service=PaperParseService(
-                MineruClientRouter(local_client=LocalMineruBundleClient(workspace))
+                MineruClientRouter(local_client=LocalMineruBundleClient(workspace)),
+                workspace,
             ),
             structured_consumer=StructuredPreprocessConsumer(),
         )
@@ -87,9 +96,15 @@ class ArchitectAdditionPipeline:
                 repository=self.repository,
             )
             bundle = self.parse_service.run(
+                run_id=run_id,
                 paper_id=paper.paper_id,
                 repository=self.repository,
                 parse_reuse_candidate=parse_input.parse_reuse_candidate,
+            )
+            structured_outputs = self.structured_consumer.run(
+                run_id=run_id,
+                bundle=bundle,
+                repository=self.structured_repository,
             )
             processed_papers.append(
                 {
@@ -98,6 +113,7 @@ class ArchitectAdditionPipeline:
                     "structured_preprocess_preview": self.structured_consumer.preview(
                         bundle
                     ),
+                    "structured_preprocess_row_counts": structured_outputs.count_summary(),
                 }
             )
         return {
@@ -134,6 +150,9 @@ class ArchitectAdditionPipeline:
             "mineru_settings": self.parse_service.mineru_router.summarize_settings(),
             "structured_preprocess_preview": result["processed_papers"][0][
                 "structured_preprocess_preview"
+            ],
+            "structured_preprocess_row_counts": result["processed_papers"][0][
+                "structured_preprocess_row_counts"
             ],
             "table_row_counts": {key: len(value) for key, value in snapshot.items()},
             "snapshot": snapshot,

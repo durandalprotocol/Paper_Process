@@ -69,6 +69,16 @@ class InMemoryUpstreamAuthorityRepository:
     ) -> None:
         self._parse_bundles[record.paper_id] = record.to_dict()
 
+    def update_run_paper_link_parse_status(
+        self, *, run_id: str, paper_id: str, parse_status: str
+    ) -> None:
+        key = (run_id, paper_id)
+        current = dict(self._run_paper_links.get(key) or {})
+        if not current:
+            return
+        current["parse_status"] = parse_status
+        self._run_paper_links[key] = current
+
     def snapshot(self) -> dict[str, list[dict[str, Any]]]:
         return {
             "papers_paper_retrieval": list(self._papers.values()),
@@ -435,6 +445,20 @@ class PostgresUpstreamAuthorityRepository:
                     payload["table_object_count"],
                     payload["block_object_count"],
                 ),
+            )
+            connection.commit()
+
+    def update_run_paper_link_parse_status(
+        self, *, run_id: str, paper_id: str, parse_status: str
+    ) -> None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                UPDATE run_paper_links_paper_retrieval
+                SET parse_status = %s, updated_at = NOW()
+                WHERE run_id = %s::uuid AND paper_id = %s::uuid
+                """,
+                (parse_status, run_id, paper_id),
             )
             connection.commit()
 

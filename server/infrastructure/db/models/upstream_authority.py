@@ -95,4 +95,10 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
 
 
 def table_names() -> list[str]:
-    return [item.name for item in upstream_table_specs()]
+    from server.infrastructure.db.models.structured_preprocess import (
+        structured_preprocess_table_names,
+    )
+
+    return [
+        item.name for item in upstream_table_specs()
+    ] + structured_preprocess_table_names()

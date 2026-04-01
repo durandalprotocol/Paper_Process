@@ -92,7 +92,7 @@ def build_phase0_paper_snapshot_projection(
         "paper_id": paper_id,
         "phase": "phase0",
         "authority_mode": "db_projection",
-        "projection_source": "phase0_tables",
+        "projection_source": "structured_preprocess_tables",
         "generated_at": generated_at or _now_iso(),
         "artifact_paths": [str(item) for item in artifact_paths],
         "text_payload": dict(text_payload),
@@ -101,8 +101,8 @@ def build_phase0_paper_snapshot_projection(
         "phase0_gate": dict(phase0_gate),
         "chunk_summary": dict(chunk_summary or {}),
         "truth_boundary": [
-            "Current G3 snapshot is projected from phase0.* rows for the current scope.",
-            "This does not claim pgvector, phase1a~1d, phase2, or phase3 cutovers.",
-            "If DATABASE_URL is absent or phase0 rows are missing, runs/ artifacts remain legacy file outputs rather than DB-projected proof.",
+            "Current phase0 snapshot is projected from StructuredPreprocess formal rows for the current scope.",
+            "This does not claim FinalClaimExtract, ClaimRelationBuild, ReportAssemble, pgvector, or later stage cutovers.",
+            "runs/ artifacts remain debug copies; formal inter-stage authority is the StructuredPreprocess table layer.",
         ],
     }

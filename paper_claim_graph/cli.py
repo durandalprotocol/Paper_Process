@@ -651,7 +651,7 @@ def _persist_phase0_db_projection(
                     if artifact_paths
                     else f"runs/{text_payload['run_id']}",
                     "authority_mode": "snapshot_only",
-                    "projection_source": "phase0_tables",
+                    "projection_source": "structured_preprocess_tables",
                     "payload": json.dumps(snapshot_payload, ensure_ascii=False),
                 },
             )
@@ -677,8 +677,8 @@ def _phase0_authority_summary(
         )
     if paper_count > 0 and snapshot_paper_count == paper_count:
         return (
-            "db_projected_snapshot",
-            "Phase0 rows and per-paper snapshots are present in PostgreSQL for every paper in this run; the listed runs/ phase0 files can be treated as DB-projected snapshots.",
+            "structured_preprocess_db_authority",
+            "StructuredPreprocess formal rows and per-paper snapshots are present in PostgreSQL for every paper in this run; the listed runs/ phase0 files are debug projections only.",
         )
     return (
         "mixed_phase0_authority",
@@ -704,14 +704,15 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
         "last_error": "",
     }
     row_counts = {
-        "text_blocks": 0,
-        "raw_tables": 0,
-        "raw_images": 0,
-        "block_index": 0,
-        "clean_texts": 0,
-        "clean_images": 0,
-        "clean_tables": 0,
-        "fused_chunks": 0,
+        "text_blocks_physical_splitting": 0,
+        "raw_tables_physical_splitting": 0,
+        "raw_images_physical_splitting": 0,
+        "block_index_physical_splitting": 0,
+        "clean_texts_text_cleaning": 0,
+        "clean_images_image_understanding": 0,
+        "clean_tables_table_structuring": 0,
+        "fused_chunks_chunk_fusion": 0,
+        "cross_source_flags_cross_source_validation": 0,
     }
     snapshot_names: list[str] = []
     paper_payloads: dict[str, dict[str, Any]] = {}
@@ -719,9 +720,13 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
         try:
             with connect_database() as connection:
                 db_runtime["reachable"] = True
-                row_counts = Phase0Repository.count_rows_by_table(
-                    connection, run_id=run_id
-                )
+                with connection.cursor() as cursor:
+                    for table_name in row_counts:
+                        cursor.execute(
+                            f"SELECT COUNT(*)::int FROM {table_name} WHERE run_id = %s::uuid",
+                            (run_id,),
+                        )
+                        row_counts[table_name] = int(cursor.fetchone()[0])
                 with connection.cursor() as cursor:
                     cursor.execute(
                         MetaRepository.load_run_snapshots_sql(), {"run_id": run_id}
@@ -783,7 +788,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
             {
                 "paper_id": paper_id,
                 "authority_mode": (
-                    "db_projected_snapshot"
+                    "structured_preprocess_db_authority"
                     if snapshot_payload
                     else "legacy_phase0_files"
                 ),
@@ -807,7 +812,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
         db_configured=bool(db_runtime["configured"]),
     )
     payload = {
-        "group": "G3 phase0-db-first",
+        "group": "G6 structured-preprocess-db-first",
         "run_id": run_id,
         "authority_mode": authority_mode,
         "authority_reason": authority_reason,
@@ -830,9 +835,9 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
             "papers": papers,
         },
         "remaining_truth_boundary": [
-            "G3 only covers the current phase0 DB-first write/projection surface.",
-            "This does not prove pgvector, phase1a~1d, phase2, phase3, or quality-v3 acceptance.",
-            "If no DB snapshot is present, do not claim runs/ phase0 files are already DB-projected proof.",
+            "Current proof covers StructuredPreprocess formal rows plus debug snapshot projection.",
+            "This does not prove FinalClaimExtract, ClaimRelationBuild, ReportAssemble, or quality acceptance.",
+            "If no StructuredPreprocess snapshot is present, do not claim runs/ phase0 files are formal authority.",
         ],
     }
     validate_input(payload, "phase0-db-status", strict=True)
@@ -937,10 +942,13 @@ def _load_db_indexed_phase0_papers(
         SELECT
             links.paper_id::text,
             bundles.workspace_path,
+            COALESCE(contents.pdf_object_key, '') AS content_path,
             COALESCE(bundles.image_count, 0) AS image_count
         FROM run_paper_links_paper_retrieval AS links
         JOIN parse_bundles_mineru_structured_extraction AS bundles
           ON bundles.paper_id = links.paper_id
+        LEFT JOIN paper_contents_content_acquisition AS contents
+          ON contents.paper_id = links.paper_id
         WHERE {" AND ".join(filters)}
         ORDER BY links.retrieval_rank ASC, links.created_at ASC
         {limit_sql}
@@ -949,14 +957,21 @@ def _load_db_indexed_phase0_papers(
         cursor.execute(sql, params)
         rows = cursor.fetchall()
     papers: list[dict[str, Any]] = []
-    for paper_id_value, workspace_path, image_count in rows:
+    for paper_id_value, workspace_path, content_path, image_count in rows:
         parse_root = Path(str(workspace_path))
         paper_root = parse_root.parent.parent
         papers.append(
             {
                 "paper_id": str(paper_id_value),
+                "parse_bundle": {
+                    "workspace_path": _as_posix(parse_root),
+                    "content_path": str(content_path or ""),
+                },
                 "input_paths": {
-                    "content_path": _as_posix(paper_root / "content" / "content.json"),
+                    "content_path": str(
+                        content_path
+                        or _as_posix(paper_root / "content" / "content.json")
+                    ),
                     "markdown_path": _as_posix(parse_root / "full.md"),
                     "layout_path": _as_posix(parse_root / "layout.json"),
                     "parse_manifest_path": _as_posix(
@@ -1046,6 +1061,8 @@ def _export_phase0_prd_tree(
     text_payload: dict[str, Any],
     visuals_payload: dict[str, Any],
     chunk_payload: dict[str, Any],
+    block_index_items: list[dict[str, Any]] | None = None,
+    cross_source_flag_items: list[dict[str, Any]] | None = None,
 ) -> list[str]:
     phase0_paper_dir = run_dir / "phase0" / "papers" / paper_id
     text_blocks_path = phase0_paper_dir / "text_blocks.json"
@@ -1069,7 +1086,11 @@ def _export_phase0_prd_tree(
     _write_validated_json(raw_images_path, visuals_payload, "phase0-visuals")
     save_json(
         block_index_path,
-        {"run_id": text_payload["run_id"], "paper_id": paper_id, "items": []},
+        {
+            "run_id": text_payload["run_id"],
+            "paper_id": paper_id,
+            "items": block_index_items or [],
+        },
     )
     _write_validated_json(clean_texts_path, text_payload, "phase0-text")
     _write_validated_json(clean_images_path, visuals_payload, "phase0-visuals")
@@ -1084,7 +1105,11 @@ def _export_phase0_prd_tree(
     save_json(fused_chunks_path, chunk_payload)
     save_json(
         cross_source_flags_path,
-        {"run_id": text_payload["run_id"], "paper_id": paper_id, "items": []},
+        {
+            "run_id": text_payload["run_id"],
+            "paper_id": paper_id,
+            "items": cross_source_flag_items or [],
+        },
     )
     return [
         _as_posix(text_blocks_path),
@@ -1685,6 +1710,184 @@ def _build_visuals_artifact(
         "items": figures["items"],
         "summary": {**figures["summary"], "canonical_role": "visuals.json"},
     }
+
+
+def _build_structured_phase0_payloads(
+    *, run_id: str, paper: dict[str, Any], generated_at: str, outputs
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], str]:
+    paragraphs = []
+    sections = []
+    for order, row in enumerate(outputs.clean_texts, start=1):
+        heading = str((row.payload or {}).get("raw_heading") or row.cleaned_text[:80])
+        section_id = row.block_id
+        paragraphs.append(
+            {
+                "paragraph_id": row.block_id,
+                "section_id": section_id,
+                "section_heading": heading,
+                "section_type": row.section_type,
+                "priority": row.priority,
+                "order": order,
+                "cleaned_text": row.cleaned_text,
+                "char_start": (row.payload or {}).get("char_start"),
+                "char_end": (row.payload or {}).get("char_end"),
+                "source_lines": [],
+            }
+        )
+        sections.append(
+            {
+                "section_id": section_id,
+                "heading": heading,
+                "heading_norm": heading.lower(),
+                "section_type": row.section_type,
+                "priority": row.priority,
+                "order": order,
+                "text": row.cleaned_text,
+                "paragraph_ids": [row.block_id],
+                "start_line": None,
+                "end_line": None,
+                "skip_reason": None,
+            }
+        )
+    tables = []
+    for row in outputs.clean_tables:
+        payload = row.payload or {}
+        tables.append(
+            {
+                "table_id": row.clean_table_id,
+                "caption": row.caption or "table",
+                "headers": [str(item) for item in payload.get("headers", [])],
+                "rows": [
+                    [str(cell) for cell in item]
+                    for item in payload.get("rows", [])
+                    if isinstance(item, list)
+                ],
+                "section_id": payload.get("source_block_id"),
+                "section_type": "RESULTS",
+                "text_summary": row.summary,
+                "source_lines": [],
+            }
+        )
+    figures = []
+    for row in outputs.clean_images:
+        payload = row.payload or {}
+        figures.append(
+            {
+                "figure_id": row.clean_image_id,
+                "image_id": row.raw_image_id,
+                "file": str(payload.get("image_path") or ""),
+                "label": row.figure_type,
+                "caption": str(payload.get("caption") or row.description),
+                "section_id": payload.get("source_block_id"),
+                "section_type": "RESULTS",
+                "image_paths": [str(payload.get("image_path") or "")],
+                "figure_type": row.figure_type,
+                "description": row.description,
+                "data_points": [
+                    str(item) for item in payload.get("key_datapoints", [])
+                ],
+                "conclusion": row.description,
+                "extraction_method": "structured_preprocess_image_understanding",
+                "provider_tier": "structured_preprocess",
+                "degraded": bool(payload.get("quality_flags")),
+            }
+        )
+    text_payload = {
+        "run_id": run_id,
+        "paper_id": paper["paper_id"],
+        "phase": "phase0",
+        "generated_at": generated_at,
+        "source_paths": paper["input_paths"],
+        "paper_meta": {
+            "title": sections[0]["heading"] if sections else paper["paper_id"],
+            "section_count": len(sections),
+        },
+        "paragraphs": paragraphs,
+        "sections": sections,
+        "tables": tables,
+        "summary": {
+            "paragraph_count": len(paragraphs),
+            "section_count": len(sections),
+            "priority_section_count": sum(
+                1 for item in sections if int(item.get("priority", 0) or 0) > 0
+            ),
+            "table_count": len(tables),
+            "canonical_path": "structured_preprocess formal tables -> debug artifacts",
+        },
+    }
+    visuals_payload = {
+        "run_id": run_id,
+        "paper_id": paper["paper_id"],
+        "phase": "phase0",
+        "generated_at": generated_at,
+        "source_paths": {"images_dir": paper["input_paths"].get("images_dir", "")},
+        "route": {
+            "mode": "structured_preprocess_db_first",
+            "provider_tier": "structured_preprocess",
+            "degraded": False,
+            "request_mode": "db_authority",
+            "config_source": "parse_bundles_mineru_structured_extraction",
+        },
+        "items": figures,
+        "summary": {
+            "figure_count": len(figures),
+            "live_figure_count": len(figures),
+            "canonical_role": "visuals.json",
+        },
+    }
+    chunk_payload = {
+        "run_id": run_id,
+        "paper_id": paper["paper_id"],
+        "phase": "phase0",
+        "generated_at": generated_at,
+        "items": [
+            {
+                "chunk_id": row.chunk_id,
+                "section_id": row.block_id,
+                "source_type": "section",
+                "chunk_type": row.chunk_type,
+                "text": row.fused_text,
+                "char_start": 0,
+                "char_end": len(row.fused_text),
+                "word_count": len(row.fused_text.split()),
+                "source_ref": {
+                    "section_id": row.block_id,
+                    "heading": next(
+                        (
+                            section["heading"]
+                            for section in sections
+                            if section["section_id"] == row.block_id
+                        ),
+                        "",
+                    ),
+                    "heading_norm": next(
+                        (
+                            section["heading_norm"]
+                            for section in sections
+                            if section["section_id"] == row.block_id
+                        ),
+                        "",
+                    ),
+                    "section_type": row.section_type,
+                    "priority": row.priority,
+                },
+            }
+            for row in outputs.fused_chunks
+        ],
+        "summary": {
+            "chunk_count": len(outputs.fused_chunks),
+            "by_source_type": {
+                "section": len(outputs.fused_chunks),
+                "table": 0,
+                "figure": 0,
+            },
+            "priority_chunk_count": sum(
+                1 for row in outputs.fused_chunks if row.priority > 0
+            ),
+        },
+    }
+    prepared_markdown = _build_prepared_markdown(text_payload, visuals_payload)
+    return text_payload, visuals_payload, chunk_payload, prepared_markdown
 
 
 def _render_markdown_table(headers: list[str], rows: list[list[str]]) -> str:
@@ -2838,27 +3041,70 @@ def run_phase0(
         paper_message = "Phase0 runtime failed before per-paper gate completion."
         try:
             paper_dir = run_dir / "papers" / paper["paper_id"] / "phase0"
-            content = _load_json(Path(paper["input_paths"]["content_path"]))
-            content_provider = str(content.get("provider", "unknown"))
-            clean_text = normalize_markdown(
-                Path(paper["input_paths"]["markdown_path"]).read_text(encoding="utf-8")
+            from server.domain.models.upstream import (
+                ParseBundlesMineruStructuredExtractionRecord,
             )
-            parse_manifest = _load_json(
-                Path(paper["input_paths"]["parse_manifest_path"])
+            from server.infrastructure.clients.mineru_client import (
+                LocalMineruBundleClient,
             )
-            image_paths = [
-                item
-                for item in parse_manifest.get("files", [])
-                if item.startswith("images/")
-            ]
-            image_paths = [
-                f"{Path(paper['input_paths']['images_dir']).as_posix()}/{Path(item).name}"
-                for item in image_paths
-            ]
+            from server.infrastructure.db.repositories.structured_preprocess import (
+                PostgresStructuredPreprocessRepository,
+            )
+            from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+            from server.stages.structured_preprocess.consumer import (
+                StructuredPreprocessConsumer,
+            )
 
-            sections = extract_sections(
-                clean_text, paper["paper_id"], run_id, generated_at
+            workspace = PaperAssetWorkspace(Path(input_root))
+            inspection = LocalMineruBundleClient(workspace).inspect_bundle(
+                paper["paper_id"]
             )
+            bundle = ParseBundlesMineruStructuredExtractionRecord(
+                paper_id=paper["paper_id"],
+                parse_provider="mineru",
+                parse_task_id=inspection.parse_task_id,
+                parse_batch_id=inspection.parse_batch_id,
+                parse_markdown_ready=inspection.parse_markdown_ready,
+                parse_structured_ready=inspection.parse_structured_ready,
+                result_zip_path=inspection.result_zip_path,
+                workspace_path=inspection.workspace_path,
+                files=inspection.files,
+                structured_files=inspection.structured_files,
+                image_count=inspection.image_count,
+                table_object_count=inspection.table_object_count,
+                block_object_count=inspection.block_object_count,
+            )
+            outputs = StructuredPreprocessConsumer().run(
+                run_id=run_id,
+                bundle=bundle,
+                repository=PostgresStructuredPreprocessRepository(),
+            )
+            text_payload, visuals_payload, chunk_payload, prepared_markdown = (
+                _build_structured_phase0_payloads(
+                    run_id=run_id,
+                    paper=paper,
+                    generated_at=generated_at,
+                    outputs=outputs,
+                )
+            )
+            sections = {
+                "items": text_payload["sections"],
+                "summary": text_payload["summary"],
+            }
+            tables = {
+                "items": text_payload["tables"],
+                "summary": {"table_count": len(text_payload["tables"])},
+            }
+            figures = {
+                "items": visuals_payload["items"],
+                "summary": visuals_payload["summary"],
+                "route": visuals_payload["route"],
+            }
+            chunks = {
+                "items": chunk_payload["items"],
+                "summary": chunk_payload["summary"],
+            }
+            content_provider = bundle.parse_provider
             log_data(
                 "phase0:paragraph_clean",
                 {
@@ -2866,74 +3112,18 @@ def run_phase0(
                     "l1_timeout_sec": l1_timeout_sec,
                 },
                 paper_id=paper["paper_id"],
-                provider_tier="L1",
+                provider_tier="structured_preprocess",
                 degraded=False,
                 timeout_sec=l1_timeout_sec,
             )
-            tables = extract_tables(
-                clean_text, sections, paper["paper_id"], run_id, generated_at
-            )
-            figures = extract_figures(
-                clean_text,
-                image_paths,
-                sections,
-                paper["paper_id"],
-                run_id,
-                generated_at,
-                route=ocr_route,
-                ocr_group=config["groups"]["OCR"],
-                visual_timeout_sec=visual_timeout_sec,
-            )
             figures_summary = figures["summary"]
             paper_route = figures["route"]
-            chunks = build_chunks(
-                paper["paper_id"], run_id, generated_at, sections, tables, figures
-            )
-            text_payload = _build_text_artifact(
-                run_id=run_id,
-                paper=paper,
-                generated_at=generated_at,
-                sections=sections,
-                tables=tables,
-            )
-            visuals_payload = _build_visuals_artifact(
-                run_id=run_id,
-                paper=paper,
-                generated_at=generated_at,
-                figures=figures,
-            )
-            prepared_markdown = _build_prepared_markdown(text_payload, visuals_payload)
             phase0_gate = _evaluate_phase0_gate(sections, chunks, tables, figures)
-            chunk_payload = {
-                "run_id": run_id,
-                "paper_id": paper["paper_id"],
-                "phase": "phase0",
-                "generated_at": generated_at,
-                "items": chunks["items"],
-                "summary": chunks["summary"],
-            }
             artifact_paths = [
                 _as_posix(paper_dir / "text.json"),
                 _as_posix(paper_dir / "visuals.json"),
                 _as_posix(paper_dir / "prepared.md"),
             ]
-            if (
-                (manifest.get("run_control") or {})
-                .get("db_runtime", {})
-                .get("configured")
-            ):
-                projection = _persist_phase0_db_projection(
-                    text_payload=text_payload,
-                    visuals_payload=visuals_payload,
-                    chunk_payload=chunk_payload,
-                    prepared_markdown=prepared_markdown,
-                    phase0_gate=phase0_gate,
-                    artifact_paths=artifact_paths,
-                )
-                text_payload = projection["text_payload"]
-                visuals_payload = projection["visuals_payload"]
-                prepared_markdown = str(projection.get("prepared_markdown") or "")
-                phase0_gate = dict(projection.get("phase0_gate") or phase0_gate)
             artifact_paths = _write_phase0_artifacts(
                 paper_dir=paper_dir,
                 text_payload=text_payload,
@@ -2947,8 +3137,45 @@ def run_phase0(
                     text_payload=text_payload,
                     visuals_payload=visuals_payload,
                     chunk_payload=chunk_payload,
+                    block_index_items=[row.to_dict() for row in outputs.block_index],
+                    cross_source_flag_items=[
+                        row.to_dict() for row in outputs.cross_source_flags
+                    ],
                 )
             )
+            if (
+                (manifest.get("run_control") or {})
+                .get("db_runtime", {})
+                .get("configured")
+            ):
+                snapshot_payload = build_phase0_paper_snapshot_projection(
+                    run_id=run_id,
+                    paper_id=paper["paper_id"],
+                    generated_at=generated_at,
+                    artifact_paths=artifact_paths,
+                    text_payload=text_payload,
+                    visuals_payload=visuals_payload,
+                    prepared_markdown=prepared_markdown,
+                    phase0_gate=phase0_gate,
+                    chunk_summary=chunk_payload.get("summary") or {},
+                )
+                with connect_database() as connection, connection.cursor() as cursor:
+                    cursor.execute(
+                        MetaRepository.record_snapshot_sql(),
+                        {
+                            "run_id": run_id,
+                            "snapshot_name": f"phase0/{paper['paper_id']}",
+                            "snapshot_root": str(
+                                Path(artifact_paths[0]).parents[2].as_posix()
+                            )
+                            if artifact_paths
+                            else f"runs/{run_id}",
+                            "authority_mode": "snapshot_only",
+                            "projection_source": "structured_preprocess_tables",
+                            "payload": json.dumps(snapshot_payload, ensure_ascii=False),
+                        },
+                    )
+                    connection.commit()
             log_data(
                 "phase0:visual_extract",
                 {
@@ -2984,7 +3211,7 @@ def run_phase0(
                 f"content provider={content_provider} figure_mode={paper_route['mode']} "
                 f"sdk_family={paper_route.get('sdk_family', 'none')} "
                 f"live_figures={figures_summary.get('live_figure_count', 0)} "
-                f"phase0_authority={'db_projection' if (manifest.get('run_control') or {}).get('db_runtime', {}).get('configured') else 'legacy_files'}"
+                f"phase0_authority={'structured_preprocess_tables' if (manifest.get('run_control') or {}).get('db_runtime', {}).get('configured') else 'legacy_files'}"
             )
         except Exception as exc:
             paper_error = f"{type(exc).__name__}: {exc}"

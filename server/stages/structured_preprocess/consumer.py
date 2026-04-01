@@ -2,10 +2,20 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from server.domain.models.upstream import (
-    ParseBundlesMineruStructuredExtractionRecord,
-    StructuredPreprocessAuthoritySource,
+from server.domain.models.structured_preprocess import StructuredPreprocessOutputSet
+from server.domain.models.upstream import ParseBundlesMineruStructuredExtractionRecord
+from server.stages.structured_preprocess.chunk_fusion import run_chunk_fusion
+from server.stages.structured_preprocess.cross_source_validation import (
+    run_cross_source_validation,
 )
+from server.stages.structured_preprocess.image_understanding import (
+    run_image_understanding,
+)
+from server.stages.structured_preprocess.physical_splitting import (
+    run_physical_splitting,
+)
+from server.stages.structured_preprocess.table_structuring import run_table_structuring
+from server.stages.structured_preprocess.text_cleaning import run_text_cleaning
 
 
 class StructuredPreprocessConsumer:
@@ -27,17 +37,56 @@ class StructuredPreprocessConsumer:
             "block_object_count": bundle.block_object_count,
         }
 
-    def build_phase0_paper(
-        self, source: StructuredPreprocessAuthoritySource
-    ) -> dict[str, object]:
-        return {
-            "paper_id": source.paper_id,
-            "input_paths": {
-                "content_path": source.content_path,
-                "markdown_path": source.markdown_path,
-                "layout_path": source.layout_path,
-                "parse_manifest_path": source.parse_manifest_path,
-                "images_dir": source.images_dir,
-            },
-            "image_count": source.image_count,
-        }
+    def run(
+        self,
+        *,
+        run_id: str,
+        bundle: ParseBundlesMineruStructuredExtractionRecord,
+        repository,
+    ) -> StructuredPreprocessOutputSet:
+        parse_root = Path(bundle.workspace_path)
+        markdown_text = parse_root.joinpath("full.md").read_text(encoding="utf-8")
+        text_blocks, raw_tables, raw_images, block_index = run_physical_splitting(
+            run_id=run_id,
+            paper_id=bundle.paper_id,
+            parse_root=parse_root,
+            markdown_text=markdown_text,
+        )
+        clean_texts = run_text_cleaning(
+            run_id=run_id, paper_id=bundle.paper_id, text_blocks=text_blocks
+        )
+        clean_tables = run_table_structuring(
+            run_id=run_id, paper_id=bundle.paper_id, raw_tables=raw_tables
+        )
+        clean_images = run_image_understanding(
+            run_id=run_id, paper_id=bundle.paper_id, raw_images=raw_images
+        )
+        fused_chunks = run_chunk_fusion(
+            run_id=run_id,
+            paper_id=bundle.paper_id,
+            block_index=block_index,
+            clean_texts=clean_texts,
+            clean_tables=clean_tables,
+            clean_images=clean_images,
+        )
+        cross_source_flags = run_cross_source_validation(
+            run_id=run_id,
+            paper_id=bundle.paper_id,
+            clean_texts=clean_texts,
+            clean_tables=clean_tables,
+            clean_images=clean_images,
+            fused_chunks=fused_chunks,
+        )
+        outputs = StructuredPreprocessOutputSet(
+            text_blocks=text_blocks,
+            raw_tables=raw_tables,
+            raw_images=raw_images,
+            block_index=block_index,
+            clean_texts=clean_texts,
+            clean_tables=clean_tables,
+            clean_images=clean_images,
+            fused_chunks=fused_chunks,
+            cross_source_flags=cross_source_flags,
+        )
+        repository.replace_paper_outputs(run_id, bundle.paper_id, outputs)
+        return outputs

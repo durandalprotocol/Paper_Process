@@ -40,6 +40,7 @@ class MineruSettings:
     api_key: str
     mode: str
     poll_interval_sec: int
+    request_timeout_sec: int
 
     @property
     def api_key_present(self) -> bool:
@@ -58,6 +59,7 @@ class MineruSettings:
             "mode": self.mode,
             "precise_mode_enabled": self.precise_mode_enabled,
             "poll_interval_sec": self.poll_interval_sec,
+            "request_timeout_sec": self.request_timeout_sec,
         }
 
 
@@ -96,12 +98,12 @@ def load_settings() -> ServerSettings:
             base_url=str(
                 os.environ.get("ARCHITECT_ADDITION_MINERU_BASE_URL")
                 or mineru_payload.get("base_url")
-                or ""
+                or "https://mineru.net/api/v4"
             ).strip(),
             model=str(
                 os.environ.get("ARCHITECT_ADDITION_MINERU_MODEL")
                 or mineru_payload.get("model")
-                or ""
+                or "vlm"
             ).strip(),
             api_key=str(
                 os.environ.get("ARCHITECT_ADDITION_MINERU_API_KEY")
@@ -114,8 +116,13 @@ def load_settings() -> ServerSettings:
             or "precise",
             poll_interval_sec=int(
                 str(
-                    os.environ.get("ARCHITECT_ADDITION_MINERU_POLL_INTERVAL_SEC")
-                    or "10"
+                    os.environ.get("ARCHITECT_ADDITION_MINERU_POLL_INTERVAL_SEC") or "3"
+                )
+            ),
+            request_timeout_sec=int(
+                str(
+                    os.environ.get("ARCHITECT_ADDITION_MINERU_REQUEST_TIMEOUT_SEC")
+                    or "120"
                 )
             ),
         ),

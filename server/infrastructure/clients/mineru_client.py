@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from io import BytesIO
+import time
 from pathlib import Path
+from zipfile import ZipFile
+
+import httpx
 
 from server.core.settings import MineruSettings, load_settings
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
@@ -32,15 +37,23 @@ class MineruExecutionPlan:
     reason: str
 
 
+@dataclass(frozen=True)
+class MineruBatchTarget:
+    batch_id: str
+    upload_url: str
+
+
 class MineruClientRouter:
     def __init__(
         self,
         *,
         settings: MineruSettings | None = None,
         local_client: "LocalMineruBundleClient" | None = None,
+        live_client: "LiveMineruPreciseClient" | None = None,
     ) -> None:
         self.settings = settings or load_settings().mineru
         self.local_client = local_client or LocalMineruBundleClient()
+        self.live_client = live_client or LiveMineruPreciseClient(self.settings)
 
     def plan(self, *, paper_id: str, reuse_candidate: bool) -> MineruExecutionPlan:
         inspection = (
@@ -65,8 +78,8 @@ class MineruClientRouter:
                 provider=self.settings.provider,
                 precise_mode_enabled=True,
                 live_api_key_present=True,
-                ready=False,
-                reason="precise mode configured; live upload seam is available but not implemented in this round",
+                ready=True,
+                reason="precise mode configured; live upload route is executable",
             )
         return MineruExecutionPlan(
             route="unavailable",
@@ -149,3 +162,89 @@ class LocalMineruBundleClient:
     @staticmethod
     def _string_or_none(value: object) -> str | None:
         return str(value) if value not in {None, ""} else None
+
+
+class LiveMineruPreciseClient:
+    def __init__(self, settings: MineruSettings | None = None) -> None:
+        self.settings = settings or load_settings().mineru
+
+    def create_batch(self, *, file_name: str, data_id: str) -> MineruBatchTarget:
+        payload = {
+            "model_version": self.settings.model,
+            "files": [{"name": file_name, "file_name": file_name, "data_id": data_id}],
+        }
+        with self._client(timeout=30.0) as client:
+            response = client.post(
+                f"{self.settings.base_url.rstrip('/')}/file-urls/batch",
+                headers=self._headers(),
+                json=payload,
+            )
+        response.raise_for_status()
+        body = response.json()
+        data = body.get("data") or {}
+        file_entries = data.get("file_urls") or data.get("files") or []
+        first_entry = file_entries[0] if file_entries else {}
+        upload_url = (
+            first_entry.get("file_url")
+            if isinstance(first_entry, dict)
+            else first_entry
+            if isinstance(first_entry, str)
+            else None
+        )
+        batch_id = str(data.get("batch_id") or "")
+        if not batch_id or not upload_url:
+            raise RuntimeError("invalid_batch")
+        return MineruBatchTarget(batch_id=batch_id, upload_url=str(upload_url))
+
+    def upload(self, *, upload_url: str, pdf_bytes: bytes) -> None:
+        with self._client(timeout=float(self.settings.request_timeout_sec)) as client:
+            response = client.put(upload_url, content=pdf_bytes)
+        response.raise_for_status()
+
+    def poll(self, batch_id: str, *, max_attempts: int = 40) -> dict[str, object]:
+        url = f"{self.settings.base_url.rstrip('/')}/extract-results/batch/{batch_id}"
+        last_payload: dict[str, object] = {}
+        with self._client(timeout=30.0) as client:
+            for attempt in range(max_attempts):
+                response = client.get(url, headers=self._headers())
+                response.raise_for_status()
+                payload = response.json()
+                last_payload = payload if isinstance(payload, dict) else {}
+                extract_result = (last_payload.get("data") or {}).get(
+                    "extract_result"
+                ) or []
+                item = extract_result[0] if extract_result else {}
+                state = str(item.get("state") or "").lower()
+                if item.get("full_zip_url") or state in {"done", "failed"}:
+                    return last_payload
+                if attempt < max_attempts - 1:
+                    time.sleep(self.settings.poll_interval_sec)
+        return last_payload
+
+    def download(self, zip_url: str) -> bytes:
+        with self._client(
+            timeout=float(self.settings.request_timeout_sec), follow_redirects=True
+        ) as client:
+            response = client.get(zip_url)
+        response.raise_for_status()
+        return response.content
+
+    def extract(self, *, zip_bytes: bytes, destination: Path) -> list[str]:
+        destination.mkdir(parents=True, exist_ok=True)
+        with ZipFile(BytesIO(zip_bytes)) as archive:
+            archive.extractall(destination)
+        return sorted(
+            str(path.relative_to(destination)).replace("\\", "/")
+            for path in destination.rglob("*")
+            if path.is_file()
+        )
+
+    def _headers(self) -> dict[str, str]:
+        headers = {"Accept": "application/json"}
+        if self.settings.api_key:
+            headers["Authorization"] = f"Bearer {self.settings.api_key}"
+        return headers
+
+    @staticmethod
+    def _client(**kwargs: object) -> httpx.Client:
+        return httpx.Client(**kwargs)

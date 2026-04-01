@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZipFile
 
-from server.core.json_io import read_json
+from server.core.json_io import read_json, write_json
 from server.core.settings import load_settings
 
 
@@ -35,6 +37,21 @@ class PaperAssetWorkspace:
 
     def load_parse_manifest(self, paper_id: str) -> dict[str, object]:
         return read_json(self.parse_manifest_path(paper_id))
+
+    def write_parse_manifest(self, paper_id: str, payload: dict[str, object]) -> Path:
+        return write_json(self.parse_manifest_path(paper_id), payload)
+
+    def write_bytes(self, path: Path, payload: bytes) -> Path:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+        return path
+
+    def extract_zip_to_parse_root(self, paper_id: str, zip_bytes: bytes) -> list[str]:
+        parse_root = self.parse_root(paper_id)
+        parse_root.mkdir(parents=True, exist_ok=True)
+        with ZipFile(BytesIO(zip_bytes)) as archive:
+            archive.extractall(parse_root)
+        return self.list_bundle_files(paper_id)
 
     def list_bundle_files(self, paper_id: str) -> list[str]:
         parse_root = self.parse_root(paper_id)
