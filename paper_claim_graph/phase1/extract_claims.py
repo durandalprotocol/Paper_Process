@@ -824,6 +824,107 @@ def _stabilize_claim_item(
     return rebuilt
 
 
+def _live_materialization_min_salience(section: dict[str, Any]) -> int:
+    section_type = str(section.get("section_type") or "OTHER").upper()
+    if section_type in {"ABSTRACT", "DISCUSSION", "INTRO", "OTHER"}:
+        return 2
+    return 1
+
+
+def _candidate_sentence_is_materializable(
+    *,
+    primary_index: int | None,
+    candidate_sentences: list[str],
+    section: dict[str, Any],
+) -> bool:
+    if (
+        primary_index is None
+        or primary_index < 1
+        or primary_index > len(candidate_sentences)
+    ):
+        return False
+    candidate_sentence = candidate_sentences[primary_index - 1]
+    salience = _claim_salience(
+        candidate_sentence,
+        section,
+        stats=_extract_stats(candidate_sentence),
+        drugs=_extract_drugs(candidate_sentence),
+    )
+    return salience >= _live_materialization_min_salience(section)
+
+
+def _canonicalize_live_claim(
+    *,
+    claim: dict[str, Any],
+    chunk: dict[str, Any],
+    section: dict[str, Any],
+    provider_tier: str,
+    candidate_sentences: list[str],
+) -> dict[str, Any] | None:
+    claim_text = re.sub(r"\s+", " ", str(claim.get("claim_text") or "")).strip()
+    exact_quote = re.sub(
+        r"\s+", " ", str(claim.get("exact_quote") or claim_text)
+    ).strip()
+    matched_indexes = _match_candidate_sentence_indexes(
+        exact_quote=exact_quote,
+        claim_text=claim_text,
+        candidate_sentences=candidate_sentences,
+    )
+    primary_index = _primary_candidate_sentence_index(
+        matched_indexes=matched_indexes,
+        candidate_sentences=candidate_sentences,
+        section=section,
+    )
+    if not _candidate_sentence_is_materializable(
+        primary_index=primary_index,
+        candidate_sentences=candidate_sentences,
+        section=section,
+    ):
+        return None
+    assert primary_index is not None
+    primary_sentence = _normalized_sentence_surface(
+        candidate_sentences[primary_index - 1]
+    )
+    stable_claim_text = _clean_degraded_claim_text(primary_sentence, section)
+    stable_stats = _extract_stats(primary_sentence)
+    stable_claim_type = normalize_claim_type(
+        _infer_claim_type(stable_claim_text), text=stable_claim_text
+    )
+    stable_direction = _infer_direction(stable_claim_text)
+    stable_sig_flag = _infer_sig_flag(stable_stats)
+    stable_strength = _infer_strength(
+        stable_sig_flag,
+        stable_stats,
+        stable_claim_type,
+    )
+    score = claim.get("score", 0.8)
+    try:
+        normalized_score = max(0.0, min(1.0, float(score)))
+    except (TypeError, ValueError):
+        normalized_score = 0.8
+    item = _build_claim_item(
+        chunk=chunk,
+        section=section,
+        quote=primary_sentence,
+        claim_text=stable_claim_text,
+        claim_type=stable_claim_type,
+        direction=stable_direction,
+        drugs=_extract_drugs(primary_sentence),
+        stats=stable_stats,
+        strength=stable_strength,
+        sig_flag=stable_sig_flag,
+        extraction_method="live-llm",
+        provider_tier=provider_tier,
+        degraded=False,
+        score=normalized_score,
+    )
+    if not item:
+        return None
+    item["debug_candidate_sentence_indexes"] = matched_indexes
+    item["debug_primary_candidate_sentence_index"] = primary_index
+    return item
+
+
 def _debug_claim_row(item: dict[str, Any], *, index: int) -> dict[str, Any]:
     return {
         "raw_index": index,
@@ -2511,7 +2612,7 @@ def _normalize_live_chunk_claims(
         raise ProviderCallError("Live claim response did not contain a claims array.")
     items: list[dict[str, Any]] = []
     rejected: list[dict[str, str]] = []
-    ranked_items: list[tuple[int, float, dict[str, Any]]] = []
+    canonical_by_primary_index: dict[int, tuple[int, float, dict[str, Any]]] = {}
     for claim in payload["claims"]:
         if not isinstance(claim, dict):
             continue
@@ -2557,56 +2658,49 @@ def _normalize_live_chunk_claims(
             .strip()
             .lower()
         )
-        score = claim.get("score", 0.8)
-        try:
-            normalized_score = max(0.0, min(1.0, float(score)))
-        except (TypeError, ValueError):
-            normalized_score = 0.8
-        item = _build_claim_item(
+        item = _canonicalize_live_claim(
+            claim=claim,
             chunk=chunk,
             section=section,
-            quote=exact_quote or claim_text,
-            claim_text=claim_text or exact_quote,
-            claim_type=claim_type
-            if claim_type in CLAIM_TYPES
-            else normalize_claim_type(_infer_claim_type(claim_text), text=claim_text),
-            direction=direction
-            if direction in VALID_DIRECTIONS
-            else _infer_direction(claim_text),
-            drugs=drugs,
-            stats=stats,
-            strength=strength
-            if strength in VALID_STRENGTHS
-            else _infer_strength(sig_flag, stats, claim_type),
-            sig_flag=sig_flag
-            if sig_flag in VALID_SIG_FLAGS
-            else _infer_sig_flag(stats),
-            extraction_method="live-llm",
             provider_tier=provider_tier,
-            degraded=False,
-            score=normalized_score,
+            candidate_sentences=candidate_sentences,
         )
         if item:
-            item = _stabilize_claim_item(
-                item=item,
-                chunk=chunk,
-                section=section,
-                candidate_sentences=candidate_sentences,
+            primary_index = int(item.get("debug_primary_candidate_sentence_index") or 0)
+            ranked_item = (
+                _claim_salience(
+                    item["claim_text"],
+                    section,
+                    stats=item["stats"],
+                    drugs=item["drugs"],
+                ),
+                float(item.get("score") or 0.0),
+                item,
             )
-            ranked_items.append(
-                (
-                    _claim_salience(
-                        item["claim_text"],
-                        section,
-                        stats=item["stats"],
-                        drugs=item["drugs"],
-                    ),
-                    float(item.get("score") or 0.0),
-                    item,
+            existing = canonical_by_primary_index.get(primary_index)
+            if existing is None or ranked_item[:2] > existing[:2]:
+                canonical_by_primary_index[primary_index] = ranked_item
+        elif exact_quote or claim_text:
+            if _should_record_rejection(
+                "live_claim_unmaterialized",
+                section,
+                section.get("paper_title", ""),
+                exact_quote or claim_text,
+            ):
+                rejected.append(
+                    {
+                        "quote": (exact_quote or claim_text)[:160],
+                        "reason": "live_claim_unmaterialized",
+                    }
                 )
-            )
-    ranked_items.sort(
-        key=lambda entry: (-entry[0], -entry[1], -len(entry[2]["claim_text"]))
+    ranked_items = sorted(
+        canonical_by_primary_index.values(),
+        key=lambda entry: (
+            entry[2].get("debug_primary_candidate_sentence_index") or 0,
+            -entry[0],
+            -entry[1],
+            -len(entry[2]["claim_text"]),
+        ),
     )
     limit = _section_claim_limit(section)
     items.extend(entry[2] for entry in ranked_items[:limit])
@@ -2766,6 +2860,9 @@ def _extract_chunk_claims(
             "candidate_sentences": _candidate_sentence_debug_rows(
                 candidate_sentences, section
             ),
+            "live_payload_state": "not_attempted",
+            "live_payload_claim_count": 0,
+            "materialized_live_row_count": 0,
             "live_payload_claims": [],
             "pre_dedupe_raw_claims": [],
         },
@@ -2831,23 +2928,24 @@ def _extract_chunk_claims(
                 if isinstance(payload, dict) and isinstance(
                     payload.get("claims"), list
                 ):
-                    result["debug"]["live_payload_claims"] = [
-                        {
-                            "claim_text": _normalized_sentence_surface(
-                                claim.get("claim_text") or ""
-                            ),
-                            "exact_quote": _normalized_sentence_surface(
-                                claim.get("exact_quote")
-                                or claim.get("claim_text")
-                                or ""
-                            ),
-                            "claim_type": str(claim.get("claim_type") or ""),
-                            "direction": str(claim.get("direction") or ""),
-                            "strength": str(claim.get("strength") or ""),
-                            "sig_flag": str(claim.get("sig_flag") or ""),
-                        }
+                    payload_claims = [
+                        claim
                         for claim in payload.get("claims", [])
                         if isinstance(claim, dict)
+                    ]
+                    result["debug"]["live_payload_claim_count"] = len(payload_claims)
+                    result["debug"]["materialized_live_row_count"] = len(chunk_items)
+                    if not payload_claims:
+                        result["debug"]["live_payload_state"] = "payload_empty"
+                    elif chunk_items:
+                        result["debug"]["live_payload_state"] = "materialized_nonzero"
+                    else:
+                        result["debug"]["live_payload_state"] = (
+                            "payload_nonempty_materialized_zero"
+                        )
+                    result["debug"]["live_payload_claims"] = [
+                        _debug_claim_row(item, index=index)
+                        for index, item in enumerate(chunk_items, start=1)
                     ]
                 result["rejected"].extend(rejected)
                 result["api_success_count"] += 1
