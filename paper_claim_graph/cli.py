@@ -307,6 +307,137 @@ def run_repro_compare(
     return payload
 
 
+def run_chunk_fusion_debug_compare(
+    run_id: str,
+    other_run_id: str,
+    paper_id: str,
+    output_path: str | None = None,
+) -> dict[str, Any]:
+    left_run_dir = Path("runs") / run_id
+    right_run_dir = Path("runs") / other_run_id
+    left_debug = _load_json(
+        left_run_dir / "phase0" / "papers" / paper_id / "chunk_fusion_debug.json"
+    )
+    right_debug = _load_json(
+        right_run_dir / "phase0" / "papers" / paper_id / "chunk_fusion_debug.json"
+    )
+    left_ordered_units = _canonical_chunk_fusion_ordered_units(
+        left_debug.get("ordered_units") or []
+    )
+    right_ordered_units = _canonical_chunk_fusion_ordered_units(
+        right_debug.get("ordered_units") or []
+    )
+    left_skipped_units = _canonical_chunk_fusion_ordered_units(
+        left_debug.get("skipped_units") or []
+    )
+    right_skipped_units = _canonical_chunk_fusion_ordered_units(
+        right_debug.get("skipped_units") or []
+    )
+    left_pre_merge_rows = _canonical_chunk_fusion_rows(
+        left_debug.get("pre_merge_rows") or []
+    )
+    right_pre_merge_rows = _canonical_chunk_fusion_rows(
+        right_debug.get("pre_merge_rows") or []
+    )
+    left_post_merge_rows = _canonical_chunk_fusion_rows(
+        left_debug.get("post_merge_rows") or []
+    )
+    right_post_merge_rows = _canonical_chunk_fusion_rows(
+        right_debug.get("post_merge_rows") or []
+    )
+    comparisons = {
+        "ordered_units": _compare_debug_stage(
+            left_ordered_units,
+            right_ordered_units,
+        ),
+        "skipped_units": _compare_debug_stage(
+            left_skipped_units,
+            right_skipped_units,
+        ),
+        "pre_merge_rows": _compare_debug_stage(
+            left_pre_merge_rows,
+            right_pre_merge_rows,
+        ),
+        "post_merge_rows": _compare_debug_stage(
+            left_post_merge_rows,
+            right_post_merge_rows,
+        ),
+    }
+    earliest_divergence = next(
+        (
+            {"stage": stage_name, **stage_payload}
+            for stage_name, stage_payload in comparisons.items()
+            if not stage_payload.get("match", False)
+        ),
+        None,
+    )
+    payload = {
+        "run_ids": [run_id, other_run_id],
+        "paper_id": paper_id,
+        "comparisons": comparisons,
+        "earliest_divergence": earliest_divergence,
+        "all_match": all(item.get("match", False) for item in comparisons.values()),
+    }
+    rendered = json.dumps(payload, ensure_ascii=False, indent=2)
+    if output_path:
+        output = Path(output_path)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered + "\n", encoding="utf-8")
+    _safe_print(rendered)
+    return payload
+
+
+def _compare_debug_stage(
+    left: list[dict[str, Any]], right: list[dict[str, Any]]
+) -> dict[str, Any]:
+    return {
+        "left_count": len(left),
+        "right_count": len(right),
+        "left_sha256": _canonical_sha256(left),
+        "right_sha256": _canonical_sha256(right),
+        "match": left == right,
+        "first_mismatch": _first_mismatch(left, right),
+    }
+
+
+def _canonical_chunk_fusion_ordered_units(
+    rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "unit_order": int(row.get("unit_order") or 0),
+            "block_index": row.get("block_index"),
+            "section_type": str(row.get("section_type") or "OTHER"),
+            "priority": int(row.get("priority") or 0),
+            "heading": str(row.get("heading") or ""),
+            "is_heading_only": bool(row.get("is_heading_only")),
+            "skip_metadata_like": bool(row.get("skip_metadata_like")),
+            "table_ref_count": len(row.get("table_refs") or []),
+            "image_ref_count": len(row.get("image_refs") or []),
+            "base_text_sha256": str(row.get("base_text_sha256") or ""),
+            "fused_text_sha256": str(row.get("fused_text_sha256") or ""),
+            "text_preview": str(row.get("text_preview") or ""),
+        }
+        for row in rows
+    ]
+
+
+def _canonical_chunk_fusion_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        {
+            "step": str(row.get("step") or ""),
+            "chunk_order": int(row.get("chunk_order") or 0),
+            "chunk_type": str(row.get("chunk_type") or ""),
+            "section_type": str(row.get("section_type") or "OTHER"),
+            "source_heading": str(row.get("source_heading") or ""),
+            "source_headings": list(row.get("source_headings") or []),
+            "text_sha256": str(row.get("text_sha256") or ""),
+            "text_preview": str(row.get("text_preview") or ""),
+        }
+        for row in rows
+    ]
+
+
 def _artifact_path_exists(path_str: str) -> bool:
     path = Path(path_str)
     return path.exists()
@@ -1234,6 +1365,7 @@ def _export_phase0_prd_tree(
     text_payload: dict[str, Any],
     visuals_payload: dict[str, Any],
     chunk_payload: dict[str, Any],
+    chunk_fusion_debug_payload: dict[str, Any] | None = None,
     block_index_items: list[dict[str, Any]] | None = None,
     cross_source_flag_items: list[dict[str, Any]] | None = None,
 ) -> list[str]:
@@ -1246,6 +1378,7 @@ def _export_phase0_prd_tree(
     clean_images_path = phase0_paper_dir / "clean_images.json"
     clean_tables_path = phase0_paper_dir / "clean_tables.json"
     fused_chunks_path = phase0_paper_dir / "fused_chunks.json"
+    chunk_fusion_debug_path = phase0_paper_dir / "chunk_fusion_debug.json"
     cross_source_flags_path = phase0_paper_dir / "cross_source_flags.json"
     _write_validated_json(text_blocks_path, text_payload, "phase0-text")
     save_json(
@@ -1276,6 +1409,8 @@ def _export_phase0_prd_tree(
         },
     )
     save_json(fused_chunks_path, chunk_payload)
+    if chunk_fusion_debug_payload is not None:
+        save_json(chunk_fusion_debug_path, chunk_fusion_debug_payload)
     save_json(
         cross_source_flags_path,
         {
@@ -1293,6 +1428,11 @@ def _export_phase0_prd_tree(
         _as_posix(clean_images_path),
         _as_posix(clean_tables_path),
         _as_posix(fused_chunks_path),
+        *(
+            [_as_posix(chunk_fusion_debug_path)]
+            if chunk_fusion_debug_payload is not None
+            else []
+        ),
         _as_posix(cross_source_flags_path),
     ]
 
@@ -3449,6 +3589,19 @@ def run_phase0(
                 repository=PostgresStructuredPreprocessRepository(),
                 provider_context=structured_provider_context,
             )
+            from server.stages.structured_preprocess.chunk_fusion import (
+                build_chunk_fusion_debug_artifact,
+            )
+
+            chunk_fusion_debug_payload = build_chunk_fusion_debug_artifact(
+                run_id=run_id,
+                paper_id=paper["paper_id"],
+                text_blocks=outputs.text_blocks,
+                block_index=outputs.block_index,
+                clean_texts=outputs.clean_texts,
+                clean_tables=outputs.clean_tables,
+                clean_images=outputs.clean_images,
+            )
             text_payload, visuals_payload, chunk_payload, prepared_markdown = (
                 _build_structured_phase0_payloads(
                     run_id=run_id,
@@ -3507,6 +3660,7 @@ def run_phase0(
                     text_payload=text_payload,
                     visuals_payload=visuals_payload,
                     chunk_payload=chunk_payload,
+                    chunk_fusion_debug_payload=chunk_fusion_debug_payload,
                     block_index_items=[row.to_dict() for row in outputs.block_index],
                     cross_source_flag_items=[
                         row.to_dict() for row in outputs.cross_source_flags
@@ -4888,6 +5042,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser_repro_compare.add_argument("--paper-id", required=True)
     parser_repro_compare.add_argument("--output", default=None)
 
+    parser_chunk_fusion_debug_compare = subparsers.add_parser(
+        "chunk-fusion-debug-compare"
+    )
+    parser_chunk_fusion_debug_compare.add_argument("--run-id", required=True)
+    parser_chunk_fusion_debug_compare.add_argument("--other-run-id", required=True)
+    parser_chunk_fusion_debug_compare.add_argument("--paper-id", required=True)
+    parser_chunk_fusion_debug_compare.add_argument("--output", default=None)
+
     parser_run_all = subparsers.add_parser("run-all")
     parser_run_all.add_argument("--input-root", default="paper-assets")
     parser_run_all.add_argument("--paper-limit", type=int, default=None)
@@ -4989,6 +5151,13 @@ def main() -> int:
         )
     elif args.command == "repro-compare":
         run_repro_compare(
+            args.run_id,
+            args.other_run_id,
+            args.paper_id,
+            output_path=args.output,
+        )
+    elif args.command == "chunk-fusion-debug-compare":
+        run_chunk_fusion_debug_compare(
             args.run_id,
             args.other_run_id,
             args.paper_id,

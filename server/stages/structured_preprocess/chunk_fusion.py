@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from uuid import NAMESPACE_URL, uuid5
@@ -19,6 +20,11 @@ from server.stages.structured_preprocess.text_normalization import (
 
 def _stable_uuid(*parts: object) -> str:
     return str(uuid5(NAMESPACE_URL, "::".join(str(part) for part in parts)))
+
+
+def _text_sha256(text: str | None) -> str:
+    normalized = normalize_text_surface(text)
+    return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
 MIN_CHUNK_CHARS = 200
@@ -86,6 +92,50 @@ def run_chunk_fusion(
     clean_tables: list[CleanTablesTableStructuringRecord],
     clean_images: list[CleanImagesImageUnderstandingRecord],
 ) -> list[FusedChunksChunkFusionRecord]:
+    rows, _ = _run_chunk_fusion_internal(
+        run_id=run_id,
+        paper_id=paper_id,
+        text_blocks=text_blocks,
+        block_index=block_index,
+        clean_texts=clean_texts,
+        clean_tables=clean_tables,
+        clean_images=clean_images,
+    )
+    return rows
+
+
+def build_chunk_fusion_debug_artifact(
+    *,
+    run_id: str,
+    paper_id: str,
+    text_blocks: list[TextBlocksPhysicalSplittingRecord],
+    block_index: list[BlockIndexPhysicalSplittingRecord],
+    clean_texts: list[CleanTextsTextCleaningRecord],
+    clean_tables: list[CleanTablesTableStructuringRecord],
+    clean_images: list[CleanImagesImageUnderstandingRecord],
+) -> dict[str, object]:
+    _, debug_payload = _run_chunk_fusion_internal(
+        run_id=run_id,
+        paper_id=paper_id,
+        text_blocks=text_blocks,
+        block_index=block_index,
+        clean_texts=clean_texts,
+        clean_tables=clean_tables,
+        clean_images=clean_images,
+    )
+    return debug_payload
+
+
+def _run_chunk_fusion_internal(
+    *,
+    run_id: str,
+    paper_id: str,
+    text_blocks: list[TextBlocksPhysicalSplittingRecord],
+    block_index: list[BlockIndexPhysicalSplittingRecord],
+    clean_texts: list[CleanTextsTextCleaningRecord],
+    clean_tables: list[CleanTablesTableStructuringRecord],
+    clean_images: list[CleanImagesImageUnderstandingRecord],
+) -> tuple[list[FusedChunksChunkFusionRecord], dict[str, object]]:
     text_by_block = {item.block_id: item for item in clean_texts}
     raw_text_by_block = {item.block_id: item for item in text_blocks}
     table_by_raw = {item.raw_table_id: item for item in clean_tables}
@@ -194,6 +244,21 @@ def run_chunk_fusion(
     rows: list[FusedChunksChunkFusionRecord] = []
     chunk_order = 0
     buffer = _Buffer()
+    debug_units: list[dict[str, object]] = []
+    skipped_units: list[dict[str, object]] = []
+    pre_merge_rows: list[dict[str, object]] = []
+
+    for unit_order, unit in enumerate(units, start=1):
+        skip_metadata_like = _should_skip_metadata_like_unit(unit)
+        unit_payload = _debug_unit_payload(
+            unit_order=unit_order,
+            unit=unit,
+            skip_metadata_like=skip_metadata_like,
+            raw_text_by_block=raw_text_by_block,
+        )
+        debug_units.append(unit_payload)
+        if skip_metadata_like:
+            skipped_units.append(unit_payload)
 
     def flush_buffer() -> None:
         nonlocal chunk_order, buffer
@@ -201,13 +266,21 @@ def run_chunk_fusion(
             return
         for chunk_text in _materialize_chunk_texts(buffer.text):
             chunk_order += 1
-            rows.append(
-                _build_chunk_record(
-                    run_id=run_id,
-                    paper_id=paper_id,
-                    chunk_order=chunk_order,
-                    units=buffer.units,
-                    chunk_text=chunk_text,
+            row = _build_chunk_record(
+                run_id=run_id,
+                paper_id=paper_id,
+                chunk_order=chunk_order,
+                units=buffer.units,
+                chunk_text=chunk_text,
+            )
+            rows.append(row)
+            pre_merge_rows.append(
+                _debug_chunk_payload(
+                    row=row,
+                    step="pre_merge",
+                    source_headings=[
+                        unit.heading for unit in buffer.units if unit.heading
+                    ],
                 )
             )
         buffer = _Buffer()
@@ -245,7 +318,18 @@ def run_chunk_fusion(
             flush_buffer()
 
     flush_buffer()
-    return _merge_short_chunks(run_id=run_id, paper_id=paper_id, rows=rows)
+    merged_rows = _merge_short_chunks(run_id=run_id, paper_id=paper_id, rows=rows)
+    debug_payload = {
+        "run_id": run_id,
+        "paper_id": paper_id,
+        "ordered_units": debug_units,
+        "skipped_units": skipped_units,
+        "pre_merge_rows": pre_merge_rows,
+        "post_merge_rows": [
+            _debug_chunk_payload(row=row, step="post_merge") for row in merged_rows
+        ],
+    }
+    return merged_rows, debug_payload
 
 
 def _materialize_chunk_texts(text: str) -> list[str]:
@@ -512,7 +596,7 @@ def _is_heading_only(text: str) -> bool:
 
 
 def _should_skip_metadata_like_unit(unit: _Unit) -> bool:
-    if unit.section_type == "METADATA" or unit.content_nature == "metadata":
+    if unit.section_type == "METADATA":
         return True
     text = unit.fused_text.strip()
     if not text or len(text) > 320:
@@ -536,6 +620,55 @@ def _should_skip_metadata_like_unit(unit: _Unit) -> bool:
     ):
         return True
     return text.count(",") + text.count(";") >= 2
+
+
+def _debug_unit_payload(
+    *,
+    unit_order: int,
+    unit: _Unit,
+    skip_metadata_like: bool,
+    raw_text_by_block: dict[str, TextBlocksPhysicalSplittingRecord],
+) -> dict[str, object]:
+    raw_text = raw_text_by_block.get(unit.block_id)
+    return {
+        "unit_order": unit_order,
+        "block_id": unit.block_id,
+        "block_index": int(raw_text.block_index) if raw_text is not None else None,
+        "section_type": unit.section_type,
+        "priority": unit.priority,
+        "analytical_value": unit.analytical_value,
+        "content_nature": unit.content_nature,
+        "heading": unit.heading,
+        "is_heading_only": unit.is_heading_only,
+        "skip_metadata_like": skip_metadata_like,
+        "table_refs": list(unit.table_refs),
+        "image_refs": list(unit.image_refs),
+        "base_text_sha256": _text_sha256(unit.base_text),
+        "fused_text_sha256": _text_sha256(unit.fused_text),
+        "text_preview": unit.base_text[:160],
+    }
+
+
+def _debug_chunk_payload(
+    *,
+    row: FusedChunksChunkFusionRecord,
+    step: str,
+    source_headings: list[str] | None = None,
+) -> dict[str, object]:
+    source_block_ids = list(row.payload.get("source_block_ids") or [row.block_id])
+    return {
+        "step": step,
+        "chunk_order": row.chunk_order,
+        "chunk_type": row.chunk_type,
+        "section_type": row.section_type,
+        "block_id": row.block_id,
+        "source_block_ids": source_block_ids,
+        "source_heading": (source_headings or [])[0] if source_headings else "",
+        "source_headings": list(source_headings or []),
+        "quality_flags": list(row.payload.get("quality_flags") or []),
+        "text_sha256": _text_sha256(row.fused_text),
+        "text_preview": (row.fused_text or "")[:200],
+    }
 
 
 def _compact_support_note(text: str | None) -> str:
