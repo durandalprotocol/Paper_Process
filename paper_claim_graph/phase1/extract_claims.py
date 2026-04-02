@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import hashlib
+import os
 import random
 import re
-import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from threading import BoundedSemaphore, Lock
 from time import perf_counter, sleep
@@ -27,7 +28,7 @@ from paper_claim_graph.controlled_enums import (
     normalize_claim_type,
 )
 
-from .dedupe import dedupe_claim_items
+from .dedupe import _is_similar, _item_rank, dedupe_claim_items
 
 
 CLAIM_TYPES = ALLOWED_CLAIM_TYPES
@@ -653,6 +654,280 @@ def _paper_route_degraded_reasons(
     if not live_success:
         reasons.append("no_live_success")
     return reasons
+
+
+def _stable_text_sha256(value: str) -> str:
+    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def _normalized_sentence_surface(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def _candidate_sentence_debug_rows(
+    candidate_sentences: list[str], section: dict[str, Any]
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for index, sentence in enumerate(candidate_sentences, start=1):
+        normalized = _normalized_sentence_surface(sentence)
+        rows.append(
+            {
+                "candidate_index": index,
+                "text": normalized,
+                "text_sha256": _stable_text_sha256(normalized),
+                "claim_salience": _claim_salience(
+                    normalized,
+                    section,
+                    stats=_extract_stats(normalized),
+                    drugs=_extract_drugs(normalized),
+                ),
+            }
+        )
+    return rows
+
+
+def _sentence_overlap_score(source_text: str, candidate_text: str) -> float:
+    source = _normalized_sentence_surface(source_text).lower()
+    candidate = _normalized_sentence_surface(candidate_text).lower()
+    if not source or not candidate:
+        return 0.0
+    if source == candidate:
+        return 1.0
+    if source in candidate or candidate in source:
+        shorter = min(len(source), len(candidate))
+        longer = max(len(source), len(candidate))
+        return 0.9 + (shorter / max(1, longer)) * 0.09
+    source_tokens = set(re.findall(r"[a-z0-9%.-]+", source))
+    candidate_tokens = set(re.findall(r"[a-z0-9%.-]+", candidate))
+    if not source_tokens or not candidate_tokens:
+        return 0.0
+    overlap = len(source_tokens & candidate_tokens) / max(
+        1, len(source_tokens | candidate_tokens)
+    )
+    return overlap
+
+
+def _match_candidate_sentence_indexes(
+    *,
+    exact_quote: str,
+    claim_text: str,
+    candidate_sentences: list[str],
+) -> list[int]:
+    matches: list[tuple[int, float]] = []
+    reference_texts = [exact_quote, claim_text]
+    for index, sentence in enumerate(candidate_sentences, start=1):
+        score = max(
+            _sentence_overlap_score(reference, sentence)
+            for reference in reference_texts
+        )
+        if score >= 0.58:
+            matches.append((index, score))
+    matches.sort(key=lambda item: (-item[1], item[0]))
+    return [index for index, _ in matches]
+
+
+def _primary_candidate_sentence_index(
+    *,
+    matched_indexes: list[int],
+    candidate_sentences: list[str],
+    section: dict[str, Any],
+) -> int | None:
+    if not matched_indexes:
+        return None
+    ranked = sorted(
+        matched_indexes,
+        key=lambda index: (
+            -_claim_salience(
+                candidate_sentences[index - 1],
+                section,
+                stats=_extract_stats(candidate_sentences[index - 1]),
+                drugs=_extract_drugs(candidate_sentences[index - 1]),
+            ),
+            -len(candidate_sentences[index - 1]),
+            index,
+        ),
+    )
+    return ranked[0]
+
+
+def _stabilize_claim_item(
+    *,
+    item: dict[str, Any],
+    chunk: dict[str, Any],
+    section: dict[str, Any],
+    candidate_sentences: list[str],
+) -> dict[str, Any]:
+    exact_quote = _normalized_sentence_surface(item.get("exact_quote") or "")
+    claim_text = _normalized_sentence_surface(item.get("claim_text") or exact_quote)
+    matched_indexes = _match_candidate_sentence_indexes(
+        exact_quote=exact_quote,
+        claim_text=claim_text,
+        candidate_sentences=candidate_sentences,
+    )
+    primary_index = _primary_candidate_sentence_index(
+        matched_indexes=matched_indexes,
+        candidate_sentences=candidate_sentences,
+        section=section,
+    )
+    stabilized = dict(item)
+    stabilized["debug_candidate_sentence_indexes"] = matched_indexes
+    stabilized["debug_primary_candidate_sentence_index"] = primary_index
+    section_type = str(section.get("section_type") or "OTHER").upper()
+    should_force_source_sentence = (
+        section_type in {"ABSTRACT", "DISCUSSION", "INTRO", "OTHER"}
+        or str(item.get("extraction_method") or "") == "auditable-empty-live-fallback"
+    )
+    if primary_index is None and should_force_source_sentence and candidate_sentences:
+        primary_index = _primary_candidate_sentence_index(
+            matched_indexes=list(range(1, len(candidate_sentences) + 1)),
+            candidate_sentences=candidate_sentences,
+            section=section,
+        )
+        stabilized["debug_primary_candidate_sentence_index"] = primary_index
+    if primary_index is None or not should_force_source_sentence:
+        return stabilized
+    primary_sentence = _normalized_sentence_surface(
+        candidate_sentences[primary_index - 1]
+    )
+    stable_claim_text = _clean_degraded_claim_text(primary_sentence, section)
+    stable_stats = _extract_stats(primary_sentence)
+    stable_claim_type = normalize_claim_type(
+        _infer_claim_type(stable_claim_text), text=stable_claim_text
+    )
+    stable_direction = _infer_direction(stable_claim_text)
+    stable_sig_flag = _infer_sig_flag(stable_stats)
+    stable_strength = _infer_strength(
+        stable_sig_flag,
+        stable_stats,
+        stable_claim_type,
+    )
+    rebuilt = _build_claim_item(
+        chunk=chunk,
+        section=section,
+        quote=primary_sentence,
+        claim_text=stable_claim_text,
+        claim_type=stable_claim_type,
+        direction=stable_direction,
+        drugs=_extract_drugs(primary_sentence),
+        stats=stable_stats,
+        strength=stable_strength,
+        sig_flag=stable_sig_flag,
+        extraction_method=str(item.get("extraction_method") or ""),
+        provider_tier=str(item.get("provider_tier") or ""),
+        degraded=bool(item.get("degraded")),
+        score=float(item.get("score") or 0.0),
+    )
+    if not rebuilt:
+        return stabilized
+    rebuilt["debug_candidate_sentence_indexes"] = matched_indexes
+    rebuilt["debug_primary_candidate_sentence_index"] = primary_index
+    return rebuilt
+
+
+def _debug_claim_row(item: dict[str, Any], *, index: int) -> dict[str, Any]:
+    return {
+        "raw_index": index,
+        "chunk_id": str(item.get("chunk_id") or ""),
+        "section_type": str(item.get("section_type") or "OTHER"),
+        "claim_text": str(item.get("claim_text") or ""),
+        "exact_quote": str(item.get("exact_quote") or ""),
+        "claim_type": str(item.get("claim_type") or ""),
+        "direction": str(item.get("direction") or ""),
+        "strength": str(item.get("strength") or ""),
+        "sig_flag": str(item.get("sig_flag") or ""),
+        "stats": [str(stat) for stat in (item.get("stats") or [])],
+        "drugs": [str(drug) for drug in (item.get("drugs") or [])],
+        "provider_tier": str(item.get("provider_tier") or ""),
+        "extraction_method": str(item.get("extraction_method") or ""),
+        "score": round(float(item.get("score") or 0.0), 3),
+        "candidate_sentence_indexes": [
+            int(value) for value in (item.get("debug_candidate_sentence_indexes") or [])
+        ],
+        "primary_candidate_sentence_index": item.get(
+            "debug_primary_candidate_sentence_index"
+        ),
+    }
+
+
+def _dedupe_debug_rows(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    kept: list[dict[str, Any]] = []
+    decisions: list[dict[str, Any]] = []
+    for index, item in enumerate(raw_items, start=1):
+        matched_index: int | None = None
+        matched_item: dict[str, Any] | None = None
+        action = "kept_new"
+        for kept_index, kept_item in enumerate(kept):
+            if not _is_similar(item, kept_item):
+                continue
+            matched_index = kept_index
+            matched_item = kept_item
+            if _item_rank(item) > _item_rank(kept_item):
+                kept[kept_index] = item
+                action = "replaced_existing"
+            else:
+                action = "dropped_duplicate"
+            break
+        if matched_index is None:
+            kept.append(item)
+        decisions.append(
+            {
+                "input_row": _debug_claim_row(item, index=index),
+                "action": action,
+                "matched_kept_row": _debug_claim_row(
+                    matched_item,
+                    index=matched_index + 1,
+                )
+                if matched_item is not None and matched_index is not None
+                else None,
+            }
+        )
+    return decisions
+
+
+def _paper_branch_summary(
+    chunk_results: list[tuple[int, dict[str, Any]]],
+) -> dict[str, Any]:
+    counts = {
+        "live": 0,
+        "live_empty_fallback": 0,
+        "heuristic_fallback": 0,
+        "skipped_no_candidates": 0,
+    }
+    for _, chunk_result in chunk_results:
+        branch_mode = str(chunk_result.get("branch_mode") or "")
+        if branch_mode == "live":
+            counts["live"] += 1
+        elif branch_mode == "live-empty-fallback":
+            counts["live_empty_fallback"] += 1
+        elif branch_mode == "heuristic-fallback":
+            counts["heuristic_fallback"] += 1
+        elif branch_mode == "skipped-no-candidates":
+            counts["skipped_no_candidates"] += 1
+    if counts["live"] and not any(
+        counts[key]
+        for key in [
+            "live_empty_fallback",
+            "heuristic_fallback",
+            "skipped_no_candidates",
+        ]
+    ):
+        paper_mode = "pure-live"
+    elif not counts["live"] and (
+        counts["live_empty_fallback"] or counts["heuristic_fallback"]
+    ):
+        paper_mode = "pure-fallback"
+    elif counts["live"] and (
+        counts["live_empty_fallback"] or counts["heuristic_fallback"]
+    ):
+        paper_mode = "mixed-live-fallback"
+    elif counts["skipped_no_candidates"]:
+        paper_mode = "live-with-skips"
+    else:
+        paper_mode = "no-priority-chunks"
+    return {
+        **counts,
+        "paper_mode": paper_mode,
+    }
 
 
 def _collect_priority_chunks(
@@ -1609,6 +1884,7 @@ def _heuristic_chunk_claims(
     *,
     degraded: bool = True,
     extraction_method: str = "degraded",
+    candidate_sentences: list[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     summary_items = _summary_findings_claims(chunk, section, provider_tier)
     if summary_items:
@@ -1667,7 +1943,15 @@ def _heuristic_chunk_claims(
             score=min(0.95, 0.55 + (score * 0.08)),
         )
         if item:
-            items.append(item)
+            items.append(
+                _stabilize_claim_item(
+                    item=item,
+                    chunk=chunk,
+                    section=section,
+                    candidate_sentences=candidate_sentences
+                    or _select_live_candidate_sentences(chunk, section),
+                )
+            )
     return items, rejected
 
 
@@ -2221,6 +2505,7 @@ def _normalize_live_chunk_claims(
     chunk: dict[str, Any],
     section: dict[str, Any],
     provider_tier: str,
+    candidate_sentences: list[str],
 ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     if not isinstance(payload, dict) or not isinstance(payload.get("claims"), list):
         raise ProviderCallError("Live claim response did not contain a claims array.")
@@ -2302,6 +2587,12 @@ def _normalize_live_chunk_claims(
             score=normalized_score,
         )
         if item:
+            item = _stabilize_claim_item(
+                item=item,
+                chunk=chunk,
+                section=section,
+                candidate_sentences=candidate_sentences,
+            )
             ranked_items.append(
                 (
                     _claim_salience(
@@ -2467,6 +2758,17 @@ def _extract_chunk_claims(
         "raw_timeout_error_count": 0,
         "raw_provider_error_count": 0,
         "last_error_type": "",
+        "branch_mode": "",
+        "fallback_activated": False,
+        "debug": {
+            "chunk_id": chunk["chunk_id"],
+            "section_type": str(section.get("section_type") or "OTHER"),
+            "candidate_sentences": _candidate_sentence_debug_rows(
+                candidate_sentences, section
+            ),
+            "live_payload_claims": [],
+            "pre_dedupe_raw_claims": [],
+        },
     }
 
     chunk_items: list[dict[str, Any]] = []
@@ -2478,6 +2780,7 @@ def _extract_chunk_claims(
             round((perf_counter() - chunk_started_perf) * 1000)
         )
         result["quality_flags"].append("no_candidate_sentences")
+        result["branch_mode"] = "skipped-no-candidates"
         if telemetry_observer and telemetry_observer.get("chunk_finished"):
             telemetry_observer["chunk_finished"](
                 chunk=chunk, section=section, result=result
@@ -2523,7 +2826,29 @@ def _extract_chunk_claims(
                     chunk=chunk,
                     section=section,
                     provider_tier=attempt_tier,
+                    candidate_sentences=candidate_sentences,
                 )
+                if isinstance(payload, dict) and isinstance(
+                    payload.get("claims"), list
+                ):
+                    result["debug"]["live_payload_claims"] = [
+                        {
+                            "claim_text": _normalized_sentence_surface(
+                                claim.get("claim_text") or ""
+                            ),
+                            "exact_quote": _normalized_sentence_surface(
+                                claim.get("exact_quote")
+                                or claim.get("claim_text")
+                                or ""
+                            ),
+                            "claim_type": str(claim.get("claim_type") or ""),
+                            "direction": str(claim.get("direction") or ""),
+                            "strength": str(claim.get("strength") or ""),
+                            "sig_flag": str(claim.get("sig_flag") or ""),
+                        }
+                        for claim in payload.get("claims", [])
+                        if isinstance(claim, dict)
+                    ]
                 result["rejected"].extend(rejected)
                 result["api_success_count"] += 1
                 usage = meta.get("usage", {}) if isinstance(meta, dict) else {}
@@ -2608,24 +2933,41 @@ def _extract_chunk_claims(
                 provider_tier,
                 degraded=False,
                 extraction_method="auditable-empty-live-fallback",
+                candidate_sentences=candidate_sentences,
             )
         else:
             heuristic_items, rejected = _heuristic_chunk_claims(
-                chunk, section, provider_tier
+                chunk,
+                section,
+                provider_tier,
+                candidate_sentences=candidate_sentences,
             )
         result["rejected"].extend(rejected)
         if heuristic_items:
             chunk_items = heuristic_items
             if result["live_success"]:
+                result["fallback_activated"] = True
+                result["branch_mode"] = "live-empty-fallback"
                 result["quality_flags"].append(
                     "empty_live_claim_set_auditable_fallback"
                 )
+            else:
+                result["fallback_activated"] = True
+                result["branch_mode"] = "heuristic-fallback"
         elif result["live_success"]:
+            result["branch_mode"] = "live-empty"
             result["quality_flags"].append("empty_live_claim_set")
         else:
+            result["branch_mode"] = "heuristic-fallback"
             result["skipped"] = True
+    elif result["live_success"]:
+        result["branch_mode"] = "live"
 
     result["items"] = chunk_items
+    result["debug"]["pre_dedupe_raw_claims"] = [
+        _debug_claim_row(item, index=index)
+        for index, item in enumerate(chunk_items, start=1)
+    ]
     result["chunk_duration_ms"] = int(
         round((perf_counter() - chunk_started_perf) * 1000)
     )
@@ -2938,6 +3280,8 @@ def extract_claims(
             route_result["skipped_chunk_ids"].append(chunk_result["chunk_id"])
         raw_items.extend(chunk_result["items"])
 
+    branch_summary = _paper_branch_summary(chunk_results)
+
     raw_items.extend(
         _posthoc_targeted_claims(
             chunks,
@@ -2960,6 +3304,7 @@ def extract_claims(
     rejected_claims = list(unique_rejections.values())
 
     ordered_items = dedupe_claim_items(raw_items)
+    dedupe_debug = _dedupe_debug_rows(raw_items)
     for index, item in enumerate(ordered_items, start=1):
         item["claim_id"] = f"{paper_id}:claim:{index:03d}"
     route_result["provider_tiers_used"] = sorted(
@@ -3071,6 +3416,11 @@ def extract_claims(
         }
     )
     route_result["mode"] = "live-llm" if live_success else "heuristic-fallback"
+    route_result["branch_summary"] = branch_summary
+    if branch_summary["paper_mode"] != "pure-live":
+        route_result["quality_flags"].append(
+            f"phase1_branch:{branch_summary['paper_mode']}"
+        )
     degraded_reasons = _paper_route_degraded_reasons(
         route_result=route_result,
         ordered_items=ordered_items,
@@ -3117,4 +3467,25 @@ def extract_claims(
             "llm_peak_inflight": route_result["telemetry"]["llm_peak_inflight"],
         },
         "rejected_claims": rejected_claims,
+        "debug": {
+            "route_branch_summary": branch_summary,
+            "chunk_claims": [
+                {
+                    "chunk_order": index + 1,
+                    "chunk_id": chunk_result.get("chunk_id"),
+                    "branch_mode": chunk_result.get("branch_mode"),
+                    "live_success": bool(chunk_result.get("live_success")),
+                    "fallback_activated": bool(chunk_result.get("fallback_activated")),
+                    **(chunk_result.get("debug") or {}),
+                }
+                for index, chunk_result in sorted(
+                    chunk_results, key=lambda item: item[0]
+                )
+            ],
+            "paper_raw_claims_pre_dedupe": [
+                _debug_claim_row(item, index=index)
+                for index, item in enumerate(raw_items, start=1)
+            ],
+            "dedupe_decisions": dedupe_debug,
+        },
     }

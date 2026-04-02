@@ -212,6 +212,164 @@ def _canonical_phase1_claims_view(payload: dict[str, Any]) -> list[dict[str, Any
     return canonical
 
 
+def _canonical_phase1_debug_claim_rows(
+    rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    canonical = [
+        {
+            "chunk_id": str(row.get("chunk_id") or ""),
+            "section_type": str(row.get("section_type") or "OTHER"),
+            "claim_text": str(row.get("claim_text") or ""),
+            "exact_quote": str(row.get("exact_quote") or ""),
+            "claim_type": str(row.get("claim_type") or ""),
+            "direction": str(row.get("direction") or ""),
+            "strength": str(row.get("strength") or ""),
+            "sig_flag": str(row.get("sig_flag") or ""),
+            "stats": sorted(str(item) for item in (row.get("stats") or [])),
+            "drugs": sorted(str(item) for item in (row.get("drugs") or [])),
+            "provider_tier": str(row.get("provider_tier") or ""),
+            "extraction_method": str(row.get("extraction_method") or ""),
+            "candidate_sentence_indexes": [
+                int(value) for value in (row.get("candidate_sentence_indexes") or [])
+            ],
+            "primary_candidate_sentence_index": row.get(
+                "primary_candidate_sentence_index"
+            ),
+        }
+        for row in rows
+    ]
+    canonical.sort(
+        key=lambda item: (
+            item["chunk_id"],
+            item["claim_text"],
+            item["exact_quote"],
+            item["claim_type"],
+        )
+    )
+    return canonical
+
+
+def _canonical_phase1_debug_chunk_rows(
+    rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    canonical: list[dict[str, Any]] = []
+    for row in rows:
+        canonical.append(
+            {
+                "chunk_order": int(row.get("chunk_order") or 0),
+                "chunk_id": str(row.get("chunk_id") or ""),
+                "section_type": str(row.get("section_type") or "OTHER"),
+                "branch_mode": str(row.get("branch_mode") or ""),
+                "live_success": bool(row.get("live_success")),
+                "fallback_activated": bool(row.get("fallback_activated")),
+                "candidate_sentences": [
+                    {
+                        "candidate_index": int(candidate.get("candidate_index") or 0),
+                        "text_sha256": str(candidate.get("text_sha256") or ""),
+                        "text": str(candidate.get("text") or ""),
+                    }
+                    for candidate in (row.get("candidate_sentences") or [])
+                ],
+                "live_payload_claims": _canonical_phase1_debug_claim_rows(
+                    row.get("live_payload_claims") or []
+                ),
+                "pre_dedupe_raw_claims": _canonical_phase1_debug_claim_rows(
+                    row.get("pre_dedupe_raw_claims") or []
+                ),
+            }
+        )
+    canonical.sort(key=lambda item: (item["chunk_order"], item["chunk_id"]))
+    return canonical
+
+
+def _canonical_phase1_dedupe_decisions(
+    rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "action": str(row.get("action") or ""),
+            "input_row": _canonical_phase1_debug_claim_rows(
+                [row.get("input_row") or {}]
+            )[0],
+            "matched_kept_row": _canonical_phase1_debug_claim_rows(
+                [row.get("matched_kept_row") or {}]
+            )[0]
+            if row.get("matched_kept_row")
+            else None,
+        }
+        for row in rows
+    ]
+
+
+def run_phase1_debug_compare(
+    run_id: str,
+    other_run_id: str,
+    paper_id: str,
+    output_path: str | None = None,
+) -> dict[str, Any]:
+    left_run_dir = Path("runs") / run_id
+    right_run_dir = Path("runs") / other_run_id
+    left_extraction = _load_json(
+        left_run_dir / "papers" / paper_id / "phase1" / "extraction.json"
+    )
+    right_extraction = _load_json(
+        right_run_dir / "papers" / paper_id / "phase1" / "extraction.json"
+    )
+    left_debug = left_extraction.get("debug") or {}
+    right_debug = right_extraction.get("debug") or {}
+    left_route = left_debug.get("route_branch_summary") or {}
+    right_route = right_debug.get("route_branch_summary") or {}
+    left_chunks = _canonical_phase1_debug_chunk_rows(
+        left_debug.get("chunk_claims") or []
+    )
+    right_chunks = _canonical_phase1_debug_chunk_rows(
+        right_debug.get("chunk_claims") or []
+    )
+    left_raw_claims = _canonical_phase1_debug_claim_rows(
+        left_debug.get("paper_raw_claims_pre_dedupe") or []
+    )
+    right_raw_claims = _canonical_phase1_debug_claim_rows(
+        right_debug.get("paper_raw_claims_pre_dedupe") or []
+    )
+    left_dedupe = _canonical_phase1_dedupe_decisions(
+        left_debug.get("dedupe_decisions") or []
+    )
+    right_dedupe = _canonical_phase1_dedupe_decisions(
+        right_debug.get("dedupe_decisions") or []
+    )
+    comparisons = {
+        "route_branch_summary": _compare_debug_stage([left_route], [right_route]),
+        "chunk_claims": _compare_debug_stage(left_chunks, right_chunks),
+        "paper_raw_claims_pre_dedupe": _compare_debug_stage(
+            left_raw_claims,
+            right_raw_claims,
+        ),
+        "dedupe_decisions": _compare_debug_stage(left_dedupe, right_dedupe),
+    }
+    earliest_divergent_chunk = next(
+        (
+            mismatch
+            for mismatch in [comparisons["chunk_claims"].get("first_mismatch")]
+            if mismatch
+        ),
+        None,
+    )
+    payload = {
+        "run_ids": [run_id, other_run_id],
+        "paper_id": paper_id,
+        "comparisons": comparisons,
+        "earliest_divergent_chunk": earliest_divergent_chunk,
+        "all_match": all(item.get("match", False) for item in comparisons.values()),
+    }
+    rendered = json.dumps(payload, ensure_ascii=False, indent=2)
+    if output_path:
+        output = Path(output_path)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered + "\n", encoding="utf-8")
+    _safe_print(rendered)
+    return payload
+
+
 def _first_mismatch(
     left: list[dict[str, Any]], right: list[dict[str, Any]]
 ) -> dict[str, Any] | None:
@@ -4101,6 +4259,7 @@ def run_phase1(
             "raw_evidences": evidences["items"],
             "raw_entities": entities["items"],
             "rejected_claims": claims.get("rejected_claims", []),
+            "debug": claims.get("debug", {}),
             "summary": {
                 "claim_count": len(claims["items"]),
                 "evidence_count": len(evidences["items"]),
@@ -5050,6 +5209,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser_chunk_fusion_debug_compare.add_argument("--paper-id", required=True)
     parser_chunk_fusion_debug_compare.add_argument("--output", default=None)
 
+    parser_phase1_debug_compare = subparsers.add_parser("phase1-debug-compare")
+    parser_phase1_debug_compare.add_argument("--run-id", required=True)
+    parser_phase1_debug_compare.add_argument("--other-run-id", required=True)
+    parser_phase1_debug_compare.add_argument("--paper-id", required=True)
+    parser_phase1_debug_compare.add_argument("--output", default=None)
+
     parser_run_all = subparsers.add_parser("run-all")
     parser_run_all.add_argument("--input-root", default="paper-assets")
     parser_run_all.add_argument("--paper-limit", type=int, default=None)
@@ -5158,6 +5323,13 @@ def main() -> int:
         )
     elif args.command == "chunk-fusion-debug-compare":
         run_chunk_fusion_debug_compare(
+            args.run_id,
+            args.other_run_id,
+            args.paper_id,
+            output_path=args.output,
+        )
+    elif args.command == "phase1-debug-compare":
+        run_phase1_debug_compare(
             args.run_id,
             args.other_run_id,
             args.paper_id,
