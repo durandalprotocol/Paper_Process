@@ -36,6 +36,7 @@ METADATA_LIKE_RE = re.compile(
 class _Unit:
     block_id: str
     raw_text: str
+    base_text: str
     fused_text: str
     section_type: str
     priority: int
@@ -60,7 +61,7 @@ class _Buffer:
     @property
     def text(self) -> str:
         return "\n\n".join(
-            unit.fused_text for unit in self.units if unit.fused_text
+            unit.base_text for unit in self.units if unit.base_text
         ).strip()
 
     @property
@@ -100,11 +101,9 @@ def run_chunk_fusion(
         },
         token="figure",
     )
-    ordered = sorted(
-        block_index, key=lambda item: (item.position, item.ref_type, item.ref_id)
-    )
+    ordered_block_index = sorted(block_index, key=_block_index_sort_key)
     refs_by_block: dict[str, dict[str, list[str]]] = {}
-    for row in ordered:
+    for row in ordered_block_index:
         if not row.block_id or row.ref_type == "text_block":
             continue
         refs_by_block.setdefault(row.block_id, {"table": [], "image": []})[
@@ -112,15 +111,13 @@ def run_chunk_fusion(
         ].append(row.ref_id)
 
     units: list[_Unit] = []
-    for index_row in ordered:
-        if index_row.ref_type != "text_block":
-            continue
-        clean_text = text_by_block.get(index_row.ref_id)
-        raw_text = raw_text_by_block.get(index_row.ref_id)
-        if clean_text is None or raw_text is None or clean_text.priority <= 0:
+    ordered_text_blocks = sorted(text_blocks, key=lambda item: item.block_index)
+    for raw_text in ordered_text_blocks:
+        clean_text = text_by_block.get(raw_text.block_id)
+        if clean_text is None or clean_text.priority <= 0:
             continue
         text = clean_text.cleaned_text.strip()
-        linked_refs = refs_by_block.get(index_row.ref_id, {"table": [], "image": []})
+        linked_refs = refs_by_block.get(raw_text.block_id, {"table": [], "image": []})
         slot_table_refs = _resolve_slot_refs(
             text=text,
             slots=clean_text.table_slots,
@@ -153,18 +150,10 @@ def run_chunk_fusion(
         )
         appended_parts: list[str] = []
         table_summaries = [
-            _compact_support_note(
-                table_by_raw[item].caption
-                or table_by_raw[item].summary
-                or table_by_raw[item].text_rendering
-            )
-            for item in table_refs
+            _stable_table_support_note(table_by_raw[item]) for item in table_refs
         ]
         image_summaries = [
-            _compact_support_note(
-                image_by_raw[item].description or image_by_raw[item].text_rendering
-            )
-            for item in image_refs
+            _stable_image_support_note(image_by_raw[item]) for item in image_refs
         ]
         if table_summaries and ("table" in text.lower() or len(text) < 500):
             appended_parts.append(
@@ -184,8 +173,9 @@ def run_chunk_fusion(
         heading = str(clean_text.payload.get("raw_heading") or text[:80]).strip()
         units.append(
             _Unit(
-                block_id=index_row.ref_id,
+                block_id=raw_text.block_id,
                 raw_text=raw_text.raw_text,
+                base_text=text,
                 fused_text=fused_text,
                 section_type=clean_text.section_type,
                 priority=clean_text.priority,
@@ -558,6 +548,42 @@ def _compact_support_note(text: str | None) -> str:
     return normalized[:177].rstrip() + "..."
 
 
+def _stable_table_support_note(item: CleanTablesTableStructuringRecord) -> str:
+    caption = normalize_text_surface(item.caption or "")
+    if caption:
+        return _compact_support_note(caption)
+    structured = item.structured_data or {}
+    headers = structured.get("headers") or []
+    rows = structured.get("rows") or []
+    fallback = _compact_support_note(
+        "\n".join(
+            part
+            for part in [
+                "Headers: " + " | ".join(str(cell) for cell in headers[:6])
+                if headers
+                else "",
+                "Row: " + " | ".join(str(cell) for cell in rows[0][:6])
+                if rows and isinstance(rows[0], list)
+                else "",
+            ]
+            if part
+        )
+    )
+    return fallback or _compact_support_note(item.text_rendering)
+
+
+def _stable_image_support_note(item: CleanImagesImageUnderstandingRecord) -> str:
+    structured = item.structured_data or {}
+    caption = normalize_text_surface(structured.get("caption") or "")
+    if caption:
+        return _compact_support_note(caption)
+    footnote = normalize_text_surface(structured.get("footnote") or "")
+    if footnote:
+        return _compact_support_note(footnote)
+    figure_type = normalize_text_surface(item.figure_type or "general")
+    return _compact_support_note(f"Figure type: {figure_type}")
+
+
 def _merge_ref_ids(*groups: list[str], valid_refs: set[str]) -> list[str]:
     merged: list[str] = []
     seen: set[str] = set()
@@ -615,3 +641,16 @@ def _looks_like_visual_caption(text: str | None, *, token: str) -> bool:
     if not normalized:
         return False
     return bool(re.match(rf"^{re.escape(token)}\s+\d+\b", normalized, re.IGNORECASE))
+
+
+def _block_index_sort_key(
+    item: BlockIndexPhysicalSplittingRecord,
+) -> tuple[int, int, int, str]:
+    ref_type_rank = {"text_block": 0, "table": 1, "image": 2}
+    payload = item.payload or {}
+    return (
+        int(item.position or 0),
+        ref_type_rank.get(item.ref_type, 9),
+        int(payload.get("item_index") or 0),
+        str(item.ref_type or ""),
+    )

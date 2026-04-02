@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -132,6 +133,178 @@ def _safe_print(text: str) -> None:
             sys.stdout.buffer.write((text + "\n").encode("utf-8", errors="replace"))
         else:
             print(text.encode("ascii", errors="replace").decode("ascii"))
+
+
+def _canonical_sha256(payload: Any) -> str:
+    encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def _canonical_clean_text_structural_view(
+    payload: dict[str, Any],
+) -> list[dict[str, Any]]:
+    rows = payload.get("paragraphs") or payload.get("items") or []
+    canonical: list[dict[str, Any]] = []
+    for row in rows:
+        cleaned_text = str(row.get("cleaned_text") or "")
+        canonical.append(
+            {
+                "order": int(row.get("order") or 0),
+                "section_type": str(row.get("section_type") or "OTHER"),
+                "priority": int(row.get("priority") or 0),
+                "section_heading": str(row.get("section_heading") or ""),
+                "cleaned_text_sha256": _canonical_sha256(cleaned_text),
+            }
+        )
+    return canonical
+
+
+def _canonical_fused_chunks_view(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = payload.get("items") or []
+    canonical: list[dict[str, Any]] = []
+    for index, row in enumerate(rows, start=1):
+        source_ref = row.get("source_ref") or {}
+        canonical.append(
+            {
+                "chunk_order": int(row.get("chunk_order") or index),
+                "chunk_type": str(row.get("chunk_type") or ""),
+                "section_type": str(
+                    source_ref.get("section_type") or row.get("section_type") or "OTHER"
+                ),
+                "source_heading": str(
+                    source_ref.get("heading_norm") or source_ref.get("heading") or ""
+                ),
+                "text_sha256": _canonical_sha256(
+                    str(row.get("text") or row.get("fused_text") or "")
+                ),
+            }
+        )
+    return canonical
+
+
+def _canonical_phase1_claims_view(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = payload.get("claims") or payload.get("items") or []
+    canonical = [
+        {
+            "claim_text": str(row.get("claim_text") or ""),
+            "exact_quote": str(row.get("exact_quote") or ""),
+            "section_type": str(row.get("section_type") or "OTHER"),
+            "claim_type": str(row.get("claim_type") or ""),
+            "direction": str(row.get("direction") or ""),
+            "strength": str(row.get("strength") or ""),
+            "sig_flag": str(row.get("sig_flag") or ""),
+            "outcomes": sorted(str(item) for item in (row.get("outcomes") or [])),
+            "drugs": sorted(str(item) for item in (row.get("drugs") or [])),
+            "stats": sorted(str(item) for item in (row.get("stats") or [])),
+            "provider_tier": str(row.get("provider_tier") or ""),
+            "extraction_method": str(row.get("extraction_method") or ""),
+        }
+        for row in rows
+    ]
+    canonical.sort(
+        key=lambda item: (
+            item["claim_text"],
+            item["exact_quote"],
+            item["section_type"],
+            item["claim_type"],
+        )
+    )
+    return canonical
+
+
+def _first_mismatch(
+    left: list[dict[str, Any]], right: list[dict[str, Any]]
+) -> dict[str, Any] | None:
+    for index, (left_row, right_row) in enumerate(zip(left, right), start=1):
+        if left_row != right_row:
+            return {"index": index, "left": left_row, "right": right_row}
+    if len(left) != len(right):
+        return {
+            "index": min(len(left), len(right)) + 1,
+            "left": left[min(len(left), len(right))]
+            if len(left) > len(right)
+            else None,
+            "right": right[min(len(left), len(right))]
+            if len(right) > len(left)
+            else None,
+        }
+    return None
+
+
+def run_repro_compare(
+    run_id: str,
+    other_run_id: str,
+    paper_id: str,
+    output_path: str | None = None,
+) -> dict[str, Any]:
+    left_run_dir = Path("runs") / run_id
+    right_run_dir = Path("runs") / other_run_id
+    left_clean = _load_json(
+        left_run_dir / "phase0" / "papers" / paper_id / "clean_texts.json"
+    )
+    right_clean = _load_json(
+        right_run_dir / "phase0" / "papers" / paper_id / "clean_texts.json"
+    )
+    left_chunks = _load_json(
+        left_run_dir / "phase0" / "papers" / paper_id / "fused_chunks.json"
+    )
+    right_chunks = _load_json(
+        right_run_dir / "phase0" / "papers" / paper_id / "fused_chunks.json"
+    )
+    left_claims = _load_json(
+        left_run_dir / "papers" / paper_id / "phase1" / "extraction.json"
+    )
+    right_claims = _load_json(
+        right_run_dir / "papers" / paper_id / "phase1" / "extraction.json"
+    )
+
+    clean_left = _canonical_clean_text_structural_view(left_clean)
+    clean_right = _canonical_clean_text_structural_view(right_clean)
+    chunks_left = _canonical_fused_chunks_view(left_chunks)
+    chunks_right = _canonical_fused_chunks_view(right_chunks)
+    claims_left = _canonical_phase1_claims_view(left_claims)
+    claims_right = _canonical_phase1_claims_view(right_claims)
+
+    payload = {
+        "run_ids": [run_id, other_run_id],
+        "paper_id": paper_id,
+        "comparisons": {
+            "clean_text_structural_view": {
+                "left_count": len(clean_left),
+                "right_count": len(clean_right),
+                "left_sha256": _canonical_sha256(clean_left),
+                "right_sha256": _canonical_sha256(clean_right),
+                "match": clean_left == clean_right,
+                "first_mismatch": _first_mismatch(clean_left, clean_right),
+            },
+            "fused_chunks": {
+                "left_count": len(chunks_left),
+                "right_count": len(chunks_right),
+                "left_sha256": _canonical_sha256(chunks_left),
+                "right_sha256": _canonical_sha256(chunks_right),
+                "match": chunks_left == chunks_right,
+                "first_mismatch": _first_mismatch(chunks_left, chunks_right),
+            },
+            "phase1_claims": {
+                "left_count": len(claims_left),
+                "right_count": len(claims_right),
+                "left_sha256": _canonical_sha256(claims_left),
+                "right_sha256": _canonical_sha256(claims_right),
+                "match": claims_left == claims_right,
+                "first_mismatch": _first_mismatch(claims_left, claims_right),
+            },
+        },
+    }
+    payload["all_match"] = all(
+        item.get("match", False) for item in payload["comparisons"].values()
+    )
+    rendered = json.dumps(payload, ensure_ascii=False, indent=2)
+    if output_path:
+        output = Path(output_path)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered + "\n", encoding="utf-8")
+    _safe_print(rendered)
+    return payload
 
 
 def _artifact_path_exists(path_str: str) -> bool:
@@ -4709,6 +4882,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser_authoritative_snapshot.add_argument("--output", default=None)
 
+    parser_repro_compare = subparsers.add_parser("repro-compare")
+    parser_repro_compare.add_argument("--run-id", required=True)
+    parser_repro_compare.add_argument("--other-run-id", required=True)
+    parser_repro_compare.add_argument("--paper-id", required=True)
+    parser_repro_compare.add_argument("--output", default=None)
+
     parser_run_all = subparsers.add_parser("run-all")
     parser_run_all.add_argument("--input-root", default="paper-assets")
     parser_run_all.add_argument("--paper-limit", type=int, default=None)
@@ -4807,6 +4986,13 @@ def main() -> int:
             claim_ids=args.claim_ids,
             output_path=args.output,
             nearest_pair_limit=args.nearest_pair_limit,
+        )
+    elif args.command == "repro-compare":
+        run_repro_compare(
+            args.run_id,
+            args.other_run_id,
+            args.paper_id,
+            output_path=args.output,
         )
     elif args.command == "run-all":
         run_all(

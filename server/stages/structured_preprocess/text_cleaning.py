@@ -129,45 +129,18 @@ def run_text_cleaning(
     pending_metadata_heading: str | None = None
     for block in ordered_blocks:
         live_output = live_outputs.get(block.block_id) or {}
-        cleaned = str(
-            live_output.get("cleaned_text") or _normalize_text(block.raw_text)
-        )
+        cleaned = _normalize_text(block.raw_text)
         authority_type = str(block.payload.get("authority_type") or "").lower()
         is_heading_like = _is_heading_like(cleaned, authority_type=authority_type)
-        section_type = _normalized_section_type(
-            live_output.get("section_type") or _section_type(cleaned)
-        )
-        if _looks_like_metadata_block(
+        section_type = _deterministic_section_type(
             cleaned,
+            authority_type=authority_type,
             block_index=block.block_index,
-            previous_metadata_heading=pending_metadata_heading,
-        ):
-            section_type = "METADATA"
-        elif section_type == "OTHER":
-            if (
-                _is_numbered_subsection_heading(cleaned, authority_type=authority_type)
-                and current_section_family in SEMANTIC_SECTION_TYPES
-            ):
-                section_type = current_section_family
-            elif (
-                current_section_family in SEMANTIC_SECTION_TYPES
-                and current_section_family != "REFERENCES"
-                and block.block_index > 0
-                and _should_inherit_section_from_context(
-                    cleaned,
-                    authority_type=authority_type,
-                    is_heading_like=is_heading_like,
-                )
-            ):
-                section_type = current_section_family
-            elif block.block_index == 0 or (
-                authority_type == "title"
-                and is_heading_like
-                and current_section_family is None
-                and block.block_index <= 12
-            ):
-                section_type = "TITLE"
-        priority = _normalized_priority(live_output.get("priority"), section_type)
+            current_section_family=current_section_family,
+            pending_metadata_heading=pending_metadata_heading,
+            is_heading_like=is_heading_like,
+        )
+        priority = _deterministic_priority(cleaned, section_type)
         if _is_heading_only(cleaned):
             priority = 0
         analytical_value = _normalized_analytical_value(
@@ -219,6 +192,9 @@ def run_text_cleaning(
                         "extraction_method", "heuristic-text-cleaning"
                     ),
                     "model_backed": bool(live_output.get("model_backed")),
+                    "model_cleaned_text": str(live_output.get("cleaned_text") or "")[
+                        :4500
+                    ],
                     "fallback_reason": live_output.get("fallback_reason", ""),
                 },
             )
@@ -297,6 +273,7 @@ def _text_cleaning_prompt(
     cleaned_text: str,
     linked_refs: dict[str, list[str]],
 ) -> str:
+    prompt_refs = _prompt_ref_surface(cleaned_text, linked_refs)
     return (
         "Analyze one paper text block for StructuredPreprocess.TextCleaning.\n"
         "Return a JSON object with keys: cleaned_text, section_type, priority, analytical_value, "
@@ -305,10 +282,11 @@ def _text_cleaning_prompt(
         "Allowed priority: 0, 1, 2.\n"
         "Allowed analytical_value: high, medium, low, none.\n"
         "Allowed content_nature: narrative, statistical, metadata, methods, caption_reference, mixed.\n"
-        "table_slots and figure_slots must be arrays of objects with keys position and ref_id when references are visible.\n"
+        "table_slots and figure_slots must be arrays of objects with keys position and hint when references are visible.\n"
         f"authority_type: {block.payload.get('authority_type') or ''}\n"
-        f"linked_table_refs: {linked_refs.get('table') or []}\n"
-        f"linked_figure_refs: {linked_refs.get('image') or []}\n"
+        f"linked_table_count: {len(linked_refs.get('table') or [])}\n"
+        f"linked_figure_count: {len(linked_refs.get('image') or [])}\n"
+        f"visible_reference_labels: {prompt_refs}\n"
         f"raw_text:\n{cleaned_text[:4500]}"
     )
 
@@ -417,6 +395,77 @@ def _normalized_quality_flags(value: object) -> list[str]:
         if text and text not in flags:
             flags.append(text[:120])
     return flags
+
+
+def _prompt_ref_surface(
+    cleaned_text: str, linked_refs: dict[str, list[str]]
+) -> dict[str, list[str] | int]:
+    table_labels = _extract_reference_labels(cleaned_text, token="table")
+    figure_labels = _extract_reference_labels(cleaned_text, token="figure")
+    return {
+        "table_labels": table_labels,
+        "figure_labels": figure_labels,
+        "table_ref_count": len(linked_refs.get("table") or []),
+        "figure_ref_count": len(linked_refs.get("image") or []),
+    }
+
+
+def _extract_reference_labels(text: str, *, token: str) -> list[str]:
+    normalized = _normalize_text(text)
+    if not normalized:
+        return []
+    pattern = re.compile(rf"\b{re.escape(token)}\s+(\d+)\b", re.IGNORECASE)
+    return list(dict.fromkeys(match.group(1) for match in pattern.finditer(normalized)))
+
+
+def _deterministic_section_type(
+    cleaned_text: str,
+    *,
+    authority_type: str,
+    block_index: int,
+    current_section_family: str | None,
+    pending_metadata_heading: str | None,
+    is_heading_like: bool,
+) -> str:
+    section_type = _normalized_section_type(_section_type(cleaned_text))
+    if _looks_like_metadata_block(
+        cleaned_text,
+        block_index=block_index,
+        previous_metadata_heading=pending_metadata_heading,
+    ):
+        return "METADATA"
+    if section_type != "OTHER":
+        return section_type
+    if (
+        _is_numbered_subsection_heading(cleaned_text, authority_type=authority_type)
+        and current_section_family in SEMANTIC_SECTION_TYPES
+    ):
+        return current_section_family
+    if (
+        current_section_family in SEMANTIC_SECTION_TYPES
+        and current_section_family != "REFERENCES"
+        and block_index > 0
+        and _should_inherit_section_from_context(
+            cleaned_text,
+            authority_type=authority_type,
+            is_heading_like=is_heading_like,
+        )
+    ):
+        return current_section_family
+    if block_index == 0 or (
+        authority_type == "title"
+        and is_heading_like
+        and current_section_family is None
+        and block_index <= 12
+    ):
+        return "TITLE"
+    return "OTHER"
+
+
+def _deterministic_priority(cleaned_text: str, section_type: str) -> int:
+    if _is_heading_only(cleaned_text):
+        return 0
+    return _priority_for(section_type)
 
 
 def _fallback_route() -> dict[str, Any]:

@@ -2345,7 +2345,6 @@ def _live_claim_prompt(chunk: dict[str, Any], section: dict[str, Any]) -> str:
         f"section_type={section.get('section_type', 'OTHER')}\n"
         f"heading={section.get('heading', '')}\n"
         f"max_claims={limit}\n"
-        f"chunk_id={chunk['chunk_id']}\n"
         f"candidate_sentence_count={len(candidate_sentences)}\n"
         f"candidate_sentences=\n{candidate_block}"
     )
