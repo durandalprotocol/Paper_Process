@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import re
+from typing import Any
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
@@ -11,6 +13,10 @@ from server.domain.models.structured_preprocess import (
 from server.stages.structured_preprocess.text_normalization import (
     normalize_heading_token,
     normalize_text_surface,
+)
+from server.stages.structured_preprocess.provider_gateway import (
+    StructuredPreprocessProviderContext,
+    sanitized_provider_error,
 )
 
 
@@ -70,6 +76,17 @@ SEMANTIC_SECTION_TYPES = {
     "CONCLUSION",
     "REFERENCES",
 }
+ALLOWED_SECTION_TYPES = SEMANTIC_SECTION_TYPES | {"TITLE", "METADATA", "OTHER"}
+ALLOWED_ANALYTICAL_VALUES = {"high", "medium", "low", "none"}
+ALLOWED_CONTENT_NATURES = {
+    "narrative",
+    "statistical",
+    "metadata",
+    "methods",
+    "caption_reference",
+    "mixed",
+}
+DEFAULT_TEXT_CLEANING_WORKERS = 16
 
 
 def run_text_cleaning(
@@ -78,6 +95,7 @@ def run_text_cleaning(
     paper_id: str,
     text_blocks: list[TextBlocksPhysicalSplittingRecord],
     block_index: list[BlockIndexPhysicalSplittingRecord],
+    provider_context: StructuredPreprocessProviderContext | None = None,
 ) -> list[CleanTextsTextCleaningRecord]:
     refs_by_block: dict[str, dict[str, list[str]]] = {}
     for index_row in block_index:
@@ -87,14 +105,38 @@ def run_text_cleaning(
             index_row.ref_type
         ].append(index_row.ref_id)
 
+    ordered_blocks = sorted(text_blocks, key=lambda item: item.block_index)
+    live_outputs: dict[str, dict[str, Any]] = {}
+    if ordered_blocks:
+        max_workers = min(len(ordered_blocks), DEFAULT_TEXT_CLEANING_WORKERS)
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            future_map = {
+                executor.submit(
+                    _prepare_block_semantics,
+                    block=block,
+                    linked_refs=refs_by_block.get(
+                        block.block_id, {"table": [], "image": []}
+                    ),
+                    provider_context=provider_context,
+                ): block.block_id
+                for block in ordered_blocks
+            }
+            for future, block_id in future_map.items():
+                live_outputs[block_id] = future.result()
+
     rows: list[CleanTextsTextCleaningRecord] = []
     current_section_family: str | None = None
     pending_metadata_heading: str | None = None
-    for block in sorted(text_blocks, key=lambda item: item.block_index):
-        cleaned = _normalize_text(block.raw_text)
+    for block in ordered_blocks:
+        live_output = live_outputs.get(block.block_id) or {}
+        cleaned = str(
+            live_output.get("cleaned_text") or _normalize_text(block.raw_text)
+        )
         authority_type = str(block.payload.get("authority_type") or "").lower()
         is_heading_like = _is_heading_like(cleaned, authority_type=authority_type)
-        section_type = _section_type(cleaned)
+        section_type = _normalized_section_type(
+            live_output.get("section_type") or _section_type(cleaned)
+        )
         if _looks_like_metadata_block(
             cleaned,
             block_index=block.block_index,
@@ -125,13 +167,30 @@ def run_text_cleaning(
                 and block.block_index <= 12
             ):
                 section_type = "TITLE"
-        priority = _priority_for(section_type)
-        analytical_value = _analytical_value(cleaned, section_type, priority)
-        content_nature = _content_nature(cleaned, section_type, priority)
+        priority = _normalized_priority(live_output.get("priority"), section_type)
+        if _is_heading_only(cleaned):
+            priority = 0
+        analytical_value = _normalized_analytical_value(
+            live_output.get("analytical_value"), cleaned, section_type, priority
+        )
+        content_nature = _normalized_content_nature(
+            live_output.get("content_nature"), cleaned, section_type, priority
+        )
         linked_refs = refs_by_block.get(block.block_id, {"table": [], "image": []})
-        table_slots = _slots(cleaned, "table", linked_refs["table"])
-        figure_slots = _slots(cleaned, "figure", linked_refs["image"])
-        quality_flags = [] if cleaned else ["cleaning_failed"]
+        table_slots = _normalized_slots(
+            live_output.get("table_slots"), cleaned, "table", linked_refs["table"]
+        )
+        figure_slots = _normalized_slots(
+            live_output.get("figure_slots"), cleaned, "figure", linked_refs["image"]
+        )
+        quality_flags = _normalized_quality_flags(live_output.get("quality_flags"))
+        if not cleaned:
+            quality_flags.append("cleaning_failed")
+        route_summary = (
+            provider_context.l1_route_summary()
+            if provider_context
+            else _fallback_route()
+        )
         rows.append(
             CleanTextsTextCleaningRecord(
                 clean_text_id=_stable_uuid(
@@ -154,6 +213,13 @@ def run_text_cleaning(
                     "page_index": block.payload.get("page_index"),
                     "authority_type": authority_type,
                     "raw_heading": _raw_heading(cleaned, authority_type=authority_type),
+                    "provider_route": route_summary,
+                    "provider_tier": route_summary.get("provider_tier", "L1"),
+                    "extraction_method": live_output.get(
+                        "extraction_method", "heuristic-text-cleaning"
+                    ),
+                    "model_backed": bool(live_output.get("model_backed")),
+                    "fallback_reason": live_output.get("fallback_reason", ""),
                 },
             )
         )
@@ -165,6 +231,205 @@ def run_text_cleaning(
             else None
         )
     return rows
+
+
+def _prepare_block_semantics(
+    *,
+    block: TextBlocksPhysicalSplittingRecord,
+    linked_refs: dict[str, list[str]],
+    provider_context: StructuredPreprocessProviderContext | None,
+) -> dict[str, Any]:
+    cleaned = _normalize_text(block.raw_text)
+    fallback = {
+        "cleaned_text": cleaned,
+        "section_type": _section_type(cleaned),
+        "priority": _priority_for(_section_type(cleaned)),
+        "analytical_value": _analytical_value(
+            cleaned, _section_type(cleaned), _priority_for(_section_type(cleaned))
+        ),
+        "content_nature": _content_nature(
+            cleaned, _section_type(cleaned), _priority_for(_section_type(cleaned))
+        ),
+        "table_slots": _slots(cleaned, "table", linked_refs.get("table") or []),
+        "figure_slots": _slots(cleaned, "figure", linked_refs.get("image") or []),
+        "quality_flags": [],
+        "extraction_method": "heuristic-text-cleaning",
+        "model_backed": False,
+        "fallback_reason": "",
+    }
+    if provider_context is None:
+        fallback["fallback_reason"] = "no_provider_context"
+        return fallback
+    try:
+        payload, _meta = provider_context.call_l1_json(
+            system_prompt=(
+                "You are the StructuredPreprocess TextCleaning module. "
+                "Return JSON only. Clean OCR noise, fix broken words if obvious, classify the block, "
+                "and preserve scientific numbers exactly."
+            ),
+            user_content=_text_cleaning_prompt(block, cleaned, linked_refs),
+            expected_json_keys=(
+                "cleaned_text",
+                "section_type",
+                "priority",
+                "analytical_value",
+                "content_nature",
+            ),
+            max_tokens=700,
+            retry_attempts=1,
+        )
+        normalized = _normalize_text_model_payload(payload, cleaned, linked_refs)
+        normalized["extraction_method"] = "l1-text-cleaning"
+        normalized["model_backed"] = True
+        normalized["fallback_reason"] = ""
+        return normalized
+    except Exception as exc:  # pragma: no cover - network dependent
+        fallback["quality_flags"] = [
+            *fallback["quality_flags"],
+            "l1_cleaning_failed",
+        ]
+        fallback["fallback_reason"] = sanitized_provider_error(exc)
+        return fallback
+
+
+def _text_cleaning_prompt(
+    block: TextBlocksPhysicalSplittingRecord,
+    cleaned_text: str,
+    linked_refs: dict[str, list[str]],
+) -> str:
+    return (
+        "Analyze one paper text block for StructuredPreprocess.TextCleaning.\n"
+        "Return a JSON object with keys: cleaned_text, section_type, priority, analytical_value, "
+        "content_nature, table_slots, figure_slots, quality_flags.\n"
+        "Allowed section_type: TITLE, ABSTRACT, INTRO, METHODS, RESULTS, DISCUSSION, CONCLUSION, REFERENCES, METADATA, OTHER.\n"
+        "Allowed priority: 0, 1, 2.\n"
+        "Allowed analytical_value: high, medium, low, none.\n"
+        "Allowed content_nature: narrative, statistical, metadata, methods, caption_reference, mixed.\n"
+        "table_slots and figure_slots must be arrays of objects with keys position and ref_id when references are visible.\n"
+        f"authority_type: {block.payload.get('authority_type') or ''}\n"
+        f"linked_table_refs: {linked_refs.get('table') or []}\n"
+        f"linked_figure_refs: {linked_refs.get('image') or []}\n"
+        f"raw_text:\n{cleaned_text[:4500]}"
+    )
+
+
+def _normalize_text_model_payload(
+    payload: Any,
+    cleaned_text: str,
+    linked_refs: dict[str, list[str]],
+) -> dict[str, Any]:
+    data = payload if isinstance(payload, dict) else {}
+    normalized_text = _normalize_text(str(data.get("cleaned_text") or cleaned_text))
+    section_type = _normalized_section_type(
+        data.get("section_type") or _section_type(normalized_text)
+    )
+    priority = _normalized_priority(data.get("priority"), section_type)
+    return {
+        "cleaned_text": normalized_text,
+        "section_type": section_type,
+        "priority": priority,
+        "analytical_value": _normalized_analytical_value(
+            data.get("analytical_value"), normalized_text, section_type, priority
+        ),
+        "content_nature": _normalized_content_nature(
+            data.get("content_nature"), normalized_text, section_type, priority
+        ),
+        "table_slots": _normalized_slots(
+            data.get("table_slots"),
+            normalized_text,
+            "table",
+            linked_refs.get("table") or [],
+        ),
+        "figure_slots": _normalized_slots(
+            data.get("figure_slots"),
+            normalized_text,
+            "figure",
+            linked_refs.get("image") or [],
+        ),
+        "quality_flags": _normalized_quality_flags(data.get("quality_flags")),
+    }
+
+
+def _normalized_section_type(value: object) -> str:
+    section_type = str(value or "OTHER").strip().upper()
+    return section_type if section_type in ALLOWED_SECTION_TYPES else "OTHER"
+
+
+def _normalized_priority(value: object, section_type: str) -> int:
+    if section_type in {"TITLE", "METADATA", "REFERENCES"}:
+        return 0
+    try:
+        priority = int(value)
+    except (TypeError, ValueError):
+        priority = _priority_for(section_type)
+    return min(2, max(0, priority))
+
+
+def _normalized_analytical_value(
+    value: object, cleaned_text: str, section_type: str, priority: int
+) -> str:
+    normalized = str(value or "").strip().lower()
+    if normalized in ALLOWED_ANALYTICAL_VALUES:
+        return normalized
+    return _analytical_value(cleaned_text, section_type, priority)
+
+
+def _normalized_content_nature(
+    value: object, cleaned_text: str, section_type: str, priority: int
+) -> str:
+    normalized = str(value or "").strip().lower()
+    if normalized in ALLOWED_CONTENT_NATURES:
+        return normalized
+    return _content_nature(cleaned_text, section_type, priority)
+
+
+def _normalized_slots(
+    value: object, cleaned_text: str, token: str, linked_refs: list[str]
+) -> list[dict[str, object]]:
+    if isinstance(value, list):
+        rows: list[dict[str, object]] = []
+        for index, item in enumerate(value, start=1):
+            if not isinstance(item, dict):
+                continue
+            rows.append(
+                {
+                    "position": item.get("position"),
+                    "hint": str(item.get("hint") or f"{token}:{index}"),
+                    "ref_id": item.get("ref_id")
+                    or (
+                        linked_refs[min(index - 1, len(linked_refs) - 1)]
+                        if linked_refs
+                        else None
+                    ),
+                }
+            )
+        if rows:
+            return rows
+    return _slots(cleaned_text, token, linked_refs)
+
+
+def _normalized_quality_flags(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    flags: list[str] = []
+    for item in value:
+        text = str(item or "").strip()
+        if text and text not in flags:
+            flags.append(text[:120])
+    return flags
+
+
+def _fallback_route() -> dict[str, Any]:
+    return {
+        "provider_tier": "L1",
+        "mode": "heuristic-fallback",
+        "degraded": True,
+        "sdk_family": "none",
+        "request_mode": "none",
+        "request_path": "",
+        "config_source": "none",
+        "reason": "No StructuredPreprocess provider context supplied.",
+    }
 
 
 def _normalize_text(raw_text: str) -> str:

@@ -255,7 +255,7 @@ def run_chunk_fusion(
             flush_buffer()
 
     flush_buffer()
-    return rows
+    return _merge_short_chunks(run_id=run_id, paper_id=paper_id, rows=rows)
 
 
 def _materialize_chunk_texts(text: str) -> list[str]:
@@ -343,6 +343,166 @@ def _build_chunk_record(
             (unit.char_end for unit in units if unit.char_end is not None), default=None
         ),
         has_stats=bool(re.search(r"\b\d+(?:\.\d+)?%?\b", chunk_text)),
+        payload={
+            "source_block_ids": source_block_ids,
+            "source_table_ids": source_table_ids,
+            "source_image_ids": source_image_ids,
+            "quality_flags": quality_flags,
+        },
+    )
+
+
+def _merge_short_chunks(
+    *, run_id: str, paper_id: str, rows: list[FusedChunksChunkFusionRecord]
+) -> list[FusedChunksChunkFusionRecord]:
+    if not rows:
+        return rows
+    merged: list[FusedChunksChunkFusionRecord] = []
+    index = 0
+    while index < len(rows):
+        current = rows[index]
+        current_len = len(current.fused_text or "")
+        next_row = rows[index + 1] if index + 1 < len(rows) else None
+        if (
+            current_len < MIN_CHUNK_CHARS
+            and merged
+            and _can_merge_chunks(merged[-1], current)
+        ):
+            merged[-1] = _combine_chunk_records(
+                run_id=run_id,
+                paper_id=paper_id,
+                chunk_order=merged[-1].chunk_order,
+                left=merged[-1],
+                right=current,
+            )
+            index += 1
+            continue
+        if (
+            current_len < MIN_CHUNK_CHARS
+            and next_row is not None
+            and _can_merge_chunks(current, next_row)
+        ):
+            merged_row = _combine_chunk_records(
+                run_id=run_id,
+                paper_id=paper_id,
+                chunk_order=(merged[-1].chunk_order + 1) if merged else 1,
+                left=current,
+                right=next_row,
+            )
+            merged.append(merged_row)
+            index += 2
+            continue
+        merged.append(current)
+        index += 1
+
+    renumbered: list[FusedChunksChunkFusionRecord] = []
+    for order, row in enumerate(merged, start=1):
+        source_block_ids = list(row.payload.get("source_block_ids") or [row.block_id])
+        renumbered.append(
+            FusedChunksChunkFusionRecord(
+                **{
+                    **row.to_dict(),
+                    "chunk_id": _stable_uuid(
+                        run_id, paper_id, "chunk", order, *source_block_ids
+                    ),
+                    "chunk_order": order,
+                }
+            )
+        )
+    return renumbered
+
+
+def _can_merge_chunks(
+    left: FusedChunksChunkFusionRecord, right: FusedChunksChunkFusionRecord
+) -> bool:
+    if left.section_type != right.section_type:
+        return False
+    return (left.chunk_type in {"text", "mixed"}) and (
+        right.chunk_type in {"text", "mixed"}
+    )
+
+
+def _combine_chunk_records(
+    *,
+    run_id: str,
+    paper_id: str,
+    chunk_order: int,
+    left: FusedChunksChunkFusionRecord,
+    right: FusedChunksChunkFusionRecord,
+) -> FusedChunksChunkFusionRecord:
+    source_block_ids = list(
+        dict.fromkeys(
+            [
+                *(left.payload.get("source_block_ids") or [left.block_id]),
+                *(right.payload.get("source_block_ids") or [right.block_id]),
+            ]
+        )
+    )
+    source_table_ids = list(
+        dict.fromkeys(
+            [
+                *(left.payload.get("source_table_ids") or left.embedded_tables),
+                *(right.payload.get("source_table_ids") or right.embedded_tables),
+            ]
+        )
+    )
+    source_image_ids = list(
+        dict.fromkeys(
+            [
+                *(left.payload.get("source_image_ids") or left.embedded_figures),
+                *(right.payload.get("source_image_ids") or right.embedded_figures),
+            ]
+        )
+    )
+    quality_flags = list(
+        dict.fromkeys(
+            [
+                *(left.payload.get("quality_flags") or []),
+                *(right.payload.get("quality_flags") or []),
+                "merged_short_chunk",
+            ]
+        )
+    )
+    chunk_text = "\n\n".join(
+        part for part in [left.fused_text.strip(), right.fused_text.strip()] if part
+    ).strip()
+    raw_text = "\n\n".join(
+        part for part in [left.raw_text.strip(), right.raw_text.strip()] if part
+    ).strip()
+    return FusedChunksChunkFusionRecord(
+        chunk_id=_stable_uuid(
+            run_id, paper_id, "chunk", chunk_order, *source_block_ids
+        ),
+        run_id=run_id,
+        paper_id=paper_id,
+        block_id=left.block_id,
+        chunk_order=chunk_order,
+        chunk_type=("mixed" if source_table_ids or source_image_ids else "text"),
+        raw_text=raw_text,
+        fused_text=normalize_text_surface(chunk_text),
+        section_type=left.section_type,
+        priority=max(left.priority, right.priority),
+        analytical_value="high"
+        if "high" in {left.analytical_value, right.analytical_value}
+        else left.analytical_value,
+        content_nature=(
+            left.content_nature
+            if left.content_nature == right.content_nature
+            else "mixed"
+        ),
+        embedded_tables=source_table_ids,
+        embedded_figures=source_image_ids,
+        char_start=min(
+            value for value in [left.char_start, right.char_start] if value is not None
+        )
+        if any(value is not None for value in [left.char_start, right.char_start])
+        else None,
+        char_end=max(
+            value for value in [left.char_end, right.char_end] if value is not None
+        )
+        if any(value is not None for value in [left.char_end, right.char_end])
+        else None,
+        has_stats=left.has_stats or right.has_stats,
         payload={
             "source_block_ids": source_block_ids,
             "source_table_ids": source_table_ids,

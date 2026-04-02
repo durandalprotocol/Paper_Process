@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 import re
 from html import unescape
+from typing import Any
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
@@ -12,6 +14,10 @@ from server.stages.structured_preprocess.numeric_utils import extract_datapoints
 from server.stages.structured_preprocess.text_normalization import (
     normalize_text_surface,
 )
+from server.stages.structured_preprocess.provider_gateway import (
+    StructuredPreprocessProviderContext,
+    sanitized_provider_error,
+)
 
 
 def _stable_uuid(*parts: object) -> str:
@@ -20,39 +26,36 @@ def _stable_uuid(*parts: object) -> str:
 
 CELL_RE = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.IGNORECASE | re.DOTALL)
 ROW_RE = re.compile(r"<tr[^>]*>(.*?)</tr>", re.IGNORECASE | re.DOTALL)
+DEFAULT_TABLE_WORKERS = 8
 
 
 def run_table_structuring(
-    *, run_id: str, paper_id: str, raw_tables: list[RawTablesPhysicalSplittingRecord]
+    *,
+    run_id: str,
+    paper_id: str,
+    raw_tables: list[RawTablesPhysicalSplittingRecord],
+    provider_context: StructuredPreprocessProviderContext | None = None,
 ) -> list[CleanTablesTableStructuringRecord]:
+    modeled: dict[str, dict[str, Any]] = {}
+    if raw_tables:
+        max_workers = min(len(raw_tables), DEFAULT_TABLE_WORKERS)
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            future_map = {
+                executor.submit(
+                    _structure_single_table,
+                    raw_table=raw_table,
+                    provider_context=provider_context,
+                ): raw_table.raw_table_id
+                for raw_table in raw_tables
+            }
+            for future, raw_table_id in future_map.items():
+                modeled[raw_table_id] = future.result()
+
     rows: list[CleanTablesTableStructuringRecord] = []
     for raw_table in raw_tables:
-        parsed_rows = []
-        for raw_row in ROW_RE.findall(raw_table.raw_html):
-            parsed_rows.append(
-                [
-                    normalize_text_surface(_clean_html(cell))
-                    for cell in CELL_RE.findall(raw_row)
-                ]
-            )
-        headers = parsed_rows[0] if parsed_rows else []
-        body = parsed_rows[1:] if len(parsed_rows) > 1 else []
-        caption = normalize_text_surface(raw_table.caption or "")
-        footnote = normalize_text_surface(
-            str(raw_table.payload.get("table_footnote") or "")
+        modeled_table = modeled.get(raw_table.raw_table_id) or _fallback_table_payload(
+            raw_table
         )
-        text_rendering = _build_text_rendering(caption, headers, body, footnote)
-        summary = normalize_text_surface(
-            text_rendering[:1000] or (caption or "table summary unavailable")
-        )
-        quality_flags = [] if parsed_rows else ["table_parse_partial"]
-        key_datapoints = extract_datapoints(text_rendering)
-        structured_data = {
-            "headers": headers,
-            "rows": body,
-            "footnote": footnote,
-            "image_source_path": raw_table.payload.get("image_source_path"),
-        }
         rows.append(
             CleanTablesTableStructuringRecord(
                 clean_table_id=_stable_uuid(
@@ -61,20 +64,201 @@ def run_table_structuring(
                 run_id=run_id,
                 paper_id=paper_id,
                 raw_table_id=raw_table.raw_table_id,
-                table_type=str(raw_table.payload.get("table_type") or "html_table"),
-                caption=caption,
-                summary=summary,
-                structured_data=structured_data,
-                key_datapoints=key_datapoints,
-                text_rendering=text_rendering,
+                table_type=str(modeled_table.get("table_type") or "html_table"),
+                caption=str(modeled_table.get("caption") or ""),
+                summary=str(
+                    modeled_table.get("summary") or "table summary unavailable"
+                ),
+                structured_data=dict(modeled_table.get("structured_data") or {}),
+                key_datapoints=list(modeled_table.get("key_datapoints") or []),
+                text_rendering=str(modeled_table.get("text_rendering") or ""),
                 payload={
                     "source_block_id": raw_table.block_id,
                     "page_index": raw_table.payload.get("page_index"),
                     "bbox": raw_table.payload.get("bbox"),
-                    "quality_flags": quality_flags,
+                    "quality_flags": list(modeled_table.get("quality_flags") or []),
+                    "provider_route": dict(modeled_table.get("provider_route") or {}),
+                    "provider_tier": modeled_table.get("provider_tier", "L1"),
+                    "extraction_method": modeled_table.get(
+                        "extraction_method", "heuristic-table-structuring"
+                    ),
+                    "model_backed": bool(modeled_table.get("model_backed")),
+                    "fallback_reason": modeled_table.get("fallback_reason", ""),
                 },
             )
         )
+    return rows
+
+
+def _structure_single_table(
+    *,
+    raw_table: RawTablesPhysicalSplittingRecord,
+    provider_context: StructuredPreprocessProviderContext | None,
+) -> dict[str, Any]:
+    fallback = _fallback_table_payload(raw_table)
+    if provider_context is None:
+        fallback["fallback_reason"] = "no_provider_context"
+        return fallback
+    try:
+        payload, _meta = provider_context.call_l1_json(
+            system_prompt=(
+                "You are the StructuredPreprocess TableStructuring module. "
+                "Return JSON only. Preserve table numbers exactly and produce concise scientific summaries."
+            ),
+            user_content=_table_prompt(raw_table, fallback),
+            expected_json_keys=("headers", "rows", "summary"),
+            max_tokens=1100,
+            retry_attempts=1,
+        )
+        normalized = _normalize_table_model_payload(payload, raw_table, fallback)
+        normalized["provider_route"] = provider_context.l1_route_summary()
+        normalized["provider_tier"] = provider_context.l1_route_summary().get(
+            "provider_tier", "L1"
+        )
+        normalized["extraction_method"] = "l1-table-structuring"
+        normalized["model_backed"] = True
+        normalized["fallback_reason"] = ""
+        return normalized
+    except Exception as exc:  # pragma: no cover - network dependent
+        fallback["quality_flags"] = [
+            *fallback.get("quality_flags", []),
+            "l1_table_structuring_failed",
+        ]
+        fallback["fallback_reason"] = sanitized_provider_error(exc)
+        return fallback
+
+
+def _fallback_table_payload(
+    raw_table: RawTablesPhysicalSplittingRecord,
+) -> dict[str, Any]:
+    parsed_rows = []
+    for raw_row in ROW_RE.findall(raw_table.raw_html):
+        parsed_rows.append(
+            [
+                normalize_text_surface(_clean_html(cell))
+                for cell in CELL_RE.findall(raw_row)
+            ]
+        )
+    headers = parsed_rows[0] if parsed_rows else []
+    body = parsed_rows[1:] if len(parsed_rows) > 1 else []
+    caption = normalize_text_surface(raw_table.caption or "")
+    footnote = normalize_text_surface(
+        str(raw_table.payload.get("table_footnote") or "")
+    )
+    text_rendering = _build_text_rendering(caption, headers, body, footnote)
+    summary = normalize_text_surface(
+        text_rendering[:1000] or (caption or "table summary unavailable")
+    )
+    quality_flags = [] if parsed_rows else ["table_parse_partial"]
+    return {
+        "table_type": str(raw_table.payload.get("table_type") or "html_table"),
+        "caption": caption,
+        "summary": summary,
+        "structured_data": {
+            "headers": headers,
+            "rows": body,
+            "footnote": footnote,
+            "image_source_path": raw_table.payload.get("image_source_path"),
+        },
+        "key_datapoints": extract_datapoints(text_rendering),
+        "text_rendering": text_rendering,
+        "quality_flags": quality_flags,
+        "provider_route": {
+            "provider_tier": "L1",
+            "mode": "heuristic-fallback",
+            "degraded": True,
+        },
+        "provider_tier": "L1",
+        "extraction_method": "heuristic-table-structuring",
+        "model_backed": False,
+        "fallback_reason": "",
+    }
+
+
+def _table_prompt(
+    raw_table: RawTablesPhysicalSplittingRecord, fallback: dict[str, Any]
+) -> str:
+    structured_data = fallback.get("structured_data") or {}
+    return (
+        "Analyze one scientific table for StructuredPreprocess.TableStructuring.\n"
+        "Return a JSON object with keys: table_type, caption, headers, rows, summary, key_datapoints, quality_flags.\n"
+        "headers must be a flat string array. rows must be an array of row arrays. summary must be concise and factual.\n"
+        f"caption: {fallback.get('caption', '')}\n"
+        f"footnote: {structured_data.get('footnote', '')}\n"
+        f"local_headers: {structured_data.get('headers', [])}\n"
+        f"local_rows: {(structured_data.get('rows', []) or [])[:12]}\n"
+        f"raw_html:\n{str(raw_table.raw_html or '')[:5000]}"
+    )
+
+
+def _normalize_table_model_payload(
+    payload: Any,
+    raw_table: RawTablesPhysicalSplittingRecord,
+    fallback: dict[str, Any],
+) -> dict[str, Any]:
+    data = payload if isinstance(payload, dict) else {}
+    structured_fallback = dict(fallback.get("structured_data") or {})
+    headers = _normalize_string_list(data.get("headers")) or list(
+        structured_fallback.get("headers") or []
+    )
+    rows = _normalize_row_list(data.get("rows")) or list(
+        structured_fallback.get("rows") or []
+    )
+    caption = normalize_text_surface(
+        str(data.get("caption") or fallback.get("caption") or "")
+    )
+    footnote = structured_fallback.get("footnote")
+    text_rendering = _build_text_rendering(caption, headers, rows, str(footnote or ""))
+    summary = normalize_text_surface(
+        str(data.get("summary") or fallback.get("summary") or text_rendering[:1000])
+    )
+    key_datapoints = _normalize_string_list(
+        data.get("key_datapoints")
+    ) or extract_datapoints("\n".join([summary, text_rendering]))
+    quality_flags = _normalize_string_list(data.get("quality_flags")) or list(
+        fallback.get("quality_flags") or []
+    )
+    return {
+        "table_type": str(
+            data.get("table_type")
+            or raw_table.payload.get("table_type")
+            or "html_table"
+        ),
+        "caption": caption,
+        "summary": summary,
+        "structured_data": {
+            **structured_fallback,
+            "headers": headers,
+            "rows": rows,
+            "model_summary": summary,
+        },
+        "key_datapoints": key_datapoints,
+        "text_rendering": text_rendering,
+        "quality_flags": quality_flags,
+    }
+
+
+def _normalize_string_list(value: Any) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    rows: list[str] = []
+    for item in value:
+        text = normalize_text_surface(str(item or ""))
+        if text:
+            rows.append(text[:500])
+    return rows
+
+
+def _normalize_row_list(value: Any) -> list[list[str]]:
+    if not isinstance(value, list):
+        return []
+    rows: list[list[str]] = []
+    for item in value:
+        if not isinstance(item, list):
+            continue
+        normalized = _normalize_string_list(item)
+        if normalized:
+            rows.append(normalized)
     return rows
 
 

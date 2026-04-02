@@ -24,6 +24,9 @@ from server.stages.paper_intake.service import PaperIntakeService
 from server.stages.paper_parse.service import PaperParseService
 from server.stages.plugin_preprocess.service import PluginPreprocessService
 from server.stages.structured_preprocess.consumer import StructuredPreprocessConsumer
+from server.stages.structured_preprocess.provider_gateway import (
+    build_structured_preprocess_provider_context,
+)
 
 
 @dataclass
@@ -105,6 +108,7 @@ class ArchitectAdditionPipeline:
                 run_id=run_id,
                 bundle=bundle,
                 repository=self.structured_repository,
+                provider_context=build_structured_preprocess_provider_context(),
             )
             processed_papers.append(
                 {

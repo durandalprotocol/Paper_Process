@@ -1824,6 +1824,10 @@ def _build_structured_phase0_payloads(
                 "char_start": (row.payload or {}).get("char_start"),
                 "char_end": (row.payload or {}).get("char_end"),
                 "source_lines": [],
+                "provider_tier": (row.payload or {}).get("provider_tier"),
+                "extraction_method": (row.payload or {}).get("extraction_method"),
+                "quality_flags": list((row.payload or {}).get("quality_flags") or []),
+                "model_backed": bool((row.payload or {}).get("model_backed")),
             }
         )
         sections.append(
@@ -1839,6 +1843,10 @@ def _build_structured_phase0_payloads(
                 "start_line": None,
                 "end_line": None,
                 "skip_reason": None,
+                "provider_tier": (row.payload or {}).get("provider_tier"),
+                "extraction_method": (row.payload or {}).get("extraction_method"),
+                "quality_flags": list((row.payload or {}).get("quality_flags") or []),
+                "model_backed": bool((row.payload or {}).get("model_backed")),
             }
         )
     tables = []
@@ -1891,6 +1899,10 @@ def _build_structured_phase0_payloads(
                 "text_summary": table_summary,
                 "degraded": degraded_section,
                 "source_lines": [],
+                "provider_tier": payload.get("provider_tier"),
+                "extraction_method": payload.get("extraction_method"),
+                "quality_flags": list(payload.get("quality_flags") or []),
+                "model_backed": bool(payload.get("model_backed")),
             }
         )
     figures = []
@@ -1947,9 +1959,13 @@ def _build_structured_phase0_payloads(
                     normalize_text_surface(str(item)) for item in row.key_datapoints
                 ],
                 "conclusion": description,
-                "extraction_method": "structured_preprocess_image_understanding",
-                "provider_tier": "structured_preprocess",
+                "extraction_method": payload.get(
+                    "extraction_method", "structured_preprocess_image_understanding"
+                ),
+                "provider_tier": payload.get("provider_tier", "structured_preprocess"),
                 "degraded": bool(payload.get("quality_flags")) or degraded_section,
+                "quality_flags": list(payload.get("quality_flags") or []),
+                "model_backed": bool(payload.get("model_backed")),
             }
         )
     text_payload = {
@@ -1982,11 +1998,19 @@ def _build_structured_phase0_payloads(
         "generated_at": generated_at,
         "source_paths": {"images_dir": paper["input_paths"].get("images_dir", "")},
         "route": {
-            "mode": "structured_preprocess_db_first",
-            "provider_tier": "structured_preprocess",
-            "degraded": False,
-            "request_mode": "db_authority",
-            "config_source": "parse_bundles_mineru_structured_extraction",
+            **(
+                dict(
+                    (outputs.clean_images[0].payload or {}).get("provider_route") or {}
+                )
+                if outputs.clean_images
+                else {
+                    "mode": "structured_preprocess_db_first",
+                    "provider_tier": "structured_preprocess",
+                    "degraded": False,
+                    "request_mode": "db_authority",
+                    "config_source": "parse_bundles_mineru_structured_extraction",
+                }
+            ),
         },
         "items": figures,
         "summary": {
@@ -3127,6 +3151,15 @@ def run_phase0(
     )
     sync_manifest_run_control(manifest)
     ocr_route = resolve_ocr_route(config)
+    from server.stages.structured_preprocess.provider_gateway import (
+        build_structured_preprocess_provider_context,
+    )
+
+    structured_provider_context = build_structured_preprocess_provider_context(
+        config,
+        l1_timeout_sec=l1_timeout_sec,
+        visual_timeout_sec=visual_timeout_sec,
+    )
     log_data(
         "phase0:route",
         {
@@ -3241,6 +3274,7 @@ def run_phase0(
                 run_id=run_id,
                 bundle=bundle,
                 repository=PostgresStructuredPreprocessRepository(),
+                provider_context=structured_provider_context,
             )
             text_payload, visuals_payload, chunk_payload, prepared_markdown = (
                 _build_structured_phase0_payloads(

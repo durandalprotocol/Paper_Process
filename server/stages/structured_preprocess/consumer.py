@@ -15,6 +15,9 @@ from server.stages.structured_preprocess.parse_authority import load_parse_autho
 from server.stages.structured_preprocess.physical_splitting import (
     run_physical_splitting,
 )
+from server.stages.structured_preprocess.provider_gateway import (
+    StructuredPreprocessProviderContext,
+)
 from server.stages.structured_preprocess.table_structuring import run_table_structuring
 from server.stages.structured_preprocess.text_cleaning import run_text_cleaning
 
@@ -48,6 +51,7 @@ class StructuredPreprocessConsumer:
         run_id: str,
         bundle: ParseBundlesMineruStructuredExtractionRecord,
         repository,
+        provider_context: StructuredPreprocessProviderContext | None = None,
     ) -> StructuredPreprocessOutputSet:
         authority = load_parse_authority(Path(bundle.workspace_path))
         text_blocks, raw_tables, raw_images, block_index = run_physical_splitting(
@@ -60,14 +64,19 @@ class StructuredPreprocessConsumer:
             paper_id=bundle.paper_id,
             text_blocks=text_blocks,
             block_index=block_index,
+            provider_context=provider_context,
         )
         clean_tables = run_table_structuring(
             run_id=run_id,
             paper_id=bundle.paper_id,
             raw_tables=raw_tables,
+            provider_context=provider_context,
         )
         clean_images = run_image_understanding(
-            run_id=run_id, paper_id=bundle.paper_id, raw_images=raw_images
+            run_id=run_id,
+            paper_id=bundle.paper_id,
+            raw_images=raw_images,
+            provider_context=provider_context,
         )
         fused_chunks = run_chunk_fusion(
             run_id=run_id,
@@ -85,6 +94,7 @@ class StructuredPreprocessConsumer:
             clean_tables=clean_tables,
             clean_images=clean_images,
             fused_chunks=fused_chunks,
+            provider_context=provider_context,
         )
         outputs = StructuredPreprocessOutputSet(
             text_blocks=text_blocks,
