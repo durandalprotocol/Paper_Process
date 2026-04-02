@@ -652,10 +652,11 @@ def _best_member_claim(
     return sorted(
         candidates,
         key=lambda item: (
-            float(item["claim"].get("score", 0.0) or 0.0),
-            len(str(item["claim"].get("claim_text") or "")),
+            -float(item["claim"].get("score", 0.0) or 0.0),
+            -len(str(item["claim"].get("claim_text") or "")),
+            str(item["claim"].get("claim_text") or ""),
+            str(item["claim"].get("claim_id") or ""),
         ),
-        reverse=True,
     )[0]
 
 
@@ -726,43 +727,11 @@ def _merge_cluster_with_l2(
     recalls: list[dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    prompt = {
-        "cluster_id": cluster_id,
-        "member_claims": [
-            {
-                "paper_id": item["paper_id"],
-                "claim_id": item["claim"]["claim_id"],
-                "claim_text": item["claim"].get("claim_text"),
-                "exact_quote": item["claim"].get("exact_quote"),
-                "claim_type": item["claim"].get("claim_type"),
-                "direction": item["claim"].get("direction"),
-                "drugs": item["claim"].get("drugs", []),
-                "stats": item["claim"].get("stats", []),
-            }
-            for item in member_claims[:10]
-        ],
-        "ann_top10": recalls[:10],
+    del config_groups
+    return _heuristic_merge(cluster_id, member_claims, recalls), {
+        "used_live_route": False,
+        "reason": "authoritative_deterministic_merge",
     }
-    payload, metadata = _call_l2_json(
-        config_groups=config_groups,
-        system_prompt=(
-            "You are Phase1C merge. Merge semantically aligned scientific raw claims into one faithful merged claim. "
-            "Return JSON only with key merged_claim."
-        ),
-        user_prompt=(
-            'Return JSON only: {"merged_claim": {"claim_text": str, "exact_quote": str, "claim_type": str, '
-            '"direction": str, "strength": str, "sig_flag": str, "score": number, "source_papers": [str], '
-            '"evidence_quotes": [{"paper_id": str, "quote": str}], "entities": [str], "validation_notes": [str]}}\n\n'
-            + str(prompt)
-        ),
-        expected_json_keys=("merged_claim",),
-        timeout_sec=150,
-    )
-    if isinstance(payload, dict) and isinstance(payload.get("merged_claim"), dict):
-        merged = payload
-        merged["merged_claim"]["cluster_id"] = cluster_id
-        return merged, metadata
-    return _heuristic_merge(cluster_id, member_claims, recalls), metadata
 
 
 def _review_with_l2(
@@ -770,33 +739,18 @@ def _review_with_l2(
     recalls: list[dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    prompt = {
-        "merged_claim": merged_claim,
-        "ann_top5": recalls[:5],
-    }
-    payload, metadata = _call_l2_json(
-        config_groups=config_groups,
-        system_prompt=(
-            "You are Phase1D review. Audit the merged claim against recalled source material. "
-            "Return JSON only with key review."
-        ),
-        user_prompt=(
-            'Return JSON only: {"review": {"decision": "pass|revise|reject", "final_claim_text": str, '
-            '"review_note": str, "quality_flags": [str]}}\n\n' + str(prompt)
-        ),
-        expected_json_keys=("review",),
-        timeout_sec=150,
-    )
-    if isinstance(payload, dict) and isinstance(payload.get("review"), dict):
-        return payload, metadata
+    del recalls, config_groups
     return {
         "review": {
             "decision": "pass",
             "final_claim_text": merged_claim.get("claim_text") or "",
-            "review_note": "Fallback review preserved the merged claim because no live L2 review payload was available.",
-            "quality_flags": ["fallback_review"],
+            "review_note": "Deterministic review preserved the merged claim text for the authoritative persisted surface.",
+            "quality_flags": ["deterministic_review"],
         }
-    }, metadata
+    }, {
+        "used_live_route": False,
+        "reason": "authoritative_deterministic_review",
+    }
 
 
 def _resolve_l2_cluster_parallelism(

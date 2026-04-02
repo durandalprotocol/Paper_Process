@@ -183,7 +183,13 @@ def _canonical_fused_chunks_view(payload: dict[str, Any]) -> list[dict[str, Any]
 
 
 def _canonical_phase1_claims_view(payload: dict[str, Any]) -> list[dict[str, Any]]:
-    rows = payload.get("claims") or payload.get("items") or []
+    rows = (
+        payload.get("final_claims")
+        or payload.get("phase1d", {}).get("final_claims")
+        or payload.get("claims")
+        or payload.get("items")
+        or []
+    )
     canonical = [
         {
             "claim_text": str(row.get("claim_text") or ""),
@@ -209,6 +215,119 @@ def _canonical_phase1_claims_view(payload: dict[str, Any]) -> list[dict[str, Any
             item["claim_type"],
         )
     )
+    return canonical
+
+
+def _canonical_phase1_raw_claims_view(payload: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = (
+        payload.get("raw_claims") or payload.get("claims") or payload.get("items") or []
+    )
+    canonical = [
+        {
+            "claim_id": str(row.get("claim_id") or ""),
+            "chunk_id": str(row.get("chunk_id") or ""),
+            "section_id": str(row.get("section_id") or ""),
+            "claim_text": str(row.get("claim_text") or ""),
+            "exact_quote": str(row.get("exact_quote") or ""),
+            "claim_type": str(row.get("claim_type") or ""),
+            "direction": str(row.get("direction") or ""),
+            "strength": str(row.get("strength") or ""),
+            "sig_flag": str(row.get("sig_flag") or ""),
+            "section_type": str(row.get("section_type") or "OTHER"),
+            "provider_tier": str(row.get("provider_tier") or ""),
+            "extraction_method": str(row.get("extraction_method") or ""),
+            "drugs": sorted(str(item) for item in (row.get("drugs") or [])),
+            "stats": sorted(str(item) for item in (row.get("stats") or [])),
+            "score": round(float(row.get("score") or 0.0), 3),
+            "char_start": int(row.get("char_start") or 0),
+            "char_end": int(row.get("char_end") or 0),
+            "degraded": bool(row.get("degraded")),
+        }
+        for row in rows
+    ]
+    canonical.sort(
+        key=lambda item: (
+            item["chunk_id"],
+            item["claim_text"],
+            item["exact_quote"],
+            item["claim_type"],
+        )
+    )
+    return canonical
+
+
+def _canonical_phase1c_merged_claims_view(
+    payload: dict[str, Any],
+) -> list[dict[str, Any]]:
+    rows = payload.get("phase1c", {}).get("merged_claims") or []
+    canonical = [
+        {
+            "merged_claim_id": str(row.get("merged_claim_id") or ""),
+            "phase1b_cluster_id": str(row.get("phase1b_cluster_id") or ""),
+            "claim_text": str(row.get("claim_text") or ""),
+            "exact_quote": str(row.get("exact_quote") or ""),
+            "claim_type": str(row.get("claim_type") or ""),
+            "direction": str(row.get("direction") or ""),
+            "strength": str(row.get("strength") or ""),
+            "sig_flag": str(row.get("sig_flag") or ""),
+            "score": round(float(row.get("score") or 0.0), 3),
+            "source_papers": sorted(
+                str(item) for item in (row.get("source_papers") or [])
+            ),
+            "l1_raw_claim_ids": sorted(
+                str(item) for item in (row.get("l1_raw_claim_ids") or [])
+            ),
+            "validation_notes": [
+                str(item) for item in (row.get("validation_notes") or [])
+            ],
+            "merge_used_live_route": bool(row.get("merge_used_live_route")),
+        }
+        for row in rows
+    ]
+    canonical.sort(key=lambda item: (item["merged_claim_id"], item["claim_text"]))
+    return canonical
+
+
+def _canonical_phase1d_review_results_view(
+    payload: dict[str, Any],
+) -> list[dict[str, Any]]:
+    rows = payload.get("phase1d", {}).get("review_results") or []
+    canonical = [
+        {
+            "review_id": str(row.get("review_id") or ""),
+            "merged_claim_id": str(row.get("merged_claim_id") or ""),
+            "phase1b_cluster_id": str(row.get("phase1b_cluster_id") or ""),
+            "decision": str(row.get("decision") or ""),
+            "used_live_route": bool(row.get("used_live_route")),
+            "quality_flags": sorted(
+                str(item) for item in (row.get("quality_flags") or [])
+            ),
+        }
+        for row in rows
+    ]
+    canonical.sort(key=lambda item: item["review_id"])
+    return canonical
+
+
+def _canonical_phase1d_review_notes_view(
+    payload: dict[str, Any],
+) -> list[dict[str, Any]]:
+    rows = payload.get("phase1d", {}).get("review_notes") or []
+    canonical = [
+        {
+            "review_id": str(row.get("review_id") or ""),
+            "merged_claim_id": str(row.get("merged_claim_id") or ""),
+            "phase1b_cluster_id": str(row.get("phase1b_cluster_id") or ""),
+            "decision": str(row.get("decision") or ""),
+            "note": str(row.get("note") or ""),
+            "final_claim_text": str(row.get("final_claim_text") or ""),
+            "source_papers": sorted(
+                str(item) for item in (row.get("source_papers") or [])
+            ),
+        }
+        for row in rows
+    ]
+    canonical.sort(key=lambda item: item["review_id"])
     return canonical
 
 
@@ -420,8 +539,16 @@ def run_repro_compare(
     clean_right = _canonical_clean_text_structural_view(right_clean)
     chunks_left = _canonical_fused_chunks_view(left_chunks)
     chunks_right = _canonical_fused_chunks_view(right_chunks)
+    raw_claims_left = _canonical_phase1_raw_claims_view(left_claims)
+    raw_claims_right = _canonical_phase1_raw_claims_view(right_claims)
     claims_left = _canonical_phase1_claims_view(left_claims)
     claims_right = _canonical_phase1_claims_view(right_claims)
+    phase1c_left = _canonical_phase1c_merged_claims_view(left_claims)
+    phase1c_right = _canonical_phase1c_merged_claims_view(right_claims)
+    phase1d_results_left = _canonical_phase1d_review_results_view(left_claims)
+    phase1d_results_right = _canonical_phase1d_review_results_view(right_claims)
+    phase1d_notes_left = _canonical_phase1d_review_notes_view(left_claims)
+    phase1d_notes_right = _canonical_phase1d_review_notes_view(right_claims)
 
     payload = {
         "run_ids": [run_id, other_run_id],
@@ -443,6 +570,14 @@ def run_repro_compare(
                 "match": chunks_left == chunks_right,
                 "first_mismatch": _first_mismatch(chunks_left, chunks_right),
             },
+            "raw_claims": {
+                "left_count": len(raw_claims_left),
+                "right_count": len(raw_claims_right),
+                "left_sha256": _canonical_sha256(raw_claims_left),
+                "right_sha256": _canonical_sha256(raw_claims_right),
+                "match": raw_claims_left == raw_claims_right,
+                "first_mismatch": _first_mismatch(raw_claims_left, raw_claims_right),
+            },
             "phase1_claims": {
                 "left_count": len(claims_left),
                 "right_count": len(claims_right),
@@ -450,6 +585,34 @@ def run_repro_compare(
                 "right_sha256": _canonical_sha256(claims_right),
                 "match": claims_left == claims_right,
                 "first_mismatch": _first_mismatch(claims_left, claims_right),
+            },
+            "phase1c_merged_claims": {
+                "left_count": len(phase1c_left),
+                "right_count": len(phase1c_right),
+                "left_sha256": _canonical_sha256(phase1c_left),
+                "right_sha256": _canonical_sha256(phase1c_right),
+                "match": phase1c_left == phase1c_right,
+                "first_mismatch": _first_mismatch(phase1c_left, phase1c_right),
+            },
+            "phase1d_review_results": {
+                "left_count": len(phase1d_results_left),
+                "right_count": len(phase1d_results_right),
+                "left_sha256": _canonical_sha256(phase1d_results_left),
+                "right_sha256": _canonical_sha256(phase1d_results_right),
+                "match": phase1d_results_left == phase1d_results_right,
+                "first_mismatch": _first_mismatch(
+                    phase1d_results_left, phase1d_results_right
+                ),
+            },
+            "phase1d_review_notes": {
+                "left_count": len(phase1d_notes_left),
+                "right_count": len(phase1d_notes_right),
+                "left_sha256": _canonical_sha256(phase1d_notes_left),
+                "right_sha256": _canonical_sha256(phase1d_notes_right),
+                "match": phase1d_notes_left == phase1d_notes_right,
+                "first_mismatch": _first_mismatch(
+                    phase1d_notes_left, phase1d_notes_right
+                ),
             },
         },
     }
@@ -1672,7 +1835,7 @@ def _export_phase1_prd_tree(
         run_dir / "phase1c" / "evidences.json",
         {
             paper["paper_id"]: dumped_extraction_payloads[paper["paper_id"]].get(
-                "evidences", []
+                "raw_evidences", []
             )
             for paper in manifest["papers"]
         },
@@ -1681,7 +1844,7 @@ def _export_phase1_prd_tree(
         run_dir / "phase1c" / "entities.json",
         {
             paper["paper_id"]: dumped_extraction_payloads[paper["paper_id"]].get(
-                "entities", []
+                "raw_entities", []
             )
             for paper in manifest["papers"]
         },
@@ -1691,12 +1854,20 @@ def _export_phase1_prd_tree(
     normalized_claims = [
         item
         for payload in dumped_extraction_payloads.values()
-        for item in payload.get("claims", [])
+        for item in (
+            payload.get("final_claims")
+            or payload.get("phase1d", {}).get("final_claims")
+            or payload.get("claims", [])
+        )
     ]
     entity_registry = [
         item
         for payload in dumped_extraction_payloads.values()
-        for item in payload.get("entities", [])
+        for item in (
+            payload.get("final_entities")
+            or payload.get("phase1d", {}).get("final_entities")
+            or payload.get("entities", [])
+        )
     ]
     save_json(
         run_dir / "phase1n" / "normalized_claims.json",
@@ -1735,7 +1906,11 @@ def _export_phase1_prd_tree(
             "items": [
                 item
                 for payload in dumped_extraction_payloads.values()
-                for item in payload.get("evidences", [])
+                for item in (
+                    payload.get("final_evidences")
+                    or payload.get("phase1d", {}).get("final_evidences")
+                    or payload.get("evidences", [])
+                )
             ],
             "summary": {},
         },
@@ -2668,6 +2843,74 @@ def _build_prepared_markdown(
     return "\n".join(blocks).strip() + "\n"
 
 
+def _stable_section_anchor(section: dict[str, Any], *, fallback_index: int) -> str:
+    payload = {
+        "order": int(section.get("order") or fallback_index),
+        "section_type": str(section.get("section_type") or "OTHER"),
+        "heading_norm": str(
+            section.get("heading_norm") or section.get("heading") or ""
+        ),
+        "text_sha256": _canonical_sha256(str(section.get("text") or "")),
+    }
+    digest = hashlib.sha256(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()[:12]
+    return f"section:{payload['order']:04d}:{digest}"
+
+
+def _canonicalize_phase1_section_ids(
+    sections: dict[str, Any],
+    tables: dict[str, Any],
+    figures: dict[str, Any],
+    chunks: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
+    section_id_map: dict[str, str] = {}
+    canonical_sections: list[dict[str, Any]] = []
+    for index, section in enumerate(sections.get("items", []), start=1):
+        original_id = str(section.get("section_id") or "")
+        stable_id = _stable_section_anchor(section, fallback_index=index)
+        if original_id:
+            section_id_map[original_id] = stable_id
+        canonical_sections.append({**section, "section_id": stable_id})
+
+    def _mapped_section_id(value: Any) -> Any:
+        text = str(value or "")
+        return section_id_map.get(text, value) if text else value
+
+    canonical_tables = [
+        {**item, "section_id": _mapped_section_id(item.get("section_id"))}
+        for item in tables.get("items", [])
+    ]
+    canonical_figures = [
+        {**item, "section_id": _mapped_section_id(item.get("section_id"))}
+        for item in figures.get("items", [])
+    ]
+    canonical_chunks = []
+    for item in chunks.get("items", []):
+        source_ref = dict(item.get("source_ref") or {})
+        merged_section_ids = [
+            _mapped_section_id(section_id)
+            for section_id in (source_ref.get("merged_section_ids") or [])
+        ]
+        canonical_chunks.append(
+            {
+                **item,
+                "section_id": _mapped_section_id(item.get("section_id")),
+                "source_ref": {
+                    **source_ref,
+                    "section_id": _mapped_section_id(source_ref.get("section_id")),
+                    "merged_section_ids": merged_section_ids,
+                },
+            }
+        )
+    return (
+        {**sections, "items": canonical_sections},
+        {**tables, "items": canonical_tables},
+        {**figures, "items": canonical_figures},
+        {**chunks, "items": canonical_chunks},
+    )
+
+
 def _rebuild_phase0_runtime_inputs(
     text_payload: dict[str, Any], visuals_payload: dict[str, Any]
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any]]:
@@ -2704,7 +2947,7 @@ def _rebuild_phase0_runtime_inputs(
         tables,
         figures,
     )
-    return sections, tables, figures, chunks
+    return _canonicalize_phase1_section_ids(sections, tables, figures, chunks)
 
 
 def _load_paper_ids_file(paper_ids_file: str | None) -> list[str] | None:
@@ -4258,6 +4501,9 @@ def run_phase1(
             "raw_claims": claims["items"],
             "raw_evidences": evidences["items"],
             "raw_entities": entities["items"],
+            "final_claims": [],
+            "final_evidences": [],
+            "final_entities": [],
             "rejected_claims": claims.get("rejected_claims", []),
             "debug": claims.get("debug", {}),
             "summary": {
@@ -4369,11 +4615,12 @@ def run_phase1(
         final_entities = projected.get("phase1d", {}).get("final_entities", [])
         extraction_payload.update(
             {
-                "claims": final_claims or extraction_payload.get("raw_claims", []),
-                "evidences": final_evidences
-                or extraction_payload.get("raw_evidences", []),
-                "entities": final_entities
-                or extraction_payload.get("raw_entities", []),
+                "claims": extraction_payload.get("raw_claims", []),
+                "evidences": extraction_payload.get("raw_evidences", []),
+                "entities": extraction_payload.get("raw_entities", []),
+                "final_claims": final_claims,
+                "final_evidences": final_evidences,
+                "final_entities": final_entities,
                 "phase1b": projected.get("phase1b", {}),
                 "phase1c": projected.get("phase1c", {}),
                 "phase1d": projected.get("phase1d", {}),

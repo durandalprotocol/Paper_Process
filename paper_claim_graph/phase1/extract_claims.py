@@ -897,11 +897,15 @@ def _canonicalize_live_claim(
         stable_stats,
         stable_claim_type,
     )
-    score = claim.get("score", 0.8)
-    try:
-        normalized_score = max(0.0, min(1.0, float(score)))
-    except (TypeError, ValueError):
-        normalized_score = 0.8
+    stable_salience = _claim_salience(
+        stable_claim_text,
+        section,
+        stats=stable_stats,
+        drugs=_extract_drugs(primary_sentence),
+    )
+    normalized_score = min(0.95, 0.55 + (stable_salience * 0.08))
+    if stable_sig_flag == "significant":
+        normalized_score = min(0.95, normalized_score + 0.02)
     item = _build_claim_item(
         chunk=chunk,
         section=section,
