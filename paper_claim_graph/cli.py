@@ -1301,27 +1301,33 @@ def _persist_phase0_db_projection(
 def _phase0_authority_summary(
     *,
     paper_count: int,
+    formal_db_paper_count: int,
     snapshot_paper_count: int,
     db_configured: bool,
 ) -> tuple[str, str]:
-    if snapshot_paper_count <= 0:
+    if formal_db_paper_count <= 0:
         if not db_configured:
             return (
                 "legacy_phase0_files",
                 "DATABASE_URL is not configured; only legacy phase0 file artifacts are currently available.",
             )
+        if snapshot_paper_count > 0:
+            return (
+                "phase0_debug_snapshots_only",
+                "Per-paper phase0 debug snapshots exist, but StructuredPreprocess formal DB rows were not proven for this run; treat snapshots and runs/ files as debug projections only.",
+            )
         return (
             "legacy_phase0_files",
-            "Database is configured but phase0 DB rows/snapshots were not proven for this run; keep treating runs/ files as legacy outputs.",
+            "Database is configured but StructuredPreprocess formal rows were not proven for this run; keep treating runs/ files as legacy outputs.",
         )
-    if paper_count > 0 and snapshot_paper_count == paper_count:
+    if paper_count > 0 and formal_db_paper_count == paper_count:
         return (
             "structured_preprocess_db_authority",
-            "StructuredPreprocess formal rows and per-paper snapshots are present in PostgreSQL for every paper in this run; the listed runs/ phase0 files are debug projections only.",
+            "StructuredPreprocess formal rows are present in PostgreSQL for every paper in this run; any listed snapshots or runs/ phase0 files are debug projections only.",
         )
     return (
         "mixed_phase0_authority",
-        "Only part of this run is backed by PostgreSQL phase0 snapshots; treat only the papers marked as snapshot-backed as DB-projected and keep the remaining papers on legacy file authority.",
+        "Only part of this run is backed by proven StructuredPreprocess formal DB rows; snapshots remain debug-only and papers without formal rows stay on legacy file authority.",
     )
 
 
@@ -1355,6 +1361,10 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
     }
     snapshot_names: list[str] = []
     paper_payloads: dict[str, dict[str, Any]] = {}
+    snapshot_authority_modes: dict[str, str] = {}
+    required_formal_tables = tuple(row_counts.keys())
+    paper_table_presence: dict[str, dict[str, bool]] = {}
+    formal_row_papers: set[str] = set()
     if db_runtime["configured"]:
         try:
             with connect_database() as connection:
@@ -1366,6 +1376,36 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                             (run_id,),
                         )
                         row_counts[table_name] = int(cursor.fetchone()[0])
+                    per_table_papers: dict[str, set[str]] = {}
+                    for table_name in required_formal_tables:
+                        cursor.execute(
+                            f"SELECT DISTINCT paper_id::text FROM {table_name} WHERE run_id = %s::uuid",
+                            (run_id,),
+                        )
+                        per_table_papers[table_name] = {
+                            str(row[0]) for row in cursor.fetchall() if row[0]
+                        }
+                    all_candidate_papers = sorted(
+                        {
+                            paper_id
+                            for paper_ids in per_table_papers.values()
+                            for paper_id in paper_ids
+                        }
+                    )
+                    for paper_id in all_candidate_papers:
+                        paper_table_presence[paper_id] = {
+                            table_name: paper_id
+                            in per_table_papers.get(table_name, set())
+                            for table_name in required_formal_tables
+                        }
+                    formal_row_papers = {
+                        paper_id
+                        for paper_id, table_presence in paper_table_presence.items()
+                        if all(
+                            table_presence.get(table_name, False)
+                            for table_name in required_formal_tables
+                        )
+                    }
                 with connection.cursor() as cursor:
                     cursor.execute(
                         MetaRepository.load_run_snapshots_sql(), {"run_id": run_id}
@@ -1373,7 +1413,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                     for (
                         snapshot_name,
                         _snapshot_root,
-                        _authority_mode,
+                        authority_mode,
                         _projection_source,
                         payload,
                         _created_at,
@@ -1381,9 +1421,11 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                         snapshot_names.append(str(snapshot_name))
                         if str(snapshot_name).startswith("phase0/"):
                             snapshot_payload = _decode_jsonish_payload(payload)
-                            paper_payloads[
-                                str(snapshot_payload.get("paper_id") or "")
-                            ] = snapshot_payload
+                            paper_id = str(snapshot_payload.get("paper_id") or "")
+                            paper_payloads[paper_id] = snapshot_payload
+                            snapshot_authority_modes[paper_id] = str(
+                                authority_mode or ""
+                            )
         except Exception as exc:  # pragma: no cover - local DB dependent
             db_runtime["last_error"] = str(exc)
     paper_ids = sorted(
@@ -1423,16 +1465,27 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
         )
         if artifact_paths_match is False:
             artifact_path_mismatch_papers.append(paper_id)
+        formal_rows_present = paper_id in formal_row_papers
+        formal_table_presence = paper_table_presence.get(
+            paper_id,
+            {table_name: False for table_name in required_formal_tables},
+        )
         papers.append(
             {
                 "paper_id": paper_id,
                 "authority_mode": (
                     "structured_preprocess_db_authority"
+                    if formal_rows_present
+                    else "phase0_debug_snapshots_only"
                     if snapshot_payload
                     else "legacy_phase0_files"
                 ),
+                "formal_rows_present": formal_rows_present,
+                "formal_table_presence": formal_table_presence,
                 "snapshot_present": bool(snapshot_payload),
                 "snapshot_name": f"phase0/{paper_id}" if snapshot_payload else None,
+                "snapshot_authority_mode": snapshot_authority_modes.get(paper_id)
+                or None,
                 "projected_artifact_paths": projected_artifact_paths,
                 "file_artifact_paths": file_artifact_paths,
                 "artifact_paths_match": artifact_paths_match,
@@ -1444,9 +1497,11 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                 ],
             }
         )
+    formal_db_paper_count = sum(1 for paper in papers if paper["formal_rows_present"])
     snapshot_paper_count = sum(1 for paper in papers if paper["snapshot_present"])
     authority_mode, authority_reason = _phase0_authority_summary(
         paper_count=len(papers),
+        formal_db_paper_count=formal_db_paper_count,
         snapshot_paper_count=snapshot_paper_count,
         db_configured=bool(db_runtime["configured"]),
     )
@@ -1465,8 +1520,12 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
             "row_counts": row_counts,
             "snapshot_names": snapshot_names,
             "paper_count": len(papers),
+            "formal_db_paper_count": formal_db_paper_count,
             "snapshot_paper_count": snapshot_paper_count,
             "legacy_file_paper_count": len(papers) - snapshot_paper_count,
+            "formal_db_coverage_ratio": (
+                formal_db_paper_count / len(papers) if papers else 0.0
+            ),
             "snapshot_coverage_ratio": (
                 snapshot_paper_count / len(papers) if papers else 0.0
             ),
@@ -1705,9 +1764,9 @@ def _export_phase0_prd_tree(
     cross_source_flag_items: list[dict[str, Any]] | None = None,
 ) -> list[str]:
     phase0_paper_dir = run_dir / "phase0" / "papers" / paper_id
-    text_blocks_path = phase0_paper_dir / "text_blocks.json"
-    raw_tables_path = phase0_paper_dir / "raw_tables.json"
-    raw_images_path = phase0_paper_dir / "raw_images.json"
+    text_path = phase0_paper_dir / "text.json"
+    tables_path = phase0_paper_dir / "tables.json"
+    visuals_path = phase0_paper_dir / "visuals.json"
     block_index_path = phase0_paper_dir / "block_index.json"
     clean_texts_path = phase0_paper_dir / "clean_texts.json"
     clean_images_path = phase0_paper_dir / "clean_images.json"
@@ -1715,16 +1774,16 @@ def _export_phase0_prd_tree(
     fused_chunks_path = phase0_paper_dir / "fused_chunks.json"
     chunk_fusion_debug_path = phase0_paper_dir / "chunk_fusion_debug.json"
     cross_source_flags_path = phase0_paper_dir / "cross_source_flags.json"
-    _write_validated_json(text_blocks_path, text_payload, "phase0-text")
+    _write_validated_json(text_path, text_payload, "phase0-text")
     save_json(
-        raw_tables_path,
+        tables_path,
         {
             "run_id": text_payload["run_id"],
             "paper_id": paper_id,
             "items": text_payload.get("tables", []),
         },
     )
-    _write_validated_json(raw_images_path, visuals_payload, "phase0-visuals")
+    _write_validated_json(visuals_path, visuals_payload, "phase0-visuals")
     save_json(
         block_index_path,
         {
@@ -1755,9 +1814,9 @@ def _export_phase0_prd_tree(
         },
     )
     return [
-        _as_posix(text_blocks_path),
-        _as_posix(raw_tables_path),
-        _as_posix(raw_images_path),
+        _as_posix(text_path),
+        _as_posix(tables_path),
+        _as_posix(visuals_path),
         _as_posix(block_index_path),
         _as_posix(clean_texts_path),
         _as_posix(clean_images_path),
@@ -2382,9 +2441,15 @@ def _build_structured_phase0_payloads(
         normalize_text_surface,
     )
 
-    text_rows_by_block = {row.block_id: row for row in outputs.clean_texts}
-    raw_tables_by_id = {row.raw_table_id: row for row in outputs.raw_tables}
-    raw_images_by_id = {row.raw_image_id: row for row in outputs.raw_images}
+    text_rows_by_block = {
+        row.canonical_text_node_id: row for row in outputs.clean_texts
+    }
+    canonical_tables_by_id = {
+        row.canonical_table_bundle_id: row for row in outputs.canonical_table_bundles
+    }
+    canonical_images_by_id = {
+        row.canonical_image_bundle_id: row for row in outputs.canonical_image_bundles
+    }
     page_text_positions: dict[int, list[tuple[int, str]]] = {}
     for index_row in outputs.block_index:
         if index_row.ref_type != "canonical_text_node":
@@ -2474,10 +2539,10 @@ def _build_structured_phase0_payloads(
             str((row.payload or {}).get("raw_heading") or row.cleaned_text[:80])
         )
         section_text = normalize_text_surface(row.cleaned_text)
-        section_id = row.block_id
+        section_id = row.canonical_text_node_id
         paragraphs.append(
             {
-                "paragraph_id": row.block_id,
+                "paragraph_id": row.canonical_text_node_id,
                 "section_id": section_id,
                 "section_heading": heading,
                 "section_type": row.section_type,
@@ -2502,7 +2567,7 @@ def _build_structured_phase0_payloads(
                 "priority": row.priority,
                 "order": order,
                 "text": section_text,
-                "paragraph_ids": [row.block_id],
+                "paragraph_ids": [row.canonical_text_node_id],
                 "start_line": None,
                 "end_line": None,
                 "skip_reason": None,
@@ -2516,19 +2581,19 @@ def _build_structured_phase0_payloads(
     for row in outputs.clean_tables:
         payload = row.payload or {}
         structured_data = row.structured_data or {}
-        raw_table = raw_tables_by_id.get(row.raw_table_id)
-        source_block_id = payload.get("source_block_id") or (
-            raw_table.block_id if raw_table else None
+        canonical_table = canonical_tables_by_id.get(row.canonical_table_bundle_id)
+        source_block_id = payload.get("source_text_node_id") or (
+            canonical_table.source_text_node_id if canonical_table else None
         )
         page_index = payload.get("page_index") or (
-            raw_table.payload.get("page_index") if raw_table else None
+            canonical_table.page_index if canonical_table else None
         )
         table_position = next(
             (
                 index_row.position
                 for index_row in outputs.block_index
                 if index_row.ref_type == "canonical_table_bundle"
-                and index_row.ref_id == row.raw_table_id
+                and index_row.ref_id == row.canonical_table_bundle_id
             ),
             None,
         )
@@ -2572,19 +2637,19 @@ def _build_structured_phase0_payloads(
     for row in outputs.clean_images:
         payload = row.payload or {}
         structured_data = row.structured_data or {}
-        raw_image = raw_images_by_id.get(row.raw_image_id)
-        source_block_id = payload.get("source_block_id") or (
-            raw_image.block_id if raw_image else None
+        canonical_image = canonical_images_by_id.get(row.canonical_image_bundle_id)
+        source_block_id = payload.get("source_text_node_id") or (
+            canonical_image.source_text_node_id if canonical_image else None
         )
         page_index = payload.get("page_index") or (
-            raw_image.payload.get("page_index") if raw_image else None
+            canonical_image.page_index if canonical_image else None
         )
         image_position = next(
             (
                 index_row.position
                 for index_row in outputs.block_index
                 if index_row.ref_type == "canonical_image_bundle"
-                and index_row.ref_id == row.raw_image_id
+                and index_row.ref_id == row.canonical_image_bundle_id
             ),
             None,
         )
@@ -2596,8 +2661,8 @@ def _build_structured_phase0_payloads(
         image_path = str(
             structured_data.get("relative_path")
             or structured_data.get("image_path")
-            or (raw_image.payload.get("relative_path") if raw_image else "")
-            or (raw_image.file_path if raw_image else "")
+            or (canonical_image.payload.get("relative_path") if canonical_image else "")
+            or (canonical_image.image_path if canonical_image else "")
             or ""
         )
         caption = normalize_text_surface(
@@ -2609,7 +2674,7 @@ def _build_structured_phase0_payloads(
         figures.append(
             {
                 "figure_id": row.clean_image_id,
-                "image_id": row.raw_image_id,
+                "image_id": row.canonical_image_bundle_id,
                 "file": image_path,
                 "label": row.figure_type,
                 "caption": caption,
@@ -2690,23 +2755,24 @@ def _build_structured_phase0_payloads(
         "items": [
             {
                 "chunk_id": row.chunk_id,
-                "section_id": row.block_id,
+                "section_id": row.primary_text_node_id,
                 "source_type": "section",
                 "chunk_type": row.chunk_type,
-                "text": row.fused_text,
+                "text": row.chunk_text,
                 "char_start": 0,
-                "char_end": len(row.fused_text),
-                "word_count": len(row.fused_text.split()),
+                "char_end": len(row.chunk_text),
+                "word_count": len(row.chunk_text.split()),
                 "source_ref": {
-                    "section_id": row.block_id,
+                    "section_id": row.primary_text_node_id,
                     "merged_section_ids": list(
-                        row.payload.get("source_block_ids") or [row.block_id]
+                        row.payload.get("source_block_ids")
+                        or [row.primary_text_node_id]
                     ),
                     "heading": next(
                         (
                             section["heading"]
                             for section in sections
-                            if section["section_id"] == row.block_id
+                            if section["section_id"] == row.primary_text_node_id
                         ),
                         "",
                     ),
@@ -2714,7 +2780,7 @@ def _build_structured_phase0_payloads(
                         (
                             section["heading_norm"]
                             for section in sections
-                            if section["section_id"] == row.block_id
+                            if section["section_id"] == row.primary_text_node_id
                         ),
                         "",
                     ),
@@ -4055,7 +4121,7 @@ def run_phase0(
             chunk_fusion_debug_payload = build_chunk_fusion_debug_artifact(
                 run_id=run_id,
                 paper_id=paper["paper_id"],
-                text_blocks=outputs.text_blocks,
+                canonical_text_nodes=outputs.canonical_text_nodes,
                 block_index=outputs.block_index,
                 clean_texts=outputs.clean_texts,
                 clean_tables=outputs.clean_tables,

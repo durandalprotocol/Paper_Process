@@ -7,8 +7,8 @@ from typing import Any
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
+    CanonicalTableBundlesPhysicalSplittingRecord,
     CleanTablesTableStructuringRecord,
-    RawTablesPhysicalSplittingRecord,
 )
 from server.stages.structured_preprocess.numeric_utils import extract_datapoints
 from server.stages.structured_preprocess.text_normalization import (
@@ -33,37 +33,40 @@ def run_table_structuring(
     *,
     run_id: str,
     paper_id: str,
-    raw_tables: list[RawTablesPhysicalSplittingRecord],
+    canonical_table_bundles: list[CanonicalTableBundlesPhysicalSplittingRecord],
     provider_context: StructuredPreprocessProviderContext | None = None,
 ) -> list[CleanTablesTableStructuringRecord]:
     modeled: dict[str, dict[str, Any]] = {}
-    if raw_tables:
-        max_workers = min(len(raw_tables), DEFAULT_TABLE_WORKERS)
+    if canonical_table_bundles:
+        max_workers = min(len(canonical_table_bundles), DEFAULT_TABLE_WORKERS)
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             future_map = {
                 executor.submit(
                     _structure_single_table,
-                    raw_table=raw_table,
+                    canonical_table_bundle=canonical_table_bundle,
                     provider_context=provider_context,
-                ): raw_table.raw_table_id
-                for raw_table in raw_tables
+                ): canonical_table_bundle.canonical_table_bundle_id
+                for canonical_table_bundle in canonical_table_bundles
             }
-            for future, raw_table_id in future_map.items():
-                modeled[raw_table_id] = future.result()
+            for future, canonical_table_bundle_id in future_map.items():
+                modeled[canonical_table_bundle_id] = future.result()
 
     rows: list[CleanTablesTableStructuringRecord] = []
-    for raw_table in raw_tables:
-        modeled_table = modeled.get(raw_table.raw_table_id) or _fallback_table_payload(
-            raw_table
-        )
+    for canonical_table_bundle in canonical_table_bundles:
+        modeled_table = modeled.get(
+            canonical_table_bundle.canonical_table_bundle_id
+        ) or _fallback_table_payload(canonical_table_bundle)
         rows.append(
             CleanTablesTableStructuringRecord(
                 clean_table_id=_stable_uuid(
-                    run_id, paper_id, "clean-table", raw_table.raw_table_id
+                    run_id,
+                    paper_id,
+                    "clean-table",
+                    canonical_table_bundle.canonical_table_bundle_id,
                 ),
                 run_id=run_id,
                 paper_id=paper_id,
-                canonical_table_bundle_id=raw_table.raw_table_id,
+                canonical_table_bundle_id=canonical_table_bundle.canonical_table_bundle_id,
                 table_type=str(modeled_table.get("table_type") or "html_table"),
                 caption=str(modeled_table.get("caption") or ""),
                 summary=str(
@@ -73,9 +76,9 @@ def run_table_structuring(
                 key_datapoints=list(modeled_table.get("key_datapoints") or []),
                 text_rendering=str(modeled_table.get("text_rendering") or ""),
                 payload={
-                    "source_block_id": raw_table.block_id,
-                    "page_index": raw_table.payload.get("page_index"),
-                    "bbox": raw_table.payload.get("bbox"),
+                    "source_text_node_id": canonical_table_bundle.source_text_node_id,
+                    "page_index": canonical_table_bundle.page_index,
+                    "bbox": canonical_table_bundle.bbox_norm,
                     "quality_flags": list(modeled_table.get("quality_flags") or []),
                     "provider_route": dict(modeled_table.get("provider_route") or {}),
                     "provider_tier": modeled_table.get("provider_tier", "L1"),
@@ -92,10 +95,10 @@ def run_table_structuring(
 
 def _structure_single_table(
     *,
-    raw_table: RawTablesPhysicalSplittingRecord,
+    canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
-    fallback = _fallback_table_payload(raw_table)
+    fallback = _fallback_table_payload(canonical_table_bundle)
     if provider_context is None:
         fallback["fallback_reason"] = "no_provider_context"
         return fallback
@@ -105,12 +108,14 @@ def _structure_single_table(
                 "You are the StructuredPreprocess TableStructuring module. "
                 "Return JSON only. Preserve table numbers exactly and produce concise scientific summaries."
             ),
-            user_content=_table_prompt(raw_table, fallback),
+            user_content=_table_prompt(canonical_table_bundle, fallback),
             expected_json_keys=("headers", "rows", "summary"),
             max_tokens=1100,
             retry_attempts=1,
         )
-        normalized = _normalize_table_model_payload(payload, raw_table, fallback)
+        normalized = _normalize_table_model_payload(
+            payload, canonical_table_bundle, fallback
+        )
         normalized["provider_route"] = provider_context.l1_route_summary()
         normalized["provider_tier"] = provider_context.l1_route_summary().get(
             "provider_tier", "L1"
@@ -129,10 +134,10 @@ def _structure_single_table(
 
 
 def _fallback_table_payload(
-    raw_table: RawTablesPhysicalSplittingRecord,
+    canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
 ) -> dict[str, Any]:
     parsed_rows = []
-    for raw_row in ROW_RE.findall(raw_table.raw_html):
+    for raw_row in ROW_RE.findall(canonical_table_bundle.raw_html):
         parsed_rows.append(
             [
                 normalize_text_surface(_clean_html(cell))
@@ -141,24 +146,24 @@ def _fallback_table_payload(
         )
     headers = parsed_rows[0] if parsed_rows else []
     body = parsed_rows[1:] if len(parsed_rows) > 1 else []
-    caption = normalize_text_surface(raw_table.caption or "")
-    footnote = normalize_text_surface(
-        str(raw_table.payload.get("table_footnote") or "")
-    )
+    caption = normalize_text_surface(canonical_table_bundle.caption_text or "")
+    footnote = normalize_text_surface(str(canonical_table_bundle.footnote_text or ""))
     text_rendering = _build_text_rendering(caption, headers, body, footnote)
     summary = normalize_text_surface(
         text_rendering[:1000] or (caption or "table summary unavailable")
     )
     quality_flags = [] if parsed_rows else ["table_parse_partial"]
     return {
-        "table_type": str(raw_table.payload.get("table_type") or "html_table"),
+        "table_type": str(
+            canonical_table_bundle.payload.get("table_type") or "html_table"
+        ),
         "caption": caption,
         "summary": summary,
         "structured_data": {
             "headers": headers,
             "rows": body,
             "footnote": footnote,
-            "image_source_path": raw_table.payload.get("image_source_path"),
+            "image_source_path": canonical_table_bundle.image_path,
         },
         "key_datapoints": extract_datapoints(text_rendering),
         "text_rendering": text_rendering,
@@ -176,7 +181,8 @@ def _fallback_table_payload(
 
 
 def _table_prompt(
-    raw_table: RawTablesPhysicalSplittingRecord, fallback: dict[str, Any]
+    canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
+    fallback: dict[str, Any],
 ) -> str:
     structured_data = fallback.get("structured_data") or {}
     return (
@@ -187,13 +193,13 @@ def _table_prompt(
         f"footnote: {structured_data.get('footnote', '')}\n"
         f"local_headers: {structured_data.get('headers', [])}\n"
         f"local_rows: {(structured_data.get('rows', []) or [])[:12]}\n"
-        f"raw_html:\n{str(raw_table.raw_html or '')[:5000]}"
+        f"raw_html:\n{str(canonical_table_bundle.raw_html or '')[:5000]}"
     )
 
 
 def _normalize_table_model_payload(
     payload: Any,
-    raw_table: RawTablesPhysicalSplittingRecord,
+    canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
     fallback: dict[str, Any],
 ) -> dict[str, Any]:
     data = payload if isinstance(payload, dict) else {}
@@ -221,7 +227,7 @@ def _normalize_table_model_payload(
     return {
         "table_type": str(
             data.get("table_type")
-            or raw_table.payload.get("table_type")
+            or canonical_table_bundle.payload.get("table_type")
             or "html_table"
         ),
         "caption": caption,

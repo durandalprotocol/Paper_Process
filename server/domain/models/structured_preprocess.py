@@ -29,14 +29,6 @@ class CanonicalTextNodesPhysicalSplittingRecord:
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
 
-    @property
-    def block_id(self) -> str:
-        return self.canonical_text_node_id
-
-    @property
-    def block_index(self) -> int:
-        return self.node_order
-
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -60,20 +52,8 @@ class CanonicalTableBundlesPhysicalSplittingRecord:
     updated_at: str = field(default_factory=utc_now)
 
     @property
-    def raw_table_id(self) -> str:
-        return self.canonical_table_bundle_id
-
-    @property
-    def caption(self) -> str | None:
-        return self.caption_text
-
-    @property
-    def block_id(self) -> str | None:
+    def source_text_node_id(self) -> str | None:
         return self.payload.get("source_text_node_id")
-
-    @property
-    def table_index(self) -> int:
-        return self.table_order
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -98,24 +78,8 @@ class CanonicalImageBundlesPhysicalSplittingRecord:
     updated_at: str = field(default_factory=utc_now)
 
     @property
-    def raw_image_id(self) -> str:
-        return self.canonical_image_bundle_id
-
-    @property
-    def file_path(self) -> str:
-        return str(self.image_path or "")
-
-    @property
-    def caption(self) -> str | None:
-        return self.caption_text
-
-    @property
-    def block_id(self) -> str | None:
+    def source_text_node_id(self) -> str | None:
         return self.payload.get("source_text_node_id")
-
-    @property
-    def image_index(self) -> int:
-        return self.image_order
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -136,7 +100,7 @@ class BlockIndexPhysicalSplittingRecord:
     created_at: str = field(default_factory=utc_now)
 
     @property
-    def block_id(self) -> str | None:
+    def source_text_node_id(self) -> str | None:
         return self.payload.get("source_text_node_id")
 
     def to_dict(self) -> dict[str, Any]:
@@ -160,10 +124,6 @@ class CleanTextsTextCleaningRecord:
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
 
-    @property
-    def block_id(self) -> str:
-        return self.canonical_text_node_id
-
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -183,10 +143,6 @@ class CleanTablesTableStructuringRecord:
     payload: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
-
-    @property
-    def raw_table_id(self) -> str:
-        return self.canonical_table_bundle_id
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -208,10 +164,6 @@ class CleanImagesImageUnderstandingRecord:
     payload: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
-
-    @property
-    def raw_image_id(self) -> str:
-        return self.canonical_image_bundle_id
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -242,22 +194,10 @@ class FusedChunksChunkFusionRecord:
     updated_at: str = field(default_factory=utc_now)
 
     @property
-    def block_id(self) -> str:
+    def primary_text_node_id(self) -> str:
         if self.source_text_node_ids:
             return self.source_text_node_ids[0]
         return str(self.payload.get("primary_text_node_id") or "")
-
-    @property
-    def fused_text(self) -> str:
-        return self.chunk_text
-
-    @property
-    def embedded_tables(self) -> list[str]:
-        return self.source_table_bundle_ids
-
-    @property
-    def embedded_figures(self) -> list[str]:
-        return self.source_image_bundle_ids
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -281,10 +221,6 @@ class CrossSourceFlagsCrossSourceValidationRecord:
     payload: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
 
-    @property
-    def chunk_id(self) -> str:
-        return self.chunk_ref
-
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -300,18 +236,6 @@ class StructuredPreprocessOutputSet:
     clean_images: list[CleanImagesImageUnderstandingRecord]
     fused_chunks: list[FusedChunksChunkFusionRecord]
     cross_source_flags: list[CrossSourceFlagsCrossSourceValidationRecord]
-
-    @property
-    def text_blocks(self) -> list[CanonicalTextNodesPhysicalSplittingRecord]:
-        return self.canonical_text_nodes
-
-    @property
-    def raw_tables(self) -> list[CanonicalTableBundlesPhysicalSplittingRecord]:
-        return self.canonical_table_bundles
-
-    @property
-    def raw_images(self) -> list[CanonicalImageBundlesPhysicalSplittingRecord]:
-        return self.canonical_image_bundles
 
     def count_summary(self) -> dict[str, int]:
         return {
@@ -329,8 +253,3 @@ class StructuredPreprocessOutputSet:
             "fused_chunks_chunk_fusion": len(self.fused_chunks),
             "cross_source_flags_cross_source_validation": len(self.cross_source_flags),
         }
-
-
-TextBlocksPhysicalSplittingRecord = CanonicalTextNodesPhysicalSplittingRecord
-RawTablesPhysicalSplittingRecord = CanonicalTableBundlesPhysicalSplittingRecord
-RawImagesPhysicalSplittingRecord = CanonicalImageBundlesPhysicalSplittingRecord

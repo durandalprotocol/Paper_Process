@@ -32,7 +32,7 @@ class ParseAuthorityBundle:
     type_counts: dict[str, int]
 
 
-def load_parse_authority(parse_root: Path) -> ParseAuthorityBundle:
+def _load_parse_authority(parse_root: Path) -> ParseAuthorityBundle:
     full_markdown_path = parse_root.joinpath("full.md")
     full_markdown = (
         full_markdown_path.read_text(encoding="utf-8")

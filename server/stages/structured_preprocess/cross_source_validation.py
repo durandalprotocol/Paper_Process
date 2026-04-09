@@ -32,9 +32,9 @@ def run_cross_source_validation(
     fused_chunks: list[FusedChunksChunkFusionRecord],
     provider_context: StructuredPreprocessProviderContext | None = None,
 ) -> list[CrossSourceFlagsCrossSourceValidationRecord]:
-    text_by_block = {item.block_id: item for item in clean_texts}
-    table_by_raw = {item.raw_table_id: item for item in clean_tables}
-    image_by_raw = {item.raw_image_id: item for item in clean_images}
+    text_by_node = {item.canonical_text_node_id: item for item in clean_texts}
+    table_by_bundle = {item.canonical_table_bundle_id: item for item in clean_tables}
+    image_by_bundle = {item.canonical_image_bundle_id: item for item in clean_images}
     modeled_flags: dict[str, list[dict[str, Any]]] = {}
     if fused_chunks:
         max_workers = min(len(fused_chunks), 8)
@@ -43,16 +43,16 @@ def run_cross_source_validation(
                 executor.submit(
                     _validate_single_chunk,
                     chunk=chunk,
-                    clean_text=text_by_block.get(chunk.block_id),
+                    clean_text=text_by_node.get(chunk.primary_text_node_id),
                     linked_tables=[
-                        table_by_raw[raw_id]
-                        for raw_id in chunk.embedded_tables
-                        if raw_id in table_by_raw
+                        table_by_bundle[bundle_id]
+                        for bundle_id in chunk.source_table_bundle_ids
+                        if bundle_id in table_by_bundle
                     ],
                     linked_images=[
-                        image_by_raw[raw_id]
-                        for raw_id in chunk.embedded_figures
-                        if raw_id in image_by_raw
+                        image_by_bundle[bundle_id]
+                        for bundle_id in chunk.source_image_bundle_ids
+                        if bundle_id in image_by_bundle
                     ],
                     provider_context=provider_context,
                 ): chunk.chunk_id
@@ -186,10 +186,10 @@ def _normalize_flag_payload(
                     "severity": severity
                     if severity in {"info", "warning", "high", "unknown"}
                     else "unknown",
-                    "text_block_ref": chunk.block_id,
+                    "primary_text_node_id": chunk.primary_text_node_id,
                     "text_node_refs": chunk.source_text_node_ids,
-                    "table_refs": chunk.embedded_tables,
-                    "image_refs": chunk.embedded_figures,
+                    "table_refs": chunk.source_table_bundle_ids,
+                    "image_refs": chunk.source_image_bundle_ids,
                     "suggested_action": str(
                         item.get("suggested_action") or "review source alignment"
                     )[:240],
@@ -229,10 +229,10 @@ def _heuristic_chunk_flags(
                 "payload": {
                     "flag_type": "unresolved_cross_source_reference",
                     "severity": "warning",
-                    "text_block_ref": chunk.block_id,
+                    "primary_text_node_id": chunk.primary_text_node_id,
                     "text_node_refs": chunk.source_text_node_ids,
-                    "table_refs": chunk.embedded_tables,
-                    "image_refs": chunk.embedded_figures,
+                    "table_refs": chunk.source_table_bundle_ids,
+                    "image_refs": chunk.source_image_bundle_ids,
                     "suggested_action": "review PhysicalSplitting linkage",
                     "provider_tier": "heuristic",
                     "model_backed": False,
@@ -256,10 +256,10 @@ def _heuristic_chunk_flags(
                 "payload": {
                     "flag_type": "text_cross_source_mismatch",
                     "severity": "warning",
-                    "text_block_ref": chunk.block_id,
+                    "primary_text_node_id": chunk.primary_text_node_id,
                     "text_node_refs": chunk.source_text_node_ids,
-                    "table_refs": chunk.embedded_tables,
-                    "image_refs": chunk.embedded_figures,
+                    "table_refs": chunk.source_table_bundle_ids,
+                    "image_refs": chunk.source_image_bundle_ids,
                     "comparison_pool": sorted(comparison_pool),
                     "provider_tier": "heuristic",
                     "model_backed": False,

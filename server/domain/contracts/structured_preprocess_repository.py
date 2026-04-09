@@ -12,10 +12,7 @@ from server.domain.models.structured_preprocess import (
     CleanTextsTextCleaningRecord,
     CrossSourceFlagsCrossSourceValidationRecord,
     FusedChunksChunkFusionRecord,
-    RawImagesPhysicalSplittingRecord,
-    RawTablesPhysicalSplittingRecord,
     StructuredPreprocessOutputSet,
-    TextBlocksPhysicalSplittingRecord,
 )
 
 
@@ -27,10 +24,6 @@ class StructuredPreprocessRepository(Protocol):
         rows: list[CanonicalTextNodesPhysicalSplittingRecord],
     ) -> None: ...
 
-    def replace_text_blocks_physical_splitting(
-        self, run_id: str, paper_id: str, rows: list[TextBlocksPhysicalSplittingRecord]
-    ) -> None: ...
-
     def replace_canonical_table_bundles_physical_splitting(
         self,
         run_id: str,
@@ -38,19 +31,11 @@ class StructuredPreprocessRepository(Protocol):
         rows: list[CanonicalTableBundlesPhysicalSplittingRecord],
     ) -> None: ...
 
-    def replace_raw_tables_physical_splitting(
-        self, run_id: str, paper_id: str, rows: list[RawTablesPhysicalSplittingRecord]
-    ) -> None: ...
-
     def replace_canonical_image_bundles_physical_splitting(
         self,
         run_id: str,
         paper_id: str,
         rows: list[CanonicalImageBundlesPhysicalSplittingRecord],
-    ) -> None: ...
-
-    def replace_raw_images_physical_splitting(
-        self, run_id: str, paper_id: str, rows: list[RawImagesPhysicalSplittingRecord]
     ) -> None: ...
 
     def replace_block_index_physical_splitting(

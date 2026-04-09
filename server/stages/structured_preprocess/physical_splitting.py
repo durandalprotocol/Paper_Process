@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
@@ -11,6 +12,7 @@ from server.domain.models.structured_preprocess import (
 from server.stages.structured_preprocess.parse_authority import (
     ParseAuthorityBundle,
     ParseAuthorityItem,
+    _load_parse_authority,
     extract_caption,
     extract_text,
 )
@@ -24,6 +26,44 @@ SKIP_TYPES = {"page_header", "page_footer", "page_number"}
 
 def _stable_uuid(*parts: object) -> str:
     return str(uuid5(NAMESPACE_URL, "::".join(str(part) for part in parts)))
+
+
+def inspect_parse_root(parse_root: Path) -> dict[str, object]:
+    required = [
+        "full_markdown",
+        "content_list_v2",
+        "flat_content_lists",
+        "layout",
+        "model_jsons",
+        "images_dir",
+    ]
+    available: list[str] = []
+    if parse_root.joinpath("full.md").exists():
+        available.append("full_markdown")
+    if parse_root.joinpath("content_list_v2.json").exists():
+        available.append("content_list_v2")
+    if sorted(parse_root.glob("*_content_list.json")):
+        available.append("flat_content_lists")
+    if parse_root.joinpath("layout.json").exists():
+        available.append("layout")
+    if sorted(parse_root.glob("*_model.json")):
+        available.append("model_jsons")
+    if parse_root.joinpath("images").exists():
+        available.append("images_dir")
+    model_files = sorted(parse_root.glob("*_model.json"))
+    flat_content_lists = sorted(parse_root.glob("*_content_list.json"))
+    return {
+        "workspace_path": parse_root.as_posix(),
+        "required_structured_keys": required,
+        "available_structured_keys": available,
+        "ready_for_structured_preprocess": all(key in available for key in required),
+        "full_md_exists": parse_root.joinpath("full.md").exists(),
+        "content_list_exists": parse_root.joinpath("content_list_v2.json").exists(),
+        "layout_exists": parse_root.joinpath("layout.json").exists(),
+        "flat_content_list_count": len(flat_content_lists),
+        "model_file_count": len(model_files),
+        "images_dir_exists": parse_root.joinpath("images").exists(),
+    }
 
 
 def run_physical_splitting(
@@ -277,6 +317,18 @@ def run_physical_splitting(
         canonical_image_bundles,
         block_index,
     )
+
+
+def run_physical_splitting_from_parse_root(
+    *, run_id: str, paper_id: str, parse_root: Path
+) -> tuple[
+    list[CanonicalTextNodesPhysicalSplittingRecord],
+    list[CanonicalTableBundlesPhysicalSplittingRecord],
+    list[CanonicalImageBundlesPhysicalSplittingRecord],
+    list[BlockIndexPhysicalSplittingRecord],
+]:
+    authority = _load_parse_authority(parse_root)
+    return run_physical_splitting(run_id=run_id, paper_id=paper_id, authority=authority)
 
 
 def _resolve_source_text_node_id(

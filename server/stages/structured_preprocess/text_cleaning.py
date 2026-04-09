@@ -7,8 +7,8 @@ from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
     BlockIndexPhysicalSplittingRecord,
+    CanonicalTextNodesPhysicalSplittingRecord,
     CleanTextsTextCleaningRecord,
-    TextBlocksPhysicalSplittingRecord,
 )
 from server.stages.structured_preprocess.text_normalization import (
     normalize_heading_token,
@@ -93,13 +93,16 @@ def run_text_cleaning(
     *,
     run_id: str,
     paper_id: str,
-    text_blocks: list[TextBlocksPhysicalSplittingRecord],
+    canonical_text_nodes: list[CanonicalTextNodesPhysicalSplittingRecord],
     block_index: list[BlockIndexPhysicalSplittingRecord],
     provider_context: StructuredPreprocessProviderContext | None = None,
 ) -> list[CleanTextsTextCleaningRecord]:
     refs_by_block: dict[str, dict[str, list[str]]] = {}
     for index_row in block_index:
-        if not index_row.block_id or index_row.ref_type == "canonical_text_node":
+        if (
+            not index_row.source_text_node_id
+            or index_row.ref_type == "canonical_text_node"
+        ):
             continue
         ref_bucket = (
             "table"
@@ -110,11 +113,11 @@ def run_text_cleaning(
         )
         if ref_bucket is None:
             continue
-        refs_by_block.setdefault(index_row.block_id, {"table": [], "image": []})[
-            ref_bucket
-        ].append(index_row.ref_id)
+        refs_by_block.setdefault(
+            index_row.source_text_node_id, {"table": [], "image": []}
+        )[ref_bucket].append(index_row.ref_id)
 
-    ordered_blocks = sorted(text_blocks, key=lambda item: item.block_index)
+    ordered_blocks = sorted(canonical_text_nodes, key=lambda item: item.node_order)
     live_outputs: dict[str, dict[str, Any]] = {}
     if ordered_blocks:
         max_workers = min(len(ordered_blocks), DEFAULT_TEXT_CLEANING_WORKERS)
@@ -124,10 +127,10 @@ def run_text_cleaning(
                     _prepare_block_semantics,
                     block=block,
                     linked_refs=refs_by_block.get(
-                        block.block_id, {"table": [], "image": []}
+                        block.canonical_text_node_id, {"table": [], "image": []}
                     ),
                     provider_context=provider_context,
-                ): block.block_id
+                ): block.canonical_text_node_id
                 for block in ordered_blocks
             }
             for future, block_id in future_map.items():
@@ -137,14 +140,14 @@ def run_text_cleaning(
     current_section_family: str | None = None
     pending_metadata_heading: str | None = None
     for block in ordered_blocks:
-        live_output = live_outputs.get(block.block_id) or {}
+        live_output = live_outputs.get(block.canonical_text_node_id) or {}
         cleaned = _normalize_text(block.raw_text)
         authority_type = str(block.payload.get("authority_type") or "").lower()
         is_heading_like = _is_heading_like(cleaned, authority_type=authority_type)
         section_type = _deterministic_section_type(
             cleaned,
             authority_type=authority_type,
-            block_index=block.block_index,
+            block_index=block.node_order,
             current_section_family=current_section_family,
             pending_metadata_heading=pending_metadata_heading,
             is_heading_like=is_heading_like,
@@ -158,7 +161,9 @@ def run_text_cleaning(
         content_nature = _normalized_content_nature(
             live_output.get("content_nature"), cleaned, section_type, priority
         )
-        linked_refs = refs_by_block.get(block.block_id, {"table": [], "image": []})
+        linked_refs = refs_by_block.get(
+            block.canonical_text_node_id, {"table": [], "image": []}
+        )
         table_slots = _normalized_slots(
             live_output.get("table_slots"), cleaned, "table", linked_refs["table"]
         )
@@ -176,11 +181,11 @@ def run_text_cleaning(
         rows.append(
             CleanTextsTextCleaningRecord(
                 clean_text_id=_stable_uuid(
-                    run_id, paper_id, "clean-text", block.block_id
+                    run_id, paper_id, "clean-text", block.canonical_text_node_id
                 ),
                 run_id=run_id,
                 paper_id=paper_id,
-                canonical_text_node_id=block.block_id,
+                canonical_text_node_id=block.canonical_text_node_id,
                 cleaned_text=cleaned,
                 section_type=section_type,
                 priority=priority,
@@ -220,7 +225,7 @@ def run_text_cleaning(
 
 def _prepare_block_semantics(
     *,
-    block: TextBlocksPhysicalSplittingRecord,
+    block: CanonicalTextNodesPhysicalSplittingRecord,
     linked_refs: dict[str, list[str]],
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
@@ -278,7 +283,7 @@ def _prepare_block_semantics(
 
 
 def _text_cleaning_prompt(
-    block: TextBlocksPhysicalSplittingRecord,
+    block: CanonicalTextNodesPhysicalSplittingRecord,
     cleaned_text: str,
     linked_refs: dict[str, list[str]],
 ) -> str:

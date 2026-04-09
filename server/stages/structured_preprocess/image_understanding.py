@@ -6,8 +6,8 @@ from typing import Any
 from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
+    CanonicalImageBundlesPhysicalSplittingRecord,
     CleanImagesImageUnderstandingRecord,
-    RawImagesPhysicalSplittingRecord,
 )
 from server.stages.structured_preprocess.numeric_utils import extract_datapoints
 from server.stages.structured_preprocess.text_normalization import (
@@ -27,37 +27,40 @@ def run_image_understanding(
     *,
     run_id: str,
     paper_id: str,
-    raw_images: list[RawImagesPhysicalSplittingRecord],
+    canonical_image_bundles: list[CanonicalImageBundlesPhysicalSplittingRecord],
     provider_context: StructuredPreprocessProviderContext | None = None,
 ) -> list[CleanImagesImageUnderstandingRecord]:
     modeled: dict[str, dict[str, Any]] = {}
-    if raw_images:
-        max_workers = min(len(raw_images), 6)
+    if canonical_image_bundles:
+        max_workers = min(len(canonical_image_bundles), 6)
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             future_map = {
                 executor.submit(
                     _understand_single_image,
-                    raw_image=raw_image,
+                    canonical_image_bundle=canonical_image_bundle,
                     provider_context=provider_context,
-                ): raw_image.raw_image_id
-                for raw_image in raw_images
+                ): canonical_image_bundle.canonical_image_bundle_id
+                for canonical_image_bundle in canonical_image_bundles
             }
-            for future, raw_image_id in future_map.items():
-                modeled[raw_image_id] = future.result()
+            for future, canonical_image_bundle_id in future_map.items():
+                modeled[canonical_image_bundle_id] = future.result()
 
     rows: list[CleanImagesImageUnderstandingRecord] = []
-    for raw_image in raw_images:
-        modeled_image = modeled.get(raw_image.raw_image_id) or _fallback_image_payload(
-            raw_image
-        )
+    for canonical_image_bundle in canonical_image_bundles:
+        modeled_image = modeled.get(
+            canonical_image_bundle.canonical_image_bundle_id
+        ) or _fallback_image_payload(canonical_image_bundle)
         rows.append(
             CleanImagesImageUnderstandingRecord(
                 clean_image_id=_stable_uuid(
-                    run_id, paper_id, "clean-image", raw_image.raw_image_id
+                    run_id,
+                    paper_id,
+                    "clean-image",
+                    canonical_image_bundle.canonical_image_bundle_id,
                 ),
                 run_id=run_id,
                 paper_id=paper_id,
-                canonical_image_bundle_id=raw_image.raw_image_id,
+                canonical_image_bundle_id=canonical_image_bundle.canonical_image_bundle_id,
                 figure_type=str(modeled_image.get("figure_type") or "general"),
                 has_data=bool(modeled_image.get("has_data")),
                 description=str(modeled_image.get("description") or ""),
@@ -68,9 +71,9 @@ def run_image_understanding(
                     modeled_image.get("extraction_confidence") or 0.5
                 ),
                 payload={
-                    "source_block_id": raw_image.block_id,
-                    "page_index": raw_image.payload.get("page_index"),
-                    "bbox": raw_image.payload.get("bbox"),
+                    "source_text_node_id": canonical_image_bundle.source_text_node_id,
+                    "page_index": canonical_image_bundle.page_index,
+                    "bbox": canonical_image_bundle.bbox_norm,
                     "quality_flags": list(modeled_image.get("quality_flags") or []),
                     "provider_route": dict(modeled_image.get("provider_route") or {}),
                     "ocr_route": dict(modeled_image.get("ocr_route") or {}),
@@ -88,11 +91,11 @@ def run_image_understanding(
 
 def _understand_single_image(
     *,
-    raw_image: RawImagesPhysicalSplittingRecord,
+    canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
-    fallback = _fallback_image_payload(raw_image)
-    path = Path(raw_image.file_path)
+    fallback = _fallback_image_payload(canonical_image_bundle)
+    path = Path(str(canonical_image_bundle.image_path or ""))
     if provider_context is None:
         fallback["fallback_reason"] = "no_provider_context"
         return fallback
@@ -107,7 +110,7 @@ def _understand_single_image(
                     "You are the StructuredPreprocess OCR module for scientific figures. "
                     "Return JSON only with visible text and rough figure hints."
                 ),
-                prompt=_ocr_prompt(raw_image),
+                prompt=_ocr_prompt(canonical_image_bundle),
                 image_path=path,
                 expected_json_keys=("extracted_text",),
                 max_tokens=700,
@@ -131,13 +134,15 @@ def _understand_single_image(
                 "You are the StructuredPreprocess ImageUnderstanding module. "
                 "Return JSON only using caption context plus OCR text from a scientific figure."
             ),
-            user_content=_image_understanding_prompt(raw_image, ocr_text, ocr_hint),
+            user_content=_image_understanding_prompt(
+                canonical_image_bundle, ocr_text, ocr_hint
+            ),
             expected_json_keys=("figure_type", "description", "conclusion"),
             max_tokens=900,
             retry_attempts=1,
         )
         normalized = _normalize_image_model_payload(
-            payload, raw_image, fallback, ocr_text, ocr_hint
+            payload, canonical_image_bundle, fallback, ocr_text, ocr_hint
         )
         normalized["quality_flags"] = list(
             dict.fromkeys([*normalized["quality_flags"], *ocr_flags])
@@ -162,13 +167,11 @@ def _understand_single_image(
 
 
 def _fallback_image_payload(
-    raw_image: RawImagesPhysicalSplittingRecord,
+    canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
 ) -> dict[str, Any]:
-    path = Path(raw_image.file_path)
-    caption = normalize_text_surface(raw_image.caption or "")
-    footnote = normalize_text_surface(
-        str(raw_image.payload.get("image_footnote") or "")
-    )
+    path = Path(str(canonical_image_bundle.image_path or ""))
+    caption = normalize_text_surface(canonical_image_bundle.caption_text or "")
+    footnote = normalize_text_surface(str(canonical_image_bundle.footnote_text or ""))
     figure_type = _infer_figure_type(caption)
     quality_flags = []
     if not path.exists():
@@ -188,8 +191,8 @@ def _fallback_image_payload(
         "structured_data": {
             "caption": caption,
             "footnote": footnote,
-            "image_path": raw_image.file_path,
-            "relative_path": raw_image.payload.get("relative_path"),
+            "image_path": str(canonical_image_bundle.image_path or ""),
+            "relative_path": canonical_image_bundle.payload.get("relative_path"),
         },
         "key_datapoints": key_datapoints,
         "text_rendering": text_rendering,
@@ -208,8 +211,10 @@ def _fallback_image_payload(
     }
 
 
-def _ocr_prompt(raw_image: RawImagesPhysicalSplittingRecord) -> str:
-    caption = normalize_text_surface(raw_image.caption or "")
+def _ocr_prompt(
+    canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
+) -> str:
+    caption = normalize_text_surface(canonical_image_bundle.caption_text or "")
     return (
         "Analyze one scientific figure image. Return JSON with keys: extracted_text, figure_type_hint, data_points, quality_flags. "
         f"Caption context: {caption or 'none'}"
@@ -217,12 +222,12 @@ def _ocr_prompt(raw_image: RawImagesPhysicalSplittingRecord) -> str:
 
 
 def _image_understanding_prompt(
-    raw_image: RawImagesPhysicalSplittingRecord, ocr_text: str, ocr_hint: str
+    canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
+    ocr_text: str,
+    ocr_hint: str,
 ) -> str:
-    caption = normalize_text_surface(raw_image.caption or "")
-    footnote = normalize_text_surface(
-        str(raw_image.payload.get("image_footnote") or "")
-    )
+    caption = normalize_text_surface(canonical_image_bundle.caption_text or "")
+    footnote = normalize_text_surface(canonical_image_bundle.footnote_text or "")
     return (
         "Analyze one scientific figure for StructuredPreprocess.ImageUnderstanding.\n"
         "Return a JSON object with keys: figure_type, description, conclusion, data_points, has_data, quality_flags.\n"
@@ -235,7 +240,7 @@ def _image_understanding_prompt(
 
 def _normalize_image_model_payload(
     payload: Any,
-    raw_image: RawImagesPhysicalSplittingRecord,
+    canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
     fallback: dict[str, Any],
     ocr_text: str,
     ocr_hint: str,

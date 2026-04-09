@@ -7,11 +7,11 @@ from uuid import NAMESPACE_URL, uuid5
 
 from server.domain.models.structured_preprocess import (
     BlockIndexPhysicalSplittingRecord,
+    CanonicalTextNodesPhysicalSplittingRecord,
     CleanImagesImageUnderstandingRecord,
     CleanTablesTableStructuringRecord,
     CleanTextsTextCleaningRecord,
     FusedChunksChunkFusionRecord,
-    TextBlocksPhysicalSplittingRecord,
 )
 from server.stages.structured_preprocess.text_normalization import (
     normalize_text_surface,
@@ -86,7 +86,7 @@ def run_chunk_fusion(
     *,
     run_id: str,
     paper_id: str,
-    text_blocks: list[TextBlocksPhysicalSplittingRecord],
+    canonical_text_nodes: list[CanonicalTextNodesPhysicalSplittingRecord],
     block_index: list[BlockIndexPhysicalSplittingRecord],
     clean_texts: list[CleanTextsTextCleaningRecord],
     clean_tables: list[CleanTablesTableStructuringRecord],
@@ -95,7 +95,7 @@ def run_chunk_fusion(
     rows, _ = _run_chunk_fusion_internal(
         run_id=run_id,
         paper_id=paper_id,
-        text_blocks=text_blocks,
+        canonical_text_nodes=canonical_text_nodes,
         block_index=block_index,
         clean_texts=clean_texts,
         clean_tables=clean_tables,
@@ -108,7 +108,7 @@ def build_chunk_fusion_debug_artifact(
     *,
     run_id: str,
     paper_id: str,
-    text_blocks: list[TextBlocksPhysicalSplittingRecord],
+    canonical_text_nodes: list[CanonicalTextNodesPhysicalSplittingRecord],
     block_index: list[BlockIndexPhysicalSplittingRecord],
     clean_texts: list[CleanTextsTextCleaningRecord],
     clean_tables: list[CleanTablesTableStructuringRecord],
@@ -117,7 +117,7 @@ def build_chunk_fusion_debug_artifact(
     _, debug_payload = _run_chunk_fusion_internal(
         run_id=run_id,
         paper_id=paper_id,
-        text_blocks=text_blocks,
+        canonical_text_nodes=canonical_text_nodes,
         block_index=block_index,
         clean_texts=clean_texts,
         clean_tables=clean_tables,
@@ -130,31 +130,36 @@ def _run_chunk_fusion_internal(
     *,
     run_id: str,
     paper_id: str,
-    text_blocks: list[TextBlocksPhysicalSplittingRecord],
+    canonical_text_nodes: list[CanonicalTextNodesPhysicalSplittingRecord],
     block_index: list[BlockIndexPhysicalSplittingRecord],
     clean_texts: list[CleanTextsTextCleaningRecord],
     clean_tables: list[CleanTablesTableStructuringRecord],
     clean_images: list[CleanImagesImageUnderstandingRecord],
 ) -> tuple[list[FusedChunksChunkFusionRecord], dict[str, object]]:
-    text_by_block = {item.block_id: item for item in clean_texts}
-    raw_text_by_block = {item.block_id: item for item in text_blocks}
-    table_by_raw = {item.raw_table_id: item for item in clean_tables}
-    image_by_raw = {item.raw_image_id: item for item in clean_images}
+    text_by_node = {item.canonical_text_node_id: item for item in clean_texts}
+    raw_text_by_node = {
+        item.canonical_text_node_id: item for item in canonical_text_nodes
+    }
+    table_by_bundle = {item.canonical_table_bundle_id: item for item in clean_tables}
+    image_by_bundle = {item.canonical_image_bundle_id: item for item in clean_images}
     table_refs_by_label = _build_label_lookup(
-        {raw_id: item.caption or item.summary for raw_id, item in table_by_raw.items()},
+        {
+            bundle_id: item.caption or item.summary
+            for bundle_id, item in table_by_bundle.items()
+        },
         token="table",
     )
     image_refs_by_label = _build_label_lookup(
         {
-            raw_id: item.description or item.text_rendering
-            for raw_id, item in image_by_raw.items()
+            bundle_id: item.description or item.text_rendering
+            for bundle_id, item in image_by_bundle.items()
         },
         token="figure",
     )
     ordered_block_index = sorted(block_index, key=_block_index_sort_key)
     refs_by_block: dict[str, dict[str, list[str]]] = {}
     for row in ordered_block_index:
-        if not row.block_id or row.ref_type == "canonical_text_node":
+        if not row.source_text_node_id or row.ref_type == "canonical_text_node":
             continue
         ref_bucket = (
             "table"
@@ -165,18 +170,20 @@ def _run_chunk_fusion_internal(
         )
         if ref_bucket is None:
             continue
-        refs_by_block.setdefault(row.block_id, {"table": [], "image": []})[
+        refs_by_block.setdefault(row.source_text_node_id, {"table": [], "image": []})[
             ref_bucket
         ].append(row.ref_id)
 
     units: list[_Unit] = []
-    ordered_text_blocks = sorted(text_blocks, key=lambda item: item.block_index)
+    ordered_text_blocks = sorted(canonical_text_nodes, key=lambda item: item.node_order)
     for raw_text in ordered_text_blocks:
-        clean_text = text_by_block.get(raw_text.block_id)
+        clean_text = text_by_node.get(raw_text.canonical_text_node_id)
         if clean_text is None or clean_text.priority <= 0:
             continue
         text = clean_text.cleaned_text.strip()
-        linked_refs = refs_by_block.get(raw_text.block_id, {"table": [], "image": []})
+        linked_refs = refs_by_block.get(
+            raw_text.canonical_text_node_id, {"table": [], "image": []}
+        )
         slot_table_refs = _resolve_slot_refs(
             text=text,
             slots=clean_text.table_slots,
@@ -196,7 +203,7 @@ def _run_chunk_fusion_internal(
                 if _looks_like_visual_caption(text, token="table")
                 else []
             ),
-            valid_refs=set(table_by_raw),
+            valid_refs=set(table_by_bundle),
         )
         image_refs = _merge_ref_ids(
             slot_image_refs
@@ -205,14 +212,14 @@ def _run_chunk_fusion_internal(
                 if _looks_like_visual_caption(text, token="figure")
                 else []
             ),
-            valid_refs=set(image_by_raw),
+            valid_refs=set(image_by_bundle),
         )
         appended_parts: list[str] = []
         table_summaries = [
-            _stable_table_support_note(table_by_raw[item]) for item in table_refs
+            _stable_table_support_note(table_by_bundle[item]) for item in table_refs
         ]
         image_summaries = [
-            _stable_image_support_note(image_by_raw[item]) for item in image_refs
+            _stable_image_support_note(image_by_bundle[item]) for item in image_refs
         ]
         if table_summaries and ("table" in text.lower() or len(text) < 500):
             appended_parts.append(
@@ -232,7 +239,7 @@ def _run_chunk_fusion_internal(
         heading = str(clean_text.payload.get("raw_heading") or text[:80]).strip()
         units.append(
             _Unit(
-                block_id=raw_text.block_id,
+                block_id=raw_text.canonical_text_node_id,
                 raw_text=raw_text.raw_text,
                 base_text=text,
                 fused_text=fused_text,
@@ -263,7 +270,7 @@ def _run_chunk_fusion_internal(
             unit_order=unit_order,
             unit=unit,
             skip_metadata_like=skip_metadata_like,
-            raw_text_by_block=raw_text_by_block,
+            raw_text_by_block=raw_text_by_node,
         )
         debug_units.append(unit_payload)
         if skip_metadata_like:
@@ -446,7 +453,7 @@ def _merge_short_chunks(
     index = 0
     while index < len(rows):
         current = rows[index]
-        current_len = len(current.fused_text or "")
+        current_len = len(current.chunk_text or "")
         next_row = rows[index + 1] if index + 1 < len(rows) else None
         if (
             current_len < MIN_CHUNK_CHARS
@@ -482,7 +489,9 @@ def _merge_short_chunks(
 
     renumbered: list[FusedChunksChunkFusionRecord] = []
     for order, row in enumerate(merged, start=1):
-        source_block_ids = list(row.payload.get("source_block_ids") or [row.block_id])
+        source_block_ids = list(
+            row.payload.get("source_block_ids") or [row.primary_text_node_id]
+        )
         renumbered.append(
             FusedChunksChunkFusionRecord(
                 **{
@@ -518,24 +527,33 @@ def _combine_chunk_records(
     source_block_ids = list(
         dict.fromkeys(
             [
-                *(left.payload.get("source_block_ids") or [left.block_id]),
-                *(right.payload.get("source_block_ids") or [right.block_id]),
+                *(left.payload.get("source_block_ids") or [left.primary_text_node_id]),
+                *(
+                    right.payload.get("source_block_ids")
+                    or [right.primary_text_node_id]
+                ),
             ]
         )
     )
     source_table_ids = list(
         dict.fromkeys(
             [
-                *(left.payload.get("source_table_ids") or left.embedded_tables),
-                *(right.payload.get("source_table_ids") or right.embedded_tables),
+                *(left.payload.get("source_table_ids") or left.source_table_bundle_ids),
+                *(
+                    right.payload.get("source_table_ids")
+                    or right.source_table_bundle_ids
+                ),
             ]
         )
     )
     source_image_ids = list(
         dict.fromkeys(
             [
-                *(left.payload.get("source_image_ids") or left.embedded_figures),
-                *(right.payload.get("source_image_ids") or right.embedded_figures),
+                *(left.payload.get("source_image_ids") or left.source_image_bundle_ids),
+                *(
+                    right.payload.get("source_image_ids")
+                    or right.source_image_bundle_ids
+                ),
             ]
         )
     )
@@ -549,7 +567,7 @@ def _combine_chunk_records(
         )
     )
     chunk_text = "\n\n".join(
-        part for part in [left.fused_text.strip(), right.fused_text.strip()] if part
+        part for part in [left.chunk_text.strip(), right.chunk_text.strip()] if part
     ).strip()
     raw_text = "\n\n".join(
         part for part in [left.raw_text.strip(), right.raw_text.strip()] if part
@@ -573,7 +591,7 @@ def _combine_chunk_records(
             left.provenance_refs, right.provenance_refs
         ),
         payload={
-            "primary_text_node_id": left.block_id,
+            "primary_text_node_id": left.primary_text_node_id,
             "source_block_ids": source_block_ids,
             "source_table_ids": source_table_ids,
             "source_image_ids": source_image_ids,
@@ -642,13 +660,13 @@ def _debug_unit_payload(
     unit_order: int,
     unit: _Unit,
     skip_metadata_like: bool,
-    raw_text_by_block: dict[str, TextBlocksPhysicalSplittingRecord],
+    raw_text_by_block: dict[str, CanonicalTextNodesPhysicalSplittingRecord],
 ) -> dict[str, object]:
     raw_text = raw_text_by_block.get(unit.block_id)
     return {
         "unit_order": unit_order,
         "block_id": unit.block_id,
-        "block_index": int(raw_text.block_index) if raw_text is not None else None,
+        "block_index": int(raw_text.node_order) if raw_text is not None else None,
         "section_type": unit.section_type,
         "priority": unit.priority,
         "analytical_value": unit.analytical_value,
@@ -670,19 +688,21 @@ def _debug_chunk_payload(
     step: str,
     source_headings: list[str] | None = None,
 ) -> dict[str, object]:
-    source_block_ids = list(row.payload.get("source_block_ids") or [row.block_id])
+    source_block_ids = list(
+        row.payload.get("source_block_ids") or [row.primary_text_node_id]
+    )
     return {
         "step": step,
         "chunk_order": row.chunk_order,
         "chunk_type": row.chunk_type,
         "section_type": row.section_type,
-        "block_id": row.block_id,
+        "primary_text_node_id": row.primary_text_node_id,
         "source_block_ids": source_block_ids,
         "source_heading": (source_headings or [])[0] if source_headings else "",
         "source_headings": list(source_headings or []),
         "quality_flags": list(row.payload.get("quality_flags") or []),
-        "text_sha256": _text_sha256(row.fused_text),
-        "text_preview": (row.fused_text or "")[:200],
+        "text_sha256": _text_sha256(row.chunk_text),
+        "text_preview": (row.chunk_text or "")[:200],
     }
 
 
