@@ -49,7 +49,7 @@
     },
     "phase0_db": {
       "type": "object",
-      "required": ["row_counts", "snapshot_names", "paper_count", "snapshot_paper_count", "legacy_file_paper_count", "snapshot_coverage_ratio", "artifact_path_mismatch_papers", "papers"],
+      "required": ["row_counts", "snapshot_names", "paper_count", "snapshot_paper_count", "legacy_file_paper_count", "snapshot_coverage_ratio", "artifact_path_mismatch_papers", "legacy_name_normalized_papers", "papers"],
       "properties": {
         "row_counts": {
           "type": "object",
@@ -61,6 +61,7 @@
         "legacy_file_paper_count": {"type": "integer", "minimum": 0},
         "snapshot_coverage_ratio": {"type": "number", "minimum": 0, "maximum": 1},
         "artifact_path_mismatch_papers": {"type": "array", "items": {"type": "string"}},
+        "legacy_name_normalized_papers": {"type": "array", "items": {"type": "string"}},
         "historical_debug_projection_partial_papers": {"type": "array", "items": {"type": "string"}},
         "papers": {
           "type": "array",

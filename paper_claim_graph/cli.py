@@ -1394,6 +1394,14 @@ def _classify_phase0_artifact_alignment(
     }
 
 
+def _phase0_artifact_match_flag(status: str | None) -> bool | None:
+    if status == "exact_match":
+        return True
+    if status == "mismatch":
+        return False
+    return None
+
+
 def run_phase0_status(run_id: str) -> dict[str, Any]:
     manifest_path = Path("runs") / run_id / "run_manifest.json"
     manifest = load_manifest(run_id) if manifest_path.exists() else None
@@ -1502,6 +1510,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
     )
     papers = []
     artifact_path_mismatch_papers: list[str] = []
+    legacy_name_normalized_papers: list[str] = []
     historical_debug_projection_partial_papers: list[str] = []
     for paper_id in paper_ids:
         manifest_entry = next(
@@ -1530,12 +1539,12 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
             if snapshot_payload
             else None
         )
-        artifact_paths_match = (
-            artifact_alignment["match"] if artifact_alignment is not None else None
-        )
         artifact_alignment_status = (
             artifact_alignment["status"] if artifact_alignment is not None else None
         )
+        artifact_paths_match = _phase0_artifact_match_flag(artifact_alignment_status)
+        if artifact_alignment_status == "legacy_name_normalized":
+            legacy_name_normalized_papers.append(paper_id)
         if artifact_alignment_status == "historical_debug_projection_partial":
             historical_debug_projection_partial_papers.append(paper_id)
         if artifact_alignment_status == "mismatch":
@@ -1616,6 +1625,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                 snapshot_paper_count / len(papers) if papers else 0.0
             ),
             "artifact_path_mismatch_papers": artifact_path_mismatch_papers,
+            "legacy_name_normalized_papers": legacy_name_normalized_papers,
             "historical_debug_projection_partial_papers": historical_debug_projection_partial_papers,
             "papers": papers,
         },
