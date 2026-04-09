@@ -1331,6 +1331,69 @@ def _phase0_authority_summary(
     )
 
 
+_PHASE0_LEGACY_DEBUG_ARTIFACT_ALIASES = {
+    "text_blocks.json": "text.json",
+    "raw_tables.json": "tables.json",
+    "raw_images.json": "visuals.json",
+}
+
+_PHASE0_DEBUG_ONLY_OPTIONAL_ARTIFACTS = {
+    "tables.json",
+    "block_index.json",
+    "clean_texts.json",
+    "clean_images.json",
+    "clean_tables.json",
+    "fused_chunks.json",
+    "chunk_fusion_debug.json",
+    "cross_source_flags.json",
+}
+
+
+def _phase0_artifact_logical_name(path_value: str) -> str:
+    artifact_name = Path(str(path_value or "")).name
+    return _PHASE0_LEGACY_DEBUG_ARTIFACT_ALIASES.get(artifact_name, artifact_name)
+
+
+def _classify_phase0_artifact_alignment(
+    *, projected_artifact_paths: list[str], file_artifact_paths: list[str]
+) -> dict[str, Any]:
+    projected_names = {
+        _phase0_artifact_logical_name(path) for path in projected_artifact_paths
+    }
+    file_names = {_phase0_artifact_logical_name(path) for path in file_artifact_paths}
+    missing_from_snapshot = sorted(file_names - projected_names)
+    extra_in_snapshot = sorted(projected_names - file_names)
+    if sorted(projected_artifact_paths) == sorted(file_artifact_paths):
+        return {
+            "match": True,
+            "status": "exact_match",
+            "missing_from_snapshot": missing_from_snapshot,
+            "extra_in_snapshot": extra_in_snapshot,
+        }
+    if not extra_in_snapshot and not missing_from_snapshot:
+        return {
+            "match": True,
+            "status": "legacy_name_normalized",
+            "missing_from_snapshot": missing_from_snapshot,
+            "extra_in_snapshot": extra_in_snapshot,
+        }
+    if not extra_in_snapshot and set(missing_from_snapshot).issubset(
+        _PHASE0_DEBUG_ONLY_OPTIONAL_ARTIFACTS
+    ):
+        return {
+            "match": True,
+            "status": "historical_debug_projection_partial",
+            "missing_from_snapshot": missing_from_snapshot,
+            "extra_in_snapshot": extra_in_snapshot,
+        }
+    return {
+        "match": False,
+        "status": "mismatch",
+        "missing_from_snapshot": missing_from_snapshot,
+        "extra_in_snapshot": extra_in_snapshot,
+    }
+
+
 def run_phase0_status(run_id: str) -> dict[str, Any]:
     manifest_path = Path("runs") / run_id / "run_manifest.json"
     manifest = load_manifest(run_id) if manifest_path.exists() else None
@@ -1439,6 +1502,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
     )
     papers = []
     artifact_path_mismatch_papers: list[str] = []
+    historical_debug_projection_partial_papers: list[str] = []
     for paper_id in paper_ids:
         manifest_entry = next(
             (
@@ -1458,12 +1522,23 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
         projected_artifact_paths = [
             str(item) for item in snapshot_payload.get("artifact_paths", [])
         ]
-        artifact_paths_match = (
-            sorted(projected_artifact_paths) == sorted(file_artifact_paths)
+        artifact_alignment = (
+            _classify_phase0_artifact_alignment(
+                projected_artifact_paths=projected_artifact_paths,
+                file_artifact_paths=file_artifact_paths,
+            )
             if snapshot_payload
             else None
         )
-        if artifact_paths_match is False:
+        artifact_paths_match = (
+            artifact_alignment["match"] if artifact_alignment is not None else None
+        )
+        artifact_alignment_status = (
+            artifact_alignment["status"] if artifact_alignment is not None else None
+        )
+        if artifact_alignment_status == "historical_debug_projection_partial":
+            historical_debug_projection_partial_papers.append(paper_id)
+        if artifact_alignment_status == "mismatch":
             artifact_path_mismatch_papers.append(paper_id)
         formal_rows_present = paper_id in formal_row_papers
         formal_table_presence = paper_table_presence.get(
@@ -1489,6 +1564,17 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                 "projected_artifact_paths": projected_artifact_paths,
                 "file_artifact_paths": file_artifact_paths,
                 "artifact_paths_match": artifact_paths_match,
+                "artifact_path_alignment": artifact_alignment_status,
+                "missing_artifact_logical_names": (
+                    artifact_alignment["missing_from_snapshot"]
+                    if artifact_alignment is not None
+                    else []
+                ),
+                "extra_artifact_logical_names": (
+                    artifact_alignment["extra_in_snapshot"]
+                    if artifact_alignment is not None
+                    else []
+                ),
                 "phase0_gate_failures": [
                     str(item)
                     for item in (snapshot_payload.get("phase0_gate") or {}).get(
@@ -1530,6 +1616,7 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
                 snapshot_paper_count / len(papers) if papers else 0.0
             ),
             "artifact_path_mismatch_papers": artifact_path_mismatch_papers,
+            "historical_debug_projection_partial_papers": historical_debug_projection_partial_papers,
             "papers": papers,
         },
         "remaining_truth_boundary": [
