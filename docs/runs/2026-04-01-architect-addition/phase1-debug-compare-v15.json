@@ -1,0 +1,409 @@
+{
+  "run_ids": [
+    "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+    "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa"
+  ],
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "comparisons": {
+    "route_branch_summary": {
+      "left_count": 1,
+      "right_count": 1,
+      "left_sha256": "5c1d5b607e7c6131b242de43c6e68963a5e4c4e9f6f959f5cd5ac631e209d4ee",
+      "right_sha256": "b224dd021b559472a4d9412eead99e496639071734252525a9213a3743159724",
+      "match": false,
+      "first_mismatch": {
+        "index": 1,
+        "left": {
+          "live": 6,
+          "paper_mode": "mixed-live-fallback",
+          "heuristic_fallback": 0,
+          "live_empty_fallback": 5,
+          "skipped_no_candidates": 0
+        },
+        "right": {
+          "live": 5,
+          "paper_mode": "mixed-live-fallback",
+          "heuristic_fallback": 0,
+          "live_empty_fallback": 6,
+          "skipped_no_candidates": 0
+        }
+      }
+    },
+    "chunk_claims": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "835f857de7d89980038978a77c38ea5439c67b3cef15d73e283121566601c011",
+      "right_sha256": "40a78e78eca5b505bcaa34ea5e75dd3d155577b02cc6bb7d92b1cb658b81f77b",
+      "match": false,
+      "first_mismatch": {
+        "index": 3,
+        "left": {
+          "chunk_order": 3,
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+          "section_type": "METHODS",
+          "branch_mode": "live-empty-fallback",
+          "live_success": true,
+          "fallback_activated": true,
+          "candidate_sentences": [
+            {
+              "candidate_index": 1,
+              "text_sha256": "5820722fc33e5934c320e5e82b744b4daf97fa33bf2ec4fb200e32b0ad85e8e0",
+              "text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin)."
+            },
+            {
+              "candidate_index": 2,
+              "text_sha256": "fd8c60c866239833f7a5d589f019c72429aa485b56f0da2c623c106a7802a0e5",
+              "text": "Interim analyses will be conducted at 28 weeks for the primary and key secondary outcomes to assess for event rates in the control group given the current changing environment around incretin-based therapies.78 The primary and key secondary outcomes will be assessed hierarchically."
+            },
+            {
+              "candidate_index": 3,
+              "text_sha256": "90e83456d04ffb2d4359a2c9d0f9047a9891fedfd2734ae514b729bd40cd80b3",
+              "text": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery."
+            },
+            {
+              "candidate_index": 4,
+              "text_sha256": "e18fff47d1761e22ee5ed44c043265cd91b138dc140786dfe09ec50a4ede1866",
+              "text": "Analyses will be performed using logistic regression models for categorical (odds ratio with 95% (CI) data and mixed models for continuous (mean differences with 95% CIs)."
+            }
+          ],
+          "live_payload_claims": [],
+          "pre_dedupe_raw_claims": [
+            {
+              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+              "section_type": "METHODS",
+              "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+              "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+              "claim_type": "efficacy",
+              "direction": "positive",
+              "strength": "preliminary",
+              "sig_flag": "not_reported",
+              "stats": [],
+              "drugs": [
+                "GLP-1 receptor agonists"
+              ],
+              "provider_tier": "L1",
+              "extraction_method": "auditable-empty-live-fallback",
+              "candidate_sentence_indexes": [
+                1
+              ],
+              "primary_candidate_sentence_index": 1
+            }
+          ]
+        },
+        "right": {
+          "chunk_order": 3,
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+          "section_type": "METHODS",
+          "branch_mode": "live",
+          "live_success": true,
+          "fallback_activated": false,
+          "candidate_sentences": [
+            {
+              "candidate_index": 1,
+              "text_sha256": "5820722fc33e5934c320e5e82b744b4daf97fa33bf2ec4fb200e32b0ad85e8e0",
+              "text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin)."
+            },
+            {
+              "candidate_index": 2,
+              "text_sha256": "fd8c60c866239833f7a5d589f019c72429aa485b56f0da2c623c106a7802a0e5",
+              "text": "Interim analyses will be conducted at 28 weeks for the primary and key secondary outcomes to assess for event rates in the control group given the current changing environment around incretin-based therapies.78 The primary and key secondary outcomes will be assessed hierarchically."
+            },
+            {
+              "candidate_index": 3,
+              "text_sha256": "90e83456d04ffb2d4359a2c9d0f9047a9891fedfd2734ae514b729bd40cd80b3",
+              "text": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery."
+            },
+            {
+              "candidate_index": 4,
+              "text_sha256": "e18fff47d1761e22ee5ed44c043265cd91b138dc140786dfe09ec50a4ede1866",
+              "text": "Analyses will be performed using logistic regression models for categorical (odds ratio with 95% (CI) data and mixed models for continuous (mean differences with 95% CIs)."
+            }
+          ],
+          "live_payload_claims": [
+            {
+              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+              "section_type": "METHODS",
+              "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+              "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+              "claim_type": "efficacy",
+              "direction": "positive",
+              "strength": "preliminary",
+              "sig_flag": "not_reported",
+              "stats": [],
+              "drugs": [
+                "GLP-1 receptor agonists"
+              ],
+              "provider_tier": "L1",
+              "extraction_method": "live-llm",
+              "candidate_sentence_indexes": [
+                1
+              ],
+              "primary_candidate_sentence_index": 1
+            }
+          ],
+          "pre_dedupe_raw_claims": [
+            {
+              "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+              "section_type": "METHODS",
+              "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+              "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+              "claim_type": "efficacy",
+              "direction": "positive",
+              "strength": "preliminary",
+              "sig_flag": "not_reported",
+              "stats": [],
+              "drugs": [
+                "GLP-1 receptor agonists"
+              ],
+              "provider_tier": "L1",
+              "extraction_method": "live-llm",
+              "candidate_sentence_indexes": [
+                1
+              ],
+              "primary_candidate_sentence_index": 1
+            }
+          ]
+        }
+      }
+    },
+    "paper_raw_claims_pre_dedupe": {
+      "left_count": 11,
+      "right_count": 11,
+      "left_sha256": "5aa853a9f21e436f9e7a0529af463ecbe005d20d0fb1d53b5f71799768e30941",
+      "right_sha256": "c7697f773a11d64743c791a77a5640bf1dfa75b03628ba8c6adaac2075bd5c60",
+      "match": false,
+      "first_mismatch": {
+        "index": 4,
+        "left": {
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+          "section_type": "METHODS",
+          "claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+          "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "moderate",
+          "sig_flag": "significant",
+          "stats": [
+            "15%"
+          ],
+          "drugs": [],
+          "provider_tier": "L1",
+          "extraction_method": "live-llm",
+          "candidate_sentence_indexes": [
+            1
+          ],
+          "primary_candidate_sentence_index": 1
+        },
+        "right": {
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+          "section_type": "METHODS",
+          "claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+          "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "moderate",
+          "sig_flag": "significant",
+          "stats": [
+            "15%"
+          ],
+          "drugs": [],
+          "provider_tier": "L1",
+          "extraction_method": "auditable-empty-live-fallback",
+          "candidate_sentence_indexes": [
+            1
+          ],
+          "primary_candidate_sentence_index": 1
+        }
+      }
+    },
+    "dedupe_decisions": {
+      "left_count": 11,
+      "right_count": 11,
+      "left_sha256": "c3772ab3481a6e4785574347f7155f7579f2c636d65b547712dc9c320b0652cf",
+      "right_sha256": "1185b67dd32cc8a36eb6a4ce6f2f2f8f8401446635dc2230b782ea79f806063f",
+      "match": false,
+      "first_mismatch": {
+        "index": 2,
+        "left": {
+          "action": "kept_new",
+          "input_row": {
+            "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+            "section_type": "METHODS",
+            "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+            "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+            "claim_type": "efficacy",
+            "direction": "positive",
+            "strength": "preliminary",
+            "sig_flag": "not_reported",
+            "stats": [],
+            "drugs": [
+              "GLP-1 receptor agonists"
+            ],
+            "provider_tier": "L1",
+            "extraction_method": "auditable-empty-live-fallback",
+            "candidate_sentence_indexes": [
+              1
+            ],
+            "primary_candidate_sentence_index": 1
+          },
+          "matched_kept_row": null
+        },
+        "right": {
+          "action": "kept_new",
+          "input_row": {
+            "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+            "section_type": "METHODS",
+            "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+            "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+            "claim_type": "efficacy",
+            "direction": "positive",
+            "strength": "preliminary",
+            "sig_flag": "not_reported",
+            "stats": [],
+            "drugs": [
+              "GLP-1 receptor agonists"
+            ],
+            "provider_tier": "L1",
+            "extraction_method": "live-llm",
+            "candidate_sentence_indexes": [
+              1
+            ],
+            "primary_candidate_sentence_index": 1
+          },
+          "matched_kept_row": null
+        }
+      }
+    }
+  },
+  "earliest_divergent_chunk": {
+    "index": 3,
+    "left": {
+      "chunk_order": 3,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+      "section_type": "METHODS",
+      "branch_mode": "live-empty-fallback",
+      "live_success": true,
+      "fallback_activated": true,
+      "candidate_sentences": [
+        {
+          "candidate_index": 1,
+          "text_sha256": "5820722fc33e5934c320e5e82b744b4daf97fa33bf2ec4fb200e32b0ad85e8e0",
+          "text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin)."
+        },
+        {
+          "candidate_index": 2,
+          "text_sha256": "fd8c60c866239833f7a5d589f019c72429aa485b56f0da2c623c106a7802a0e5",
+          "text": "Interim analyses will be conducted at 28 weeks for the primary and key secondary outcomes to assess for event rates in the control group given the current changing environment around incretin-based therapies.78 The primary and key secondary outcomes will be assessed hierarchically."
+        },
+        {
+          "candidate_index": 3,
+          "text_sha256": "90e83456d04ffb2d4359a2c9d0f9047a9891fedfd2734ae514b729bd40cd80b3",
+          "text": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery."
+        },
+        {
+          "candidate_index": 4,
+          "text_sha256": "e18fff47d1761e22ee5ed44c043265cd91b138dc140786dfe09ec50a4ede1866",
+          "text": "Analyses will be performed using logistic regression models for categorical (odds ratio with 95% (CI) data and mixed models for continuous (mean differences with 95% CIs)."
+        }
+      ],
+      "live_payload_claims": [],
+      "pre_dedupe_raw_claims": [
+        {
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+          "section_type": "METHODS",
+          "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+          "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "preliminary",
+          "sig_flag": "not_reported",
+          "stats": [],
+          "drugs": [
+            "GLP-1 receptor agonists"
+          ],
+          "provider_tier": "L1",
+          "extraction_method": "auditable-empty-live-fallback",
+          "candidate_sentence_indexes": [
+            1
+          ],
+          "primary_candidate_sentence_index": 1
+        }
+      ]
+    },
+    "right": {
+      "chunk_order": 3,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+      "section_type": "METHODS",
+      "branch_mode": "live",
+      "live_success": true,
+      "fallback_activated": false,
+      "candidate_sentences": [
+        {
+          "candidate_index": 1,
+          "text_sha256": "5820722fc33e5934c320e5e82b744b4daf97fa33bf2ec4fb200e32b0ad85e8e0",
+          "text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin)."
+        },
+        {
+          "candidate_index": 2,
+          "text_sha256": "fd8c60c866239833f7a5d589f019c72429aa485b56f0da2c623c106a7802a0e5",
+          "text": "Interim analyses will be conducted at 28 weeks for the primary and key secondary outcomes to assess for event rates in the control group given the current changing environment around incretin-based therapies.78 The primary and key secondary outcomes will be assessed hierarchically."
+        },
+        {
+          "candidate_index": 3,
+          "text_sha256": "90e83456d04ffb2d4359a2c9d0f9047a9891fedfd2734ae514b729bd40cd80b3",
+          "text": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery."
+        },
+        {
+          "candidate_index": 4,
+          "text_sha256": "e18fff47d1761e22ee5ed44c043265cd91b138dc140786dfe09ec50a4ede1866",
+          "text": "Analyses will be performed using logistic regression models for categorical (odds ratio with 95% (CI) data and mixed models for continuous (mean differences with 95% CIs)."
+        }
+      ],
+      "live_payload_claims": [
+        {
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+          "section_type": "METHODS",
+          "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+          "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "preliminary",
+          "sig_flag": "not_reported",
+          "stats": [],
+          "drugs": [
+            "GLP-1 receptor agonists"
+          ],
+          "provider_tier": "L1",
+          "extraction_method": "live-llm",
+          "candidate_sentence_indexes": [
+            1
+          ],
+          "primary_candidate_sentence_index": 1
+        }
+      ],
+      "pre_dedupe_raw_claims": [
+        {
+          "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+          "section_type": "METHODS",
+          "claim_text": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+          "exact_quote": "Models will be adjusted for age, sex, and baseline value, as well as use of diabetes/ antihyperglycemic agents that cause weight loss (e.g., GLP-1 therapies and SGLT-2 inhibitors) or weight gain (e.g., sulfonylureas and insulin).",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "preliminary",
+          "sig_flag": "not_reported",
+          "stats": [],
+          "drugs": [
+            "GLP-1 receptor agonists"
+          ],
+          "provider_tier": "L1",
+          "extraction_method": "live-llm",
+          "candidate_sentence_indexes": [
+            1
+          ],
+          "primary_candidate_sentence_index": 1
+        }
+      ]
+    }
+  },
+  "all_match": false
+}
