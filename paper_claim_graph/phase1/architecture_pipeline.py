@@ -644,78 +644,269 @@ def _top_recalls(
     return recalls
 
 
-def _best_member_claim(
-    member_claims: list[dict[str, Any]], paper_id: str
-) -> dict[str, Any]:
-    same_paper = [item for item in member_claims if item["paper_id"] == paper_id]
-    candidates = same_paper or member_claims
+def _claim_sort_key(item: dict[str, Any]) -> tuple[Any, ...]:
+    claim = item["claim"]
+    return (
+        -float(claim.get("score", 0.0) or 0.0),
+        -len(str(claim.get("claim_text") or "")),
+        str(claim.get("claim_text") or ""),
+        str(claim.get("claim_id") or ""),
+    )
+
+
+def _ordered_member_claims(member_claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(
-        candidates,
+        member_claims,
         key=lambda item: (
-            -float(item["claim"].get("score", 0.0) or 0.0),
-            -len(str(item["claim"].get("claim_text") or "")),
-            str(item["claim"].get("claim_text") or ""),
-            str(item["claim"].get("claim_id") or ""),
+            item["paper_id"],
+            *_claim_sort_key(item),
         ),
-    )[0]
+    )
 
 
-def _heuristic_merge(
-    cluster_id: str, member_claims: list[dict[str, Any]], recalls: list[dict[str, Any]]
-) -> dict[str, Any]:
-    representative = _best_member_claim(member_claims, member_claims[0]["paper_id"])
-    evidence_quotes = [
-        {
-            "paper_id": item["paper_id"],
-            "quote": _normalize_text(
-                item["claim"].get("exact_quote")
-                or item["claim"].get("claim_text")
-                or ""
-            )[:400],
-        }
-        for item in member_claims[:5]
+def _dedupe_preserve_order(values: list[str]) -> list[str]:
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for value in values:
+        normalized = _normalize_text(value)
+        if not normalized:
+            continue
+        key = normalized.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        ordered.append(normalized)
+    return ordered
+
+
+def _split_claim_sentences(text: str) -> list[str]:
+    normalized = _normalize_text(text)
+    if not normalized:
+        return []
+    sentences = [
+        _normalize_text(fragment)
+        for fragment in re.split(r"(?<=[.!?])\s+", normalized)
+        if _normalize_text(fragment)
     ]
+    if len(sentences) <= 1 and ";" in normalized:
+        sentences = [
+            _normalize_text(fragment)
+            for fragment in normalized.split(";")
+            if _normalize_text(fragment)
+        ]
+    return sentences or [normalized]
+
+
+def _score_sentence_support(
+    sentence: str,
+    member_claims: list[dict[str, Any]],
+    recalls: list[dict[str, Any]],
+) -> tuple[float, int, int]:
+    sentence_tokens = set(_tokenize(sentence))
+    if not sentence_tokens:
+        return (0.0, 0, 0)
+    member_hits = 0
+    recall_hits = 0
+    support_score = 0.0
+    for item in member_claims:
+        claim_text = _normalize_text(item["claim"].get("claim_text") or "")
+        claim_tokens = set(_tokenize(claim_text))
+        overlap = len(sentence_tokens & claim_tokens)
+        if overlap:
+            member_hits += 1
+            support_score += overlap + float(item["claim"].get("score", 0.0) or 0.0)
+    for recall in recalls[:10]:
+        recall_tokens = set(_tokenize(str(recall.get("content") or "")))
+        overlap = len(sentence_tokens & recall_tokens)
+        if overlap:
+            recall_hits += 1
+            support_score += overlap + float(recall.get("score", 0.0) or 0.0)
+    return (round(support_score, 3), member_hits, recall_hits)
+
+
+def _compose_deterministic_merged_text(
+    member_claims: list[dict[str, Any]], recalls: list[dict[str, Any]]
+) -> tuple[str, str, list[str], bool]:
+    ordered_member_claims = _ordered_member_claims(member_claims)
+    representative = _best_member_claim(
+        ordered_member_claims, ordered_member_claims[0]["paper_id"]
+    )
+    representative_text = _normalize_text(
+        representative["claim"].get("claim_text")
+        or representative["claim"].get("exact_quote")
+        or ""
+    )
+    if len(ordered_member_claims) <= 1:
+        return (
+            representative_text,
+            _normalize_text(
+                representative["claim"].get("exact_quote") or representative_text
+            ),
+            [representative_text] if representative_text else [],
+            False,
+        )
+
+    sentence_candidates: list[tuple[tuple[Any, ...], str]] = []
+    for member_index, item in enumerate(ordered_member_claims):
+        source_text = _normalize_text(
+            item["claim"].get("claim_text") or item["claim"].get("exact_quote") or ""
+        )
+        for sentence_index, sentence in enumerate(_split_claim_sentences(source_text)):
+            support_score, member_hits, recall_hits = _score_sentence_support(
+                sentence, ordered_member_claims, recalls
+            )
+            sentence_candidates.append(
+                (
+                    (
+                        -member_hits,
+                        -recall_hits,
+                        -support_score,
+                        member_index,
+                        sentence_index,
+                        -len(sentence),
+                        sentence.lower(),
+                    ),
+                    sentence,
+                )
+            )
+
+    selected_sentences: list[str] = []
+    for _sort_key, sentence in sorted(sentence_candidates, key=lambda item: item[0]):
+        if sentence.lower() in {item.lower() for item in selected_sentences}:
+            continue
+        selected_sentences.append(sentence)
+        if len(selected_sentences) >= 2:
+            break
+
+    if not selected_sentences:
+        selected_sentences = [representative_text] if representative_text else []
+    merged_text = _normalize_text(" ".join(selected_sentences)) or representative_text
+    exact_quote = selected_sentences[0] if selected_sentences else representative_text
+    return (
+        merged_text,
+        _normalize_text(exact_quote),
+        selected_sentences,
+        (_normalize_text(merged_text) != representative_text),
+    )
+
+
+def _cluster_evidence_quotes(
+    member_claims: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    evidence_quotes: list[dict[str, Any]] = []
+    for item in _ordered_member_claims(member_claims):
+        quote = _normalize_text(
+            item["claim"].get("exact_quote") or item["claim"].get("claim_text") or ""
+        )[:400]
+        if not quote:
+            continue
+        evidence_quotes.append({"paper_id": item["paper_id"], "quote": quote})
+    return evidence_quotes[:5]
+
+
+def _cluster_entities(
+    member_claims: list[dict[str, Any]], recalls: list[dict[str, Any]]
+) -> list[str]:
     entities = sorted(
         {
             value
             for item in member_claims
-            for value in (item["claim"].get("drugs") or [])
+            for value in (
+                (item["claim"].get("drugs") or [])
+                + (item["claim"].get("canonical_drugs") or [])
+                + (item["claim"].get("outcomes") or [])
+            )
             if str(value).strip()
         }
     )
     if not entities:
         entities = [recall["type"] for recall in recalls[:2] if recall.get("type")]
-    representative_claim = normalize_claim_enums(
+    return entities
+
+
+def _consensus_claim_field(
+    member_claims: list[dict[str, Any]], field: str, default: str
+) -> str:
+    weighted_choices: defaultdict[str, float] = defaultdict(float)
+    for item in member_claims:
+        value = str(item["claim"].get(field) or "").strip()
+        if value:
+            weighted_choices[value] += 1.0 + float(
+                item["claim"].get("score", 0.0) or 0.0
+            )
+    if not weighted_choices:
+        return default
+    return sorted(weighted_choices.items(), key=lambda item: (-item[1], item[0]))[0][0]
+
+
+def _best_member_claim(
+    member_claims: list[dict[str, Any]], paper_id: str
+) -> dict[str, Any]:
+    same_paper = [item for item in member_claims if item["paper_id"] == paper_id]
+    candidates = same_paper or member_claims
+    return sorted(candidates, key=_claim_sort_key)[0]
+
+
+def _heuristic_merge(
+    cluster_id: str, member_claims: list[dict[str, Any]], recalls: list[dict[str, Any]]
+) -> dict[str, Any]:
+    ordered_member_claims = _ordered_member_claims(member_claims)
+    representative = _best_member_claim(
+        ordered_member_claims, ordered_member_claims[0]["paper_id"]
+    )
+    merged_text, exact_quote, selected_sentences, non_trivial_merge = (
+        _compose_deterministic_merged_text(ordered_member_claims, recalls)
+    )
+    member_scores = [
+        float(item["claim"].get("score", 0.0) or 0.0) for item in ordered_member_claims
+    ]
+    merged_claim = normalize_claim_enums(
         {
-            "claim_text": representative["claim"].get("claim_text") or "",
-            "exact_quote": representative["claim"].get("exact_quote")
-            or representative["claim"].get("claim_text")
-            or "",
-            "claim_type": representative["claim"].get("claim_type") or "",
-            "direction": representative["claim"].get("direction") or "",
-            "strength": representative["claim"].get("strength") or "",
-            "sig_flag": representative["claim"].get("sig_flag") or "",
+            "claim_text": merged_text,
+            "exact_quote": exact_quote,
+            "claim_type": _consensus_claim_field(
+                ordered_member_claims, "claim_type", "epidemiological"
+            ),
+            "direction": _consensus_claim_field(
+                ordered_member_claims, "direction", "neutral"
+            ),
+            "strength": _consensus_claim_field(
+                ordered_member_claims, "strength", "preliminary"
+            ),
+            "sig_flag": _consensus_claim_field(
+                ordered_member_claims, "sig_flag", "not_reported"
+            ),
             "stats": representative["claim"].get("stats") or [],
         }
     )
     return {
         "merged_claim": {
             "cluster_id": cluster_id,
-            "claim_text": representative["claim"].get("claim_text") or "",
-            "exact_quote": representative["claim"].get("exact_quote")
-            or representative["claim"].get("claim_text")
-            or "",
-            "claim_type": representative_claim["claim_type"],
-            "direction": representative_claim["direction"],
-            "strength": representative_claim["strength"],
-            "sig_flag": representative_claim["sig_flag"],
-            "score": float(representative["claim"].get("score", 0.6) or 0.6),
-            "source_papers": sorted({item["paper_id"] for item in member_claims}),
-            "evidence_quotes": evidence_quotes,
-            "entities": entities,
+            "claim_text": merged_claim["claim_text"],
+            "exact_quote": merged_claim["exact_quote"],
+            "claim_type": merged_claim["claim_type"],
+            "direction": merged_claim["direction"],
+            "strength": merged_claim["strength"],
+            "sig_flag": merged_claim["sig_flag"],
+            "score": round(sum(member_scores) / max(len(member_scores), 1), 3),
+            "source_papers": sorted(
+                {item["paper_id"] for item in ordered_member_claims}
+            ),
+            "evidence_quotes": _cluster_evidence_quotes(ordered_member_claims),
+            "entities": _cluster_entities(ordered_member_claims, recalls),
             "validation_notes": [
-                f"Fallback merge used representative raw claim for {cluster_id}.",
-                f"Recall bundle size={len(recalls)}.",
+                (
+                    f"Deterministic merge synthesized {len(selected_sentences)} sentence(s) "
+                    f"from {len(ordered_member_claims)} clustered raw claim(s) for {cluster_id}."
+                ),
+                (
+                    f"Representative anchor {representative['claim'].get('claim_id')} "
+                    f"remained provenance source; non_trivial_merge={str(non_trivial_merge).lower()}."
+                ),
+                (
+                    f"Cluster spans {len({item['paper_id'] for item in ordered_member_claims})} paper(s); "
+                    f"recall bundle size={len(recalls)}."
+                ),
             ],
         }
     }
@@ -736,16 +927,111 @@ def _merge_cluster_with_l2(
 
 def _review_with_l2(
     merged_claim: dict[str, Any],
+    member_claims: list[dict[str, Any]],
     recalls: list[dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    del recalls, config_groups
+    del config_groups
+    merged_text = _normalize_text(merged_claim.get("claim_text") or "")
+    merged_sentences = _split_claim_sentences(merged_text)
+    source_claim_count = len(member_claims)
+    supporting_recalls = []
+    for recall in recalls[:10]:
+        support_score, member_hits, recall_hits = _score_sentence_support(
+            merged_text or str(recall.get("content") or ""), member_claims, [recall]
+        )
+        if support_score <= 0:
+            continue
+        supporting_recalls.append(
+            {
+                "source_id": str(
+                    recall.get("source_id") or recall.get("corpus_id") or ""
+                ),
+                "type": str(recall.get("type") or ""),
+                "score": float(recall.get("score", 0.0) or 0.0),
+                "support_score": support_score,
+                "member_hits": member_hits,
+                "recall_hits": recall_hits,
+            }
+        )
+    supporting_recalls = sorted(
+        supporting_recalls,
+        key=lambda item: (
+            -item["support_score"],
+            -item["score"],
+            item["source_id"],
+        ),
+    )[:3]
+    quality_flags: list[str] = []
+    reject_reason = ""
+    final_claim_text = merged_text
+    if source_claim_count <= 1:
+        quality_flags.append("singleton_review")
+    if len({item["paper_id"] for item in member_claims}) > 1:
+        quality_flags.append("cross_paper_merge_review")
+    if not merged_text:
+        reject_reason = "empty_merged_claim"
+    elif not supporting_recalls:
+        reject_reason = "insufficient_recall_support"
+
+    if reject_reason:
+        decision = "reject"
+        quality_flags.append(reject_reason)
+        final_claim_text = ""
+        review_note = (
+            f"Rejected merged claim because {reject_reason}; "
+            f"member_claims={source_claim_count}, recall_support=0."
+        )
+    else:
+        sentence_support = []
+        for sentence in merged_sentences:
+            support_score, member_hits, recall_hits = _score_sentence_support(
+                sentence, member_claims, recalls
+            )
+            sentence_support.append(
+                {
+                    "sentence": sentence,
+                    "support_score": support_score,
+                    "member_hits": member_hits,
+                    "recall_hits": recall_hits,
+                }
+            )
+        sentence_support = sorted(
+            sentence_support,
+            key=lambda item: (
+                -item["member_hits"],
+                -item["recall_hits"],
+                -item["support_score"],
+                -len(item["sentence"]),
+                item["sentence"].lower(),
+            ),
+        )
+        if len(merged_sentences) > 2:
+            final_claim_text = _normalize_text(
+                " ".join(item["sentence"] for item in sentence_support[:2])
+            )
+            quality_flags.append("revised_for_atomicity")
+        elif len(merged_text) > 420 and sentence_support:
+            final_claim_text = sentence_support[0]["sentence"]
+            quality_flags.append("revised_for_length")
+        final_claim_text = _normalize_text(final_claim_text)
+        decision = "revise" if final_claim_text != merged_text else "pass"
+        recall_refs = ", ".join(item["source_id"] for item in supporting_recalls)
+        review_note = (
+            f"Reviewed merged claim against {len(supporting_recalls)} supporting recall(s) "
+            f"[{recall_refs}] and {source_claim_count} source claim(s); decision={decision}."
+        )
+        if decision == "revise":
+            review_note += (
+                " Final text was tightened to the best-supported sentence set."
+            )
     return {
         "review": {
-            "decision": "pass",
-            "final_claim_text": merged_claim.get("claim_text") or "",
-            "review_note": "Deterministic review preserved the merged claim text for the authoritative persisted surface.",
-            "quality_flags": ["deterministic_review"],
+            "decision": decision,
+            "final_claim_text": final_claim_text,
+            "review_note": review_note,
+            "quality_flags": quality_flags,
+            "reject_reason": reject_reason,
         }
     }, {
         "used_live_route": False,
@@ -804,7 +1090,7 @@ def _run_cluster_l2_pass(
         "ann_top10": ann_top10,
     }
     review_payload, review_meta = _review_with_l2(
-        merged_claim, ann_top10, config_groups
+        merged_claim, member_claims, ann_top10, config_groups
     )
     return {
         "cluster_number": cluster_number,
@@ -1000,6 +1286,7 @@ def run_architecture_pipeline(
                 "merged_claim_id": merged_claim_id,
                 "phase1b_cluster_id": cluster_id,
                 "decision": decision,
+                "reject_reason": _normalize_text(review.get("reject_reason") or ""),
                 "used_live_route": bool(review_meta.get("used_live_route")),
                 "quality_flags": [
                     str(item)
@@ -1016,6 +1303,7 @@ def run_architecture_pipeline(
                 "decision": decision,
                 "note": _normalize_text(review.get("review_note") or "")
                 or "No review note provided.",
+                "reject_reason": _normalize_text(review.get("reject_reason") or ""),
                 "final_claim_text": final_claim_text,
                 "source_papers": merged_claim["source_papers"],
             }
