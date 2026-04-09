@@ -160,7 +160,7 @@ class ParseBundlesMineruStructuredExtractionRecord:
     result_zip_path: str | None
     workspace_path: str
     files: list[str]
-    structured_files: dict[str, str]
+    structured_files: dict[str, Any]
     image_count: int
     table_object_count: int
     block_object_count: int

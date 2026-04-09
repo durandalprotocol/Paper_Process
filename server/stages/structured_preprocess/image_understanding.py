@@ -57,7 +57,7 @@ def run_image_understanding(
                 ),
                 run_id=run_id,
                 paper_id=paper_id,
-                raw_image_id=raw_image.raw_image_id,
+                canonical_image_bundle_id=raw_image.raw_image_id,
                 figure_type=str(modeled_image.get("figure_type") or "general"),
                 has_data=bool(modeled_image.get("has_data")),
                 description=str(modeled_image.get("description") or ""),

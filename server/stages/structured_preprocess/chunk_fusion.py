@@ -154,10 +154,19 @@ def _run_chunk_fusion_internal(
     ordered_block_index = sorted(block_index, key=_block_index_sort_key)
     refs_by_block: dict[str, dict[str, list[str]]] = {}
     for row in ordered_block_index:
-        if not row.block_id or row.ref_type == "text_block":
+        if not row.block_id or row.ref_type == "canonical_text_node":
+            continue
+        ref_bucket = (
+            "table"
+            if row.ref_type == "canonical_table_bundle"
+            else "image"
+            if row.ref_type == "canonical_image_bundle"
+            else None
+        )
+        if ref_bucket is None:
             continue
         refs_by_block.setdefault(row.block_id, {"table": [], "image": []})[
-            row.ref_type
+            ref_bucket
         ].append(row.ref_id)
 
     units: list[_Unit] = []
@@ -396,19 +405,28 @@ def _build_chunk_record(
         ),
         run_id=run_id,
         paper_id=paper_id,
-        block_id=primary.block_id,
         chunk_order=chunk_order,
         chunk_type=("mixed" if source_table_ids or source_image_ids else "text"),
-        raw_text=raw_text,
-        fused_text=normalize_text_surface(chunk_text),
+        chunk_text=normalize_text_surface(chunk_text),
         section_type=primary.section_type,
         priority=max(unit.priority for unit in units),
+        has_stats=bool(re.search(r"\b\d+(?:\.\d+)?%?\b", chunk_text)),
+        source_text_node_ids=source_block_ids,
+        source_table_bundle_ids=source_table_ids,
+        source_image_bundle_ids=source_image_ids,
+        provenance_refs=_build_provenance_refs(units),
+        payload={
+            "primary_text_node_id": primary.block_id,
+            "source_block_ids": source_block_ids,
+            "source_table_ids": source_table_ids,
+            "source_image_ids": source_image_ids,
+            "quality_flags": quality_flags,
+        },
+        raw_text=raw_text,
         analytical_value=analytical_value,
         content_nature=(
             "mixed" if len(content_natures) > 1 else primary.content_nature
         ),
-        embedded_tables=source_table_ids,
-        embedded_figures=source_image_ids,
         char_start=min(
             (unit.char_start for unit in units if unit.char_start is not None),
             default=None,
@@ -416,13 +434,6 @@ def _build_chunk_record(
         char_end=max(
             (unit.char_end for unit in units if unit.char_end is not None), default=None
         ),
-        has_stats=bool(re.search(r"\b\d+(?:\.\d+)?%?\b", chunk_text)),
-        payload={
-            "source_block_ids": source_block_ids,
-            "source_table_ids": source_table_ids,
-            "source_image_ids": source_image_ids,
-            "quality_flags": quality_flags,
-        },
     )
 
 
@@ -549,13 +560,26 @@ def _combine_chunk_records(
         ),
         run_id=run_id,
         paper_id=paper_id,
-        block_id=left.block_id,
         chunk_order=chunk_order,
         chunk_type=("mixed" if source_table_ids or source_image_ids else "text"),
-        raw_text=raw_text,
-        fused_text=normalize_text_surface(chunk_text),
+        chunk_text=normalize_text_surface(chunk_text),
         section_type=left.section_type,
         priority=max(left.priority, right.priority),
+        has_stats=left.has_stats or right.has_stats,
+        source_text_node_ids=source_block_ids,
+        source_table_bundle_ids=source_table_ids,
+        source_image_bundle_ids=source_image_ids,
+        provenance_refs=_merge_provenance_refs(
+            left.provenance_refs, right.provenance_refs
+        ),
+        payload={
+            "primary_text_node_id": left.block_id,
+            "source_block_ids": source_block_ids,
+            "source_table_ids": source_table_ids,
+            "source_image_ids": source_image_ids,
+            "quality_flags": quality_flags,
+        },
+        raw_text=raw_text,
         analytical_value="high"
         if "high" in {left.analytical_value, right.analytical_value}
         else left.analytical_value,
@@ -564,8 +588,6 @@ def _combine_chunk_records(
             if left.content_nature == right.content_nature
             else "mixed"
         ),
-        embedded_tables=source_table_ids,
-        embedded_figures=source_image_ids,
         char_start=min(
             value for value in [left.char_start, right.char_start] if value is not None
         )
@@ -576,13 +598,6 @@ def _combine_chunk_records(
         )
         if any(value is not None for value in [left.char_end, right.char_end])
         else None,
-        has_stats=left.has_stats or right.has_stats,
-        payload={
-            "source_block_ids": source_block_ids,
-            "source_table_ids": source_table_ids,
-            "source_image_ids": source_image_ids,
-            "quality_flags": quality_flags,
-        },
     )
 
 
@@ -669,6 +684,45 @@ def _debug_chunk_payload(
         "text_sha256": _text_sha256(row.fused_text),
         "text_preview": (row.fused_text or "")[:200],
     }
+
+
+def _build_provenance_refs(units: list[_Unit]) -> list[dict[str, object]]:
+    refs: list[dict[str, object]] = []
+    seen: set[str] = set()
+    for unit in units:
+        signature = f"text:{unit.block_id}"
+        if signature not in seen:
+            seen.add(signature)
+            refs.append({"source_type": "canonical_text_node", "ref_id": unit.block_id})
+        for table_id in unit.table_refs:
+            signature = f"table:{table_id}"
+            if signature not in seen:
+                seen.add(signature)
+                refs.append(
+                    {"source_type": "canonical_table_bundle", "ref_id": table_id}
+                )
+        for image_id in unit.image_refs:
+            signature = f"image:{image_id}"
+            if signature not in seen:
+                seen.add(signature)
+                refs.append(
+                    {"source_type": "canonical_image_bundle", "ref_id": image_id}
+                )
+    return refs
+
+
+def _merge_provenance_refs(
+    left: list[dict[str, object]], right: list[dict[str, object]]
+) -> list[dict[str, object]]:
+    rows: list[dict[str, object]] = []
+    seen: set[str] = set()
+    for item in [*left, *right]:
+        signature = f"{item.get('source_type')}::{item.get('ref_id')}"
+        if signature in seen:
+            continue
+        seen.add(signature)
+        rows.append(dict(item))
+    return rows
 
 
 def _compact_support_note(text: str | None) -> str:
@@ -779,7 +833,11 @@ def _looks_like_visual_caption(text: str | None, *, token: str) -> bool:
 def _block_index_sort_key(
     item: BlockIndexPhysicalSplittingRecord,
 ) -> tuple[int, int, int, str]:
-    ref_type_rank = {"text_block": 0, "table": 1, "image": 2}
+    ref_type_rank = {
+        "canonical_text_node": 0,
+        "canonical_table_bundle": 1,
+        "canonical_image_bundle": 2,
+    }
     payload = item.payload or {}
     return (
         int(item.position or 0),

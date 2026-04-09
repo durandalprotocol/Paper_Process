@@ -99,10 +99,19 @@ def run_text_cleaning(
 ) -> list[CleanTextsTextCleaningRecord]:
     refs_by_block: dict[str, dict[str, list[str]]] = {}
     for index_row in block_index:
-        if not index_row.block_id or index_row.ref_type == "text_block":
+        if not index_row.block_id or index_row.ref_type == "canonical_text_node":
+            continue
+        ref_bucket = (
+            "table"
+            if index_row.ref_type == "canonical_table_bundle"
+            else "image"
+            if index_row.ref_type == "canonical_image_bundle"
+            else None
+        )
+        if ref_bucket is None:
             continue
         refs_by_block.setdefault(index_row.block_id, {"table": [], "image": []})[
-            index_row.ref_type
+            ref_bucket
         ].append(index_row.ref_id)
 
     ordered_blocks = sorted(text_blocks, key=lambda item: item.block_index)
@@ -171,7 +180,7 @@ def run_text_cleaning(
                 ),
                 run_id=run_id,
                 paper_id=paper_id,
-                block_id=block.block_id,
+                canonical_text_node_id=block.block_id,
                 cleaned_text=cleaned,
                 section_type=section_type,
                 priority=priority,

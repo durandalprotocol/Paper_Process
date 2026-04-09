@@ -4,6 +4,9 @@ from typing import Protocol
 
 from server.domain.models.structured_preprocess import (
     BlockIndexPhysicalSplittingRecord,
+    CanonicalImageBundlesPhysicalSplittingRecord,
+    CanonicalTableBundlesPhysicalSplittingRecord,
+    CanonicalTextNodesPhysicalSplittingRecord,
     CleanImagesImageUnderstandingRecord,
     CleanTablesTableStructuringRecord,
     CleanTextsTextCleaningRecord,
@@ -17,12 +20,33 @@ from server.domain.models.structured_preprocess import (
 
 
 class StructuredPreprocessRepository(Protocol):
+    def replace_canonical_text_nodes_physical_splitting(
+        self,
+        run_id: str,
+        paper_id: str,
+        rows: list[CanonicalTextNodesPhysicalSplittingRecord],
+    ) -> None: ...
+
     def replace_text_blocks_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[TextBlocksPhysicalSplittingRecord]
     ) -> None: ...
 
+    def replace_canonical_table_bundles_physical_splitting(
+        self,
+        run_id: str,
+        paper_id: str,
+        rows: list[CanonicalTableBundlesPhysicalSplittingRecord],
+    ) -> None: ...
+
     def replace_raw_tables_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[RawTablesPhysicalSplittingRecord]
+    ) -> None: ...
+
+    def replace_canonical_image_bundles_physical_splitting(
+        self,
+        run_id: str,
+        paper_id: str,
+        rows: list[CanonicalImageBundlesPhysicalSplittingRecord],
     ) -> None: ...
 
     def replace_raw_images_physical_splitting(

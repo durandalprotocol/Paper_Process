@@ -1343,9 +1343,9 @@ def run_phase0_status(run_id: str) -> dict[str, Any]:
         "last_error": "",
     }
     row_counts = {
-        "text_blocks_physical_splitting": 0,
-        "raw_tables_physical_splitting": 0,
-        "raw_images_physical_splitting": 0,
+        "canonical_text_nodes_physical_splitting": 0,
+        "canonical_table_bundles_physical_splitting": 0,
+        "canonical_image_bundles_physical_splitting": 0,
         "block_index_physical_splitting": 0,
         "clean_texts_text_cleaning": 0,
         "clean_images_image_understanding": 0,
@@ -2387,9 +2387,9 @@ def _build_structured_phase0_payloads(
     raw_images_by_id = {row.raw_image_id: row for row in outputs.raw_images}
     page_text_positions: dict[int, list[tuple[int, str]]] = {}
     for index_row in outputs.block_index:
-        if index_row.ref_type != "text_block":
+        if index_row.ref_type != "canonical_text_node":
             continue
-        page_index = index_row.payload.get("page_index")
+        page_index = index_row.page_index or index_row.payload.get("page_index")
         if page_index is None:
             continue
         page_text_positions.setdefault(int(page_index), []).append(
@@ -2527,7 +2527,7 @@ def _build_structured_phase0_payloads(
             (
                 index_row.position
                 for index_row in outputs.block_index
-                if index_row.ref_type == "table"
+                if index_row.ref_type == "canonical_table_bundle"
                 and index_row.ref_id == row.raw_table_id
             ),
             None,
@@ -2583,7 +2583,7 @@ def _build_structured_phase0_payloads(
             (
                 index_row.position
                 for index_row in outputs.block_index
-                if index_row.ref_type == "image"
+                if index_row.ref_type == "canonical_image_bundle"
                 and index_row.ref_id == row.raw_image_id
             ),
             None,

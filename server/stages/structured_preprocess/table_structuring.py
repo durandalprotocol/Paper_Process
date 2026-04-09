@@ -63,7 +63,7 @@ def run_table_structuring(
                 ),
                 run_id=run_id,
                 paper_id=paper_id,
-                raw_table_id=raw_table.raw_table_id,
+                canonical_table_bundle_id=raw_table.raw_table_id,
                 table_type=str(modeled_table.get("table_type") or "html_table"),
                 caption=str(modeled_table.get("caption") or ""),
                 summary=str(

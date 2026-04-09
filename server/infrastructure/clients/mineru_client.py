@@ -17,7 +17,7 @@ class MineruBundleInspection:
     workspace_path: str
     result_zip_path: str | None
     files: list[str]
-    structured_files: dict[str, str]
+    structured_files: dict[str, object]
     image_count: int
     table_object_count: int
     block_object_count: int
@@ -117,26 +117,40 @@ class LocalMineruBundleClient:
             table_object_count=self._count_table_objects(parse_root),
             block_object_count=self._count_blocks(parse_root),
             parse_markdown_ready=bool(parse_root.joinpath("full.md").exists()),
-            parse_structured_ready=all(
-                parse_root.joinpath(name).exists()
-                for name in ("content_list_v2.json", "layout.json")
+            parse_structured_ready=(
+                parse_root.joinpath("content_list_v2.json").exists()
+                and parse_root.joinpath("layout.json").exists()
+                and bool(list(parse_root.glob("*_content_list.json")))
+                and bool(list(parse_root.glob("*_model.json")))
+                and parse_root.joinpath("images").exists()
             ),
             parse_batch_id=self._string_or_none(manifest.get("parse_batch_id")),
             parse_task_id=self._string_or_none(manifest.get("parse_task_id")),
         )
 
     @staticmethod
-    def _structured_file_index(files: list[str]) -> dict[str, str]:
-        index: dict[str, str] = {}
+    def _structured_file_index(files: list[str]) -> dict[str, object]:
+        index: dict[str, object] = {
+            "flat_content_lists": [],
+            "model_jsons": [],
+        }
         for item in files:
             if item.endswith("_model.json"):
-                index["model_json"] = item
+                cast_list = list(index["model_jsons"])
+                cast_list.append(item)
+                index["model_jsons"] = sorted(cast_list)
+            elif item.endswith("_content_list.json") and item != "content_list_v2.json":
+                cast_list = list(index["flat_content_lists"])
+                cast_list.append(item)
+                index["flat_content_lists"] = sorted(cast_list)
             elif item == "content_list_v2.json":
                 index["content_list_v2"] = item
             elif item == "layout.json":
                 index["layout"] = item
             elif item == "full.md":
                 index["full_markdown"] = item
+            elif item.startswith("images/"):
+                index["images_dir"] = "images"
         return index
 
     @staticmethod

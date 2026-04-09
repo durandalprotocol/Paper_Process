@@ -20,6 +20,8 @@ def _serialize_value(spec: StructuredTableSpec, column: str, value: Any) -> Any:
 def _sql_placeholder(spec: StructuredTableSpec, column: str) -> str:
     if column in spec.uuid_columns:
         return "%s::uuid"
+    if column in spec.uuid_array_columns:
+        return "%s::uuid[]"
     if column in spec.jsonb_columns:
         return "%s::jsonb"
     if column in spec.timestamptz_columns:
@@ -50,15 +52,30 @@ class InMemoryStructuredPreprocessRepository:
     ) -> None:
         self._replace(structured_preprocess_table_specs()[0], run_id, paper_id, rows)
 
+    def replace_canonical_text_nodes_physical_splitting(
+        self, run_id: str, paper_id: str, rows: list[Any]
+    ) -> None:
+        self.replace_text_blocks_physical_splitting(run_id, paper_id, rows)
+
     def replace_raw_tables_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[Any]
     ) -> None:
         self._replace(structured_preprocess_table_specs()[1], run_id, paper_id, rows)
 
+    def replace_canonical_table_bundles_physical_splitting(
+        self, run_id: str, paper_id: str, rows: list[Any]
+    ) -> None:
+        self.replace_raw_tables_physical_splitting(run_id, paper_id, rows)
+
     def replace_raw_images_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[Any]
     ) -> None:
         self._replace(structured_preprocess_table_specs()[2], run_id, paper_id, rows)
+
+    def replace_canonical_image_bundles_physical_splitting(
+        self, run_id: str, paper_id: str, rows: list[Any]
+    ) -> None:
+        self.replace_raw_images_physical_splitting(run_id, paper_id, rows)
 
     def replace_block_index_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[Any]
@@ -94,10 +111,14 @@ class InMemoryStructuredPreprocessRepository:
         self, run_id: str, paper_id: str, outputs: StructuredPreprocessOutputSet
     ) -> None:
         self.replace_text_blocks_physical_splitting(
-            run_id, paper_id, outputs.text_blocks
+            run_id, paper_id, outputs.canonical_text_nodes
         )
-        self.replace_raw_tables_physical_splitting(run_id, paper_id, outputs.raw_tables)
-        self.replace_raw_images_physical_splitting(run_id, paper_id, outputs.raw_images)
+        self.replace_raw_tables_physical_splitting(
+            run_id, paper_id, outputs.canonical_table_bundles
+        )
+        self.replace_raw_images_physical_splitting(
+            run_id, paper_id, outputs.canonical_image_bundles
+        )
         self.replace_block_index_physical_splitting(
             run_id, paper_id, outputs.block_index
         )
@@ -131,9 +152,9 @@ class PostgresStructuredPreprocessRepository:
     ) -> None:
         specs = structured_preprocess_table_specs()
         table_rows = {
-            specs[0]: outputs.text_blocks,
-            specs[1]: outputs.raw_tables,
-            specs[2]: outputs.raw_images,
+            specs[0]: outputs.canonical_text_nodes,
+            specs[1]: outputs.canonical_table_bundles,
+            specs[2]: outputs.canonical_image_bundles,
             specs[3]: outputs.block_index,
             specs[4]: outputs.clean_texts,
             specs[5]: outputs.clean_tables,
@@ -201,15 +222,30 @@ class PostgresStructuredPreprocessRepository:
     ) -> None:
         self._replace(structured_preprocess_table_specs()[0], run_id, paper_id, rows)
 
+    def replace_canonical_text_nodes_physical_splitting(
+        self, run_id: str, paper_id: str, rows: list[Any]
+    ) -> None:
+        self.replace_text_blocks_physical_splitting(run_id, paper_id, rows)
+
     def replace_raw_tables_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[Any]
     ) -> None:
         self._replace(structured_preprocess_table_specs()[1], run_id, paper_id, rows)
 
+    def replace_canonical_table_bundles_physical_splitting(
+        self, run_id: str, paper_id: str, rows: list[Any]
+    ) -> None:
+        self.replace_raw_tables_physical_splitting(run_id, paper_id, rows)
+
     def replace_raw_images_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[Any]
     ) -> None:
         self._replace(structured_preprocess_table_specs()[2], run_id, paper_id, rows)
+
+    def replace_canonical_image_bundles_physical_splitting(
+        self, run_id: str, paper_id: str, rows: list[Any]
+    ) -> None:
+        self.replace_raw_images_physical_splitting(run_id, paper_id, rows)
 
     def replace_block_index_physical_splitting(
         self, run_id: str, paper_id: str, rows: list[Any]

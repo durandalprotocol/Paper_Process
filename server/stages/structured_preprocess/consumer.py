@@ -26,10 +26,18 @@ class StructuredPreprocessConsumer:
     def preview(
         self, bundle: ParseBundlesMineruStructuredExtractionRecord
     ) -> dict[str, object]:
-        required = ["full_markdown", "content_list_v2", "layout"]
+        required = [
+            "full_markdown",
+            "content_list_v2",
+            "flat_content_lists",
+            "layout",
+            "model_jsons",
+            "images_dir",
+        ]
         available = {key for key in bundle.structured_files}
         parse_root = Path(bundle.workspace_path)
         model_files = sorted(parse_root.glob("*_model.json"))
+        flat_content_lists = sorted(parse_root.glob("*_content_list.json"))
         return {
             "workspace_path": bundle.workspace_path,
             "required_structured_keys": required,
@@ -40,7 +48,9 @@ class StructuredPreprocessConsumer:
             "full_md_exists": parse_root.joinpath("full.md").exists(),
             "content_list_exists": parse_root.joinpath("content_list_v2.json").exists(),
             "layout_exists": parse_root.joinpath("layout.json").exists(),
+            "flat_content_list_count": len(flat_content_lists),
             "model_file_count": len(model_files),
+            "images_dir_exists": parse_root.joinpath("images").exists(),
             "image_count": bundle.image_count,
             "block_object_count": bundle.block_object_count,
         }
@@ -97,9 +107,9 @@ class StructuredPreprocessConsumer:
             provider_context=provider_context,
         )
         outputs = StructuredPreprocessOutputSet(
-            text_blocks=text_blocks,
-            raw_tables=raw_tables,
-            raw_images=raw_images,
+            canonical_text_nodes=text_blocks,
+            canonical_table_bundles=raw_tables,
+            canonical_image_bundles=raw_images,
             block_index=block_index,
             clean_texts=clean_texts,
             clean_tables=clean_tables,

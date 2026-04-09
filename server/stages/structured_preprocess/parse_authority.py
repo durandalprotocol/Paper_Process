@@ -14,6 +14,7 @@ class ParseAuthorityItem:
     item_type: str
     bbox: list[float]
     content: dict[str, Any]
+    flat_hint: dict[str, Any] | None
     layout_hint: dict[str, Any] | None
     model_hints: list[dict[str, Any]]
 
@@ -23,6 +24,7 @@ class ParseAuthorityBundle:
     parse_root: Path
     full_markdown: str
     content_list: list[list[dict[str, Any]]]
+    flat_content_lists: dict[str, list[dict[str, Any]]]
     layout: dict[str, Any]
     model_files: dict[str, Any]
     image_inventory: list[str]
@@ -31,11 +33,20 @@ class ParseAuthorityBundle:
 
 
 def load_parse_authority(parse_root: Path) -> ParseAuthorityBundle:
-    full_markdown = parse_root.joinpath("full.md").read_text(encoding="utf-8")
+    full_markdown_path = parse_root.joinpath("full.md")
+    full_markdown = (
+        full_markdown_path.read_text(encoding="utf-8")
+        if full_markdown_path.exists()
+        else ""
+    )
     content_list = json.loads(
         parse_root.joinpath("content_list_v2.json").read_text(encoding="utf-8")
     )
     layout = json.loads(parse_root.joinpath("layout.json").read_text(encoding="utf-8"))
+    flat_content_lists = {
+        path.name: json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(parse_root.glob("*_content_list.json"))
+    }
     model_files = {
         path.name: json.loads(path.read_text(encoding="utf-8"))
         for path in sorted(parse_root.glob("*_model.json"))
@@ -51,6 +62,7 @@ def load_parse_authority(parse_root: Path) -> ParseAuthorityBundle:
     for page_index, page_items in enumerate(_normalize_pages(content_list), start=1):
         page_layout = _layout_blocks_for_page(layout, page_index)
         page_model_hints = _model_blocks_for_page(model_files, page_index)
+        page_flat_items = _flat_items_for_page(flat_content_lists, page_index)
         for item_index, raw_item in enumerate(page_items, start=1):
             global_index += 1
             item_type = str(raw_item.get("type") or "unknown")
@@ -64,6 +76,7 @@ def load_parse_authority(parse_root: Path) -> ParseAuthorityBundle:
                     item_type=item_type,
                     bbox=bbox,
                     content=dict(raw_item.get("content") or {}),
+                    flat_hint=_match_flat_hint(page_flat_items, item_type, bbox),
                     layout_hint=_match_layout_hint(page_layout, item_type, bbox),
                     model_hints=_match_model_hints(page_model_hints, bbox),
                 )
@@ -72,6 +85,7 @@ def load_parse_authority(parse_root: Path) -> ParseAuthorityBundle:
         parse_root=parse_root,
         full_markdown=full_markdown,
         content_list=_normalize_pages(content_list),
+        flat_content_lists=flat_content_lists,
         layout=layout,
         model_files=model_files,
         image_inventory=image_inventory,
@@ -134,6 +148,23 @@ def _content_nodes_to_text(nodes: list[Any]) -> str:
     return " ".join(piece.strip() for piece in pieces if str(piece).strip()).strip()
 
 
+def _flat_items_for_page(
+    flat_content_lists: dict[str, list[dict[str, Any]]], page_index: int
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    zero_based = page_index - 1
+    for source_path, payload in flat_content_lists.items():
+        if not isinstance(payload, list):
+            continue
+        for item in payload:
+            if not isinstance(item, dict):
+                continue
+            if int(item.get("page_idx") or -1) != zero_based:
+                continue
+            rows.append({**dict(item), "_source_path": source_path})
+    return rows
+
+
 def _layout_blocks_for_page(
     layout: dict[str, Any], page_index: int
 ) -> list[dict[str, Any]]:
@@ -154,12 +185,16 @@ def _model_blocks_for_page(
     model_files: dict[str, Any], page_index: int
 ) -> list[dict[str, Any]]:
     blocks: list[dict[str, Any]] = []
-    for payload in model_files.values():
+    for source_path, payload in model_files.items():
         if not isinstance(payload, list) or page_index - 1 >= len(payload):
             continue
         page = payload[page_index - 1]
         if isinstance(page, list):
-            blocks.extend(dict(item) for item in page if isinstance(item, dict))
+            blocks.extend(
+                {**dict(item), "_source_path": source_path}
+                for item in page
+                if isinstance(item, dict)
+            )
     return blocks
 
 
@@ -178,6 +213,31 @@ def _match_layout_hint(
         if best_distance is None or distance < best_distance:
             best_distance = distance
             matched = block
+    return matched
+
+
+def _match_flat_hint(
+    flat_items: list[dict[str, Any]], item_type: str, bbox: list[float]
+) -> dict[str, Any] | None:
+    if not bbox:
+        return None
+    matched: dict[str, Any] | None = None
+    best_distance: float | None = None
+    normalized_type = item_type.lower()
+    for item in flat_items:
+        flat_type = str(item.get("type") or "").lower()
+        if normalized_type in {"title", "paragraph", "list"} and flat_type not in {
+            "text",
+            "list",
+        }:
+            continue
+        candidate_bbox = item.get("bbox") or []
+        if len(candidate_bbox) != 4:
+            continue
+        distance = _bbox_distance(bbox, [float(value) for value in candidate_bbox])
+        if best_distance is None or distance < best_distance:
+            best_distance = distance
+            matched = item
     return matched
 
 
