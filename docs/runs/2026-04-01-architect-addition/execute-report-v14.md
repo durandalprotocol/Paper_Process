@@ -67,7 +67,7 @@
 ## 6. 本轮 commit hash 与回退点说明
 
 - 回退边界：`phase1 deterministic merge/review semantics for AUDIT-021 + execute-report-v14`
-- commit hash：`ae6509947ef756716a66eb376155859b0711d959`
+- 主代码回退点：`bc843c8c4ad295523dbc683aa8aec2857661e65b`
 - 本轮提交只包含：
   - `paper_claim_graph/phase1/architecture_pipeline.py`
   - `docs/runs/2026-04-01-architect-addition/execute-report-v14.md`
