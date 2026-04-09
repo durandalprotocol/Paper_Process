@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import math
 import os
 import re
@@ -912,17 +913,252 @@ def _heuristic_merge(
     }
 
 
+def _member_claim_rows(member_claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for item in _ordered_member_claims(member_claims):
+        claim = item["claim"]
+        rows.append(
+            {
+                "paper_id": item["paper_id"],
+                "claim_id": str(claim.get("claim_id") or ""),
+                "claim_text": _normalize_text(claim.get("claim_text") or ""),
+                "exact_quote": _normalize_text(claim.get("exact_quote") or ""),
+                "claim_type": str(claim.get("claim_type") or ""),
+                "direction": str(claim.get("direction") or ""),
+                "strength": str(claim.get("strength") or ""),
+                "sig_flag": str(claim.get("sig_flag") or ""),
+                "score": float(claim.get("score", 0.0) or 0.0),
+            }
+        )
+    return rows
+
+
+def _recall_rows(
+    recalls: list[dict[str, Any]], *, limit: int = 6
+) -> list[dict[str, Any]]:
+    return [
+        {
+            "source_id": str(item.get("source_id") or item.get("corpus_id") or ""),
+            "type": str(item.get("type") or ""),
+            "score": float(item.get("score", 0.0) or 0.0),
+            "content": _normalize_text(str(item.get("content") or ""))[:500],
+        }
+        for item in recalls[:limit]
+    ]
+
+
+def _coerce_string_list(values: Any) -> list[str]:
+    if not isinstance(values, list):
+        return []
+    return [str(item).strip() for item in values if str(item).strip()]
+
+
+def _live_merge_payload(
+    *,
+    cluster_id: str,
+    member_claims: list[dict[str, Any]],
+    recalls: list[dict[str, Any]],
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    heuristic = _heuristic_merge(cluster_id, member_claims, recalls)["merged_claim"]
+    parsed, metadata = _call_l2_json(
+        config_groups=config_groups,
+        system_prompt=(
+            "You are the MergeRefinement L2 module. Return JSON only. Preserve claim "
+            "scope, conditions, and evidence boundaries. Do not invent evidence."
+        ),
+        user_prompt=json.dumps(
+            {
+                "task": "merge_refinement",
+                "cluster_id": cluster_id,
+                "required_keys": [
+                    "claim_text",
+                    "exact_quote",
+                    "claim_type",
+                    "direction",
+                    "strength",
+                    "sig_flag",
+                    "entities",
+                    "validation_notes",
+                    "merge_reason",
+                ],
+                "member_claims": _member_claim_rows(member_claims),
+                "recalls": _recall_rows(recalls),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        expected_json_keys=("claim_text", "merge_reason"),
+        timeout_sec=90,
+    )
+    if not isinstance(parsed, dict):
+        return None, metadata
+    payload = {
+        "claim_text": _normalize_text(
+            parsed.get("claim_text") or heuristic.get("claim_text") or ""
+        ),
+        "exact_quote": _normalize_text(
+            parsed.get("exact_quote")
+            or parsed.get("claim_text")
+            or heuristic.get("exact_quote")
+            or heuristic.get("claim_text")
+            or ""
+        ),
+        "claim_type": str(
+            parsed.get("claim_type") or heuristic.get("claim_type") or "epidemiological"
+        ),
+        "direction": str(
+            parsed.get("direction") or heuristic.get("direction") or "neutral"
+        ),
+        "strength": str(
+            parsed.get("strength") or heuristic.get("strength") or "preliminary"
+        ),
+        "sig_flag": str(
+            parsed.get("sig_flag") or heuristic.get("sig_flag") or "not_reported"
+        ),
+        "entities": _coerce_string_list(parsed.get("entities"))
+        or heuristic.get("entities")
+        or [],
+        "validation_notes": _coerce_string_list(parsed.get("validation_notes"))
+        or heuristic.get("validation_notes")
+        or [],
+        "merge_reason": _normalize_text(
+            parsed.get("merge_reason") or "live_l2_merge_refinement"
+        ),
+    }
+    if not payload["claim_text"]:
+        return None, metadata
+    return payload, metadata
+
+
+def _live_review_payload(
+    *,
+    merged_claim: dict[str, Any],
+    member_claims: list[dict[str, Any]],
+    recalls: list[dict[str, Any]],
+    config_groups: dict[str, dict[str, Any]] | None,
+) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    parsed, metadata = _call_l2_json(
+        config_groups=config_groups,
+        system_prompt=(
+            "You are the ReviewApplication L2 gate. Return JSON only. Review for "
+            "faithfulness, evidence support, and atomicity. verdict must be pass, revise, or reject."
+        ),
+        user_prompt=json.dumps(
+            {
+                "task": "review_application",
+                "required_keys": [
+                    "verdict",
+                    "final_claim_text",
+                    "review_note",
+                    "quality_flags",
+                    "reject_reason",
+                ],
+                "merged_claim": {
+                    "claim_text": _normalize_text(merged_claim.get("claim_text") or ""),
+                    "exact_quote": _normalize_text(
+                        merged_claim.get("exact_quote") or ""
+                    ),
+                    "claim_type": str(merged_claim.get("claim_type") or ""),
+                    "direction": str(merged_claim.get("direction") or ""),
+                    "strength": str(merged_claim.get("strength") or ""),
+                    "sig_flag": str(merged_claim.get("sig_flag") or ""),
+                },
+                "member_claims": _member_claim_rows(member_claims),
+                "recalls": _recall_rows(recalls, limit=8),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        expected_json_keys=("verdict", "review_note"),
+        timeout_sec=90,
+    )
+    if not isinstance(parsed, dict):
+        return None, metadata
+    verdict = str(parsed.get("verdict") or parsed.get("decision") or "").lower().strip()
+    if verdict not in {"pass", "revise", "reject"}:
+        return None, metadata
+    payload = {
+        "decision": verdict,
+        "final_claim_text": _normalize_text(
+            parsed.get("final_claim_text") or merged_claim.get("claim_text") or ""
+        ),
+        "review_note": _normalize_text(parsed.get("review_note") or ""),
+        "quality_flags": _coerce_string_list(parsed.get("quality_flags")),
+        "reject_reason": _normalize_text(parsed.get("reject_reason") or ""),
+    }
+    if verdict == "reject":
+        payload["final_claim_text"] = ""
+    elif not payload["final_claim_text"]:
+        return None, metadata
+    return payload, metadata
+
+
 def _merge_cluster_with_l2(
     cluster_id: str,
     member_claims: list[dict[str, Any]],
     recalls: list[dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    del config_groups
-    return _heuristic_merge(cluster_id, member_claims, recalls), {
-        "used_live_route": False,
-        "reason": "authoritative_deterministic_merge",
-    }
+    live_payload, metadata = _live_merge_payload(
+        cluster_id=cluster_id,
+        member_claims=member_claims,
+        recalls=recalls,
+        config_groups=config_groups,
+    )
+    if live_payload is not None and metadata.get("used_live_route"):
+        merged_claim = normalize_claim_enums(
+            {
+                **live_payload,
+                "stats": _best_member_claim(
+                    _ordered_member_claims(member_claims), member_claims[0]["paper_id"]
+                )["claim"].get("stats")
+                or [],
+            }
+        )
+        return {
+            "merged_claim": {
+                **merged_claim,
+                "cluster_id": cluster_id,
+                "score": round(
+                    sum(
+                        float(item["claim"].get("score", 0.0) or 0.0)
+                        for item in member_claims
+                    )
+                    / max(len(member_claims), 1),
+                    3,
+                ),
+                "source_papers": sorted({item["paper_id"] for item in member_claims}),
+                "evidence_quotes": _cluster_evidence_quotes(member_claims),
+                "entities": sorted(
+                    {
+                        str(item)
+                        for item in (live_payload.get("entities") or [])
+                        if str(item).strip()
+                    }
+                ),
+                "validation_notes": list(
+                    dict.fromkeys(
+                        [
+                            *(
+                                _coerce_string_list(
+                                    live_payload.get("validation_notes")
+                                )
+                            ),
+                            f"Live L2 merge_refinement executed for {cluster_id}.",
+                        ]
+                    )
+                ),
+            }
+        }, metadata
+    fallback = _heuristic_merge(cluster_id, member_claims, recalls)
+    metadata["used_live_route"] = False
+    metadata["reason"] = (
+        metadata.get("error")
+        or metadata.get("route", {}).get("reason")
+        or "authoritative_deterministic_merge"
+    )
+    return fallback, metadata
 
 
 def _review_with_l2(
@@ -931,7 +1167,14 @@ def _review_with_l2(
     recalls: list[dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    del config_groups
+    live_payload, metadata = _live_review_payload(
+        merged_claim=merged_claim,
+        member_claims=member_claims,
+        recalls=recalls,
+        config_groups=config_groups,
+    )
+    if live_payload is not None and metadata.get("used_live_route"):
+        return {"review": live_payload}, metadata
     merged_text = _normalize_text(merged_claim.get("claim_text") or "")
     merged_sentences = _split_claim_sentences(merged_text)
     source_claim_count = len(member_claims)
@@ -1025,6 +1268,12 @@ def _review_with_l2(
             review_note += (
                 " Final text was tightened to the best-supported sentence set."
             )
+    metadata["used_live_route"] = False
+    metadata["reason"] = (
+        metadata.get("error")
+        or metadata.get("route", {}).get("reason")
+        or "authoritative_deterministic_review"
+    )
     return {
         "review": {
             "decision": decision,
@@ -1033,10 +1282,7 @@ def _review_with_l2(
             "quality_flags": quality_flags,
             "reject_reason": reject_reason,
         }
-    }, {
-        "used_live_route": False,
-        "reason": "authoritative_deterministic_review",
-    }
+    }, metadata
 
 
 def _resolve_l2_cluster_parallelism(

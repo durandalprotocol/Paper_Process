@@ -765,6 +765,14 @@ def _artifact_path_exists(path_str: str) -> bool:
 
 
 def _phase_is_reusable(manifest: dict[str, Any], phase: str) -> bool:
+    if bool(manifest.get("invalid_run")):
+        return False
+    blocked_after_phase = str(manifest.get("blocked_after_phase") or "")
+    phase_order = {"phase0": 0, "phase1": 1, "phase2": 2, "phase3": 3}
+    if blocked_after_phase and phase_order.get(
+        blocked_after_phase, -1
+    ) >= phase_order.get(phase, -1):
+        return False
     phase_entry = manifest.get("run_phases", {}).get(phase, {})
     artifact_paths = phase_entry.get("artifact_paths") or []
     return (
@@ -2984,6 +2992,47 @@ def _mark_invalid_run(
     manifest["gate_message"] = message
 
 
+def _mark_phase1_authority_rejection(
+    manifest: dict[str, Any],
+    *,
+    phase1_failures: list[str],
+    paper_routes: list[dict[str, Any]],
+    phase1_gates_by_paper: dict[str, dict[str, Any]] | None = None,
+):
+    rejection_message = (
+        "Phase1 authority boundary rejected rerun payloads: "
+        + ", ".join(phase1_failures)
+    )
+    for paper, paper_route in zip(manifest.get("papers", []), paper_routes):
+        paper_id = str(paper.get("paper_id") or "")
+        update_paper_phase(
+            manifest,
+            paper_id,
+            "phase1",
+            "blocked",
+            [],
+            degraded=bool(paper_route.get("degraded")),
+            provider_tier=str(paper_route.get("provider_tier") or "L1"),
+            message=rejection_message,
+        )
+        _paper_phase_entry(manifest, paper_id, "phase1")["gate"] = (
+            phase1_gates_by_paper or {}
+        ).get(paper_id, {})
+    update_run_phase(
+        manifest,
+        "phase1",
+        "blocked",
+        [],
+        degraded=any(
+            bool(route_result.get("degraded")) for route_result in paper_routes
+        ),
+        provider_tier=str(
+            (paper_routes[0] if paper_routes else {}).get("provider_tier") or "L1"
+        ),
+        message=rejection_message,
+    )
+
+
 def _round_metric(value: float) -> float:
     return round(float(value), 3)
 
@@ -4434,6 +4483,8 @@ def run_phase1(
     phase0_by_paper: dict[str, Any] = {}
     extraction_payloads_by_paper: dict[str, Any] = {}
     extraction_paths_by_paper: dict[str, Path] = {}
+    paper_routes_by_paper: dict[str, dict[str, Any]] = {}
+    phase1_gates_by_paper: dict[str, dict[str, Any]] = {}
     for paper in manifest["papers"]:
         paper_started_perf = perf_counter()
         generated_at = now_iso()
@@ -4479,6 +4530,7 @@ def run_phase1(
         )
         paper_telemetry.pop("queue_wait_ms_values", None)
         paper_routes.append(paper_route)
+        paper_routes_by_paper[paper["paper_id"]] = paper_route
         evidences = extract_evidences(
             claims, phase0_chunks, paper["paper_id"], run_id, generated_at
         )
@@ -4524,6 +4576,7 @@ def run_phase1(
         phase1_gate = _evaluate_phase1_gate(
             phase0_sections, phase0_chunks, claims, evidences, entities
         )
+        phase1_gates_by_paper[paper["paper_id"]] = phase1_gate
         artifact_paths = [_as_posix(extraction_path)]
         phase_artifacts.extend(artifact_paths)
         paper_duration_sec = _round_metric(perf_counter() - paper_started_perf)
@@ -4536,17 +4589,17 @@ def run_phase1(
             provider_tier=paper_route["provider_tier"],
             degraded=paper_route["degraded"],
         )
-        update_paper_phase(
-            manifest,
-            paper["paper_id"],
-            "phase1",
-            "completed",
-            artifact_paths,
-            degraded=paper_route["degraded"],
-            provider_tier=paper_route["provider_tier"],
-            message=paper_route["reason"],
+        pending_paper_phase = {
+            "status": "completed",
+            "degraded": paper_route["degraded"],
+            "provider_tier": paper_route["provider_tier"],
+            "message": paper_route["reason"],
+            "artifact_paths": artifact_paths,
+            "gate": phase1_gate,
+        }
+        _paper_phase_entry(manifest, paper["paper_id"], "phase1").update(
+            pending_paper_phase
         )
-        _paper_phase_entry(manifest, paper["paper_id"], "phase1")["gate"] = phase1_gate
         log_data(
             "phase1:paper",
             {
@@ -4646,6 +4699,12 @@ def run_phase1(
 
     phase1_failures = _phase1_authority_failures(manifest, paper_routes)
     if phase1_failures:
+        _mark_phase1_authority_rejection(
+            manifest,
+            phase1_failures=phase1_failures,
+            paper_routes=paper_routes,
+            phase1_gates_by_paper=phase1_gates_by_paper,
+        )
         _mark_invalid_run(
             manifest,
             blocked_after_phase="phase1",
@@ -4658,6 +4717,24 @@ def run_phase1(
         raise RuntimeError(
             "Phase1 authority boundary rejected rerun payloads: "
             + ", ".join(phase1_failures)
+        )
+
+    for paper_id, extraction_path in extraction_paths_by_paper.items():
+        paper_route = paper_routes_by_paper.get(paper_id)
+        update_paper_phase(
+            manifest,
+            paper_id,
+            "phase1",
+            "completed",
+            [_as_posix(extraction_path)],
+            degraded=bool((paper_route or {}).get("degraded")),
+            provider_tier=str(
+                (paper_route or {}).get("provider_tier") or route["provider_tier"]
+            ),
+            message=str((paper_route or {}).get("reason") or route["reason"]),
+        )
+        _paper_phase_entry(manifest, paper_id, "phase1")["gate"] = (
+            phase1_gates_by_paper.get(paper_id, {})
         )
 
     dumped_extraction_payloads, dumped_phase1_artifacts = _persist_phase1_db_projection(

@@ -11,8 +11,8 @@ from typing import Any
 ALLOWED_GROUPS = ["L1", "L2", "OCR", "EMBEDDING"]
 RUNTIME_FIELDS = ["provider", "model", "base_url", "api_key"]
 GEMINI_NATIVE_PROVIDERS = {"bltcy", "google", "gemini", "google-ai-studio"}
-OPENAI_RESPONSES_PROVIDER_HINTS = {"foxcode", "newcli", "codex"}
-OPENAI_COMPATIBLE_PROVIDER_HINTS = {"foxcode", "newcli", "codex"}
+OPENAI_RESPONSES_PROVIDER_HINTS = {"foxcode", "newcli", "codex", "opus5"}
+OPENAI_COMPATIBLE_PROVIDER_HINTS = {"foxcode", "newcli", "codex", "opus5"}
 REPO_CREDENTIALS_RELATIVE_PATH = Path("credentials") / "credentials.json"
 OPENROUTER_API_BASE_URL = "https://openrouter.ai/api/v1"
 
@@ -229,6 +229,7 @@ def describe_provider_sdk(group_payload: dict[str, Any]) -> dict[str, str]:
         }
 
     if provider_lower in OPENAI_COMPATIBLE_PROVIDER_HINTS and group_name in {
+        "L1",
         "L2",
         "EMBEDDING",
     }:

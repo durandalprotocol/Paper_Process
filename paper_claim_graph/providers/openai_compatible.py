@@ -477,15 +477,28 @@ def _call_responses_json(
                             event.get("message") or error_payload.get("message") or data
                         )
         if response_payload:
-            raw_text = _extract_responses_text(response_payload)
-            parsed = extract_json_payload(raw_text, expected_json_keys)
-            return parsed, {
-                "response_id": str(response_payload.get("id") or ""),
-                "usage": _usage_summary(response_payload),
-                "request_mode": "responses",
-                "request_path": "/responses",
-                "stream_source": "response.completed",
-            }
+            try:
+                raw_text = _extract_responses_text(response_payload)
+                parsed = extract_json_payload(raw_text, expected_json_keys)
+                return parsed, {
+                    "response_id": str(response_payload.get("id") or ""),
+                    "usage": _usage_summary(response_payload),
+                    "request_mode": "responses",
+                    "request_path": "/responses",
+                    "stream_source": "response.completed",
+                }
+            except ProviderCallError:
+                fallback_text = "".join(stream_text_chunks).strip()
+                if fallback_text:
+                    parsed = extract_json_payload(fallback_text, expected_json_keys)
+                    return parsed, {
+                        "response_id": str(response_payload.get("id") or ""),
+                        "usage": _usage_summary(response_payload),
+                        "request_mode": "responses",
+                        "request_path": "/responses",
+                        "stream_source": "response.output_text.delta",
+                        "stream_fallback": True,
+                    }
         fallback_text = "".join(stream_text_chunks).strip()
         if fallback_text:
             parsed = extract_json_payload(fallback_text, expected_json_keys)

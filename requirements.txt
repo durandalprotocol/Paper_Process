@@ -1,3 +1,4 @@
 jsonschema>=4.0.0
 openai>=2.30.0
 google-genai>=1.68.0
+psycopg[binary]>=3.2.0
