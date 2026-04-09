@@ -87,7 +87,7 @@
 
 - 本轮包含 2 个自然边界提交：
   - `dbdc06d`：provider 路由、manifest 原子性、L2 merge/review 恢复、DB 依赖补齐。
-  - 本报告与 compare 产物在后续元数据提交中单独落盘，便于按“代码修复 / 证据沉淀”分开回退。
+  - `f6fd7a5`：`execute-report-v15.md`、`repro-compare-v15.json`、`phase1-debug-compare-v15.json` 落盘。
 - 回退点说明：
   - 第一个回退点：provider 路由、manifest 原子性、L2 merge/review 恢复、DB 依赖补齐。
   - 第二个回退点：执行报告与 compare 产物沉淀。
