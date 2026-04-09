@@ -14,6 +14,8 @@ sub_semantic: ConfidencePropagation
 
 `ConfidencePropagation` 负责把局部证据强度、跨论文关系和 paper 权重融合成全局置信度。它必须可解释、可收敛、可审计，不能变成黑盒分数发生器。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；confidence 输出字段以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为正式口径。
+
 ## 执行者
 
 - 类型：纯代码
@@ -41,14 +43,21 @@ sub_semantic: ConfidencePropagation
 ### confidence_scores_confidence_propagation[]
 
 ```text
-{ score_id, run_id,
+{ id, run_id,
   final_claim_id,
-  local_confidence,
+  local_score,
   global_confidence,
-  iteration_count,
-  converged,
+  confidence_stable,
+  strength_weight,
+  evidence_level_coeff,
+  sig_flag_coeff,
+  quality_penalty,
+  supporting,
+  contradicting,
+  cross_agree,
+  cross_contradict,
   score_explanation,
-  quality_flags: [] }
+}
 ```
 
 ## 数据流
@@ -68,13 +77,12 @@ Graph + Relations + Evidence Weights
 - `confidence_scores_confidence_propagation`
 
 ### 建议关键列
-- `score_id`
+- `id`
 - `run_id`
 - `final_claim_id`
-- `local_confidence`
+- `local_score`
 - `global_confidence`
-- `iteration_count`
-- `converged`
+- `confidence_stable`
 - `score_explanation`
 
 ## 幂等设计
@@ -85,7 +93,7 @@ Graph + Relations + Evidence Weights
 
 ## 失败处理与恢复
 
-- 若 propagation 不收敛，应写入 `converged=false`，不得假装收敛
+- 若 propagation 不收敛，应写入 `confidence_stable=false`，不得假装收敛
 - 若局部图结构异常导致 score 爆炸或塌缩，应标记并交给 `FeedbackOrchestration`
 
 ## 下游消费者

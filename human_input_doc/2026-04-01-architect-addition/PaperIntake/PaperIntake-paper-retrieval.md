@@ -19,6 +19,8 @@ outputs:
 
 `PaperRetrieval` 把用户问题转成正式候选论文集合。它的目标不是“搜到一些 PMID 就结束”，而是：
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；入口层统一使用 `run_id / paper_id` 作为跨阶段稳定主键。
+
 - 构建稳定 query
 - 获取 PubMed 候选集
 - 提取 PMID / PMCID / DOI / title 等标识

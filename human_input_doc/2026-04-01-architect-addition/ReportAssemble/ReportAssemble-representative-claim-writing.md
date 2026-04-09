@@ -14,9 +14,12 @@ sub_semantic: RepresentativeClaimWriting
 
 `RepresentativeClaimWriting` 负责为每个 claim cluster 生成代表性表述与簇详情，是结构聚合到人类可读表达的第一步。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；代表表述、evidence refs 与 key entities 的正式字段口径以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+
 ## 模型 / 并发
 
 - 模型：L2
+- L2 默认并发：64
 - 并发：cluster 级并行
 - 依赖：`ReportAssemble + ClaimClusterBuilding` → [ReportAssemble-claim-cluster-building.md](./ReportAssemble-claim-cluster-building.md)
 

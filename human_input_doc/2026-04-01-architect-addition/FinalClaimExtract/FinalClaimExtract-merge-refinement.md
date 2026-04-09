@@ -16,9 +16,12 @@ sub_semantic: MergeRefinement
 
 本模块只拥有 `merged_claims_merge_refinement` 中间层，不负责定义正式 `final_*`、正式 `entity_registry_*`。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；claim 正文统一使用 `claim_text` 语义，实体-claim 关联不再使用局部旧名。
+
 ## 模型 / 并发
 
 - 模型：L2
+- L2 默认并发：64
 - 并发：cluster 级并行
 - 依赖：`FinalClaimExtract + WideRecall` → [FinalClaimExtract-wide-recall.md](./FinalClaimExtract-wide-recall.md)，`FinalClaimExtract + EmbeddingClusterRecall` → [FinalClaimExtract-embedding-cluster-recall.md](./FinalClaimExtract-embedding-cluster-recall.md)
 
@@ -108,7 +111,7 @@ intra_clusters_embedding_cluster_recall + raw_claims_wide_recall + evidence_cand
 - `merged_claims_merge_refinement` 建议逻辑唯一键：`(run_id, cross_cluster_id)`。
 - `merged_claim_sources_merge_refinement` 用 `(merged_claim_id, raw_claim_id)` 保证来源边唯一。
 - `merged_statistics` 建议按 `(run_id, merged_claim_id, value, context, source_type, source_id)` 去重。
-- `entity_claims` 用 `(entity_id, merged_claim_id)` 防止重复关联。
+- `entity_registry_claim_links_claim_normalization` 或等价的实体-claim 关联层，必须使用稳定 `registry_id / normalized_claim_id` 约束防止重复关联。
 
 ## 恢复语义细化
 

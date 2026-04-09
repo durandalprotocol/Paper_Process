@@ -14,23 +14,26 @@ sub_semantic: TableStructuring
 
 ## 模块定位
 
-`TableStructuring` 负责把原始表格对象转成**结构化表格 + 可检索文本摘要**。表格不是附属信息，而是后续 evidence 检索的重要来源，因此必须显式建模与落库。
+`TableStructuring` 负责把 canonical 表格 bundle 转成**结构化表格 + 可检索文本摘要**。表格不是附属信息，而是后续 evidence 检索的重要来源，因此必须显式建模与落库。
+
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；表格结构化层的下游回链字段最终应通过 `provenance_refs` 暴露。
 
 ## 模型 / 并发
 
 - 模型：L1
-- 并发：全部 `raw_tables_physical_splitting` 可 table 级并行
+- L1 默认并发：128
+- 并发：全部 `canonical_table_bundles_physical_splitting` 可 table 级并行
 - 依赖：`StructuredPreprocess + PhysicalSplitting` → [StructuredPreprocess-physical-splitting.md](./StructuredPreprocess-physical-splitting.md)
 
 ## 输入对象
 
-- `raw_tables_physical_splitting[]`
-- 关联 `text_blocks_physical_splitting`（用于表题与上下文）
+- `canonical_table_bundles_physical_splitting[]`
+- 关联 `canonical_text_nodes_physical_splitting`（仅用于表题、footnote 与 nearby ref 校验，不承担主配对职责）
 
 ## 核心任务
 
 1. 解析表头与行列结构
-2. 抽取 caption / nearby caption
+2. 消费 canonical caption / footnote / image_source，不再重新猜测配对关系
 3. 标准化单元格内容
 4. 抽取关键数值与比较关系
 5. 生成 `text_summary` 作为后续语义检索入口
@@ -41,11 +44,10 @@ sub_semantic: TableStructuring
 ### clean_tables_table_structuring[]
 
 ```text
-{ raw_table_id, table_id, run_id, paper_id,
+{ canonical_table_bundle_id, table_id, run_id, paper_id,
   caption,
   headers: [],
   rows: [[]],
-  source_block_id,
   text_summary,
   quality_flags: [] }
 ```
@@ -53,7 +55,7 @@ sub_semantic: TableStructuring
 ## 数据流
 
 ```text
-raw_tables_physical_splitting[]
+canonical_table_bundles_physical_splitting[]
   -> structure parsing
   -> numeric normalization
   -> text_summary generation
@@ -73,24 +75,24 @@ raw_tables_physical_splitting[]
 - `table_id`
 - `run_id`
 - `paper_id`
+- `canonical_table_bundle_id`
 - `caption`
 - `headers JSONB`
 - `rows JSONB`
-- `source_block_id`
 - `text_summary`
 - `quality_flags JSONB`
 
 ## 幂等设计
 
-- 唯一键建议：`(run_id, raw_table_id)` 或 `(run_id, paper_id, table_order)`
+- 唯一键建议：`(run_id, canonical_table_bundle_id)` 或 `(run_id, paper_id, page_index, table_order)`
 - 表格重跑覆盖旧解析结果
 - `text_summary` 必须与当前结构化表内容保持同步，不允许只更新一半
 
 ## 失败处理与恢复
 
 - 表格结构无法完全解析：允许保留 partial rows，但必须打 `table_parse_partial`
-- caption 缺失：允许空 caption，但不得影响 table_id 与 source_block_id 关系
-- 若表格完全损坏，需保留原始片段与失败状态，不得静默删除
+- caption / footnote 缺失：允许空字段，但不得影响 table_id 与 canonical lineage 关系
+- 若表格完全损坏，需保留原始 bundle 与失败状态，不得静默删除
 
 ## 下游消费者
 
@@ -104,6 +106,7 @@ raw_tables_physical_splitting[]
 - 表格必须转成既可结构化访问又可文本检索的双重形态
 - 关键数字不能在 `text_summary` 中被大面积丢失
 - 解析失败必须显式可见，不能伪装为“该论文没有表格”
+- 不得在本层重新发明 caption / footnote 配对逻辑；canonical bundle 必须被视为唯一原始真源
 
 ## authority 来源
 
@@ -119,7 +122,7 @@ raw_tables_physical_splitting[]
 
 ## 幂等键细化
 
-- `clean_tables_table_structuring` 以 `(run_id, raw_table_id)` 唯一。
+- `clean_tables_table_structuring` 以 `(run_id, canonical_table_bundle_id)` 唯一。
 - 表格结构、摘要、关键数据点三者必须同步覆盖，不能只更新其中一部分。
 - `table_vectors` 与当前 `clean_table_id` 一一对应。
 
@@ -127,5 +130,3 @@ raw_tables_physical_splitting[]
 
 - 若表格解析器升级，应对 paper 级 `clean_tables` 全量重算。
 - `text_rendering` 或 `summary` 变化必须使 `ChunkFusion` 和 `WideRecall / EmbeddingClusterRecall` 的表格召回路径失效重建。
-
-

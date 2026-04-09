@@ -14,9 +14,12 @@ sub_semantic: SemanticDeduplication
 
 `SemanticDeduplication` 负责对已经通过 `ReviewApplication` 放行的 reviewed claims 做最后一轮语义去重，输出供 ClaimRelationBuild 建图使用的唯一正式 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication`，同时保留完整 dedup lineage。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；candidate 对使用 `claim_a_id / claim_b_id`，最终 claim / evidence 使用正式的 `claim_text / content / chunk_id / location / provenance_refs` 口径。
+
 ## 模型 / 并发
 
 - 模型：L2
+- L2 默认并发：64
 - 并发：candidate pair 级并行
 - 依赖：`FinalClaimExtract + ReviewApplication` → [FinalClaimExtract-review-application.md](./FinalClaimExtract-review-application.md)
 
@@ -39,8 +42,8 @@ sub_semantic: SemanticDeduplication
 
 ```text
 { candidate_id, run_id,
-  final_claim_a,
-  final_claim_b,
+  claim_a_id,
+  claim_b_id,
   similarity,
   candidate_reason }
 ```
@@ -61,7 +64,15 @@ sub_semantic: SemanticDeduplication
 ```text
 { final_claim_id, run_id,
   reviewed_claim_id,
-  final_claim_text,
+  claim_text,
+  claim_type,
+  direction,
+  strength,
+  sig_flag,
+  evidence_level,
+  study_design,
+  exact_quote,
+  source_papers: [],
   dedup_group_id,
   quality_flags: [] }
 ```
@@ -72,7 +83,16 @@ sub_semantic: SemanticDeduplication
 { final_evidence_id, run_id,
   final_claim_id,
   original_evidence_id,
+  content,
+  source_type,
+  source_id,
+  chunk_id,
+  location,
+  exact_quote,
+  provenance_refs: [],
   stance,
+  strength,
+  paper_id,
   quality_flags: [] }
 ```
 
@@ -97,12 +117,12 @@ reviewed_claims_review_application[]
 - `final_evidences_semantic_deduplication`
 
 ### 建议关键列
-- `dedup_candidates_semantic_deduplication(candidate_id, run_id, final_claim_a, final_claim_b, similarity, candidate_reason)`
+- `dedup_candidates_semantic_deduplication(candidate_id, run_id, claim_a_id, claim_b_id, similarity, candidate_reason)`
 - `dedup_actions_semantic_deduplication(dedup_action_id, run_id, candidate_id, action, kept_final_claim_id, removed_final_claim_id, reasoning)`
 
 ## 幂等设计
 
-- candidate 唯一键建议：`(run_id, min(final_claim_a, final_claim_b), max(final_claim_a, final_claim_b))`
+- candidate 唯一键建议：`(run_id, min(claim_a_id, claim_b_id), max(claim_a_id, claim_b_id))`
 - action 唯一键建议：`(run_id, candidate_id)`
 - 重跑 dedup 时覆盖 action 结果，并重建 active final claim 集合
 

@@ -12,13 +12,14 @@ outputs:
 
 # PSQL Schema Registry
 
-本文档是项目内 PostgreSQL / PSQL schema 的唯一正式口径，用于统一维护正式落库表、关键字段、类型、约束、JSONB 承载、审计字段与主要上下游用途。各对象的生命周期、正式/中间属性与阶段归属统一以《对象周期表》为准。
+本文档是项目内 PostgreSQL / PSQL schema 的唯一正式口径，用于统一维护正式落库表、关键字段、类型、约束、JSONB 承载、审计字段与主要上下游用途。各对象的生命周期、正式/中间属性与阶段归属统一以《对象周期表》为准；共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [shared-semantics.md](./shared-semantics.md) 为准。
 
 约束说明：
 - 各阶段 `index.md`、各模块 `数据库写入 / 数据库细化` 章节只保留写入范围、状态回写、幂等与恢复语义。
 - 若模块文档中的表名、字段名、是否正式落库、是否“建议新增”与本文冲突，以本文为准。
 - 本文是文档层的 schema 注册表，不等同于完整 SQL DDL；字段子表优先覆盖关键正式表，其他辅助表在阶段总表中统一收敛。
 - 辅助索引表、向量表、统计表、成员映射表允许不带阶段后缀，但必须在表级总表的说明列中标注其所附属的主表。
+- 共享业务字段必须优先复用 [shared-semantics.md](./shared-semantics.md) 中的正式主名，不得在不同阶段重复引入同义字段名。
 
 ## PaperIntake
 
@@ -86,7 +87,7 @@ outputs:
 | 表名 | 字段 | 类型 | 约束 | 说明 | 所属阶段 | 上游来源 / 下游用途 |
 |---|---|---|---|---|---|---|
 | `paper_parses_mineru_structured_extraction` | `id, paper_id, parse_provider, parse_task_id, parse_batch_id, parse_markdown_ready, parse_structured_ready, workspace_ref, created_at, updated_at` | `UUID, TEXT, BOOLEAN, TIMESTAMPTZ` | `PK id; UNIQUE paper_id; FK paper_id` | parse 元信息与 bundle 索引 | `PaperParse` | 上游 parse 执行；下游 `StructuredPreprocess` |
-| `parse_bundles_mineru_structured_extraction` | `paper_id, parse_provider, parse_task_id, parse_batch_id, parse_markdown_ready, parse_structured_ready, result_zip_path, workspace_path, files, structured_files, image_count, table_object_count, block_object_count` | `UUID, TEXT, BOOLEAN, TEXT[], JSONB, INT` | `UNIQUE paper_id; FK paper_id` | MinerU bundle 元数据与文件清单 | `PaperParse` | 下游 `PhysicalSplitting` / 审计 |
+| `parse_bundles_mineru_structured_extraction` | `paper_id, parse_provider, parse_task_id, parse_batch_id, parse_markdown_ready, parse_structured_ready, result_zip_path, workspace_path, files, structured_files, image_count, table_object_count, block_object_count` | `UUID, TEXT, BOOLEAN, TEXT[], JSONB, INT` | `UNIQUE paper_id; FK paper_id` | MinerU 多源 parse authority bundle 元数据与文件清单 | `PaperParse` | 下游 `PhysicalSplitting` / 审计 |
 
 ### 关键表字段：`parse_bundles_mineru_structured_extraction`
 
@@ -98,7 +99,7 @@ outputs:
 | `parse_markdown_ready / parse_structured_ready` | `BOOLEAN` | `NOT NULL` | 产物可用状态 |
 | `result_zip_path / workspace_path` | `TEXT` | `NULLABLE` | 产物路径定位 |
 | `files` | `TEXT[]` | `NOT NULL` | bundle 文件清单 |
-| `structured_files` | `JSONB` | `NULLABLE` | 结构化文件索引 |
+| `structured_files` | `JSONB` | `NULLABLE` | 结构化文件索引；建议显式区分 `markdown / content_list_v2 / flat_content_lists / layout / model_jsons / images_dir` |
 | `image_count / table_object_count / block_object_count` | `INT` | `NULLABLE` | 结构化对象统计 |
 
 ## StructuredPreprocess
@@ -107,18 +108,18 @@ outputs:
 
 | 表名 | 字段 | 类型 | 约束 | 说明 | 所属阶段 | 上游来源 / 下游用途 |
 |---|---|---|---|---|---|---|
-| `text_blocks_physical_splitting` | `block_id, run_id, paper_id, block_index, raw_text, char_start, char_end` | `UUID, TEXT, INT` | `PK block_id; UNIQUE(run_id, paper_id, block_index); FK run_id/paper_id` | parse 原始文本块 | `StructuredPreprocess` | 下游 text cleaning / chunk fusion |
-| `raw_tables_physical_splitting` | `raw_table_id, run_id, paper_id, block_id, table_index, raw_html, caption` | `UUID, TEXT, INT` | `PK raw_table_id; UNIQUE(run_id, paper_id, table_index); FK block_id` | parse 原始表格块 | `StructuredPreprocess` | 下游 table structuring |
-| `raw_images_physical_splitting` | `raw_image_id, run_id, paper_id, block_id, image_index, file_path, caption` | `UUID, TEXT, INT` | `PK raw_image_id; UNIQUE(run_id, paper_id, image_index); FK block_id` | parse 原始图像块 | `StructuredPreprocess` | 下游 image understanding |
-| `block_index_physical_splitting` | `id, run_id, paper_id, block_id, ref_type, ref_id, position` | `UUID, TEXT, INT` | `PK id; UNIQUE(run_id, block_id, ref_type, ref_id); FK block_id` | 物理顺序与引用索引 | `StructuredPreprocess` | 下游 chunk fusion |
-| `clean_texts_text_cleaning` | `clean_text_id, run_id, paper_id, block_id, cleaned_text, section_type, analytical_value, content_nature, table_slots, figure_slots, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK clean_text_id; UNIQUE(run_id, block_id); FK block_id` | 文本清洗结果 | `StructuredPreprocess` | 下游 chunk / recall / cross-source |
-| `clean_tables_table_structuring` | `clean_table_id, run_id, paper_id, raw_table_id, table_type, caption, summary, structured_data, key_datapoints, text_rendering, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK clean_table_id; UNIQUE(run_id, raw_table_id); FK raw_table_id` | 表格结构化结果 | `StructuredPreprocess` | 下游 chunk / recall / validation |
+| `canonical_text_nodes_physical_splitting` | `canonical_text_node_id, run_id, paper_id, page_index, node_order, node_type, raw_text, bbox_norm, line_spans, source_refs, linked_table_bundle_ids, linked_image_bundle_ids, created_at` | `UUID, TEXT, INT, JSONB, TIMESTAMPTZ` | `PK canonical_text_node_id; UNIQUE(run_id, paper_id, page_index, node_order, node_type); FK run_id/paper_id` | parse 多源融合后的文本骨架 | `StructuredPreprocess` | 下游 text cleaning |
+| `canonical_table_bundles_physical_splitting` | `canonical_table_bundle_id, run_id, paper_id, page_index, table_order, raw_html, caption_text, footnote_text, image_path, bbox_norm, source_refs, linkage_status, created_at` | `UUID, TEXT, INT, JSONB, TIMESTAMPTZ` | `PK canonical_table_bundle_id; UNIQUE(run_id, paper_id, page_index, table_order); FK run_id/paper_id` | parse 多源融合后的表格 bundle | `StructuredPreprocess` | 下游 table structuring |
+| `canonical_image_bundles_physical_splitting` | `canonical_image_bundle_id, run_id, paper_id, page_index, image_order, image_path, caption_text, footnote_text, bbox_norm, nearby_text_refs, source_refs, linkage_status, created_at` | `UUID, TEXT, INT, JSONB, TIMESTAMPTZ` | `PK canonical_image_bundle_id; UNIQUE(run_id, paper_id, page_index, image_order); FK run_id/paper_id` | parse 多源融合后的图像 bundle | `StructuredPreprocess` | 下游 image understanding |
+| `block_index_physical_splitting` | `id, run_id, paper_id, ref_type, ref_id, position, page_index, bbox_norm, source_refs` | `UUID, TEXT, INT, JSONB` | `PK id; UNIQUE(run_id, paper_id, ref_type, ref_id); FK run_id/paper_id` | canonical 对象顺序与 lineage 索引 | `StructuredPreprocess` | 下游 chunk fusion |
+| `clean_texts_text_cleaning` | `clean_text_id, run_id, paper_id, canonical_text_node_id, cleaned_text, section_type, analytical_value, content_nature, table_slots, figure_slots, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK clean_text_id; UNIQUE(run_id, canonical_text_node_id); FK canonical_text_node_id` | 文本清洗结果 | `StructuredPreprocess` | 下游 chunk / recall / cross-source |
+| `clean_tables_table_structuring` | `clean_table_id, run_id, paper_id, canonical_table_bundle_id, table_type, caption, summary, structured_data, key_datapoints, text_rendering, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK clean_table_id; UNIQUE(run_id, canonical_table_bundle_id); FK canonical_table_bundle_id` | 表格结构化结果 | `StructuredPreprocess` | 下游 chunk / recall / validation |
 | `table_vectors` | `id, run_id, clean_table_id, embedding` | `UUID, VECTOR` | `PK id; UNIQUE(run_id, clean_table_id); FK clean_table_id` | 表格向量层，附属于 `clean_tables_table_structuring` | `StructuredPreprocess` | 下游向量召回 |
-| `clean_images_image_understanding` | `clean_image_id, run_id, paper_id, raw_image_id, figure_type, has_data, description, structured_data, key_datapoints, text_rendering, extraction_confidence, created_at` | `UUID, TEXT, BOOLEAN, JSONB, REAL, TIMESTAMPTZ` | `PK clean_image_id; UNIQUE(run_id, raw_image_id); FK raw_image_id` | 图像理解结果 | `StructuredPreprocess` | 下游 chunk / recall / validation |
+| `clean_images_image_understanding` | `clean_image_id, run_id, paper_id, canonical_image_bundle_id, figure_type, has_data, description, structured_data, key_datapoints, text_rendering, extraction_confidence, created_at` | `UUID, TEXT, BOOLEAN, JSONB, REAL, TIMESTAMPTZ` | `PK clean_image_id; UNIQUE(run_id, canonical_image_bundle_id); FK canonical_image_bundle_id` | 图像理解结果 | `StructuredPreprocess` | 下游 chunk / recall / validation |
 | `image_vectors` | `id, run_id, clean_image_id, embedding` | `UUID, VECTOR` | `PK id; UNIQUE(run_id, clean_image_id); FK clean_image_id` | 图像向量层，附属于 `clean_images_image_understanding` | `StructuredPreprocess` | 下游向量召回 |
-| `fused_chunks_chunk_fusion` | `chunk_id, run_id, paper_id, block_id, raw_text, fused_text, section_type, analytical_value, content_nature, embedded_tables, embedded_figures, char_start, char_end, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK chunk_id; UNIQUE(run_id, block_id); FK block_id` | 统一 chunk 主输入层 | `StructuredPreprocess` | 下游 `FinalClaimExtract` |
+| `fused_chunks_chunk_fusion` | `chunk_id, run_id, paper_id, chunk_order, chunk_type, chunk_text, section_type, priority, has_stats, source_text_node_ids, source_table_bundle_ids, source_image_bundle_ids, provenance_refs, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK chunk_id; UNIQUE(run_id, paper_id, chunk_order); FK run_id/paper_id` | 统一 chunk 主输入层 | `StructuredPreprocess` | 下游 `FinalClaimExtract` |
 | `chunk_vectors` | `id, run_id, chunk_id, embedding` | `UUID, VECTOR` | `PK id; UNIQUE(run_id, chunk_id); FK chunk_id` | chunk 向量层，附属于 `fused_chunks_chunk_fusion` | `StructuredPreprocess` | 下游 recall / clustering |
-| `cross_source_flags_cross_source_validation` | `flag_id, run_id, paper_id, chunk_id, data_point, text_value, table_value, figure_value, status, note, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK flag_id; 建议 UNIQUE(run_id, chunk_id, data_point); FK chunk_id` | 跨源冲突与风险标记 | `StructuredPreprocess` | 下游 review / feedback / audit |
+| `cross_source_flags_cross_source_validation` | `flag_id, run_id, paper_id, chunk_ref, text_node_refs, table_bundle_refs, image_bundle_refs, data_point, text_value, table_value, figure_value, status, note, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK flag_id; 建议 UNIQUE(run_id, chunk_ref, data_point, status)` | 跨源冲突与风险标记 | `StructuredPreprocess` | 下游 review / feedback / audit |
 
 ### 关键表字段：`fused_chunks_chunk_fusion`
 
@@ -126,11 +127,11 @@ outputs:
 |---|---|---|---|
 | `chunk_id` | `UUID` | `PK` | chunk 主键 |
 | `run_id / paper_id` | `UUID` | `FK` | 所属运行与论文 |
-| `block_id` | `UUID` | `FK -> text_blocks_physical_splitting` | 主来源 block |
-| `raw_text / fused_text` | `TEXT` | `NOT NULL` | 原始与融合文本 |
-| `section_type / analytical_value / content_nature` | `ENUM/TEXT` | `NOT NULL` | 结构化分类 |
-| `embedded_tables / embedded_figures` | `UUID[]` | `NULLABLE` | 嵌入的表格/图像引用 |
-| `char_start / char_end` | `INT` | `NULLABLE` | 文本偏移 |
+| `chunk_order / chunk_type` | `INT / TEXT` | `NOT NULL` | chunk 顺序与类型 |
+| `chunk_text` | `TEXT` | `NOT NULL` | 统一主消费文本 |
+| `section_type / priority / has_stats` | `ENUM/TEXT / INT / BOOLEAN` | `NOT NULL` | 结构化分类与优先级 |
+| `source_text_node_ids / source_table_bundle_ids / source_image_bundle_ids` | `UUID[]` | `NULLABLE` | canonical 文本 / 表格 / 图像来源 |
+| `provenance_refs` | `JSONB` | `NOT NULL` | 回链所需 provenance |
 | `created_at` | `TIMESTAMPTZ` | `audit` | 审计字段 |
 
 ### 关键表字段：`cross_source_flags_cross_source_validation`
@@ -139,7 +140,8 @@ outputs:
 |---|---|---|---|
 | `flag_id` | `UUID` | `PK` | 风险标记主键 |
 | `run_id / paper_id` | `UUID` | `FK` | 所属运行与论文 |
-| `chunk_id` | `UUID` | `FK -> fused_chunks_chunk_fusion` | 关联 chunk |
+| `chunk_ref` | `UUID` | `FK -> fused_chunks_chunk_fusion` | 关联 chunk |
+| `text_node_refs / table_bundle_refs / image_bundle_refs` | `UUID[] / JSONB` | `NULLABLE` | 参与比对的 canonical 来源 |
 | `data_point` | `TEXT` | `NOT NULL` | 被比较的数据点 |
 | `text_value / table_value / figure_value` | `TEXT` | `NULLABLE` | 各来源值 |
 | `status` | `cross_source_status` | `NOT NULL` | 冲突状态 |
@@ -152,9 +154,9 @@ outputs:
 
 | 表名 | 字段 | 类型 | 约束 | 说明 | 所属阶段 | 上游来源 / 下游用途 |
 |---|---|---|---|---|---|---|
-| `raw_claims_wide_recall` | `raw_claim_id, run_id, paper_id, chunk_id, claim_text, claim_type, quality_flags, created_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK raw_claim_id; FK run_id/paper_id/chunk_id` | 宽口径 claim 候选 | `FinalClaimExtract` | 下游 embedding / merge |
-| `evidence_candidates_wide_recall` | `evidence_id, run_id, raw_claim_id, source_type, source_id, content, stance, strength` | `UUID, TEXT, REAL` | `PK evidence_id; FK raw_claim_id` | evidence 候选 | `FinalClaimExtract` | 下游 merge / review |
-| `entity_mentions_wide_recall` | `mention_id, run_id, raw_claim_id, surface_form, entity_type, source_ref` | `UUID, TEXT` | `PK mention_id; FK raw_claim_id` | 实体 mention 候选 | `FinalClaimExtract` | 下游 normalization |
+| `raw_claims_wide_recall` | `raw_claim_id, run_id, paper_id, chunk_id, claim_text, claim_type, direction, sig_flag, exact_quote, section_type, provider_tier, quality_flags, created_at` | `UUID, TEXT, BOOLEAN, JSONB, TIMESTAMPTZ` | `PK raw_claim_id; FK run_id/paper_id/chunk_id` | 宽口径 claim 候选 | `FinalClaimExtract` | 下游 embedding / merge |
+| `evidence_candidates_wide_recall` | `evidence_id, run_id, paper_id, raw_claim_id, chunk_id, content, exact_quote, source_type, source_id, evidence_type, stance, stats, strength, provenance_refs, quality_flags` | `UUID, TEXT, REAL, JSONB` | `PK evidence_id; FK raw_claim_id/chunk_id` | evidence 候选 | `FinalClaimExtract` | 下游 merge / review |
+| `entity_mentions_wide_recall` | `mention_id, run_id, paper_id, raw_claim_id, surface_form, canonical_name, entity_type, chunk_id, quality_flags` | `UUID, TEXT, JSONB` | `PK mention_id; FK raw_claim_id/chunk_id` | 实体 mention 候选 | `FinalClaimExtract` | 下游 normalization |
 | `claim_statistics_wide_recall` | `stat_id, run_id, paper_id, metric, metric_value, note` | `UUID, TEXT, JSONB` | `PK stat_id` | 宽召回统计与观测 | `FinalClaimExtract` | 下游审计 / 调参 |
 | `claim_vectors_embedding_cluster_recall` | `id, run_id, raw_claim_id, embedding` | `UUID, VECTOR` | `PK id; UNIQUE(run_id, raw_claim_id); FK raw_claim_id` | claim 向量层 | `FinalClaimExtract` | 下游 clustering / dedup |
 | `intra_clusters_embedding_cluster_recall` | `intra_cluster_id, run_id, paper_id, cluster_index` | `UUID, INT` | `PK intra_cluster_id; UNIQUE(run_id, paper_id, cluster_index)` | 论文内聚类 | `FinalClaimExtract` | 下游 merge |
@@ -174,23 +176,23 @@ outputs:
 | `entity_registry_claim_normalization` | `registry_id, run_id, canonical_name, entity_type` | `UUID, TEXT` | `PK registry_id; UNIQUE(run_id, canonical_name, entity_type)` | 正式实体注册表 | `FinalClaimExtract` | 下游 graph / report |
 | `entity_aliases_claim_normalization` | `registry_id, alias` | `UUID, TEXT` | `UNIQUE(registry_id, alias); FK registry_id` | 实体别名表 | `FinalClaimExtract` | 下游规范化 / 审计 |
 | `entity_registry_claim_links_claim_normalization` | `registry_id, normalized_claim_id` | `UUID` | `UNIQUE(registry_id, normalized_claim_id); FK registry_id/normalized_claim_id` | 实体-claim 关联 | `FinalClaimExtract` | 下游 graph |
-| `review_recalls_review_application` | `id, run_id, normalized_claim_id, source_type, source_id, score, content_snapshot` | `UUID, TEXT, REAL` | `PK id; FK normalized_claim_id` | review 输入召回 | `FinalClaimExtract` | 下游 review |
-| `review_results_review_application` | `review_id, run_id, normalized_claim_id, verdict, reject_reason, reviewer_model` | `UUID, TEXT` | `PK review_id; UNIQUE(run_id, normalized_claim_id); FK normalized_claim_id` | review 判定结果 | `FinalClaimExtract` | 下游 reviewed / dedup |
+| `review_recalls_review_application` | `review_recall_id, run_id, normalized_claim_id, source_type, source_id, score, content_snapshot` | `UUID, TEXT, REAL` | `PK review_recall_id; FK normalized_claim_id` | review 输入召回 | `FinalClaimExtract` | 下游 review |
+| `review_results_review_application` | `review_id, run_id, normalized_claim_id, verdict, reject_reason, reviewer_model, needs_recall, quality_flags` | `UUID, TEXT, BOOLEAN, JSONB` | `PK review_id; UNIQUE(run_id, normalized_claim_id); FK normalized_claim_id` | review 判定结果 | `FinalClaimExtract` | 下游 reviewed / dedup |
 | `review_quality_flags_review_application` | `review_id, category, code, detail` | `UUID, TEXT` | `FK review_id` | review 质量标记 | `FinalClaimExtract` | 审计 |
 | `causal_language_flags_review_application` | `flag_id, review_id, code, detail` | `UUID, TEXT` | `PK flag_id; FK review_id` | 因果语气校验 | `FinalClaimExtract` | 审计 |
 | `population_scope_flags_review_application` | `flag_id, review_id, code, detail` | `UUID, TEXT` | `PK flag_id; FK review_id` | 人群范围校验 | `FinalClaimExtract` | 审计 |
 | `revision_deltas_review_application` | `delta_id, review_id, before_text, after_text, reason` | `UUID, TEXT` | `PK delta_id; FK review_id` | review 改写差异 | `FinalClaimExtract` | 审计 |
-| `reviewed_claims_review_application` | `reviewed_claim_id, run_id, normalized_claim_id, review_id, claim_text, claim_type, direction, strength, sig_flag, evidence_level, study_design, exact_quote, drugs, outcomes, populations, source_papers, conflict_notes` | `UUID, TEXT, TEXT[]` | `PK reviewed_claim_id; UNIQUE(run_id, normalized_claim_id); FK normalized_claim_id/review_id` | 审核后放行 claim | `FinalClaimExtract` | 下游 dedup |
-| `reviewed_evidences_review_application` | `reviewed_evidence_id, run_id, reviewed_claim_id, content, source_id, source_type, stance, strength, paper_id, is_supplementary` | `UUID, TEXT, REAL, BOOLEAN` | `PK reviewed_evidence_id; FK reviewed_claim_id` | 审核后放行 evidence | `FinalClaimExtract` | 下游 dedup |
-| `review_notes_review_application` | `note_id, run_id, review_id, claim_id, verdict, summary` | `UUID, TEXT` | `PK note_id; FK review_id` | review 摘要与问题记录 | `FinalClaimExtract` | 下游 feedback / audit |
-| `dedup_candidates_semantic_deduplication` | `id, run_id, claim_a_id, claim_b_id, similarity` | `UUID, REAL` | `PK id; UNIQUE(run_id, claim_a_id, claim_b_id); CHECK claim_a_id < claim_b_id` | 去重候选对 | `FinalClaimExtract` | 下游 dedup decision |
+| `reviewed_claims_review_application` | `reviewed_claim_id, run_id, paper_id, normalized_claim_id, review_id, claim_text, claim_type, direction, strength, sig_flag, evidence_level, study_design, exact_quote, drugs, outcomes, populations, source_papers, conflict_notes, entity_refs, quality_flags` | `UUID, TEXT, TEXT[], JSONB` | `PK reviewed_claim_id; UNIQUE(run_id, normalized_claim_id); FK normalized_claim_id/review_id` | 审核后放行 claim | `FinalClaimExtract` | 下游 dedup |
+| `reviewed_evidences_review_application` | `reviewed_evidence_id, run_id, reviewed_claim_id, original_evidence_id, content, source_type, source_id, chunk_id, location, exact_quote, provenance_refs, stance, evidence_type, strength, paper_id, quality_flags, is_supplementary` | `UUID, TEXT, REAL, BOOLEAN, JSONB` | `PK reviewed_evidence_id; FK reviewed_claim_id/original_evidence_id` | 审核后放行 evidence | `FinalClaimExtract` | 下游 dedup |
+| `review_notes_review_application` | `note_id, run_id, review_id, normalized_claim_id, note_type, note_text, evidence_refs, suggested_fix` | `UUID, TEXT, JSONB` | `PK note_id; FK review_id/normalized_claim_id` | review 摘要与问题记录 | `FinalClaimExtract` | 下游 feedback / audit |
+| `dedup_candidates_semantic_deduplication` | `candidate_id, run_id, claim_a_id, claim_b_id, similarity, candidate_reason` | `UUID, REAL, TEXT` | `PK candidate_id; UNIQUE(run_id, claim_a_id, claim_b_id); CHECK claim_a_id < claim_b_id` | 去重候选对 | `FinalClaimExtract` | 下游 dedup decision |
 | `dedup_actions_semantic_deduplication` | `dedup_action_id, run_id, candidate_id, action, kept_final_claim_id, removed_final_claim_id, reasoning` | `UUID, TEXT` | `PK dedup_action_id; FK candidate_id` | 去重动作日志 | `FinalClaimExtract` | 审计 / lineage |
 | `dedup_groups_semantic_deduplication` | `group_id, run_id, group_index` | `UUID, INT` | `PK group_id; UNIQUE(run_id, group_index)` | 去重分组 | `FinalClaimExtract` | 下游 final 重建 |
 | `dedup_group_members_semantic_deduplication` | `group_id, reviewed_claim_id` | `UUID` | `UNIQUE(group_id, reviewed_claim_id); FK group_id/reviewed_claim_id` | 去重组成员 | `FinalClaimExtract` | 审计 |
 | `dedup_decisions_semantic_deduplication` | `group_id, claim_a_id, claim_b_id, relation, reason` | `UUID, TEXT` | `FK group_id` | 去重关系判定 | `FinalClaimExtract` | 审计 |
 | `dedup_removals_semantic_deduplication` | `group_id, removed_claim_id, absorbed_by, removal_reason` | `UUID, TEXT` | `FK group_id` | 去重移除 lineage | `FinalClaimExtract` | 审计 / final 重建 |
-| `final_claims_semantic_deduplication` | `final_claim_id, run_id, reviewed_claim_id, claim_text, claim_type, direction, strength, sig_flag, evidence_level, study_design, exact_quote, drugs, outcomes, populations, source_papers, conflict_notes, dedup_group_id, absorbed_claim_ids, normalized_claim_id, merged_claim_id, raw_claim_ids` | `UUID, TEXT, TEXT[]` | `PK final_claim_id; UNIQUE(run_id, reviewed_claim_id); FK reviewed_claim_id/dedup_group_id` | 唯一正式 final claim 层 | `FinalClaimExtract` | 下游 graph / report |
-| `final_evidences_semantic_deduplication` | `final_evidence_id, run_id, final_claim_id, original_evidence_id, content, source_type, source_id, stance, strength, paper_id` | `UUID, TEXT, REAL` | `PK final_evidence_id; 建议 UNIQUE(run_id, final_claim_id, original_evidence_id); FK final_claim_id` | 唯一正式 final evidence 层 | `FinalClaimExtract` | 下游 graph / report |
+| `final_claims_semantic_deduplication` | `final_claim_id, run_id, reviewed_claim_id, claim_text, claim_type, direction, strength, sig_flag, evidence_level, study_design, exact_quote, drugs, outcomes, populations, source_papers, conflict_notes, dedup_group_id, absorbed_claim_ids, normalized_claim_id, merged_claim_id, raw_claim_ids, quality_flags` | `UUID, TEXT, TEXT[], JSONB` | `PK final_claim_id; UNIQUE(run_id, reviewed_claim_id); FK reviewed_claim_id/dedup_group_id` | 唯一正式 final claim 层 | `FinalClaimExtract` | 下游 graph / report |
+| `final_evidences_semantic_deduplication` | `final_evidence_id, run_id, final_claim_id, original_evidence_id, content, source_type, source_id, chunk_id, location, exact_quote, provenance_refs, stance, strength, paper_id, quality_flags` | `UUID, TEXT, REAL, JSONB` | `PK final_evidence_id; 建议 UNIQUE(run_id, final_claim_id, original_evidence_id); FK final_claim_id` | 唯一正式 final evidence 层 | `FinalClaimExtract` | 下游 graph / report |
 | `final_statistics` | `stat_id, run_id, metric, metric_value, note` | `UUID, TEXT, JSONB` | `PK stat_id` | final 去重统计，附属于 `final_claims_semantic_deduplication` | `FinalClaimExtract` | 审计 |
 
 ### 关键表字段：`normalized_claims_claim_normalization`
@@ -215,6 +217,8 @@ outputs:
 | `verdict` | `review_verdict` | `NOT NULL` | review 结论 |
 | `reject_reason` | `TEXT` | `NULLABLE` | 拒绝原因 |
 | `reviewer_model` | `TEXT` | `NULLABLE` | 审核模型 |
+| `needs_recall` | `BOOLEAN` | `NOT NULL DEFAULT FALSE` | 是否需要额外召回补证据 |
+| `quality_flags` | `JSONB` | `NULLABLE` | 审核风险标记 |
 
 ### 关键表字段：`final_claims_semantic_deduplication`
 
@@ -227,6 +231,7 @@ outputs:
 | `drugs / outcomes / populations / source_papers / absorbed_claim_ids / raw_claim_ids` | `TEXT[] / UUID[]` | `NULLABLE` | 聚合与 lineage 数组 |
 | `dedup_group_id / normalized_claim_id / merged_claim_id` | `UUID` | `FK` | 去重与上游 lineage |
 | `exact_quote / conflict_notes` | `TEXT / TEXT[]` | `NULLABLE` | 证据与冲突说明 |
+| `quality_flags` | `JSONB` | `NULLABLE` | 正式 claim 风险标记 |
 
 ## ClaimRelationBuild
 
@@ -272,14 +277,14 @@ outputs:
 
 | 表名 | 字段 | 类型 | 约束 | 说明 | 所属阶段 | 上游来源 / 下游用途 |
 |---|---|---|---|---|---|---|
-| `claim_clusters_claim_cluster_building` | `cluster_id, run_id, cluster_type, aggregate_confidence, claim_count, paper_count, quality_flags` | `UUID, TEXT, REAL, INT, JSONB` | `PK cluster_id; 建议 UNIQUE(run_id, cluster_id)` | 主题簇骨架表 | `ReportAssemble` | 下游 representative / matrix / report |
+| `claim_clusters_claim_cluster_building` | `cluster_id, run_id, cluster_type, aggregate_confidence, claim_count, paper_count, quality_flags` | `UUID, TEXT, REAL, INT, JSONB` | `PK cluster_id; 建议 UNIQUE(run_id, cluster_id)` | 主题簇骨架表；成员映射统一下沉到 `cluster_members` | `ReportAssemble` | 下游 representative / matrix / report |
 | `cluster_members` | `cluster_id, final_claim_id, membership_role, score` | `UUID, TEXT, REAL` | `FK cluster_id/final_claim_id` | 簇成员映射，附属于 `claim_clusters_claim_cluster_building` | `ReportAssemble` | 审计 / UI |
 | `cluster_details_representative_claim_writing` | `cluster_id, run_id, representative_claim, summary_type, direction, aggregate_confidence, supporting_papers, contradicting_papers, representative_evidence_refs, key_entities, quality_flags` | `UUID, TEXT, JSONB, REAL` | `建议 UNIQUE(run_id, cluster_id)` | cluster 可读详情层 | `ReportAssemble` | 下游 matrix / controversy / final report |
 | `cluster_paper_details_representative_claim_writing` | `id, run_id, cluster_id, paper_id, claim_text, exact_quote, study_design, evidence_level, final_claim_id` | `UUID, TEXT` | `PK id; UNIQUE(cluster_id, paper_id); FK cluster_id/final_claim_id` | cluster 的 paper-level 明细 | `ReportAssemble` | 审计 / report |
 | `comparison_matrix_comparison_matrix_building` | `row_id, run_id, cluster_id, paper_id, local_confidence, stance, quality_flags` | `UUID, TEXT, REAL, JSONB` | `PK row_id; 建议 UNIQUE(run_id, cluster_id, paper_id)` | comparison matrix | `ReportAssemble` | 下游 final report / UI |
 | `controversy_reports_controversy_report_writing` | `controversy_id, run_id, cluster_id, side_a_summary, side_b_summary, current_resolution, quality_flags` | `UUID, TEXT, JSONB` | `PK controversy_id; 建议 UNIQUE(run_id, cluster_id)` | 争议专题表 | `ReportAssemble` | 下游 final report / UI |
 | `report_sections_final_report_assembly` | `section_id, report_id, section_type, section_order, title, body, refs` | `UUID, TEXT, INT, JSONB` | `PK section_id; FK report_id` | 报告装配子对象 | `ReportAssemble` | 下游 final report |
-| `final_reports_final_report_assembly` | `report_id, run_id, executive_summary, full_report, output_path, matrix_ref, degradation_reason, created_at, updated_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK report_id; 建议 UNIQUE(run_id)` | 正式最终报告表 | `ReportAssemble` | 人类审阅 / UI / 导出 |
+| `final_reports_final_report_assembly` | `report_id, run_id, executive_summary, full_report, output_path, matrix_ref, degraded, degradation_reason, created_at, updated_at` | `UUID, TEXT, BOOLEAN, JSONB, TIMESTAMPTZ` | `PK report_id; 建议 UNIQUE(run_id)` | 正式最终报告表 | `ReportAssemble` | 人类审阅 / UI / 导出 |
 
 ### 关键表字段：`claim_clusters_claim_cluster_building`
 
@@ -302,5 +307,6 @@ outputs:
 | `full_report` | `TEXT` | `NOT NULL` | 报告全文 |
 | `output_path` | `TEXT` | `NULLABLE` | 导出路径 |
 | `matrix_ref` | `JSONB/TEXT` | `NULLABLE` | 关联 matrix 索引 |
+| `degraded` | `BOOLEAN` | `NOT NULL DEFAULT FALSE` | 是否发生正式报告级降级 |
 | `degradation_reason` | `TEXT` | `NULLABLE` | 降级说明 |
 | `created_at / updated_at` | `TIMESTAMPTZ` | `audit` | 审计字段 |

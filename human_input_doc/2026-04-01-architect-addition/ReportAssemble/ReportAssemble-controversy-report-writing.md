@@ -14,9 +14,12 @@ sub_semantic: ControversyReportWriting
 
 `ControversyReportWriting` 负责把图中的 CONTRADICT / 强 REFINE 关系整理成争议专题输出，给人类呈现真正有价值的冲突点、双方证据和可能原因。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；正式 controversy 主对象字段以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准，扩展分析内容应下沉到 refs 或附属结构，而不是平行定义第二套主字段。
+
 ## 模型 / 并发
 
 - 模型：L2
+- L2 默认并发：64
 - 并发：controversy cluster 级并行
 - 依赖：`ClaimRelationBuild + CrossPaperRelationJudgement` → [ClaimRelationBuild-cross-paper-relation-judgement.md](../ClaimRelationBuild/ClaimRelationBuild-cross-paper-relation-judgement.md)，`ReportAssemble + ClaimClusterBuilding` → [ReportAssemble-claim-cluster-building.md](./ReportAssemble-claim-cluster-building.md)，`ReportAssemble + RepresentativeClaimWriting` → [ReportAssemble-representative-claim-writing.md](./ReportAssemble-representative-claim-writing.md)
 
@@ -41,12 +44,8 @@ sub_semantic: ControversyReportWriting
 ```text
 { controversy_id, run_id,
   cluster_id,
-  topic,
   side_a_summary,
   side_b_summary,
-  side_a_claim_refs: [],
-  side_b_claim_refs: [],
-  possible_reasons: [],
   current_resolution,
   quality_flags: [] }
 ```
@@ -71,12 +70,8 @@ cross_paper_relations_cross_paper_relation_judgement + cluster_details_represent
 - `controversy_id`
 - `run_id`
 - `cluster_id`
-- `topic`
 - `side_a_summary`
 - `side_b_summary`
-- `side_a_claim_refs JSONB`
-- `side_b_claim_refs JSONB`
-- `possible_reasons JSONB`
 - `current_resolution`
 - `quality_flags`
 

@@ -14,6 +14,8 @@ sub_semantic: GraphConstruction
 
 `GraphConstruction` 负责把 dedup 后 final claim 层、final evidence 层和正式 entity registry 层装配成正式图结构。它不做复杂语义推理，而是完成节点、边、边权基础构建，为 `CrossPaperRelationJudgement/ConfidencePropagation` 提供可运算图。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；图节点引用上游对象统一使用 `ref_id`，图边统一使用 `source_id / target_id`。
+
 ## 执行者
 
 - 类型：纯代码
@@ -25,6 +27,7 @@ sub_semantic: GraphConstruction
 - active `final_claims_semantic_deduplication[]`（来自 `final_claims_semantic_deduplication`）
 - `final_evidences_semantic_deduplication[]`（来自 `final_evidences_semantic_deduplication`）
 - normalized `entity_registry_claim_normalization[]`（来自 `entity_registry_claim_normalization`）
+- `entity_registry_claim_links_claim_normalization[]`（用于显式构建 claim ↔ entity 关联）
 - paper 元信息
 
 ## 核心任务
@@ -39,23 +42,23 @@ sub_semantic: GraphConstruction
 ### graph_nodes_graph_construction[]
 
 ```text
-{ node_id, run_id, node_type, source_object_id, paper_id, payload_ref }
+{ node_id, run_id, node_type, ref_id, paper_id, properties }
 ```
 
 ### graph_edges_graph_construction[]
 
 ```text
 { edge_id, run_id, edge_type,
-  src_node_id, dst_node_id,
+  source_id, target_id,
   weight,
-  weight_reason,
+  properties,
   quality_flags: [] }
 ```
 
 ## 数据流
 
 ```text
-final_claims_semantic_deduplication + final_evidences_semantic_deduplication + entity_registry_claim_normalization
+final_claims_semantic_deduplication + final_evidences_semantic_deduplication + entity_registry_claim_normalization + entity_registry_claim_links_claim_normalization
   -> node construction
   -> edge construction
   -> weighted graph
@@ -70,13 +73,13 @@ final_claims_semantic_deduplication + final_evidences_semantic_deduplication + e
 - `graph_edges_graph_construction`
 
 ### 建议关键列
-- `graph_nodes_graph_construction(node_id, run_id, node_type, source_object_id, paper_id)`
-- `graph_edges_graph_construction(edge_id, run_id, edge_type, src_node_id, dst_node_id, weight, weight_reason)`
+- `graph_nodes_graph_construction(node_id, run_id, node_type, ref_id, paper_id, properties)`
+- `graph_edges_graph_construction(edge_id, run_id, source_id, target_id, edge_type, weight, properties)`
 
 ## 幂等设计
 
-- node 唯一键：`(run_id, node_type, source_object_id)`
-- edge 唯一键：`(run_id, edge_type, src_node_id, dst_node_id)`
+- node 唯一键：`(run_id, node_type, ref_id)`
+- edge 唯一键：`(run_id, edge_type, source_id, target_id)`
 - 重跑 `GraphConstruction` 时覆盖 `graph_nodes_graph_construction / graph_edges_graph_construction` 的该 run 版本
 
 ## 失败处理与恢复
@@ -91,7 +94,7 @@ final_claims_semantic_deduplication + final_evidences_semantic_deduplication + e
 
 ## 质量要求
 
-- 节点数量、边数量与上游 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization` 数量必须对得上
+- 节点数量、边数量与上游 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization / entity_registry_claim_links_claim_normalization` 数量必须对得上
 - 边权必须可解释，不能是黑盒魔法常数
 
 ## authority 来源

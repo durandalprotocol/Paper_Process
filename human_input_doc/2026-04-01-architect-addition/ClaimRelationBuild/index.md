@@ -34,11 +34,12 @@ outputs:
 
 ## 对象生命周期
 
-本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `graph_nodes_graph_construction`、`graph_edges_graph_construction`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`feedback_tasks_feedback_orchestration`。
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `graph_nodes_graph_construction`、`graph_edges_graph_construction`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`feedback_tasks_feedback_orchestration`。
 
 ## 正式传递原则
 
 - 数据库是唯一正式转递源。
+- 本阶段读取 `FinalClaimExtract` 时，必须同时遵守 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization / entity_registry_claim_links_claim_normalization` 的正式边界，不得依赖未声明的隐式字段推断。
 - `graph_nodes_graph_construction / graph_edges_graph_construction / cross_paper_relations_cross_paper_relation_judgement / confidence_scores_confidence_propagation` 是 `ReportAssemble` 的唯一正式图层输入。
 - runs 中的图快照、反馈清单只用于调试与审查。
 

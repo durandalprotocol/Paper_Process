@@ -14,10 +14,13 @@ sub_semantic: CrossPaperRelationJudgement
 
 `CrossPaperRelationJudgement` 负责把不同论文中的 final claim 对做跨论文关系判定，输出 AGREE / CONTRADICT / REFINE / INDEPENDENT。这一层是系统跨论文价值的核心。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；claim 对统一使用 `claim_a_id / claim_b_id`，关系标签统一使用 `relation`。
+
 ## 模型 / 并发
 
 - 初筛：embedding / ANN / 规则
 - 精判：L2
+- L2 默认并发：64
 - 并发：claim pair 级并行
 - 依赖：`ClaimRelationBuild + GraphConstruction` → [ClaimRelationBuild-graph-construction.md](./ClaimRelationBuild-graph-construction.md)，`FinalClaimExtract + EmbeddingClusterRecall` → [FinalClaimExtract-embedding-cluster-recall.md](../FinalClaimExtract/FinalClaimExtract-embedding-cluster-recall.md)
 
@@ -42,12 +45,13 @@ sub_semantic: CrossPaperRelationJudgement
 
 ```text
 { relation_id, run_id,
-  final_claim_a,
-  final_claim_b,
-  relation_type,
+  claim_a_id,
+  claim_b_id,
+  relation,
+  contradiction_type,
   explanation,
-  confidence,
-  quality_flags: [] }
+  dimension_comparison: {},
+  model_role }
 ```
 
 ## 数据流
@@ -69,16 +73,17 @@ final_claims_semantic_deduplication + claim_vectors_embedding_cluster_recall + g
 ### 建议关键列
 - `relation_id`
 - `run_id`
-- `final_claim_a`
-- `final_claim_b`
-- `relation_type`
+- `claim_a_id`
+- `claim_b_id`
+- `relation`
+- `contradiction_type`
 - `explanation`
-- `confidence`
-- `quality_flags`
+- `dimension_comparison`
+- `model_role`
 
 ## 幂等设计
 
-- 唯一键建议：`(run_id, min(final_claim_a, final_claim_b), max(final_claim_a, final_claim_b))`
+- 唯一键建议：`(run_id, min(claim_a_id, claim_b_id), max(claim_a_id, claim_b_id))`
 - 相同 claim 对重跑覆盖旧关系判断
 
 ## 失败处理与恢复

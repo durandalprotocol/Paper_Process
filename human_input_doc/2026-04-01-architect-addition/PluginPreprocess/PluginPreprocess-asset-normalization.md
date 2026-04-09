@@ -22,6 +22,8 @@ outputs:
 
 `AssetNormalization` 负责把解析前的输入面标准化。它不是正式 parser，但它决定 parser 吃到的是不是一套稳定、可复用、可重放的输入资产。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；`degraded_flags` 只表示预处理阶段局部风险，不得替代后续正式结果层的 `degraded` 语义。
+
 引用关系统一写成语义名 + md 链接：
 - 上游模块：`PaperIntake + ContentAcquisition` → [../PaperIntake/PaperIntake-content-acquisition.md](../PaperIntake/PaperIntake-content-acquisition.md)
 - 下游模块：`PaperParse + MineruStructuredExtraction` → [../PaperParse/PaperParse-mineru-structured-extraction.md](../PaperParse/PaperParse-mineru-structured-extraction.md)

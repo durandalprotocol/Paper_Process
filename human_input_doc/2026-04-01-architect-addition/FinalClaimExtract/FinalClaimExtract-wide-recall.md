@@ -16,11 +16,15 @@ sub_semantic: WideRecall
 
 `WideRecall` 是 FinalClaimExtract 的粗提取入口，目标不是一次得到最终答案，而是**尽量不漏掉高价值 claim / evidence / entity**。它采取宽口径策略，但必须保持可回链与基本结构化质量。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；若与局部旧名冲突，以 `chunk_id / content / mention_id / exact_quote / provenance_refs` 等正式主名为准。
+
 ## 模型 / 并发
 
 - 实体识别：L1
 - claim 提取：按 section 分层，核心 section 用 L2，次级 section 可 L1 或升级 L2
 - evidence 抽取：L2
+- L1 默认并发：128
+- L2 默认并发：64
 - 并发：chunk 级并行，paper 内分 section 批次调度
 
 ## 上游依赖
@@ -30,19 +34,20 @@ sub_semantic: WideRecall
 
 ## 输入对象
 
-- `fused_chunks_chunk_fusion[]`
+- `fused_chunks_chunk_fusion[]`（主消费入口）
 - `cross_source_flags_cross_source_validation[]`
-- `clean_tables_table_structuring[]`
-- `clean_images_image_understanding[]`
+- `clean_tables_table_structuring[]`（用于 table chunk 的数值与 caption provenance 补证据）
+- `clean_images_image_understanding[]`（用于 figure chunk 的 caption / OCR / conclusion provenance 补证据）
 
 ## 核心任务
 
-1. 对 priority>0 的 chunks 做 raw claim 提取
-2. 对 raw claim 做 evidence 候选检索与抽取
-3. 抽取干预、结局、人群、设计类型等实体
-4. 保留足够的 exact quote、source chunk、section type、stats 信息
-5. 记录 skipped / degraded / rejected 结果，避免静默丢失
-6. 本模块只产出候选层，不产出正式 `final_*`
+1. 对 `priority>0` 的 chunks 做 raw claim 提取
+2. 按 `chunk_type=text/table/figure` 采用不同召回提示与抽取策略
+3. 对 raw claim 做 evidence 候选检索与抽取
+4. 抽取干预、结局、人群、设计类型等实体
+5. 保留足够的 exact quote、source chunk、section type、stats 与 provenance 信息
+6. 记录 skipped / degraded / rejected 结果，避免静默丢失
+7. 本模块只产出候选层，不产出正式 `final_*`
 
 ## 输出对象
 
@@ -50,7 +55,7 @@ sub_semantic: WideRecall
 
 ```text
 { raw_claim_id, run_id, paper_id,
-  source_chunk_id,
+  chunk_id,
   claim_text,
   claim_type,
   direction,
@@ -66,25 +71,28 @@ sub_semantic: WideRecall
 ```text
 { evidence_id, run_id, paper_id,
   raw_claim_id,
-  source_chunk_id,
-  evidence_text,
+  chunk_id,
+  content,
   exact_quote,
+  source_type,
+  source_id,
   stance,
   evidence_type,
   stats: [],
   strength,
+  provenance_refs: [],
   quality_flags: [] }
 ```
 
 ### entity_mentions_wide_recall[]
 
 ```text
-{ entity_id, run_id, paper_id,
+{ mention_id, run_id, paper_id,
   raw_claim_id,
   surface_form,
   canonical_name,
   entity_type,
-  source_chunk_id,
+  chunk_id,
   quality_flags: [] }
 ```
 
@@ -94,7 +102,7 @@ sub_semantic: WideRecall
 fused_chunks_chunk_fusion[]
   -> claim extraction
   -> raw_claims_wide_recall[]
-  -> evidence recall/extract
+  -> evidence recall/extract（必要时旁路回到 clean_tables / clean_images provenance）
   -> evidence_candidates_wide_recall[]
   -> entity extract
   -> entity_mentions_wide_recall[]
@@ -112,22 +120,22 @@ fused_chunks_chunk_fusion[]
 - `entity_mentions_wide_recall`
 
 ### 建议关键列
-- `raw_claims_wide_recall(raw_claim_id, run_id, paper_id, source_chunk_id, claim_text, claim_type, direction, sig_flag, exact_quote, provider_tier)`
-- `evidence_candidates_wide_recall(evidence_candidate_id, run_id, raw_claim_id, source_chunk_id, stance, evidence_type, strength, exact_quote)`
-- `entity_mentions_wide_recall(entity_mention_id, run_id, paper_id, raw_claim_id, canonical_name, entity_type, source_chunk_id)`
+- `raw_claims_wide_recall(raw_claim_id, run_id, paper_id, chunk_id, claim_text, claim_type, direction, sig_flag, exact_quote, provider_tier)`
+- `evidence_candidates_wide_recall(evidence_id, run_id, raw_claim_id, chunk_id, content, source_type, source_id, stance, evidence_type, strength, exact_quote, provenance_refs)`
+- `entity_mentions_wide_recall(mention_id, run_id, paper_id, raw_claim_id, canonical_name, entity_type, chunk_id)`
 
 ## 幂等设计
 
 ### raw claim
-- 唯一键建议：`(run_id, paper_id, source_chunk_id, claim_order)`
+- 唯一键建议：`(run_id, paper_id, chunk_id, claim_order)`
 - 同一 chunk 重跑覆盖旧 raw claims
 
 ### evidence
-- 唯一键建议：`(run_id, raw_claim_id, source_chunk_id, evidence_order)`
+- 唯一键建议：`(run_id, raw_claim_id, chunk_id, evidence_order)`
 - evidence 重跑覆盖旧 evidence 集合
 
 ### entity
-- 唯一键建议：`(run_id, paper_id, source_chunk_id, entity_order)`
+- 唯一键建议：`(run_id, paper_id, chunk_id, entity_order)`
 - 先保留 surface 粒度，后续 ClaimNormalization 再做规范化合并
 
 ## 失败处理与恢复
@@ -145,8 +153,9 @@ fused_chunks_chunk_fusion[]
 ## 质量要求
 
 - 不允许 methods / metadata 垃圾内容大规模进入 raw claims
-- evidence 必须能回到 chunk / table / figure
+- evidence 必须能回到 chunk / table / figure provenance
 - entity 不得严重退化成章节名和论文标题残片
+- table / figure chunk 不得被当作普通正文 chunk 粗暴处理，必须保留其独立来源语义
 
 ## authority 来源
 
@@ -172,4 +181,3 @@ fused_chunks_chunk_fusion[]
 
 - 单 chunk 重跑 WideRecall 时，应先清理该 chunk 关联的 `raw_claims_wide_recall` 与 `claim_statistics_wide_recall`，再重写。
 - 若 `CrossSourceValidation` 产出的 cross-source flags 变化，相关 chunk 的 WideRecall 结果需要重算，以更新 `conflict_warnings`。
-

@@ -18,6 +18,8 @@ sub_semantic: NaturalLanguageRubric
 
 这里验收的对象不是“文档写得像不像”，而是：系统最终产出的 `final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`、`entity_registry_claim_normalization`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`claim_clusters_claim_cluster_building`、`comparison_matrix_comparison_matrix_building`、`controversy_reports_controversy_report_writing`、`final_reports_final_report_assembly` 是否真实、完整、可回链、无明显幻觉、无关键遗漏。
 
+本文涉及的 `active/current`、`degraded`、`exact_quote`、`location`、`provenance_refs` 等共享语义解释统一以 [shared-semantics.md](./shared-semantics.md) 为准；若正式 schema 无法承载这些验收能力，应先补正式 schema，而不是降低验收要求。
+
 ---
 
 ## 一、最终论点（final_claims_semantic_deduplication）

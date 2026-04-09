@@ -39,6 +39,7 @@ sub_semantic: ProgramScriptLayout
 ### 3. 正式对象与资产边界
 
 - 正式对象命名统一按 `主对象_阶段子语义`。
+- 共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [shared-semantics.md](./shared-semantics.md) 为准。
 - 正式结构化状态、对象索引、阶段状态以数据库为主。
 - `paper-assets/{paper_id}/parse/mineru/` 是 `MineruStructuredExtraction` 首次生产时就必须直接落成的**正式 parse bundle**。
 - 后续阶段必须先通过 `paper_parses_mineru_structured_extraction` / `parse_bundles_mineru_structured_extraction` 定位该目录，再消费 bundle 内容。

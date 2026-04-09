@@ -14,6 +14,8 @@ sub_semantic: ClaimClusterBuilding
 
 `ClaimClusterBuilding` 负责把 `ClaimRelationBuild` 的 claim 图压缩成面向最终输出的论点簇。它不生成自然语言，只做结构聚合，是 ReportAssemble 的骨架层。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；cluster 主表只保留骨架字段，成员映射统一落到 `cluster_members`。
+
 ## 执行者
 
 - 类型：纯代码
@@ -38,12 +40,20 @@ sub_semantic: ClaimClusterBuilding
 
 ```text
 { cluster_id, run_id,
-  member_final_claim_ids: [],
   cluster_type,
   paper_count,
   claim_count,
   aggregate_confidence,
   quality_flags: [] }
+```
+
+### cluster_members[]
+
+```text
+{ cluster_id,
+  final_claim_id,
+  membership_role,
+  score }
 ```
 
 ## 数据流
@@ -60,16 +70,17 @@ final_claims_semantic_deduplication + cross_paper_relations_cross_paper_relation
 
 ### 主表
 - `claim_clusters_claim_cluster_building`
+- `cluster_members`
 
 ### 建议关键列
 - `cluster_id`
 - `run_id`
-- `member_final_claim_ids JSONB`
 - `cluster_type`
 - `paper_count`
 - `claim_count`
 - `aggregate_confidence`
 - `quality_flags`
+- `cluster_members(cluster_id, final_claim_id, membership_role, score)`
 
 ## 幂等设计
 
@@ -106,9 +117,9 @@ final_claims_semantic_deduplication + cross_paper_relations_cross_paper_relation
 
 ## 幂等键细化
 
-- `claim_clusters_claim_cluster_building`: `(run_id, cluster_index)`。
+- `claim_clusters_claim_cluster_building`: `(run_id, stable_member_signature)` 或当前 `cluster_id` 覆盖式重建。
 - `cluster_members`: `(cluster_id, final_claim_id)`。
-- 若 representative 选择变化，可覆盖 `representative_claim_id/global_confidence/consistency_score`，不必新增 cluster。
+- 若上游关系或 confidence 变化，可整体覆盖 cluster 骨架与成员映射，不必保留并列旧 cluster。
 
 ## 恢复语义细化
 

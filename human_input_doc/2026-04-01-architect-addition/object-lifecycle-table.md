@@ -12,7 +12,7 @@ outputs:
 
 # 对象周期表
 
-本文档是正式对象命名、对象生命周期与阶段归属的唯一汇总口径；各阶段 `index.md` 与模块 `数据库写入` 章节只保留引用，不再重复定义对象生命周期。各对象的 PostgreSQL 表与字段定义统一以《PSQL-Schema-Registry.md》为准。为降低查阅成本，统一注册文档仍只保留这一份，但在文档内部按大阶段分组展示。
+本文档是正式对象命名、对象生命周期与阶段归属的唯一汇总口径；各阶段 `index.md` 与模块 `数据库写入` 章节只保留引用，不再重复定义对象生命周期。共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [shared-semantics.md](./shared-semantics.md) 为准；各对象的 PostgreSQL 表与字段定义统一以《PSQL-Schema-Registry.md》为准。为降低查阅成本，统一注册文档仍只保留这一份，但在文档内部按大阶段分组展示。
 
 ## PaperIntake
 
@@ -35,22 +35,22 @@ outputs:
 | 对象 | 对象生命周期 | 相关阶段 |
 |---|---|---|
 | `paper_parses_mineru_structured_extraction` | 正式 / parse 元信息与 bundle 索引 | `PaperParse` -> `StructuredPreprocess` |
-| `parse_bundles_mineru_structured_extraction` | 正式 / MinerU 标准目录产物 | `PaperParse` -> `StructuredPreprocess` |
+| `parse_bundles_mineru_structured_extraction` | 正式 / MinerU 多源 parse authority bundle | `PaperParse` -> `StructuredPreprocess` |
 
 ## StructuredPreprocess
 
 | 对象 | 对象生命周期 | 相关阶段 |
 |---|---|---|
-| `text_blocks_physical_splitting` | 正式 / parse bundle 原始文本切分层 | `StructuredPreprocess` -> `TextCleaning` / `ChunkFusion` |
-| `raw_tables_physical_splitting` | 正式 / parse bundle 原始表格切分层 | `StructuredPreprocess` -> `TableStructuring` / `ChunkFusion` |
-| `raw_images_physical_splitting` | 正式 / parse bundle 原始图像切分层 | `StructuredPreprocess` -> `ImageUnderstanding` / `ChunkFusion` |
-| `block_index_physical_splitting` | 正式 / 物理顺序与引用索引层 | `StructuredPreprocess` -> `ChunkFusion` |
-| `clean_texts_text_cleaning` | 正式 / 文本清洗结构层 | `StructuredPreprocess` -> `ChunkFusion` / `CrossSourceValidation` / `WideRecall` |
-| `clean_tables_table_structuring` | 正式 / 表格清洗结构层 | `StructuredPreprocess` -> `ChunkFusion` / `CrossSourceValidation` / `WideRecall` |
+| `canonical_text_nodes_physical_splitting` | 正式 / parse 多源融合后的文本骨架层 | `StructuredPreprocess` -> `TextCleaning` |
+| `canonical_table_bundles_physical_splitting` | 正式 / parse 多源融合后的表格 bundle 骨架层 | `StructuredPreprocess` -> `TableStructuring` |
+| `canonical_image_bundles_physical_splitting` | 正式 / parse 多源融合后的图像 bundle 骨架层 | `StructuredPreprocess` -> `ImageUnderstanding` |
+| `block_index_physical_splitting` | 正式 / canonical 对象顺序与 lineage 索引层 | `StructuredPreprocess` -> `ChunkFusion` |
+| `clean_texts_text_cleaning` | 正式 / 文本清洗语义层 | `StructuredPreprocess` -> `ChunkFusion` / `CrossSourceValidation` / `WideRecall` |
+| `clean_tables_table_structuring` | 正式 / 表格结构化语义层 | `StructuredPreprocess` -> `ChunkFusion` / `CrossSourceValidation` / `WideRecall` |
 | `table_vectors` | 辅助 / 附属于 `clean_tables_table_structuring` | `StructuredPreprocess` -> 向量召回 / 审计 |
-| `clean_images_image_understanding` | 正式 / 图像清洗结构层 | `StructuredPreprocess` -> `ChunkFusion` / `CrossSourceValidation` / `WideRecall` |
+| `clean_images_image_understanding` | 正式 / 图像理解语义层 | `StructuredPreprocess` -> `ChunkFusion` / `CrossSourceValidation` / `WideRecall` |
 | `image_vectors` | 辅助 / 附属于 `clean_images_image_understanding` | `StructuredPreprocess` -> 向量召回 / 审计 |
-| `fused_chunks_chunk_fusion` | 正式 / 统一 chunk 输入层 | `StructuredPreprocess` -> `FinalClaimExtract` |
+| `fused_chunks_chunk_fusion` | 正式 / 统一 chunk 主消费层 | `StructuredPreprocess` -> `FinalClaimExtract` |
 | `chunk_vectors` | 辅助 / 附属于 `fused_chunks_chunk_fusion` | `StructuredPreprocess` -> 向量召回 / 聚类 |
 | `cross_source_flags_cross_source_validation` | 正式 / 跨源风险层 | `StructuredPreprocess` -> `FinalClaimExtract` / `ClaimRelationBuild` |
 

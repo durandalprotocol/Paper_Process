@@ -14,23 +14,26 @@ sub_semantic: ImageUnderstanding
 
 ## 模块定位
 
-`ImageUnderstanding` 负责把 `PhysicalSplitting` 中抽出的原始图像对象转成**可检索、可回链、可参与后续 claim/evidence 推理**的图像语义层。它不是简单 OCR，而是图像配对、图注理解、视觉摘要与数据点抽取的组合模块。
+`ImageUnderstanding` 负责把 `PhysicalSplitting` 中抽出的 canonical 图像 bundle 转成**可检索、可回链、可参与后续 claim/evidence 推理**的图像语义层。它不是简单 OCR，而是图像 bundle 消费、图注理解、视觉摘要与数据点抽取的组合模块。
+
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；图像理解层的下游回链字段最终应通过 `provenance_refs` 暴露。
 
 ## 模型 / 并发
 
 - 模型：OCR + L1
-- 并发：全部 `raw_images_physical_splitting` 可 image 级并行
+- L1 默认并发：128
+- 并发：全部 `canonical_image_bundles_physical_splitting` 可 image 级并行
 - 依赖：`StructuredPreprocess + PhysicalSplitting` → [StructuredPreprocess-physical-splitting.md](./StructuredPreprocess-physical-splitting.md)
 
 ## 输入对象
 
-- `raw_images_physical_splitting[]`
+- `canonical_image_bundles_physical_splitting[]`
 - `BlockIndex`
-- 相关 `text_blocks_physical_splitting`（用于定位图注上下文）
+- 相关 `canonical_text_nodes_physical_splitting`（仅用于 nearby ref 校验，不承担主配对职责）
 
 ## 核心任务
 
-1. 图像路径与图注配对
+1. 消费 canonical image path / caption / footnote / nearby ref
 2. OCR 抽取基础文本（如图中文字）
 3. 图像类型判断
 4. 图像描述生成
@@ -43,14 +46,13 @@ sub_semantic: ImageUnderstanding
 ### clean_images_image_understanding[]
 
 ```text
-{ raw_image_id, image_id, run_id, paper_id,
+{ canonical_image_bundle_id, image_id, run_id, paper_id,
   image_path,
   caption,
   figure_type,
   description,
   data_points: [],
   conclusion,
-  source_block_id,
   quality_flags: [] }
 ```
 
@@ -67,8 +69,7 @@ sub_semantic: ImageUnderstanding
 ## 数据流
 
 ```text
-raw_images_physical_splitting[]
-  -> caption pairing
+canonical_image_bundles_physical_splitting[]
   -> OCR / visual parse
   -> typed image summary
   -> clean_images_image_understanding[]
@@ -87,18 +88,18 @@ raw_images_physical_splitting[]
 - `image_id`
 - `run_id`
 - `paper_id`
+- `canonical_image_bundle_id`
 - `image_path`
 - `caption`
 - `figure_type`
 - `description`
 - `data_points JSONB`
 - `conclusion`
-- `source_block_id`
 - `quality_flags JSONB`
 
 ## 幂等设计
 
-- 唯一键建议：`(run_id, raw_image_id)` 或 `(run_id, paper_id, image_order)`
+- 唯一键建议：`(run_id, canonical_image_bundle_id)` 或 `(run_id, paper_id, page_index, image_order)`
 - 图像重跑应覆盖旧解析结果
 - 不允许对同一图像追加多个 `clean_images_image_understanding` 版本而不清理旧版本
 
@@ -117,8 +118,9 @@ raw_images_physical_splitting[]
 ## 质量要求
 
 - 原文存在的图像不得静默丢失
-- 图注与图像配对关系必须可信
+- canonical caption / footnote / nearby ref 必须被真正消费，而不是回退成只看图片路径
 - 图像语义结果必须足以参与 evidence 检索，而不是只有一个空 caption
+- 不得在本层重新发明 caption pairing 逻辑；主配对责任只属于 `PhysicalSplitting`
 
 ## authority 来源
 
@@ -133,12 +135,10 @@ raw_images_physical_splitting[]
 
 ## 幂等键细化
 
-- `clean_images_image_understanding` 以 `(run_id, raw_image_id)` 唯一，保证同一原始图像只有一个当前解析结果。
+- `clean_images_image_understanding` 以 `(run_id, canonical_image_bundle_id)` 唯一，保证同一 canonical 图像 bundle 只有一个当前解析结果。
 - `image_vectors` 以 `(run_id, clean_image_id)` 唯一，保证向量与当前 clean image 绑定。
 
 ## 恢复语义细化
 
-- 若 OCR、caption pairing 或 figure_type 逻辑变化，应对受影响 paper 全量重跑 `ImageUnderstanding`。
+- 若 OCR、figure_type 或 image reasoning 逻辑变化，应对受影响 paper 全量重跑 `ImageUnderstanding`。
 - `ImageUnderstanding` 重跑后，`ChunkFusion`、`CrossSourceValidation`、`WideRecall`、`EmbeddingClusterRecall` 的图像相关路径必须视为失效。
-
-

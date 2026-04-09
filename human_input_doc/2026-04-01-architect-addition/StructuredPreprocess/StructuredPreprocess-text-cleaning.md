@@ -14,18 +14,21 @@ sub_semantic: TextCleaning
 
 ## 模块定位
 
-`TextCleaning` 负责把 `PhysicalSplitting` 输出的原始文本块转成**可读、可分类、可用于后续 claim 提取**的清洁文本层。这一层不仅做清洗，还负责 section 语义判断和分析价值判断。
+`TextCleaning` 负责把 `PhysicalSplitting` 输出的 canonical 文本节点转成**可读、可分类、可用于后续 claim 提取**的清洁文本层。这一层不负责跨源配对，而是在已建立好的 canonical 文本骨架上做清洗、section 语义判断和分析价值判断。
+
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；文本清洗层的下游回链字段最终应通过 `provenance_refs` 暴露。
 
 ## 模型 / 并发
 
 - 模型：L1
-- 并发：全部 `text_blocks_physical_splitting` 可 block 级并行
+- L1 默认并发：128
+- 并发：全部 `canonical_text_nodes_physical_splitting` 可 node 级并行
 - 依赖：`StructuredPreprocess + PhysicalSplitting` → [StructuredPreprocess-physical-splitting.md](./StructuredPreprocess-physical-splitting.md)
 
 ## 输入对象
 
 ### 来自 PhysicalSplitting
-- `text_blocks_physical_splitting[]`
+- `canonical_text_nodes_physical_splitting[]`
 - `BlockIndex`
 
 ## L1 任务
@@ -37,13 +40,14 @@ sub_semantic: TextCleaning
 - 分析价值判断
 - 内容本质分类
 - 标记 `table_slots` 和 `figure_slots`
+- 保留文本节点的 provenance 与 source role
 
 ## 输出对象
 
 ### clean_texts_text_cleaning[]
 
 ```text
-{ block_id, run_id, paper_id,
+{ canonical_text_node_id, run_id, paper_id,
   cleaned_text,
   section_type,
   priority,
@@ -63,7 +67,7 @@ sub_semantic: TextCleaning
 ## 数据流
 
 ```text
-text_blocks_physical_splitting[]
+canonical_text_nodes_physical_splitting[]
   -> L1 text cleaning + section typing + analytical classification
   -> clean_texts_text_cleaning[]
 ```
@@ -78,7 +82,7 @@ text_blocks_physical_splitting[]
 - `clean_texts_text_cleaning`
 
 ### 建议字段
-- `clean_texts_text_cleaning(block_id PK/FK to text_blocks_physical_splitting)`
+- `clean_texts_text_cleaning(canonical_text_node_id PK/FK to canonical_text_nodes_physical_splitting)`
 - `run_id`
 - `paper_id`
 - `cleaned_text`
@@ -91,17 +95,17 @@ text_blocks_physical_splitting[]
 - `quality_flags JSONB`
 
 ### 写入顺序
-- 以 `block_id` 为粒度，对每个 block upsert `clean_texts_text_cleaning`
+- 以 `canonical_text_node_id` 为粒度，对每个文本节点 upsert `clean_texts_text_cleaning`
 
 ## 幂等设计
 
-- 唯一键建议：`(run_id, block_id)`
-- 同一 `run_id + block_id` 重跑时覆盖 `cleaned_text` 及全部分类字段
-- 不允许为同一 block 生成多份并行版本而无版本控制
+- 唯一键建议：`(run_id, canonical_text_node_id)`
+- 同一 `run_id + canonical_text_node_id` 重跑时覆盖 `cleaned_text` 及全部分类字段
+- 不允许为同一文本节点生成多份并行版本而无版本控制
 
 ## 失败处理与恢复
 
-- 单 block L1 失败：允许 block 级重试
+- 单 node L1 失败：允许 node 级重试
 - 多次失败后可标记 `quality_flags += ["cleaning_failed"]`，但不得装作正常 clean text
 - 若 section_type 无法判定，应显式落 `OTHER`，而不是伪装成 RESULTS
 
@@ -115,7 +119,8 @@ text_blocks_physical_splitting[]
 
 - LaTeX 与断词问题必须在本层被解决到不污染 claim 抽取
 - methods / references / metadata 的识别必须足够稳定
-- `table_slots` / `figure_slots` 必须帮助后续文本块与表图对象对齐
+- `table_slots` / `figure_slots` 必须帮助后续文本节点与表图对象对齐
+- 不得在本层重新发明表图 caption / footnote 配对逻辑；多源融合责任只属于 `PhysicalSplitting`
 
 ## authority 来源
 
@@ -130,13 +135,11 @@ text_blocks_physical_splitting[]
 
 ## 幂等键细化
 
-- `clean_texts_text_cleaning` 以 `(run_id, block_id)` 作为唯一键，确保同一原始 block 只存在一个当前 clean 结果。
+- `clean_texts_text_cleaning` 以 `(run_id, canonical_text_node_id)` 作为唯一键，确保同一 canonical 文本节点只存在一个当前 clean 结果。
 - `table_slots` / `figure_slots` 更新必须与 `cleaned_text` 同步覆盖，避免文本和 slots 版本错位。
 
 ## 恢复语义细化
 
-- 单个 block 清洗失败允许 block 级重试。
-- 若 section_type 或 analytical_value 规则整体变化，应对同一 paper 全量重跑 `TextCleaning`，不要只局部修补少数 block。
+- 单个文本节点清洗失败允许 node 级重试。
+- 若 section_type 或 analytical_value 规则整体变化，应对同一 paper 全量重跑 `TextCleaning`，不要只局部修补少数节点。
 - `TextCleaning` 结果变化后，`ChunkFusion` 的 `fused_chunks` 必须重建。
-
-

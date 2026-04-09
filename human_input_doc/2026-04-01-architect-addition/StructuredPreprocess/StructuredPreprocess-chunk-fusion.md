@@ -12,7 +12,9 @@ sub_semantic: ChunkFusion
 
 ## 模块定位
 
-`ChunkFusion` 是 StructuredPreprocess 的统一融合器。它把 `TextCleaning / ImageUnderstanding / TableStructuring` 的文本、图像、表格三路结果，结合 `PhysicalSplitting` 的物理顺序索引，合成为后续分析只需要面对的一套统一语义入口：`fused_chunks_chunk_fusion[]`。
+`ChunkFusion` 是 StructuredPreprocess 的统一融合器。它把 `TextCleaning / ImageUnderstanding / TableStructuring` 的文本、图像、表格三路结果，结合 `PhysicalSplitting` 建立的顺序索引与 canonical lineage，合成为后续分析只需要面对的一套统一语义入口：`fused_chunks_chunk_fusion[]`。
+
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；本模块正式使用 `provenance_refs` 作为下游回链字段主名。
 
 ## 执行者
 
@@ -29,12 +31,12 @@ sub_semantic: ChunkFusion
 
 ## 核心任务
 
-1. 按 `block_index_physical_splitting` 恢复物理顺序
-2. 过滤 `priority=0` 文本块
+1. 按 `block_index_physical_splitting` 恢复 canonical 对象顺序
+2. 过滤 `priority=0` 文本节点
 3. 把表格摘要转成 table chunks
 4. 把图像摘要转成 figure chunks
-5. 对文本块做 chunk merge/split
-6. 附加 section_type、priority、has_stats、source references 等元数据
+5. 对文本节点做 chunk merge/split
+6. 附加 section_type、priority、has_stats、provenance_refs 等元数据
 7. 形成统一 `fused_chunks_chunk_fusion[]`
 
 ## 输出对象
@@ -49,9 +51,10 @@ sub_semantic: ChunkFusion
   priority,
   chunk_text,
   has_stats,
-  source_block_ids: [],
-  source_table_ids: [],
-  source_image_ids: [],
+  source_text_node_ids: [],
+  source_table_bundle_ids: [],
+  source_image_bundle_ids: [],
+  provenance_refs: [],
   quality_flags: [] }
 ```
 
@@ -70,7 +73,7 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
   -> fused_chunks_chunk_fusion[]
 ```
 
-`fused_chunks_chunk_fusion[]` 是整个后续分析阶段的统一消费对象。FinalClaimExtract 默认不再直接读 `full.md`。
+`fused_chunks_chunk_fusion[]` 是整个后续分析阶段的统一主消费对象。FinalClaimExtract 默认不再直接读 `full.md`，而是主读 chunk、旁路回到 clean table/image provenance。
 
 ## 数据库写入
 
@@ -89,9 +92,10 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
 - `priority`
 - `chunk_text`
 - `has_stats`
-- `source_block_ids JSONB`
-- `source_table_ids JSONB`
-- `source_image_ids JSONB`
+- `source_text_node_ids JSONB`
+- `source_table_bundle_ids JSONB`
+- `source_image_bundle_ids JSONB`
+- `provenance_refs JSONB`
 - `quality_flags JSONB`
 
 ## 幂等设计
@@ -117,6 +121,7 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
 - `fused_chunks_chunk_fusion[]` 必须是单一主入口
 - 不能把图表信息留在旁路而不进入 chunk 层
 - chunk 切分既不能过碎，也不能糊成超长块失去检索价值
+- 每个 chunk 都必须能回到 canonical text/table/image lineage，而不是只回到 markdown 片段
 
 ## authority 来源
 
@@ -131,12 +136,10 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
 
 ## 幂等键细化
 
-- `fused_chunks_chunk_fusion` 按 `(run_id, block_id)` 唯一，意味着每个原始 block 在当前 run 中只对应一个 fused chunk 主结果。
-- 若未来允许一个 block 裂变多个 chunk，则需把唯一键上调到 `(run_id, paper_id, chunk_order)`，但当前文稿先按 `StorgePRD-v2` 对齐。
+- `fused_chunks_chunk_fusion` 按 `(run_id, paper_id, chunk_order)` 唯一，确保当前 run 中的主消费 chunk 序列稳定可复现。
+- `source_text_node_ids / source_table_bundle_ids / source_image_bundle_ids / provenance_refs` 必须与 `chunk_text` 同步覆盖，不能出现文本和回链对象错位。
 
 ## 恢复语义细化
 
-- TextCleaning / ImageUnderstanding / TableStructuring 任一路变化都必须重建受影响 block 的 `fused_chunks_chunk_fusion`。
-- `chunk_vectors` 必须跟随 `fused_text` 变化一起失效与重算。
-
-
+- TextCleaning / ImageUnderstanding / TableStructuring 任一路变化都必须重建受影响范围的 `fused_chunks_chunk_fusion`。
+- `chunk_vectors` 必须跟随 `chunk_text` 变化一起失效与重算。

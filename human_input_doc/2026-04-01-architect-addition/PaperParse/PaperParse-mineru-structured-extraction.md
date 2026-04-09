@@ -18,7 +18,9 @@ outputs:
 
 ## 模块定位
 
-`MineruStructuredExtraction` 是正式解析入口。它的职责不是简单下载一个 `full.md`，而是把 MinerU 的结果直接落成 `paper-assets/{paper_id}/parse/mineru/` 目录，并登记成可被后续阶段稳定消费的正式 parse authority 层。
+`MineruStructuredExtraction` 是正式解析入口。它的职责不是简单下载一个 `full.md`，而是把 MinerU 的多源 parse 工件直接落成 `paper-assets/{paper_id}/parse/mineru/` 目录，并登记成可被后续阶段按职责分工消费的正式 parse authority 层。
+
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；parse bundle 中的原始来源字段与后续阶段的回链字段必须沿控制文档统一口径衔接。
 
 引用关系统一写成语义名 + md 链接：
 - 上游模块：`PluginPreprocess + AssetNormalization` → [../PluginPreprocess/PluginPreprocess-asset-normalization.md](../PluginPreprocess/PluginPreprocess-asset-normalization.md)
@@ -53,9 +55,10 @@ ParseInputBundle
 5. 轮询批次结果
 6. 下载 `result.zip`
 7. 解压并整理到 `paper-assets/{paper_id}/parse/mineru/`
-8. 写入 `paper_parses_mineru_structured_extraction`
-9. 回写 `run_paper_links_paper_retrieval.parse_status`
-10. 导出 runs 调试副本，但不让 runs 成为正式输入
+8. 校验并索引 `full.md / content_list_v2.json / *_content_list.json / layout.json / *_model.json / images/`
+9. 写入 `paper_parses_mineru_structured_extraction / parse_bundles_mineru_structured_extraction`
+10. 回写 `run_paper_links_paper_retrieval.parse_status`
+11. 导出 runs 调试副本，但不让 runs 成为正式输入
 
 ## 输出对象
 
@@ -64,15 +67,30 @@ ParseInputBundle
 ```text
 { parse_provider, parse_task_id, parse_batch_id,
   parse_markdown_ready, parse_structured_ready,
-  bundle_root, result_zip_path, workspace_path, files[] }
+  bundle_root, result_zip_path, workspace_path, files[],
+  structured_files: {
+    markdown,
+    content_list_v2,
+    flat_content_lists: [],
+    layout,
+    model_jsons: [],
+    images_dir
+  } }
 ```
 
 ### parse_bundles_mineru_structured_extraction
 
 ```text
 { bundle_root,
-  files: [full.md, content_list_v2.json, layout.json, *_model.json, images/*, result.zip],
-  structured_files: [],
+  files: [full.md, content_list_v2.json, *_content_list.json, layout.json, *_model.json, images/*, result.zip],
+  structured_files: {
+    markdown,
+    content_list_v2,
+    flat_content_lists: [],
+    layout,
+    model_jsons: [],
+    images_dir
+  },
   image_count,
   table_object_count,
   block_object_count }
@@ -87,7 +105,8 @@ pdf asset
   -> poll result
   -> download result.zip
   -> normalize to paper-assets/{paper_id}/parse/mineru/
-  -> paper_parses_mineru_structured_extraction
+  -> index parse authority files
+  -> paper_parses_mineru_structured_extraction / parse_bundles_mineru_structured_extraction
 ```
 
 ## 数据库写入
@@ -106,6 +125,7 @@ pdf asset
 - 同一 paper 重跑 parse 时覆盖 `parse_task_id / parse_batch_id / manifest / ready flags`
 - 同一批次重复轮询只更新状态，不重复生成新 paper_parse 记录
 - reuse path 必须基于 manifest 完整性校验，而不是仅检查目录存在
+- 完整性校验必须覆盖 `content_list_v2.json / *_content_list.json / layout.json / *_model.json / images/`，而不是只检查 markdown 与少数 json
 
 ## 失败处理与恢复
 
@@ -113,29 +133,30 @@ pdf asset
 - API token 缺失：`parse_status=skipped_missing_token`
 - batch 无 upload_url 或 batch_id：`invalid_batch`
 - full_zip_url 缺失：`failed`
-- structured 文件缺失：允许 `parse_markdown_ready=true` 且 `parse_structured_ready=false`，但不得标记为完整 parse
+- 结构化文件部分缺失：允许 `parse_markdown_ready=true` 且 `parse_structured_ready=false`，但不得标记为完整 parse
+- `*_content_list.json` 或 `*_model.json` 缺失：不得放行为可进入多源融合的完整 authority
 
 ## 下游消费者
 
 - `StructuredPreprocess + PhysicalSplitting` → [../StructuredPreprocess/StructuredPreprocess-physical-splitting.md](../StructuredPreprocess/StructuredPreprocess-physical-splitting.md)
-- `StructuredPreprocess + TextCleaning` → [../StructuredPreprocess/StructuredPreprocess-text-cleaning.md](../StructuredPreprocess/StructuredPreprocess-text-cleaning.md)
-- `StructuredPreprocess + ImageUnderstanding` → [../StructuredPreprocess/StructuredPreprocess-image-understanding.md](../StructuredPreprocess/StructuredPreprocess-image-understanding.md)
-- `StructuredPreprocess + TableStructuring` → [../StructuredPreprocess/StructuredPreprocess-table-structuring.md](../StructuredPreprocess/StructuredPreprocess-table-structuring.md)
+- 其他 `StructuredPreprocess` 模块均通过 `PhysicalSplitting` 产出的 canonical 对象间接消费本模块输出
 
 ## 质量要求
 
 本模块产物必须满足以下最低质量底线：
 
 - 不能只保留 `full.md` 就宣称 parse 已完整完成
-- `content_list_v2.json`、`layout.json`、`*_model.json`、`images/` 必须被显式登记进 manifest
+- `content_list_v2.json`、`*_content_list.json`、`layout.json`、`*_model.json`、`images/` 必须被显式登记进 manifest
 - parse ready 标志必须真实反映结构化产物可用性
 - 后续阶段必须能通过 DB manifest 找到 parse bundle，而不是靠人工猜目录
+- `structured_files` 必须足以让下游区分阅读顺序骨架、扁平 fallback、layout provenance、model 补丁和图片资产
 
 ## failure_conditions
 
 - `paper_parses_mineru_structured_extraction` 已写成功，但 bundle 文件集不完整
 - structured 文件缺失却仍然放行为完整 parse
 - downstream 只能从 runs 副本找到文件，无法从正式 parse manifest 找到
+- downstream 能定位 `full.md`，却无法定位 `*_content_list.json` 或 `*_model.json`
 
 ## authority 来源
 

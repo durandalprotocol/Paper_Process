@@ -14,7 +14,7 @@ outputs:
 
 # FinalClaimExtract：最终论点提取
 
-`FinalClaimExtract` 负责把统一 chunk 输入层转成可审核、可去重、可建图的最终论点层。它采用并行召回、归并精炼、规范化、审核放行、语义去重的组合链路。
+`FinalClaimExtract` 负责把统一 chunk 输入层转成可审核、可去重、可建图的最终论点层。它主消费 `fused_chunks`，旁路消费 clean table/image 与 cross-source flags，用于补证据、纠偏和严格回链。
 
 ## 本阶段包含的文档
 
@@ -28,6 +28,7 @@ outputs:
 ## 阶段职责
 
 - 宽口径召回高价值 claim/evidence/entity
+- 主消费 `fused_chunks`，旁路消费清洗后的 table / image provenance
 - 用向量聚类与 coverage gap 回补漏召回
 - 归并并精炼多路召回结果
 - 规范化 claim 与 entity
@@ -36,17 +37,19 @@ outputs:
 
 ## 对象生命周期
 
-本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；本阶段重点对象为 `entity_registry_claim_normalization`、`final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`，其余中间对象也统一以《对象周期表》为准。
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `entity_registry_claim_normalization`、`final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`，其余中间对象也统一以《对象周期表》为准。
 
 ## 正式传递原则
 
 - 数据库是唯一正式转递源。
-- `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization` 是 `ClaimRelationBuild` 的唯一正式输入层。
+- `WideRecall` 的正式主输入是 `fused_chunks_chunk_fusion`；`clean_tables_table_structuring / clean_images_image_understanding / cross_source_flags_cross_source_validation` 只作为补证据、补召回与复核上下文。
+- `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization / entity_registry_claim_links_claim_normalization` 共同构成 `ClaimRelationBuild` 的正式输入层。
+- review、dedup、final 输出层中的共享字段主名必须与 [共享语义契约](../shared-semantics.md) 一致，不得在模块文档中并列使用同义字段名。
 - extraction / review / cluster 调试副本仅用于核对，不承担业务中继。
 
 ## 放行条件
 
-- 所有 active final claim 都可回链到 evidence 与 source lineage
+- 所有 active final claim 都可回链到 evidence、chunk lineage 与 canonical text/table/image provenance，且正式 evidence 层必须保留足够的 `exact_quote / location / provenance_refs`
 - review 已完成且无关键 blocked 项
 - dedup 后的 active 集合与 dedup log 一致
 

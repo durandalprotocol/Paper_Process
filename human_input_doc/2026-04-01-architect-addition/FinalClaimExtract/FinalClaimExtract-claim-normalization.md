@@ -14,9 +14,13 @@ sub_semantic: ClaimNormalization
 
 `ClaimNormalization` 负责把 `MergeRefinement` 的中间 claim 层和实体层规范化到统一枚举、统一表述、统一实体注册形式，减少后续 review / graph / report 的结构漂移。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；claim 正文统一使用 `claim_text`，实体-claim 关联统一使用 `registry_id / normalized_claim_id`。
+
 ## 模型 / 并发
 
 - 模型：L1 为基础规范化，L2 处理复杂歧义
+- L1 默认并发：128
+- L2 默认并发：64
 - 并发：merged claim 级并行
 - 依赖：`FinalClaimExtract + MergeRefinement` → [FinalClaimExtract-merge-refinement.md](./FinalClaimExtract-merge-refinement.md)，`FinalClaimExtract + WideRecall` → [FinalClaimExtract-wide-recall.md](./FinalClaimExtract-wide-recall.md)
 
@@ -41,14 +45,21 @@ sub_semantic: ClaimNormalization
 ```text
 { normalized_claim_id, run_id,
   merged_claim_id,
-  normalized_claim_text,
+  claim_text,
   claim_type,
   direction,
+  strength,
   sig_flag,
   evidence_level,
   study_design,
-  normalized_entity_refs: [],
-  quality_flags: [] }
+  exact_quote,
+  drugs: [],
+  outcomes: [],
+  populations: [],
+  source_papers: [],
+  conflict_notes: [],
+  validation_notes: [],
+  normalization_uncertain }
 ```
 
 ### entity_registry_claim_normalization[]
@@ -56,19 +67,16 @@ sub_semantic: ClaimNormalization
 ```text
 { registry_id, run_id,
   canonical_name,
-  entity_type,
-  aliases: [],
-  normalization_confidence }
+  entity_type }
 ```
 
 ### entity_registry_claim_links_claim_normalization[]
 
 ```text
-{ link_id, run_id,
+{
   registry_id,
   normalized_claim_id,
-  mention_surface,
-  link_confidence }
+}
 ```
 
 ## 数据流
@@ -90,7 +98,7 @@ merged_claims_merge_refinement[] + entity_mentions_wide_recall[]
 - `entity_registry_claim_links_claim_normalization`
 
 ### 建议关键列
-- `normalized_claims_claim_normalization(normalized_claim_id, run_id, merged_claim_id, normalized_claim_text, claim_type, direction, sig_flag, evidence_level, study_design, normalized_entity_refs)`
+- `normalized_claims_claim_normalization(normalized_claim_id, run_id, merged_claim_id, claim_text, claim_type, direction, strength, sig_flag, evidence_level, study_design, exact_quote, normalization_uncertain)`
 
 ## 幂等设计
 

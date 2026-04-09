@@ -33,25 +33,35 @@ outputs:
 - 同一个正式对象在全文中只保留一个主名，不再并列使用裸名、旧名和临时名。
 - 对象生命周期必须在《对象周期表》中统一维护，并在各 stage `index.md` 中显式回指。
 
+### 权威裁决顺序
+- [index.md](./index.md) 负责全局架构、阶段顺序与正式传递边界。
+- [shared-semantics.md](./shared-semantics.md) 负责跨阶段共享字段主名、共享状态语义与通用契约。
+- [object-lifecycle-table.md](./object-lifecycle-table.md) 负责正式对象主名、正式/中间/辅助属性与生命周期。
+- [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md) 负责唯一正式 schema。
+- [acceptance-standards.md](./acceptance-standards.md) 负责结果验收能力下限。
+- 各阶段 `index.md` 与模块文档全部视为派生说明，不得再单独定义与上述文档冲突的正式对象主名或共享字段主名。
+
 ### Parse authority 原则
 - `full.md`
 - `content_list_v2.json`
+- `*_content_list.json`
 - `layout.json`
 - `*_model.json`
 - `images/`
 
-以上对象共同构成正式 parse authority，任何后续阶段都不得只消费 `full.md` 并忽略 structured artifacts。
+以上对象共同构成正式 parse authority。其中 `content_list_v2.json` 负责阅读顺序骨架，`*_content_list.json` 负责扁平 fallback / 对账，`layout.json` 负责 block / line / span provenance，`*_model.json` 负责表图 caption / footnote / ref_text 补丁，`full.md` 仅作为渲染与回查辅助层。任何后续阶段都不得再把 `full.md` 当成唯一主消费面。
 
 ### MinerU 初始产物原则
 - MinerU 的正式初始产物目录形态以 `paper-assets/{paper_id}/parse/mineru/` 为准。
 - `PaperParse` 首次生产时就必须直接输出这种目录结构，而不是先落临时结构再由下游整理。
-- 后续阶段必须先通过正式对象定位该目录，再消费其中的 `full.md / content_list_v2.json / layout.json / *_model.json / images/`。
+- 后续阶段必须先通过正式对象定位该目录，再消费其中的 `full.md / content_list_v2.json / *_content_list.json / layout.json / *_model.json / images/`。
 
 ## 全文档编排索引（按 order 排序）
 
 | order | 主语义 + 子语义 | md 链接 | 作用 |
 |---|---|---|---|
 | 10 | StaticFileTree + ProgramScriptLayout | [static-file-tree.md](./static-file-tree.md) | 程序脚本静态文件树与拆分约束 |
+| 14 | SharedSemantics + UnifiedFieldContract | [shared-semantics.md](./shared-semantics.md) | 共享字段主名与跨阶段通用语义契约 |
 | 15 | ObjectLifecycleTable + UnifiedObjectLifecycle | [object-lifecycle-table.md](./object-lifecycle-table.md) | 正式对象、生命周期与阶段归属统一口径 |
 | 16 | PSQLSchemaRegistry + UnifiedDatabaseContract | [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md) | PostgreSQL / PSQL schema 统一注册口径 |
 | 20 | AcceptanceStandards + NaturalLanguageRubric | [acceptance-standards.md](./acceptance-standards.md) | 文档集自然语言验收标准 |
@@ -63,7 +73,7 @@ outputs:
 | 200 | PaperParse + Index | [PaperParse/index.md](./PaperParse/index.md) | P2 解析总控 |
 | 201 | PaperParse + MineruStructuredExtraction | [PaperParse/PaperParse-mineru-structured-extraction.md](./PaperParse/PaperParse-mineru-structured-extraction.md) | MinerU 结构化解析 |
 | 300 | StructuredPreprocess + Index | [StructuredPreprocess/index.md](./StructuredPreprocess/index.md) | 结构化预处理总控 |
-| 301 | StructuredPreprocess + PhysicalSplitting | [StructuredPreprocess/StructuredPreprocess-physical-splitting.md](./StructuredPreprocess/StructuredPreprocess-physical-splitting.md) | 物理切分 |
+| 301 | StructuredPreprocess + PhysicalSplitting | [StructuredPreprocess/StructuredPreprocess-physical-splitting.md](./StructuredPreprocess/StructuredPreprocess-physical-splitting.md) | 多源融合骨架建立 |
 | 302a | StructuredPreprocess + TextCleaning | [StructuredPreprocess/StructuredPreprocess-text-cleaning.md](./StructuredPreprocess/StructuredPreprocess-text-cleaning.md) | 文本清洗 |
 | 302b | StructuredPreprocess + ImageUnderstanding | [StructuredPreprocess/StructuredPreprocess-image-understanding.md](./StructuredPreprocess/StructuredPreprocess-image-understanding.md) | 图像理解 |
 | 302c | StructuredPreprocess + TableStructuring | [StructuredPreprocess/StructuredPreprocess-table-structuring.md](./StructuredPreprocess/StructuredPreprocess-table-structuring.md) | 表格结构化 |
@@ -94,7 +104,7 @@ outputs:
 PaperIntake
   -> PluginPreprocess
   -> PaperParse
-  -> StructuredPreprocess
+  -> StructuredPreprocess（先融合 parse 多源工件，再清洗 text / table / image 并形成 fused chunks）
   -> FinalClaimExtract
   -> ClaimRelationBuild
   -> ReportAssemble
@@ -105,6 +115,7 @@ PaperIntake
 全局正式对象、对象生命周期与阶段归属统一收敛到 [object-lifecycle-table.md](./object-lifecycle-table.md)。本节不再重复维护独立对象清单，避免与各阶段 `outputs`、模块 `数据库写入` 和审计口径发生漂移。
 
 - 正式对象命名以《对象周期表》为唯一口径。
+- 共享字段主名、`active/current` 语义与 `degraded` 约束以 [shared-semantics.md](./shared-semantics.md) 为唯一口径。
 - 各阶段 `index.md` 只保留本阶段重点对象引用，不再重复展开生命周期表。
 - 各模块 `数据库写入` 只保留写入范围、字段建议与幂等约束；对象归属与正式性统一回指《对象周期表》。
 - PostgreSQL / PSQL schema 的正式表与字段定义统一以 [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md) 为准。
@@ -112,6 +123,7 @@ PaperIntake
 
 ## 补充文档
 
+- [shared-semantics.md](./shared-semantics.md)
 - [object-lifecycle-table.md](./object-lifecycle-table.md)
 - [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md)
 - [static-file-tree.md](./static-file-tree.md)

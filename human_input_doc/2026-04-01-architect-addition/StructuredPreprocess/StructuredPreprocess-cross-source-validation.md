@@ -12,11 +12,14 @@ sub_semantic: CrossSourceValidation
 
 ## 模块定位
 
-`CrossSourceValidation` 负责做文本、表格、图像三路结果之间的跨源一致性检查。它不是为了阻断一切不一致，而是为了把**潜在冲突显式化**，让后续 FinalClaimExtract/2 知道哪里存在源间不对齐风险。
+`CrossSourceValidation` 负责做文本、表格、图像三路结果之间的跨源一致性检查。它不是为了阻断一切不一致，而是为了把**潜在冲突显式化**，让后续 FinalClaimExtract 知道哪里存在源间不对齐风险。
+
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；跨源风险层保留 `chunk_ref` 与 canonical refs，供下游映射到 `provenance_refs`。
 
 ## 模型 / 并发
 
 - 模型：L1
+- L1 默认并发：128
 - 并发：paper 级并行，paper 内 candidate pair 并行
 - 依赖：`StructuredPreprocess + TextCleaning` → [StructuredPreprocess-text-cleaning.md](./StructuredPreprocess-text-cleaning.md)，`StructuredPreprocess + ImageUnderstanding` → [StructuredPreprocess-image-understanding.md](./StructuredPreprocess-image-understanding.md)，`StructuredPreprocess + TableStructuring` → [StructuredPreprocess-table-structuring.md](./StructuredPreprocess-table-structuring.md)，`StructuredPreprocess + ChunkFusion` → [StructuredPreprocess-chunk-fusion.md](./StructuredPreprocess-chunk-fusion.md)
 
@@ -42,9 +45,10 @@ sub_semantic: CrossSourceValidation
 { flag_id, run_id, paper_id,
   flag_type,
   severity,
-  text_block_ref,
-  table_ref,
-  image_ref,
+  chunk_ref,
+  text_node_refs: [],
+  table_bundle_refs: [],
+  image_bundle_refs: [],
   explanation,
   suggested_action }
 ```
@@ -78,15 +82,16 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
 - `paper_id`
 - `flag_type`
 - `severity`
-- `text_block_ref`
-- `table_ref`
-- `image_ref`
+- `chunk_ref`
+- `text_node_refs JSONB`
+- `table_bundle_refs JSONB`
+- `image_bundle_refs JSONB`
 - `explanation`
 - `suggested_action`
 
 ## 幂等设计
 
-- 唯一键建议：`(run_id, paper_id, flag_type, text_block_ref, table_ref, image_ref)`
+- 唯一键建议：`(run_id, paper_id, flag_type, chunk_ref, stable_source_signature)`
 - 相同候选对重跑时覆盖旧 flag 描述与严重度
 
 ## 失败处理与恢复
@@ -105,6 +110,7 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
 - 本模块的价值在于显式暴露风险，而不是制造大量误报噪声
 - 严重 flag 不得丢失
 - 轻微不一致可保留 warning 级别，但必须有回链对象
+- 每条 flag 都必须能回到 chunk 与 canonical text/table/image lineage
 
 ## authority 来源
 
@@ -118,12 +124,10 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
 
 ## 幂等键细化
 
-- 可用逻辑唯一键：`(run_id, chunk_id, data_point)`；若同一 data_point 存在多个冲突维度，可扩到 `(run_id, chunk_id, data_point, status)`。
+- 可用逻辑唯一键：`(run_id, chunk_ref, flag_type, stable_source_signature)`；若同一 data_point 存在多个冲突维度，可扩到 `(run_id, chunk_ref, flag_type, stable_source_signature, severity)`。
 - 同一 chunk 的同一冲突不应因重复比对而落多条重复 flag。
 
 ## 恢复语义细化
 
 - 跨源校验规则变化时应重跑受影响 paper 的全部 `cross_source_flags_cross_source_validation`。
 - `WideRecall` 和 `ReviewApplication` 应总是读取当前 active flags，而不是旧 snapshot。
-
-

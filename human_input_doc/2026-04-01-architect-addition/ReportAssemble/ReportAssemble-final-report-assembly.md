@@ -14,10 +14,13 @@ sub_semantic: FinalReportAssembly
 
 `FinalReportAssembly` 是最终交付组装层。它不再创造新的分析事实，而是把已经过图、聚类、矩阵、争议整理后的内容编排成唯一正式最终报告对象，并按需导出人类可读报告文件。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；正式 report 主对象只保留稳定字段，排序与段落引用优先下沉到 `report_sections_final_report_assembly` 或其 `refs`。
+
 ## 模型 / 执行者
 
 - 结构拼装：纯代码
 - 报告头部摘要与连接文本：L2
+- L2 默认并发：64
 - 并发：report section 级并行 + 最终串联
 - 依赖：`ReportAssemble + ClaimClusterBuilding` → [ReportAssemble-claim-cluster-building.md](./ReportAssemble-claim-cluster-building.md)，`ReportAssemble + RepresentativeClaimWriting` → [ReportAssemble-representative-claim-writing.md](./ReportAssemble-representative-claim-writing.md)，`ReportAssemble + ComparisonMatrixBuilding` → [ReportAssemble-comparison-matrix-building.md](./ReportAssemble-comparison-matrix-building.md)，`ReportAssemble + ControversyReportWriting` → [ReportAssemble-controversy-report-writing.md](./ReportAssemble-controversy-report-writing.md)
 
@@ -46,9 +49,8 @@ sub_semantic: FinalReportAssembly
 ```text
 { report_id, run_id,
   executive_summary,
-  ordered_cluster_refs: [],
+  full_report,
   matrix_ref,
-  controversy_refs: [],
   degraded,
   degradation_reason,
   output_path }
@@ -78,9 +80,8 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 - `report_id`
 - `run_id`
 - `executive_summary`
-- `ordered_cluster_refs JSONB`
+- `full_report`
 - `matrix_ref`
-- `controversy_refs JSONB`
 - `degraded`
 - `degradation_reason`
 - `output_path`
@@ -122,7 +123,7 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 
 ## 幂等键细化
 
-- `report_sections_final_report_assembly`: `(run_id, cluster_id)`。
+- `report_sections_final_report_assembly`: `(report_id, section_type, section_order)`。
 - `final_reports_final_report_assembly`: 建议 `(run_id)` 保持一轮 run 只有一个当前 final report。
 - 文件输出 `reports/{run_id}/final_report.txt` 必须和 `final_reports_final_report_assembly.full_report` 保持一致。
 

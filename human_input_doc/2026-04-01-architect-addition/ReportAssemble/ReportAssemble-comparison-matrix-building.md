@@ -14,6 +14,8 @@ sub_semantic: ComparisonMatrixBuilding
 
 `ComparisonMatrixBuilding` 负责把 cluster 视图转成横向对比矩阵，让人类可以直接看到每篇论文对每个论点簇的支持、矛盾、细化或未涉及状态。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；matrix 单元格正式字段以 [PSQL Schema Registry](../PSQL-Schema-Registry.md) 为准。
+
 ## 执行者
 
 - 类型：纯代码
@@ -45,7 +47,6 @@ sub_semantic: ComparisonMatrixBuilding
   paper_id,
   stance,
   local_confidence,
-  source_final_claim_ids: [],
   quality_flags: [] }
 ```
 
@@ -71,7 +72,6 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 - `paper_id`
 - `stance`
 - `local_confidence`
-- `source_final_claim_ids JSONB`
 - `quality_flags`
 
 ## 幂等设计

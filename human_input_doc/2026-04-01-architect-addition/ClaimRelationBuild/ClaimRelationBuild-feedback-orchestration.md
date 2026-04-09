@@ -14,6 +14,8 @@ sub_semantic: FeedbackOrchestration
 
 `FeedbackOrchestration` 负责根据 ClaimRelationBuild 的图结构、关系和 confidence 结果，识别系统性缺口并决定是否回流到 FinalClaimExtract。它是质量闭环的编排器，不是新一轮 extraction 模块。
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；`degraded`、`active/current` 与反馈任务状态语义必须沿用控制文档统一口径。
+
 ## 执行者
 
 - 类型：代码 + 规则

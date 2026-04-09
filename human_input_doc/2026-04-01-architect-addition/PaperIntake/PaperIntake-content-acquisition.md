@@ -19,6 +19,8 @@ outputs:
 
 `ContentAcquisition` 负责把 canonical paper 变成可解析内容资产。它的职责不是做解析，而是确定每篇论文到底属于：
 
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；入口资产状态统一围绕 `paper_id` 与正式内容来源字段组织。
+
 - `full_text_ready`
 - `abstract_only_ready`
 - `missing_pdf`
