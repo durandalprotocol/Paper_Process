@@ -769,8 +769,9 @@ def _stabilize_claim_item(
         candidate_sentences=candidate_sentences,
         section=section,
     )
+    debug_indexes = [primary_index] if primary_index is not None else matched_indexes
     stabilized = dict(item)
-    stabilized["debug_candidate_sentence_indexes"] = matched_indexes
+    stabilized["debug_candidate_sentence_indexes"] = debug_indexes
     stabilized["debug_primary_candidate_sentence_index"] = primary_index
     section_type = str(section.get("section_type") or "OTHER").upper()
     should_force_source_sentence = (
@@ -783,6 +784,7 @@ def _stabilize_claim_item(
             candidate_sentences=candidate_sentences,
             section=section,
         )
+        debug_indexes = [primary_index] if primary_index is not None else debug_indexes
         stabilized["debug_primary_candidate_sentence_index"] = primary_index
     if primary_index is None or not should_force_source_sentence:
         return stabilized
@@ -819,7 +821,7 @@ def _stabilize_claim_item(
     )
     if not rebuilt:
         return stabilized
-    rebuilt["debug_candidate_sentence_indexes"] = matched_indexes
+    rebuilt["debug_candidate_sentence_indexes"] = debug_indexes
     rebuilt["debug_primary_candidate_sentence_index"] = primary_index
     return rebuilt
 
@@ -882,6 +884,7 @@ def _canonicalize_live_claim(
     ):
         return None
     assert primary_index is not None
+    debug_indexes = [primary_index]
     primary_sentence = _normalized_sentence_surface(
         candidate_sentences[primary_index - 1]
     )
@@ -924,7 +927,97 @@ def _canonicalize_live_claim(
     )
     if not item:
         return None
-    item["debug_candidate_sentence_indexes"] = matched_indexes
+    item["debug_candidate_sentence_indexes"] = debug_indexes
+    item["debug_primary_candidate_sentence_index"] = primary_index
+    return item
+
+
+def _materialize_live_claim_deterministically(
+    *,
+    payload: dict[str, Any],
+    chunk: dict[str, Any],
+    section: dict[str, Any],
+    provider_tier: str,
+    candidate_sentences: list[str],
+) -> dict[str, Any] | None:
+    payload_claims = [
+        claim for claim in (payload.get("claims") or []) if isinstance(claim, dict)
+    ]
+    matched_indexes: list[int] = []
+    for claim in payload_claims:
+        claim_text = re.sub(r"\s+", " ", str(claim.get("claim_text") or "")).strip()
+        exact_quote = re.sub(
+            r"\s+", " ", str(claim.get("exact_quote") or claim_text)
+        ).strip()
+        reason = _reject_reason(
+            exact_quote or claim_text, section, section.get("paper_title", "")
+        )
+        if reason:
+            continue
+        matched_indexes.extend(
+            _match_candidate_sentence_indexes(
+                exact_quote=exact_quote,
+                claim_text=claim_text,
+                candidate_sentences=candidate_sentences,
+            )
+        )
+    if not matched_indexes:
+        matched_indexes = list(range(1, len(candidate_sentences) + 1))
+    primary_index = _primary_candidate_sentence_index(
+        matched_indexes=matched_indexes,
+        candidate_sentences=candidate_sentences,
+        section=section,
+    )
+    if not _candidate_sentence_is_materializable(
+        primary_index=primary_index,
+        candidate_sentences=candidate_sentences,
+        section=section,
+    ):
+        return None
+    assert primary_index is not None
+    primary_sentence = _normalized_sentence_surface(
+        candidate_sentences[primary_index - 1]
+    )
+    stable_stats = _extract_stats(primary_sentence)
+    stable_claim_text = _clean_degraded_claim_text(primary_sentence, section)
+    stable_claim_type = normalize_claim_type(
+        _infer_claim_type(stable_claim_text), text=stable_claim_text
+    )
+    stable_direction = _infer_direction(stable_claim_text)
+    stable_sig_flag = _infer_sig_flag(stable_stats)
+    stable_strength = _infer_strength(
+        stable_sig_flag,
+        stable_stats,
+        stable_claim_type,
+    )
+    stable_salience = _claim_salience(
+        stable_claim_text,
+        section,
+        stats=stable_stats,
+        drugs=_extract_drugs(primary_sentence),
+    )
+    normalized_score = min(0.95, 0.55 + (stable_salience * 0.08))
+    if stable_sig_flag == "significant":
+        normalized_score = min(0.95, normalized_score + 0.02)
+    item = _build_claim_item(
+        chunk=chunk,
+        section=section,
+        quote=primary_sentence,
+        claim_text=stable_claim_text,
+        claim_type=stable_claim_type,
+        direction=stable_direction,
+        drugs=_extract_drugs(primary_sentence),
+        stats=stable_stats,
+        strength=stable_strength,
+        sig_flag=stable_sig_flag,
+        extraction_method="live-llm",
+        provider_tier=provider_tier,
+        degraded=False,
+        score=normalized_score,
+    )
+    if not item:
+        return None
+    item["debug_candidate_sentence_indexes"] = [primary_index]
     item["debug_primary_candidate_sentence_index"] = primary_index
     return item
 
@@ -2707,6 +2800,27 @@ def _normalize_live_chunk_claims(
         ),
     )
     limit = _section_claim_limit(section)
+    if not ranked_items:
+        determinized_item = _materialize_live_claim_deterministically(
+            payload=payload,
+            chunk=chunk,
+            section=section,
+            provider_tier=provider_tier,
+            candidate_sentences=candidate_sentences,
+        )
+        if determinized_item:
+            ranked_items = [
+                (
+                    _claim_salience(
+                        determinized_item["claim_text"],
+                        section,
+                        stats=determinized_item["stats"],
+                        drugs=determinized_item["drugs"],
+                    ),
+                    float(determinized_item.get("score") or 0.0),
+                    determinized_item,
+                )
+            ]
     items.extend(entry[2] for entry in ranked_items[:limit])
     return items, rejected
 

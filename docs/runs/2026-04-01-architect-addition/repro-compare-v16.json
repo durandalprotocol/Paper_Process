@@ -1,0 +1,207 @@
+{
+  "run_ids": [
+    "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+    "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa"
+  ],
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "comparisons": {
+    "clean_text_structural_view": {
+      "left_count": 125,
+      "right_count": 125,
+      "left_sha256": "91bcdc450423ef6c08a962b5c16d3e779b1d815ea24d2953df2d317444e94394",
+      "right_sha256": "91bcdc450423ef6c08a962b5c16d3e779b1d815ea24d2953df2d317444e94394",
+      "match": true,
+      "first_mismatch": null
+    },
+    "fused_chunks": {
+      "left_count": 30,
+      "right_count": 30,
+      "left_sha256": "e5bf09b20769918373829383d892dbeb87ca1d76a69b47197fa9cb3468c3bfd6",
+      "right_sha256": "e5bf09b20769918373829383d892dbeb87ca1d76a69b47197fa9cb3468c3bfd6",
+      "match": true,
+      "first_mismatch": null
+    },
+    "raw_claims": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "9b6ce3bf730b70dd65dc25d61c8da4ef69fc9c15ed6f3bdac6706998ee4bf328",
+      "right_sha256": "9b6ce3bf730b70dd65dc25d61c8da4ef69fc9c15ed6f3bdac6706998ee4bf328",
+      "match": true,
+      "first_mismatch": null
+    },
+    "phase1_claims": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "568cd7174e57ed8bc8bde025f8dc8a65705a2b58ad0d72facf78ce45612a64e6",
+      "right_sha256": "34bdad424c3b163fc0cc4da3c9a7f64b8d24b221b3cbc65ac90fc77d48426c73",
+      "match": false,
+      "first_mismatch": {
+        "index": 1,
+        "left": {
+          "claim_text": "An ongoing Canadian trial (REPAIR) is evaluating whether a plant-based DiRECT-like intensive lifestyle intervention targeting at least 15% weight loss can achieve diabetes remission versus standard care in a multi-ethnic Canadian population over 52 weeks, with post-intervention follow-up at years 2 and 5; a separate ongoing 2-site Canada/UK trial is investigating a dairy-based total diet replacement program for remission and cardiac health at 24 weeks.",
+          "exact_quote": "One ongoing trial conducted at 2 sites (Canada and the UK) investigates the effect of a dairy-based TDR for 2 weeks followed by a 12-week low calorie omnivorous diet and structured exercise program and 12-week weight maintenance on remission and cardiac health at 24 weeks.38 The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will provide Canadian evidence by evaluating whether a plant-based DiRECT-like 2-phase ILI targeting>=15% weight loss can achieve diabetes remission compared to standard of care in a multi-ethnic Canadian population over 52 weeks with post-intervention follow-up at years 2 and 5.",
+          "section_type": "INTRO",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "moderate",
+          "sig_flag": "not_reported",
+          "outcomes": [
+            "diabetes_remission",
+            "weight_loss"
+          ],
+          "drugs": [],
+          "stats": [
+            "15%",
+            "or 2"
+          ],
+          "provider_tier": "L1"
+        },
+        "right": {
+          "claim_text": "An ongoing two-site trial and the randomized REPAIR trial are evaluating intensive lifestyle interventions; REPAIR compares a plant-based DiRECT-like program targeting at least 15% weight loss with standard care for type 2 diabetes remission, and the two-site trial assesses remission and cardiac health, but no trial results are yet reported.",
+          "exact_quote": "One ongoing trial conducted at 2 sites (Canada and the UK) investigates the effect of a dairy-based TDR for 2 weeks followed by a 12-week low calorie omnivorous diet and structured exercise program and 12-week weight maintenance on remission and cardiac health at 24 weeks.38 The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will provide Canadian evidence by evaluating whether a plant-based DiRECT-like 2-phase ILI targeting>=15% weight loss can achieve diabetes remission compared to standard of care in a multi-ethnic Canadian population over 52 weeks with post-intervention follow-up at years 2 and 5.",
+          "section_type": "INTRO",
+          "claim_type": "comparison",
+          "direction": "neutral",
+          "strength": "moderate",
+          "sig_flag": "not_reported",
+          "outcomes": [
+            "diabetes_remission",
+            "weight_loss"
+          ],
+          "drugs": [],
+          "stats": [
+            "15%",
+            "or 2"
+          ],
+          "provider_tier": "L1"
+        }
+      }
+    },
+    "phase1c_merged_claims": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "e191bdccc2cc95982031a1979324e0cea7e27ef426441e9dcb487d0ad892210f",
+      "right_sha256": "f2620866bc68568e29f3d80549255be6609a09b2ddecbd418cd732b0e20e5323",
+      "match": false,
+      "first_mismatch": {
+        "index": 1,
+        "left": {
+          "merged_claim_id": "merged:001",
+          "phase1b_cluster_id": "phase1b:cross:001",
+          "claim_text": "The REPAIR trial is designed to evaluate whether a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard of care, is effective for diabetes remission in adults with early type 2 diabetes and obesity in a multi-ethnic Canadian population.",
+          "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "moderate",
+          "sig_flag": "not_reported",
+          "score": 0.89,
+          "source_papers": [
+            "43f27450-d478-44c8-a971-ab65e99e00b4"
+          ],
+          "l1_raw_claim_ids": [
+            "43f27450-d478-44c8-a971-ab65e99e00b4:claim:001"
+          ],
+          "validation_notes": [
+            "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:001.",
+            "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:001 remained provenance source; non_trivial_merge=false.",
+            "Cluster spans 1 paper(s); recall bundle size=10.",
+            "Live L2 merge_refinement executed for phase1b:cross:001."
+          ],
+          "merge_used_live_route": true
+        },
+        "right": {
+          "merged_claim_id": "merged:001",
+          "phase1b_cluster_id": "phase1b:cross:001",
+          "claim_text": "The REPAIR trial is a prospective randomized efficacy trial designed to evaluate whether a 52-week plant-based intensive lifestyle intervention targeting >=15% weight loss, compared with standard care, can achieve diabetes remission in adults with early type 2 diabetes and obesity in Canada.",
+          "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+          "claim_type": "efficacy",
+          "direction": "positive",
+          "strength": "moderate",
+          "sig_flag": "not_reported",
+          "score": 0.89,
+          "source_papers": [
+            "43f27450-d478-44c8-a971-ab65e99e00b4"
+          ],
+          "l1_raw_claim_ids": [
+            "43f27450-d478-44c8-a971-ab65e99e00b4:claim:001"
+          ],
+          "validation_notes": [
+            "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:001.",
+            "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:001 remained provenance source; non_trivial_merge=false.",
+            "Cluster spans 1 paper(s); recall bundle size=10.",
+            "Live L2 merge_refinement executed for phase1b:cross:001."
+          ],
+          "merge_used_live_route": true
+        }
+      }
+    },
+    "phase1d_review_results": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "f2ee9cc5d4f14d7fb6a1167f0b2f97ceb588ded0de71a922edb1a265d6ee895f",
+      "right_sha256": "37f83e4a63e0381c39229dc2c55243ff964a3381c4755d2685ba6703a520da76",
+      "match": false,
+      "first_mismatch": {
+        "index": 1,
+        "left": {
+          "review_id": "review:001",
+          "merged_claim_id": "merged:001",
+          "phase1b_cluster_id": "phase1b:cross:001",
+          "decision": "revise",
+          "used_live_route": true,
+          "quality_flags": [
+            "adds_detail_not_in_exact_quote",
+            "mostly_atomic",
+            "overstates_efficacy",
+            "protocol_design_not_outcome"
+          ]
+        },
+        "right": {
+          "review_id": "review:001",
+          "merged_claim_id": "merged:001",
+          "phase1b_cluster_id": "phase1b:cross:001",
+          "decision": "revise",
+          "used_live_route": true,
+          "quality_flags": [
+            "design_not_outcome",
+            "minor_unsupported_detail",
+            "sig_flag_inconsistency"
+          ]
+        }
+      }
+    },
+    "phase1d_review_notes": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "ac1967e70453ddf7105d0437cfbdebb5933b7893a0c5fba8a19105eeaa6528e6",
+      "right_sha256": "6da433e4c9d36fac186d490e44672e3e25718e7166f6ae99392bf74fec59c048",
+      "match": false,
+      "first_mismatch": {
+        "index": 1,
+        "left": {
+          "review_id": "review:001",
+          "merged_claim_id": "merged:001",
+          "phase1b_cluster_id": "phase1b:cross:001",
+          "decision": "revise",
+          "note": "The merged claim is mostly faithful to the exact quote and supporting recalls, but it introduces 'multi-ethnic Canadian population,' which is supported by a member claim and nearby context rather than the provided exact quote itself. The phrasing 'is effective' overstates results because this is a trial design/protocol statement about evaluation, not demonstrated efficacy. Revise to keep the claim strictly as study design/objective language and align all details with the quoted source.",
+          "final_claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint efficacy trial evaluating a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard of care, for diabetes remission in 160 adults with early type 2 diabetes and obesity, with post-intervention follow-up at years 2 and 5.",
+          "source_papers": [
+            "43f27450-d478-44c8-a971-ab65e99e00b4"
+          ]
+        },
+        "right": {
+          "review_id": "review:001",
+          "merged_claim_id": "merged:001",
+          "phase1b_cluster_id": "phase1b:cross:001",
+          "decision": "revise",
+          "note": "The merged claim is mostly faithful to the direct quote and supported by recall evidence, especially the study design passage. However, it adds 'in Canada,' which is not present in the exact quoted trial-design sentence. Canadian context is supported elsewhere, but not as tightly within the central design quote, so that geographic detail should be removed unless directly anchored. Also, this is a protocol/design statement about evaluating efficacy, not evidence that efficacy was achieved. The claim remains atomic after removing the unsupported geographic qualifier.",
+          "final_claim_text": "The REPAIR trial is a prospective randomized efficacy trial designed to evaluate whether a 52-week plant-based intensive lifestyle intervention targeting >=15% weight loss, compared with standard care, can achieve diabetes remission in adults with early type 2 diabetes and obesity.",
+          "source_papers": [
+            "43f27450-d478-44c8-a971-ab65e99e00b4"
+          ]
+        }
+      }
+    }
+  },
+  "all_match": false
+}

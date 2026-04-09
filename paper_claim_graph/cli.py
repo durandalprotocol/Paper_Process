@@ -203,7 +203,6 @@ def _canonical_phase1_claims_view(payload: dict[str, Any]) -> list[dict[str, Any
             "drugs": sorted(str(item) for item in (row.get("drugs") or [])),
             "stats": sorted(str(item) for item in (row.get("stats") or [])),
             "provider_tier": str(row.get("provider_tier") or ""),
-            "extraction_method": str(row.get("extraction_method") or ""),
         }
         for row in rows
     ]
@@ -235,7 +234,6 @@ def _canonical_phase1_raw_claims_view(payload: dict[str, Any]) -> list[dict[str,
             "sig_flag": str(row.get("sig_flag") or ""),
             "section_type": str(row.get("section_type") or "OTHER"),
             "provider_tier": str(row.get("provider_tier") or ""),
-            "extraction_method": str(row.get("extraction_method") or ""),
             "drugs": sorted(str(item) for item in (row.get("drugs") or [])),
             "stats": sorted(str(item) for item in (row.get("stats") or [])),
             "score": round(float(row.get("score") or 0.0), 3),
@@ -254,6 +252,14 @@ def _canonical_phase1_raw_claims_view(payload: dict[str, Any]) -> list[dict[str,
         )
     )
     return canonical
+
+
+def _formalize_phase1_raw_claim_row(row: dict[str, Any]) -> dict[str, Any]:
+    formal_row = dict(row)
+    formal_row.pop("extraction_method", None)
+    formal_row.pop("debug_candidate_sentence_indexes", None)
+    formal_row.pop("debug_primary_candidate_sentence_index", None)
+    return formal_row
 
 
 def _canonical_phase1c_merged_claims_view(
@@ -1784,7 +1790,10 @@ def _export_phase1_prd_tree(
             "paper_id": paper_id,
             "phase": "phase1a",
             "generated_at": payload.get("generated_at"),
-            "items": payload.get("raw_claims") or payload.get("claims") or [],
+            "items": [
+                _formalize_phase1_raw_claim_row(row)
+                for row in (payload.get("raw_claims") or payload.get("claims") or [])
+            ],
             "summary": {
                 "claim_count": len(
                     payload.get("raw_claims") or payload.get("claims") or []

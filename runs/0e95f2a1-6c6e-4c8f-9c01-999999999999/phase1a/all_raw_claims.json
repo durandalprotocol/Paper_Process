@@ -1,0 +1,282 @@
+{
+  "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+  "phase": "phase1a",
+  "items": [
+    {
+      "drugs": [],
+      "score": 0.89,
+      "stats": [
+        "15%"
+      ],
+      "char_end": 737,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:001",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 504,
+      "claim_text": "The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting>=15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population.",
+      "claim_type": "efficacy",
+      "section_id": "section:0011:885936697567",
+      "exact_quote": "The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting>=15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population.",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "or 2",
+        "15%"
+      ],
+      "char_end": 1920,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:002",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 1278,
+      "claim_text": "One ongoing trial conducted at 2 sites (Canada and the UK) investigates the effect of a dairy-based TDR for 2 weeks followed by a 12-week low calorie omnivorous diet and structured exercise program and 12-week weight maintenance on remission and cardiac health at 24 weeks.38 The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will provide Canadian evidence by evaluating whether a plant-based DiRECT-like 2-phase ILI targeting>=15% weight loss can achieve diabetes remission compared to standard of care in a multi-ethnic Canadian population over 52 weeks with post-intervention follow-up at years 2 and 5.",
+      "claim_type": "efficacy",
+      "section_id": "section:0021:f40af0634016",
+      "exact_quote": "One ongoing trial conducted at 2 sites (Canada and the UK) investigates the effect of a dairy-based TDR for 2 weeks followed by a 12-week low calorie omnivorous diet and structured exercise program and 12-week weight maintenance on remission and cardiac health at 24 weeks.38 The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will provide Canadian evidence by evaluating whether a plant-based DiRECT-like 2-phase ILI targeting>=15% weight loss can achieve diabetes remission compared to standard of care in a multi-ethnic Canadian population over 52 weeks with post-intervention follow-up at years 2 and 5.",
+      "section_type": "INTRO",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "15%"
+      ],
+      "char_end": 645,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:003",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 443,
+      "claim_text": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery.",
+      "claim_type": "efficacy",
+      "section_id": "section:0084:1c6a6d1177d4",
+      "exact_quote": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery.",
+      "section_type": "METHODS",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "7%",
+        "58%",
+        "11%"
+      ],
+      "char_end": 1007,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0045",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:004",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "negative",
+      "char_start": 191,
+      "claim_text": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the DPP 8 7 and to remission (11%) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89 Moreover, incorporation of innovative plant-based foods that provide familiar food platforms (e.g., meat and dairy alternatives), in addition to traditional plant-based foods, will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant-based dietary patterns.90,91.",
+      "claim_type": "efficacy",
+      "section_id": "section:0092:c778aa140b9b",
+      "exact_quote": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the DPP 8 7 and to remission (11%) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89 Moreover, incorporation of innovative plant-based foods that provide familiar food platforms (e.g., meat and dairy alternatives), in addition to traditional plant-based foods, will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant-based dietary patterns.90,91",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "or 15",
+        "or 12",
+        "or 40",
+        "15%",
+        "46%",
+        "36%",
+        "10%",
+        "62%"
+      ],
+      "char_end": 981,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:005",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "negative",
+      "char_start": 0,
+      "claim_text": "residual pancreatic beta-cell function is preserved.13 Intensive lifestyle interventions (ILIs) combining dietary modification with the use of meal replacements, physical activity, and behavioural strategies that target>=15kg or 15% weight loss have been recognised as less invasive alternatives to metabolic surgery for remission.14 The landmark Diabetes Remission Clinical Trial (DiRECT) demonstrated that an ILI using calorie-restricted total diet replacement (TDR) for 12 weeks targeting>=15kg weight loss followed by stepped- and then full-food diet reintroduction for 40 weeks resulted in 46% achieving diabetes remission at 12 months, and 36% remained in remission at 24 months.15,16 With replication of DiRECT-style programs in Qatar,17 UK in residents of South Asian origin,18 Australia 19 and Nepal,20 these interventions, when compared to metabolic surgery, realise lower rates of serious adverse events 10% vs. 62%) 1 5, 2 1 and greater cost effectiveness (USD 2517 vs.",
+      "claim_type": "safety",
+      "section_id": "section:0019:1d591fb571ca",
+      "exact_quote": "residual pancreatic beta-cell function is preserved.13 Intensive lifestyle interventions (ILIs) combining dietary modification with the use of meal replacements, physical activity, and behavioural strategies that target>=15kg or 15% weight loss have been recognised as less invasive alternatives to metabolic surgery for remission.14 The landmark Diabetes Remission Clinical Trial (DiRECT) demonstrated that an ILI using calorie-restricted total diet replacement (TDR) for 12 weeks targeting>=15kg weight loss followed by stepped- and then full-food diet reintroduction for 40 weeks resulted in 46% achieving diabetes remission at 12 months, and 36% remained in remission at 24 months.15,16 With replication of DiRECT-style programs in Qatar,17 UK in residents of South Asian origin,18 Australia 19 and Nepal,20 these interventions, when compared to metabolic surgery, realise lower rates of serious adverse events 10% vs. 62%) 1 5, 2 1 and greater cost effectiveness (USD 2517 vs.",
+      "section_type": "INTRO",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "30%"
+      ],
+      "char_end": 1329,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0022",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:006",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "negative",
+      "char_start": 620,
+      "claim_text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally 13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+      "claim_type": "efficacy",
+      "section_id": "section:0048:fb7b0a0883aa",
+      "exact_quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally 13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+      "section_type": "METHODS",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.81,
+      "stats": [
+        "46%",
+        "36%",
+        "80%",
+        "61%",
+        "39%",
+        "32%"
+      ],
+      "char_end": 783,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0044",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 130,
+      "claim_text": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved>=q 1 5 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months 17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and.",
+      "claim_type": "efficacy",
+      "section_id": "section:0090:15ebe96ebe0a",
+      "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved>=q 1 5 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months 17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "7 study"
+      ],
+      "char_end": 687,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0019",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:008",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 574,
+      "claim_text": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40 and 52 and at years 2 and 5 for follow-up.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0041:334d866a2237",
+      "exact_quote": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40 and 52 and at years 2 and 5 for follow-up.",
+      "section_type": "METHODS",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "15%"
+      ],
+      "char_end": 592,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0002",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 211,
+      "claim_text": "They will be randomised to standard of care or a 2-phase ILI targeting>=15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
+      "claim_type": "efficacy",
+      "section_id": "section:0012:54ee7cd2be94",
+      "exact_quote": "They will be randomised to standard of care or a 2-phase ILI targeting>=15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
+      "section_type": "METHODS",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "22 study"
+      ],
+      "char_end": 425,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0020",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:010",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 54,
+      "claim_text": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2, 2-weekly until week 20, 4-weekly until week 52 and at years 2 and 5 for follow-up.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0043:a93f46d50864",
+      "exact_quote": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2, 2-weekly until week 20, 4-weekly until week 52 and at years 2 and 5 for follow-up.",
+      "section_type": "METHODS",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "46%",
+        "25%",
+        "18%",
+        "12%",
+        "15%",
+        "5%",
+        "1%"
+      ],
+      "char_end": 489,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0042",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:011",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "detect a diabetes remission rate of at least 46% in the intervention arm, consistent with the effects observed in DiRECT.16,80 Given the increasing and high use of incretin therapies, with 25% expected to go on incretin therapies in the control arm,78 we assume a higher proportion will achieve remission 18% vs. 12%) and 15% weight loss outcome (5% vs. 1%) in the control arm than was seen in the prior remission trial with the highest proportion achieving these outcomes (DIADEM-I).17,81.",
+      "claim_type": "comparison",
+      "section_id": "section:0087:dd19b408a2ac",
+      "exact_quote": "detect a diabetes remission rate of at least 46% in the intervention arm, consistent with the effects observed in DiRECT.16,80 Given the increasing and high use of incretin therapies, with 25% expected to go on incretin therapies in the control arm,78 we assume a higher proportion will achieve remission 18% vs. 12%) and 15% weight loss outcome (5% vs. 1%) in the control arm than was seen in the prior remission trial with the highest proportion achieving these outcomes (DIADEM-I).17,81",
+      "section_type": "METHODS",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "15%"
+      ],
+      "char_end": 365,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:012",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 40,
+      "claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+      "claim_type": "efficacy",
+      "section_id": "section:0023:35ccaf3ce1b9",
+      "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+      "section_type": "METHODS",
+      "provider_tier": "L1"
+    }
+  ],
+  "summary": {
+    "claim_count": 12
+  }
+}

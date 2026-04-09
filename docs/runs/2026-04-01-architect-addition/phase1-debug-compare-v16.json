@@ -1,0 +1,43 @@
+{
+  "run_ids": [
+    "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+    "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa"
+  ],
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "comparisons": {
+    "route_branch_summary": {
+      "left_count": 1,
+      "right_count": 1,
+      "left_sha256": "e1bb9f67e715a2b5f57eabfa2848cc921b5420f98076d8ce61bd4dfd599795ec",
+      "right_sha256": "e1bb9f67e715a2b5f57eabfa2848cc921b5420f98076d8ce61bd4dfd599795ec",
+      "match": true,
+      "first_mismatch": null
+    },
+    "chunk_claims": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "a2f1862142506896171c29547fd1f1307b68f3dd4b9119f72644a261c1997795",
+      "right_sha256": "a2f1862142506896171c29547fd1f1307b68f3dd4b9119f72644a261c1997795",
+      "match": true,
+      "first_mismatch": null
+    },
+    "paper_raw_claims_pre_dedupe": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "39734483bde050dd5a38eba91f3297d5d1a1eef1fa742e0fce7903ae4ac4a632",
+      "right_sha256": "39734483bde050dd5a38eba91f3297d5d1a1eef1fa742e0fce7903ae4ac4a632",
+      "match": true,
+      "first_mismatch": null
+    },
+    "dedupe_decisions": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "39845c4e8ae4ed6c412dbff5172ed8aef7dbf80228600c908f8aac18a6dba10a",
+      "right_sha256": "39845c4e8ae4ed6c412dbff5172ed8aef7dbf80228600c908f8aac18a6dba10a",
+      "match": true,
+      "first_mismatch": null
+    }
+  },
+  "earliest_divergent_chunk": null,
+  "all_match": true
+}

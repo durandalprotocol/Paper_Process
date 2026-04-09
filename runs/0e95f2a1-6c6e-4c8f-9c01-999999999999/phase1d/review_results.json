@@ -1,0 +1,155 @@
+[
+  {
+    "decision": "revise",
+    "review_id": "review:001",
+    "quality_flags": [
+      "overstates_efficacy",
+      "adds_detail_not_in_exact_quote",
+      "protocol_design_not_outcome",
+      "mostly_atomic"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:001",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:001"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:002",
+    "quality_flags": [
+      "non_atomic_multiple_trials",
+      "wording_should_match_prospective_ongoing_trials",
+      "follow_up_timing_should_be_precise",
+      "sig_flag_in_member_claim_unsupported_for_ongoing_trial"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:002",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:002"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:003",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_merge",
+      "atomic_statistical_analysis_claim"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:003",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:003"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:004",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "multi_part_but_coherent",
+      "member_metadata_direction_conflict"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:004",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:004"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:005",
+    "quality_flags": [],
+    "reject_reason": "",
+    "merged_claim_id": "merged:005",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:005"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:006",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_paraphrase",
+      "compound_but_acceptably_atomic"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:006",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:006"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:007",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "numerical_values_preserved",
+      "qualifier_preserved_for_nhs_completers",
+      "multi-study_but_thematically_coherent"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:007",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:007"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:008",
+    "quality_flags": [],
+    "reject_reason": "",
+    "merged_claim_id": "merged:008",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:008"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:009",
+    "quality_flags": [
+      "claim_type_mismatch",
+      "direction_not_applicable",
+      "significance_not_applicable",
+      "minor_paraphrase_normalization",
+      "supported_by_exact_quote"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:009",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:009"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:010",
+    "quality_flags": [],
+    "reject_reason": "",
+    "merged_claim_id": "merged:010",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:010"
+  },
+  {
+    "decision": "pass",
+    "review_id": "review:011",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_summary",
+      "atomic",
+      "numeric_values_match_source"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:011",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:011"
+  },
+  {
+    "decision": "revise",
+    "review_id": "review:012",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_paraphrase",
+      "atomic",
+      "claim_type_mismatch",
+      "unsupported_direction",
+      "unsupported_significance"
+    ],
+    "reject_reason": "",
+    "merged_claim_id": "merged:012",
+    "used_live_route": true,
+    "phase1b_cluster_id": "phase1b:cross:012"
+  }
+]

@@ -1,0 +1,318 @@
+{
+  "run_id": "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa",
+  "created_at": "2026-04-02T08:36:10Z",
+  "updated_at": "2026-04-09T12:26:37Z",
+  "workspace_root": "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa",
+  "input_root": "paper-assets",
+  "paper_manifest_path": "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/paper-manifest.json",
+  "provider_summary": {
+    "repo_credentials_path_present": true,
+    "private_config_path_present": false,
+    "configured_groups": [
+      "L1",
+      "L2",
+      "OCR",
+      "EMBEDDING"
+    ],
+    "groups": {
+      "L1": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "opus5",
+        "model": "gpt-5.4-mini-L",
+        "config_source": "repo_credentials",
+        "sdk_family": "openai-compatible",
+        "sdk_reason": "Provider family is pinned to the OpenAI-compatible SDK for L1/L2/embedding runtime unification.",
+        "request_mode": "responses",
+        "request_path": "/responses",
+        "transport_surface": "openai-compatible/responses",
+        "model_role": "L1",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "api.opus5.xyz",
+        "base_url_path": "/v1",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": []
+      },
+      "L2": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "opus5",
+        "model": "gpt-5.4-L",
+        "config_source": "repo_credentials",
+        "sdk_family": "openai-compatible",
+        "sdk_reason": "Provider family is pinned to the OpenAI-compatible SDK for L1/L2/embedding runtime unification.",
+        "request_mode": "responses",
+        "request_path": "/responses",
+        "transport_surface": "openai-compatible/responses",
+        "model_role": "L2",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "api.opus5.xyz",
+        "base_url_path": "/v1",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": []
+      },
+      "OCR": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "Foxcode",
+        "model": "gemini-2.5-flash-lite",
+        "config_source": "repo_credentials",
+        "sdk_family": "gemini-native",
+        "sdk_reason": "Provider/base_url matches a Gemini-native route, so the configured base_url is used with the Gemini SDK as-is.",
+        "request_mode": "generate_content",
+        "request_path": "/models/*:generateContent",
+        "transport_surface": "gemini-native/generate_content",
+        "model_role": "OCR",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "code.newcli.com",
+        "base_url_path": "/gemini",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": []
+      },
+      "EMBEDDING": {
+        "configured": true,
+        "live_ready": true,
+        "provider": "Openrouter",
+        "model": "openai/text-embedding-3-large",
+        "config_source": "repo_credentials+provider_binding_fix",
+        "sdk_family": "openai-compatible",
+        "sdk_reason": "OpenRouter stays on the OpenAI-compatible SDK even when the model name is Gemini-branded.",
+        "request_mode": "embeddings",
+        "request_path": "/embeddings",
+        "transport_surface": "openai-compatible/embeddings",
+        "model_role": "EMBEDDING",
+        "base_url_present": true,
+        "api_key_present": true,
+        "base_url_host": "openrouter.ai",
+        "base_url_path": "/api/v1",
+        "api_key_source": "repo_credentials",
+        "binding_adjustments": [
+          "normalized EMBEDDING base_url to https://openrouter.ai/api/v1 for openrouter provider + sk-or-* key"
+        ]
+      }
+    }
+  },
+  "papers": [
+    {
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "input_paths": {
+        "content_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/content/content.pdf",
+        "markdown_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/full.md",
+        "layout_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/layout.json",
+        "parse_manifest_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/parse-artifact-manifest.json",
+        "images_dir": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/images"
+      },
+      "phases": {
+        "phase0": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "content provider=mineru figure_mode=live-llm sdk_family=openai-compatible live_figures=3 phase0_authority=structured_preprocess_tables",
+          "artifact_paths": [
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/text.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/visuals.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/prepared.md",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/text_blocks.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_tables.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_images.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/block_index.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_texts.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_images.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_tables.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/fused_chunks.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/chunk_fusion_debug.json",
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/cross_source_flags.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "section_chunk_count": 30,
+              "table_count": 2,
+              "figure_count": 3,
+              "priority_section_count": 79,
+              "covered_priority_section_count": 79,
+              "uncovered_priority_section_count": 0,
+              "uncovered_priority_headings": [],
+              "total_priority_char_count": 42969,
+              "covered_priority_char_count": 42969,
+              "priority_char_coverage_ratio": 1.0,
+              "short_chunk_count": 0,
+              "short_chunk_examples": [],
+              "long_chunk_count": 0,
+              "long_chunk_examples": [],
+              "min_section_chunk_length": 215,
+              "max_section_chunk_length": 2143
+            }
+          }
+        },
+        "phase1": {
+          "status": "completed",
+          "degraded": false,
+          "provider_tier": "L1",
+          "message": "Per-chunk claim extraction completed with stable live coverage and no paper-level degradation signals.",
+          "artifact_paths": [
+            "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase1/extraction.json"
+          ],
+          "gate": {
+            "passed": true,
+            "failures": [],
+            "metrics": {
+              "priority_chunk_count": 12,
+              "claim_count": 12,
+              "evidence_count": 12,
+              "entity_count": 3
+            }
+          }
+        }
+      }
+    }
+  ],
+  "run_phases": {
+    "phase0": {
+      "status": "completed",
+      "degraded": false,
+      "provider_tier": "OCR",
+      "message": "Live OCR/vision route is available via gemini-native. live_papers=0/1",
+      "artifact_paths": [
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/text.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/visuals.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase0/prepared.md",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/text_blocks.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_tables.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_images.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/block_index.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_texts.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_images.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/clean_tables.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/fused_chunks.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/chunk_fusion_debug.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase0/papers/43f27450-d478-44c8-a971-ab65e99e00b4/cross_source_flags.json"
+      ]
+    },
+    "phase1": {
+      "status": "completed",
+      "degraded": false,
+      "provider_tier": "L1",
+      "message": "Live LLM route is available via openai-compatible. live_papers=1/1",
+      "artifact_paths": [
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/papers/43f27450-d478-44c8-a971-ab65e99e00b4/phase1/extraction.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/graph/phase1/phase1b.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/graph/phase1/phase1c.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/graph/phase1/phase1d.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase1a/papers/43f27450-d478-44c8-a971-ab65e99e00b4/raw_claims.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase1a/all_raw_claims.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase1b/cross_clusters.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase1b/cross_arbitration.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase1c/merged_claims.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase1d/reviewed_claims.json",
+        "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/phase1f/final_claims.json"
+      ]
+    }
+  },
+  "execution_controls": {
+    "phase0": {
+      "paper_concurrency_limit": 1,
+      "paper_ids_file": null,
+      "l1_timeout_sec": null,
+      "visual_timeout_sec": null,
+      "network_worker_limit": null
+    },
+    "phase1": {
+      "chunk_concurrency_limit_per_paper": null,
+      "global_llm_call_limit": null,
+      "retry_budget_per_call": null,
+      "timeout_per_call_sec": null,
+      "phase1_timeout_sec": null
+    },
+    "phase2": {},
+    "phase3": {}
+  },
+  "logs": {
+    "flow": "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/logs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/flow.log",
+    "data": "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/logs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/data.log",
+    "index": "runs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/logs/0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa/index.json"
+  },
+  "phase_stats": {
+    "phase0": {
+      "duration_sec": 203.34,
+      "paper_count": 1,
+      "papers_completed": 1,
+      "papers_failed_gate": 0
+    },
+    "phase1": {
+      "duration_sec": 55.775,
+      "paper_count": 1,
+      "papers_completed": 1,
+      "papers_failed_gate": 0
+    },
+    "phase2": {
+      "duration_sec": 0.0,
+      "paper_count": 0,
+      "papers_completed": 0,
+      "papers_failed_gate": 0
+    },
+    "phase3": {
+      "duration_sec": 0.0,
+      "paper_count": 0,
+      "papers_completed": 0,
+      "papers_failed_gate": 0
+    }
+  },
+  "concurrency_stats": {
+    "paper_max": 1,
+    "paper_avg": 0.999,
+    "chunk_max": 12,
+    "chunk_avg": 7.178,
+    "llm_peak_inflight": 12
+  },
+  "llm_stats": {
+    "attempted": 12,
+    "success": 12,
+    "failed": 0,
+    "retried": 0,
+    "p95_latency_ms": 4111
+  },
+  "embedding_stats": {
+    "attempted": 70,
+    "batched_calls": 3,
+    "single_calls": 0,
+    "fallback_count": 0,
+    "transport_surface": "openai-compatible/embeddings",
+    "degraded": false,
+    "error": ""
+  },
+  "invalid_run": false,
+  "blocked_after_phase": null,
+  "gate_failures": [],
+  "gate_message": "Phase1 hard gate evaluation completed.",
+  "run_control": {
+    "authority_mode": "db_progress",
+    "authority_source": "meta.runs",
+    "authority_reason": "G2 synchronized run-control progress metadata into meta.runs/meta.run_papers.",
+    "db_runtime": {
+      "configured": true,
+      "source": "repo_credentials",
+      "url_redacted": "postgresql://paper:<password>@192.168.8.184:5434/paper",
+      "scheme": "postgresql",
+      "host": "192.168.8.184",
+      "port": 5434,
+      "database": "paper",
+      "user_present": true,
+      "password_present": true,
+      "connect_timeout_sec": 5,
+      "statement_timeout_ms": 30000,
+      "app_name": "paper-claim-graph",
+      "sslmode": null,
+      "reachable": true,
+      "progress_readable": true,
+      "progress_writable": true,
+      "last_error": ""
+    },
+    "legacy_role": "legacy_surface_compatibility_only",
+    "target_role": "prd_phase_layout_authoritative"
+  }
+}

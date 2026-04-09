@@ -1,0 +1,146 @@
+[
+  {
+    "note": "The merged claim is mostly faithful to the exact quote and supporting recalls, but it introduces 'multi-ethnic Canadian population,' which is supported by a member claim and nearby context rather than the provided exact quote itself. The phrasing 'is effective' overstates results because this is a trial design/protocol statement about evaluation, not demonstrated efficacy. Revise to keep the claim strictly as study design/objective language and align all details with the quoted source.",
+    "decision": "revise",
+    "review_id": "review:001",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:001",
+    "final_claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint efficacy trial evaluating a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard of care, for diabetes remission in 160 adults with early type 2 diabetes and obesity, with post-intervention follow-up at years 2 and 5.",
+    "phase1b_cluster_id": "phase1b:cross:001"
+  },
+  {
+    "note": "The merged claim is largely faithful to the quoted source and supported by the evidence, but it combines two distinct ongoing trials into one sentence, reducing atomicity. Also, 'longer-term follow-up' should be stated more precisely as post-intervention follow-up at years 2 and 5, which is directly supported by the quote. The claim describes evaluation/investigation of remission outcomes, not demonstrated efficacy, so wording should remain prospective.",
+    "decision": "revise",
+    "review_id": "review:002",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:002",
+    "final_claim_text": "An ongoing Canadian trial (REPAIR) is evaluating whether a plant-based DiRECT-like intensive lifestyle intervention targeting at least 15% weight loss can achieve diabetes remission versus standard care in a multi-ethnic Canadian population over 52 weeks, with post-intervention follow-up at years 2 and 5; a separate ongoing 2-site Canada/UK trial is investigating a dairy-based total diet replacement program for remission and cardiac health at 24 weeks.",
+    "phase1b_cluster_id": "phase1b:cross:002"
+  },
+  {
+    "note": "The merged claim is faithful to the quoted source and is directly supported by the member claim exact quote. It is atomic enough as a single statistical testing-plan statement describing a hierarchical analysis condition and consequence. Minor wording change preserves the original phrasing ('proportion achieving remission') and spacing around '>=' for consistency.",
+    "decision": "pass",
+    "review_id": "review:003",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:003",
+    "final_claim_text": "The primary and key secondary outcomes will be assessed hierarchically: if the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving >=15% weight loss will be assessed without a correction for false discovery.",
+    "phase1b_cluster_id": "phase1b:cross:003"
+  },
+  {
+    "note": "The merged claim is faithful to the quoted source and supported directly by the provided exact quote. It accurately preserves the intervention components (physical activity, behaviour modification, goal setting) and the reported outcomes (58% reduction in T2D incidence in DPP after 2.8 years, 11% remission in LOOK AHEAD after 1 year, and improved glycemic control from specific behavioural techniques). The claim is somewhat compound because it combines multiple related efficacy statements across DPP, LOOK AHEAD, and behavioural techniques, but all are explicitly stated in the same source passage and remain coherent as a single summary. Minor issue: the member claim metadata lists direction as negative, which conflicts with the clearly positive efficacy language, but the merged claim itself is correct.",
+    "decision": "pass",
+    "review_id": "review:004",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:004",
+    "final_claim_text": "Behavioral lifestyle intervention modeled on the Diabetes Prevention Program, including increased physical activity and behavior-modification/goal-setting curriculum, was associated with reduced type 2 diabetes incidence by 58% after 2.8 years in DPP and 11% remission after 1 year in LOOK AHEAD; specific behavioral change techniques such as social support, problem-solving, and goal setting also improved glycemic control.",
+    "phase1b_cluster_id": "phase1b:cross:004"
+  },
+  {
+    "note": "The merged claim is faithful to the provided source text. Both components are directly supported by the quoted passage: ILIs targeting >=15 kg or 15% weight loss are described as less invasive alternatives to metabolic surgery for remission, and the text explicitly states lower rates of serious adverse events compared with metabolic surgery (10% vs. 62%). The claim is reasonably atomic as a comparative safety statement with contextual framing about ILIs as alternatives to surgery.",
+    "decision": "pass",
+    "review_id": "review:005",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:005",
+    "final_claim_text": "Intensive lifestyle interventions (ILIs) targeting at least 15 kg or 15% weight loss are described as less invasive alternatives to metabolic surgery for diabetes remission and, compared with metabolic surgery, are reported to have lower rates of serious adverse events (10% vs. 62%).",
+    "phase1b_cluster_id": "phase1b:cross:005"
+  },
+  {
+    "note": "The merged claim is faithful to the provided exact quote and remains atomic enough as a single combined efficacy/guideline statement directly supported by the source text. The evidence explicitly states both components: guideline recommendation in Canada and internationally, and LDL-C reduction by up to 30% with other cardiometabolic benefits independent of weight loss. No unsupported embellishment was added beyond minor phrasing normalization.",
+    "decision": "pass",
+    "review_id": "review:006",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:006",
+    "final_claim_text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally and has been shown to lower LDL-C by up to 30%, with cardiometabolic benefits independent of weight loss.",
+    "phase1b_cluster_id": "phase1b:cross:006"
+  },
+  {
+    "note": "The merged claim is faithful to the provided exact quote and supported by the recalled evidence. It preserves the numerical remission outcomes, study names, timepoints, and the qualifier that the NHS programme figure applies to 12-month completers. The claim is somewhat compound but remains acceptable because all subparts are tightly related instances of the same efficacy point about remission achieved with intensive lifestyle interventions.",
+    "decision": "pass",
+    "review_id": "review:007",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:007",
+    "final_claim_text": "Intensive lifestyle interventions producing substantial weight loss have achieved type 2 diabetes remission in multiple studies: DiRECT reported 46% remission at 12 months and 36% at 24 months, with remission exceeding 80% among participants losing at least 15 kg; replication studies reported 61% remission at 12 months in DIADEM-I and 39% at 12 months in STANDby; and the NHS Type 2 Diabetes Path to Remission Programme reported 32% remission among 12-month completers.",
+    "phase1b_cluster_id": "phase1b:cross:007"
+  },
+  {
+    "note": "The merged claim is faithful to the source claim and preserves the original meaning. The wording change from 'will attend' to 'are scheduled to attend' is acceptable and does not alter substance. The evidence support is strong because the member claim includes an exact matching quote. The claim is atomic, expressing a single scheduling fact about control-arm visit timing.",
+    "decision": "pass",
+    "review_id": "review:008",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:008",
+    "final_claim_text": "Control-arm participants are scheduled to attend 7 study visits at weeks 0, 12, 28, 40, and 52 and at years 2 and 5 for follow-up.",
+    "phase1b_cluster_id": "phase1b:cross:008"
+  },
+  {
+    "note": "The merged claim is largely faithful to the quoted source and supported by the recalls. However, it is mislabeled and slightly normalized. This is a trial design/intervention-description claim, not an efficacy/positive/significant result claim. The phrase 'total diet replacement phase' should stay closer to the source wording 'weight loss phase on a plant-based total diet meal replacement.' Otherwise the intervention components and durations are supported.",
+    "decision": "revise",
+    "review_id": "review:009",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:009",
+    "final_claim_text": "In the REPAIR trial, participants are randomized to standard of care or to a 2-phase plant-based intensive lifestyle intervention targeting >=15% weight loss, consisting of a 12-week weight loss phase using a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program and a 52-week sustainable behavior change curriculum.",
+    "phase1b_cluster_id": "phase1b:cross:009"
+  },
+  {
+    "note": "The merged claim is faithful to the cited source and supported directly by an exact matching quote in the member claim and recall. It accurately paraphrases the protocol language ('will receive' and 'will attend') as scheduled intervention procedures rather than outcomes. The claim is atomic enough: it combines two closely linked protocol elements from the same sentence pair—intervention support content and visit schedule—without introducing unsupported interpretation.",
+    "decision": "pass",
+    "review_id": "review:010",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:010",
+    "final_claim_text": "In this study protocol, participants randomized to the plant-based intensive lifestyle intervention arm are scheduled to receive dietary, physical activity, and behavioral support consistent with Diabetes Canada and Canadian Obesity clinical practice guidelines, with 22 study visits through 52 weeks plus follow-up at years 2 and 5.",
+    "phase1b_cluster_id": "phase1b:cross:010"
+  },
+  {
+    "note": "The merged claim is faithful to the source. The evidence directly states a sample size assumption of 46% remission in the intervention arm and 18% in the control arm, and explains that the control remission assumption is higher due to increasing/high incretin therapy use with 25% expected to use incretin therapies. The claim is atomic enough, expressing one comparison plus its stated rationale, both supported by the same passage.",
+    "decision": "pass",
+    "review_id": "review:011",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:011",
+    "final_claim_text": "In sample size assumptions, the intervention arm is expected to achieve a 46% diabetes remission rate versus 18% in the control arm, with the higher control remission rate assumed because of expected incretin therapy use.",
+    "phase1b_cluster_id": "phase1b:cross:011"
+  },
+  {
+    "note": "The claim text is strongly supported by the quoted source and recalls, and is largely faithful to the evidence. However, it is a study design/protocol description rather than an efficacy result, so the efficacy framing and associated metadata (direction='positive', sig_flag='significant') are not supported. Revise claim typing/metadata to reflect trial design/objective rather than outcome.",
+    "decision": "revise",
+    "review_id": "review:012",
+    "reject_reason": "",
+    "source_papers": [
+      "43f27450-d478-44c8-a971-ab65e99e00b4"
+    ],
+    "merged_claim_id": "merged:012",
+    "final_claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint efficacy trial evaluating a 52-week plant-based intensive lifestyle intervention targeting >=15% weight loss versus standard of care for diabetes remission in 160 adults with early type 2 diabetes and obesity, with follow-up at years 2 and 5.",
+    "phase1b_cluster_id": "phase1b:cross:012"
+  }
+]
