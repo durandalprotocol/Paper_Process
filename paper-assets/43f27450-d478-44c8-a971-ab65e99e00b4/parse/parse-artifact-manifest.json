@@ -1,11 +1,11 @@
 {
   "parse_provider": "mineru",
   "parse_task_id": null,
-  "parse_batch_id": "5a0da9b1-fd48-4161-b4d3-933285cd7eff",
+  "parse_batch_id": "ffb36515-19a0-471c-adb7-720ecfd9933f",
   "parse_markdown_ready": true,
   "parse_structured_ready": true,
-  "result_zip_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru/result.zip",
-  "workspace_path": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/parse/mineru",
+  "result_zip_path": "E:\\Workspace\\LLM_process\\paper-assets\\43f27450-d478-44c8-a971-ab65e99e00b4\\parse\\mineru\\result.zip",
+  "workspace_path": "E:\\Workspace\\LLM_process\\paper-assets\\43f27450-d478-44c8-a971-ab65e99e00b4\\parse\\mineru",
   "files": [
     "c5c39f1c-6202-4f4d-9457-7409e5c9ca5f_content_list.json",
     "c5c39f1c-6202-4f4d-9457-7409e5c9ca5f_model.json",
