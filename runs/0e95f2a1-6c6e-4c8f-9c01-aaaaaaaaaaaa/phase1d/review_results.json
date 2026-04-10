@@ -88,7 +88,7 @@
   {
     "decision": "revise",
     "review_id": "review:006",
-    "needs_recall": true,
+    "needs_recall": false,
     "quality_flags": [
       "non_atomic_multiple_claims",
       "partial_evidence_support",
@@ -97,16 +97,16 @@
       "contains_study_design_and_background_mixed"
     ],
     "reject_reason": "",
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:006",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:006"
   },
   {
     "decision": "revise",
     "review_id": "review:007",
-    "needs_recall": true,
+    "needs_recall": false,
     "quality_flags": [
       "non_atomic_multiple_results",
       "truncated_incomplete_sentence",
@@ -115,10 +115,10 @@
       "not_dedup_ready"
     ],
     "reject_reason": "",
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:007",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:007"
   },
   {

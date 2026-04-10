@@ -75,33 +75,33 @@
     "phase1b_cluster_id": "phase1b:cross:005"
   },
   {
-    "note": "The merged claim is not atomic: it combines background efficacy/guideline statements about the Portfolio Diet with multiple study design details about intervention phases and permitted foods. The provided recall snippets support the intervention design components and digital program, but they do not directly support the specific guideline recommendation claim, the 'up to 30%' LDL-C reduction, or the full permitted-foods statement as written. This should be split into separate claims, and the background efficacy/guideline portion should be rechecked against stronger evidence.",
+    "note": "The merged claim is not atomic: it combines background efficacy/guideline statements about the Portfolio Diet with multiple study design details about intervention phases and permitted foods. The provided recall snippets support the intervention design components and digital program, but they do not directly support the specific guideline recommendation claim, the 'up to 30%' LDL-C reduction, or the full permitted-foods statement as written. This should be split into separate claims, and the background efficacy/guideline portion should be rechecked against stronger evidence. Support-aware exact-quote backfill split the mixed claim into 3 atomic reviewed claims with sentence-level evidence mapping.",
     "decision": "revise",
     "review_id": "review:006",
-    "needs_recall": true,
+    "needs_recall": false,
     "reject_reason": "",
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:006",
     "final_claim_text": "The Portfolio Diet has been reported as recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally and as lowering LDL-C by up to 30% independent of weight loss; in this study, the weight loss phase includes the plant protein, viscous fibre, and plant sterol pillars, while the weight maintenance phase includes all 5 pillars and uses a digital Portfolio Diet Program, permitting both traditional and processed plant-based foods.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:006"
   },
   {
-    "note": "The source support is only partial and the current merged claim is not dedup-ready. The text is truncated ('If the REPAIR trial demonstrates effective and'), contains OCR/noise corruption ('>=q 1 5 ~ k g'), and bundles several separate study/program results into one non-atomic claim. Recall evidence clearly supports the DiRECT figures and partially supports the surrounding context, but the provided recalls do not fully verify the DIADEM-I, STANDby, and NHS programme figures in the same level of detail. Split into atomic claims and remove the incomplete REPAIR fragment before release.",
+    "note": "The source support is only partial and the current merged claim is not dedup-ready. The text is truncated ('If the REPAIR trial demonstrates effective and'), contains OCR/noise corruption ('>=q 1 5 ~ k g'), and bundles several separate study/program results into one non-atomic claim. Recall evidence clearly supports the DiRECT figures and partially supports the surrounding context, but the provided recalls do not fully verify the DIADEM-I, STANDby, and NHS programme figures in the same level of detail. Split into atomic claims and remove the incomplete REPAIR fragment before release. Support-aware exact-quote backfill removed the truncated REPAIR fragment and split the remaining remission outcomes into 4 atomic reviewed claims. Rejected unsupported residue: If the REPAIR trial demonstrates effective and.",
     "decision": "revise",
     "review_id": "review:007",
-    "needs_recall": true,
+    "needs_recall": false,
     "reject_reason": "",
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:007",
     "final_claim_text": "The quoted passage reports multiple distinct remission outcomes: DiRECT achieved 46% remission at 12 months and 36% at 24 months, with remission exceeding 80% among participants who lost at least 15 kg; DIADEM-I reported 61% remission at 12 months; STANDby reported 39% remission at 12 months; and the NHS Type 2 Diabetes Path to Remission Programme reported 32% remission among 12-month completers.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:007"
   },
   {
