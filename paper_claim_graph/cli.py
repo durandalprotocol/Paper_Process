@@ -2056,12 +2056,15 @@ def _export_phase1_prd_tree(
         run_dir / "phase1n" / "entity_registry.json",
         {"items": entity_registry, "summary": {"entity_count": len(entity_registry)}},
     )
+    phase1d = dumped_phase1_artifacts["phase1d"]
     save_json(
         run_dir / "phase1n" / "normalization_log.json",
-        {"items": [], "summary": {"count": 0}},
+        {
+            "items": phase1d.get("normalization_log", []),
+            "summary": {"count": len(phase1d.get("normalization_log", []))},
+        },
     )
 
-    phase1d = dumped_phase1_artifacts["phase1d"]
     save_json(
         run_dir / "phase1d" / "review_results.json", phase1d.get("review_results", [])
     )

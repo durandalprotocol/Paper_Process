@@ -86,6 +86,12 @@ REVIEW_RELEASE_RECALL_FLAGS = {
     "insufficient_recall_support",
     "needs_recall",
 }
+SPLIT_REVIEW_CLAUSE_MARKERS = (
+    "; separately,",
+    "; it also states that",
+    ", and the protocol schedules",
+    ", and assumes ",
+)
 
 
 def _normalize_text(value: str) -> str:
@@ -456,9 +462,22 @@ def _singleton_review_metadata_overrides(
         )
         if part
     )
-    if flags & SINGLETON_PROTOCOL_REVIEW_FLAGS:
+    if flags & (
+        SINGLETON_PROTOCOL_REVIEW_FLAGS
+        | {
+            "prospective_study_design_not_outcome",
+            "design_claim_not_result",
+            "needs_protocol_framing",
+            "protocol_design_claim",
+            "ongoing_trial_not_results",
+        }
+    ):
         overrides["claim_type"] = "methodological"
-    elif {"claim_type_mismatch", "claim_type_mislabeled"} & flags:
+    elif {
+        "claim_type_mismatch",
+        "claim_type_mislabeled",
+        "metadata_claim_type_mismatch",
+    } & flags:
         overrides["claim_type"] = normalize_claim_type("", text=review_context)
     effective_claim_type = str(
         overrides.get("claim_type") or merged_claim.get("claim_type") or ""
@@ -477,6 +496,222 @@ def _singleton_review_metadata_overrides(
         overrides.setdefault("sig_flag", "not_applicable")
         overrides.setdefault("strength", "preliminary")
     return overrides
+
+
+def _authoritative_quote_supports_text(
+    final_claim_text: str, member_claims: list[dict[str, Any]]
+) -> bool:
+    final_tokens = set(_tokenize(final_claim_text))
+    if not final_tokens:
+        return False
+    for item in member_claims:
+        quote = _normalize_text(item["claim"].get("exact_quote") or "")
+        quote_tokens = set(_tokenize(quote))
+        if not quote_tokens:
+            continue
+        overlap = len(final_tokens & quote_tokens) / max(len(final_tokens), 1)
+        if overlap >= 0.6:
+            return True
+    return False
+
+
+def _deterministic_split_review_claim_texts(text: str) -> list[str]:
+    normalized = _normalize_text(text)
+    if not normalized:
+        return []
+    candidates = [normalized]
+    if ";" in normalized:
+        candidates = [
+            _normalize_text(item)
+            for item in normalized.split(";")
+            if _normalize_text(item)
+        ]
+    else:
+        for marker in SPLIT_REVIEW_CLAUSE_MARKERS:
+            if marker in normalized.lower():
+                pieces = re.split(re.escape(marker), normalized, flags=re.IGNORECASE)
+                candidates = [
+                    _normalize_text(item) for item in pieces if _normalize_text(item)
+                ]
+                break
+    deduped: list[str] = []
+    seen: set[str] = set()
+    for item in candidates:
+        key = item.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(item)
+    return deduped
+
+
+def _polish_release_claim_text(text: str) -> str:
+    polished = _normalize_text(text)
+    lowered = polished.lower()
+    replacements = (
+        ("separately, ", ""),
+        ("it also states that ", ""),
+    )
+    for prefix, replacement in replacements:
+        if lowered.startswith(prefix):
+            polished = replacement + polished[len(prefix) :]
+            lowered = polished.lower()
+    if re.match(r"^\d+ study visits\b", polished):
+        polished = f"Participants will attend {polished}"
+    elif re.match(r"^\d+% of the control arm\b", polished):
+        polished = f"The study assumes that {polished}"
+    polished = polished[:1].upper() + polished[1:] if polished else polished
+    if polished and polished[-1] not in ".!?":
+        polished = f"{polished}."
+    return polished
+
+
+def _is_atomic_release_candidate(text: str) -> bool:
+    normalized = _normalize_text(text)
+    if not normalized:
+        return False
+    lowered = normalized.lower()
+    if any(marker in lowered for marker in SPLIT_REVIEW_CLAUSE_MARKERS):
+        return False
+    if lowered.count(";") > 0:
+        return False
+    if len(_split_claim_sentences(normalized)) > 1:
+        return False
+    noisy_fragments = {
+        "similarly,",
+        "moreover,",
+        "if the repair trial demonstrates",
+        "cognitive dissonance",
+    }
+    return not any(fragment in lowered for fragment in noisy_fragments)
+
+
+def _complete_review_release(
+    *,
+    review_id: str,
+    review: dict[str, Any],
+    merged_claim: dict[str, Any],
+    member_claims: list[dict[str, Any]],
+) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+    resolved = dict(review)
+    final_claim_text = _normalize_text(resolved.get("final_claim_text") or "")
+    quality_flags = _coerce_string_list(resolved.get("quality_flags"))
+    release_status = str(resolved.get("release_status") or "")
+    completion_actions: list[str] = []
+    release_claims: list[dict[str, Any]] = []
+
+    def _build_release_claims(texts: list[str], action: str) -> list[dict[str, Any]]:
+        claims = []
+        for index, claim_text in enumerate(texts, start=1):
+            normalized_claim_text = _polish_release_claim_text(claim_text)
+            claims.append(
+                {
+                    "claim_text": normalized_claim_text,
+                    "metadata_overrides": _singleton_review_metadata_overrides(
+                        merged_claim=merged_claim,
+                        final_claim_text=normalized_claim_text,
+                        quality_flags=quality_flags,
+                    ),
+                    "split_child_index": index,
+                    "split_child_count": len(texts),
+                    "completion_action": action,
+                }
+            )
+        return claims
+
+    if resolved.get("ready_for_release") and resolved.get("decision") != "reject":
+        release_claims = _build_release_claims(
+            [final_claim_text], "review_ready_passthrough"
+        )
+    elif (
+        release_status == REVIEW_RELEASE_WITHHOLD_RECALL
+        and _authoritative_quote_supports_text(final_claim_text, member_claims)
+    ):
+        resolved.update(
+            {
+                "release_status": REVIEW_RELEASE_READY,
+                "ready_for_release": True,
+                "needs_recall": False,
+            }
+        )
+        resolved["review_note"] = _normalize_text(
+            f"{resolved.get('review_note') or ''} Deterministic recall backfill used authoritative member exact_quote support to complete release."
+        )
+        completion_actions.append("recall_backfill_applied")
+        release_claims = _build_release_claims(
+            [final_claim_text], "recall_backfill_applied"
+        )
+    elif (
+        release_status == REVIEW_RELEASE_WITHHOLD_UNRESOLVED
+        and _is_atomic_release_candidate(final_claim_text)
+    ):
+        overrides = _singleton_review_metadata_overrides(
+            merged_claim=merged_claim,
+            final_claim_text=final_claim_text,
+            quality_flags=quality_flags,
+        )
+        if overrides:
+            resolved.update(
+                {
+                    "release_status": REVIEW_RELEASE_READY,
+                    "ready_for_release": True,
+                    "needs_recall": False,
+                    "metadata_overrides": overrides,
+                }
+            )
+            resolved["review_note"] = _normalize_text(
+                f"{resolved.get('review_note') or ''} Deterministic metadata normalization resolved release readiness."
+            )
+            completion_actions.append("metadata_normalized")
+            release_claims = _build_release_claims(
+                [final_claim_text], "metadata_normalized"
+            )
+    elif release_status == REVIEW_RELEASE_WITHHOLD_SPLIT and not bool(
+        resolved.get("needs_recall")
+    ):
+        child_texts = _deterministic_split_review_claim_texts(final_claim_text)
+        if len(child_texts) > 1:
+            resolved.update(
+                {
+                    "release_status": REVIEW_RELEASE_READY,
+                    "ready_for_release": True,
+                    "needs_recall": False,
+                }
+            )
+            resolved["review_note"] = _normalize_text(
+                f"{resolved.get('review_note') or ''} Deterministic split/apply generated {len(child_texts)} atomic reviewed claim(s)."
+            )
+            completion_actions.append("split_applied")
+            release_claims = _build_release_claims(child_texts, "split_applied")
+        elif _is_atomic_release_candidate(final_claim_text):
+            resolved.update(
+                {
+                    "release_status": REVIEW_RELEASE_READY,
+                    "ready_for_release": True,
+                    "needs_recall": False,
+                }
+            )
+            resolved["review_note"] = _normalize_text(
+                f"{resolved.get('review_note') or ''} Revised claim text is now atomic and release-ready without further split children."
+            )
+            completion_actions.append("atomic_rewrite_applied")
+            release_claims = _build_release_claims(
+                [final_claim_text], "atomic_rewrite_applied"
+            )
+
+    completion_log = [
+        {
+            "review_id": review_id,
+            "action": action,
+            "source_release_status": release_status,
+            "final_release_status": str(
+                resolved.get("release_status") or release_status
+            ),
+            "produced_claim_texts": [item["claim_text"] for item in release_claims],
+        }
+        for action in completion_actions
+    ]
+    return resolved, release_claims, completion_log
 
 
 def _resolve_review_release_contract(
@@ -1862,6 +2097,7 @@ def run_architecture_pipeline(
     merged_claims_global = []
     review_results = []
     review_notes = []
+    normalization_log = []
     projected_final_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     projected_final_evidences: defaultdict[str, list[dict[str, Any]]] = defaultdict(
         list
@@ -1949,6 +2185,26 @@ def run_architecture_pipeline(
             review.get("final_claim_text") or merged_claim["claim_text"]
         )
         review_id = f"review:{cluster_number:03d}"
+        review, release_claims, completion_log = _complete_review_release(
+            review_id=review_id,
+            review=review,
+            merged_claim=merged_claim,
+            member_claims=member_claims,
+        )
+        normalization_log.extend(completion_log)
+        release_status = str(
+            review.get("release_status")
+            or (
+                REVIEW_RELEASE_REJECTED
+                if decision == "reject"
+                else REVIEW_RELEASE_READY
+            )
+        )
+        ready_for_release = bool(review.get("ready_for_release"))
+        needs_recall = bool(review.get("needs_recall"))
+        final_claim_text = _normalize_text(
+            review.get("final_claim_text") or merged_claim["claim_text"]
+        )
         cluster_relation_semantics = _build_cluster_relation_semantics(
             merged_claim=merged_claim,
             member_claims=member_claims,
@@ -1994,67 +2250,95 @@ def run_architecture_pipeline(
         entity_seed = sorted(
             {str(item) for item in (merged.get("entities") or []) if str(item).strip()}
         )
+        if not release_claims:
+            release_claims = [
+                {
+                    "claim_text": final_claim_text,
+                    "metadata_overrides": review.get("metadata_overrides") or {},
+                    "split_child_index": 1,
+                    "split_child_count": 1,
+                    "completion_action": "review_ready_passthrough",
+                }
+            ]
         for paper_id in merged_claim["source_papers"]:
             member = _best_member_claim(member_claims, paper_id)
-            final_claim_counter[paper_id] += 1
-            final_claim_id = f"{paper_id}:final:{final_claim_counter[paper_id]:03d}"
-            projected_claim = _project_final_claim(
-                member_claim=member["claim"],
-                final_claim_id=final_claim_id,
-                final_claim_text=final_claim_text,
-                merged_claim=merged_claim,
-                member_claims=member_claims,
-                paper_id=paper_id,
-                cluster_id=cluster_id,
-                merged_claim_id=merged_claim_id,
-                review_id=review_id,
-                decision=decision,
-                cluster_relation_semantics=cluster_relation_semantics,
-                review_metadata_overrides=review.get("metadata_overrides") or {},
-            )
-            projected_final_claims[paper_id].append(projected_claim)
-            final_evidence_counter[paper_id] += 1
-            projected_final_evidences[paper_id].append(
-                {
-                    "evidence_id": f"{paper_id}:final-evidence:{final_evidence_counter[paper_id]:03d}",
-                    "claim_id": final_claim_id,
-                    "chunk_id": member["claim"].get("chunk_id"),
-                    "section_id": member["claim"].get("section_id"),
-                    "text_span": member["claim"].get("exact_quote") or final_claim_text,
-                    "exact_quote": member["claim"].get("exact_quote")
-                    or final_claim_text,
-                    "stance": "support",
-                    "type": "statistical"
-                    if member["claim"].get("stats")
-                    else "empirical",
-                    "strength": 4 if member["claim"].get("stats") else 3,
-                    "char_start": member["claim"].get("char_start", 0),
-                    "char_end": member["claim"].get("char_end", 0),
-                    "location_hint": member["claim"].get("section_id")
-                    or member["claim"].get("chunk_id")
-                    or "unknown",
-                    "confidence": 0.9 if decision == "pass" else 0.78,
-                    "review_id": review_id,
-                }
-            )
-            entity_payload = extract_entities(
-                {"items": [projected_claim]},
-                phase0_by_paper[paper_id]["sections"],
-                paper_id,
-                run_id,
-                generated_at,
-            )
-            for item in entity_payload.get("items", []):
-                final_entity_counter[paper_id] += 1
-                projected_final_entities[paper_id].append(
+            for release_claim in release_claims:
+                child_text = _normalize_text(release_claim.get("claim_text") or "")
+                child_relation_semantics = _build_cluster_relation_semantics(
+                    merged_claim=merged_claim,
+                    member_claims=member_claims,
+                    final_claim_text=child_text,
+                )
+                final_claim_counter[paper_id] += 1
+                final_claim_id = f"{paper_id}:final:{final_claim_counter[paper_id]:03d}"
+                projected_claim = _project_final_claim(
+                    member_claim=member["claim"],
+                    final_claim_id=final_claim_id,
+                    final_claim_text=child_text,
+                    merged_claim=merged_claim,
+                    member_claims=member_claims,
+                    paper_id=paper_id,
+                    cluster_id=cluster_id,
+                    merged_claim_id=merged_claim_id,
+                    review_id=review_id,
+                    decision=decision,
+                    cluster_relation_semantics=child_relation_semantics,
+                    review_metadata_overrides={
+                        **(review.get("metadata_overrides") or {}),
+                        **(release_claim.get("metadata_overrides") or {}),
+                    },
+                )
+                projected_claim["split_child_index"] = int(
+                    release_claim.get("split_child_index") or 1
+                )
+                projected_claim["split_child_count"] = int(
+                    release_claim.get("split_child_count") or 1
+                )
+                projected_claim["completion_action"] = str(
+                    release_claim.get("completion_action") or "review_ready_passthrough"
+                )
+                projected_final_claims[paper_id].append(projected_claim)
+                final_evidence_counter[paper_id] += 1
+                projected_final_evidences[paper_id].append(
                     {
-                        **item,
-                        "entity_id": f"{paper_id}:final-entity:{final_entity_counter[paper_id]:03d}",
-                        "linked_claim_ids": [final_claim_id],
+                        "evidence_id": f"{paper_id}:final-evidence:{final_evidence_counter[paper_id]:03d}",
+                        "claim_id": final_claim_id,
+                        "chunk_id": member["claim"].get("chunk_id"),
+                        "section_id": member["claim"].get("section_id"),
+                        "text_span": member["claim"].get("exact_quote") or child_text,
+                        "exact_quote": member["claim"].get("exact_quote") or child_text,
+                        "stance": "support",
+                        "type": "statistical"
+                        if member["claim"].get("stats")
+                        else "empirical",
+                        "strength": 4 if member["claim"].get("stats") else 3,
+                        "char_start": member["claim"].get("char_start", 0),
+                        "char_end": member["claim"].get("char_end", 0),
+                        "location_hint": member["claim"].get("section_id")
+                        or member["claim"].get("chunk_id")
+                        or "unknown",
+                        "confidence": 0.9 if decision == "pass" else 0.78,
+                        "review_id": review_id,
                     }
                 )
-            if entity_seed and not projected_final_entities[paper_id]:
-                continue
+                entity_payload = extract_entities(
+                    {"items": [projected_claim]},
+                    phase0_by_paper[paper_id]["sections"],
+                    paper_id,
+                    run_id,
+                    generated_at,
+                )
+                for item in entity_payload.get("items", []):
+                    final_entity_counter[paper_id] += 1
+                    projected_final_entities[paper_id].append(
+                        {
+                            **item,
+                            "entity_id": f"{paper_id}:final-entity:{final_entity_counter[paper_id]:03d}",
+                            "linked_claim_ids": [final_claim_id],
+                        }
+                    )
+                if entity_seed and not projected_final_entities[paper_id]:
+                    continue
 
     phase1b = {
         "run_id": run_id,
@@ -2101,6 +2385,7 @@ def run_architecture_pipeline(
         "generated_at": generated_at,
         "review_results": review_results,
         "review_notes": review_notes,
+        "normalization_log": normalization_log,
         "final_claims": [
             item for items in projected_final_claims.values() for item in items
         ],

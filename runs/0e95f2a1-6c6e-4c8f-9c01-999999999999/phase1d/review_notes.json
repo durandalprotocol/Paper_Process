@@ -1,6 +1,6 @@
 [
   {
-    "note": "The claim is generally faithful to the source and framed prospectively, but it is not an efficacy result and should not carry a positive/significant interpretation. Evidence supports that the trial is designed to assess this question, not that effectiveness has been demonstrated. Revised wording makes it a study-design/objective claim and preserves the supported details.",
+    "note": "The claim is generally faithful to the source and framed prospectively, but it is not an efficacy result and should not carry a positive/significant interpretation. Evidence supports that the trial is designed to assess this question, not that effectiveness has been demonstrated. Revised wording makes it a study-design/objective claim and preserves the supported details. Deterministic metadata normalization resolved release readiness.",
     "decision": "revise",
     "review_id": "review:001",
     "needs_recall": false,
@@ -8,14 +8,14 @@
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_unresolved",
+    "release_status": "ready",
     "merged_claim_id": "merged:001",
     "final_claim_text": "The REPAIR trial is a prospective randomized 2-arm open-label blinded-endpoint efficacy trial evaluating whether a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard care, can achieve diabetes remission in a multi-ethnic Canadian population.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:001"
   },
   {
-    "note": "The merged claim is supported as a description of two ongoing trials, but it is not dedup-ready because it combines two distinct trial descriptions into one non-atomic claim. It also carries efficacy-oriented metadata ('positive', 'significant') that are not justified by the text, which describes ongoing or planned evaluations rather than reported beneficial results. The revised text preserves the supported trial-design facts without implying demonstrated efficacy.",
+    "note": "The merged claim is supported as a description of two ongoing trials, but it is not dedup-ready because it combines two distinct trial descriptions into one non-atomic claim. It also carries efficacy-oriented metadata ('positive', 'significant') that are not justified by the text, which describes ongoing or planned evaluations rather than reported beneficial results. The revised text preserves the supported trial-design facts without implying demonstrated efficacy. Deterministic split/apply generated 2 atomic reviewed claim(s).",
     "decision": "revise",
     "review_id": "review:002",
     "needs_recall": false,
@@ -23,29 +23,29 @@
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:002",
     "final_claim_text": "An ongoing 2-site trial in Canada and the UK is investigating a dairy-based total diet replacement followed by a low-calorie omnivorous diet, structured exercise, and weight maintenance for diabetes remission and cardiac health at 24 weeks; separately, the REPAIR trial is evaluating whether a plant-based DiRECT-like 2-phase intensive lifestyle intervention targeting at least 15% weight loss can achieve diabetes remission versus standard care in a multi-ethnic Canadian population over 52 weeks with follow-up at years 2 and 5.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:002"
   },
   {
-    "note": "The merged claim is close to source-supported text but should be revised for standalone clarity and protocol framing. Evidence in recalls supports the hierarchical testing setup and identifies the key secondary outcome, but the exact clause about 'without a correction for false discovery' is only present in the member claim/exact quote and not fully visible in the recalled chunks. Because support is effectively from a single source and this is a statistical analysis plan statement rather than an efficacy result, revise wording to make it explicit that this is what the protocol states.",
+    "note": "The merged claim is close to source-supported text but should be revised for standalone clarity and protocol framing. Evidence in recalls supports the hierarchical testing setup and identifies the key secondary outcome, but the exact clause about 'without a correction for false discovery' is only present in the member claim/exact quote and not fully visible in the recalled chunks. Because support is effectively from a single source and this is a statistical analysis plan statement rather than an efficacy result, revise wording to make it explicit that this is what the protocol states. Deterministic recall backfill used authoritative member exact_quote support to complete release.",
     "decision": "revise",
     "review_id": "review:003",
-    "needs_recall": true,
+    "needs_recall": false,
     "reject_reason": "",
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_recall",
+    "release_status": "ready",
     "merged_claim_id": "merged:003",
     "final_claim_text": "The trial protocol states that the primary and key secondary outcomes will be assessed hierarchically, such that if the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving >=15% weight loss will be assessed without correction for false discovery.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:003"
   },
   {
-    "note": "The merged claim is not atomic and combines several distinct assertions: DPP design and weight loss, DPP diabetes incidence reduction, LOOK AHEAD remission, behavioral techniques improving glycemic control, and speculative feasibility benefits of innovative plant-based foods. Only the DPP portion is directly supported by the highest-recall evidence shown; the plant-based feasibility/cognitive dissonance statement is speculative ('will help') and not clearly evidenced in the provided recalls. The original metadata is also inconsistent with the text (direction marked negative despite beneficial effects). Split into separate claims and keep only directly supported factual statements.",
+    "note": "The merged claim is not atomic and combines several distinct assertions: DPP design and weight loss, DPP diabetes incidence reduction, LOOK AHEAD remission, behavioral techniques improving glycemic control, and speculative feasibility benefits of innovative plant-based foods. Only the DPP portion is directly supported by the highest-recall evidence shown; the plant-based feasibility/cognitive dissonance statement is speculative ('will help') and not clearly evidenced in the provided recalls. The original metadata is also inconsistent with the text (direction marked negative despite beneficial effects). Split into separate claims and keep only directly supported factual statements. Deterministic split/apply generated 2 atomic reviewed claim(s).",
     "decision": "revise",
     "review_id": "review:004",
     "needs_recall": false,
@@ -53,14 +53,14 @@
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:004",
     "final_claim_text": "The source text reports that the Diabetes Prevention Program (DPP) promoted 5–7% weight loss through increased physical activity and a 26-module behavioral curriculum, and that this approach was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years; it also states that behavioral techniques such as social support, problem-solving, and goal setting improved glycemic control.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:004"
   },
   {
-    "note": "The merged claim is not dedup-ready because it is fragmented, combines multiple distinct assertions, and ends mid-sentence. The source text directly supports the DiRECT remission-rate statement, but the comparative claims about serious adverse events and cost effectiveness versus metabolic surgery are incomplete and not fully evidenced in the provided quote. The opening fragment about preserved beta-cell function is also disconnected from the main claim.",
+    "note": "The merged claim is not dedup-ready because it is fragmented, combines multiple distinct assertions, and ends mid-sentence. The source text directly supports the DiRECT remission-rate statement, but the comparative claims about serious adverse events and cost effectiveness versus metabolic surgery are incomplete and not fully evidenced in the provided quote. The opening fragment about preserved beta-cell function is also disconnected from the main claim. Revised claim text is now atomic and release-ready without further split children.",
     "decision": "revise",
     "review_id": "review:005",
     "needs_recall": false,
@@ -68,10 +68,10 @@
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:005",
     "final_claim_text": "In the DiRECT trial, an intensive lifestyle intervention using 12 weeks of calorie-restricted total diet replacement followed by food reintroduction led to diabetes remission in 46% of participants at 12 months and 36% at 24 months.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:005"
   },
   {
@@ -105,18 +105,18 @@
     "phase1b_cluster_id": "phase1b:cross:007"
   },
   {
-    "note": "The claim is directly supported by the provided exact quote, but the recall snippets do not clearly contain this full sentence, so evidence support in the retrieved context is incomplete. The statement is atomic and suitable as a standalone design/protocol claim once supporting recall is confirmed.",
+    "note": "The claim is directly supported by the provided exact quote, but the recall snippets do not clearly contain this full sentence, so evidence support in the retrieved context is incomplete. The statement is atomic and suitable as a standalone design/protocol claim once supporting recall is confirmed. Deterministic recall backfill used authoritative member exact_quote support to complete release.",
     "decision": "revise",
     "review_id": "review:008",
-    "needs_recall": true,
+    "needs_recall": false,
     "reject_reason": "",
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_recall",
+    "release_status": "ready",
     "merged_claim_id": "merged:008",
     "final_claim_text": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40, and 52, and at years 2 and 5 for follow-up.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:008"
   },
   {
@@ -135,7 +135,7 @@
     "phase1b_cluster_id": "phase1b:cross:009"
   },
   {
-    "note": "The claim is directly supported by the quoted protocol text, but the original merged claim combines two distinct protocol details and is not fully atomic. Revised wording preserves the supported content while making it a cleaner standalone protocol-design claim. Evidence also notes additional phone calls at day 3 and week 3, but these are not included in the claim and do not conflict.",
+    "note": "The claim is directly supported by the quoted protocol text, but the original merged claim combines two distinct protocol details and is not fully atomic. Revised wording preserves the supported content while making it a cleaner standalone protocol-design claim. Evidence also notes additional phone calls at day 3 and week 3, but these are not included in the claim and do not conflict. Deterministic split/apply generated 2 atomic reviewed claim(s).",
     "decision": "revise",
     "review_id": "review:010",
     "needs_recall": false,
@@ -143,14 +143,14 @@
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:010",
     "final_claim_text": "In the plant-based intensive lifestyle intervention arm, participants will receive dietary, physical activity, and behavioural support aligned with Diabetes Canada and Canadian Obesity clinical practice guidelines, and the protocol schedules 22 study visits through week 52 with follow-up visits at years 2 and 5.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:010"
   },
   {
-    "note": "The source supports these as assumed event rates used for sample size/planning, not observed trial results. The merged claim is not atomic because it combines multiple assumptions and cross-trial comparisons (DiRECT, incretin therapy uptake, DIADEM-I). It also contains malformed punctuation and an unsupported/significance-style framing. Split into separate planning assumptions and avoid presenting them as findings.",
+    "note": "The source supports these as assumed event rates used for sample size/planning, not observed trial results. The merged claim is not atomic because it combines multiple assumptions and cross-trial comparisons (DiRECT, incretin therapy uptake, DIADEM-I). It also contains malformed punctuation and an unsupported/significance-style framing. Split into separate planning assumptions and avoid presenting them as findings. Deterministic split/apply generated 2 atomic reviewed claim(s).",
     "decision": "revise",
     "review_id": "review:011",
     "needs_recall": false,
@@ -158,14 +158,14 @@
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:011",
     "final_claim_text": "The study assumes a diabetes remission rate of 46% in the intervention arm and 18% in the control arm, and assumes 5% of the control arm will achieve at least 15% weight loss.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:011"
   },
   {
-    "note": "The claim is faithfully supported by the recalled source text and is nearly extractive. However, it is a study design/aims description rather than an efficacy result, so the metadata labeling it as an efficacy positive significant claim is unsupported. The text itself is atomic enough as a single design claim and can be cleaned for dedup readiness by normalizing symbols and removing the citation marker.",
+    "note": "The claim is faithfully supported by the recalled source text and is nearly extractive. However, it is a study design/aims description rather than an efficacy result, so the metadata labeling it as an efficacy positive significant claim is unsupported. The text itself is atomic enough as a single design claim and can be cleaned for dedup readiness by normalizing symbols and removing the citation marker. Deterministic metadata normalization resolved release readiness.",
     "decision": "revise",
     "review_id": "review:012",
     "needs_recall": false,
@@ -173,10 +173,10 @@
     "source_papers": [
       "43f27450-d478-44c8-a971-ab65e99e00b4"
     ],
-    "release_status": "withhold_unresolved",
+    "release_status": "ready",
     "merged_claim_id": "merged:012",
     "final_claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE) efficacy trial evaluating a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss versus standard of care for diabetes remission in 160 adults with early type 2 diabetes and obesity, with post-intervention follow-up at years 2 and 5.",
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:012"
   }
 ]

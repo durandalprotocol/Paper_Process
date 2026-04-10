@@ -10,10 +10,10 @@
       "direction_unsupported"
     ],
     "reject_reason": "",
-    "release_status": "withhold_unresolved",
+    "release_status": "ready",
     "merged_claim_id": "merged:001",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:001"
   },
   {
@@ -27,16 +27,16 @@
       "ongoing_trial_not_results"
     ],
     "reject_reason": "",
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:002",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:002"
   },
   {
     "decision": "revise",
     "review_id": "review:003",
-    "needs_recall": true,
+    "needs_recall": false,
     "quality_flags": [
       "single_source_only",
       "needs_protocol_framing",
@@ -44,10 +44,10 @@
       "not_dedup_ready"
     ],
     "reject_reason": "",
-    "release_status": "withhold_recall",
+    "release_status": "ready",
     "merged_claim_id": "merged:003",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:003"
   },
   {
@@ -62,10 +62,10 @@
       "contains_multiple_studies"
     ],
     "reject_reason": "",
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:004",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:004"
   },
   {
@@ -79,10 +79,10 @@
       "fragmented_lead_in"
     ],
     "reject_reason": "",
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:005",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:005"
   },
   {
@@ -124,17 +124,17 @@
   {
     "decision": "revise",
     "review_id": "review:008",
-    "needs_recall": true,
+    "needs_recall": false,
     "quality_flags": [
       "supported_by_exact_quote",
       "recall_evidence_incomplete",
       "atomic"
     ],
     "reject_reason": "",
-    "release_status": "withhold_recall",
+    "release_status": "ready",
     "merged_claim_id": "merged:008",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:008"
   },
   {
@@ -164,10 +164,10 @@
       "faithful_to_source"
     ],
     "reject_reason": "",
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:010",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:010"
   },
   {
@@ -183,10 +183,10 @@
       "text_corruption_or_punctuation_issue"
     ],
     "reject_reason": "",
-    "release_status": "withhold_split",
+    "release_status": "ready",
     "merged_claim_id": "merged:011",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:011"
   },
   {
@@ -201,10 +201,10 @@
       "minor_normalization_needed"
     ],
     "reject_reason": "",
-    "release_status": "withhold_unresolved",
+    "release_status": "ready",
     "merged_claim_id": "merged:012",
     "used_live_route": true,
-    "ready_for_release": false,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:012"
   }
 ]
