@@ -362,7 +362,7 @@ def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
         return False
     if confidence_value < 0.0:
         return False
-    return True
+    return bool(record.get("relation_authority_included"))
 
 
 def _phase3_claim_type(claim: dict[str, Any]) -> str:

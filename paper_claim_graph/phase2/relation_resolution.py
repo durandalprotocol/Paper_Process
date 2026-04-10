@@ -133,6 +133,12 @@ GENERIC_TOKENS = {
     "weight",
 }
 DRUG_ALIASES = {
+    "anti obesity medications": "anti-obesity medications",
+    "anti-obesity medications": "anti-obesity medications",
+    "anti-obesity medicine": "anti-obesity medications",
+    "bupropion": "bupropion",
+    "bupropion-naltrexone": "bupropion/naltrexone",
+    "bupropion plus naltrexone": "bupropion/naltrexone",
     "dapaglifozin": "dapagliflozin",
     "dapagliflozin": "dapagliflozin",
     "empagliflozine": "empagliflozin",
@@ -145,11 +151,26 @@ DRUG_ALIASES = {
     "glp-1 ra": "GLP-1 receptor agonists",
     "glp-1 receptor agonist": "GLP-1 receptor agonists",
     "glp-1 receptor agonists": "GLP-1 receptor agonists",
+    "naltrexone": "naltrexone",
+    "naltrexone plus bupropion": "bupropion/naltrexone",
+    "obesity medications": "anti-obesity medications",
+    "obesity medicine": "anti-obesity medications",
+    "semaglutide": "semaglutide",
+    "setmelanotide": "setmelanotide",
     "sglt2": "SGLT2 inhibitors",
     "sglt2 inhibitor": "SGLT2 inhibitors",
     "sglt2 inhibitors": "SGLT2 inhibitors",
+    "tirzepatide": "tirzepatide",
 }
 DRUG_TEXT_PATTERNS = {
+    "anti-obesity medications": re.compile(
+        r"\b(?:anti[\s\-]?obesity|obesity) medications?\b", re.IGNORECASE
+    ),
+    "bupropion": re.compile(r"\bbupropion\b", re.IGNORECASE),
+    "bupropion/naltrexone": re.compile(
+        r"\b(?:naltrexone\s*(?:plus|/|with|-)?\s*bupropion|bupropion\s*(?:plus|/|with|-)?\s*naltrexone)\b",
+        re.IGNORECASE,
+    ),
     "dapagliflozin": re.compile(r"\bdapagliflozin\b", re.IGNORECASE),
     "empagliflozin": re.compile(r"\bempagliflozin\b", re.IGNORECASE),
     "SGLT2 inhibitors": re.compile(r"\bsglt2(?:[\s\-]?inhibitors?)?\b", re.IGNORECASE),
@@ -157,11 +178,22 @@ DRUG_TEXT_PATTERNS = {
         r"\bglp[\s\-]?1(?:\s+receptor\s+agonists?|\s+ras?|\s+based\s+agents?)?\b",
         re.IGNORECASE,
     ),
+    "naltrexone": re.compile(r"\bnaltrexone\b", re.IGNORECASE),
     "placebo": re.compile(r"\bplacebo\b", re.IGNORECASE),
+    "semaglutide": re.compile(r"\bsemaglutide\b", re.IGNORECASE),
+    "setmelanotide": re.compile(r"\bsetmelanotide\b", re.IGNORECASE),
+    "tirzepatide": re.compile(r"\btirzepatide\b", re.IGNORECASE),
 }
 THERAPY_CLASS_EXPANSIONS = {
+    "anti-obesity medications": ["anti-obesity medications"],
+    "bupropion": ["anti-obesity medications"],
+    "bupropion/naltrexone": ["anti-obesity medications"],
     "dapagliflozin": ["SGLT2 inhibitors"],
     "empagliflozin": ["SGLT2 inhibitors"],
+    "naltrexone": ["anti-obesity medications"],
+    "semaglutide": ["GLP-1 receptor agonists", "anti-obesity medications"],
+    "setmelanotide": ["anti-obesity medications"],
+    "tirzepatide": ["anti-obesity medications"],
 }
 THEME_BUCKETS = {
     "agent_superiority",
@@ -868,7 +900,11 @@ def explain_relation_viability(
     both_have_drugs = bool(left["normalized_drugs"]) and bool(right["normalized_drugs"])
     both_have_anchors = bool(left["outcome_anchors"]) and bool(right["outcome_anchors"])
     blocked_reason = ""
-    if both_have_drugs and not shared_drugs:
+    if (
+        both_have_drugs
+        and not shared_drugs
+        and not (shared_anchors or same_theme or topic_overlap >= 0.2)
+    ):
         blocked_reason = "disjoint_drugs"
     elif both_have_anchors and not shared_anchors:
         blocked_reason = "disjoint_outcomes"
@@ -956,6 +992,16 @@ def explain_candidate_seed(
         blocked_reason = ""
     elif specific_shared_topics and (
         same_theme or token_overlap >= 0.12 or sequence_score >= 0.3
+    ):
+        blocked_reason = ""
+    elif shared_anchors and (
+        same_theme or token_overlap >= 0.08 or sequence_score >= 0.15
+    ):
+        blocked_reason = ""
+    elif (
+        shared_topics
+        and same_theme
+        and (token_overlap >= 0.08 or sequence_score >= 0.15)
     ):
         blocked_reason = ""
     elif shared_drugs:

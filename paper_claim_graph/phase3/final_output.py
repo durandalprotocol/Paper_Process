@@ -4,6 +4,7 @@ from collections import defaultdict
 from typing import Any
 
 from paper_claim_graph.controlled_enums import normalize_entity_type
+from paper_claim_graph.phase2.relation_resolution import build_claim_record
 
 
 def _normalize_entity_payload(entity: dict[str, Any]) -> dict[str, Any]:
@@ -73,6 +74,13 @@ def build_final_output(
         str(item.get("claim_id") or ""): float(item.get("final_confidence") or 0.0)
         for item in confidence.get("items", [])
     }
+    authoritative_claim_ids: set[str] = set()
+    for paper in manifest["papers"]:
+        paper_id = paper["paper_id"]
+        for item in claims_by_paper[paper_id].get("items", []):
+            record = build_claim_record(paper_id, item)
+            if record.get("relation_authority_included"):
+                authoritative_claim_ids.add(str(item.get("claim_id") or ""))
     evidence_ids_by_claim: defaultdict[str, list[str]] = defaultdict(list)
     entity_ids_by_claim: defaultdict[str, list[str]] = defaultdict(list)
     cluster_ids_by_claim: defaultdict[str, list[int]] = defaultdict(list)
@@ -84,24 +92,34 @@ def build_final_output(
     for paper in manifest["papers"]:
         paper_id = paper["paper_id"]
         for item in evidences_by_paper[paper_id].get("items", []):
+            claim_id = str(item.get("claim_id") or "")
+            if claim_id not in authoritative_claim_ids:
+                continue
             evidence = {**item, "paper_id": paper_id}
             evidences.append(evidence)
-            claim_id = str(item.get("claim_id") or "")
             if claim_id:
                 evidence_ids_by_claim[claim_id].append(
                     str(item.get("evidence_id") or "")
                 )
         for item in entities_by_paper[paper_id].get("items", []):
+            filtered_claim_ids = [
+                str(claim_id or "")
+                for claim_id in item.get("linked_claim_ids", []) or []
+                if str(claim_id or "") in authoritative_claim_ids
+            ]
+            if not filtered_claim_ids:
+                continue
             entity = _normalize_entity_payload({**item, "paper_id": paper_id})
+            entity["linked_claim_ids"] = filtered_claim_ids
             entities.append(entity)
-            for claim_id in item.get("linked_claim_ids", []) or []:
-                claim_id_text = str(claim_id or "")
-                if claim_id_text:
-                    entity_ids_by_claim[claim_id_text].append(
-                        str(item.get("entity_id") or "")
-                    )
+            for claim_id_text in filtered_claim_ids:
+                entity_ids_by_claim[claim_id_text].append(
+                    str(item.get("entity_id") or "")
+                )
         for item in claims_by_paper[paper_id].get("items", []):
             claim_id = str(item.get("claim_id") or "")
+            if claim_id not in authoritative_claim_ids:
+                continue
             claims.append(
                 {
                     **item,
@@ -137,6 +155,12 @@ def build_final_output(
     claim_ids = {
         str(item.get("claim_id") or "") for item in claims if item.get("claim_id")
     }
+    filtered_relations = [
+        item
+        for item in relations.get("items", [])
+        if str(item.get("source_claim_id") or "") in claim_ids
+        and str(item.get("target_claim_id") or "") in claim_ids
+    ]
     paper_ids = {paper["paper_id"] for paper in manifest["papers"]}
     cluster_id_set = {
         int(item.get("cluster_id") or 0)
@@ -158,7 +182,7 @@ def build_final_output(
     )
     dangling_relation_ids = [
         str(item.get("relation_id") or "")
-        for item in relations.get("items", [])
+        for item in filtered_relations
         if str(item.get("source_claim_id") or "") not in claim_ids
         or str(item.get("target_claim_id") or "") not in claim_ids
     ]
@@ -213,7 +237,7 @@ def build_final_output(
         "claims": claims,
         "evidences": evidences,
         "entities": entities,
-        "cross_paper_relations": relations.get("items", []),
+        "cross_paper_relations": filtered_relations,
         "claim_clusters": clusters.get("clusters", []),
         "comparison_matrix": matrix,
         "controversy_report": report,
@@ -226,7 +250,7 @@ def build_final_output(
             "claim_count": len(claims),
             "evidence_count": len(evidences),
             "entity_count": len(entities),
-            "relation_count": len(relations.get("items", [])),
+            "relation_count": len(filtered_relations),
             "cluster_count": len(clusters.get("clusters", [])),
             "claims_without_cluster_count": len(claims_without_cluster),
             "closed_loop_passed": closed_loop_passed,
