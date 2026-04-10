@@ -5,7 +5,7 @@
     "merged_claim_count": 12,
     "multi_paper_merged_count": 0
   },
-  "generated_at": "2026-04-10T00:50:06Z",
+  "generated_at": "2026-04-10T01:11:28Z",
   "merged_claims": [
     {
       "score": 0.89,
@@ -1286,6 +1286,6 @@
     "phase": "phase1",
     "artifact_name": "graph/phase1c",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-10T00:50:06Z"
+    "generated_at": "2026-04-10T01:11:28Z"
   }
 }

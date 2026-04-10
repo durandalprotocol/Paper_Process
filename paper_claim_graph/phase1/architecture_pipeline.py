@@ -14,7 +14,10 @@ from typing import Any
 import httpx
 from openai import OpenAI
 
-from paper_claim_graph.controlled_enums import normalize_claim_enums
+from paper_claim_graph.controlled_enums import (
+    normalize_claim_enums,
+    normalize_claim_type,
+)
 from paper_claim_graph.phase1.extract_entities import extract_entities
 from paper_claim_graph.phase2.relation_resolution import (
     build_claim_record,
@@ -49,6 +52,21 @@ SUPPLEMENTARY_RELATION_METHODS = {
     "posthoc-heuristic",
     "summary-findings-heuristic",
     "auditable-empty-live-fallback",
+}
+SINGLETON_PROTOCOL_REVIEW_FLAGS = {
+    "prospective_design_not_result",
+    "future_or_ongoing_not_results",
+    "protocol_design_not_result",
+}
+SINGLETON_DIRECTION_RESET_FLAGS = {
+    "direction_not_applicable",
+    "direction_unsupported",
+    "metadata_direction_mismatch",
+}
+SINGLETON_SIG_RESET_FLAGS = {
+    "sig_flag_inappropriate",
+    "significance_not_applicable",
+    "significance_unsupported",
 }
 
 
@@ -355,6 +373,7 @@ def _project_final_claim(
     review_id: str,
     decision: str,
     cluster_relation_semantics: dict[str, Any],
+    review_metadata_overrides: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     ordered_member_claims = sorted(
         member_claims,
@@ -388,6 +407,7 @@ def _project_final_claim(
         "sig_flag": merged_claim["sig_flag"],
         "relation_semantics": cluster_relation_semantics,
     }
+    projected_claim.update(review_metadata_overrides or {})
     projected_claim.update(_build_relation_authority_metadata(projected_claim))
     projected_claim = normalize_claim_enums(projected_claim)
     relation_semantics = extract_relation_semantics(projected_claim)
@@ -397,6 +417,48 @@ def _project_final_claim(
     projected_claim["therapy_classes"] = relation_semantics["therapy_classes"]
     projected_claim["relation_semantics"] = relation_semantics
     return projected_claim
+
+
+def _singleton_review_metadata_overrides(
+    *,
+    merged_claim: dict[str, Any],
+    final_claim_text: str,
+    quality_flags: list[str],
+) -> dict[str, Any]:
+    flags = {str(item).strip() for item in quality_flags if str(item).strip()}
+    if not flags:
+        return {}
+    overrides: dict[str, Any] = {}
+    review_context = " ".join(
+        part
+        for part in (
+            _normalize_text(final_claim_text),
+            _normalize_text(merged_claim.get("exact_quote") or ""),
+            _normalize_text(merged_claim.get("claim_text") or ""),
+        )
+        if part
+    )
+    if flags & SINGLETON_PROTOCOL_REVIEW_FLAGS:
+        overrides["claim_type"] = "methodological"
+    elif {"claim_type_mismatch", "claim_type_mislabeled"} & flags:
+        overrides["claim_type"] = normalize_claim_type("", text=review_context)
+    effective_claim_type = str(
+        overrides.get("claim_type") or merged_claim.get("claim_type") or ""
+    )
+    if flags & SINGLETON_DIRECTION_RESET_FLAGS:
+        overrides["direction"] = "neutral"
+    if flags & SINGLETON_SIG_RESET_FLAGS:
+        overrides["sig_flag"] = (
+            "not_applicable"
+            if effective_claim_type
+            in {"methodological", "gap", "limitation", "mechanism"}
+            else "not_reported"
+        )
+    if overrides.get("claim_type") == "methodological":
+        overrides.setdefault("direction", "neutral")
+        overrides.setdefault("sig_flag", "not_applicable")
+        overrides.setdefault("strength", "preliminary")
+    return overrides
 
 
 def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
@@ -1400,28 +1462,30 @@ def _review_with_l2(
     )
     if live_payload is not None and metadata.get("used_live_route"):
         if len(member_claims) <= 1:
-            decision = str(live_payload.get("decision") or "pass")
-            reject_reason = _normalize_text(live_payload.get("reject_reason") or "")
-            final_claim_text = (
-                ""
-                if decision == "reject"
-                else _normalize_text(merged_claim.get("claim_text") or "")
+            # ReviewApplication owns singleton reviewed surfaces. Same-head stability is
+            # preserved by the L2 replay cache above; do not overwrite review-owned
+            # text/note with merge-layer passthrough after live review succeeds.
+            review = {
+                "decision": str(live_payload.get("decision") or "pass").lower(),
+                "final_claim_text": _normalize_text(
+                    live_payload.get("final_claim_text")
+                    or merged_claim.get("claim_text")
+                    or ""
+                ),
+                "review_note": _normalize_text(live_payload.get("review_note") or ""),
+                "quality_flags": _coerce_string_list(live_payload.get("quality_flags")),
+                "reject_reason": _normalize_text(
+                    live_payload.get("reject_reason") or ""
+                ),
+            }
+            if review["decision"] == "reject":
+                review["final_claim_text"] = ""
+            review["metadata_overrides"] = _singleton_review_metadata_overrides(
+                merged_claim=merged_claim,
+                final_claim_text=review["final_claim_text"],
+                quality_flags=review["quality_flags"],
             )
-            source_claim_id = str(member_claims[0]["claim"].get("claim_id") or "")
-            review_note = f"Live L2 review executed for singleton cluster {merged_claim.get('phase1b_cluster_id') or ''}; authoritative final_claim_text preserved deterministic singleton surface from {source_claim_id}."
-            if decision == "reject" and reject_reason:
-                review_note += f" reject_reason={reject_reason}."
-            return {
-                "review": {
-                    "decision": decision,
-                    "final_claim_text": final_claim_text,
-                    "review_note": review_note,
-                    "quality_flags": _coerce_string_list(
-                        live_payload.get("quality_flags")
-                    ),
-                    "reject_reason": reject_reason,
-                }
-            }, metadata
+            return {"review": review}, metadata
         return {"review": live_payload}, metadata
     merged_text = _normalize_text(merged_claim.get("claim_text") or "")
     merged_sentences = _split_claim_sentences(merged_text)
@@ -1824,6 +1888,7 @@ def run_architecture_pipeline(
                 review_id=review_id,
                 decision=decision,
                 cluster_relation_semantics=cluster_relation_semantics,
+                review_metadata_overrides=review.get("metadata_overrides") or {},
             )
             projected_final_claims[paper_id].append(projected_claim)
             final_evidence_counter[paper_id] += 1

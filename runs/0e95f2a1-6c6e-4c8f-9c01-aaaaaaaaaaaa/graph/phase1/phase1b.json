@@ -22,7 +22,7 @@
     "coverage_gap_count": 14,
     "cross_cluster_count": 12
   },
-  "generated_at": "2026-04-10T00:50:24Z",
+  "generated_at": "2026-04-10T01:11:30Z",
   "coverage_gaps": [
     {
       "score": 0.409,
@@ -2395,6 +2395,6 @@
     "phase": "phase1",
     "artifact_name": "graph/phase1b",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-10T00:50:24Z"
+    "generated_at": "2026-04-10T01:11:30Z"
   }
 }
