@@ -2639,6 +2639,21 @@ def _build_structured_phase0_payloads(
             return (0, priority)
         return (1 if priority > 0 else 0, priority)
 
+    global_text_candidates = sorted(
+        text_rows_by_block,
+        key=lambda block_id: (
+            -_section_strength(block_id)[0],
+            -_section_strength(block_id)[1],
+            str(block_id),
+        ),
+    )
+
+    def _fallback_section_anchor() -> tuple[str | None, str, bool]:
+        best_block_id = next(iter(global_text_candidates), None)
+        if best_block_id and best_block_id in text_rows_by_block:
+            return best_block_id, "UNRESOLVED", True
+        return None, "UNRESOLVED", True
+
     def _resolve_section_anchor(
         *,
         source_block_id: str | None,
@@ -2658,7 +2673,7 @@ def _build_structured_phase0_payloads(
                     text_rows_by_block[source_block_id].section_type,
                     True,
                 )
-            return None, "UNRESOLVED", True
+            return _fallback_section_anchor()
         candidates = page_text_positions.get(int(page_index)) or []
         if not candidates:
             if source_block_id and source_block_id in text_rows_by_block:
@@ -2667,7 +2682,7 @@ def _build_structured_phase0_payloads(
                     text_rows_by_block[source_block_id].section_type,
                     True,
                 )
-            return None, "UNRESOLVED", True
+            return _fallback_section_anchor()
         ranked: list[tuple[tuple[int, int, int], str]] = []
         for position, candidate_block_id in candidates:
             strength, priority = _section_strength(candidate_block_id)
@@ -2685,7 +2700,7 @@ def _build_structured_phase0_payloads(
                 best_row.section_type if not degraded else "UNRESOLVED",
                 degraded,
             )
-        return None, "UNRESOLVED", True
+        return _fallback_section_anchor()
 
     paragraphs = []
     sections = []
