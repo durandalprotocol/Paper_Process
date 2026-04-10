@@ -68,6 +68,24 @@ SINGLETON_SIG_RESET_FLAGS = {
     "significance_not_applicable",
     "significance_unsupported",
 }
+REVIEW_RELEASE_READY = "ready"
+REVIEW_RELEASE_WITHHOLD_SPLIT = "withhold_split"
+REVIEW_RELEASE_WITHHOLD_RECALL = "withhold_recall"
+REVIEW_RELEASE_WITHHOLD_UNRESOLVED = "withhold_unresolved"
+REVIEW_RELEASE_REJECTED = "rejected"
+REVIEW_RELEASE_SPLIT_FLAGS = {
+    "non_atomic",
+    "not_atomic",
+    "non_atomic_claim",
+    "non_atomic_multi_claim",
+    "non_atomic_multiple_results",
+    "needs_claim_splitting",
+    "slightly_non_atomic",
+}
+REVIEW_RELEASE_RECALL_FLAGS = {
+    "insufficient_recall_support",
+    "needs_recall",
+}
 
 
 def _normalize_text(value: str) -> str:
@@ -459,6 +477,54 @@ def _singleton_review_metadata_overrides(
         overrides.setdefault("sig_flag", "not_applicable")
         overrides.setdefault("strength", "preliminary")
     return overrides
+
+
+def _resolve_review_release_contract(
+    *,
+    decision: str,
+    quality_flags: list[str],
+    parsed_release_status: Any,
+    parsed_needs_recall: Any,
+    final_claim_text: str,
+    merged_claim_text: str,
+) -> dict[str, Any]:
+    normalized_decision = str(decision or "pass").strip().lower()
+    flags = {str(item).strip().lower() for item in quality_flags if str(item).strip()}
+    requested_status = str(parsed_release_status or "").strip().lower()
+    needs_recall = bool(parsed_needs_recall)
+    allowed_statuses = {
+        REVIEW_RELEASE_READY,
+        REVIEW_RELEASE_WITHHOLD_SPLIT,
+        REVIEW_RELEASE_WITHHOLD_RECALL,
+        REVIEW_RELEASE_WITHHOLD_UNRESOLVED,
+        REVIEW_RELEASE_REJECTED,
+    }
+    if normalized_decision == "reject":
+        status = REVIEW_RELEASE_REJECTED
+    elif requested_status in allowed_statuses:
+        status = requested_status
+    elif needs_recall or flags & REVIEW_RELEASE_RECALL_FLAGS:
+        status = REVIEW_RELEASE_WITHHOLD_RECALL
+    elif flags & REVIEW_RELEASE_SPLIT_FLAGS:
+        status = REVIEW_RELEASE_WITHHOLD_SPLIT
+    elif normalized_decision == "revise" and _normalize_text(
+        final_claim_text
+    ) != _normalize_text(merged_claim_text):
+        status = REVIEW_RELEASE_READY
+    elif normalized_decision == "pass":
+        status = REVIEW_RELEASE_READY
+    else:
+        status = REVIEW_RELEASE_WITHHOLD_UNRESOLVED
+    if status == REVIEW_RELEASE_REJECTED:
+        needs_recall = needs_recall or "insufficient_recall_support" in flags
+    elif status == REVIEW_RELEASE_WITHHOLD_RECALL:
+        needs_recall = True
+    ready_for_release = status == REVIEW_RELEASE_READY
+    return {
+        "release_status": status,
+        "ready_for_release": ready_for_release,
+        "needs_recall": needs_recall,
+    }
 
 
 def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
@@ -1305,7 +1371,9 @@ def _live_review_payload(
         config_groups=config_groups,
         system_prompt=(
             "You are the ReviewApplication L2 gate. Return JSON only. Review for "
-            "faithfulness, evidence support, and atomicity. verdict must be pass, revise, or reject."
+            "faithfulness, evidence support, and atomicity. verdict must be pass, revise, or reject. "
+            "release_status must be one of ready, withhold_split, withhold_recall, or withhold_unresolved. "
+            "Use ready only when final_claim_text is already dedup-ready as a standalone reviewed claim."
         ),
         user_prompt=json.dumps(
             {
@@ -1316,6 +1384,8 @@ def _live_review_payload(
                     "review_note",
                     "quality_flags",
                     "reject_reason",
+                    "release_status",
+                    "needs_recall",
                 ],
                 "merged_claim": {
                     "claim_text": _normalize_text(merged_claim.get("claim_text") or ""),
@@ -1367,6 +1437,16 @@ def _live_review_payload(
         payload["final_claim_text"] = ""
     elif not payload["final_claim_text"]:
         return None, metadata
+    payload.update(
+        _resolve_review_release_contract(
+            decision=verdict,
+            quality_flags=payload["quality_flags"],
+            parsed_release_status=parsed.get("release_status"),
+            parsed_needs_recall=parsed.get("needs_recall"),
+            final_claim_text=payload["final_claim_text"],
+            merged_claim_text=_normalize_text(merged_claim.get("claim_text") or ""),
+        )
+    )
     return payload, metadata
 
 
@@ -1477,9 +1557,26 @@ def _review_with_l2(
                 "reject_reason": _normalize_text(
                     live_payload.get("reject_reason") or ""
                 ),
+                "release_status": str(
+                    live_payload.get("release_status") or REVIEW_RELEASE_READY
+                ),
+                "ready_for_release": bool(live_payload.get("ready_for_release", True)),
+                "needs_recall": bool(live_payload.get("needs_recall")),
             }
             if review["decision"] == "reject":
                 review["final_claim_text"] = ""
+            review.update(
+                _resolve_review_release_contract(
+                    decision=review["decision"],
+                    quality_flags=review["quality_flags"],
+                    parsed_release_status=review.get("release_status"),
+                    parsed_needs_recall=review.get("needs_recall"),
+                    final_claim_text=review["final_claim_text"],
+                    merged_claim_text=_normalize_text(
+                        merged_claim.get("claim_text") or ""
+                    ),
+                )
+            )
             review["metadata_overrides"] = _singleton_review_metadata_overrides(
                 merged_claim=merged_claim,
                 final_claim_text=review["final_claim_text"],
@@ -1586,15 +1683,24 @@ def _review_with_l2(
         or metadata.get("route", {}).get("reason")
         or "authoritative_deterministic_review"
     )
-    return {
-        "review": {
-            "decision": decision,
-            "final_claim_text": final_claim_text,
-            "review_note": review_note,
-            "quality_flags": quality_flags,
-            "reject_reason": reject_reason,
-        }
-    }, metadata
+    review = {
+        "decision": decision,
+        "final_claim_text": final_claim_text,
+        "review_note": review_note,
+        "quality_flags": quality_flags,
+        "reject_reason": reject_reason,
+    }
+    review.update(
+        _resolve_review_release_contract(
+            decision=decision,
+            quality_flags=quality_flags,
+            parsed_release_status=None,
+            parsed_needs_recall=(reject_reason == "insufficient_recall_support"),
+            final_claim_text=final_claim_text,
+            merged_claim_text=merged_text,
+        )
+    )
+    return {"review": review}, metadata
 
 
 def _resolve_l2_cluster_parallelism(
@@ -1829,6 +1935,16 @@ def run_architecture_pipeline(
         decision = str(review.get("decision") or "pass").lower()
         if decision not in {"pass", "revise", "reject"}:
             decision = "pass"
+        release_status = str(
+            review.get("release_status")
+            or (
+                REVIEW_RELEASE_REJECTED
+                if decision == "reject"
+                else REVIEW_RELEASE_READY
+            )
+        )
+        ready_for_release = bool(review.get("ready_for_release"))
+        needs_recall = bool(review.get("needs_recall"))
         final_claim_text = _normalize_text(
             review.get("final_claim_text") or merged_claim["claim_text"]
         )
@@ -1846,6 +1962,9 @@ def run_architecture_pipeline(
                 "decision": decision,
                 "reject_reason": _normalize_text(review.get("reject_reason") or ""),
                 "used_live_route": bool(review_meta.get("used_live_route")),
+                "release_status": release_status,
+                "ready_for_release": ready_for_release,
+                "needs_recall": needs_recall,
                 "quality_flags": [
                     str(item)
                     for item in (review.get("quality_flags") or [])
@@ -1863,10 +1982,13 @@ def run_architecture_pipeline(
                 or "No review note provided.",
                 "reject_reason": _normalize_text(review.get("reject_reason") or ""),
                 "final_claim_text": final_claim_text,
+                "release_status": release_status,
+                "ready_for_release": ready_for_release,
+                "needs_recall": needs_recall,
                 "source_papers": merged_claim["source_papers"],
             }
         )
-        if decision == "reject":
+        if decision == "reject" or not ready_for_release:
             continue
 
         entity_seed = sorted(

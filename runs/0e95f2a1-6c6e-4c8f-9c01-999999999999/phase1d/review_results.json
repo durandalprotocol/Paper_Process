@@ -2,170 +2,209 @@
   {
     "decision": "revise",
     "review_id": "review:001",
+    "needs_recall": false,
     "quality_flags": [
-      "supported_by_exact_quote",
-      "prospective_design_not_result",
+      "prospective_study_design_not_outcome",
       "overstated_efficacy_metadata",
-      "sig_flag_inappropriate",
-      "atomic"
+      "sig_flag_unsupported",
+      "direction_unsupported"
     ],
     "reject_reason": "",
+    "release_status": "withhold_unresolved",
     "merged_claim_id": "merged:001",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:001"
   },
   {
     "decision": "revise",
     "review_id": "review:002",
+    "needs_recall": false,
     "quality_flags": [
-      "non_atomic",
-      "future_or_ongoing_not_results",
-      "claim_type_mismatch",
-      "significance_unsupported",
-      "direction_unsupported"
+      "non_atomic_multiple_claims",
+      "metadata_direction_not_supported",
+      "metadata_significance_not_supported",
+      "ongoing_trial_not_results"
     ],
     "reject_reason": "",
+    "release_status": "withhold_split",
     "merged_claim_id": "merged:002",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:002"
   },
   {
     "decision": "revise",
     "review_id": "review:003",
+    "needs_recall": true,
     "quality_flags": [
-      "partial_evidence_in_recalls",
-      "missing_full_support_for_false_discovery_clause",
-      "minor_precision_issue"
+      "single_source_only",
+      "needs_protocol_framing",
+      "recall_partial_for_full_clause",
+      "not_dedup_ready"
     ],
     "reject_reason": "",
+    "release_status": "withhold_recall",
     "merged_claim_id": "merged:003",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:003"
   },
   {
     "decision": "revise",
     "review_id": "review:004",
+    "needs_recall": false,
     "quality_flags": [
-      "non_atomic_multi_claim",
-      "partial_evidence_in_recalls",
+      "non_atomic",
+      "partial_evidence_support",
+      "speculative_language",
       "metadata_direction_mismatch",
-      "contains_speculative_future_claim"
+      "contains_multiple_studies"
     ],
     "reject_reason": "",
+    "release_status": "withhold_split",
     "merged_claim_id": "merged:004",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:004"
   },
   {
     "decision": "revise",
     "review_id": "review:005",
+    "needs_recall": false,
     "quality_flags": [
       "non_atomic",
-      "claim_type_mismatch",
-      "truncated_evidence",
-      "contains_unsupported_subclaims"
+      "truncated_quote",
+      "includes_unsupported_comparative_claims",
+      "fragmented_lead_in"
     ],
     "reject_reason": "",
+    "release_status": "withhold_split",
     "merged_claim_id": "merged:005",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:005"
   },
   {
     "decision": "revise",
     "review_id": "review:006",
+    "needs_recall": true,
     "quality_flags": [
-      "non_atomic_claim",
-      "insufficient_evidence_support",
-      "claim_metadata_mismatch",
-      "mixed_background_and_protocol_content",
-      "needs_claim_splitting"
+      "non_atomic_multiple_claims",
+      "partial_evidence_support",
+      "unsupported_guideline_statement_in_recalls",
+      "unsupported_quantitative_effect_in_recalls",
+      "contains_study_design_and_background_mixed"
     ],
     "reject_reason": "",
+    "release_status": "withhold_split",
     "merged_claim_id": "merged:006",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:006"
   },
   {
     "decision": "revise",
     "review_id": "review:007",
+    "needs_recall": true,
     "quality_flags": [
       "non_atomic_multiple_results",
-      "text_noise_or_ocr_artifact",
-      "incomplete_sentence_fragment",
-      "directly_supported_by_recall"
+      "truncated_incomplete_sentence",
+      "ocr_noise",
+      "partial_recall_support",
+      "not_dedup_ready"
     ],
     "reject_reason": "",
+    "release_status": "withhold_split",
     "merged_claim_id": "merged:007",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:007"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:008",
-    "quality_flags": [],
+    "needs_recall": true,
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "recall_evidence_incomplete",
+      "atomic"
+    ],
     "reject_reason": "",
+    "release_status": "withhold_recall",
     "merged_claim_id": "merged:008",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:008"
   },
   {
     "decision": "revise",
     "review_id": "review:009",
+    "needs_recall": false,
     "quality_flags": [
-      "supported_by_exact_quote",
-      "claim_type_mislabeled",
+      "claim_type_mismatch",
       "direction_not_applicable",
       "significance_not_applicable",
-      "protocol_design_not_result",
-      "slightly_non_atomic"
+      "strength_not_applicable"
     ],
     "reject_reason": "",
+    "release_status": "ready",
     "merged_claim_id": "merged:009",
     "used_live_route": true,
+    "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:009"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:010",
+    "needs_recall": false,
     "quality_flags": [
-      "direct_quote_supported",
-      "faithful_to_source",
-      "protocol_description",
-      "slightly_multi_part_but_acceptable"
+      "non_atomic_original",
+      "protocol_design_claim",
+      "faithful_to_source"
     ],
     "reject_reason": "",
+    "release_status": "withhold_split",
     "merged_claim_id": "merged:010",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:010"
   },
   {
     "decision": "revise",
     "review_id": "review:011",
+    "needs_recall": false,
     "quality_flags": [
-      "non_atomic",
-      "assumption_vs_result",
-      "partial_evidence_support",
-      "comparison_needs_clarification",
-      "overstates_significance"
+      "not_atomic",
+      "planning_assumption_not_result",
+      "contains_multiple_numeric_claims",
+      "comparison_to_prior_trials_embedded",
+      "sig_flag_inappropriate",
+      "text_corruption_or_punctuation_issue"
     ],
     "reject_reason": "",
+    "release_status": "withhold_split",
     "merged_claim_id": "merged:011",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:011"
   },
   {
     "decision": "revise",
     "review_id": "review:012",
+    "needs_recall": false,
     "quality_flags": [
-      "supported_by_quote",
-      "not_atomic",
-      "claim_type_mismatch",
-      "direction_unsupported",
-      "significance_unsupported"
+      "metadata_claim_type_mismatch",
+      "metadata_direction_unsupported",
+      "metadata_significance_unsupported",
+      "design_claim_not_result",
+      "minor_normalization_needed"
     ],
     "reject_reason": "",
+    "release_status": "withhold_unresolved",
     "merged_claim_id": "merged:012",
     "used_live_route": true,
+    "ready_for_release": false,
     "phase1b_cluster_id": "phase1b:cross:012"
   }
 ]
