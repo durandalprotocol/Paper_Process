@@ -2028,16 +2028,13 @@ def _export_phase1_prd_tree(
         item
         for payload in dumped_extraction_payloads.values()
         for item in (
-            payload.get("final_claims")
+            payload.get("phase1d", {}).get("reviewed_claims")
+            or payload.get("reviewed_claims")
+            or payload.get("final_claims")
             or payload.get("phase1d", {}).get("final_claims")
             or payload.get("claims", [])
         )
     ]
-    reviewed_claims.extend(
-        item
-        for payload in dumped_extraction_payloads.values()
-        for item in (payload.get("context_claims") or payload.get("phase1d", {}).get("context_claims") or [])
-    )
     final_claims_only = [
         item
         for payload in dumped_extraction_payloads.values()

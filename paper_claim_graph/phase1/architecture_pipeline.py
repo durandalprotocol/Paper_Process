@@ -1046,7 +1046,8 @@ def _evaluate_final_release_checks(
     *,
     projected_claim: dict[str, Any],
     paper_profile: dict[str, Any],
-    verdict: str,
+    review_verdict: str,
+    review_passed: bool,
     seen_final_claims: set[tuple[str, str, str, str]],
 ) -> tuple[list[dict[str, Any]], bool]:
     allowed_roles = {
@@ -1077,7 +1078,9 @@ def _evaluate_final_release_checks(
         {
             "name": FINAL_GATE_EVIDENCE,
             "passed": bool(projected_claim.get("exact_quote"))
-            and bool(projected_claim.get("chunk_id") or projected_claim.get("section_id")),
+            and bool(
+                projected_claim.get("chunk_id") or projected_claim.get("section_id")
+            ),
             "detail": "requires exact_quote plus chunk_id or section_id",
         },
         {
@@ -1089,8 +1092,8 @@ def _evaluate_final_release_checks(
         },
         {
             "name": FINAL_GATE_REVIEW,
-            "passed": verdict == "pass",
-            "detail": f"verdict={verdict}",
+            "passed": review_passed,
+            "detail": f"review_verdict={review_verdict}",
         },
     ]
     dedupe_key = _dedupe_gate_key(projected_claim)
@@ -1106,6 +1109,58 @@ def _evaluate_final_release_checks(
     if passes:
         seen_final_claims.add(dedupe_key)
     return checks, passes
+
+
+def _routes_to_context_layer(
+    *,
+    projected_claim: dict[str, Any],
+    gate_rows: list[dict[str, Any]],
+) -> bool:
+    claim_role = str(projected_claim.get("claim_role") or "")
+    source_scope = str(projected_claim.get("source_scope") or "")
+    ownership_status = str(projected_claim.get("ownership_status") or "")
+    semantic_context = (
+        source_scope != SOURCE_SCOPE_CURRENT
+        or ownership_status != OWNERSHIP_CURRENT
+        or claim_role
+        in {
+            CLAIM_ROLE_CITED_BACKGROUND,
+            CLAIM_ROLE_GUIDELINE_CONTEXT,
+            CLAIM_ROLE_LITERATURE_RATIONALE,
+            CLAIM_ROLE_SPECULATIVE,
+        }
+    )
+    if not semantic_context:
+        return False
+    gate_lookup = {
+        str(item.get("name") or ""): bool(item.get("passed")) for item in gate_rows
+    }
+    required_non_context_gates = {
+        FINAL_GATE_PAPER_GENRE,
+        FINAL_GATE_EVIDENCE,
+        FINAL_GATE_ATOMICITY,
+        FINAL_GATE_REVIEW,
+        FINAL_GATE_DEDUP,
+    }
+    return all(gate_lookup.get(name, False) for name in required_non_context_gates)
+
+
+def _context_reason(projected_claim: dict[str, Any]) -> str:
+    source_scope = str(projected_claim.get("source_scope") or "")
+    claim_role = str(projected_claim.get("claim_role") or "")
+    if source_scope == SOURCE_SCOPE_CITED:
+        return "cited_or_guideline_context"
+    if source_scope == SOURCE_SCOPE_MIXED:
+        return "mixed_or_speculative_context"
+    if claim_role in {
+        CLAIM_ROLE_CITED_BACKGROUND,
+        CLAIM_ROLE_GUIDELINE_CONTEXT,
+        CLAIM_ROLE_LITERATURE_RATIONALE,
+    }:
+        return "background_context"
+    if claim_role == CLAIM_ROLE_SPECULATIVE:
+        return "speculative_context"
+    return "semantic_context"
 
 
 def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
@@ -1515,7 +1570,9 @@ def _paper_abstract_from_phase0(phase0: dict[str, Any]) -> str:
     return _normalize_text(" ".join(snippets))[:1500]
 
 
-def _paper_headings_from_phase0(phase0: dict[str, Any], *, limit: int = 20) -> list[str]:
+def _paper_headings_from_phase0(
+    phase0: dict[str, Any], *, limit: int = 20
+) -> list[str]:
     headings: list[str] = []
     for section in _paper_sections(phase0):
         heading = _normalize_text(section.get("heading") or "")
@@ -1578,7 +1635,10 @@ def _heuristic_paper_genre(title: str, abstract: str, headings: list[str]) -> st
         return PAPER_GENRE_EDITORIAL
     if "methods" in text and "study design" in text and "results" not in text:
         return PAPER_GENRE_METHODS
-    if any(marker in text for marker in ["cohort", "registry", "retrospective", "observational"]):
+    if any(
+        marker in text
+        for marker in ["cohort", "registry", "retrospective", "observational"]
+    ):
         return PAPER_GENRE_OBSERVATIONAL
     if any(
         marker in text
@@ -1714,7 +1774,11 @@ def _live_paper_profile(
         "paper_genre": paper_genre,
         "paper_primary_evidence_mode": str(
             parsed.get("paper_primary_evidence_mode")
-            or ("design_only" if paper_genre == PAPER_GENRE_PROTOCOL else "primary_results")
+            or (
+                "design_only"
+                if paper_genre == PAPER_GENRE_PROTOCOL
+                else "primary_results"
+            )
         ),
         "allowed_final_claim_roles": _allowed_final_claim_roles(paper_genre),
         "background_claim_policy": (
@@ -1770,9 +1834,13 @@ def _classify_claim_identity(
     ]
     current_alias_hit = any(alias.lower() in lower for alias in current_aliases)
     cited_alias = _find_cited_study_alias(text, current_aliases)
-    cited_signal = bool(cited_alias) or any(
+    background_surface_signal = any(
         pattern.search(text) for pattern in BACKGROUND_STUDY_PATTERNS
     )
+    guideline_signal = any(
+        marker in lower for marker in ["guideline", "recommended in"]
+    )
+    cited_signal = bool(cited_alias) or background_surface_signal
     protocol_signal = any(pattern.search(text) for pattern in PROTOCOL_DESIGN_PATTERNS)
 
     if paper_genre == PAPER_GENRE_PROTOCOL:
@@ -1780,7 +1848,9 @@ def _classify_claim_identity(
             claim_role = CLAIM_ROLE_CITED_BACKGROUND
             source_scope = SOURCE_SCOPE_CITED
             ownership_status = OWNERSHIP_CITED
-        elif any(marker in lower for marker in ["hypothes", "expect that", "we expect"]):
+        elif any(
+            marker in lower for marker in ["hypothes", "expect that", "we expect"]
+        ):
             claim_role = CLAIM_ROLE_HYPOTHESIS
             source_scope = SOURCE_SCOPE_CURRENT
             ownership_status = OWNERSHIP_CURRENT
@@ -1800,7 +1870,15 @@ def _classify_claim_identity(
             source_scope = SOURCE_SCOPE_CURRENT
             ownership_status = OWNERSHIP_CURRENT
         elif any(
-            marker in lower for marker in ["aims:", "objective", "objectives", "will assess", "will evaluate", "is investigating whether"]
+            marker in lower
+            for marker in [
+                "aims:",
+                "objective",
+                "objectives",
+                "will assess",
+                "will evaluate",
+                "is investigating whether",
+            ]
         ):
             claim_role = CLAIM_ROLE_OBJECTIVE
             source_scope = SOURCE_SCOPE_CURRENT
@@ -1810,15 +1888,26 @@ def _classify_claim_identity(
             source_scope = SOURCE_SCOPE_CURRENT
             ownership_status = OWNERSHIP_CURRENT
     else:
-        if cited_signal and section_type in {"INTRO", "DISCUSSION", "ABSTRACT"} and not current_alias_hit:
-            claim_role = CLAIM_ROLE_CITED_BACKGROUND
-            source_scope = SOURCE_SCOPE_CITED
-            ownership_status = OWNERSHIP_CITED
-        elif any(marker in lower for marker in ["guideline", "recommended in"]):
+        if guideline_signal and not current_alias_hit:
             claim_role = CLAIM_ROLE_GUIDELINE_CONTEXT
             source_scope = SOURCE_SCOPE_CITED
             ownership_status = OWNERSHIP_CITED
-        elif any(marker in lower for marker in ["may", "might", "could", "will help", "may improve"]) and section_type in {"DISCUSSION", "CONCLUSION"}:
+        elif bool(cited_alias) and not current_alias_hit:
+            claim_role = CLAIM_ROLE_CITED_BACKGROUND
+            source_scope = SOURCE_SCOPE_CITED
+            ownership_status = OWNERSHIP_CITED
+        elif (
+            cited_signal
+            and section_type in {"INTRO", "DISCUSSION", "ABSTRACT"}
+            and not current_alias_hit
+        ):
+            claim_role = CLAIM_ROLE_CITED_BACKGROUND
+            source_scope = SOURCE_SCOPE_CITED
+            ownership_status = OWNERSHIP_CITED
+        elif any(
+            marker in lower
+            for marker in ["may", "might", "could", "will help", "may improve"]
+        ) and section_type in {"DISCUSSION", "CONCLUSION"}:
             claim_role = CLAIM_ROLE_SPECULATIVE
             source_scope = SOURCE_SCOPE_MIXED
             ownership_status = OWNERSHIP_MIXED
@@ -1831,7 +1920,10 @@ def _classify_claim_identity(
             source_scope = SOURCE_SCOPE_CURRENT
             ownership_status = OWNERSHIP_CURRENT
 
-    if any(marker in lower for marker in ["weeks", "week ", "years ", "follow-up visits", "study visits"]):
+    if any(
+        marker in lower
+        for marker in ["weeks", "week ", "years ", "follow-up visits", "study visits"]
+    ):
         granularity_level = GRANULARITY_SCHEDULE
     elif any(marker in lower for marker in ["assume", "sample size", "power"]):
         granularity_level = GRANULARITY_ASSUMPTION
@@ -1848,9 +1940,9 @@ def _classify_claim_identity(
         family_root = cited_alias
     else:
         family_root = "context"
-    claim_family_id = (
-        f"{family_root}:{claim_role}:{granularity_level}".replace(" ", "_").lower()
-    )
+    claim_family_id = f"{family_root}:{claim_role}:{granularity_level}".replace(
+        " ", "_"
+    ).lower()
     return {
         "paper_genre": paper_genre,
         "claim_role": claim_role,
@@ -2852,6 +2944,9 @@ def run_architecture_pipeline(
     review_notes = []
     normalization_log = []
     final_release_checks: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
+    projected_reviewed_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(
+        list
+    )
     projected_final_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     projected_final_evidences: defaultdict[str, list[dict[str, Any]]] = defaultdict(
         list
@@ -2982,13 +3077,8 @@ def run_architecture_pipeline(
         final_claim_text = _normalize_text(
             review.get("final_claim_text") or merged_claim["claim_text"]
         )
-        verdict = (
-            "reject"
-            if decision == "reject"
-            else "pass"
-            if ready_for_release
-            else "blocked"
-        )
+        review_verdict = decision
+        review_passed = decision != "reject"
         cluster_relation_semantics = _build_cluster_relation_semantics(
             merged_claim=merged_claim,
             member_claims=member_claims,
@@ -3000,7 +3090,8 @@ def run_architecture_pipeline(
                 "merged_claim_id": merged_claim_id,
                 "phase1b_cluster_id": cluster_id,
                 "decision": decision,
-                "verdict": verdict,
+                "verdict": review_verdict,
+                "review_passed": review_passed,
                 "reject_reason": _normalize_text(review.get("reject_reason") or ""),
                 "used_live_route": bool(review_meta.get("used_live_route")),
                 "release_status": release_status,
@@ -3020,7 +3111,8 @@ def run_architecture_pipeline(
                 "merged_claim_id": merged_claim_id,
                 "phase1b_cluster_id": cluster_id,
                 "decision": decision,
-                "verdict": verdict,
+                "verdict": review_verdict,
+                "review_passed": review_passed,
                 "note": _normalize_text(review.get("review_note") or "")
                 or "No review note provided.",
                 "reject_reason": _normalize_text(review.get("reject_reason") or ""),
@@ -3032,7 +3124,7 @@ def run_architecture_pipeline(
                 "source_papers": merged_claim["source_papers"],
             }
         )
-        if verdict != "pass":
+        if not review_passed:
             continue
 
         entity_seed = sorted(
@@ -3050,7 +3142,10 @@ def run_architecture_pipeline(
             ]
         for paper_id in merged_claim["source_papers"]:
             member = _best_member_claim(member_claims, paper_id)
-            paper_profile = paper_profiles.get(paper_id, _paper_profile_fallback(paper_id, phase0_by_paper.get(paper_id, {})))
+            paper_profile = paper_profiles.get(
+                paper_id,
+                _paper_profile_fallback(paper_id, phase0_by_paper.get(paper_id, {})),
+            )
             for release_claim in release_claims:
                 child_text = _normalize_text(release_claim.get("claim_text") or "")
                 child_relation_semantics = _build_cluster_relation_semantics(
@@ -3071,7 +3166,7 @@ def run_architecture_pipeline(
                     merged_claim_id=merged_claim_id,
                     review_id=review_id,
                     decision=decision,
-                    verdict=verdict,
+                    verdict=review_verdict,
                     cluster_relation_semantics=child_relation_semantics,
                     paper_profile=paper_profile,
                     review_metadata_overrides={
@@ -3088,10 +3183,18 @@ def run_architecture_pipeline(
                 projected_claim["completion_action"] = str(
                     release_claim.get("completion_action") or "review_ready_passthrough"
                 )
+                projected_reviewed_claims[paper_id].append(
+                    {
+                        **projected_claim,
+                        "review_ready_for_release": ready_for_release,
+                        "review_release_status": release_status,
+                    }
+                )
                 gate_rows, ready_for_final = _evaluate_final_release_checks(
                     projected_claim=projected_claim,
                     paper_profile=paper_profile,
-                    verdict=verdict,
+                    review_verdict=review_verdict,
+                    review_passed=review_passed,
                     seen_final_claims=seen_final_claims,
                 )
                 projected_claim["final_release_checks"] = gate_rows
@@ -3126,7 +3229,7 @@ def run_architecture_pipeline(
                     "location_hint": member["claim"].get("section_id")
                     or member["claim"].get("chunk_id")
                     or "unknown",
-                    "confidence": 0.9 if verdict == "pass" else 0.78,
+                    "confidence": 0.9 if review_passed else 0.78,
                     "review_id": review_id,
                 }
                 if ready_for_final:
@@ -3139,7 +3242,10 @@ def run_architecture_pipeline(
                             **evidence_payload,
                         }
                     )
-                else:
+                elif _routes_to_context_layer(
+                    projected_claim=projected_claim,
+                    gate_rows=gate_rows,
+                ):
                     context_claim_counter[paper_id] += 1
                     context_claim_id = (
                         f"{paper_id}:context:{context_claim_counter[paper_id]:03d}"
@@ -3148,7 +3254,7 @@ def run_architecture_pipeline(
                         {
                             **projected_claim,
                             "claim_id": context_claim_id,
-                            "context_reason": "failed_final_release_gate",
+                            "context_reason": _context_reason(projected_claim),
                             "linked_final_candidate_id": final_claim_id,
                         }
                     )
@@ -3160,6 +3266,7 @@ def run_architecture_pipeline(
                             **evidence_payload,
                         }
                     )
+                else:
                     continue
                 entity_payload = extract_entities(
                     {"items": [projected_claim]},
@@ -3228,6 +3335,9 @@ def run_architecture_pipeline(
         "review_results": review_results,
         "review_notes": review_notes,
         "normalization_log": normalization_log,
+        "reviewed_claims": [
+            item for items in projected_reviewed_claims.values() for item in items
+        ],
         "final_release_checks": [
             item for items in final_release_checks.values() for item in items
         ],
@@ -3249,6 +3359,9 @@ def run_architecture_pipeline(
         "summary": {
             "review_result_count": len(review_results),
             "review_note_count": len(review_notes),
+            "reviewed_claim_count": sum(
+                len(items) for items in projected_reviewed_claims.values()
+            ),
             "final_release_check_count": sum(
                 len(items) for items in final_release_checks.values()
             ),
@@ -3312,6 +3425,7 @@ def run_architecture_pipeline(
                 "review_notes": [
                     item for item in review_notes if paper_id in item["source_papers"]
                 ],
+                "reviewed_claims": projected_reviewed_claims[paper_id],
                 "final_release_checks": final_release_checks[paper_id],
                 "final_claims": projected_final_claims[paper_id],
                 "final_evidences": projected_final_evidences[paper_id],
