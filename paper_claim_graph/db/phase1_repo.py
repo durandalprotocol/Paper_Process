@@ -149,6 +149,16 @@ class Phase1Repository(BaseRepository):
             final_claims = phase1d.get("final_claims") or []
             final_evidences = phase1d.get("final_evidences") or []
             final_entities = phase1d.get("final_entities") or []
+            missing_authority_claims = [
+                str(item.get("claim_id") or "")
+                for item in final_claims
+                if not str(item.get("relation_authority_lane") or "").strip()
+            ]
+            if missing_authority_claims:
+                raise RuntimeError(
+                    "Phase1 authoritative final claims missing relation authority lane for "
+                    f"run_id={run_id} paper_id={paper_id}: {missing_authority_claims}."
+                )
             claims_by_paper[paper_id] = {
                 "items": final_claims,
                 "route": extraction.get("route", {}),

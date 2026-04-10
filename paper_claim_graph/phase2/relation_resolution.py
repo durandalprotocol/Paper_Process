@@ -18,6 +18,23 @@ from paper_claim_graph.providers.openai_compatible import (
 )
 
 VALID_RELATIONS = {"AGREE", "CONTRADICT", "REFINE", "INDEPENDENT"}
+RELATION_AUTHORITY_LANE_DEFAULTS = {
+    "authoritative_included": {
+        "relation_authority_included": True,
+        "relation_authority_phase2_reviewable": True,
+        "relation_authority_category": "authoritative_included",
+    },
+    "triage_reviewable": {
+        "relation_authority_included": False,
+        "relation_authority_phase2_reviewable": True,
+        "relation_authority_category": "needs_authoritative_triage",
+    },
+    "excluded": {
+        "relation_authority_included": False,
+        "relation_authority_phase2_reviewable": False,
+        "relation_authority_category": "excluded",
+    },
+}
 DEFAULT_L2_RELATION_PARALLELISM = max(
     1, int(os.environ.get("PAPER_CLAIM_GRAPH_L2_RELATION_PARALLELISM") or 64)
 )
@@ -434,21 +451,23 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
 def claim_is_eligible_for_cross_paper(
     claim: dict[str, Any], semantics: dict[str, Any] | None = None
 ) -> bool:
-    authority_lane = str(
-        claim.get("relation_authority_lane")
-        or (
-            "triage_reviewable"
-            if claim.get("relation_authority_category") == "needs_authoritative_triage"
-            else "authoritative_included"
-            if claim.get("relation_authority_included", True)
-            else "excluded"
+    if claim.get("phase2_relation_contract_valid") is False:
+        return False
+    authority_lane = str(claim.get("relation_authority_lane") or "").strip()
+    if authority_lane not in RELATION_AUTHORITY_LANE_DEFAULTS:
+        return False
+    if authority_lane == "excluded":
+        return False
+    phase2_reviewable_raw = claim.get("relation_authority_phase2_reviewable")
+    if isinstance(phase2_reviewable_raw, bool):
+        phase2_reviewable = phase2_reviewable_raw
+    else:
+        phase2_reviewable = bool(
+            RELATION_AUTHORITY_LANE_DEFAULTS[authority_lane][
+                "relation_authority_phase2_reviewable"
+            ]
         )
-    )
-    phase2_reviewable = bool(
-        claim.get("relation_authority_phase2_reviewable", False)
-        or authority_lane == "triage_reviewable"
-    )
-    if claim.get("relation_authority_included") is False and not phase2_reviewable:
+    if not phase2_reviewable:
         return False
     section_type = str(claim.get("section_type") or "OTHER").upper()
     semantics = semantics or extract_relation_semantics(claim)
@@ -479,34 +498,44 @@ def claim_is_eligible_for_cross_paper(
 
 
 def _preserve_relation_authority_fields(claim: dict[str, Any]) -> dict[str, Any]:
-    lane = str(claim.get("relation_authority_lane") or "")
-    category = str(claim.get("relation_authority_category") or "")
+    lane = str(claim.get("relation_authority_lane") or "").strip()
+    category = str(claim.get("relation_authority_category") or "").strip()
+    contract_issues: list[str] = []
+    contract_warnings: list[str] = []
+    lane_defaults = RELATION_AUTHORITY_LANE_DEFAULTS.get(lane)
+    if lane_defaults is None:
+        contract_issues.append("missing_or_invalid_relation_authority_lane")
+        lane_defaults = RELATION_AUTHORITY_LANE_DEFAULTS["excluded"]
     included_raw = claim.get("relation_authority_included")
-    included = (
-        lane == "authoritative_included" if included_raw is None else bool(included_raw)
-    )
-    if not lane:
-        lane = (
-            "triage_reviewable"
-            if category == "needs_authoritative_triage"
-            else "authoritative_included"
-            if included
-            else "excluded"
-        )
+    if isinstance(included_raw, bool):
+        included = included_raw
+    else:
+        included = bool(lane_defaults["relation_authority_included"])
+        contract_warnings.append("missing_relation_authority_included")
     phase2_reviewable_raw = claim.get("relation_authority_phase2_reviewable")
-    phase2_reviewable = (
-        bool(phase2_reviewable_raw)
-        if phase2_reviewable_raw is not None
-        else lane == "triage_reviewable" or category == "needs_authoritative_triage"
-    )
+    if isinstance(phase2_reviewable_raw, bool):
+        phase2_reviewable = phase2_reviewable_raw
+    else:
+        phase2_reviewable = bool(lane_defaults["relation_authority_phase2_reviewable"])
+        contract_warnings.append("missing_relation_authority_phase2_reviewable")
     if not category:
-        category = (
-            "authoritative_included"
-            if lane == "authoritative_included"
-            else "needs_authoritative_triage"
-            if lane == "triage_reviewable"
-            else "excluded"
-        )
+        category = str(lane_defaults["relation_authority_category"])
+        contract_warnings.append("missing_relation_authority_category")
+    expected_included = bool(lane_defaults["relation_authority_included"])
+    expected_reviewable = bool(lane_defaults["relation_authority_phase2_reviewable"])
+    expected_category = str(lane_defaults["relation_authority_category"])
+    if lane in RELATION_AUTHORITY_LANE_DEFAULTS and included != expected_included:
+        contract_issues.append("relation_authority_lane_included_mismatch")
+    if (
+        lane in RELATION_AUTHORITY_LANE_DEFAULTS
+        and phase2_reviewable != expected_reviewable
+    ):
+        contract_issues.append("relation_authority_lane_reviewable_mismatch")
+    if (
+        lane in {"authoritative_included", "triage_reviewable"}
+        and category != expected_category
+    ):
+        contract_issues.append("relation_authority_lane_category_mismatch")
     return {
         "relation_authority_included": included,
         "relation_authority_lane": lane,
@@ -516,6 +545,9 @@ def _preserve_relation_authority_fields(claim: dict[str, Any]) -> dict[str, Any]
         "relation_authority_explanation": str(
             claim.get("relation_authority_explanation") or ""
         ),
+        "phase2_relation_contract_valid": not contract_issues,
+        "phase2_relation_contract_issues": contract_issues,
+        "phase2_relation_contract_warnings": contract_warnings,
     }
 
 
@@ -747,23 +779,31 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "normalized_text": normalized_text,
         "theme_bucket": theme_bucket,
         "relation_authority_included": bool(
-            authority_fields.get("relation_authority_included", True)
+            authority_fields.get("relation_authority_included", False)
         ),
         "relation_authority_lane": str(
-            authority_fields.get("relation_authority_lane") or "authoritative_included"
+            authority_fields.get("relation_authority_lane") or "excluded"
         ),
         "relation_authority_phase2_reviewable": bool(
             authority_fields.get("relation_authority_phase2_reviewable", False)
         ),
         "relation_authority_category": str(
-            authority_fields.get("relation_authority_category")
-            or "authoritative_included"
+            authority_fields.get("relation_authority_category") or "excluded"
         ),
         "relation_authority_reason": str(
             authority_fields.get("relation_authority_reason") or ""
         ),
         "relation_authority_explanation": str(
             authority_fields.get("relation_authority_explanation") or ""
+        ),
+        "phase2_relation_contract_valid": bool(
+            authority_fields.get("phase2_relation_contract_valid", False)
+        ),
+        "phase2_relation_contract_issues": list(
+            authority_fields.get("phase2_relation_contract_issues") or []
+        ),
+        "phase2_relation_contract_warnings": list(
+            authority_fields.get("phase2_relation_contract_warnings") or []
         ),
         "phase2_relation_diagnostic_bucket": str(
             phase2_diagnostics.get("phase2_relation_diagnostic_bucket") or ""
