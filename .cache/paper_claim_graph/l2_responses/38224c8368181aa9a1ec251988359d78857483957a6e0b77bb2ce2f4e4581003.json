@@ -1,0 +1,28 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE) efficacy trial evaluating a 52-week plant-based intensive lifestyle intervention targeting >=15% weight loss versus standard of care for diabetes remission in 160 adults with early type 2 diabetes and obesity, with post-intervention follow-up at years 2 and 5.",
+    "review_note": "The core trial-design description is directly and fully supported by the cited source text. However, the merged claim is not atomic because it bundles multiple protocol/design elements: study design, intervention duration/type, weight-loss target, comparator, remission objective, sample size, population, and follow-up schedule. Also, the metadata labels are misaligned: this is a study-design/protocol statement rather than an efficacy result, so direction='positive' and sig_flag='significant' are unsupported. Revise classification and consider splitting into separate atomic claims if needed.",
+    "quality_flags": [
+      "supported_by_quote",
+      "not_atomic",
+      "claim_type_mismatch",
+      "direction_unsupported",
+      "significance_unsupported"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0211ac4c2890d72d0169d8493fb05881949c38abe19e77cf0c",
+    "usage": {
+      "prompt_tokens": 1704,
+      "completion_tokens": 239,
+      "total_tokens": 1943
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

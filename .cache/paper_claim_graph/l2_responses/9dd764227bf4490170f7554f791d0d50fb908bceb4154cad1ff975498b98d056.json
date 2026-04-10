@@ -1,0 +1,27 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "The passage states that the DPP promotes 5-7% weight loss through physical activity and a 26-module behaviour-change curriculum, and that this was associated with 58% lower T2D incidence after 2.8 years; it also states LOOK AHEAD reported 11% remission at 1 year, behavioural techniques such as social support/problem-solving/goal setting improved glycemic control, and that innovative plant-based substitute foods may reduce feasibility barriers for participants unfamiliar with plant-based diets.",
+    "review_note": "The merged claim is faithful to the quoted source text, but it is not atomic: it combines multiple distinct claims spanning DPP program design, DPP efficacy, LOOK AHEAD remission, behavioural techniques and glycemic control, and a speculative implementation claim about plant-based substitute foods reducing barriers. Evidence support is also uneven in the provided recalls: only the DPP portion is directly visible in the top recall, while the later sentences are only partially or not directly supported here. In addition, the metadata appears inconsistent: direction='negative' does not fit claims describing reduced incidence/improved control/remission. Revise by splitting into separate atomic claims and aligning direction labels.",
+    "quality_flags": [
+      "non_atomic_multi_claim",
+      "partial_evidence_in_recalls",
+      "metadata_direction_mismatch",
+      "contains_speculative_future_claim"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_037ae5b5999322860169d8493fa934819489500a8a36dbce06",
+    "usage": {
+      "prompt_tokens": 2068,
+      "completion_tokens": 283,
+      "total_tokens": 2351
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

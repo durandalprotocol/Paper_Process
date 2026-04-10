@@ -1,0 +1,33 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "claim_text": "In the Diabetes Prevention Program, a behavioral curriculum with increased physical activity promoting 5-7% weight loss was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years; related behavioral change techniques have also been reported to improve glycemic control.",
+    "exact_quote": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the DPP 8 7 and to remission (11%) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89",
+    "claim_type": "efficacy",
+    "direction": "negative",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      "Diabetes Prevention Program (DPP)",
+      "LOOK AHEAD",
+      "type 2 diabetes",
+      "behavioral change techniques",
+      "physical activity",
+      "glycemic control"
+    ],
+    "validation_notes": "Single-claim cluster. Preserved the reported outcomes and timeframes from the source text. The passage contains multiple related effects: reduced T2D incidence in DPP, remission in LOOK AHEAD, and improved glycemic control with behavioral techniques. No additional evidence was introduced. Direction retained from input metadata even though the text describes beneficial outcomes.",
+    "merge_reason": "Only one member claim was provided, so the merged output is a refinement of that claim with scope limited to the explicitly quoted behavioral-intervention outcomes."
+  },
+  "usage": {
+    "response_id": "resp_0c72a4955ac8d7630169d8472152a08195b28b2b38eb92fcc4",
+    "usage": {
+      "prompt_tokens": 1400,
+      "completion_tokens": 382,
+      "total_tokens": 1782
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

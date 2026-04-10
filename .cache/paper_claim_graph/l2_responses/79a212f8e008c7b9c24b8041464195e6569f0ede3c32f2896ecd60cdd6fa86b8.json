@@ -1,0 +1,28 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "The study assumes a 46% diabetes remission rate in the intervention arm, consistent with DiRECT, and a higher control-arm remission rate of 18% and ≥15% weight loss rate of 5%, compared with lower rates seen in prior remission trials such as DIADEM-I.",
+    "review_note": "The merged claim is mostly faithful to the quoted source text, but it mixes projected/assumed trial event rates with historical comparisons and contains multiple subclaims. Evidence supports that these are assumed sample-size/planning estimates rather than observed study results. The claim should be rewritten to make the prospective/assumptive nature explicit and to separate remission and weight-loss assumptions if needed. Also, the comparison to DIADEM-I is only partially supported in the recalled evidence: DIADEM-I remission of 61% is shown, but the lower comparator values '12%' and '1%' are not directly evidenced in the provided recalls.",
+    "quality_flags": [
+      "non_atomic",
+      "assumption_vs_result",
+      "partial_evidence_support",
+      "comparison_needs_clarification",
+      "overstates_significance"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0cfc1d153687c1ac0169d8493f9f808196a7b543ada1978d51",
+    "usage": {
+      "prompt_tokens": 1901,
+      "completion_tokens": 260,
+      "total_tokens": 2161
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

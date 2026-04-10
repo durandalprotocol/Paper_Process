@@ -1,0 +1,26 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Control arm participants will attend 7 follow-up study visits scheduled at weeks 0, 12, 28, 40, and 52, and at years 2 and 5.",
+    "review_note": "The merged claim is faithful to the supporting member claim and preserves the same visit schedule and count. The wording change from 'Control participants' to 'Control arm participants' is acceptable. 'Follow-up study visits' is slightly more interpretive than the source's 'study visits ... for follow-up,' but remains supported. The claim is atomic because it expresses one protocol schedule statement.",
+    "quality_flags": [
+      "supported_by_exact_member_quote",
+      "atomic",
+      "minor_paraphrase"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0d256859d8ff0ce90169d7c44fce008196bc09ce6efa7b43d5",
+    "usage": {
+      "prompt_tokens": 1596,
+      "completion_tokens": 156,
+      "total_tokens": 1752
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

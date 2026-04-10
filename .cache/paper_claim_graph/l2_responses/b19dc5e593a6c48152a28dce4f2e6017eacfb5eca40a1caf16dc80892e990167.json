@@ -1,0 +1,32 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "claim_text": "The REPAIR trial is designed to evaluate whether a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard care, can achieve diabetes remission in a multi-ethnic Canadian population with early type 2 diabetes and obesity.",
+    "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "not_applicable",
+    "entities": {
+      "intervention": "52-week plant-based intensive lifestyle intervention targeting >=15% weight loss",
+      "comparator": "standard of care",
+      "outcome": "diabetes remission",
+      "population": "160 adults with early type 2 diabetes and obesity in a multi-ethnic Canadian population",
+      "trial_name": "REPAIR trial"
+    },
+    "validation_notes": "This is a study-design/aim statement rather than a reported result. The source supports that the trial will evaluate efficacy, includes the comparator, target weight loss, duration, and population with early T2D and obesity. The 'multi-ethnic Canadian population' wording is supported by the member claim, but the strongest exact supporting quote in recalls does not include 'multi-ethnic'; therefore it is retained only in the merged claim text where already present in the member claim, while the exact_quote is limited to directly supported design language. Statistical significance is not applicable because no outcomes are reported.",
+    "merge_reason": "Single-claim cluster refined to align the claim with directly supported protocol language from the recalled text, preserving scope as a planned efficacy assessment rather than an observed effect."
+  },
+  "usage": {
+    "response_id": "resp_0ae8277eae8fb5a00169d8472400b881958d6a024f5f740792",
+    "usage": {
+      "prompt_tokens": 1172,
+      "completion_tokens": 431,
+      "total_tokens": 1603
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

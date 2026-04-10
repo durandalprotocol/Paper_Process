@@ -1,0 +1,26 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "The REPAIR trial is a prospective, randomised, parallel 2-arm, open-label, blinded-endpoint efficacy trial.",
+    "review_note": "The merged claim is faithful to the strongest supporting recall, which explicitly states 'prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE) efficacy trial.' The added term 'parallel' is supported by evidence even though it is absent from the member claim. The claim is atomic and does not add unsupported outcomes or interpretations.",
+    "quality_flags": [
+      "supported_by_exact_recall",
+      "member_claim_understates_design_detail",
+      "atomic"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0acf25111f02cde00169d8472e36f88194bcec4eabb898900f",
+    "usage": {
+      "prompt_tokens": 1534,
+      "completion_tokens": 163,
+      "total_tokens": 1697
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

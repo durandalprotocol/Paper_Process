@@ -1,0 +1,27 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines. Intervention participants will attend 22 study visits: weekly until week 2, 2-weekly until week 20, 4-weekly until week 52 and at years 2 and 5 for follow-up.",
+    "review_note": "The merged claim is directly supported by the provided evidence and matches the source text nearly verbatim. It is faithful to the protocol-style language ('will receive', 'will attend') and does not overstate outcomes. The claim is reasonably atomic as a single intervention-description statement, though it contains two closely related components: intervention content and visit schedule.",
+    "quality_flags": [
+      "direct_quote_supported",
+      "faithful_to_source",
+      "protocol_description",
+      "slightly_multi_part_but_acceptable"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_03ac7ef722a583e10169d8493faf0c8197a0962d1865d53f30",
+    "usage": {
+      "prompt_tokens": 1744,
+      "completion_tokens": 218,
+      "total_tokens": 1962
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "In the REPAIR trial, participants are randomized to standard of care or to a 2-phase plant-based intensive lifestyle intervention targeting at least 15% weight loss, consisting of a 12-week total diet meal replacement phase followed by a 40-week maintenance phase with a plant-based dietary pattern, a 16-week structured exercise program, and a 52-week sustainable behavior change curriculum.",
+    "exact_quote": "They will be randomised to standard of care or a 2-phase ILI targeting>=15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
+    "claim_type": "study_design",
+    "direction": "neutral",
+    "strength": "moderate",
+    "sig_flag": "not_applicable",
+    "entities": [
+      "REPAIR trial",
+      "participants",
+      "standard of care",
+      "2-phase intensive lifestyle intervention",
+      "plant-based total diet meal replacement",
+      "plant-based dietary pattern",
+      "structured exercise program",
+      "sustainable behaviour change curriculum",
+      ">=15% weight loss"
+    ],
+    "validation_notes": "The source text describes trial design and intervention assignment, not an observed efficacy outcome. Therefore the original member claim's efficacy/positive/significant framing is not supported by the quoted evidence. Recall chunks and figure text corroborate the intervention components and timing.",
+    "merge_reason": "Single-claim cluster refined to align claim type and inference level with the actual evidence: an intervention description within a randomized trial protocol rather than demonstrated treatment benefit."
+  },
+  "usage": {
+    "response_id": "resp_0780d776d654aec90169d7c47bbce88196bd5fe64e7d3eb34c",
+    "usage": {
+      "prompt_tokens": 1294,
+      "completion_tokens": 373,
+      "total_tokens": 1667
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

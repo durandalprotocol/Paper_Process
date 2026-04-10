@@ -1,0 +1,22 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "The primary and key secondary outcomes will be tested hierarchically: if the primary remission outcome is significant, the key secondary outcome of the proportion achieving >=15% weight loss will be assessed without correction for false discovery.",
+    "review_note": "Faithful and well supported. The merged claim is effectively identical to the member claim and closely matches the quoted source language. Evidence in recalls also supports the hierarchical testing framework. The claim is atomic enough as a single statistical testing rule linking the primary and key secondary outcomes.",
+    "quality_flags": [],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_05f3df8d843afd790169d7c48cfb348196ae881f9fb92ec376",
+    "usage": {
+      "prompt_tokens": 1557,
+      "completion_tokens": 125,
+      "total_tokens": 1682
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

@@ -12,7 +12,7 @@ sub_semantic: SemanticDeduplication
 
 ## 模块定位
 
-`SemanticDeduplication` 负责对已经通过 `ReviewApplication` 放行的 reviewed claims 做最后一轮语义去重，输出供 ClaimRelationBuild 建图使用的唯一正式 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication`，同时保留完整 dedup lineage。
+`SemanticDeduplication` 负责对已经通过 `ReviewApplication` 放行、且在 `final_release_checks_review_application` 中被标记为 ready for final 的 reviewed claims 做最后一轮语义去重，输出供 ClaimRelationBuild 建图使用的唯一正式 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication`，同时保留完整 dedup lineage。`context_claims_reference_context` 作为平行上下文层保留，不参与当前论文正式 final claim 集合的去重闭环。
 
 本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；candidate 对使用 `claim_a_id / claim_b_id`，最终 claim / evidence 使用正式的 `claim_text / content / chunk_id / location / provenance_refs` 口径。
 
@@ -27,14 +27,30 @@ sub_semantic: SemanticDeduplication
 
 - `reviewed_claims_review_application[]`
 - `reviewed_evidences_review_application[]`
+- `final_release_checks_review_application[]`
 - `claim_vectors_embedding_cluster_recall`（若需要可复用 `EmbeddingClusterRecall` 的向量并重算 final claim 向量）
+
+## 模块边界
+
+本模块负责：
+
+- 仅在 final-eligible reviewed claim 子集内部做 candidate generation 与语义去重
+- 生成 dedup log、dedup lineage 与 authoritative final claim/evidence 集合
+
+本模块不负责：
+
+- 决定 `verdict`
+- 决定 `release_status`
+- 把 context claim 重新提升为 final claim
+- 重写 `paper_genre / claim_role / source_scope` 的共享定义
 
 ## 核心任务
 
-1. 识别 final claims 中仍然存在的语义重复项
-2. 决定 keep / merge / keep_both
-3. 形成 dedup log，保留去重前后 lineage
-4. 输出最终供 ClaimRelationBuild 使用的 `final_claims_semantic_deduplication[]` 语义去重视图
+1. 基于 `final_release_checks_review_application` 过滤出 final-eligible reviewed claim 子集
+2. 识别该 final 子集中仍然存在的语义重复项
+3. 决定 keep / merge / keep_both
+4. 形成 dedup log，保留去重前后 lineage
+5. 输出最终供 ClaimRelationBuild 使用的 `final_claims_semantic_deduplication[]` 语义去重视图
 
 ## 输出对象
 
@@ -66,11 +82,16 @@ sub_semantic: SemanticDeduplication
   reviewed_claim_id,
   claim_text,
   claim_type,
+  claim_role,
+  source_scope,
+  claim_family_id,
+  granularity_level,
   direction,
   strength,
   sig_flag,
   evidence_level,
   study_design,
+  paper_genre,
   exact_quote,
   source_papers: [],
   dedup_group_id,
@@ -99,12 +120,20 @@ sub_semantic: SemanticDeduplication
 ## 数据流
 
 ```text
-reviewed_claims_review_application[]
+reviewed_claims_review_application[] + final_release_checks_review_application[]
+  -> filter ready_for_final reviewed subset
   -> candidate generation
   -> L2 semantic judgment
   -> dedup_actions_semantic_deduplication[]
   -> final_claims_semantic_deduplication / final_evidences_semantic_deduplication
 ```
+
+## 输入与输出边界
+
+- `SemanticDeduplication` 只消费通过 final release gate 的 reviewed claim；不得混入 `context_claims_reference_context`。
+- dedup 的职责是 final 集合内部唯一化，而不是重新决定 review 是否通过。
+- dedup 失败时允许保守保留多条 final-eligible claim，但必须留下显式 dedup log；不得静默吞掉 claim。
+- `ClaimRelationBuild`、`ReportAssemble` 的 authoritative final claim 默认只读取 `final_claims_semantic_deduplication`，不得回退读取 broader reviewed set。
 
 ## 数据库写入
 
@@ -116,10 +145,6 @@ reviewed_claims_review_application[]
 - `final_claims_semantic_deduplication`
 - `final_evidences_semantic_deduplication`
 
-### 建议关键列
-- `dedup_candidates_semantic_deduplication(candidate_id, run_id, claim_a_id, claim_b_id, similarity, candidate_reason)`
-- `dedup_actions_semantic_deduplication(dedup_action_id, run_id, candidate_id, action, kept_final_claim_id, removed_final_claim_id, reasoning)`
-
 ## 幂等设计
 
 - candidate 唯一键建议：`(run_id, min(claim_a_id, claim_b_id), max(claim_a_id, claim_b_id))`
@@ -130,6 +155,7 @@ reviewed_claims_review_application[]
 
 - dedup 判断失败：允许保守保留两条 claim，但必须打 `dedup_unresolved`
 - 不允许在不确定时直接删除一条 final claim
+- 不允许从 `context_claims_reference_context` 中补拉对象进入 final set 作为临时兜底
 
 ## 下游消费者
 
@@ -141,6 +167,7 @@ reviewed_claims_review_application[]
 - 去重要减少重复，但不能损失语义边界
 - 所有去重动作必须可回溯
 - ClaimRelationBuild 看到的 active final claim 集合必须与 dedup log 一致
+- dedup 后的 authoritative final set 必须仍然保留 `claim_role / source_scope / paper_genre / claim_family_id / granularity_level` 等分类字段
 
 ## authority 来源
 

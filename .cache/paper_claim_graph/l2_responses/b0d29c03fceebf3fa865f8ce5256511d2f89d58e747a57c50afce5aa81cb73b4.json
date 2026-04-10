@@ -1,0 +1,34 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "Intensive lifestyle interventions for type 2 diabetes remission have reported positive remission rates across trials, including 46% at 12 months and 36% at 24 months in DiRECT, higher remission among those achieving at least 15 kg weight loss, and replication-study remission rates of 61% at 12 months in DIADEM-I, 39% at 12 months in STANDby, and 32% among completers of the NHS Type 2 Diabetes Path to Remission Programme.",
+    "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved>=q 1 5 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months 17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      "DiRECT trial",
+      "DIADEM-I",
+      "STANDby trial",
+      "National Health Service Type 2 Diabetes Path to Remission Programme",
+      "type 2 diabetes",
+      "intensive lifestyle interventions",
+      "weight loss"
+    ],
+    "validation_notes": "Single-claim cluster. The source text reports descriptive remission percentages from multiple studies and a service programme; no direct statistical test is quoted, so 'significant' is inherited from the member claim rather than newly established from the excerpt. Scope should remain limited to reported remission outcomes and completers where specified.",
+    "merge_reason": "No cross-paper merge required because the cluster contains one member claim. Refined into a cleaner composite claim that preserves the reported study-specific remission rates, timepoints, and the condition of achieving at least 15 kg weight loss."
+  },
+  "usage": {
+    "response_id": "resp_010c2b27c82455a70169d7c43ee1408196b04e0a1d6cce1389",
+    "usage": {
+      "prompt_tokens": 1388,
+      "completion_tokens": 471,
+      "total_tokens": 1859
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

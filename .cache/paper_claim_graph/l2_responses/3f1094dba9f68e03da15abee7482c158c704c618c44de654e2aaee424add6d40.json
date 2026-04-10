@@ -1,0 +1,30 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "The quoted passage reports multiple distinct remission outcomes: DiRECT achieved 46% remission at 12 months and 36% at 24 months, with remission exceeding 80% among participants who lost at least 15 kg; DIADEM-I reported 61% remission at 12 months; STANDby reported 39% remission at 12 months; and the NHS Type 2 Diabetes Path to Remission Programme reported 32% remission among 12-month completers.",
+    "review_note": "The source support is only partial and the current merged claim is not dedup-ready. The text is truncated ('If the REPAIR trial demonstrates effective and'), contains OCR/noise corruption ('>=q 1 5 ~ k g'), and bundles several separate study/program results into one non-atomic claim. Recall evidence clearly supports the DiRECT figures and partially supports the surrounding context, but the provided recalls do not fully verify the DIADEM-I, STANDby, and NHS programme figures in the same level of detail. Split into atomic claims and remove the incomplete REPAIR fragment before release.",
+    "quality_flags": [
+      "non_atomic_multiple_results",
+      "truncated_incomplete_sentence",
+      "ocr_noise",
+      "partial_recall_support",
+      "not_dedup_ready"
+    ],
+    "reject_reason": "",
+    "release_status": "withhold_split",
+    "needs_recall": true
+  },
+  "usage": {
+    "response_id": "resp_0bc333d79fe35f2a0169d8527f1d3c819388cec6a03dca71f8",
+    "usage": {
+      "prompt_tokens": 2052,
+      "completion_tokens": 311,
+      "total_tokens": 2363
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

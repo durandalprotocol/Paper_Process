@@ -14,6 +14,12 @@ outputs:
 
 本文档是正式对象命名、对象生命周期与阶段归属的唯一汇总口径；各阶段 `index.md` 与模块 `数据库写入` 章节只保留引用，不再重复定义对象生命周期。共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [shared-semantics.md](./shared-semantics.md) 为准；各对象的 PostgreSQL 表与字段定义统一以《PSQL-Schema-Registry.md》为准。为降低查阅成本，统一注册文档仍只保留这一份，但在文档内部按大阶段分组展示。
 
+## 使用规则
+
+- 本文档只回答三类问题：对象在哪一层、生命周期是什么、下游能否把它当正式结果消费。
+- 字段定义、字段边界与禁止混淆项不在本文重写，统一回到 [shared-semantics.md](./shared-semantics.md)。
+- 表结构、字段类型、主键与索引不在本文展开，统一回到 [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md)。
+
 ## PaperIntake
 
 | 对象 | 对象生命周期 | 相关阶段 |
@@ -58,7 +64,8 @@ outputs:
 
 | 对象 | 对象生命周期 | 相关阶段 |
 |---|---|---|
-| `raw_claims_wide_recall` | 中间 / 宽口径 claim 候选层 | `FinalClaimExtract` -> `EmbeddingClusterRecall` / `MergeRefinement` |
+| `paper_profiles_document_typing` | 正式 / 论文级语义画像层 / 不直接作为 claim 结果消费 | `FinalClaimExtract` -> `ReviewApplication` / `SemanticDeduplication` / `ReportAssemble` |
+| `raw_claims_wide_recall` | 中间 / 宽口径 claim 候选层 / 不得直接作为正式 claim 消费 | `FinalClaimExtract` -> `EmbeddingClusterRecall` / `MergeRefinement` |
 | `evidence_candidates_wide_recall` | 中间 / 宽口径 evidence 候选层 | `FinalClaimExtract` -> `MergeRefinement` / `ReviewApplication` |
 | `entity_mentions_wide_recall` | 中间 / 宽口径实体候选层 | `FinalClaimExtract` -> `ClaimNormalization` |
 | `claim_statistics_wide_recall` | 中间 / 宽召回统计与质量观测层 | `FinalClaimExtract` -> 审计 / 调参 |
@@ -81,23 +88,45 @@ outputs:
 | `entity_aliases_claim_normalization` | 辅助 / 附属于 `entity_registry_claim_normalization` | `FinalClaimExtract` -> 规范化 / 审计 |
 | `entity_registry_claim_links_claim_normalization` | 中间 / 实体到 claim 关联层 | `FinalClaimExtract` -> `ClaimRelationBuild` / 审计 |
 | `review_recalls_review_application` | 中间 / 审核输入召回层 | `FinalClaimExtract` -> `ReviewApplication` |
-| `review_results_review_application` | 中间 / 审核判定层 | `FinalClaimExtract` -> `SemanticDeduplication` |
+| `review_results_review_application` | 中间 / 审核判定层 / 只给出 review 裁决，不直接代表 final release | `FinalClaimExtract` -> `SemanticDeduplication` |
 | `review_quality_flags_review_application` | 辅助 / 附属于 `review_results_review_application` | `FinalClaimExtract` -> 审计 |
 | `causal_language_flags_review_application` | 辅助 / 附属于 `review_results_review_application` | `FinalClaimExtract` -> 审计 |
 | `population_scope_flags_review_application` | 辅助 / 附属于 `review_results_review_application` | `FinalClaimExtract` -> 审计 |
 | `revision_deltas_review_application` | 辅助 / 附属于 `review_results_review_application` | `FinalClaimExtract` -> 审计 |
 | `review_notes_review_application` | 中间 / 审核说明与问题记录层 | `FinalClaimExtract` -> `FeedbackOrchestration` / 审计 |
-| `reviewed_claims_review_application` | 中间 / 审核放行 claim 层 | `FinalClaimExtract` -> `SemanticDeduplication` |
+| `reviewed_claims_review_application` | 中间 / 审核放行 claim 层 / 可继续处理但不等同最终正式结果 | `FinalClaimExtract` -> `SemanticDeduplication` |
 | `reviewed_evidences_review_application` | 中间 / 审核放行 evidence 层 | `FinalClaimExtract` -> `SemanticDeduplication` |
+| `final_release_checks_review_application` | 中间 / reviewed -> final/context 分流 gate trace 层 | `FinalClaimExtract` -> `SemanticDeduplication` / 审计 |
+| `context_claims_reference_context` | 正式 / 上下文保留 claim 层 / 不进入当前论文 authoritative final set | `FinalClaimExtract` -> `ReportAssemble` / 审计 |
+| `context_evidences_reference_context` | 正式 / context claim evidence 层 / 不参与 final claim 建图闭环 | `FinalClaimExtract` -> `ReportAssemble` / 审计 |
 | `dedup_candidates_semantic_deduplication` | 中间 / 去重候选层 | `FinalClaimExtract` -> `SemanticDeduplication` |
 | `dedup_actions_semantic_deduplication` | 中间 / 去重判定日志层 | `FinalClaimExtract` -> 审计 / lineage 重建 |
 | `dedup_groups_semantic_deduplication` | 中间 / 去重分组 lineage 层 | `FinalClaimExtract` -> `final_*` 重建 |
 | `dedup_group_members_semantic_deduplication` | 辅助 / 附属于 `dedup_groups_semantic_deduplication` | `FinalClaimExtract` -> 审计 |
 | `dedup_decisions_semantic_deduplication` | 辅助 / 附属于 `dedup_groups_semantic_deduplication` | `FinalClaimExtract` -> 审计 |
 | `dedup_removals_semantic_deduplication` | 中间 / 去重移除 lineage 层 | `FinalClaimExtract` -> 审计 / `final_*` 重建 |
-| `final_claims_semantic_deduplication` | 正式 / 唯一 final claim 层 | `FinalClaimExtract` -> `ClaimRelationBuild` / `ReportAssemble` |
-| `final_evidences_semantic_deduplication` | 正式 / 唯一 final evidence 层 | `FinalClaimExtract` -> `ClaimRelationBuild` / `ReportAssemble` |
+| `final_claims_semantic_deduplication` | 正式 / authoritative final claim 层 | `FinalClaimExtract` -> `ClaimRelationBuild` / `ReportAssemble` |
+| `final_evidences_semantic_deduplication` | 正式 / authoritative final evidence 层 | `FinalClaimExtract` -> `ClaimRelationBuild` / `ReportAssemble` |
 | `final_statistics` | 辅助 / 附属于 `final_claims_semantic_deduplication` | `FinalClaimExtract` -> 审计 |
+
+## FinalClaimExtract 对象流转约束
+
+```text
+raw_claims/evidence_candidates
+  -> merged_claims
+  -> normalized_claims
+  -> review_results + reviewed_claims/reviewed_evidences
+  -> final_release_checks
+  -> (a) context_claims/context_evidences
+     or
+     (b) dedup_candidates -> final_claims/final_evidences
+```
+
+- `raw_claims_wide_recall`、`merged_claims_merge_refinement`、`normalized_claims_claim_normalization` 都属于中间层，不得被下游直接当成 authoritative final claim 集合消费。
+- `reviewed_claims_review_application` 表示“已经过 review，可以继续进入 release 判断”的对象层；它本身不承诺一定能进入 `final_claims_semantic_deduplication`。
+- `final_release_checks_review_application` 负责记录 reviewed claim 被送往 final 还是 context 的 gate 轨迹；它是分流记录，不是新的正式 claim 表。
+- `context_claims_reference_context` / `context_evidences_reference_context` 是正式保留层，用于 report、audit、lineage 追踪；它们不得被 `ClaimRelationBuild` 当成当前论文正式结论集输入。
+- `SemanticDeduplication` 只应消费 final-eligible reviewed claim 子集；不得把 context claim 重新提升为 authoritative final claim。
 
 ## ClaimRelationBuild
 

@@ -1,0 +1,29 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "Participants will be randomised to standard of care or a 2-phase plant-based intensive lifestyle intervention targeting >=15% weight loss, consisting of a 12-week total diet replacement phase followed by a 40-week maintenance phase with a plant-based dietary pattern, a 16-week structured exercise program, and a 52-week sustainable behaviour change curriculum.",
+    "review_note": "The text is directly supported by the quoted protocol description and recalls, but it is not an efficacy finding. It describes study design/intervention allocation rather than a demonstrated positive significant outcome. Revise metadata to a study design/intervention description claim, and avoid efficacy/direction/significance labeling. The intervention description is mostly atomic, though it bundles several components of one intervention arm.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "claim_type_mislabeled",
+      "direction_not_applicable",
+      "significance_not_applicable",
+      "protocol_design_not_result",
+      "slightly_non_atomic"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0601b3641c3e990d0169d8493fa84c8190a649d51844e00325",
+    "usage": {
+      "prompt_tokens": 1766,
+      "completion_tokens": 232,
+      "total_tokens": 1998
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

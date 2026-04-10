@@ -1,0 +1,27 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Intensive lifestyle interventions modeled on DiRECT and targeting at least 15 kg or 15% weight loss are described as less invasive alternatives to metabolic surgery for diabetes remission and, compared with metabolic surgery, have lower rates of serious adverse events.",
+    "review_note": "The merged claim is faithful to the quoted source text. The evidence explicitly supports two linked assertions: (1) ILIs targeting >=15 kg or 15% weight loss are recognized as less invasive alternatives to metabolic surgery for remission, and (2) compared with metabolic surgery, these interventions have lower serious adverse event rates (10% vs 62%). The claim is reasonably atomic as a compound comparison within one intervention-vs-surgery framing. Minor issue: the text says 'described as'/'recognized as' rather than proving comparative invasiveness directly, so the current wording is appropriately cautious.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "comparison_supported",
+      "compound_but_coherent",
+      "wording_is_cautious"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_01a1517bcea3b9d80169d847335ed08197836b3c8e309b08bc",
+    "usage": {
+      "prompt_tokens": 1953,
+      "completion_tokens": 217,
+      "total_tokens": 2170
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

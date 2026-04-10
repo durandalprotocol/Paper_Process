@@ -1,0 +1,26 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "In the REPAIR trial, participants are randomized to standard of care or to a 2-phase intensive lifestyle intervention targeting at least 15% weight loss, consisting of a 12-week plant-based total diet meal replacement phase followed by a 40-week weight-loss maintenance phase on a plant-based dietary pattern, combined with a 16-week structured exercise program and a 52-week sustainable behavior change curriculum.",
+    "review_note": "The merged claim is largely faithful to the quoted source and supported by the evidence recalls. However, it lightly paraphrases key intervention details and should preserve the source wording more closely: the source says 'intensive lifestyle intervention' and 'plant-based total diet meal replacement,' and specifies a '52-week (19-session) sustainable behaviour change curriculum.' The current wording is mostly atomic, but because it bundles multiple intervention components, exact phrasing is important to avoid drift. Also, the underlying member claim metadata appears misclassified as efficacy/positive/significant for a study design description rather than a result.",
+    "quality_flags": [
+      "paraphrase_needs_tightening",
+      "multi_component_claim",
+      "member_claim_metadata_mismatch"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0f9899c366dd7d1e0169d8473b4c98819487a012e717793f50",
+    "usage": {
+      "prompt_tokens": 1763,
+      "completion_tokens": 268,
+      "total_tokens": 2031
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

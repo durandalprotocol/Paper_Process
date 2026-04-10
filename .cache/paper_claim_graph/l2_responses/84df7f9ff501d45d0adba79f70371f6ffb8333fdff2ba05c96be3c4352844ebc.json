@@ -1,0 +1,27 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Prior intensive lifestyle intervention trials for type 2 diabetes remission reported substantial 12- and 24-month remission rates, including 46% at 12 months and 36% at 24 months in DiRECT, with remission exceeding 80% among participants achieving at least 15 kg weight loss; replication studies reported 61% remission at 12 months in DIADEM-I, 39% at 12 months in STANDby, and 32% remission after 12 months in the NHS Type 2 Diabetes Path to Remission Programme.",
+    "review_note": "The merged claim is faithful to the provided exact quote and recall evidence. All numeric remission rates and study names are directly supported by the source text. The claim is somewhat dense but remains a single coherent efficacy summary about prior lifestyle intervention remission outcomes, so atomicity is acceptable. Minor normalization of the OCR-corrupted '>=q 1 5 ~ k g' to 'at least 15 kg' is appropriate.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "supported_by_recall",
+      "minor_ocr_normalization",
+      "acceptable_atomicity"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0f8a91f388b6ccb90169d8473db80c8190ae3ef9cc6b537274",
+    "usage": {
+      "prompt_tokens": 1955,
+      "completion_tokens": 265,
+      "total_tokens": 2220
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

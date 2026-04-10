@@ -1,0 +1,38 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "claim_text": "In the REPAIR trial, participants are randomized to standard of care or to a 2-phase plant-based intensive lifestyle intervention targeting at least 15% weight loss, consisting of a 12-week total diet replacement phase followed by a 40-week maintenance phase with a plant-based dietary pattern, a 16-week structured exercise program, and a 52-week behavior change curriculum.",
+    "exact_quote": "They will be randomised to standard of care or a 2-phase ILI targeting>=15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
+    "claim_type": "study_design",
+    "direction": "neutral",
+    "strength": "moderate",
+    "sig_flag": "not_applicable",
+    "entities": {
+      "trial": "REPAIR trial",
+      "population": "160 adults with early type 2 diabetes (<6 years) and obesity",
+      "intervention": "2-phase plant-based intensive lifestyle intervention",
+      "comparator": "standard of care",
+      "components": [
+        "12-week plant-based total diet meal replacement weight loss phase",
+        "40-week plant-based dietary pattern weight loss maintenance phase",
+        "16-week structured exercise program",
+        "52-week (19-session) sustainable behaviour change curriculum"
+      ],
+      "target": ">=15% weight loss"
+    },
+    "validation_notes": "The quoted text describes planned randomization and intervention structure, not observed efficacy outcomes. Therefore the original member claim's efficacy/positive/significant labeling is not supported by the provided evidence and has been refined to a neutral study-design claim. Supporting recall text identifies this as a prospective randomised efficacy trial and repeats the intervention details.",
+    "merge_reason": "Single-claim cluster. Refinement was needed because the source text specifies trial arm design and intervention components rather than reporting a measured beneficial effect or statistical significance."
+  },
+  "usage": {
+    "response_id": "resp_070ac6e6da6b285f0169d84723e9f081949efdec42d893a8ee",
+    "usage": {
+      "prompt_tokens": 1294,
+      "completion_tokens": 443,
+      "total_tokens": 1737
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

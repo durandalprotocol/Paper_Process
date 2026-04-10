@@ -2189,7 +2189,7 @@
       "debug_primary_candidate_sentence_index": 1
     }
   ],
-  "generated_at": "2026-04-10T02:05:41Z",
+  "generated_at": "2026-04-10T02:10:06Z",
   "review_notes": [
     {
       "note": "The claim is generally faithful to the source and framed prospectively, but it is not an efficacy result and should not carry a positive/significant interpretation. Evidence supports that the trial is designed to assess this question, not that effectiveness has been demonstrated. Revised wording makes it a study-design/objective claim and preserves the supported details. Deterministic metadata normalization resolved release readiness.",
@@ -3323,6 +3323,6 @@
     "phase": "phase1",
     "artifact_name": "graph/phase1d",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-10T02:05:41Z"
+    "generated_at": "2026-04-10T02:10:06Z"
   }
 }

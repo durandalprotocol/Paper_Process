@@ -1,0 +1,22 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Participants randomized to the control arm will attend 7 study visits at weeks 0, 12, 28, 40, and 52 and at years 2 and 5 for follow-up.",
+    "review_note": "The merged claim is faithful to the supporting member claim and preserves the same meaning with only minor wording normalization ('randomized' vs 'randomised'). It is atomic, making a single scheduling assertion about control-arm study visits. Evidence support is strong from the member claim's exact quote, which directly states the full visit schedule. Recall evidence is only partial in the provided chunks, but the member claim itself contains an exact matching quote, so the merged claim is adequately supported.",
+    "quality_flags": [],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0e92c3931afb6b0d0169d84735402c81978e6a36e60fc39c1d",
+    "usage": {
+      "prompt_tokens": 1598,
+      "completion_tokens": 163,
+      "total_tokens": 1761
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

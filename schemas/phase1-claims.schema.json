@@ -32,7 +32,15 @@
           "char_end": {"type": "integer", "minimum": 1},
           "degraded": {"type": "boolean"},
           "score": {"type": "number"},
-          "section_type": {"type": "string"}
+          "section_type": {"type": "string"},
+          "paper_genre": {"type": "string"},
+          "claim_role": {"type": "string"},
+          "source_scope": {"type": "string"},
+          "ownership_status": {"type": "string"},
+          "claim_family_id": {"type": "string"},
+          "granularity_level": {"type": "string"},
+          "verdict": {"type": "string"},
+          "final_release_checks": {"type": "array", "items": {"type": "object"}}
         }
       }
     },

@@ -1641,17 +1641,17 @@
     "degraded": false,
     "provider": "opus5",
     "telemetry": {
-      "llm_avg_inflight": 2.183,
+      "llm_avg_inflight": 2.186,
       "queued_chunk_max": 11,
       "api_success_ratio": 1.0,
       "llm_peak_inflight": 6,
       "queue_wait_ms_p95": 0,
       "rescued_chunk_ids": [],
       "retry_count_total": 0,
-      "api_latency_ms_p95": 37,
-      "chunk_avg_inflight": 4.769,
-      "chunk_max_inflight": 11,
-      "paper_duration_sec": 0.342,
+      "api_latency_ms_p95": 38,
+      "chunk_avg_inflight": 4.96,
+      "chunk_max_inflight": 12,
+      "paper_duration_sec": 0.343,
       "rescued_chunk_count": 0,
       "retried_chunk_count": 0,
       "timeout_error_count": 0,
@@ -1660,7 +1660,7 @@
       "priority_chunk_count": 12,
       "provider_error_count": 0,
       "timeout_per_call_sec": 45,
-      "chunk_duration_ms_p95": 76,
+      "chunk_duration_ms_p95": 79,
       "global_llm_call_limit": 128,
       "retry_budget_per_call": 3,
       "rate_limit_error_count": 0,
@@ -10392,7 +10392,7 @@
       "debug_primary_candidate_sentence_index": 1
     }
   ],
-  "generated_at": "2026-04-10T02:05:40Z",
+  "generated_at": "2026-04-10T02:10:05Z",
   "raw_entities": [
     {
       "entity_id": "43f27450-d478-44c8-a971-ab65e99e00b4:entity:001",
@@ -11230,6 +11230,6 @@
     "phase": "phase1",
     "artifact_name": "paper/43f27450-d478-44c8-a971-ab65e99e00b4/extraction",
     "projection_source": "phase1.paper_extractions",
-    "generated_at": "2026-04-10T02:05:40Z"
+    "generated_at": "2026-04-10T02:10:05Z"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "Behavioral intensive lifestyle programs modeled on the Diabetes Prevention Program can achieve modest weight loss and are associated with reduced type 2 diabetes incidence and some remission, with behavioral techniques such as social support, problem-solving, and goal setting also improving glycemic control.",
+    "review_note": "The merged claim is largely faithful to the quoted evidence: the source explicitly states DPP promotes modest weight loss (5–7%), reduced T2D incidence, remission in LOOK AHEAD, and improved glycemic control from behavioral techniques. However, the claim is not fully atomic because it combines multiple distinct outcomes across different studies/interventions (weight loss, incidence reduction, remission, and glycemic control) into one sentence. Also, 'modeled on the Diabetes Prevention Program' is a mild paraphrase; the quote directly names DPP as an example rather than establishing all such programs as equivalent. Consider splitting into separate claims and keeping study-specific outcomes explicit.",
+    "quality_flags": [
+      "non_atomic_multi_outcome",
+      "cross_study_aggregation",
+      "paraphrase_generalization",
+      "member_claim_direction_incorrect"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0524c2241d8e6f3b0169d7c4571504819382c475aefce104ce",
+    "usage": {
+      "prompt_tokens": 1896,
+      "completion_tokens": 258,
+      "total_tokens": 2154
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

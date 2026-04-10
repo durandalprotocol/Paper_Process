@@ -1,0 +1,29 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "The primary and key secondary outcomes will be tested hierarchically: if the primary remission outcome is significant, the key secondary outcome of the proportion achieving >=15% weight loss will be assessed without correction for false discovery.",
+    "exact_quote": "The primary and key secondary outcomes will be assessed hierarchically. If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery.",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      "primary outcome: proportion achieving remission",
+      "key secondary outcome: proportion achieving >=15% weight loss"
+    ],
+    "validation_notes": "Supported by the member claim verbatim and reinforced by recall section:0084:1c6a6d1177d4, which states that the primary and key secondary outcomes will be assessed hierarchically. Additional recalls identify the primary remission outcome and the key secondary >=15% weight loss outcome, but do not extend beyond this analysis-plan statement. This is a statistical testing hierarchy/protocol claim rather than a reported trial result.",
+    "merge_reason": "Single-claim cluster; refined by incorporating directly supported contextual wording from recall evidence while preserving the original conditional scope and avoiding any unstated efficacy result."
+  },
+  "usage": {
+    "response_id": "resp_070f9bf26fc8a2450169d7c43ed71c819780426aadc5d3657a",
+    "usage": {
+      "prompt_tokens": 1145,
+      "completion_tokens": 303,
+      "total_tokens": 1448
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

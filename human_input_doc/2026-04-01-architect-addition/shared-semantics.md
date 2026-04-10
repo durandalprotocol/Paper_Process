@@ -59,8 +59,14 @@ outputs:
 | 审核召回主键 | `review_recall_id` | `id`（在 review recall 表中） | review 输入召回对象主键 |
 | 审核结果主键 | `review_id` | `review_result_id` | 审核结论主键 |
 | 审核结论 | `verdict` | `decision` | 审核放行/拒绝/修订结论 |
+| 审核动作 | `transformation_actions` | `revision_actions`, `apply_actions` | 审核后对 claim 做的 rewrite/split/backfill 等动作集合 |
 | 审核说明主键 | `note_id` | `review_note_id` | review note 主键 |
 | claim 文本 | `claim_text` | `reviewed_claim_text`, `final_claim_text`, `normalized_claim_text`（作为独立正式字段时） | 统一 claim 正文主名；对象前缀由表语义决定 |
+| 论文类型 | `paper_genre` | `document_type`, `paper_type` | 统一表示论文语义画像类型，如 protocol / rct_result / meta_analysis |
+| claim 语义角色 | `claim_role` | `claim_origin_role`, `claim_kind` | 统一表示 claim 在当前论文中的职责，如 primary_finding / method_design / cited_background |
+| claim 来源范围 | `source_scope` | `claim_scope`, `ownership_scope` | 统一表示 claim 属于当前论文、引文论文还是 mixed context |
+| claim 家族 | `claim_family_id` | `semantic_group_id` | 统一表示同一主题/同一设计单元下的多粒度 claim 归属 |
+| 粒度级别 | `granularity_level` | `scope_level` | 统一表示 overview / atomic / detail / schedule / assumption |
 | 证据来源主键 | `original_evidence_id` | `source_evidence_id` | review/final 链路统一引用上游 evidence |
 | 关系对左值 | `claim_a_id` | `final_claim_a` | 跨论文关系/去重候选统一左侧 claim |
 | 关系对右值 | `claim_b_id` | `final_claim_b` | 跨论文关系/去重候选统一右侧 claim |
@@ -72,9 +78,52 @@ outputs:
 ## 共享结构约束
 
 - claim / evidence / relation / report 这类跨阶段核心对象，只要进入正式表，就必须保留稳定主键与可回链字段主名。
+- `final_claims` 只承载当前论文正式放行的 final claim；背景引文或 guideline context 应进入平行 context claim 层，不得与 final claim 混放。
 - canonical parse / physical splitting 层允许继续使用 `source_refs` 表达原始 parse 来源；一旦进入 chunk、review、final evidence 等下游正式消费层，应统一转成 `provenance_refs`。
 - 最终 evidence 层必须能表达 `source_type / source_id / location / exact_quote / provenance_refs` 之一组可复审回链信息，而不能只保留摘要内容。
 - report 主对象只保留最终正式报告所需的稳定字段；排序、段落引用、局部 section 引用优先下沉到 section 层或 refs 字段。
+
+## 核心字段语义边界
+
+### `paper_genre`
+
+- `paper_genre` 是**论文级语义画像字段**，描述整篇 paper 当前被当作什么类型文档看待。
+- 它约束当前论文允许出现哪些 `claim_role` 进入正式 final 流程，但**不直接替代**单条 claim 的 review 结论。
+- 它不是 claim 级标签；同一篇论文内的 claim 不应各自发明不同 `paper_genre`。
+
+### `claim_role`
+
+- `claim_role` 是**claim 在当前论文语境里的职责角色**，回答“这句话在这篇 paper 里扮演什么功能”。
+- 它与 `claim_type` 不同：`claim_type` 更偏向结论性质或证据类型，`claim_role` 更偏向论文内职责。
+- `claim_role` 至少应能稳定区分：
+  - 当前论文正式主张：`primary_finding / method_design / objective / hypothesis / statistical_plan`
+  - 非当前论文正式主张：`cited_background / guideline_context / speculative_implication`
+
+### `source_scope`
+
+- `source_scope` 是**当前 claim 的语义归属范围**，回答“这条 claim 说的是当前论文，还是外部研究/混合上下文”。
+- 它与 `source_papers` 不同：`source_papers` 记录来源链路，`source_scope` 记录语义归属判断。
+- 一条 claim 即使 provenance 回链到了当前 paper 的 chunk，也仍可能因为语义上在转述外部研究而被判定为非 `current_paper`。
+
+### `transformation_actions`
+
+- `transformation_actions` 只记录 review 后对 claim 本体做过的动作，例如 rewrite / split / backfill / metadata normalize。
+- 它是**动作日志**，不是裁决字段；不得拿 `transformation_actions` 直接代替 `verdict` 或 `release_status`。
+- 若 claim 原样通过 review，可以为空；为空不代表没有审过。
+
+### `claim_family_id` 与 `granularity_level`
+
+- `claim_family_id` 用于组织同一主题、同一设计单元、同一背景簇下的多条 claim。
+- `granularity_level` 用于表达同一 claim family 内的粒度差异，例如 overview / atomic / detail / schedule / assumption。
+- 二者用于分组、审计、追踪和 report 组织，**不直接承担 dedup 主键职责**。
+
+## 禁止混淆
+
+- `reviewed_claims` 是 review 后可继续处理的对象层，**不等于** `final_claims`。
+- `final_claims` 是当前论文 authoritative final set，必须是 `reviewed_claims` 的真子集，而不是平行集合。
+- `context_claims` 是平行保留层，**不等于** rejected claims，也不是失败垃圾桶。
+- `verdict=pass` 只表示 review 通过，**不自动等于** ready for final release。
+- `source_scope=current_paper`、角色允许、证据可回链，是进入 final release gate 的必要条件；缺任一项都不得直接进入 `final_claims`。
 
 ## authority 来源
 

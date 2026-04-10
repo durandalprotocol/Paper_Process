@@ -1,0 +1,27 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint efficacy trial evaluating whether a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard of care, can achieve diabetes remission in 160 adults with early type 2 diabetes and obesity, with post-intervention follow-up at years 2 and 5.",
+    "review_note": "The merged claim is largely faithful to the quoted source and supported by recall evidence, especially the exact trial-design sentence. However, it introduces 'multi-ethnic Canadian population,' which is supported by a member claim but not by the provided exact_quote for the merged claim. The claim is also framed as if describing effectiveness in a population, but the source is a trial design/protocol evaluating whether the intervention can achieve remission, not reporting efficacy results. Revise to stay strictly aligned with the protocol wording and avoid unsupported population qualifiers unless directly quoted.",
+    "quality_flags": [
+      "protocol_design_not_outcome",
+      "adds_unsupported_detail_multi_ethnic_canadian",
+      "generally_faithful_to_exact_quote",
+      "atomic_single_study_design_claim"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0f1f0925dc62042a0169d7c49123288190b4c3843c13418021",
+    "usage": {
+      "prompt_tokens": 1633,
+      "completion_tokens": 276,
+      "total_tokens": 1909
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

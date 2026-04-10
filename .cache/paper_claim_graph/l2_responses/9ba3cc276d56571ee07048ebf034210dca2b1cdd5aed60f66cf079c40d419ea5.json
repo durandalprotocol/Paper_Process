@@ -1,0 +1,32 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally and has been shown to lower LDL-C by up to 30%, with cardiometabolic benefits independent of weight loss.",
+    "exact_quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally 13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% among other cardiometabolic benefits independent of weight loss.32",
+    "claim_type": "efficacy",
+    "direction": "negative",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      "Portfolio Diet",
+      "diabetes clinical practice guidelines",
+      "cardiovascular clinical practice guidelines",
+      "low-density lipoprotein-cholesterol (LDL-C)",
+      "cardiometabolic benefits"
+    ],
+    "validation_notes": "Merged claim limited to the substantiated efficacy/guideline statement in the quoted text. Excluded intervention-design details about weight loss phase, weight maintenance phase, digital program support, and permitted traditional/processed plant-based foods because they describe study protocol rather than the same efficacy claim. Recall passages support that the intervention is based on the Portfolio Diet and that plant-based dietary patterns are recommended in guidelines, but they do not independently verify the specific 'up to 30%' LDL-C estimate beyond the quoted claim.",
+    "merge_reason": "Single-claim cluster with one coherent efficacy statement. Refinement removes adjacent protocol details to preserve a focused claim and evidence boundary."
+  },
+  "usage": {
+    "response_id": "resp_09c35159fe16d98e0169d7c43ecde88196b62764358b202e5c",
+    "usage": {
+      "prompt_tokens": 1376,
+      "completion_tokens": 342,
+      "total_tokens": 1718
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

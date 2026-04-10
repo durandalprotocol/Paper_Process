@@ -1,0 +1,26 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Behavioral lifestyle programs modeled on the Diabetes Prevention Program, involving increased physical activity and a structured behavior-modification curriculum, were associated with reduced type 2 diabetes incidence and some remission, and specific behavior change techniques were reported to improve glycemic control.",
+    "review_note": "The merged claim is faithful to the cited source text and appropriately excludes the unsupported plant-based feasibility sentence from the member claim. The evidence directly supports three linked findings: DPP-style programs with increased physical activity and a structured behavior-modification curriculum reduced T2D incidence, were associated with some remission in LOOKAHEAD, and specific behavioral techniques improved glycemic control. The claim is somewhat composite but remains acceptable because all components come from the same quoted passage and describe a coherent intervention class.",
+    "quality_flags": [
+      "faithful_to_source",
+      "supported_by_exact_quote",
+      "composite_but_coherent"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_08178ca49b86ff0d0169d7c49228948193b59ed1f8fe9f50fa",
+    "usage": {
+      "prompt_tokens": 1895,
+      "completion_tokens": 191,
+      "total_tokens": 2086
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

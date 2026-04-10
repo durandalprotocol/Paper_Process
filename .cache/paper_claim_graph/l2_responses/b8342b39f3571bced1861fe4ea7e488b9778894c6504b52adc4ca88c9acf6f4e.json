@@ -1,0 +1,22 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "In the Diabetes Prevention Program, a behavioral curriculum with increased physical activity promoting 5-7% weight loss was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years; related behavioral change techniques have also been reported to improve glycemic control.",
+    "review_note": "The merged claim is faithful to the cited source text. It accurately preserves two supported points: (1) the DPP promoted 5-7% weight loss via increased physical activity and a 26-module behavior-modification curriculum, and this approach contributed to a 58% reduction in T2D incidence after 2.8 years; (2) specific behavioral change techniques were reported to improve glycemic control. The statement is reasonably atomic as a closely linked paired claim about the DPP example and related behavioral techniques. Wording is appropriately cautious ('associated with' / 'reported to improve') and does not overstate causality beyond the source.",
+    "quality_flags": [],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_03bd425ec86b6f040169d8473574748197b5aeab5ff0fd5747",
+    "usage": {
+      "prompt_tokens": 1902,
+      "completion_tokens": 215,
+      "total_tokens": 2117
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

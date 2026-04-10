@@ -1,0 +1,27 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "The protocol specifies a hierarchical testing procedure in which the key secondary outcome, the proportion achieving >=15% weight loss, will be tested without false-discovery correction only if the primary remission outcome is significant.",
+    "review_note": "The merged claim is faithful to the member claim and directly supported by the quoted protocol text. It accurately captures the conditional hierarchical testing rule: the key secondary >=15% weight-loss outcome is assessed without false-discovery correction only if the primary remission outcome is significant. The claim is atomic enough, expressing a single procedural/statistical rule.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_merge",
+      "atomic",
+      "protocol_statistical_plan"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_08b9e40174d6907f0169d8472f985881938aac91f44d2e4c68",
+    "usage": {
+      "prompt_tokens": 1541,
+      "completion_tokens": 151,
+      "total_tokens": 1692
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

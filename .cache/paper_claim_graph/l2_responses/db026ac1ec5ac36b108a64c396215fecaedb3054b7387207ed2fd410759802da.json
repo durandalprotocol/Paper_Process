@@ -1,0 +1,28 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "An ongoing 2-site trial (Canada and the UK) is investigating a dairy-based total diet replacement intervention for diabetes remission and cardiac health at 24 weeks, and the REPAIR trial is a planned/prospective Canadian randomized efficacy trial evaluating whether a plant-based DiRECT-like intensive lifestyle intervention targeting at least 15% weight loss can achieve diabetes remission versus standard care over 52 weeks with follow-up at years 2 and 5.",
+    "review_note": "The text is largely faithful to the quoted source, but it is not atomic: it combines two distinct trial descriptions into one claim. It is also mislabeled as a positive, significant efficacy claim. The language is prospective/investigational ('ongoing trial', 'will provide', 'can achieve') and does not report outcomes, so direction/strength/significance should not imply demonstrated efficacy. Split into separate study-design claims or recast as ongoing/planned trial descriptions.",
+    "quality_flags": [
+      "non_atomic",
+      "future_or_ongoing_not_results",
+      "claim_type_mismatch",
+      "significance_unsupported",
+      "direction_unsupported"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0d52c1f33e3d99a90169d8493faed88197af154a628acde869",
+    "usage": {
+      "prompt_tokens": 1951,
+      "completion_tokens": 237,
+      "total_tokens": 2188
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

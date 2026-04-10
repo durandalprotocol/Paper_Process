@@ -2024,13 +2024,27 @@ def _export_phase1_prd_tree(
     )
     artifact_paths.extend([_as_posix(run_dir / "phase1c" / "merged_claims.json")])
 
-    normalized_claims = [
+    reviewed_claims = [
         item
         for payload in dumped_extraction_payloads.values()
         for item in (
             payload.get("final_claims")
             or payload.get("phase1d", {}).get("final_claims")
             or payload.get("claims", [])
+        )
+    ]
+    reviewed_claims.extend(
+        item
+        for payload in dumped_extraction_payloads.values()
+        for item in (payload.get("context_claims") or payload.get("phase1d", {}).get("context_claims") or [])
+    )
+    final_claims_only = [
+        item
+        for payload in dumped_extraction_payloads.values()
+        for item in (
+            payload.get("final_claims")
+            or payload.get("phase1d", {}).get("final_claims")
+            or []
         )
     ]
     entity_registry = [
@@ -2045,11 +2059,11 @@ def _export_phase1_prd_tree(
     save_json(
         run_dir / "phase1n" / "normalized_claims.json",
         {
-            "items": normalized_claims,
+            "items": reviewed_claims,
             "generated_at": dumped_phase1_artifacts["phase1d"]
             .get("authority", {})
             .get("generated_at"),
-            "summary": {"claim_count": len(normalized_claims)},
+            "summary": {"claim_count": len(reviewed_claims)},
         },
     )
     save_json(
@@ -2071,9 +2085,9 @@ def _export_phase1_prd_tree(
     save_json(
         run_dir / "phase1d" / "reviewed_claims.json",
         {
-            "items": normalized_claims,
+            "items": reviewed_claims,
             "generated_at": phase1d.get("authority", {}).get("generated_at"),
-            "summary": {"claim_count": len(normalized_claims)},
+            "summary": {"claim_count": len(reviewed_claims)},
         },
     )
     save_json(
@@ -2087,6 +2101,15 @@ def _export_phase1_prd_tree(
                     or payload.get("phase1d", {}).get("final_evidences")
                     or payload.get("evidences", [])
                 )
+            ]
+            + [
+                item
+                for payload in dumped_extraction_payloads.values()
+                for item in (
+                    payload.get("context_evidences")
+                    or payload.get("phase1d", {}).get("context_evidences")
+                    or []
+                )
             ],
             "summary": {},
         },
@@ -2094,15 +2117,50 @@ def _export_phase1_prd_tree(
     save_json(
         run_dir / "phase1d" / "review_notes.json", phase1d.get("review_notes", [])
     )
+    save_json(
+        run_dir / "phase1d" / "paper_profiles.json",
+        {
+            "items": phase1d.get("paper_profiles", []),
+            "summary": {"paper_count": len(phase1d.get("paper_profiles", []))},
+        },
+    )
+    save_json(
+        run_dir / "phase1d" / "final_release_checks.json",
+        {
+            "items": phase1d.get("final_release_checks", []),
+            "summary": {
+                "count": len(phase1d.get("final_release_checks", [])),
+                "ready_count": sum(
+                    1
+                    for item in phase1d.get("final_release_checks", [])
+                    if item.get("ready_for_final")
+                ),
+            },
+        },
+    )
+    save_json(
+        run_dir / "phase1d" / "context_claims.json",
+        {
+            "items": phase1d.get("context_claims", []),
+            "summary": {"claim_count": len(phase1d.get("context_claims", []))},
+        },
+    )
+    save_json(
+        run_dir / "phase1d" / "context_evidences.json",
+        {
+            "items": phase1d.get("context_evidences", []),
+            "summary": {"evidence_count": len(phase1d.get("context_evidences", []))},
+        },
+    )
     artifact_paths.extend([_as_posix(run_dir / "phase1d" / "reviewed_claims.json")])
 
     save_json(
         run_dir / "phase1f" / "final_claims.json",
         {
-            "items": normalized_claims,
+            "items": final_claims_only,
             "generated_at": phase1d.get("authority", {}).get("generated_at"),
             "authority": phase1d.get("authority", {}),
-            "summary": {"claim_count": len(normalized_claims)},
+            "summary": {"claim_count": len(final_claims_only)},
         },
     )
     save_json(run_dir / "phase1f" / "dedup_candidates.json", [])
@@ -4841,14 +4899,19 @@ def run_phase1(
         final_claims = projected.get("phase1d", {}).get("final_claims", [])
         final_evidences = projected.get("phase1d", {}).get("final_evidences", [])
         final_entities = projected.get("phase1d", {}).get("final_entities", [])
+        context_claims = projected.get("phase1d", {}).get("context_claims", [])
+        context_evidences = projected.get("phase1d", {}).get("context_evidences", [])
         extraction_payload.update(
             {
                 "claims": extraction_payload.get("raw_claims", []),
                 "evidences": extraction_payload.get("raw_evidences", []),
                 "entities": extraction_payload.get("raw_entities", []),
+                "paper_profile": projected.get("phase1d", {}).get("paper_profile", {}),
                 "final_claims": final_claims,
                 "final_evidences": final_evidences,
                 "final_entities": final_entities,
+                "context_claims": context_claims,
+                "context_evidences": context_evidences,
                 "phase1b": projected.get("phase1b", {}),
                 "phase1c": projected.get("phase1c", {}),
                 "phase1d": projected.get("phase1d", {}),
@@ -4862,11 +4925,15 @@ def run_phase1(
                     "final_claim_count": len(final_claims),
                     "final_evidence_count": len(final_evidences),
                     "final_entity_count": len(final_entities),
+                    "context_claim_count": len(context_claims),
                     "phase1b_cluster_count": len(
                         projected.get("phase1b", {}).get("clusters", [])
                     ),
                     "review_note_count": len(
                         projected.get("phase1d", {}).get("review_notes", [])
+                    ),
+                    "final_release_check_count": len(
+                        projected.get("phase1d", {}).get("final_release_checks", [])
                     ),
                 },
             }

@@ -1,0 +1,28 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40, and 52, and at years 2 and 5 for follow-up.",
+    "review_note": "The claim is directly supported by the provided exact quote, but the recall snippets do not clearly contain this full sentence, so evidence support in the retrieved context is incomplete. The statement is atomic and suitable as a standalone design/protocol claim once supporting recall is confirmed.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "recall_evidence_incomplete",
+      "atomic"
+    ],
+    "reject_reason": "",
+    "release_status": "withhold_recall",
+    "needs_recall": true
+  },
+  "usage": {
+    "response_id": "resp_0d48ee4ec8dc2dab0169d8527fa09c8197a9ec9e1c20048703",
+    "usage": {
+      "prompt_tokens": 1645,
+      "completion_tokens": 174,
+      "total_tokens": 1819
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

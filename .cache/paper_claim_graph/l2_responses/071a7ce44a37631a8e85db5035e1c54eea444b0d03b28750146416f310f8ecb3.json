@@ -1,0 +1,26 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Participants randomized to the plant-based intensive lifestyle intervention arm will receive dietary, physical activity, and behavioral support interventions aligned with Diabetes Canada and Canadian Obesity clinical practice guidelines, with 22 scheduled study visits through 52 weeks plus follow-up at years 2 and 5.",
+    "review_note": "The merged claim is faithful to the cited source and supported nearly verbatim by the exact quote and recall evidence. It preserves the intervention components and visit schedule without adding unsupported interpretation. The claim is reasonably atomic as a single protocol-description statement, though it combines intervention content and visit schedule; this is still acceptable because both elements appear in the same source sentence pair and describe one intervention plan.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_paraphrase",
+      "acceptable_atomicity"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_068d8ed097fe47b80169d84736fe508196ae41ae2dadabfdb4",
+    "usage": {
+      "prompt_tokens": 1720,
+      "completion_tokens": 195,
+      "total_tokens": 1915
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

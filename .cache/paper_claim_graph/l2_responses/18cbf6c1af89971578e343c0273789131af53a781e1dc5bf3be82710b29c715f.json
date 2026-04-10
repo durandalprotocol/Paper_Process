@@ -1,0 +1,37 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "In this trial, participants randomized to the plant-based intensive lifestyle intervention arm are scheduled to receive dietary, physical activity, and behavioral support aligned with Diabetes Canada and Canadian Obesity clinical practice guidelines, with 22 study visits through 52 weeks plus follow-up at years 2 and 5.",
+    "exact_quote": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2, 2-weekly until week 20, 4-weekly until week 52 and at years 2 and 5 for follow-up.",
+    "claim_type": "epidemiological",
+    "direction": "positive",
+    "strength": "preliminary",
+    "sig_flag": "not_reported",
+    "entities": [
+      "participants randomized to the plant-based ILI arm",
+      "plant-based intensive lifestyle intervention",
+      "dietary support",
+      "physical activity support",
+      "behavioral support",
+      "Diabetes Canada clinical practice guidelines",
+      "Canadian Obesity clinical practice guidelines",
+      "22 study visits",
+      "52 weeks",
+      "years 2 and 5 follow-up"
+    ],
+    "validation_notes": "Single claim supported directly by the quoted trial-protocol text. This describes planned intervention content and visit schedule, not observed outcomes or statistical associations. Recall evidence also mentions additional phone calls, but these are excluded from the merged claim because they are outside the exact quoted member claim.",
+    "merge_reason": "Only one member claim was present, so the merge preserves the original protocol-scope statement while standardizing wording and retaining exact evidence boundaries."
+  },
+  "usage": {
+    "response_id": "resp_091050833237eb5a0169d7c47baac481968f1afc0772262d2d",
+    "usage": {
+      "prompt_tokens": 1263,
+      "completion_tokens": 371,
+      "total_tokens": 1634
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

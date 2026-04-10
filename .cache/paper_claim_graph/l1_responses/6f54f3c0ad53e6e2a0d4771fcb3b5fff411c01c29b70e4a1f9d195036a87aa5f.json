@@ -1,0 +1,41 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claims": [
+      {
+        "claim_text": "These interventions, when compared to metabolic surgery, realise lower rates of serious adverse events and greater cost effectiveness.",
+        "exact_quote": "these interventions, when compared to metabolic surgery, realise lower rates of serious adverse events 10% vs. 62%) 1 5, 2 1 and greater cost effectiveness (USD 2517 vs. USD 18375 USD/remission).22,23",
+        "claim_type": "comparison",
+        "direction": "positive",
+        "drugs": [],
+        "stats": [
+          {
+            "text": "10% vs. 62%",
+            "type": "rate_comparison"
+          },
+          {
+            "text": "USD 2517 vs. USD 18375 USD/remission",
+            "type": "cost_comparison"
+          }
+        ],
+        "strength": "moderate",
+        "sig_flag": "not_reported",
+        "score": 0.86
+      }
+    ]
+  },
+  "meta": {
+    "response_id": "resp_05d83fd318fe9ff80169d848177f48819089d28e8af5424ab3",
+    "usage": {
+      "prompt_tokens": 614,
+      "completion_tokens": 174,
+      "total_tokens": 788
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true,
+    "used_live_cache": false,
+    "cache_key": "6f54f3c0ad53e6e2a0d4771fcb3b5fff411c01c29b70e4a1f9d195036a87aa5f"
+  }
+}

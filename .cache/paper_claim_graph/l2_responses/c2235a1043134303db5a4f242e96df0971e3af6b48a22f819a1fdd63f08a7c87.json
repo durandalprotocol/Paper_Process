@@ -1,0 +1,29 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "The trial protocol states that the primary and key secondary outcomes will be assessed hierarchically, such that if the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving >=15% weight loss will be assessed without correction for false discovery.",
+    "review_note": "The merged claim is close to source-supported text but should be revised for standalone clarity and protocol framing. Evidence in recalls supports the hierarchical testing setup and identifies the key secondary outcome, but the exact clause about 'without a correction for false discovery' is only present in the member claim/exact quote and not fully visible in the recalled chunks. Because support is effectively from a single source and this is a statistical analysis plan statement rather than an efficacy result, revise wording to make it explicit that this is what the protocol states.",
+    "quality_flags": [
+      "single_source_only",
+      "needs_protocol_framing",
+      "recall_partial_for_full_clause",
+      "not_dedup_ready"
+    ],
+    "reject_reason": "",
+    "release_status": "withhold_recall",
+    "needs_recall": true
+  },
+  "usage": {
+    "response_id": "resp_0181d6ca6544a44b0169d8527f25a8819399b0121cc8a4d297",
+    "usage": {
+      "prompt_tokens": 1587,
+      "completion_tokens": 251,
+      "total_tokens": 1838
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

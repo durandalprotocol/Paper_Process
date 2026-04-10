@@ -1,0 +1,39 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "claim_text": "The primary and key secondary outcomes will be assessed hierarchically; if the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving >=15% weight loss will be assessed without a correction for false discovery.",
+    "exact_quote": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery.",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      {
+        "type": "outcome",
+        "text": "proportion achieving remission"
+      },
+      {
+        "type": "outcome",
+        "text": "proportion achieving >=15% weight loss"
+      },
+      {
+        "type": "analysis_plan",
+        "text": "hierarchical assessment without correction for false discovery if the primary outcome is significant"
+      }
+    ],
+    "validation_notes": "Supported directly by the member claim exact quote. Recall evidence is consistent with this being a hierarchical testing/statistical analysis plan and identifies the key secondary outcome as achieving >=15% weight loss. This is a conditional analysis-plan statement rather than a reported observed treatment effect.",
+    "merge_reason": "Single-claim cluster; refined to preserve the conditional hierarchical-testing language and avoid overstating it as an observed efficacy result."
+  },
+  "usage": {
+    "response_id": "resp_088865e6bc325f910169d84723ea208197b364d815044f1a74",
+    "usage": {
+      "prompt_tokens": 1145,
+      "completion_tokens": 311,
+      "total_tokens": 1456
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

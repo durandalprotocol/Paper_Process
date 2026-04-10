@@ -1,0 +1,36 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "Behavioral intensive lifestyle programs modeled on the Diabetes Prevention Program can achieve modest weight loss and are associated with reduced type 2 diabetes incidence and some remission, with behavioral techniques such as social support, problem-solving, and goal setting also improving glycemic control.",
+    "exact_quote": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the DPP 8 7 and to remission (11%) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      "Diabetes Prevention Program (DPP)",
+      "LOOK AHEAD",
+      "behavioral change techniques",
+      "type 2 diabetes",
+      "glycemic control",
+      "physical activity",
+      "goal setting",
+      "social support",
+      "problem-solving"
+    ],
+    "validation_notes": "The source text supports efficacy of behavioral intensive lifestyle strategies: DPP is described as producing 5-7% weight loss and reducing T2D incidence by 58% over 2.8 years; LOOK AHEAD is cited for 11% remission after 1 year; behavioral techniques are said to improve glycemic control. The final sentence about innovative plant-based foods decreasing feasibility barriers is prospective/speculative and was excluded from the merged claim to preserve evidence boundaries. Direction was corrected from negative to positive because the outcomes described are improvements/reductions in disease incidence.",
+    "merge_reason": "Single-claim cluster refined to isolate the directly supported efficacy claim and remove the speculative implementation statement about plant-based food familiarity."
+  },
+  "usage": {
+    "response_id": "resp_0274715de945f7590169d7c43edaf48196a3cf05d226db669d",
+    "usage": {
+      "prompt_tokens": 1428,
+      "completion_tokens": 431,
+      "total_tokens": 1859
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

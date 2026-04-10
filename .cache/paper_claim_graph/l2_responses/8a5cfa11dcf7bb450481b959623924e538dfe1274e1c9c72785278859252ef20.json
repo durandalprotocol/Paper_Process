@@ -1,0 +1,29 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "An ongoing 2-site trial in Canada and the UK is investigating a dairy-based total diet replacement followed by a low-calorie omnivorous diet, structured exercise, and weight maintenance for diabetes remission and cardiac health at 24 weeks; separately, the REPAIR trial is evaluating whether a plant-based DiRECT-like 2-phase intensive lifestyle intervention targeting at least 15% weight loss can achieve diabetes remission versus standard care in a multi-ethnic Canadian population over 52 weeks with follow-up at years 2 and 5.",
+    "review_note": "The merged claim is supported as a description of two ongoing trials, but it is not dedup-ready because it combines two distinct trial descriptions into one non-atomic claim. It also carries efficacy-oriented metadata ('positive', 'significant') that are not justified by the text, which describes ongoing or planned evaluations rather than reported beneficial results. The revised text preserves the supported trial-design facts without implying demonstrated efficacy.",
+    "quality_flags": [
+      "non_atomic_multiple_claims",
+      "metadata_direction_not_supported",
+      "metadata_significance_not_supported",
+      "ongoing_trial_not_results"
+    ],
+    "reject_reason": "",
+    "release_status": "withhold_split",
+    "needs_recall": false
+  },
+  "usage": {
+    "response_id": "resp_018f537464d16c000169d8527f157481948ea672676428c9b5",
+    "usage": {
+      "prompt_tokens": 2003,
+      "completion_tokens": 281,
+      "total_tokens": 2284
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

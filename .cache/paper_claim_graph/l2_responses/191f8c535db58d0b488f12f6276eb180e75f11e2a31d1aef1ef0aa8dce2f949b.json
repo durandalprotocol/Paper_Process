@@ -1,0 +1,34 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "The REPAIR trial is designed to evaluate whether a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard of care, is effective for diabetes remission in adults with early type 2 diabetes and obesity in a Canadian multi-ethnic population.",
+    "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "not_applicable",
+    "entities": [
+      "REPAIR trial",
+      "plant-based intensive lifestyle intervention",
+      "standard of care",
+      "diabetes remission",
+      "early type 2 diabetes",
+      "obesity",
+      "Canadian multi-ethnic population"
+    ],
+    "validation_notes": "This is a study-design/objective claim rather than a reported outcome. The source text supports that the trial will assess efficacy, not that efficacy has been demonstrated. 'Compared to standard of care' is supported by the design description. The Canadian and multi-ethnic context is supported by the member claim and recalled aims text, but the exact quote selected does not itself contain 'multi-ethnic' wording; therefore that population descriptor is retained only at the level supported across provided materials. No statistical significance claim is warranted.",
+    "merge_reason": "Only one member claim was provided. The claim was refined to preserve its prospective scope ('will assess' / designed to evaluate), add the comparator explicitly from supporting recall evidence, and remove any implication of observed significant efficacy."
+  },
+  "usage": {
+    "response_id": "resp_056fabc86485183f0169d7c43f00a08197a0c90ccc2ad77b83",
+    "usage": {
+      "prompt_tokens": 1172,
+      "completion_tokens": 405,
+      "total_tokens": 1577
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

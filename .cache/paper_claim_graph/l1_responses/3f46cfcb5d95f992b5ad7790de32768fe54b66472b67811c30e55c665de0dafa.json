@@ -1,0 +1,20 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claims": []
+  },
+  "meta": {
+    "response_id": "resp_0b36712928b1c9c30169d8481781288193990aa12e3914deca",
+    "usage": {
+      "prompt_tokens": 428,
+      "completion_tokens": 11,
+      "total_tokens": 439
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true,
+    "used_live_cache": false,
+    "cache_key": "3f46cfcb5d95f992b5ad7790de32768fe54b66472b67811c30e55c665de0dafa"
+  }
+}

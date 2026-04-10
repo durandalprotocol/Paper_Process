@@ -1,0 +1,26 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Compared with metabolic surgery, intensive lifestyle interventions for type 2 diabetes remission are associated with lower rates of serious adverse events and greater cost effectiveness.",
+    "review_note": "The merged claim is faithful to the cited text. The exact quote explicitly states that these interventions, when compared to metabolic surgery, have lower rates of serious adverse events and greater cost effectiveness. Both components are directly supported by the same source span. The claim is slightly compound because it includes safety and economic value in one sentence, but both are tightly linked and explicitly asserted together in the evidence.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_to_source",
+      "mildly_compound_claim"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_044392ea22c44cde0169d7c4504c8081968a780c241df44136",
+    "usage": {
+      "prompt_tokens": 1923,
+      "completion_tokens": 151,
+      "total_tokens": 2074
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

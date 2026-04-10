@@ -1,0 +1,20 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claims": []
+  },
+  "meta": {
+    "response_id": "resp_0af3f9849399e8500169d84817785c81958f11d0bdea4a27ad",
+    "usage": {
+      "prompt_tokens": 535,
+      "completion_tokens": 11,
+      "total_tokens": 546
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true,
+    "used_live_cache": false,
+    "cache_key": "c2bc1f2b5c26c402f4ea195b54d43f9a0f8680ac7c12d6cfc156ae96ecd38eb2"
+  }
+}

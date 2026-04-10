@@ -1,0 +1,28 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "In the plant-based intensive lifestyle intervention arm, participants will receive dietary, physical activity, and behavioural support aligned with Diabetes Canada and Canadian Obesity clinical practice guidelines, and the protocol schedules 22 study visits through week 52 with follow-up visits at years 2 and 5.",
+    "review_note": "The claim is directly supported by the quoted protocol text, but the original merged claim combines two distinct protocol details and is not fully atomic. Revised wording preserves the supported content while making it a cleaner standalone protocol-design claim. Evidence also notes additional phone calls at day 3 and week 3, but these are not included in the claim and do not conflict.",
+    "quality_flags": [
+      "non_atomic_original",
+      "protocol_design_claim",
+      "faithful_to_source"
+    ],
+    "reject_reason": "",
+    "release_status": "withhold_split",
+    "needs_recall": false
+  },
+  "usage": {
+    "response_id": "resp_075d3820e7fbea710169d8527f09488196b30aaa10899b2a4a",
+    "usage": {
+      "prompt_tokens": 1796,
+      "completion_tokens": 209,
+      "total_tokens": 2005
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

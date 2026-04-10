@@ -1,0 +1,33 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "claim_text": "The Diabetes Prevention Program (DPP), using increased physical activity and a 26-module behavior-modification curriculum, promoted 5-7% weight loss and reduced type 2 diabetes incidence by 58% after 2.8 years.",
+    "exact_quote": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the DPP 8 7",
+    "claim_type": "efficacy",
+    "direction": "negative",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      "Diabetes Prevention Program (DPP)",
+      "type 2 diabetes",
+      "physical activity",
+      "behaviour modification",
+      "goal setting",
+      "weight loss"
+    ],
+    "validation_notes": "Single-claim cluster. The merged claim narrows scope to the clearly supported DPP result: 5-7% weight loss and 58% reduced incidence of T2D after 2.8 years. Other statements in the source passage about LOOKAHEAD remission, glycemic control from behavioral techniques, and plant-based food feasibility are distinct claims and were not merged into this claim to preserve evidence boundaries.",
+    "merge_reason": "No cross-paper merge was needed; refined the member claim by isolating the specific DPP efficacy finding and excluding adjacent but separate outcomes."
+  },
+  "usage": {
+    "response_id": "resp_0bcb731877c8bafa0169d8472448448194ba053ca081beb759",
+    "usage": {
+      "prompt_tokens": 1428,
+      "completion_tokens": 338,
+      "total_tokens": 1766
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "claim_text": "An ongoing trial and the REPAIR trial are evaluating whether intensive lifestyle interventions, including a plant-based DiRECT-like program targeting at least 15% weight loss, can achieve type 2 diabetes remission, with REPAIR designed to compare the intervention with standard care in a multi-ethnic Canadian population over 52 weeks and longer follow-up.",
+    "exact_quote": "One ongoing trial conducted at 2 sites (Canada and the UK) investigates the effect of a dairy-based TDR for 2 weeks followed by a 12-week low calorie omnivorous diet and structured exercise program and 12-week weight maintenance on remission and cardiac health at 24 weeks.38 The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will provide Canadian evidence by evaluating whether a plant-based DiRECT-like 2-phase ILI targeting>=15% weight loss can achieve diabetes remission compared to standard of care in a multi-ethnic Canadian population over 52 weeks with post-intervention follow-up at years 2 and 5.",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "not_applicable",
+    "entities": [
+      {
+        "name": "REPAIR trial",
+        "type": "trial"
+      },
+      {
+        "name": "plant-based DiRECT-like 2-phase intensive lifestyle intervention",
+        "type": "intervention"
+      },
+      {
+        "name": "standard of care",
+        "type": "comparator"
+      },
+      {
+        "name": "type 2 diabetes remission",
+        "type": "outcome"
+      },
+      {
+        "name": "multi-ethnic Canadian population",
+        "type": "population"
+      },
+      {
+        "name": "dairy-based total diet replacement with low calorie omnivorous diet and structured exercise",
+        "type": "intervention"
+      },
+      {
+        "name": "cardiac health",
+        "type": "outcome"
+      },
+      {
+        "name": "Canada",
+        "type": "location"
+      },
+      {
+        "name": "UK",
+        "type": "location"
+      }
+    ],
+    "validation_notes": [
+      "The source text describes ongoing and planned trial evaluation rather than reporting completed efficacy results.",
+      "Because no outcome data or statistical test results are presented, significance should not be coded as established.",
+      "The positive direction reflects investigational intent to achieve remission, not demonstrated effectiveness.",
+      "The merged claim preserves both study descriptions without asserting that remission was actually achieved."
+    ],
+    "merge_reason": "Single-member cluster; refined to remove overstated certainty from an ongoing-trial description and to align significance status with the absence of reported results."
+  },
+  "usage": {
+    "response_id": "resp_042914d218bd46040169d84723fc7c81908fba2781ccd65e2b",
+    "usage": {
+      "prompt_tokens": 1366,
+      "completion_tokens": 592,
+      "total_tokens": 1958
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40 and 52 and at years 2 and 5 for follow-up.",
+    "review_note": "The merged claim is faithful and atomic. It is directly supported by the provided exact quote, which matches the final claim text verbatim. Although the highest-scoring recall chunk shown is truncated and does not fully display the visit schedule, the member claim includes an exact quote identical to the merged claim, providing sufficient evidence support.",
+    "quality_flags": [],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_066a3d89536256e70169d8493fa8148197a76f37e4d6e9aa0a",
+    "usage": {
+      "prompt_tokens": 1593,
+      "completion_tokens": 129,
+      "total_tokens": 1722
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

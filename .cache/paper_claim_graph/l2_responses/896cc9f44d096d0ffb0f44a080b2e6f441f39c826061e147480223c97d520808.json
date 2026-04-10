@@ -1,0 +1,34 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint efficacy trial evaluating a 52-week plant-based intensive lifestyle intervention targeting >=15% weight loss versus standard of care for diabetes remission in 160 adults with early type 2 diabetes and obesity, with follow-up at years 2 and 5.",
+    "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+    "claim_type": "efficacy",
+    "direction": "positive",
+    "strength": "moderate",
+    "sig_flag": "significant",
+    "entities": [
+      "REPAIR trial",
+      "plant-based intensive lifestyle intervention",
+      "standard of care",
+      "diabetes remission",
+      "160 adults",
+      "early type 2 diabetes",
+      "obesity"
+    ],
+    "validation_notes": "Single-claim cluster. The wording is directly supported verbatim by the highest-scoring recall chunk and partially corroborated by a second methods chunk. This is a trial design/objective statement rather than an observed outcome; metadata fields from the source claim were preserved without adding new evidence.",
+    "merge_reason": "No substantive merge conflict: only one member claim, and the merged claim preserves the original trial-design scope, comparison, target population, intervention duration, and follow-up timeline."
+  },
+  "usage": {
+    "response_id": "resp_066c62fd8c0e45f50169d7c43f1d7481939c8c765a7837668d",
+    "usage": {
+      "prompt_tokens": 1226,
+      "completion_tokens": 358,
+      "total_tokens": 1584
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

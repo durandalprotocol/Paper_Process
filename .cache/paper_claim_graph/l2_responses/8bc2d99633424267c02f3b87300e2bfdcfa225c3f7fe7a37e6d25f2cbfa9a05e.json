@@ -1,0 +1,26 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "pass",
+    "final_claim_text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally and has been shown to lower LDL-C by up to 30% independent of weight loss.",
+    "review_note": "The merged claim is faithful to the cited source text and remains atomic enough as a single combined claim about guideline recommendation and LDL-C lowering efficacy of the Portfolio Diet. The exact quote directly supports both subparts, including the 'up to 30%' LDL-C reduction and independence from weight loss. Minor issue: this is semantically compound because it joins a guideline-recommendation statement with an efficacy statement, but both are explicitly present in the same source sentence and were merged without distortion.",
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "faithful_to_source",
+      "slightly_non_atomic"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_096bf2f3ad69543a0169d8473626c081909102b6d3f5319d98",
+    "usage": {
+      "prompt_tokens": 1778,
+      "completion_tokens": 175,
+      "total_tokens": 1953
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

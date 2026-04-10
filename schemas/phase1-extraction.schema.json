@@ -21,6 +21,7 @@
     "generated_at": {"type": "string"},
     "prepared_input_path": {"type": "string"},
     "route": {"type": "object"},
+    "paper_profile": {"type": "object"},
     "claims": {
       "type": "array",
       "items": {
@@ -35,6 +36,14 @@
     },
     "evidences": {"type": "array", "items": {"type": "object"}},
     "entities": {"type": "array", "items": {"type": "object"}},
+    "final_claims": {"type": "array", "items": {"type": "object"}},
+    "final_evidences": {"type": "array", "items": {"type": "object"}},
+    "final_entities": {"type": "array", "items": {"type": "object"}},
+    "context_claims": {"type": "array", "items": {"type": "object"}},
+    "context_evidences": {"type": "array", "items": {"type": "object"}},
+    "phase1b": {"type": "object"},
+    "phase1c": {"type": "object"},
+    "phase1d": {"type": "object"},
     "summary": {"type": "object"}
   }
 }

@@ -1,0 +1,31 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claim_text": "Participants randomized to the control arm will attend 7 follow-up study visits at weeks 0, 12, 28, 40, and 52, and at years 2 and 5.",
+    "exact_quote": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40 and 52 and at years 2 and 5 for follow-up.",
+    "claim_type": "epidemiological",
+    "direction": "positive",
+    "strength": "preliminary",
+    "sig_flag": "not_reported",
+    "entities": [
+      "control participants",
+      "study visits",
+      "weeks 0, 12, 28, 40, 52",
+      "years 2 and 5"
+    ],
+    "validation_notes": "Single-claim cluster. The exact quote directly states the scheduled visit timing for the control arm. Retrieved context about the control arm receiving standard care is consistent but does not add new scheduling details beyond the quoted sentence.",
+    "merge_reason": "No merge needed beyond normalizing wording from the lone member claim while preserving the protocol-style scheduling details and scope."
+  },
+  "usage": {
+    "response_id": "resp_0364a1a33e1e34280169d7c47bf2e8819085b29f2d6cd674a7",
+    "usage": {
+      "prompt_tokens": 1171,
+      "completion_tokens": 254,
+      "total_tokens": 1425
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

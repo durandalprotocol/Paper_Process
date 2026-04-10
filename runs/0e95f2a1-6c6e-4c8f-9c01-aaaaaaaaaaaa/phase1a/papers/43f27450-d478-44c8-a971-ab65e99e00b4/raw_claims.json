@@ -2,7 +2,7 @@
   "run_id": "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa",
   "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
   "phase": "phase1a",
-  "generated_at": "2026-04-10T02:05:41Z",
+  "generated_at": "2026-04-10T02:10:06Z",
   "items": [
     {
       "drugs": [],
@@ -287,6 +287,6 @@
     "phase": "phase1",
     "artifact_name": "paper/43f27450-d478-44c8-a971-ab65e99e00b4/extraction",
     "projection_source": "phase1.paper_extractions",
-    "generated_at": "2026-04-10T02:05:41Z"
+    "generated_at": "2026-04-10T02:10:06Z"
   }
 }

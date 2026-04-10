@@ -1,0 +1,26 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "Compared with metabolic surgery, intensive lifestyle interventions for type 2 diabetes remission are associated with lower rates of serious adverse events.",
+    "review_note": "The safety portion of the merged claim is directly supported by the quoted text, which explicitly states lower rates of serious adverse events for intensive lifestyle interventions versus metabolic surgery. However, the merged claim is not fully atomic because it combines two distinct assertions: safety and cost effectiveness. The evidence shown supports both in the source sentence, but they should be separated into independent claims. Also, the exact quote appears truncated around the cost-effectiveness figure, reducing evidentiary completeness for that part.",
+    "quality_flags": [
+      "not_atomic",
+      "partial_quote_truncation",
+      "mixed_outcomes_safety_and_economics"
+    ],
+    "reject_reason": ""
+  },
+  "usage": {
+    "response_id": "resp_0cc6d173148f2b870169d7c47bb41881958af54e9273d859bb",
+    "usage": {
+      "prompt_tokens": 1923,
+      "completion_tokens": 189,
+      "total_tokens": 2112
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}

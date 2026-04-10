@@ -1,0 +1,43 @@
+{
+  "cache_version": "v1",
+  "parsed": {
+    "claims": [
+      {
+        "claim_text": "Current evidence supports bariatric surgery and low-calorie diets with meal replacements.",
+        "exact_quote": "Current evidence supports bariatric surgery and low-calorie diets with meal replacements.",
+        "claim_type": "efficacy",
+        "direction": "positive",
+        "drugs": [],
+        "stats": [],
+        "strength": "moderate",
+        "sig_flag": "not_reported",
+        "score": 0.82
+      },
+      {
+        "claim_text": "No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease.",
+        "exact_quote": "No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease.",
+        "claim_type": "gap",
+        "direction": "neutral",
+        "drugs": [],
+        "stats": [],
+        "strength": "moderate",
+        "sig_flag": "not_applicable",
+        "score": 0.91
+      }
+    ]
+  },
+  "meta": {
+    "response_id": "resp_0296c5380917c1e70169d84817880c8190bd0430b43c25b3a7",
+    "usage": {
+      "prompt_tokens": 496,
+      "completion_tokens": 202,
+      "total_tokens": 698
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true,
+    "used_live_cache": false,
+    "cache_key": "18f3efb4a8863e5cf556b5e5c67e18a13cb11b590caef7291dcd03acaa8374ec"
+  }
+}

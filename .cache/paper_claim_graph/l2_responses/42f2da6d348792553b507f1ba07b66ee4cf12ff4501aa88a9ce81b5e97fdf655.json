@@ -1,0 +1,30 @@
+{
+  "cache_version": "v2",
+  "parsed": {
+    "verdict": "revise",
+    "final_claim_text": "The source text reports that the Diabetes Prevention Program (DPP) promoted 5–7% weight loss through increased physical activity and a 26-module behavioral curriculum, and that this approach was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years; it also states that behavioral techniques such as social support, problem-solving, and goal setting improved glycemic control.",
+    "review_note": "The merged claim is not atomic and combines several distinct assertions: DPP design and weight loss, DPP diabetes incidence reduction, LOOK AHEAD remission, behavioral techniques improving glycemic control, and speculative feasibility benefits of innovative plant-based foods. Only the DPP portion is directly supported by the highest-recall evidence shown; the plant-based feasibility/cognitive dissonance statement is speculative ('will help') and not clearly evidenced in the provided recalls. The original metadata is also inconsistent with the text (direction marked negative despite beneficial effects). Split into separate claims and keep only directly supported factual statements.",
+    "quality_flags": [
+      "non_atomic",
+      "partial_evidence_support",
+      "speculative_language",
+      "metadata_direction_mismatch",
+      "contains_multiple_studies"
+    ],
+    "reject_reason": "",
+    "release_status": "withhold_split",
+    "needs_recall": false
+  },
+  "usage": {
+    "response_id": "resp_0a9059793584ae670169d8527f42908197b89e50fe554db177",
+    "usage": {
+      "prompt_tokens": 2120,
+      "completion_tokens": 260,
+      "total_tokens": 2380
+    },
+    "request_mode": "responses",
+    "request_path": "/responses",
+    "stream_source": "response.output_text.delta",
+    "stream_fallback": true
+  }
+}
