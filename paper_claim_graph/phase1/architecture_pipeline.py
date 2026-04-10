@@ -128,6 +128,10 @@ SPLIT_REVIEW_CLAUSE_MARKERS = (
     ", and the protocol schedules",
     ", and assumes ",
 )
+STATISTICAL_FRAGMENT_START = re.compile(
+    r"^\s*(?:\(?\s*)?(?:p\s*[<=>]|i[²2]\s*=|(?:95%\s*)?ci\b|or\b|rr\b|hr\b|md\b|smd\b|wmd\b)",
+    re.IGNORECASE,
+)
 CURRENT_STUDY_GENERIC_TOKENS = {
     "current study",
     "this study",
@@ -791,11 +795,19 @@ def _is_atomic_release_candidate(text: str) -> bool:
     if not normalized:
         return False
     lowered = normalized.lower()
+    raw_text = str(text or "").strip()
     if any(marker in lowered for marker in SPLIT_REVIEW_CLAUSE_MARKERS):
         return False
     if lowered.count(";") > 0:
         return False
     if len(_split_claim_sentences(normalized)) > 1:
+        return False
+    if STATISTICAL_FRAGMENT_START.match(raw_text):
+        return False
+    if raw_text.count(")") > raw_text.count("(") and any(
+        lowered.startswith(prefix)
+        for prefix in ("p=", "p <", "p>", "i²=", "i2=", "95% ci", "ci ")
+    ):
         return False
     noisy_fragments = {
         "similarly,",
@@ -935,6 +947,21 @@ def _complete_review_release(
         and not release_claims
     ):
         child_texts = _deterministic_split_review_claim_texts(final_claim_text)
+        if len(child_texts) > 1:
+            accepted_child_texts: list[str] = []
+            rejected_split_residue: list[str] = []
+            for child_text in child_texts:
+                polished_child = _polish_release_claim_text(child_text)
+                if _is_atomic_release_candidate(polished_child):
+                    accepted_child_texts.append(polished_child)
+                elif polished_child:
+                    rejected_split_residue.append(polished_child)
+            rejected_residue.extend(rejected_split_residue)
+            if rejected_split_residue:
+                resolved["review_note"] = _normalize_text(
+                    f"{resolved.get('review_note') or ''} Rejected non-atomic split residue: {' | '.join(rejected_split_residue)}."
+                )
+            child_texts = accepted_child_texts
         if len(child_texts) > 1:
             resolved.update(
                 {
@@ -1225,17 +1252,37 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "administrative burden",
         }
     )
+    limitation_or_logistics_signal = any(
+        fragment in text
+        for fragment in {
+            "risk of bias",
+            "heterogeneity",
+            "methodological quality",
+            "low-income countries",
+            "long-term conclusions",
+            "text messages per week",
+            "automate messaging",
+        }
+    )
     report_facing_surface = relation_facing_section or (
         summary_surface_section
         and observed_result_signal
         and not protocol_or_background_signal
     )
+    reviewable_claim_type = claim_type in {
+        "comparison",
+        "efficacy",
+        "epidemiological",
+        "ranking",
+        "safety",
+    }
     strong_authoritative_surface = (
         report_facing_surface
         and has_relation_surface
         and has_stable_relation_surface
-        and claim_type not in {"limitation", "gap", "methodological"}
-        and score >= 0.7
+        and reviewable_claim_type
+        and not limitation_or_logistics_signal
+        and score >= 0.55
     )
     if source_scope != SOURCE_SCOPE_CURRENT or claim_role in {
         CLAIM_ROLE_CITED_BACKGROUND,
@@ -1253,29 +1300,19 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
                 "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph."
             ),
         }
-    if extraction_method not in SUPPLEMENTARY_RELATION_METHODS:
-        return {
-            "relation_authority_included": True,
-            "relation_authority_lane": "authoritative_included",
-            "relation_authority_phase2_reviewable": True,
-            "relation_authority_category": "authoritative_included",
-            "relation_authority_reason": "authoritative_live_or_reviewed_claim",
-            "relation_authority_explanation": (
-                "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface."
-            ),
-        }
     if (
         claim_type in {"limitation", "gap", "methodological"}
-        or not has_relation_surface
+        or limitation_or_logistics_signal
+        or not reviewable_claim_type
     ):
         return {
             "relation_authority_included": False,
             "relation_authority_lane": "excluded",
             "relation_authority_phase2_reviewable": False,
             "relation_authority_category": "safe_to_exclude_from_cross_paper",
-            "relation_authority_reason": "supplementary_method_safe_local_or_background",
+            "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
             "relation_authority_explanation": (
-                "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe."
+                "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis."
             ),
         }
     if strong_authoritative_surface:
@@ -1284,21 +1321,20 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "relation_authority_lane": "authoritative_included",
             "relation_authority_phase2_reviewable": True,
             "relation_authority_category": "authoritative_included",
-            "relation_authority_reason": "supplementary_method_strong_relation_surface",
+            "relation_authority_reason": "stable_current_paper_relation_surface",
             "relation_authority_explanation": (
-                "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage."
+                "This FinalClaim exposes a stable current-paper comparison surface with report-facing semantics, so it remains inside the authoritative cross-paper relation corpus."
             ),
         }
-    if relation_facing_section and claim_type in {"efficacy", "comparison", "safety"}:
+    if extraction_method in SUPPLEMENTARY_RELATION_METHODS and not has_relation_surface:
         return {
             "relation_authority_included": False,
-            "relation_authority_lane": "triage_reviewable",
-            "relation_authority_phase2_reviewable": True,
-            "relation_authority_category": "needs_authoritative_triage",
-            "relation_authority_reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "relation_authority_lane": "excluded",
+            "relation_authority_phase2_reviewable": False,
+            "relation_authority_category": "safe_to_exclude_from_cross_paper",
+            "relation_authority_reason": "no_cross_paper_relation_surface",
             "relation_authority_explanation": (
-                "This supplementary-route claim stays report-worthy and relation-facing "
-                f"(section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit."
+                "This supplementary-route claim lacks a stable cross-paper relation surface, so excluding it from authoritative synthesis is safer than treating it as silently reviewable."
             ),
         }
     if report_facing_surface and has_relation_surface:
@@ -1307,19 +1343,19 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "relation_authority_lane": "triage_reviewable",
             "relation_authority_phase2_reviewable": True,
             "relation_authority_category": "needs_authoritative_triage",
-            "relation_authority_reason": "supplementary_method_report_facing_surface_requires_triage",
+            "relation_authority_reason": "partial_but_reviewable_relation_surface",
             "relation_authority_explanation": (
-                "This supplementary-route claim contributes a report-facing drug/outcome surface, but the available semantics are still too partial for direct authoritative inclusion, so it stays triage-reviewable for Phase2 coverage and blocked-reason accounting."
+                "This FinalClaim is still report-facing and exposes part of a comparison surface, but the semantics are not yet stable enough for authoritative inclusion. Phase2 may inspect it in triage mode for coverage audit, but Phase3 must not render it as authoritative synthesis."
             ),
         }
     return {
         "relation_authority_included": False,
         "relation_authority_lane": "excluded",
         "relation_authority_phase2_reviewable": False,
-        "relation_authority_category": "needs_contract_change",
-        "relation_authority_reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+        "relation_authority_category": "safe_to_exclude_from_cross_paper",
+        "relation_authority_reason": "no_stable_authoritative_relation_surface",
         "relation_authority_explanation": (
-            "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole."
+            "This FinalClaim does not expose a stable cross-paper relation surface, so it remains outside the authoritative synthesis layer instead of being auto-promoted into Phase2/Phase3 comparison output."
         ),
     }
 
@@ -3242,6 +3278,24 @@ def run_architecture_pipeline(
                             **evidence_payload,
                         }
                     )
+                    entity_payload = extract_entities(
+                        {"items": [projected_claim]},
+                        phase0_by_paper[paper_id]["sections"],
+                        paper_id,
+                        run_id,
+                        generated_at,
+                    )
+                    for item in entity_payload.get("items", []):
+                        final_entity_counter[paper_id] += 1
+                        projected_final_entities[paper_id].append(
+                            {
+                                **item,
+                                "entity_id": f"{paper_id}:final-entity:{final_entity_counter[paper_id]:03d}",
+                                "linked_claim_ids": [final_claim_id],
+                            }
+                        )
+                    if entity_seed and not projected_final_entities[paper_id]:
+                        continue
                 elif _routes_to_context_layer(
                     projected_claim=projected_claim,
                     gate_rows=gate_rows,
@@ -3267,24 +3321,6 @@ def run_architecture_pipeline(
                         }
                     )
                 else:
-                    continue
-                entity_payload = extract_entities(
-                    {"items": [projected_claim]},
-                    phase0_by_paper[paper_id]["sections"],
-                    paper_id,
-                    run_id,
-                    generated_at,
-                )
-                for item in entity_payload.get("items", []):
-                    final_entity_counter[paper_id] += 1
-                    projected_final_entities[paper_id].append(
-                        {
-                            **item,
-                            "entity_id": f"{paper_id}:final-entity:{final_entity_counter[paper_id]:03d}",
-                            "linked_claim_ids": [final_claim_id],
-                        }
-                    )
-                if entity_seed and not projected_final_entities[paper_id]:
                     continue
 
     phase1b = {
