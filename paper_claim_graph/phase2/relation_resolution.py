@@ -478,7 +478,48 @@ def claim_is_eligible_for_cross_paper(
     )
 
 
-def _refresh_relation_authority_fields(
+def _preserve_relation_authority_fields(claim: dict[str, Any]) -> dict[str, Any]:
+    lane = str(claim.get("relation_authority_lane") or "")
+    category = str(claim.get("relation_authority_category") or "")
+    included_raw = claim.get("relation_authority_included")
+    included = (
+        lane == "authoritative_included" if included_raw is None else bool(included_raw)
+    )
+    if not lane:
+        lane = (
+            "triage_reviewable"
+            if category == "needs_authoritative_triage"
+            else "authoritative_included"
+            if included
+            else "excluded"
+        )
+    phase2_reviewable_raw = claim.get("relation_authority_phase2_reviewable")
+    phase2_reviewable = (
+        bool(phase2_reviewable_raw)
+        if phase2_reviewable_raw is not None
+        else lane == "triage_reviewable" or category == "needs_authoritative_triage"
+    )
+    if not category:
+        category = (
+            "authoritative_included"
+            if lane == "authoritative_included"
+            else "needs_authoritative_triage"
+            if lane == "triage_reviewable"
+            else "excluded"
+        )
+    return {
+        "relation_authority_included": included,
+        "relation_authority_lane": lane,
+        "relation_authority_phase2_reviewable": phase2_reviewable,
+        "relation_authority_category": category,
+        "relation_authority_reason": str(claim.get("relation_authority_reason") or ""),
+        "relation_authority_explanation": str(
+            claim.get("relation_authority_explanation") or ""
+        ),
+    }
+
+
+def _build_phase2_relation_diagnostics(
     claim: dict[str, Any], semantics: dict[str, Any]
 ) -> dict[str, Any]:
     extraction_method = str(claim.get("extraction_method") or "")
@@ -551,65 +592,61 @@ def _refresh_relation_authority_fields(
         and claim_type not in {"limitation", "gap", "methodological"}
         and score >= 0.7
     )
-    if extraction_method not in {
-        "posthoc-heuristic",
-        "summary-findings-heuristic",
-        "auditable-empty-live-fallback",
-    }:
-        return {
-            "relation_authority_included": True,
-            "relation_authority_lane": "authoritative_included",
-            "relation_authority_phase2_reviewable": True,
-            "relation_authority_category": "authoritative_included",
-            "relation_authority_reason": "authoritative_live_or_reviewed_claim",
-            "relation_authority_explanation": "This FinalClaim comes from a live/reviewed extraction route and remains in the authoritative cross-paper relation surface.",
+    extraction_family = (
+        "authoritative_live_or_reviewed_claim"
+        if extraction_method
+        not in {
+            "posthoc-heuristic",
+            "summary-findings-heuristic",
+            "auditable-empty-live-fallback",
         }
+        else "supplementary_route"
+    )
+    surface_flags = {
+        "extraction_family": extraction_family,
+        "relation_facing_section": relation_facing_section,
+        "report_facing_surface": report_facing_surface,
+        "has_relation_surface": has_relation_surface,
+        "has_stable_relation_surface": has_stable_relation_surface,
+        "observed_result_signal": observed_result_signal,
+        "protocol_or_background_signal": protocol_or_background_signal,
+    }
     if (
         claim_type in {"limitation", "gap", "methodological"}
         or not has_relation_surface
     ):
         return {
-            "relation_authority_included": False,
-            "relation_authority_lane": "excluded",
-            "relation_authority_phase2_reviewable": False,
-            "relation_authority_category": "safe_to_exclude_from_cross_paper",
-            "relation_authority_reason": "supplementary_method_safe_local_or_background",
-            "relation_authority_explanation": "This supplementary-route claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so excluding it from authoritative cross-paper synthesis is currently safe.",
+            "phase2_relation_diagnostic_bucket": "safe_to_exclude_from_cross_paper",
+            "phase2_relation_diagnostic_reason": "supplementary_method_safe_local_or_background",
+            "phase2_relation_diagnostic_explanation": "This claim is background, limitation, methodological, or lacks a stable drug/outcome relation surface, so Phase2 should not expect it to seed authoritative cross-paper synthesis.",
+            "phase2_relation_surface_flags": surface_flags,
         }
     if strong_authoritative_surface:
         return {
-            "relation_authority_included": True,
-            "relation_authority_lane": "authoritative_included",
-            "relation_authority_phase2_reviewable": True,
-            "relation_authority_category": "authoritative_included",
-            "relation_authority_reason": "supplementary_method_strong_relation_surface",
-            "relation_authority_explanation": "This supplementary-route claim still states an observed report-facing result with a stable cross-paper relation surface, so it now remains inside the authoritative relation graph instead of being withheld from Phase2 comparison coverage.",
+            "phase2_relation_diagnostic_bucket": "strong_relation_surface",
+            "phase2_relation_diagnostic_reason": "supplementary_method_strong_relation_surface",
+            "phase2_relation_diagnostic_explanation": "This claim still exposes a strong report-facing drug/outcome surface, so Phase2 should expect it to compare well if Phase1 already marked it authoritative.",
+            "phase2_relation_surface_flags": surface_flags,
         }
     if relation_facing_section and claim_type in {"efficacy", "comparison", "safety"}:
         return {
-            "relation_authority_included": False,
-            "relation_authority_lane": "triage_reviewable",
-            "relation_authority_phase2_reviewable": True,
-            "relation_authority_category": "needs_authoritative_triage",
-            "relation_authority_reason": "supplementary_method_relation_facing_claim_requires_triage",
-            "relation_authority_explanation": f"This supplementary-route claim stays report-worthy and relation-facing (section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so it remains outside the authoritative-included subset but must enter the Phase2 authoritative-triage lane for comparable seeding and blocked-reason audit.",
+            "phase2_relation_diagnostic_bucket": "needs_authoritative_triage",
+            "phase2_relation_diagnostic_reason": "supplementary_method_relation_facing_claim_requires_triage",
+            "phase2_relation_diagnostic_explanation": f"This claim stays report-worthy and relation-facing (section={section_type}, drugs={len(normalized_drugs)}, anchors={len(outcome_anchors)}, topics={len(topic_terms)}), so Phase2 should expect authoritative triage rather than silent promotion.",
+            "phase2_relation_surface_flags": surface_flags,
         }
     if report_facing_surface and has_relation_surface:
         return {
-            "relation_authority_included": False,
-            "relation_authority_lane": "triage_reviewable",
-            "relation_authority_phase2_reviewable": True,
-            "relation_authority_category": "needs_authoritative_triage",
-            "relation_authority_reason": "supplementary_method_report_facing_surface_requires_triage",
-            "relation_authority_explanation": "This supplementary-route claim contributes a report-facing drug/outcome surface, but the available semantics are still too partial for direct authoritative inclusion, so it stays triage-reviewable for Phase2 coverage and blocked-reason accounting.",
+            "phase2_relation_diagnostic_bucket": "needs_authoritative_triage",
+            "phase2_relation_diagnostic_reason": "supplementary_method_report_facing_surface_requires_triage",
+            "phase2_relation_diagnostic_explanation": "This claim contributes a report-facing drug/outcome surface, but its semantics are still partial enough that Phase2 should treat it as triage-only unless Phase1 already promoted it.",
+            "phase2_relation_surface_flags": surface_flags,
         }
     return {
-        "relation_authority_included": False,
-        "relation_authority_lane": "excluded",
-        "relation_authority_phase2_reviewable": False,
-        "relation_authority_category": "needs_contract_change",
-        "relation_authority_reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
-        "relation_authority_explanation": "This supplementary-route claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but it is not currently an authoritative cross-paper relation unit. Phase3/report artifacts must explain that absence explicitly instead of presenting it as an unexplained matrix hole.",
+        "phase2_relation_diagnostic_bucket": "needs_contract_change",
+        "phase2_relation_diagnostic_reason": "supplementary_method_reportable_but_not_authoritative_relation_unit",
+        "phase2_relation_diagnostic_explanation": "This claim is substantive enough to remain on the PRD-facing FinalClaims/report surface, but Phase2 should not reinterpret it as authoritative when Phase1 left it outside the cross-paper relation contract.",
+        "phase2_relation_surface_flags": surface_flags,
     }
 
 
@@ -685,8 +722,9 @@ def _theme_bucket(
 
 def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
     semantics = extract_relation_semantics(claim)
-    authority_fields = _refresh_relation_authority_fields(claim, semantics)
-    refreshed_claim = {**claim, **authority_fields}
+    authority_fields = _preserve_relation_authority_fields(claim)
+    phase2_diagnostics = _build_phase2_relation_diagnostics(claim, semantics)
+    authoritative_claim = {**claim, **authority_fields}
     normalized_drugs = semantics["normalized_drugs"]
     normalized_text = semantics["normalized_text"]
     tokens = set(semantics["token_set"])
@@ -727,7 +765,19 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "relation_authority_explanation": str(
             authority_fields.get("relation_authority_explanation") or ""
         ),
-        "eligible": claim_is_eligible_for_cross_paper(refreshed_claim, semantics),
+        "phase2_relation_diagnostic_bucket": str(
+            phase2_diagnostics.get("phase2_relation_diagnostic_bucket") or ""
+        ),
+        "phase2_relation_diagnostic_reason": str(
+            phase2_diagnostics.get("phase2_relation_diagnostic_reason") or ""
+        ),
+        "phase2_relation_diagnostic_explanation": str(
+            phase2_diagnostics.get("phase2_relation_diagnostic_explanation") or ""
+        ),
+        "phase2_relation_surface_flags": dict(
+            phase2_diagnostics.get("phase2_relation_surface_flags") or {}
+        ),
+        "eligible": claim_is_eligible_for_cross_paper(authoritative_claim, semantics),
     }
 
 
