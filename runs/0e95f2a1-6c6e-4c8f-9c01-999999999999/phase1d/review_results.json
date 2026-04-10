@@ -3,10 +3,11 @@
     "decision": "revise",
     "review_id": "review:001",
     "quality_flags": [
-      "overstates_efficacy",
-      "adds_detail_not_in_exact_quote",
-      "protocol_design_not_outcome",
-      "mostly_atomic"
+      "supported_by_exact_quote",
+      "prospective_design_not_result",
+      "overstated_efficacy_metadata",
+      "sig_flag_inappropriate",
+      "atomic"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:001",
@@ -17,10 +18,11 @@
     "decision": "revise",
     "review_id": "review:002",
     "quality_flags": [
-      "non_atomic_multiple_trials",
-      "wording_should_match_prospective_ongoing_trials",
-      "follow_up_timing_should_be_precise",
-      "sig_flag_in_member_claim_unsupported_for_ongoing_trial"
+      "non_atomic",
+      "future_or_ongoing_not_results",
+      "claim_type_mismatch",
+      "significance_unsupported",
+      "direction_unsupported"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:002",
@@ -28,12 +30,12 @@
     "phase1b_cluster_id": "phase1b:cross:002"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:003",
     "quality_flags": [
-      "supported_by_exact_quote",
-      "faithful_merge",
-      "atomic_statistical_analysis_claim"
+      "partial_evidence_in_recalls",
+      "missing_full_support_for_false_discovery_clause",
+      "minor_precision_issue"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:003",
@@ -41,12 +43,13 @@
     "phase1b_cluster_id": "phase1b:cross:003"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:004",
     "quality_flags": [
-      "supported_by_exact_quote",
-      "multi_part_but_coherent",
-      "member_metadata_direction_conflict"
+      "non_atomic_multi_claim",
+      "partial_evidence_in_recalls",
+      "metadata_direction_mismatch",
+      "contains_speculative_future_claim"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:004",
@@ -54,21 +57,28 @@
     "phase1b_cluster_id": "phase1b:cross:004"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:005",
-    "quality_flags": [],
+    "quality_flags": [
+      "non_atomic",
+      "claim_type_mismatch",
+      "truncated_evidence",
+      "contains_unsupported_subclaims"
+    ],
     "reject_reason": "",
     "merged_claim_id": "merged:005",
     "used_live_route": true,
     "phase1b_cluster_id": "phase1b:cross:005"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:006",
     "quality_flags": [
-      "supported_by_exact_quote",
-      "faithful_paraphrase",
-      "compound_but_acceptably_atomic"
+      "non_atomic_claim",
+      "insufficient_evidence_support",
+      "claim_metadata_mismatch",
+      "mixed_background_and_protocol_content",
+      "needs_claim_splitting"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:006",
@@ -76,13 +86,13 @@
     "phase1b_cluster_id": "phase1b:cross:006"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:007",
     "quality_flags": [
-      "supported_by_exact_quote",
-      "numerical_values_preserved",
-      "qualifier_preserved_for_nhs_completers",
-      "multi-study_but_thematically_coherent"
+      "non_atomic_multiple_results",
+      "text_noise_or_ocr_artifact",
+      "incomplete_sentence_fragment",
+      "directly_supported_by_recall"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:007",
@@ -102,11 +112,12 @@
     "decision": "revise",
     "review_id": "review:009",
     "quality_flags": [
-      "claim_type_mismatch",
+      "supported_by_exact_quote",
+      "claim_type_mislabeled",
       "direction_not_applicable",
       "significance_not_applicable",
-      "minor_paraphrase_normalization",
-      "supported_by_exact_quote"
+      "protocol_design_not_result",
+      "slightly_non_atomic"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:009",
@@ -116,20 +127,26 @@
   {
     "decision": "pass",
     "review_id": "review:010",
-    "quality_flags": [],
+    "quality_flags": [
+      "direct_quote_supported",
+      "faithful_to_source",
+      "protocol_description",
+      "slightly_multi_part_but_acceptable"
+    ],
     "reject_reason": "",
     "merged_claim_id": "merged:010",
     "used_live_route": true,
     "phase1b_cluster_id": "phase1b:cross:010"
   },
   {
-    "decision": "pass",
+    "decision": "revise",
     "review_id": "review:011",
     "quality_flags": [
-      "supported_by_exact_quote",
-      "faithful_summary",
-      "atomic",
-      "numeric_values_match_source"
+      "non_atomic",
+      "assumption_vs_result",
+      "partial_evidence_support",
+      "comparison_needs_clarification",
+      "overstates_significance"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:011",
@@ -140,12 +157,11 @@
     "decision": "revise",
     "review_id": "review:012",
     "quality_flags": [
-      "supported_by_exact_quote",
-      "faithful_paraphrase",
-      "atomic",
+      "supported_by_quote",
+      "not_atomic",
       "claim_type_mismatch",
-      "unsupported_direction",
-      "unsupported_significance"
+      "direction_unsupported",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "merged_claim_id": "merged:012",

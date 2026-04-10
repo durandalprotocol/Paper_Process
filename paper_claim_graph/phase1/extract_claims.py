@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import random
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 from threading import BoundedSemaphore, Lock
 from time import perf_counter, sleep
 from typing import Any
@@ -35,6 +37,11 @@ CLAIM_TYPES = ALLOWED_CLAIM_TYPES
 VALID_DIRECTIONS = ALLOWED_DIRECTIONS
 VALID_STRENGTHS = ALLOWED_STRENGTHS
 VALID_SIG_FLAGS = ALLOWED_SIG_FLAGS
+L1_RESPONSE_CACHE_DIR = Path(
+    os.environ.get("PAPER_CLAIM_GRAPH_L1_RESPONSE_CACHE_DIR")
+    or ".cache/paper_claim_graph/l1_responses"
+)
+L1_RESPONSE_CACHE_VERSION = "v1"
 SECTION_CLAIM_LIMITS = {
     "ABSTRACT": 2,
     "RESULTS": 2,
@@ -684,6 +691,64 @@ def _candidate_sentence_debug_rows(
             }
         )
     return rows
+
+
+def _stable_json_text(payload: Any) -> str:
+    return json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
+
+
+def _l1_response_cache_key(
+    *,
+    route: dict[str, Any],
+    system_prompt: str,
+    user_prompt: str,
+    expected_json_keys: tuple[str, ...],
+) -> str:
+    cache_surface = {
+        "version": L1_RESPONSE_CACHE_VERSION,
+        "provider": str(route.get("provider") or ""),
+        "model": str(route.get("model") or ""),
+        "request_mode": str(route.get("request_mode") or ""),
+        "request_path": str(route.get("request_path") or ""),
+        "system_prompt": system_prompt,
+        "user_prompt": user_prompt,
+        "expected_json_keys": list(expected_json_keys),
+    }
+    return hashlib.sha256(_stable_json_text(cache_surface).encode("utf-8")).hexdigest()
+
+
+def _l1_response_cache_path(cache_key: str) -> Path:
+    return L1_RESPONSE_CACHE_DIR / f"{cache_key}.json"
+
+
+def _load_l1_response_cache(cache_key: str) -> tuple[Any, dict[str, Any]] | None:
+    path = _l1_response_cache_path(cache_key)
+    if not path.exists():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return payload.get("parsed"), payload.get("meta") or {}
+
+
+def _save_l1_response_cache(cache_key: str, parsed: Any, meta: dict[str, Any]) -> None:
+    path = _l1_response_cache_path(cache_key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "cache_version": L1_RESPONSE_CACHE_VERSION,
+                "parsed": parsed,
+                "meta": meta,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
 
 def _sentence_overlap_score(source_text: str, candidate_text: str) -> float:
@@ -2891,29 +2956,50 @@ def _call_live_claim_json(
     timeout_sec: int | None = None,
     transport_retry_attempts: int = 1,
 ) -> tuple[Any, dict[str, Any]]:
+    system_prompt = _claim_system_prompt()
+    expected_json_keys = ("claims",)
+    cache_key = _l1_response_cache_key(
+        route=route,
+        system_prompt=system_prompt,
+        user_prompt=prompt,
+        expected_json_keys=expected_json_keys,
+    )
+    cached = _load_l1_response_cache(cache_key)
+    if cached is not None:
+        parsed, meta = cached
+        cached_meta = dict(meta or {})
+        cached_meta["used_live_cache"] = True
+        cached_meta["cache_key"] = cache_key
+        return parsed, cached_meta
     if route.get("sdk_family") == "gemini-native":
-        return call_gemini_chat_json(
+        parsed, meta = call_gemini_chat_json(
             provider_group,
-            system_prompt=_claim_system_prompt(),
+            system_prompt=system_prompt,
             user_content=prompt,
-            expected_json_keys=("claims",),
+            expected_json_keys=expected_json_keys,
             json_mode=True,
             temperature=0.0,
             max_tokens=_claim_max_tokens(route),
             timeout=_claim_timeout(route, timeout_sec),
             retry_attempts=transport_retry_attempts,
         )
-    return call_openai_chat_json(
-        provider_group,
-        system_prompt=_claim_system_prompt(),
-        user_content=prompt,
-        expected_json_keys=("claims",),
-        json_mode=True,
-        temperature=0.0,
-        max_tokens=_claim_max_tokens(route),
-        timeout=_claim_timeout(route, timeout_sec),
-        retry_attempts=transport_retry_attempts,
-    )
+    else:
+        parsed, meta = call_openai_chat_json(
+            provider_group,
+            system_prompt=system_prompt,
+            user_content=prompt,
+            expected_json_keys=expected_json_keys,
+            json_mode=True,
+            temperature=0.0,
+            max_tokens=_claim_max_tokens(route),
+            timeout=_claim_timeout(route, timeout_sec),
+            retry_attempts=transport_retry_attempts,
+        )
+    response_meta = dict(meta or {})
+    response_meta["used_live_cache"] = False
+    response_meta["cache_key"] = cache_key
+    _save_l1_response_cache(cache_key, parsed, response_meta)
+    return parsed, response_meta
 
 
 def _extract_chunk_claims(

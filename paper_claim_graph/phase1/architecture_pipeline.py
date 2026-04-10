@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -7,6 +8,7 @@ import re
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from hashlib import blake2b
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -33,6 +35,16 @@ from paper_claim_graph.providers.openai_compatible import (
 DEFAULT_L2_CLUSTER_PARALLELISM = max(
     1, int(os.environ.get("PAPER_CLAIM_GRAPH_L2_CLUSTER_PARALLELISM") or 64)
 )
+L2_RESPONSE_CACHE_DIR = Path(
+    os.environ.get("PAPER_CLAIM_GRAPH_L2_RESPONSE_CACHE_DIR")
+    or ".cache/paper_claim_graph/l2_responses"
+)
+L2_RESPONSE_CACHE_VERSION = "v2"
+EMBEDDING_CACHE_DIR = Path(
+    os.environ.get("PAPER_CLAIM_GRAPH_EMBEDDING_CACHE_DIR")
+    or ".cache/paper_claim_graph/embeddings"
+)
+EMBEDDING_CACHE_VERSION = "v1"
 SUPPLEMENTARY_RELATION_METHODS = {
     "posthoc-heuristic",
     "summary-findings-heuristic",
@@ -42,6 +54,115 @@ SUPPLEMENTARY_RELATION_METHODS = {
 
 def _normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def _stable_json_text(payload: Any) -> str:
+    return json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
+
+
+def _l2_response_cache_key(
+    *,
+    route: dict[str, Any],
+    system_prompt: str,
+    user_prompt: str,
+    expected_json_keys: tuple[str, ...],
+    cache_identity: Any | None = None,
+) -> str:
+    cache_surface = {
+        "version": L2_RESPONSE_CACHE_VERSION,
+        "provider": str(route.get("provider") or ""),
+        "model": str(route.get("model") or ""),
+        "request_mode": str(route.get("request_mode") or ""),
+        "request_path": str(route.get("request_path") or ""),
+        "system_prompt": system_prompt,
+        "user_prompt": user_prompt if cache_identity is None else None,
+        "cache_identity": cache_identity,
+        "expected_json_keys": list(expected_json_keys),
+    }
+    return hashlib.sha256(_stable_json_text(cache_surface).encode("utf-8")).hexdigest()
+
+
+def _l2_response_cache_path(cache_key: str) -> Path:
+    return L2_RESPONSE_CACHE_DIR / f"{cache_key}.json"
+
+
+def _load_l2_response_cache(cache_key: str) -> tuple[Any, dict[str, Any]] | None:
+    path = _l2_response_cache_path(cache_key)
+    if not path.exists():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return payload.get("parsed"), payload.get("usage") or {}
+
+
+def _save_l2_response_cache(cache_key: str, parsed: Any, usage: dict[str, Any]) -> None:
+    path = _l2_response_cache_path(cache_key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "cache_version": L2_RESPONSE_CACHE_VERSION,
+                "parsed": parsed,
+                "usage": usage,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+
+def _embedding_cache_key(*, route: dict[str, Any], text: str) -> str:
+    cache_surface = {
+        "version": EMBEDDING_CACHE_VERSION,
+        "provider": str(route.get("provider") or ""),
+        "model": str(route.get("model") or ""),
+        "request_mode": str(route.get("request_mode") or ""),
+        "request_path": str(route.get("request_path") or ""),
+        "text": _normalize_text(text),
+    }
+    return hashlib.sha256(_stable_json_text(cache_surface).encode("utf-8")).hexdigest()
+
+
+def _embedding_cache_path(cache_key: str) -> Path:
+    return EMBEDDING_CACHE_DIR / f"{cache_key}.json"
+
+
+def _load_embedding_cache(cache_key: str) -> list[float] | None:
+    path = _embedding_cache_path(cache_key)
+    if not path.exists():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    vector = payload.get("embedding")
+    if not isinstance(vector, list):
+        return None
+    try:
+        return [float(value) for value in vector]
+    except Exception:
+        return None
+
+
+def _save_embedding_cache(cache_key: str, vector: list[float]) -> None:
+    path = _embedding_cache_path(cache_key)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "cache_version": EMBEDDING_CACHE_VERSION,
+                "embedding": [float(value) for value in vector],
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
 
 
 def _tokenize(value: str) -> list[str]:
@@ -140,6 +261,8 @@ def embed_texts(
         "attempted": len(texts),
         "batched_calls": 0,
         "single_calls": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
         "fallback_count": 0,
         "transport_surface": route.get("transport_surface", "none/none"),
         "degraded": bool(route.get("degraded")),
@@ -159,16 +282,45 @@ def embed_texts(
         )
 
     group_payload = (config_groups or {}).get("EMBEDDING", {})
-    vectors: list[list[float]] = []
+    cache_keys = [_embedding_cache_key(route=route, text=text) for text in texts]
+    vectors: list[list[float] | None] = [None] * len(texts)
+    missing_positions: list[int] = []
+    missing_texts: list[str] = []
+    missing_keys: list[str] = []
+    for index, cache_key in enumerate(cache_keys):
+        cached_vector = _load_embedding_cache(cache_key)
+        if cached_vector is not None:
+            vectors[index] = _unit_vector([float(value) for value in cached_vector])
+            stats["cache_hits"] += 1
+            continue
+        stats["cache_misses"] += 1
+        missing_positions.append(index)
+        missing_texts.append(texts[index])
+        missing_keys.append(cache_key)
     try:
-        for start in range(0, len(texts), batch_size):
-            batch = texts[start : start + batch_size]
+        for start in range(0, len(missing_texts), batch_size):
+            batch = missing_texts[start : start + batch_size]
+            batch_positions = missing_positions[start : start + batch_size]
+            batch_keys = missing_keys[start : start + batch_size]
             stats["batched_calls"] += 1
             if len(batch) == 1:
                 stats["single_calls"] += 1
-            vectors.extend(_embed_live_batch(group_payload, batch, timeout_sec))
+            live_vectors = _embed_live_batch(group_payload, batch, timeout_sec)
+            for position, cache_key, vector in zip(
+                batch_positions, batch_keys, live_vectors
+            ):
+                normalized_vector = _unit_vector([float(value) for value in vector])
+                vectors[position] = normalized_vector
+                _save_embedding_cache(cache_key, normalized_vector)
+        if any(vector is None for vector in vectors):
+            raise EmbeddingQualityError(
+                "Embedding cache resolution left unresolved vectors.",
+                route=route,
+                stats=stats,
+            )
+        resolved_vectors = [list(vector) for vector in vectors if vector is not None]
         return (
-            [_unit_vector([float(value) for value in vector]) for vector in vectors],
+            resolved_vectors,
             route,
             stats,
         )
@@ -505,16 +657,38 @@ def _call_l2_json(
     user_prompt: str,
     expected_json_keys: tuple[str, ...],
     timeout_sec: int,
+    cache_identity: Any | None = None,
 ) -> tuple[Any | None, dict[str, Any]]:
     route, payload = _l2_route(config_groups)
+    cache_key = _l2_response_cache_key(
+        route=route,
+        system_prompt=system_prompt,
+        user_prompt=user_prompt,
+        expected_json_keys=expected_json_keys,
+        cache_identity=cache_identity,
+    )
     metadata = {
         "used_live_route": False,
+        "used_live_cache": False,
         "degraded": True,
         "route": route,
         "error": "",
+        "cache_key": cache_key,
     }
     if route.get("degraded"):
         return None, metadata
+    cached = _load_l2_response_cache(cache_key)
+    if cached is not None:
+        parsed, usage = cached
+        metadata.update(
+            {
+                "used_live_route": True,
+                "used_live_cache": True,
+                "degraded": False,
+                "usage": usage,
+            }
+        )
+        return parsed, metadata
     try:
         if route.get("sdk_family") == "gemini-native":
             parsed, usage = call_gemini_chat_json(
@@ -538,6 +712,7 @@ def _call_l2_json(
                 max_tokens=1400,
                 timeout=timeout_sec,
             )
+        _save_l2_response_cache(cache_key, parsed, usage)
         metadata.update({"used_live_route": True, "degraded": False, "usage": usage})
         return parsed, metadata
     except (
@@ -947,6 +1122,22 @@ def _recall_rows(
     ]
 
 
+def _recall_cache_rows(
+    recalls: list[dict[str, Any]], *, limit: int = 6
+) -> list[dict[str, Any]]:
+    rows = [
+        {
+            "source_id": str(item.get("source_id") or item.get("corpus_id") or ""),
+            "type": str(item.get("type") or ""),
+            "content": _normalize_text(str(item.get("content") or ""))[:500],
+        }
+        for item in recalls[:limit]
+    ]
+    return sorted(
+        rows, key=lambda item: (item["source_id"], item["type"], item["content"])
+    )
+
+
 def _coerce_string_list(values: Any) -> list[str]:
     if not isinstance(values, list):
         return []
@@ -961,6 +1152,8 @@ def _live_merge_payload(
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     heuristic = _heuristic_merge(cluster_id, member_claims, recalls)["merged_claim"]
+    member_rows = _member_claim_rows(member_claims)
+    recall_rows = _recall_rows(recalls)
     parsed, metadata = _call_l2_json(
         config_groups=config_groups,
         system_prompt=(
@@ -982,14 +1175,20 @@ def _live_merge_payload(
                     "validation_notes",
                     "merge_reason",
                 ],
-                "member_claims": _member_claim_rows(member_claims),
-                "recalls": _recall_rows(recalls),
+                "member_claims": member_rows,
+                "recalls": recall_rows,
             },
             ensure_ascii=False,
             indent=2,
         ),
         expected_json_keys=("claim_text", "merge_reason"),
         timeout_sec=90,
+        cache_identity={
+            "task": "merge_refinement",
+            "cluster_id": cluster_id,
+            "member_claims": member_rows,
+            "recalls": _recall_cache_rows(recalls),
+        },
     )
     if not isinstance(parsed, dict):
         return None, metadata
@@ -1038,6 +1237,8 @@ def _live_review_payload(
     recalls: list[dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
+    member_rows = _member_claim_rows(member_claims)
+    recall_rows = _recall_rows(recalls, limit=8)
     parsed, metadata = _call_l2_json(
         config_groups=config_groups,
         system_prompt=(
@@ -1064,14 +1265,27 @@ def _live_review_payload(
                     "strength": str(merged_claim.get("strength") or ""),
                     "sig_flag": str(merged_claim.get("sig_flag") or ""),
                 },
-                "member_claims": _member_claim_rows(member_claims),
-                "recalls": _recall_rows(recalls, limit=8),
+                "member_claims": member_rows,
+                "recalls": recall_rows,
             },
             ensure_ascii=False,
             indent=2,
         ),
         expected_json_keys=("verdict", "review_note"),
         timeout_sec=90,
+        cache_identity={
+            "task": "review_application",
+            "merged_claim": {
+                "claim_text": _normalize_text(merged_claim.get("claim_text") or ""),
+                "exact_quote": _normalize_text(merged_claim.get("exact_quote") or ""),
+                "claim_type": str(merged_claim.get("claim_type") or ""),
+                "direction": str(merged_claim.get("direction") or ""),
+                "strength": str(merged_claim.get("strength") or ""),
+                "sig_flag": str(merged_claim.get("sig_flag") or ""),
+            },
+            "member_claims": member_rows,
+            "recalls": _recall_cache_rows(recalls, limit=8),
+        },
     )
     if not isinstance(parsed, dict):
         return None, metadata
@@ -1100,6 +1314,7 @@ def _merge_cluster_with_l2(
     recalls: list[dict[str, Any]],
     config_groups: dict[str, dict[str, Any]] | None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
+    fallback = _heuristic_merge(cluster_id, member_claims, recalls)
     live_payload, metadata = _live_merge_payload(
         cluster_id=cluster_id,
         member_claims=member_claims,
@@ -1107,6 +1322,17 @@ def _merge_cluster_with_l2(
         config_groups=config_groups,
     )
     if live_payload is not None and metadata.get("used_live_route"):
+        if len(member_claims) <= 1:
+            fallback_claim = dict(fallback["merged_claim"])
+            fallback_claim["validation_notes"] = list(
+                dict.fromkeys(
+                    [
+                        *(fallback_claim.get("validation_notes") or []),
+                        f"Live L2 merge_refinement executed for {cluster_id}; authoritative singleton surface preserved deterministic passthrough.",
+                    ]
+                )
+            )
+            return {"merged_claim": fallback_claim}, metadata
         merged_claim = normalize_claim_enums(
             {
                 **live_payload,
@@ -1151,7 +1377,6 @@ def _merge_cluster_with_l2(
                 ),
             }
         }, metadata
-    fallback = _heuristic_merge(cluster_id, member_claims, recalls)
     metadata["used_live_route"] = False
     metadata["reason"] = (
         metadata.get("error")
@@ -1174,6 +1399,29 @@ def _review_with_l2(
         config_groups=config_groups,
     )
     if live_payload is not None and metadata.get("used_live_route"):
+        if len(member_claims) <= 1:
+            decision = str(live_payload.get("decision") or "pass")
+            reject_reason = _normalize_text(live_payload.get("reject_reason") or "")
+            final_claim_text = (
+                ""
+                if decision == "reject"
+                else _normalize_text(merged_claim.get("claim_text") or "")
+            )
+            source_claim_id = str(member_claims[0]["claim"].get("claim_id") or "")
+            review_note = f"Live L2 review executed for singleton cluster {merged_claim.get('phase1b_cluster_id') or ''}; authoritative final_claim_text preserved deterministic singleton surface from {source_claim_id}."
+            if decision == "reject" and reject_reason:
+                review_note += f" reject_reason={reject_reason}."
+            return {
+                "review": {
+                    "decision": decision,
+                    "final_claim_text": final_claim_text,
+                    "review_note": review_note,
+                    "quality_flags": _coerce_string_list(
+                        live_payload.get("quality_flags")
+                    ),
+                    "reject_reason": reject_reason,
+                }
+            }, metadata
         return {"review": live_payload}, metadata
     merged_text = _normalize_text(merged_claim.get("claim_text") or "")
     merged_sentences = _split_claim_sentences(merged_text)
