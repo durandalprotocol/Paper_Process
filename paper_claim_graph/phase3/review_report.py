@@ -93,8 +93,8 @@ def build_review_report(
         )
 
     notes = [
-        "review_report summarizes Phase1D review notes projected into the current per-paper surface.",
-        "It still reports degraded routes and reference gaps, but its primary source is Phase1D review notes rather than raw extraction audit gaps.",
+        "review_report summarizes Phase1D review notes against the authoritative final-claim surface consumed by Phase2/Phase3.",
+        "quality_flags, degraded routes, and reference gaps stay as audit annotations here; they do not expand the authoritative final surface or bypass final release gates.",
     ]
     if degraded_paper_count:
         notes.append("At least one paper remained on a degraded extraction route.")

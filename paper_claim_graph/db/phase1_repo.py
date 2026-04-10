@@ -130,15 +130,25 @@ class Phase1Repository(BaseRepository):
                 raise RuntimeError(
                     f"Phase1 DB projection missing for run_id={run_id} paper_id={paper_id}"
                 )
-            final_claims = extraction.get("phase1d", {}).get(
-                "final_claims"
-            ) or extraction.get("claims", [])
-            final_evidences = extraction.get("phase1d", {}).get(
-                "final_evidences"
-            ) or extraction.get("evidences", [])
-            final_entities = extraction.get("phase1d", {}).get(
-                "final_entities"
-            ) or extraction.get("entities", [])
+            phase1d = extraction.get("phase1d")
+            if not isinstance(phase1d, dict):
+                raise RuntimeError(
+                    "Phase1 authoritative final surface missing for "
+                    f"run_id={run_id} paper_id={paper_id}: phase1d projection absent."
+                )
+            missing_keys = [
+                key
+                for key in ("final_claims", "final_evidences", "final_entities")
+                if key not in phase1d
+            ]
+            if missing_keys:
+                raise RuntimeError(
+                    "Phase1 authoritative final surface incomplete for "
+                    f"run_id={run_id} paper_id={paper_id}: missing {missing_keys}."
+                )
+            final_claims = phase1d.get("final_claims") or []
+            final_evidences = phase1d.get("final_evidences") or []
+            final_entities = phase1d.get("final_entities") or []
             claims_by_paper[paper_id] = {
                 "items": final_claims,
                 "route": extraction.get("route", {}),
@@ -147,9 +157,10 @@ class Phase1Repository(BaseRepository):
                     "priority_chunk_count": extraction.get("summary", {}).get(
                         "priority_chunk_count", 0
                     ),
+                    "context_claim_count": len(phase1d.get("context_claims") or []),
                 },
                 "rejected_claims": extraction.get("rejected_claims", []),
-                "review_notes": extraction.get("phase1d", {}).get("review_notes", []),
+                "review_notes": phase1d.get("review_notes", []),
             }
             evidences_by_paper[paper_id] = {
                 "items": final_evidences,

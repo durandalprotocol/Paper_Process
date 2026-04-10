@@ -208,6 +208,7 @@ def build_final_report_text(
         f"Papers: {final_output.get('summary', {}).get('paper_count', 0)}",
         f"Final claims: {final_output.get('summary', {}).get('claim_count', 0)}",
         f"Cross-paper relations: {final_output.get('summary', {}).get('relation_count', 0)}",
+        "This report only renders the authoritative final-claim surface. Review-passed but non-final items, context claims, context evidences, warnings, and degraded markers remain outside the final conclusion layer.",
         "",
         "## Authoritative Cross-Paper Status",
         f"Status: {cross_paper_contract.get('status')}",
