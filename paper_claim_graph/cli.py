@@ -2022,55 +2022,43 @@ def _export_phase1_prd_tree(
     )
     artifact_paths.extend([_as_posix(run_dir / "phase1c" / "merged_claims.json")])
 
-    reviewed_claims = [
-        item
-        for payload in dumped_extraction_payloads.values()
-        for item in (
-            payload.get("phase1d", {}).get("reviewed_claims")
-            or payload.get("reviewed_claims")
-            or payload.get("final_claims")
-            or payload.get("phase1d", {}).get("final_claims")
-            or payload.get("claims", [])
+    phase1n = dumped_phase1_artifacts.get("phase1n") or {}
+    phase1d = dumped_phase1_artifacts["phase1d"]
+    required_phase1n_keys = ["normalized_claims", "entity_registry"]
+    missing_phase1n_keys = [key for key in required_phase1n_keys if key not in phase1n]
+    if missing_phase1n_keys:
+        raise RuntimeError(
+            "Phase1 PRD export missing normalization lifecycle layers: "
+            f"{missing_phase1n_keys}"
         )
-    ]
-    final_claims_only = [
-        item
-        for payload in dumped_extraction_payloads.values()
-        for item in (
-            payload.get("final_claims")
-            or payload.get("phase1d", {}).get("final_claims")
-            or []
+    required_phase1d_keys = ["reviewed_claims", "reviewed_evidences", "final_claims"]
+    missing_phase1d_keys = [key for key in required_phase1d_keys if key not in phase1d]
+    if missing_phase1d_keys:
+        raise RuntimeError(
+            "Phase1 PRD export missing review/final lifecycle layers: "
+            f"{missing_phase1d_keys}"
         )
-    ]
-    entity_registry = [
-        item
-        for payload in dumped_extraction_payloads.values()
-        for item in (
-            payload.get("final_entities")
-            or payload.get("phase1d", {}).get("final_entities")
-            or payload.get("entities", [])
-        )
-    ]
+    reviewed_claims = phase1d.get("reviewed_claims", [])
+    reviewed_evidences = phase1d.get("reviewed_evidences", [])
+    final_claims_only = phase1d.get("final_claims", [])
+    entity_registry = phase1n.get("entity_registry", [])
     save_json(
         run_dir / "phase1n" / "normalized_claims.json",
         {
-            "items": reviewed_claims,
-            "generated_at": dumped_phase1_artifacts["phase1d"]
-            .get("authority", {})
-            .get("generated_at"),
-            "summary": {"claim_count": len(reviewed_claims)},
+            "items": phase1n.get("normalized_claims", []),
+            "generated_at": phase1n.get("generated_at"),
+            "summary": {"claim_count": len(phase1n.get("normalized_claims", []))},
         },
     )
     save_json(
         run_dir / "phase1n" / "entity_registry.json",
         {"items": entity_registry, "summary": {"entity_count": len(entity_registry)}},
     )
-    phase1d = dumped_phase1_artifacts["phase1d"]
     save_json(
         run_dir / "phase1n" / "normalization_log.json",
         {
-            "items": phase1d.get("normalization_log", []),
-            "summary": {"count": len(phase1d.get("normalization_log", []))},
+            "items": phase1n.get("normalization_log", []),
+            "summary": {"count": len(phase1n.get("normalization_log", []))},
         },
     )
 
@@ -2088,25 +2076,9 @@ def _export_phase1_prd_tree(
     save_json(
         run_dir / "phase1d" / "reviewed_evidences.json",
         {
-            "items": [
-                item
-                for payload in dumped_extraction_payloads.values()
-                for item in (
-                    payload.get("final_evidences")
-                    or payload.get("phase1d", {}).get("final_evidences")
-                    or payload.get("evidences", [])
-                )
-            ]
-            + [
-                item
-                for payload in dumped_extraction_payloads.values()
-                for item in (
-                    payload.get("context_evidences")
-                    or payload.get("phase1d", {}).get("context_evidences")
-                    or []
-                )
-            ],
-            "summary": {},
+            "items": reviewed_evidences,
+            "generated_at": phase1d.get("generated_at"),
+            "summary": {"evidence_count": len(reviewed_evidences)},
         },
     )
     save_json(
@@ -4899,9 +4871,15 @@ def run_phase1(
     phase1_graph_dir.mkdir(parents=True, exist_ok=True)
     phase1b_path = phase1_graph_dir / "phase1b.json"
     phase1c_path = phase1_graph_dir / "phase1c.json"
+    phase1n_path = phase1_graph_dir / "phase1n.json"
     phase1d_path = phase1_graph_dir / "phase1d.json"
     phase_artifacts.extend(
-        [_as_posix(phase1b_path), _as_posix(phase1c_path), _as_posix(phase1d_path)]
+        [
+            _as_posix(phase1b_path),
+            _as_posix(phase1c_path),
+            _as_posix(phase1n_path),
+            _as_posix(phase1d_path),
+        ]
     )
     for paper in manifest["papers"]:
         paper_id = paper["paper_id"]
@@ -4912,6 +4890,8 @@ def run_phase1(
         final_entities = projected.get("phase1d", {}).get("final_entities", [])
         context_claims = projected.get("phase1d", {}).get("context_claims", [])
         context_evidences = projected.get("phase1d", {}).get("context_evidences", [])
+        normalized_claims = projected.get("phase1n", {}).get("normalized_claims", [])
+        entity_registry = projected.get("phase1n", {}).get("entity_registry", [])
         extraction_payload.update(
             {
                 "claims": extraction_payload.get("raw_claims", []),
@@ -4925,6 +4905,7 @@ def run_phase1(
                 "context_evidences": context_evidences,
                 "phase1b": projected.get("phase1b", {}),
                 "phase1c": projected.get("phase1c", {}),
+                "phase1n": projected.get("phase1n", {}),
                 "phase1d": projected.get("phase1d", {}),
                 "summary": {
                     **extraction_payload.get("summary", {}),
@@ -4937,6 +4918,8 @@ def run_phase1(
                     "final_evidence_count": len(final_evidences),
                     "final_entity_count": len(final_entities),
                     "context_claim_count": len(context_claims),
+                    "normalized_claim_count": len(normalized_claims),
+                    "entity_registry_count": len(entity_registry),
                     "phase1b_cluster_count": len(
                         projected.get("phase1b", {}).get("clusters", [])
                     ),
@@ -4997,11 +4980,13 @@ def run_phase1(
         phase1_artifacts={
             "phase1b": phase1_architecture["phase1b"],
             "phase1c": phase1_architecture["phase1c"],
+            "phase1n": phase1_architecture["phase1n"],
             "phase1d": phase1_architecture["phase1d"],
         },
     )
     save_json(phase1b_path, dumped_phase1_artifacts["phase1b"])
     save_json(phase1c_path, dumped_phase1_artifacts["phase1c"])
+    save_json(phase1n_path, dumped_phase1_artifacts["phase1n"])
     save_json(phase1d_path, dumped_phase1_artifacts["phase1d"])
     for paper_id, extraction_path in extraction_paths_by_paper.items():
         _write_validated_json(

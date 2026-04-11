@@ -1,0 +1,66 @@
+{
+  "run_ids": [
+    "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+    "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa"
+  ],
+  "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+  "comparisons": {
+    "clean_text_structural_view": {
+      "left_count": 125,
+      "right_count": 125,
+      "left_sha256": "91bcdc450423ef6c08a962b5c16d3e779b1d815ea24d2953df2d317444e94394",
+      "right_sha256": "91bcdc450423ef6c08a962b5c16d3e779b1d815ea24d2953df2d317444e94394",
+      "match": true,
+      "first_mismatch": null
+    },
+    "fused_chunks": {
+      "left_count": 30,
+      "right_count": 30,
+      "left_sha256": "e5bf09b20769918373829383d892dbeb87ca1d76a69b47197fa9cb3468c3bfd6",
+      "right_sha256": "e5bf09b20769918373829383d892dbeb87ca1d76a69b47197fa9cb3468c3bfd6",
+      "match": true,
+      "first_mismatch": null
+    },
+    "raw_claims": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "9b6ce3bf730b70dd65dc25d61c8da4ef69fc9c15ed6f3bdac6706998ee4bf328",
+      "right_sha256": "9b6ce3bf730b70dd65dc25d61c8da4ef69fc9c15ed6f3bdac6706998ee4bf328",
+      "match": true,
+      "first_mismatch": null
+    },
+    "phase1_claims": {
+      "left_count": 9,
+      "right_count": 9,
+      "left_sha256": "7c18e4aab7f191f283e5238060a97d58d16bc787a5258061911128b8c98b09f4",
+      "right_sha256": "7c18e4aab7f191f283e5238060a97d58d16bc787a5258061911128b8c98b09f4",
+      "match": true,
+      "first_mismatch": null
+    },
+    "phase1c_merged_claims": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "7b188f66309c9f2150323fbbd039c6b7bf2cef80302c80db1d14448b5da32451",
+      "right_sha256": "7b188f66309c9f2150323fbbd039c6b7bf2cef80302c80db1d14448b5da32451",
+      "match": true,
+      "first_mismatch": null
+    },
+    "phase1d_review_results": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "664b58545b5e1bf67c95123dc0762f0061c73023d7453d476d789e48d427005c",
+      "right_sha256": "664b58545b5e1bf67c95123dc0762f0061c73023d7453d476d789e48d427005c",
+      "match": true,
+      "first_mismatch": null
+    },
+    "phase1d_review_notes": {
+      "left_count": 12,
+      "right_count": 12,
+      "left_sha256": "c16e017d4c5287b04dd43b60a62d8e56a8b95ba1cd80794290ea289160428ceb",
+      "right_sha256": "c16e017d4c5287b04dd43b60a62d8e56a8b95ba1cd80794290ea289160428ceb",
+      "match": true,
+      "first_mismatch": null
+    }
+  },
+  "all_match": true
+}

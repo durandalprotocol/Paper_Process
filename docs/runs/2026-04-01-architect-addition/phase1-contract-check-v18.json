@@ -1,0 +1,19 @@
+{
+  "reviewed_evidence_unmatched_claim_ids": [],
+  "normalized_claim_missing_ids": 0,
+  "entity_registry_missing_ids": 0,
+  "reviewed_contains_context_ids": [],
+  "reviewed_evidence_contains_context_ids": [],
+  "final_contains_context_ids": [],
+  "context_claims_in_reviewed_outputs": [],
+  "context_claims_in_final_outputs": [],
+  "counts": {
+    "reviewed_claims": 21,
+    "reviewed_evidences": 21,
+    "normalized_claims": 21,
+    "entity_registry": 5,
+    "final_claims": 9,
+    "context_claims": 12,
+    "context_evidences": 12
+  }
+}

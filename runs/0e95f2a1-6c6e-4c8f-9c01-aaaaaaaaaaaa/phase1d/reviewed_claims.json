@@ -1,0 +1,3442 @@
+{
+  "items": [
+    {
+      "drugs": [],
+      "score": 0.89,
+      "stats": [
+        "15%"
+      ],
+      "verdict": "revise",
+      "char_end": 737,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:001",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:001",
+      "char_start": 504,
+      "claim_role": "paper_objective",
+      "claim_text": "The REPAIR trial is a prospective randomized 2-arm open-label blinded-endpoint efficacy trial evaluating whether a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss, compared with standard care, can achieve diabetes remission in a multi-ethnic Canadian population.",
+      "claim_type": "methodological",
+      "section_id": "section:0011:885936697567",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting>=15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population.",
+      "paper_genre": "protocol",
+      "section_type": "ABSTRACT",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_objective:schedule",
+      "global_claim_id": "merged:001",
+      "merged_claim_id": "merged:001",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:001"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "ILI",
+      "completion_action": "metadata_normalized",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:001",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:001",
+      "relation_semantics": {
+        "token_set": [
+          "achieve",
+          "arm",
+          "assess",
+          "based",
+          "blinded",
+          "can",
+          "canadian",
+          "care",
+          "diabetes",
+          "endpoint",
+          "ethnic",
+          "evaluating",
+          "ili",
+          "intensive",
+          "intervention",
+          "label",
+          "least",
+          "lifestyle",
+          "multi",
+          "open",
+          "plant",
+          "population",
+          "prospective",
+          "randomized",
+          "remission",
+          "repair",
+          "standard",
+          "targeting",
+          "trial",
+          "week",
+          "whether",
+          "will"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the repair trial is a prospective randomized 2 arm open label blinded endpoint efficacy trial evaluating whether a 52 week plant based intensive lifestyle intervention targeting at least 15% weight loss compared with standard care can achieve diabetes remission in a multi ethnic canadian population the remission of diabetes using a plant based weight loss intervention repair trial will assess whether a 52 week plant based ili targeting 15% weight loss is effective for diabetes remission in a multi ethnic canadian population",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:001",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_objective",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": true,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis.",
+      "debug_candidate_sentence_indexes": [
+        4
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 4
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "or 2",
+        "15%"
+      ],
+      "verdict": "revise",
+      "char_end": 1920,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:002",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:002",
+      "char_start": 1278,
+      "claim_role": "paper_method_design",
+      "claim_text": "An ongoing 2-site trial in Canada and the UK is investigating a dairy-based total diet replacement followed by a low-calorie omnivorous diet, structured exercise, and weight maintenance for diabetes remission and cardiac health at 24 weeks.",
+      "claim_type": "methodological",
+      "section_id": "section:0021:f40af0634016",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "One ongoing trial conducted at 2 sites (Canada and the UK) investigates the effect of a dairy-based TDR for 2 weeks followed by a 12-week low calorie omnivorous diet and structured exercise program and 12-week weight maintenance on remission and cardiac health at 24 weeks.38 The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will provide Canadian evidence by evaluating whether a plant-based DiRECT-like 2-phase ILI targeting>=15% weight loss can achieve diabetes remission compared to standard of care in a multi-ethnic Canadian population over 52 weeks with post-intervention follow-up at years 2 and 5.",
+      "paper_genre": "protocol",
+      "section_type": "INTRO",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_method_design:schedule",
+      "global_claim_id": "merged:002",
+      "merged_claim_id": "merged:002",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:002"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "TDR",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:002",
+      "split_child_count": 2,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:002",
+      "relation_semantics": {
+        "token_set": [
+          "achieve",
+          "based",
+          "calorie",
+          "can",
+          "canada",
+          "canadian",
+          "cardiac",
+          "care",
+          "conducted",
+          "dairy",
+          "diabetes",
+          "diet",
+          "direct",
+          "effect",
+          "ethnic",
+          "evaluating",
+          "evidence",
+          "exercise",
+          "follow",
+          "followed",
+          "health",
+          "ili",
+          "intervention",
+          "investigates",
+          "investigating",
+          "like",
+          "low",
+          "maintenance",
+          "multi",
+          "omnivorous",
+          "one",
+          "ongoing",
+          "over",
+          "phase",
+          "plant",
+          "population",
+          "post",
+          "program",
+          "provide",
+          "remission",
+          "repair",
+          "replacement",
+          "site",
+          "sites",
+          "standard",
+          "structured",
+          "targeting",
+          "tdr",
+          "total",
+          "trial",
+          "week",
+          "weeks",
+          "whether",
+          "will",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "an ongoing 2 site trial in canada and the uk is investigating a dairy based total diet replacement followed by a low calorie omnivorous diet structured exercise and weight maintenance for diabetes remission and cardiac health at 24 weeks one ongoing trial conducted at 2 sites canada and the uk investigates the effect of a dairy based tdr for 2 weeks followed by a 12 week low calorie omnivorous diet and structured exercise program and 12 week weight maintenance on remission and cardiac health at 24 weeks 38 the remission of diabetes using a plant based weight loss intervention repair trial will provide canadian evidence by evaluating whether a plant based direct like 2 phase ili targeting 15% weight loss can achieve diabetes remission compared to standard of care in a multi ethnic canadian population over 52 weeks with post intervention follow up at years 2 and 5",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:002",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": true,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "or 2",
+        "15%"
+      ],
+      "verdict": "revise",
+      "char_end": 1920,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:003",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:002",
+      "char_start": 1278,
+      "claim_role": "paper_method_design",
+      "claim_text": "The REPAIR trial is evaluating whether a plant-based DiRECT-like 2-phase intensive lifestyle intervention targeting at least 15% weight loss can achieve diabetes remission versus standard care in a multi-ethnic Canadian population over 52 weeks with follow-up at years 2 and 5.",
+      "claim_type": "methodological",
+      "section_id": "section:0021:f40af0634016",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "One ongoing trial conducted at 2 sites (Canada and the UK) investigates the effect of a dairy-based TDR for 2 weeks followed by a 12-week low calorie omnivorous diet and structured exercise program and 12-week weight maintenance on remission and cardiac health at 24 weeks.38 The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will provide Canadian evidence by evaluating whether a plant-based DiRECT-like 2-phase ILI targeting>=15% weight loss can achieve diabetes remission compared to standard of care in a multi-ethnic Canadian population over 52 weeks with post-intervention follow-up at years 2 and 5.",
+      "paper_genre": "protocol",
+      "section_type": "INTRO",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_method_design:schedule",
+      "global_claim_id": "merged:002",
+      "merged_claim_id": "merged:002",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:002"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "TDR",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:003",
+      "split_child_count": 2,
+      "split_child_index": 2,
+      "phase1b_cluster_id": "phase1b:cross:002",
+      "relation_semantics": {
+        "token_set": [
+          "achieve",
+          "based",
+          "calorie",
+          "can",
+          "canada",
+          "canadian",
+          "cardiac",
+          "care",
+          "conducted",
+          "dairy",
+          "diabetes",
+          "diet",
+          "direct",
+          "effect",
+          "ethnic",
+          "evaluating",
+          "evidence",
+          "exercise",
+          "follow",
+          "followed",
+          "health",
+          "ili",
+          "intensive",
+          "intervention",
+          "investigates",
+          "least",
+          "lifestyle",
+          "like",
+          "low",
+          "maintenance",
+          "multi",
+          "omnivorous",
+          "one",
+          "ongoing",
+          "over",
+          "phase",
+          "plant",
+          "population",
+          "post",
+          "program",
+          "provide",
+          "remission",
+          "repair",
+          "sites",
+          "standard",
+          "structured",
+          "targeting",
+          "tdr",
+          "trial",
+          "week",
+          "weeks",
+          "whether",
+          "will",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the repair trial is evaluating whether a plant based direct like 2 phase intensive lifestyle intervention targeting at least 15% weight loss can achieve diabetes remission versus standard care in a multi ethnic canadian population over 52 weeks with follow up at years 2 and 5 one ongoing trial conducted at 2 sites canada and the uk investigates the effect of a dairy based tdr for 2 weeks followed by a 12 week low calorie omnivorous diet and structured exercise program and 12 week weight maintenance on remission and cardiac health at 24 weeks 38 the remission of diabetes using a plant based weight loss intervention repair trial will provide canadian evidence by evaluating whether a plant based direct like 2 phase ili targeting 15% weight loss can achieve diabetes remission compared to standard of care in a multi ethnic canadian population over 52 weeks with post intervention follow up at years 2 and 5",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:003",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": true,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "15%"
+      ],
+      "verdict": "revise",
+      "char_end": 645,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0040",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:004",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:003",
+      "char_start": 443,
+      "claim_role": "paper_statistical_plan",
+      "claim_text": "The trial protocol states that the primary and key secondary outcomes will be assessed hierarchically, such that if the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving >=15% weight loss will be assessed without correction for false discovery.",
+      "claim_type": "methodological",
+      "section_id": "section:0084:1c6a6d1177d4",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "If the primary outcome of proportion achieving remission is significant, the key secondary outcome of the proportion achieving>=15% weight loss will be assessed without a correction for false discovery.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_statistical_plan:detail",
+      "global_claim_id": "merged:003",
+      "merged_claim_id": "merged:003",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:003"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "",
+      "completion_action": "recall_backfill_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "detail",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:004",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:003",
+      "relation_semantics": {
+        "token_set": [
+          "achieving",
+          "assessed",
+          "correction",
+          "discovery",
+          "false",
+          "hierarchically",
+          "key",
+          "outcomes",
+          "primary",
+          "proportion",
+          "protocol",
+          "remission",
+          "secondary",
+          "states",
+          "such",
+          "trial",
+          "will",
+          "without"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the trial protocol states that the primary and key secondary outcomes will be assessed hierarchically such that if the primary outcome of proportion achieving remission is significant the key secondary outcome of the proportion achieving 15% weight loss will be assessed without correction for false discovery if the primary outcome of proportion achieving remission is significant the key secondary outcome of the proportion achieving 15% weight loss will be assessed without a correction for false discovery",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:004",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_statistical_plan",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "7%",
+        "58%",
+        "11%"
+      ],
+      "verdict": "revise",
+      "char_end": 1007,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0045",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:005",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "glycemic_control",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "neutral",
+      "review_id": "review:004",
+      "char_start": 191,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The source text reports that the Diabetes Prevention Program (DPP) promoted 5–7% weight loss through increased physical activity and a 26-module behavioral curriculum, and that this approach was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years.",
+      "claim_type": "efficacy",
+      "section_id": "section:0092:c778aa140b9b",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:003",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the DPP 8 7 and to remission (11%) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89 Moreover, incorporation of innovative plant-based foods that provide familiar food platforms (e.g., meat and dairy alternatives), in addition to traditional plant-based foods, will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant-based dietary patterns.90,91",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "dpp:cited_background_finding:schedule",
+      "global_claim_id": "merged:004",
+      "merged_claim_id": "merged:004",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:004"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "DPP",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:005",
+      "split_child_count": 2,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:004",
+      "relation_semantics": {
+        "token_set": [
+          "activity",
+          "addition",
+          "after",
+          "also",
+          "alternatives",
+          "among",
+          "approach",
+          "associated",
+          "barriers",
+          "based",
+          "behavioral",
+          "behaviour",
+          "behavioural",
+          "change",
+          "cognitive",
+          "contributed",
+          "control",
+          "curriculum",
+          "dairy",
+          "decrease",
+          "diabetes",
+          "dietary",
+          "dissonance",
+          "dpp",
+          "example",
+          "familiar",
+          "feasibility",
+          "focused",
+          "food",
+          "foods",
+          "glycemic",
+          "goal",
+          "help",
+          "improvements",
+          "incidence",
+          "incorporation",
+          "innovative",
+          "lookahead",
+          "meat",
+          "modest",
+          "modification",
+          "module",
+          "moreover",
+          "not",
+          "notable",
+          "patterns",
+          "physical",
+          "plant",
+          "platforms",
+          "prevention",
+          "problem",
+          "program",
+          "promoted",
+          "promotes",
+          "provide",
+          "remission",
+          "reports",
+          "setting",
+          "shown",
+          "social",
+          "solving",
+          "source",
+          "specific",
+          "such",
+          "support",
+          "t2d",
+          "techniques",
+          "text",
+          "through",
+          "traditional",
+          "type",
+          "use",
+          "which",
+          "will",
+          "year",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the source text reports that the diabetes prevention program dpp promoted 5 7% weight loss through increased physical activity and a 26 module behavioral curriculum and that this approach was associated with a 58% reduction in type 2 diabetes incidence after 2 8 years a notable example is the dpp which promotes modest weight loss 5 7% through increased physical activity and a 26 module curriculum focused on behaviour modification and goal setting 87 this approach contributed to a reduction in the incidence of t2d 58% after 2 8 years in the dpp 8 7 and to remission 11% in lookahead after 1 year 88 use of specific behavioural change techniques such as social support problem solving and goal setting has also shown improvements in glycemic control 89 moreover incorporation of innovative plant based foods that provide familiar food platforms e g meat and dairy alternatives in addition to traditional plant based foods will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant based dietary patterns 90 91",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "glycemic_control",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:005",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "7%",
+        "58%",
+        "11%"
+      ],
+      "verdict": "revise",
+      "char_end": 1007,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0045",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:006",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "glycemic_control",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "neutral",
+      "review_id": "review:004",
+      "char_start": 191,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Behavioral techniques such as social support, problem-solving, and goal setting improved glycemic control.",
+      "claim_type": "efficacy",
+      "section_id": "section:0092:c778aa140b9b",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:003",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the DPP 8 7 and to remission (11%) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89 Moreover, incorporation of innovative plant-based foods that provide familiar food platforms (e.g., meat and dairy alternatives), in addition to traditional plant-based foods, will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant-based dietary patterns.90,91",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "dpp:cited_background_finding:schedule",
+      "global_claim_id": "merged:004",
+      "merged_claim_id": "merged:004",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:004"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "DPP",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:006",
+      "split_child_count": 2,
+      "split_child_index": 2,
+      "phase1b_cluster_id": "phase1b:cross:004",
+      "relation_semantics": {
+        "token_set": [
+          "activity",
+          "addition",
+          "after",
+          "also",
+          "alternatives",
+          "among",
+          "approach",
+          "barriers",
+          "based",
+          "behavioral",
+          "behaviour",
+          "behavioural",
+          "change",
+          "cognitive",
+          "contributed",
+          "control",
+          "curriculum",
+          "dairy",
+          "decrease",
+          "dietary",
+          "dissonance",
+          "dpp",
+          "example",
+          "familiar",
+          "feasibility",
+          "focused",
+          "food",
+          "foods",
+          "glycemic",
+          "goal",
+          "help",
+          "improvements",
+          "incidence",
+          "incorporation",
+          "innovative",
+          "lookahead",
+          "meat",
+          "modest",
+          "modification",
+          "module",
+          "moreover",
+          "not",
+          "notable",
+          "patterns",
+          "physical",
+          "plant",
+          "platforms",
+          "problem",
+          "promotes",
+          "provide",
+          "remission",
+          "setting",
+          "shown",
+          "social",
+          "solving",
+          "specific",
+          "such",
+          "support",
+          "t2d",
+          "techniques",
+          "through",
+          "traditional",
+          "use",
+          "which",
+          "will",
+          "year",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "behavioral techniques such as social support problem solving and goal setting improved glycemic control a notable example is the dpp which promotes modest weight loss 5 7% through increased physical activity and a 26 module curriculum focused on behaviour modification and goal setting 87 this approach contributed to a reduction in the incidence of t2d 58% after 2 8 years in the dpp 8 7 and to remission 11% in lookahead after 1 year 88 use of specific behavioural change techniques such as social support problem solving and goal setting has also shown improvements in glycemic control 89 moreover incorporation of innovative plant based foods that provide familiar food platforms e g meat and dairy alternatives in addition to traditional plant based foods will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant based dietary patterns 90 91",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "glycemic_control",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:006",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "or 15",
+        "or 12",
+        "or 40",
+        "15%",
+        "46%",
+        "36%",
+        "10%",
+        "62%"
+      ],
+      "verdict": "revise",
+      "char_end": 981,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:007",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "adverse_events",
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "negative",
+      "review_id": "review:005",
+      "char_start": 0,
+      "claim_role": "cited_background_finding",
+      "claim_text": "In the DiRECT trial, an intensive lifestyle intervention using 12 weeks of calorie-restricted total diet replacement followed by food reintroduction led to diabetes remission in 46% of participants at 12 months and 36% at 24 months.",
+      "claim_type": "safety",
+      "section_id": "section:0019:1d591fb571ca",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:004",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "residual pancreatic beta-cell function is preserved.13 Intensive lifestyle interventions (ILIs) combining dietary modification with the use of meal replacements, physical activity, and behavioural strategies that target>=15kg or 15% weight loss have been recognised as less invasive alternatives to metabolic surgery for remission.14 The landmark Diabetes Remission Clinical Trial (DiRECT) demonstrated that an ILI using calorie-restricted total diet replacement (TDR) for 12 weeks targeting>=15kg weight loss followed by stepped- and then full-food diet reintroduction for 40 weeks resulted in 46% achieving diabetes remission at 12 months, and 36% remained in remission at 24 months.15,16 With replication of DiRECT-style programs in Qatar,17 UK in residents of South Asian origin,18 Australia 19 and Nepal,20 these interventions, when compared to metabolic surgery, realise lower rates of serious adverse events 10% vs. 62%) 1 5, 2 1 and greater cost effectiveness (USD 2517 vs.",
+      "paper_genre": "protocol",
+      "section_type": "INTRO",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "ili:cited_background_finding:schedule",
+      "global_claim_id": "merged:005",
+      "merged_claim_id": "merged:005",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:005"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "ILI",
+      "completion_action": "atomic_rewrite_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:007",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:005",
+      "relation_semantics": {
+        "token_set": [
+          "15kg",
+          "achieving",
+          "activity",
+          "adverse",
+          "alternatives",
+          "asian",
+          "australia",
+          "behavioural",
+          "beta",
+          "calorie",
+          "cell",
+          "combining",
+          "cost",
+          "diabetes",
+          "diet",
+          "dietary",
+          "direct",
+          "events",
+          "followed",
+          "food",
+          "full",
+          "function",
+          "greater",
+          "ili",
+          "ilis",
+          "intensive",
+          "intervention",
+          "interventions",
+          "invasive",
+          "landmark",
+          "led",
+          "less",
+          "lifestyle",
+          "meal",
+          "metabolic",
+          "modification",
+          "months",
+          "nepal",
+          "origin",
+          "pancreatic",
+          "physical",
+          "preserved",
+          "programs",
+          "qatar",
+          "rates",
+          "realise",
+          "recognised",
+          "reintroduction",
+          "remained",
+          "remission",
+          "replacement",
+          "replacements",
+          "replication",
+          "residents",
+          "residual",
+          "restricted",
+          "resulted",
+          "serious",
+          "south",
+          "stepped",
+          "strategies",
+          "style",
+          "surgery",
+          "target",
+          "targeting",
+          "tdr",
+          "then",
+          "total",
+          "trial",
+          "usd",
+          "use",
+          "weeks",
+          "when"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "safety_signal",
+        "canonical_drugs": [],
+        "normalized_text": "in the direct trial an intensive lifestyle intervention using 12 weeks of calorie restricted total diet replacement followed by food reintroduction led to diabetes remission in 46% of participants at 12 months and 36% at 24 months residual pancreatic beta cell function is preserved 13 intensive lifestyle interventions ilis combining dietary modification with the use of meal replacements physical activity and behavioural strategies that target 15kg or 15% weight loss have been recognised as less invasive alternatives to metabolic surgery for remission 14 the landmark diabetes remission clinical trial direct demonstrated that an ili using calorie restricted total diet replacement tdr for 12 weeks targeting 15kg weight loss followed by stepped and then full food diet reintroduction for 40 weeks resulted in 46% achieving diabetes remission at 12 months and 36% remained in remission at 24 months 15 16 with replication of direct style programs in qatar 17 uk in residents of south asian origin 18 australia 19 and nepal 20 these interventions when compared to metabolic surgery realise lower rates of serious adverse events 10% vs 62% 1 5 2 1 and greater cost effectiveness usd 2517 vs",
+        "outcome_anchors": [
+          "adverse_events",
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:007",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "30%"
+      ],
+      "verdict": "revise",
+      "char_end": 1329,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0022",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:008",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "lipids",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "negative",
+      "review_id": "review:006",
+      "char_start": 620,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally and has been shown to lower LDL-C by up to 30% independent of weight loss.",
+      "claim_type": "efficacy",
+      "section_id": "section:0048:fb7b0a0883aa",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:005",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally 13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% among other cardiometabolic benefits independent of weight loss.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "ldl-c:cited_background_finding:atomic",
+      "global_claim_id": "merged:006",
+      "merged_claim_id": "merged:006",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:006"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "LDL-C",
+      "completion_action": "support_aware_split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:008",
+      "split_child_count": 3,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:006",
+      "relation_semantics": {
+        "token_set": [
+          "among",
+          "benefits",
+          "canada",
+          "cardiometabolic",
+          "cardiovascular",
+          "cholesterol",
+          "density",
+          "diabetes",
+          "diet",
+          "guidelines",
+          "independent",
+          "internationally",
+          "ldl",
+          "lipoprotein",
+          "low",
+          "other",
+          "portfolio",
+          "practice",
+          "recommended",
+          "shown"
+        ],
+        "topic_terms": [
+          "cardiovascular_disease",
+          "diabetes"
+        ],
+        "surface_role": "recommendation",
+        "theme_bucket": "cardiometabolic_benefit",
+        "canonical_drugs": [],
+        "normalized_text": "the portfolio diet is recommended in diabetes and cardiovascular clinical practice guidelines in canada and internationally and has been shown to lower ldl c by up to 30% independent of weight loss the portfolio diet is recommended in diabetes and cardiovascular clinical practice guidelines in canada and internationally 13 43 and has been shown to lower low density lipoprotein cholesterol ldl c by up to 30% among other cardiometabolic benefits independent of weight loss",
+        "outcome_anchors": [
+          "lipids",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:008",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "30%"
+      ],
+      "verdict": "revise",
+      "char_end": 1329,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0022",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:009",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:006",
+      "char_start": 620,
+      "claim_role": "paper_method_design",
+      "claim_text": "In this study, the weight loss phase includes the plant protein, viscous fibre, and plant sterol pillars, while the weight maintenance phase includes all 5 pillars and uses a digital Portfolio Diet Program to support sustainable behaviour change.",
+      "claim_type": "methodological",
+      "section_id": "section:0048:fb7b0a0883aa",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_method_design:detail",
+      "global_claim_id": "merged:006",
+      "merged_claim_id": "merged:006",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:006"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "",
+      "completion_action": "support_aware_split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "detail",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:009",
+      "split_child_count": 3,
+      "split_child_index": 2,
+      "phase1b_cluster_id": "phase1b:cross:006",
+      "relation_semantics": {
+        "token_set": [
+          "all",
+          "behaviour",
+          "change",
+          "diet",
+          "digital",
+          "fibre",
+          "include",
+          "includes",
+          "leverage",
+          "maintenance",
+          "phase",
+          "pillars",
+          "plant",
+          "portfolio",
+          "program",
+          "protein",
+          "sterol",
+          "support",
+          "sustainable",
+          "uses",
+          "viscous",
+          "while",
+          "will"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [],
+        "normalized_text": "in this study the weight loss phase includes the plant protein viscous fibre and plant sterol pillars while the weight maintenance phase includes all 5 pillars and uses a digital portfolio diet program to support sustainable behaviour change the weight loss phase will include the plant protein viscous fibre and plant sterol pillars and the weight maintenance phase will include all 5 pillars and leverage the digital portfolio diet program to support sustainable behaviour change",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:009",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": true,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "30%"
+      ],
+      "verdict": "revise",
+      "char_end": 1329,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0022",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:010",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:006",
+      "char_start": 620,
+      "claim_role": "paper_method_design",
+      "claim_text": "Both traditional and processed plant-based foods are permitted as part of the weight maintenance phase.",
+      "claim_type": "methodological",
+      "section_id": "section:0048:fb7b0a0883aa",
+      "entity_refs": [],
+      "exact_quote": "Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_method_design:detail",
+      "global_claim_id": "merged:006",
+      "merged_claim_id": "merged:006",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:006"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "",
+      "completion_action": "support_aware_split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "detail",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:010",
+      "split_child_count": 3,
+      "split_child_index": 3,
+      "phase1b_cluster_id": "phase1b:cross:006",
+      "relation_semantics": {
+        "token_set": [
+          "alternatives",
+          "based",
+          "both",
+          "dairy",
+          "dietary",
+          "foods",
+          "innovative",
+          "maintenance",
+          "meat",
+          "part",
+          "permitted",
+          "phase",
+          "plant",
+          "processed",
+          "pulses",
+          "soy",
+          "traditional",
+          "will"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "alternatives",
+        "canonical_drugs": [],
+        "normalized_text": "both traditional and processed plant based foods are permitted as part of the weight maintenance phase both traditional e g dietary pulses soy and innovative processed plant based foods e g dairy and meat alternatives will be permitted as part of the weight maintenance phase",
+        "outcome_anchors": [],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:010",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.81,
+      "stats": [
+        "46%",
+        "36%",
+        "80%",
+        "61%",
+        "39%",
+        "32%"
+      ],
+      "verdict": "revise",
+      "char_end": 783,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0044",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:011",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:007",
+      "char_start": 130,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among participants who achieved at least 15 kg weight loss.",
+      "claim_type": "efficacy",
+      "section_id": "section:0090:15ebe96ebe0a",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved at least 15 kg weight loss.",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "context:cited_background_finding:atomic",
+      "global_claim_id": "merged:007",
+      "merged_claim_id": "merged:007",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "",
+      "completion_action": "support_aware_split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:011",
+      "split_child_count": 4,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:007",
+      "relation_semantics": {
+        "token_set": [
+          "achieved",
+          "among",
+          "direct",
+          "exceeding",
+          "least",
+          "months",
+          "rates",
+          "remission",
+          "reported",
+          "trial",
+          "who"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the direct trial reported 46% remission at 12 months and 36% at 24 months with remission rates exceeding 80% among participants who achieved at least 15 kg weight loss the direct trial reported 46% remission at 12 months and 36% at 24 months with remission rates exceeding 80% among those who achieved at least 15 kg weight loss",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:011",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.81,
+      "stats": [
+        "46%",
+        "36%",
+        "80%",
+        "61%",
+        "39%",
+        "32%"
+      ],
+      "verdict": "revise",
+      "char_end": 783,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0044",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:012",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:007",
+      "char_start": 130,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months.",
+      "claim_type": "efficacy",
+      "section_id": "section:0090:15ebe96ebe0a",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001"
+      ],
+      "exact_quote": "Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months.",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "diadem-i:cited_background_finding:atomic",
+      "global_claim_id": "merged:007",
+      "merged_claim_id": "merged:007",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "DIADEM-I",
+      "completion_action": "support_aware_split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:012",
+      "split_child_count": 4,
+      "split_child_index": 2,
+      "phase1b_cluster_id": "phase1b:cross:007",
+      "relation_semantics": {
+        "token_set": [
+          "achieved",
+          "diadem",
+          "including",
+          "months",
+          "qatar",
+          "remission",
+          "replication",
+          "similarly",
+          "studies"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "replication studies including diadem i in qatar achieved remission in 61% of participants at 12 months similarly replication studies including diadem i in qatar achieved remission in 61% of participants at 12 months",
+        "outcome_anchors": [
+          "diabetes_remission"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:012",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.81,
+      "stats": [
+        "46%",
+        "36%",
+        "80%",
+        "61%",
+        "39%",
+        "32%"
+      ],
+      "verdict": "revise",
+      "char_end": 783,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0044",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:013",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:007",
+      "char_start": 130,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.",
+      "claim_type": "efficacy",
+      "section_id": "section:0090:15ebe96ebe0a",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001"
+      ],
+      "exact_quote": "The STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "context:cited_background_finding:atomic",
+      "global_claim_id": "merged:007",
+      "merged_claim_id": "merged:007",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "",
+      "completion_action": "support_aware_split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:013",
+      "split_child_count": 4,
+      "split_child_index": 3,
+      "phase1b_cluster_id": "phase1b:cross:007",
+      "relation_semantics": {
+        "token_set": [
+          "asian",
+          "months",
+          "populations",
+          "remission",
+          "reported",
+          "south",
+          "standby",
+          "trial"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the standby trial in south asian populations in the uk reported 39% remission at 12 months the standby trial in south asian populations in the uk reported 39% remission at 12 months",
+        "outcome_anchors": [
+          "diabetes_remission"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:013",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.81,
+      "stats": [
+        "46%",
+        "36%",
+        "80%",
+        "61%",
+        "39%",
+        "32%"
+      ],
+      "verdict": "revise",
+      "char_end": 783,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0044",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:014",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:007",
+      "char_start": 130,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The National Health Service Type 2 Diabetes Path to Remission Programme demonstrated 32% remission among participants who completed the 12-month program.",
+      "claim_type": "efficacy",
+      "section_id": "section:0090:15ebe96ebe0a",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001"
+      ],
+      "exact_quote": "The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "national_health_service_type_2_diabetes_path_to_remission_programme:cited_background_finding:atomic",
+      "global_claim_id": "merged:007",
+      "merged_claim_id": "merged:007",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "National Health Service Type 2 Diabetes Path to Remission Programme",
+      "completion_action": "support_aware_split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:014",
+      "split_child_count": 4,
+      "split_child_index": 4,
+      "phase1b_cluster_id": "phase1b:cross:007",
+      "relation_semantics": {
+        "token_set": [
+          "among",
+          "completed",
+          "diabetes",
+          "direct",
+          "health",
+          "month",
+          "national",
+          "path",
+          "policy",
+          "program",
+          "programme",
+          "remission",
+          "service",
+          "success",
+          "through",
+          "translated",
+          "type",
+          "where",
+          "who"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the national health service type 2 diabetes path to remission programme demonstrated 32% remission among participants who completed the 12 month program the success of direct has been translated into health policy through the national health service type 2 diabetes path to remission programme where those who have completed the 12 month program have demonstrated 32% remission",
+        "outcome_anchors": [
+          "diabetes_remission"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:014",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "7 study"
+      ],
+      "verdict": "revise",
+      "char_end": 687,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0019",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:015",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:008",
+      "char_start": 574,
+      "claim_role": "paper_method_design",
+      "claim_text": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40, and 52, and at years 2 and 5 for follow-up.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0041:334d866a2237",
+      "entity_refs": [],
+      "exact_quote": "Control participants will attend 7 study visits at weeks 0, 12, 28, 40 and 52 and at years 2 and 5 for follow-up.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_method_design:schedule",
+      "global_claim_id": "merged:008",
+      "merged_claim_id": "merged:008",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:008"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "",
+      "completion_action": "recall_backfill_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:015",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:008",
+      "relation_semantics": {
+        "token_set": [
+          "attend",
+          "control",
+          "follow",
+          "visits",
+          "weeks",
+          "will",
+          "years"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "attend",
+        "canonical_drugs": [],
+        "normalized_text": "control participants will attend 7 study visits at weeks 0 12 28 40 and 52 and at years 2 and 5 for follow up control participants will attend 7 study visits at weeks 0 12 28 40 and 52 and at years 2 and 5 for follow up",
+        "outcome_anchors": [],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:015",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "protocol_or_method_planning_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim belongs to protocol/method/statistical-planning surface rather than report-facing cross-paper synthesis, so it is intentionally removed from the authoritative denominator.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "15%"
+      ],
+      "verdict": "revise",
+      "char_end": 592,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0002",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:016",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "neutral",
+      "review_id": "review:009",
+      "char_start": 211,
+      "claim_role": "paper_method_design",
+      "claim_text": "In the REPAIR trial, participants are randomised to standard of care or to a 2-phase plant-based intensive lifestyle intervention targeting at least 15% weight loss, consisting of a 12-week total diet meal replacement phase followed by a 40-week maintenance phase with a plant-based dietary pattern, a 16-week structured exercise program, and a 52-week sustainable behaviour change curriculum.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0012:54ee7cd2be94",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "They will be randomised to standard of care or a 2-phase ILI targeting>=15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_method_design:schedule",
+      "global_claim_id": "merged:009",
+      "merged_claim_id": "merged:009",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "ILI",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:016",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:009",
+      "relation_semantics": {
+        "token_set": [
+          "based",
+          "behaviour",
+          "care",
+          "change",
+          "combined",
+          "consisting",
+          "curriculum",
+          "diet",
+          "dietary",
+          "exercise",
+          "followed",
+          "ili",
+          "intensive",
+          "intervention",
+          "least",
+          "lifestyle",
+          "maintenance",
+          "meal",
+          "pattern",
+          "phase",
+          "plant",
+          "program",
+          "randomised",
+          "repair",
+          "replacement",
+          "session",
+          "standard",
+          "structured",
+          "sustainable",
+          "targeting",
+          "they",
+          "total",
+          "trial",
+          "week",
+          "will"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [],
+        "normalized_text": "in the repair trial participants are randomised to standard of care or to a 2 phase plant based intensive lifestyle intervention targeting at least 15% weight loss consisting of a 12 week total diet meal replacement phase followed by a 40 week maintenance phase with a plant based dietary pattern a 16 week structured exercise program and a 52 week sustainable behaviour change curriculum they will be randomised to standard of care or a 2 phase ili targeting 15% weight loss consisting of a 12 week weight loss phase on a plant based total diet meal replacement followed by a 40 week weight loss maintenance phase on a plant based dietary pattern combined with a 16 week structured exercise program and a 52 week 19 session sustainable behaviour change curriculum",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:016",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": true,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "protocol_or_method_planning_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim belongs to protocol/method/statistical-planning surface rather than report-facing cross-paper synthesis, so it is intentionally removed from the authoritative denominator.",
+      "debug_candidate_sentence_indexes": [
+        2
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 2
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "22 study"
+      ],
+      "verdict": "revise",
+      "char_end": 425,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0020",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:017",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:010",
+      "char_start": 54,
+      "claim_role": "cited_background_finding",
+      "claim_text": "In the plant-based intensive lifestyle intervention arm, participants will receive dietary, physical activity, and behavioural support aligned with Diabetes Canada and Canadian Obesity clinical practice guidelines.",
+      "claim_type": "methodological",
+      "section_id": "section:0043:a93f46d50864",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2, 2-weekly until week 20, 4-weekly until week 52 and at years 2 and 5 for follow-up.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "ili:cited_background_finding:schedule",
+      "global_claim_id": "merged:010",
+      "merged_claim_id": "merged:010",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:010"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "ILI",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:017",
+      "split_child_count": 2,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:010",
+      "relation_semantics": {
+        "token_set": [
+          "activity",
+          "aligned",
+          "aligning",
+          "arm",
+          "attend",
+          "based",
+          "behavioural",
+          "canada",
+          "canadian",
+          "diabetes",
+          "dietary",
+          "follow",
+          "guidelines",
+          "ili",
+          "intensive",
+          "intervention",
+          "interventions",
+          "lifestyle",
+          "obesity",
+          "physical",
+          "plant",
+          "practice",
+          "randomised",
+          "receive",
+          "support",
+          "until",
+          "visits",
+          "week",
+          "weekly",
+          "will",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes",
+          "obesity"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [],
+        "normalized_text": "in the plant based intensive lifestyle intervention arm participants will receive dietary physical activity and behavioural support aligned with diabetes canada and canadian obesity clinical practice guidelines participants randomised to the plant based ili arm will receive dietary physical activity and behavioural support interventions aligning with diabetes canada and canadian obesity clinical practice guidelines 13 intervention participants will attend 22 study visits weekly until week 2 2 weekly until week 20 4 weekly until week 52 and at years 2 and 5 for follow up",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:017",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "22 study"
+      ],
+      "verdict": "revise",
+      "char_end": 425,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0020",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:018",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:010",
+      "char_start": 54,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Participants will attend 22 study visits through week 52 with follow-up visits at years 2 and 5.",
+      "claim_type": "methodological",
+      "section_id": "section:0043:a93f46d50864",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2, 2-weekly until week 20, 4-weekly until week 52 and at years 2 and 5 for follow-up.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "ili:cited_background_finding:schedule",
+      "global_claim_id": "merged:010",
+      "merged_claim_id": "merged:010",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:010"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "ILI",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:018",
+      "split_child_count": 2,
+      "split_child_index": 2,
+      "phase1b_cluster_id": "phase1b:cross:010",
+      "relation_semantics": {
+        "token_set": [
+          "activity",
+          "aligning",
+          "arm",
+          "attend",
+          "based",
+          "behavioural",
+          "canada",
+          "canadian",
+          "diabetes",
+          "dietary",
+          "follow",
+          "guidelines",
+          "ili",
+          "intervention",
+          "interventions",
+          "obesity",
+          "physical",
+          "plant",
+          "practice",
+          "randomised",
+          "receive",
+          "support",
+          "through",
+          "until",
+          "visits",
+          "week",
+          "weekly",
+          "will",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes",
+          "obesity"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [],
+        "normalized_text": "participants will attend 22 study visits through week 52 with follow up visits at years 2 and 5 participants randomised to the plant based ili arm will receive dietary physical activity and behavioural support interventions aligning with diabetes canada and canadian obesity clinical practice guidelines 13 intervention participants will attend 22 study visits weekly until week 2 2 weekly until week 20 4 weekly until week 52 and at years 2 and 5 for follow up",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:018",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "46%",
+        "25%",
+        "18%",
+        "12%",
+        "15%",
+        "5%",
+        "1%"
+      ],
+      "verdict": "revise",
+      "char_end": 489,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0042",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:019",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:011",
+      "char_start": 0,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The study assumes a diabetes remission rate of 46% in the intervention arm and 18% in the control arm.",
+      "claim_type": "comparison",
+      "section_id": "section:0087:dd19b408a2ac",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "detect a diabetes remission rate of at least 46% in the intervention arm, consistent with the effects observed in DiRECT.16,80 Given the increasing and high use of incretin therapies, with 25% expected to go on incretin therapies in the control arm,78 we assume a higher proportion will achieve remission 18% vs. 12%) and 15% weight loss outcome (5% vs. 1%) in the control arm than was seen in the prior remission trial with the highest proportion achieving these outcomes (DIADEM-I).17,81",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "diadem-i:cited_background_finding:assumption",
+      "global_claim_id": "merged:011",
+      "merged_claim_id": "merged:011",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:011"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "DIADEM-I",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "assumption",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:019",
+      "split_child_count": 2,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:011",
+      "relation_semantics": {
+        "token_set": [
+          "achieve",
+          "achieving",
+          "arm",
+          "assume",
+          "assumes",
+          "consistent",
+          "control",
+          "detect",
+          "diabetes",
+          "diadem",
+          "direct",
+          "effects",
+          "expected",
+          "given",
+          "high",
+          "highest",
+          "increasing",
+          "incretin",
+          "intervention",
+          "least",
+          "observed",
+          "outcomes",
+          "prior",
+          "proportion",
+          "rate",
+          "remission",
+          "seen",
+          "therapies",
+          "trial",
+          "use",
+          "will"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the study assumes a diabetes remission rate of 46% in the intervention arm and 18% in the control arm detect a diabetes remission rate of at least 46% in the intervention arm consistent with the effects observed in direct 16 80 given the increasing and high use of incretin therapies with 25% expected to go on incretin therapies in the control arm 78 we assume a higher proportion will achieve remission 18% vs 12% and 15% weight loss outcome 5% vs 1% in the control arm than was seen in the prior remission trial with the highest proportion achieving these outcomes diadem i 17 81",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:019",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "46%",
+        "25%",
+        "18%",
+        "12%",
+        "15%",
+        "5%",
+        "1%"
+      ],
+      "verdict": "revise",
+      "char_end": 489,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0042",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:020",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:011",
+      "char_start": 0,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The study assumes that 5% of the control arm will achieve at least 15% weight loss.",
+      "claim_type": "comparison",
+      "section_id": "section:0087:dd19b408a2ac",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "detect a diabetes remission rate of at least 46% in the intervention arm, consistent with the effects observed in DiRECT.16,80 Given the increasing and high use of incretin therapies, with 25% expected to go on incretin therapies in the control arm,78 we assume a higher proportion will achieve remission 18% vs. 12%) and 15% weight loss outcome (5% vs. 1%) in the control arm than was seen in the prior remission trial with the highest proportion achieving these outcomes (DIADEM-I).17,81",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "diadem-i:cited_background_finding:assumption",
+      "global_claim_id": "merged:011",
+      "merged_claim_id": "merged:011",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:011"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "DIADEM-I",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "assumption",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:020",
+      "split_child_count": 2,
+      "split_child_index": 2,
+      "phase1b_cluster_id": "phase1b:cross:011",
+      "relation_semantics": {
+        "token_set": [
+          "achieve",
+          "achieving",
+          "arm",
+          "assume",
+          "assumes",
+          "consistent",
+          "control",
+          "detect",
+          "diabetes",
+          "diadem",
+          "direct",
+          "effects",
+          "expected",
+          "given",
+          "high",
+          "highest",
+          "increasing",
+          "incretin",
+          "intervention",
+          "least",
+          "observed",
+          "outcomes",
+          "prior",
+          "proportion",
+          "rate",
+          "remission",
+          "seen",
+          "therapies",
+          "trial",
+          "use",
+          "will"
+        ],
+        "topic_terms": [
+          "diabetes"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the study assumes that 5% of the control arm will achieve at least 15% weight loss detect a diabetes remission rate of at least 46% in the intervention arm consistent with the effects observed in direct 16 80 given the increasing and high use of incretin therapies with 25% expected to go on incretin therapies in the control arm 78 we assume a higher proportion will achieve remission 18% vs 12% and 15% weight loss outcome 5% vs 1% in the control arm than was seen in the prior remission trial with the highest proportion achieving these outcomes diadem i 17 81",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:020",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.7,
+      "review_release_status": "ready",
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "15%"
+      ],
+      "verdict": "revise",
+      "char_end": 365,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:021",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "diabetes_remission",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_applicable",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:012",
+      "char_start": 40,
+      "claim_role": "paper_method_design",
+      "claim_text": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE) efficacy trial evaluating a 52-week plant-based intensive lifestyle intervention targeting at least 15% weight loss versus standard of care for diabetes remission in 160 adults with early type 2 diabetes and obesity, with post-intervention follow-up at years 2 and 5.",
+      "claim_type": "methodological",
+      "section_id": "section:0023:35ccaf3ce1b9",
+      "entity_refs": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+        "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002"
+      ],
+      "exact_quote": "The REPAIR trial is a prospective, randomised, parallel, 2-arm, open-label, blinded-endpoint (PROBE)39 efficacy trial evaluating a 52-week plant-based ILI targeting>=15% weight loss compared to standard of care for diabetes remission in 160 adults with early T2D and obesity with post-intervention follow-up at years 2 and 5.",
+      "paper_genre": "protocol",
+      "section_type": "METHODS",
+      "source_scope": "current_paper",
+      "provider_tier": "L1",
+      "quality_flags": [],
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "canonical_drugs": [],
+      "claim_family_id": "43f27450-d478-44c8-a971-ab65e99e00b4:paper_method_design:schedule",
+      "global_claim_id": "merged:012",
+      "merged_claim_id": "merged:012",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:012"
+      ],
+      "ownership_status": "owned_by_current_paper",
+      "cited_study_alias": "PROBE",
+      "completion_action": "metadata_normalized",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:021",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:012",
+      "relation_semantics": {
+        "token_set": [
+          "adults",
+          "arm",
+          "based",
+          "blinded",
+          "care",
+          "diabetes",
+          "early",
+          "endpoint",
+          "evaluating",
+          "follow",
+          "ili",
+          "intensive",
+          "intervention",
+          "label",
+          "least",
+          "lifestyle",
+          "obesity",
+          "open",
+          "parallel",
+          "plant",
+          "post",
+          "probe",
+          "prospective",
+          "randomised",
+          "remission",
+          "repair",
+          "standard",
+          "t2d",
+          "targeting",
+          "trial",
+          "type",
+          "week",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes",
+          "obesity"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "diabetes_remission",
+        "canonical_drugs": [],
+        "normalized_text": "the repair trial is a prospective randomised parallel 2 arm open label blinded endpoint probe efficacy trial evaluating a 52 week plant based intensive lifestyle intervention targeting at least 15% weight loss versus standard of care for diabetes remission in 160 adults with early type 2 diabetes and obesity with post intervention follow up at years 2 and 5 the repair trial is a prospective randomised parallel 2 arm open label blinded endpoint probe 39 efficacy trial evaluating a 52 week plant based ili targeting 15% weight loss compared to standard of care for diabetes remission in 160 adults with early t2d and obesity with post intervention follow up at years 2 and 5",
+        "outcome_anchors": [
+          "diabetes_remission",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:021",
+      "final_release_checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=revise",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "claim_role_confidence": 0.75,
+      "review_release_status": "ready",
+      "current_study_alias_hit": true,
+      "relation_authority_lane": "excluded",
+      "review_ready_for_release": true,
+      "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
+      "relation_authority_category": "safe_to_exclude_from_cross_paper",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    }
+  ],
+  "generated_at": "2026-04-11T15:53:43Z",
+  "summary": {
+    "claim_count": 21
+  }
+}

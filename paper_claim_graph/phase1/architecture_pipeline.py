@@ -590,6 +590,118 @@ def _project_final_claim(
     return projected_claim
 
 
+def _project_normalized_claim(
+    *,
+    projected_claim: dict[str, Any],
+    normalized_claim_id: str,
+    run_id: str,
+    merged_claim_id: str,
+) -> dict[str, Any]:
+    split_siblings = int(projected_claim.get("split_child_count") or 1)
+    return {
+        "normalized_claim_id": normalized_claim_id,
+        "run_id": run_id,
+        "paper_id": projected_claim.get("paper_id"),
+        "merged_claim_id": merged_claim_id,
+        "claim_text": projected_claim.get("claim_text"),
+        "claim_type": projected_claim.get("claim_type"),
+        "direction": projected_claim.get("direction"),
+        "strength": projected_claim.get("strength"),
+        "sig_flag": projected_claim.get("sig_flag"),
+        "evidence_level": projected_claim.get("evidence_level") or "not_reported",
+        "study_design": projected_claim.get("study_design") or "unspecified",
+        "exact_quote": projected_claim.get("exact_quote") or "",
+        "drugs": list(projected_claim.get("drugs") or []),
+        "outcomes": list(projected_claim.get("outcomes") or []),
+        "populations": list(projected_claim.get("populations") or []),
+        "source_papers": list(projected_claim.get("source_papers") or []),
+        "l1_raw_claim_ids": list(projected_claim.get("l1_raw_claim_ids") or []),
+        "conflict_notes": list(projected_claim.get("conflict_notes") or []),
+        "validation_notes": [],
+        "split_from": merged_claim_id if split_siblings > 1 else "",
+        "split_siblings": split_siblings,
+        "normalization_uncertain": False,
+    }
+
+
+def _project_reviewed_claim(
+    *,
+    projected_claim: dict[str, Any],
+    reviewed_claim_id: str,
+    normalized_claim_id: str,
+    review_id: str,
+    review_release_status: str,
+    review_ready_for_release: bool,
+) -> dict[str, Any]:
+    reviewed_claim = {
+        **projected_claim,
+        "claim_id": reviewed_claim_id,
+        "reviewed_claim_id": reviewed_claim_id,
+        "normalized_claim_id": normalized_claim_id,
+        "review_id": review_id,
+        "entity_refs": [],
+        "quality_flags": list(projected_claim.get("quality_flags") or []),
+        "review_release_status": review_release_status,
+        "review_ready_for_release": review_ready_for_release,
+    }
+    return reviewed_claim
+
+
+def _project_reviewed_evidence(
+    *,
+    reviewed_evidence_id: str,
+    run_id: str,
+    paper_id: str,
+    reviewed_claim_id: str,
+    original_evidence_id: str,
+    evidence_payload: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "evidence_id": reviewed_evidence_id,
+        "reviewed_evidence_id": reviewed_evidence_id,
+        "run_id": run_id,
+        "paper_id": paper_id,
+        "claim_id": reviewed_claim_id,
+        "reviewed_claim_id": reviewed_claim_id,
+        "original_evidence_id": original_evidence_id,
+        "content": evidence_payload.get("text_span") or "",
+        "source_type": "chunk",
+        "source_id": evidence_payload.get("chunk_id")
+        or evidence_payload.get("section_id")
+        or "",
+        "chunk_id": evidence_payload.get("chunk_id") or "",
+        "location": evidence_payload.get("location_hint") or "",
+        "exact_quote": evidence_payload.get("exact_quote") or "",
+        "provenance_refs": [
+            item
+            for item in [
+                evidence_payload.get("chunk_id"),
+                evidence_payload.get("section_id"),
+            ]
+            if item
+        ],
+        "stance": evidence_payload.get("stance") or "support",
+        "evidence_type": evidence_payload.get("type") or "empirical",
+        "strength": evidence_payload.get("strength") or 0,
+        "quality_flags": [],
+        "is_supplementary": False,
+    }
+
+
+def _normalization_entity_candidates(claim: dict[str, Any]) -> list[tuple[str, str]]:
+    candidates: list[tuple[str, str]] = []
+    for name in claim.get("drugs") or []:
+        if str(name).strip():
+            candidates.append((str(name).strip(), "drug"))
+    for name in claim.get("outcomes") or []:
+        if str(name).strip():
+            candidates.append((str(name).strip(), "outcome"))
+    for name in claim.get("populations") or []:
+        if str(name).strip():
+            candidates.append((str(name).strip(), "population"))
+    return candidates
+
+
 def _singleton_review_metadata_overrides(
     *,
     merged_claim: dict[str, Any],
@@ -3188,7 +3300,19 @@ def run_architecture_pipeline(
     review_notes = []
     normalization_log = []
     final_release_checks: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
+    projected_normalized_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(
+        list
+    )
+    projected_entity_registry: defaultdict[str, list[dict[str, Any]]] = defaultdict(
+        list
+    )
+    projected_entity_claim_links: defaultdict[str, list[dict[str, Any]]] = defaultdict(
+        list
+    )
     projected_reviewed_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(
+        list
+    )
+    projected_reviewed_evidences: defaultdict[str, list[dict[str, Any]]] = defaultdict(
         list
     )
     projected_final_claims: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -3203,9 +3327,16 @@ def run_architecture_pipeline(
     final_claim_counter: defaultdict[str, int] = defaultdict(int)
     final_evidence_counter: defaultdict[str, int] = defaultdict(int)
     final_entity_counter: defaultdict[str, int] = defaultdict(int)
+    normalized_claim_counter: defaultdict[str, int] = defaultdict(int)
+    reviewed_claim_counter: defaultdict[str, int] = defaultdict(int)
+    reviewed_evidence_counter: defaultdict[str, int] = defaultdict(int)
+    entity_registry_counter: defaultdict[str, int] = defaultdict(int)
     context_claim_counter: defaultdict[str, int] = defaultdict(int)
     context_evidence_counter: defaultdict[str, int] = defaultdict(int)
     seen_final_claims: set[tuple[str, str, str, str]] = set()
+    seen_entity_registry_keys: defaultdict[str, dict[tuple[str, str], str]] = (
+        defaultdict(dict)
+    )
 
     cluster_inputs = []
     for cluster_number, indexes in enumerate(cross_clusters_idx, start=1):
@@ -3429,15 +3560,59 @@ def run_architecture_pipeline(
                 projected_claim["completion_action"] = str(
                     release_claim.get("completion_action") or "review_ready_passthrough"
                 )
-                projected_reviewed_claims[paper_id].append(
-                    {
-                        **projected_claim,
-                        "review_ready_for_release": ready_for_release,
-                        "review_release_status": release_status,
-                    }
+                normalized_claim_counter[paper_id] += 1
+                normalized_claim_id = (
+                    f"{paper_id}:normalized:{normalized_claim_counter[paper_id]:03d}"
                 )
-                gate_rows, ready_for_final = _evaluate_final_release_checks(
+                normalized_claim = _project_normalized_claim(
                     projected_claim=projected_claim,
+                    normalized_claim_id=normalized_claim_id,
+                    run_id=run_id,
+                    merged_claim_id=merged_claim_id,
+                )
+                projected_normalized_claims[paper_id].append(normalized_claim)
+                reviewed_claim_counter[paper_id] += 1
+                reviewed_claim_id = (
+                    f"{paper_id}:reviewed:{reviewed_claim_counter[paper_id]:03d}"
+                )
+                reviewed_claim = _project_reviewed_claim(
+                    projected_claim=projected_claim,
+                    reviewed_claim_id=reviewed_claim_id,
+                    normalized_claim_id=normalized_claim_id,
+                    review_id=review_id,
+                    review_release_status=release_status,
+                    review_ready_for_release=ready_for_release,
+                )
+                entity_refs: list[str] = []
+                for canonical_name, entity_type in _normalization_entity_candidates(
+                    normalized_claim
+                ):
+                    key = (canonical_name.casefold(), entity_type.casefold())
+                    registry_id = seen_entity_registry_keys[paper_id].get(key)
+                    if registry_id is None:
+                        entity_registry_counter[paper_id] += 1
+                        registry_id = f"{paper_id}:registry:{entity_registry_counter[paper_id]:03d}"
+                        seen_entity_registry_keys[paper_id][key] = registry_id
+                        projected_entity_registry[paper_id].append(
+                            {
+                                "registry_id": registry_id,
+                                "run_id": run_id,
+                                "paper_id": paper_id,
+                                "canonical_name": canonical_name,
+                                "entity_type": entity_type,
+                            }
+                        )
+                    entity_refs.append(registry_id)
+                    projected_entity_claim_links[paper_id].append(
+                        {
+                            "registry_id": registry_id,
+                            "normalized_claim_id": normalized_claim_id,
+                        }
+                    )
+                reviewed_claim["entity_refs"] = entity_refs
+                projected_reviewed_claims[paper_id].append(reviewed_claim)
+                gate_rows, ready_for_final = _evaluate_final_release_checks(
+                    projected_claim=reviewed_claim,
                     paper_profile=paper_profile,
                     review_verdict=review_verdict,
                     review_passed=review_passed,
@@ -3446,15 +3621,19 @@ def run_architecture_pipeline(
                     needs_recall=needs_recall,
                     seen_final_claims=seen_final_claims,
                 )
-                projected_claim["final_release_checks"] = gate_rows
+                reviewed_claim["final_release_checks"] = gate_rows
                 final_release_checks[paper_id].append(
                     {
-                        "claim_id": final_claim_id,
+                        "final_release_check_id": f"{paper_id}:final-release-check:{reviewed_claim_counter[paper_id]:03d}",
+                        "run_id": run_id,
+                        "claim_id": reviewed_claim_id,
+                        "reviewed_claim_id": reviewed_claim_id,
+                        "normalized_claim_id": normalized_claim_id,
                         "review_id": review_id,
                         "paper_id": paper_id,
-                        "paper_genre": projected_claim.get("paper_genre"),
-                        "claim_role": projected_claim.get("claim_role"),
-                        "source_scope": projected_claim.get("source_scope"),
+                        "paper_genre": reviewed_claim.get("paper_genre"),
+                        "claim_role": reviewed_claim.get("claim_role"),
+                        "source_scope": reviewed_claim.get("source_scope"),
                         "ready_for_final": ready_for_final,
                         "checks": gate_rows,
                     }
@@ -3481,14 +3660,56 @@ def run_architecture_pipeline(
                     "confidence": 0.9 if review_passed else 0.78,
                     "review_id": review_id,
                 }
+                reviewed_evidence_counter[paper_id] += 1
+                reviewed_evidence_id = f"{paper_id}:reviewed-evidence:{reviewed_evidence_counter[paper_id]:03d}"
+                original_evidence_id = (
+                    f"{paper_id}:evidence:{reviewed_evidence_counter[paper_id]:03d}"
+                )
+                reviewed_evidence = _project_reviewed_evidence(
+                    reviewed_evidence_id=reviewed_evidence_id,
+                    run_id=run_id,
+                    paper_id=paper_id,
+                    reviewed_claim_id=reviewed_claim_id,
+                    original_evidence_id=original_evidence_id,
+                    evidence_payload=evidence_payload,
+                )
+                projected_reviewed_evidences[paper_id].append(reviewed_evidence)
                 if ready_for_final:
-                    projected_final_claims[paper_id].append(projected_claim)
+                    projected_final_claims[paper_id].append(
+                        {
+                            **projected_claim,
+                            "final_claim_id": final_claim_id,
+                            "reviewed_claim_id": reviewed_claim_id,
+                            "normalized_claim_id": normalized_claim_id,
+                        }
+                    )
                     final_evidence_counter[paper_id] += 1
                     projected_final_evidences[paper_id].append(
                         {
                             "evidence_id": f"{paper_id}:final-evidence:{final_evidence_counter[paper_id]:03d}",
+                            "final_evidence_id": f"{paper_id}:final-evidence:{final_evidence_counter[paper_id]:03d}",
                             "claim_id": final_claim_id,
+                            "final_claim_id": final_claim_id,
+                            "reviewed_claim_id": reviewed_claim_id,
+                            "original_evidence_id": original_evidence_id,
                             **evidence_payload,
+                            "content": evidence_payload.get("text_span") or "",
+                            "source_type": "chunk",
+                            "source_id": evidence_payload.get("chunk_id")
+                            or evidence_payload.get("section_id")
+                            or "",
+                            "location": evidence_payload.get("location_hint") or "",
+                            "evidence_type": evidence_payload.get("type")
+                            or "empirical",
+                            "provenance_refs": [
+                                item
+                                for item in [
+                                    evidence_payload.get("chunk_id"),
+                                    evidence_payload.get("section_id"),
+                                ]
+                                if item
+                            ],
+                            "quality_flags": [],
                         }
                     )
                     entity_payload = extract_entities(
@@ -3512,7 +3733,7 @@ def run_architecture_pipeline(
                 elif _is_malformed_release_fragment(child_text):
                     continue
                 elif _routes_to_context_layer(
-                    projected_claim=projected_claim,
+                    projected_claim=reviewed_claim,
                     gate_rows=gate_rows,
                 ):
                     context_claim_counter[paper_id] += 1
@@ -3533,6 +3754,23 @@ def run_architecture_pipeline(
                             "evidence_id": f"{paper_id}:context-evidence:{context_evidence_counter[paper_id]:03d}",
                             "claim_id": context_claim_id,
                             **evidence_payload,
+                            "context_evidence_id": f"{paper_id}:context-evidence:{context_evidence_counter[paper_id]:03d}",
+                            "context_claim_id": context_claim_id,
+                            "content": evidence_payload.get("text_span") or "",
+                            "source_type": "chunk",
+                            "source_id": evidence_payload.get("chunk_id")
+                            or evidence_payload.get("section_id")
+                            or "",
+                            "location": evidence_payload.get("location_hint") or "",
+                            "provenance_refs": [
+                                item
+                                for item in [
+                                    evidence_payload.get("chunk_id"),
+                                    evidence_payload.get("section_id"),
+                                ]
+                                if item
+                            ],
+                            "quality_flags": [],
                         }
                     )
                 else:
@@ -3589,6 +3827,9 @@ def run_architecture_pipeline(
         "reviewed_claims": [
             item for items in projected_reviewed_claims.values() for item in items
         ],
+        "reviewed_evidences": [
+            item for items in projected_reviewed_evidences.values() for item in items
+        ],
         "final_release_checks": [
             item for items in final_release_checks.values() for item in items
         ],
@@ -3612,6 +3853,9 @@ def run_architecture_pipeline(
             "review_note_count": len(review_notes),
             "reviewed_claim_count": sum(
                 len(items) for items in projected_reviewed_claims.values()
+            ),
+            "reviewed_evidence_count": sum(
+                len(items) for items in projected_reviewed_evidences.values()
             ),
             "final_release_check_count": sum(
                 len(items) for items in final_release_checks.values()
@@ -3662,6 +3906,16 @@ def run_architecture_pipeline(
                     if paper_id in item.get("source_papers", [])
                 ],
             },
+            "phase1n": {
+                "normalized_claims": projected_normalized_claims[paper_id],
+                "entity_registry": projected_entity_registry[paper_id],
+                "entity_registry_claim_links": projected_entity_claim_links[paper_id],
+                "normalization_log": [
+                    item
+                    for item in normalization_log
+                    if paper_id in item.get("source_papers", [paper_id])
+                ],
+            },
             "phase1d": {
                 "paper_profile": paper_profiles.get(paper_id, {}),
                 "review_results": [
@@ -3677,6 +3931,7 @@ def run_architecture_pipeline(
                     item for item in review_notes if paper_id in item["source_papers"]
                 ],
                 "reviewed_claims": projected_reviewed_claims[paper_id],
+                "reviewed_evidences": projected_reviewed_evidences[paper_id],
                 "final_release_checks": final_release_checks[paper_id],
                 "final_claims": projected_final_claims[paper_id],
                 "final_evidences": projected_final_evidences[paper_id],
@@ -3688,6 +3943,34 @@ def run_architecture_pipeline(
     return {
         "phase1b": phase1b,
         "phase1c": phase1c,
+        "phase1n": {
+            "run_id": run_id,
+            "phase": "phase1n",
+            "generated_at": generated_at,
+            "normalized_claims": [
+                item for items in projected_normalized_claims.values() for item in items
+            ],
+            "entity_registry": [
+                item for items in projected_entity_registry.values() for item in items
+            ],
+            "entity_registry_claim_links": [
+                item
+                for items in projected_entity_claim_links.values()
+                for item in items
+            ],
+            "normalization_log": normalization_log,
+            "summary": {
+                "normalized_claim_count": sum(
+                    len(items) for items in projected_normalized_claims.values()
+                ),
+                "entity_registry_count": sum(
+                    len(items) for items in projected_entity_registry.values()
+                ),
+                "entity_link_count": sum(
+                    len(items) for items in projected_entity_claim_links.values()
+                ),
+            },
+        },
         "phase1d": phase1d,
         "by_paper": by_paper,
         "embedding_stats": embedding_stats,

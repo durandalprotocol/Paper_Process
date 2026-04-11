@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "entity_type": "outcome",
+      "registry_id": "43f27450-d478-44c8-a971-ab65e99e00b4:registry:001",
+      "canonical_name": "diabetes_remission"
+    },
+    {
+      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "entity_type": "outcome",
+      "registry_id": "43f27450-d478-44c8-a971-ab65e99e00b4:registry:002",
+      "canonical_name": "weight_loss"
+    },
+    {
+      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "entity_type": "outcome",
+      "registry_id": "43f27450-d478-44c8-a971-ab65e99e00b4:registry:003",
+      "canonical_name": "glycemic_control"
+    },
+    {
+      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "entity_type": "outcome",
+      "registry_id": "43f27450-d478-44c8-a971-ab65e99e00b4:registry:004",
+      "canonical_name": "adverse_events"
+    },
+    {
+      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "entity_type": "outcome",
+      "registry_id": "43f27450-d478-44c8-a971-ab65e99e00b4:registry:005",
+      "canonical_name": "lipids"
+    }
+  ],
+  "summary": {
+    "entity_count": 5
+  }
+}
