@@ -3972,6 +3972,7 @@ def _evaluate_phase3_gate(
 
 def _assess_empty_relation_truth(relations: dict[str, Any]) -> dict[str, Any]:
     allowed_blocked_reasons = {
+        "claim_surface_role_mismatch",
         "relation_authority_excluded",
         "no_reviewable_domain_overlap",
         "shared_drug_without_comparable_outcome",
