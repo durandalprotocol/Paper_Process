@@ -373,6 +373,9 @@ METHOD_CLAIM_PATTERNS = [
         r"\bevaluating the efficacy and safety\b",
         r"\bversus placebo\b",
         r"\bstandard of care\b",
+        r"\bdefined as\b",
+        r"\bdraft guidance\b",
+        r"\bresponder definitions?\b",
     ]
 ]
 

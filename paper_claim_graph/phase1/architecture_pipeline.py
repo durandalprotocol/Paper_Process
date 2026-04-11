@@ -635,6 +635,12 @@ def _deterministic_split_review_claim_texts(text: str) -> list[str]:
 
 def _polish_release_claim_text(text: str) -> str:
     polished = _normalize_text(text)
+    polished = re.sub(
+        r"^(?:very\s+)?low\s+certainty\)?\s*,?\s*(?:and\s+)?",
+        "",
+        polished,
+        flags=re.IGNORECASE,
+    )
     lowered = polished.lower()
     replacements = (
         ("separately, ", ""),
@@ -648,6 +654,8 @@ def _polish_release_claim_text(text: str) -> str:
         polished = f"Participants will attend {polished}"
     elif re.match(r"^\d+% of the control arm\b", polished):
         polished = f"The study assumes that {polished}"
+    polished = re.sub(r"\(\s*([^()]+)$", r"\1", polished)
+    polished = re.sub(r"(?<!\()\)$", "", polished)
     polished = polished[:1].upper() + polished[1:] if polished else polished
     if polished and polished[-1] not in ".!?":
         polished = f"{polished}."
