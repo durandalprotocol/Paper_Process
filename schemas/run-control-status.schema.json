@@ -6,7 +6,7 @@
   "properties": {
     "group": {"type": "string"},
     "run_id": {"type": "string"},
-    "authority_mode": {"type": "string", "enum": ["db_progress", "legacy_manifest"]},
+    "authority_mode": {"type": "string", "enum": ["db_progress", "legacy_manifest", "db_progress_projection", "run_manifest_projection_only"]},
     "authority_source": {"type": "string"},
     "authority_reason": {"type": "string"},
     "db_runtime": {

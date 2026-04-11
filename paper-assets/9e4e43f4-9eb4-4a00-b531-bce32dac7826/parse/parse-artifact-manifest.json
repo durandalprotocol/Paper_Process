@@ -4,6 +4,7 @@
   "parse_batch_id": "104ec87f-13af-4279-841e-6c7866b037c0",
   "parse_markdown_ready": true,
   "parse_structured_ready": true,
+  "bundle_root": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru",
   "result_zip_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru/result.zip",
   "workspace_path": "paper-assets/9e4e43f4-9eb4-4a00-b531-bce32dac7826/parse/mineru",
   "files": [
@@ -19,5 +20,21 @@
     "images/f3e8d023b90879c42ece958fec05f082cfb57d059ad21a2570d7babf81e9c339.jpg",
     "layout.json",
     "result.zip"
-  ]
+  ],
+  "structured_files": {
+    "flat_content_lists": [
+      "1eed644d-99c9-4abc-a3e0-c709257a925e_content_list.json"
+    ],
+    "model_jsons": [
+      "1eed644d-99c9-4abc-a3e0-c709257a925e_model.json"
+    ],
+    "content_list_v2": "content_list_v2.json",
+    "markdown": "full.md",
+    "images_dir": "images",
+    "layout": "layout.json"
+  },
+  "image_count": 5,
+  "table_object_count": 4,
+  "block_object_count": 171,
+  "manifest_complete": true
 }

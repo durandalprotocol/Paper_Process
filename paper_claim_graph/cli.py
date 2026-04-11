@@ -4235,13 +4235,18 @@ def run_phase0(
         try:
             paper_dir = run_dir / "papers" / paper["paper_id"] / "phase0"
             from server.domain.models.upstream import (
+                PaperParsesMineruStructuredExtractionRecord,
                 ParseBundlesMineruStructuredExtractionRecord,
             )
             from server.infrastructure.clients.mineru_client import (
                 LocalMineruBundleClient,
             )
+            from server.stages.paper_parse.service import PaperParseService
             from server.infrastructure.db.repositories.structured_preprocess import (
                 PostgresStructuredPreprocessRepository,
+            )
+            from server.infrastructure.db.repositories.upstream_authority import (
+                InMemoryUpstreamAuthorityRepository,
             )
             from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
             from server.stages.structured_preprocess.consumer import (
@@ -4252,6 +4257,12 @@ def run_phase0(
             inspection = LocalMineruBundleClient(workspace).inspect_bundle(
                 paper["paper_id"]
             )
+            workspace.write_parse_manifest(
+                paper["paper_id"], PaperParseService._manifest_payload(inspection)
+            )
+            inspection = LocalMineruBundleClient(workspace).inspect_bundle(
+                paper["paper_id"]
+            )
             bundle = ParseBundlesMineruStructuredExtractionRecord(
                 paper_id=paper["paper_id"],
                 parse_provider="mineru",
@@ -4259,6 +4270,7 @@ def run_phase0(
                 parse_batch_id=inspection.parse_batch_id,
                 parse_markdown_ready=inspection.parse_markdown_ready,
                 parse_structured_ready=inspection.parse_structured_ready,
+                bundle_root=inspection.bundle_root,
                 result_zip_path=inspection.result_zip_path,
                 workspace_path=inspection.workspace_path,
                 files=inspection.files,
@@ -4267,9 +4279,30 @@ def run_phase0(
                 table_object_count=inspection.table_object_count,
                 block_object_count=inspection.block_object_count,
             )
+            upstream_repository = InMemoryUpstreamAuthorityRepository()
+            upstream_repository.upsert_paper_parses_mineru_structured_extraction(
+                PaperParsesMineruStructuredExtractionRecord(
+                    id=f"phase0-parse::{paper['paper_id']}",
+                    paper_id=paper["paper_id"],
+                    parse_provider="mineru",
+                    parse_task_id=inspection.parse_task_id,
+                    parse_batch_id=inspection.parse_batch_id,
+                    parse_markdown_ready=inspection.parse_markdown_ready,
+                    parse_structured_ready=inspection.parse_structured_ready,
+                    bundle_root=inspection.bundle_root,
+                    result_zip_path=inspection.result_zip_path,
+                    workspace_path=inspection.workspace_path,
+                    files=inspection.files,
+                    structured_files=inspection.structured_files,
+                )
+            )
+            upstream_repository.upsert_parse_bundles_mineru_structured_extraction(
+                bundle
+            )
             outputs = StructuredPreprocessConsumer().run(
                 run_id=run_id,
-                bundle=bundle,
+                paper_id=paper["paper_id"],
+                upstream_repository=upstream_repository,
                 repository=PostgresStructuredPreprocessRepository(),
                 provider_context=structured_provider_context,
             )

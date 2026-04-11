@@ -10,8 +10,8 @@ from validators import validate_file, validate_input
 
 
 PHASE_NAMES = ("phase0", "phase1", "phase2", "phase3")
-LEGACY_MANIFEST_ROLE = "legacy_surface_compatibility_only"
-TARGET_MANIFEST_ROLE = "prd_phase_layout_authoritative"
+LEGACY_MANIFEST_ROLE = "debug_projection_only"
+TARGET_MANIFEST_ROLE = "db_authoritative_object_projection"
 
 
 def now_iso() -> str:
@@ -115,9 +115,9 @@ def _default_execution_controls() -> dict[str, dict[str, Any]]:
 
 def _default_run_control() -> dict[str, Any]:
     return {
-        "authority_mode": "legacy_manifest",
-        "authority_source": "run_manifest.json",
-        "authority_reason": "DATABASE_URL 未配置；run manifest remains the PRD-facing runtime evidence.",
+        "authority_mode": "run_manifest_projection_only",
+        "authority_source": "run_manifest.json(debug projection)",
+        "authority_reason": "run manifest only records debug/resume metadata; authoritative inter-stage transfer must come from database object tables.",
         "db_runtime": {
             "configured": False,
             "source": "none",
