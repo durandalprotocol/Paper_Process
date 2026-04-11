@@ -71,6 +71,7 @@ class LocalPaperAssetRetrievalClient:
                 path.name for path in self.workspace.root.iterdir() if path.is_dir()
             ]
         lowered = query.lower()
+        explicit_paper_selection = prefer_paper_id is not None or paper_ids is not None
         for paper_id in candidate_paper_ids:
             content_path = self.workspace.content_json_path(paper_id)
             if not content_path.exists():
@@ -78,7 +79,7 @@ class LocalPaperAssetRetrievalClient:
             payload = self.workspace.load_content_payload(paper_id)
             abstract = str(payload.get("abstract_text") or "") or None
             if (
-                prefer_paper_id is None
+                not explicit_paper_selection
                 and lowered
                 and abstract
                 and lowered not in abstract.lower()
