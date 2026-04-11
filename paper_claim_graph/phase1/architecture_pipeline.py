@@ -1939,12 +1939,20 @@ def _build_paper_profiles(
 
 def _find_cited_study_alias(text: str, current_aliases: list[str]) -> str:
     lower = text.lower()
+    current_alias_lookup = {item.lower() for item in current_aliases}
     for match in re.finditer(
         r"\b([A-Z][A-Z0-9\-]{2,})\b(?:\s+(?:trial|study|programme|program))?",
         text,
     ):
         alias = match.group(1)
-        if alias.lower() not in {item.lower() for item in current_aliases}:
+        if alias.lower() not in current_alias_lookup:
+            return alias
+    for match in re.finditer(
+        r"\b([A-Z][a-z]+(?:\s+et\s+al\.?|\s+and\s+[A-Z][a-z]+)?\s+\d{4}[a-z]?)\b",
+        text,
+    ):
+        alias = _normalize_text(match.group(1))
+        if alias.lower() not in current_alias_lookup:
             return alias
     if "national health service" in lower:
         return "National Health Service Type 2 Diabetes Path to Remission Programme"
