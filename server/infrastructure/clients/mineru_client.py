@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from io import BytesIO
+import json
 import time
 from pathlib import Path
 from zipfile import ZipFile
@@ -14,6 +15,7 @@ from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 
 @dataclass(frozen=True)
 class MineruBundleInspection:
+    bundle_root: str
     workspace_path: str
     result_zip_path: str | None
     files: list[str]
@@ -25,6 +27,7 @@ class MineruBundleInspection:
     parse_structured_ready: bool
     parse_batch_id: str | None
     parse_task_id: str | None
+    manifest_complete: bool
 
 
 @dataclass(frozen=True)
@@ -108,24 +111,41 @@ class LocalMineruBundleClient:
         files = self.workspace.list_bundle_files(paper_id)
         parse_root = self.workspace.parse_root(paper_id)
         structured_files = self._structured_file_index(files)
+        bundle_root = parse_root.as_posix()
+        result_zip_path = (
+            parse_root.joinpath("result.zip").as_posix()
+            if parse_root.joinpath("result.zip").exists()
+            else None
+        )
+        manifest_complete = self._manifest_matches_bundle(
+            manifest=manifest,
+            bundle_root=bundle_root,
+            result_zip_path=result_zip_path,
+            files=files,
+            structured_files=structured_files,
+        )
+        actual_structured_ready = (
+            parse_root.joinpath("content_list_v2.json").exists()
+            and parse_root.joinpath("layout.json").exists()
+            and bool(list(parse_root.glob("*_content_list.json")))
+            and bool(list(parse_root.glob("*_model.json")))
+            and parse_root.joinpath("images").exists()
+            and result_zip_path is not None
+        )
         return MineruBundleInspection(
-            workspace_path=str(parse_root),
-            result_zip_path=self._string_or_none(manifest.get("result_zip_path")),
+            bundle_root=bundle_root,
+            workspace_path=bundle_root,
+            result_zip_path=result_zip_path,
             files=files,
             structured_files=structured_files,
             image_count=sum(1 for item in files if item.startswith("images/")),
             table_object_count=self._count_table_objects(parse_root),
             block_object_count=self._count_blocks(parse_root),
             parse_markdown_ready=bool(parse_root.joinpath("full.md").exists()),
-            parse_structured_ready=(
-                parse_root.joinpath("content_list_v2.json").exists()
-                and parse_root.joinpath("layout.json").exists()
-                and bool(list(parse_root.glob("*_content_list.json")))
-                and bool(list(parse_root.glob("*_model.json")))
-                and parse_root.joinpath("images").exists()
-            ),
+            parse_structured_ready=actual_structured_ready and manifest_complete,
             parse_batch_id=self._string_or_none(manifest.get("parse_batch_id")),
             parse_task_id=self._string_or_none(manifest.get("parse_task_id")),
+            manifest_complete=manifest_complete,
         )
 
     @staticmethod
@@ -148,30 +168,76 @@ class LocalMineruBundleClient:
             elif item == "layout.json":
                 index["layout"] = item
             elif item == "full.md":
-                index["full_markdown"] = item
+                index["markdown"] = item
             elif item.startswith("images/"):
                 index["images_dir"] = "images"
         return index
 
+    @classmethod
+    def _manifest_matches_bundle(
+        cls,
+        *,
+        manifest: dict[str, object],
+        bundle_root: str,
+        result_zip_path: str | None,
+        files: list[str],
+        structured_files: dict[str, object],
+    ) -> bool:
+        if not manifest:
+            return False
+        manifest_bundle_root = cls._string_or_none(manifest.get("bundle_root"))
+        manifest_workspace_path = cls._string_or_none(manifest.get("workspace_path"))
+        manifest_result_zip_path = cls._string_or_none(manifest.get("result_zip_path"))
+        manifest_files_raw = manifest.get("files")
+        manifest_files = (
+            sorted(str(item) for item in manifest_files_raw)
+            if isinstance(manifest_files_raw, list)
+            else None
+        )
+        manifest_structured = manifest.get("structured_files")
+        return bool(
+            manifest_bundle_root == bundle_root
+            and manifest_workspace_path == bundle_root
+            and manifest_result_zip_path == result_zip_path
+            and manifest_files == sorted(files)
+            and manifest_structured == structured_files
+        )
+
     @staticmethod
     def _count_table_objects(parse_root: Path) -> int:
-        return sum(1 for item in parse_root.glob("*_content_list.json"))
+        return sum(
+            1
+            for item in LocalMineruBundleClient._content_list_items(parse_root)
+            if str(item.get("type") or "").lower() == "table"
+        )
 
     @staticmethod
     def _count_blocks(parse_root: Path) -> int:
+        return len(LocalMineruBundleClient._content_list_items(parse_root))
+
+    @classmethod
+    def _content_list_items(cls, parse_root: Path) -> list[dict[str, object]]:
         content_list = parse_root / "content_list_v2.json"
         if not content_list.exists():
-            return 0
-        import json
-
+            return []
         payload = json.loads(content_list.read_text(encoding="utf-8"))
+        return cls._flatten_content_list_payload(payload)
+
+    @classmethod
+    def _flatten_content_list_payload(cls, payload: object) -> list[dict[str, object]]:
+        items: list[dict[str, object]] = []
         if isinstance(payload, list):
-            return len(payload)
-        if isinstance(payload, dict):
-            blocks = payload.get("blocks")
-            if isinstance(blocks, list):
-                return len(blocks)
-        return 0
+            for entry in payload:
+                items.extend(cls._flatten_content_list_payload(entry))
+            return items
+        if not isinstance(payload, dict):
+            return items
+        for key in ("blocks", "items", "content_list", "page_items", "pages"):
+            if key in payload:
+                return cls._flatten_content_list_payload(payload.get(key))
+        if "type" in payload:
+            items.append(dict(payload))
+        return items
 
     @staticmethod
     def _string_or_none(value: object) -> str | None:

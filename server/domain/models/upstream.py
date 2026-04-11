@@ -145,7 +145,11 @@ class PaperParsesMineruStructuredExtractionRecord:
     parse_batch_id: str | None
     parse_markdown_ready: bool
     parse_structured_ready: bool
-    workspace_ref: str
+    bundle_root: str
+    result_zip_path: str | None
+    workspace_path: str
+    files: list[str]
+    structured_files: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
 
@@ -161,6 +165,7 @@ class ParseBundlesMineruStructuredExtractionRecord:
     parse_batch_id: str | None
     parse_markdown_ready: bool
     parse_structured_ready: bool
+    bundle_root: str
     result_zip_path: str | None
     workspace_path: str
     files: list[str]

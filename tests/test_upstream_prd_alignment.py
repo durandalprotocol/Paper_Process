@@ -110,6 +110,58 @@ def _build_structured_zip_bytes() -> bytes:
     return buffer.getvalue()
 
 
+def _build_nested_structured_zip_bytes() -> bytes:
+    buffer = BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        archive.writestr("mineru-output/full.md", "demo")
+        archive.writestr(
+            "mineru-output/content_list_v2.json",
+            json.dumps(
+                [
+                    [
+                        {"type": "title", "content": {}},
+                        {"type": "table", "content": {}},
+                    ],
+                    [{"type": "paragraph", "content": {}}],
+                ]
+            ),
+        )
+        archive.writestr("mineru-output/layout.json", "{}")
+        archive.writestr("mineru-output/page_1_content_list.json", "[]")
+        archive.writestr("mineru-output/page_1_model.json", "{}")
+        archive.writestr("mineru-output/images/fig-1.png", b"png")
+    return buffer.getvalue()
+
+
+def _write_matching_parse_manifest(
+    workspace: PaperAssetWorkspace, paper_id: str
+) -> dict[str, object]:
+    parse_root = workspace.parse_root(paper_id)
+    files = workspace.list_bundle_files(paper_id)
+    structured_files = LocalMineruBundleClient._structured_file_index(files)
+    manifest = {
+        "parse_provider": "mineru",
+        "parse_task_id": f"task-{paper_id}",
+        "parse_batch_id": f"batch-{paper_id}",
+        "parse_markdown_ready": parse_root.joinpath("full.md").exists(),
+        "parse_structured_ready": True,
+        "bundle_root": parse_root.as_posix(),
+        "result_zip_path": parse_root.joinpath("result.zip").as_posix()
+        if parse_root.joinpath("result.zip").exists()
+        else None,
+        "workspace_path": parse_root.as_posix(),
+        "files": files,
+        "structured_files": structured_files,
+        "image_count": sum(1 for item in files if item.startswith("images/")),
+        "table_object_count": sum(
+            1 for item in files if item.endswith("_content_list.json")
+        ),
+        "block_object_count": 0,
+    }
+    workspace.write_parse_manifest(paper_id, manifest)
+    return manifest
+
+
 class UpstreamPrdAlignmentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
@@ -166,7 +218,15 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                     parse_batch_id="batch-1",
                     parse_markdown_ready=True,
                     parse_structured_ready=False,
-                    workspace_ref=str(parse_root),
+                    bundle_root=str(parse_root),
+                    result_zip_path=None,
+                    workspace_path=str(parse_root),
+                    files=["full.md"],
+                    structured_files={
+                        "markdown": "full.md",
+                        "flat_content_lists": [],
+                        "model_jsons": [],
+                    },
                 )
             )
 
@@ -348,6 +408,8 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
             (parse_root / "page_1_content_list.json").write_text("[]", encoding="utf-8")
             (parse_root / "page_1_model.json").write_text("{}", encoding="utf-8")
             (parse_root / "images" / "fig-1.png").write_bytes(b"png")
+            (parse_root / "result.zip").write_bytes(_build_structured_zip_bytes())
+            _write_matching_parse_manifest(workspace, paper_id)
 
             repository = InMemoryUpstreamAuthorityRepository()
             repository._run_paper_links[("run-1", paper_id)] = {
@@ -393,6 +455,48 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
             )
             self.assertIn("structured_files", manifest)
             self.assertEqual(manifest["structured_files"]["images_dir"], "images")
+
+    def test_bundle_inspection_requires_manifest_completeness_and_counts_blocks(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-inspect"
+            workspace = PaperAssetWorkspace(root)
+            parse_root = workspace.parse_root(paper_id)
+            (parse_root / "images").mkdir(parents=True, exist_ok=True)
+            (parse_root / "full.md").write_text("demo", encoding="utf-8")
+            (parse_root / "content_list_v2.json").write_text(
+                json.dumps(
+                    [
+                        [
+                            {"type": "title", "content": {}},
+                            {"type": "table", "content": {}},
+                        ],
+                        [{"type": "paragraph", "content": {}}],
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            (parse_root / "layout.json").write_text("{}", encoding="utf-8")
+            (parse_root / "page_1_content_list.json").write_text("[]", encoding="utf-8")
+            (parse_root / "page_1_model.json").write_text("{}", encoding="utf-8")
+            (parse_root / "images" / "fig-1.png").write_bytes(b"png")
+            (parse_root / "result.zip").write_bytes(_build_structured_zip_bytes())
+
+            client = LocalMineruBundleClient(workspace)
+            incomplete = client.inspect_bundle(paper_id)
+            self.assertFalse(incomplete.manifest_complete)
+            self.assertFalse(incomplete.parse_structured_ready)
+            self.assertEqual(incomplete.table_object_count, 1)
+            self.assertEqual(incomplete.block_object_count, 3)
+
+            _write_matching_parse_manifest(workspace, paper_id)
+            complete = client.inspect_bundle(paper_id)
+            self.assertTrue(complete.manifest_complete)
+            self.assertTrue(complete.parse_structured_ready)
+            self.assertEqual(complete.table_object_count, 1)
+            self.assertEqual(complete.block_object_count, 3)
 
     def test_parse_non_eligible_returns_skip_outcome_without_parse_rows(self) -> None:
         repository = InMemoryUpstreamAuthorityRepository()
@@ -544,6 +648,74 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
             self.assertIn(
                 "page_1_model.json", manifest["structured_files"]["model_jsons"]
             )
+
+    def test_parse_live_route_flattens_nested_mineru_bundle_into_formal_root(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-nested"
+            workspace = PaperAssetWorkspace(root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 nested")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository._run_paper_links[("run-1", paper_id)] = {
+                "run_id": "run-1",
+                "paper_id": paper_id,
+                "parse_status": "pending",
+            }
+            repository._input_manifests[("run-1", paper_id)] = {
+                "run_id": "run-1",
+                "paper_id": paper_id,
+                "parse_reuse_candidate": False,
+                "manifest_payload": {
+                    "paper_id": paper_id,
+                    "source_basis": "full_text",
+                    "parse_eligible": True,
+                    "normalized_pdf_path": str(pdf_path.relative_to(root)),
+                },
+            }
+
+            router = MineruClientRouter(
+                settings=MineruSettings(
+                    provider="mineru",
+                    base_url="https://example.test",
+                    model="vlm",
+                    api_key="token",
+                    mode="precise",
+                    poll_interval_sec=1,
+                    request_timeout_sec=30,
+                ),
+                local_client=LocalMineruBundleClient(workspace),
+                live_client=_StubLiveMineruPreciseClient(
+                    _build_nested_structured_zip_bytes()
+                ),
+            )
+
+            result = PaperParseService(router, workspace).run(
+                run_id="run-1",
+                paper_id=paper_id,
+                repository=repository,
+                parse_reuse_candidate=False,
+            )
+
+            self.assertIsNotNone(result.bundle)
+            assert result.bundle is not None
+            self.assertTrue(result.bundle.parse_structured_ready)
+            self.assertTrue(workspace.parse_root(paper_id).joinpath("full.md").exists())
+            self.assertTrue(
+                workspace.parse_root(paper_id).joinpath("content_list_v2.json").exists()
+            )
+            self.assertTrue(
+                workspace.parse_root(paper_id).joinpath("images", "fig-1.png").exists()
+            )
+            self.assertFalse(
+                workspace.parse_root(paper_id).joinpath("mineru-output").exists()
+            )
+            self.assertIn("full.md", result.bundle.files)
+            self.assertNotIn("mineru-output/full.md", result.bundle.files)
 
 
 if __name__ == "__main__":

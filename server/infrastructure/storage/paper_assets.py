@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from io import BytesIO
 import hashlib
 from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from server.core.json_io import read_json, write_json
@@ -48,6 +50,13 @@ class PaperAssetWorkspace:
     def write_parse_manifest(self, paper_id: str, payload: dict[str, object]) -> Path:
         return write_json(self.parse_manifest_path(paper_id), payload)
 
+    def reset_parse_root(self, paper_id: str) -> Path:
+        parse_root = self.parse_root(paper_id)
+        if parse_root.exists():
+            shutil.rmtree(parse_root)
+        parse_root.mkdir(parents=True, exist_ok=True)
+        return parse_root
+
     def write_bytes(self, path: Path, payload: bytes) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(payload)
@@ -67,9 +76,42 @@ class PaperAssetWorkspace:
     def extract_zip_to_parse_root(self, paper_id: str, zip_bytes: bytes) -> list[str]:
         parse_root = self.parse_root(paper_id)
         parse_root.mkdir(parents=True, exist_ok=True)
-        with ZipFile(BytesIO(zip_bytes)) as archive:
-            archive.extractall(parse_root)
+        with TemporaryDirectory(dir=parse_root.parent) as tmpdir:
+            extracted_root = Path(tmpdir)
+            with ZipFile(BytesIO(zip_bytes)) as archive:
+                archive.extractall(extracted_root)
+            authority_root = self._resolve_mineru_authority_root(extracted_root)
+            for child in authority_root.iterdir():
+                target = parse_root / child.name
+                if target.exists():
+                    if target.is_dir():
+                        shutil.rmtree(target)
+                    else:
+                        target.unlink()
+                shutil.move(str(child), str(target))
         return self.list_bundle_files(paper_id)
+
+    @classmethod
+    def _resolve_mineru_authority_root(cls, extracted_root: Path) -> Path:
+        if cls._looks_like_mineru_authority_root(extracted_root):
+            return extracted_root
+        top_level_dirs = [item for item in extracted_root.iterdir() if item.is_dir()]
+        if len(top_level_dirs) == 1 and cls._looks_like_mineru_authority_root(
+            top_level_dirs[0]
+        ):
+            return top_level_dirs[0]
+        return extracted_root
+
+    @staticmethod
+    def _looks_like_mineru_authority_root(path: Path) -> bool:
+        return bool(
+            path.joinpath("full.md").exists()
+            or path.joinpath("content_list_v2.json").exists()
+            or path.joinpath("layout.json").exists()
+            or path.joinpath("images").exists()
+            or any(path.glob("*_content_list.json"))
+            or any(path.glob("*_model.json"))
+        )
 
     def list_bundle_files(self, paper_id: str) -> list[str]:
         parse_root = self.parse_root(paper_id)

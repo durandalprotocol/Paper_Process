@@ -22,6 +22,25 @@ class PaperParseService:
         self.mineru_router = mineru_router
         self.workspace = workspace or PaperAssetWorkspace.from_settings()
 
+    @staticmethod
+    def _manifest_payload(inspection) -> dict[str, object]:
+        return {
+            "parse_provider": "mineru",
+            "parse_task_id": inspection.parse_task_id,
+            "parse_batch_id": inspection.parse_batch_id,
+            "parse_markdown_ready": inspection.parse_markdown_ready,
+            "parse_structured_ready": inspection.parse_structured_ready,
+            "bundle_root": inspection.bundle_root,
+            "result_zip_path": inspection.result_zip_path,
+            "workspace_path": inspection.workspace_path,
+            "files": inspection.files,
+            "structured_files": inspection.structured_files,
+            "image_count": inspection.image_count,
+            "table_object_count": inspection.table_object_count,
+            "block_object_count": inspection.block_object_count,
+            "manifest_complete": inspection.manifest_complete,
+        }
+
     def run(
         self,
         *,
@@ -78,21 +97,7 @@ class PaperParseService:
         if plan.route == "local_reuse":
             inspection = self.mineru_router.local_client.inspect_bundle(paper_id)
             self.workspace.write_parse_manifest(
-                paper_id,
-                {
-                    "parse_provider": "mineru",
-                    "parse_task_id": inspection.parse_task_id,
-                    "parse_batch_id": inspection.parse_batch_id,
-                    "parse_markdown_ready": inspection.parse_markdown_ready,
-                    "parse_structured_ready": inspection.parse_structured_ready,
-                    "result_zip_path": inspection.result_zip_path,
-                    "workspace_path": inspection.workspace_path,
-                    "files": inspection.files,
-                    "structured_files": inspection.structured_files,
-                    "image_count": inspection.image_count,
-                    "table_object_count": inspection.table_object_count,
-                    "block_object_count": inspection.block_object_count,
-                },
+                paper_id, self._manifest_payload(inspection)
             )
             repository.update_run_paper_link_parse_status(
                 run_id=run_id,
@@ -121,29 +126,32 @@ class PaperParseService:
                 )
                 raise RuntimeError(ParseStatus.FAILED.value)
             zip_bytes = live_client.download(str(zip_url))
-            result_zip_path = self.workspace.write_bytes(
-                self.workspace.parse_root(paper_id) / "result.zip", zip_bytes
+            parse_root = self.workspace.reset_parse_root(paper_id)
+            self.workspace.write_bytes(parse_root / "result.zip", zip_bytes)
+            self.workspace.extract_zip_to_parse_root(paper_id, zip_bytes)
+            inspection = self.mineru_router.local_client.inspect_bundle(paper_id)
+            inspection = inspection.__class__(
+                bundle_root=inspection.bundle_root,
+                workspace_path=inspection.workspace_path,
+                result_zip_path=inspection.result_zip_path,
+                files=inspection.files,
+                structured_files=inspection.structured_files,
+                image_count=inspection.image_count,
+                table_object_count=inspection.table_object_count,
+                block_object_count=inspection.block_object_count,
+                parse_markdown_ready=inspection.parse_markdown_ready,
+                parse_structured_ready=inspection.parse_structured_ready,
+                parse_batch_id=inspection.parse_batch_id or batch.batch_id,
+                parse_task_id=inspection.parse_task_id
+                or str(item.get("task_id") or ""),
+                manifest_complete=inspection.manifest_complete,
             )
-            files = live_client.extract(
-                zip_bytes=zip_bytes, destination=self.workspace.parse_root(paper_id)
+            self.workspace.write_parse_manifest(
+                paper_id, self._manifest_payload(inspection)
             )
             inspection = self.mineru_router.local_client.inspect_bundle(paper_id)
             self.workspace.write_parse_manifest(
-                paper_id,
-                {
-                    "parse_provider": "mineru",
-                    "parse_task_id": inspection.parse_task_id or item.get("task_id"),
-                    "parse_batch_id": inspection.parse_batch_id or batch.batch_id,
-                    "parse_markdown_ready": inspection.parse_markdown_ready,
-                    "parse_structured_ready": inspection.parse_structured_ready,
-                    "result_zip_path": str(result_zip_path),
-                    "workspace_path": inspection.workspace_path,
-                    "files": files,
-                    "structured_files": inspection.structured_files,
-                    "image_count": inspection.image_count,
-                    "table_object_count": inspection.table_object_count,
-                    "block_object_count": inspection.block_object_count,
-                },
+                paper_id, self._manifest_payload(inspection)
             )
             repository.update_run_paper_link_parse_status(
                 run_id=run_id,
@@ -162,7 +170,11 @@ class PaperParseService:
             parse_batch_id=inspection.parse_batch_id,
             parse_markdown_ready=inspection.parse_markdown_ready,
             parse_structured_ready=inspection.parse_structured_ready,
-            workspace_ref=inspection.workspace_path,
+            bundle_root=inspection.bundle_root,
+            result_zip_path=inspection.result_zip_path,
+            workspace_path=inspection.workspace_path,
+            files=inspection.files,
+            structured_files=inspection.structured_files,
         )
         repository.upsert_paper_parses_mineru_structured_extraction(parse_record)
         bundle = ParseBundlesMineruStructuredExtractionRecord(
@@ -172,6 +184,7 @@ class PaperParseService:
             parse_batch_id=inspection.parse_batch_id,
             parse_markdown_ready=inspection.parse_markdown_ready,
             parse_structured_ready=inspection.parse_structured_ready,
+            bundle_root=inspection.bundle_root,
             result_zip_path=inspection.result_zip_path,
             workspace_path=inspection.workspace_path,
             files=inspection.files,

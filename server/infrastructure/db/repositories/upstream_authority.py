@@ -473,11 +473,12 @@ class PostgresUpstreamAuthorityRepository:
                 """
                 INSERT INTO paper_parses_mineru_structured_extraction (
                     id, paper_id, parse_provider, parse_task_id, parse_batch_id,
-                    parse_markdown_ready, parse_structured_ready, workspace_ref,
+                    parse_markdown_ready, parse_structured_ready, bundle_root,
+                    result_zip_path, workspace_path, files, structured_files,
                     created_at, updated_at
                 ) VALUES (
                     %s::uuid, %s::uuid, %s, %s, %s,
-                    %s, %s, %s,
+                    %s, %s, %s, %s, %s, %s, %s::jsonb,
                     %s::timestamptz, %s::timestamptz
                 )
                 ON CONFLICT (paper_id) DO UPDATE SET
@@ -486,7 +487,11 @@ class PostgresUpstreamAuthorityRepository:
                     parse_batch_id = EXCLUDED.parse_batch_id,
                     parse_markdown_ready = EXCLUDED.parse_markdown_ready,
                     parse_structured_ready = EXCLUDED.parse_structured_ready,
-                    workspace_ref = EXCLUDED.workspace_ref,
+                    bundle_root = EXCLUDED.bundle_root,
+                    result_zip_path = EXCLUDED.result_zip_path,
+                    workspace_path = EXCLUDED.workspace_path,
+                    files = EXCLUDED.files,
+                    structured_files = EXCLUDED.structured_files,
                     updated_at = EXCLUDED.updated_at
                 """,
                 (
@@ -497,7 +502,11 @@ class PostgresUpstreamAuthorityRepository:
                     payload["parse_batch_id"],
                     payload["parse_markdown_ready"],
                     payload["parse_structured_ready"],
-                    payload["workspace_ref"],
+                    payload["bundle_root"],
+                    payload["result_zip_path"],
+                    payload["workspace_path"],
+                    payload["files"],
+                    _json_dump(payload["structured_files"]),
                     payload["created_at"],
                     payload["updated_at"],
                 ),
@@ -513,12 +522,12 @@ class PostgresUpstreamAuthorityRepository:
                 """
                 INSERT INTO parse_bundles_mineru_structured_extraction (
                     paper_id, parse_provider, parse_task_id, parse_batch_id,
-                    parse_markdown_ready, parse_structured_ready, result_zip_path,
-                    workspace_path, files, structured_files, image_count,
+                    parse_markdown_ready, parse_structured_ready, bundle_root,
+                    result_zip_path, workspace_path, files, structured_files, image_count,
                     table_object_count, block_object_count
                 ) VALUES (
                     %s::uuid, %s, %s, %s,
-                    %s, %s, %s,
+                    %s, %s, %s, %s,
                     %s, %s, %s::jsonb, %s,
                     %s, %s
                 )
@@ -528,6 +537,7 @@ class PostgresUpstreamAuthorityRepository:
                     parse_batch_id = EXCLUDED.parse_batch_id,
                     parse_markdown_ready = EXCLUDED.parse_markdown_ready,
                     parse_structured_ready = EXCLUDED.parse_structured_ready,
+                    bundle_root = EXCLUDED.bundle_root,
                     result_zip_path = EXCLUDED.result_zip_path,
                     workspace_path = EXCLUDED.workspace_path,
                     files = EXCLUDED.files,
@@ -543,6 +553,7 @@ class PostgresUpstreamAuthorityRepository:
                     payload["parse_batch_id"],
                     payload["parse_markdown_ready"],
                     payload["parse_structured_ready"],
+                    payload["bundle_root"],
                     payload["result_zip_path"],
                     payload["workspace_path"],
                     payload["files"],
