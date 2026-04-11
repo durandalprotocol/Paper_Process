@@ -98,28 +98,40 @@ class ArchitectAdditionPipeline:
                 paper_id=paper.paper_id,
                 repository=self.repository,
             )
-            bundle = self.parse_service.run(
+            parse_result = self.parse_service.run(
                 run_id=run_id,
                 paper_id=paper.paper_id,
                 repository=self.repository,
                 parse_reuse_candidate=parse_input.parse_reuse_candidate,
             )
-            structured_outputs = self.structured_consumer.run(
-                run_id=run_id,
-                bundle=bundle,
-                repository=self.structured_repository,
-                provider_context=build_structured_preprocess_provider_context(),
-            )
-            processed_papers.append(
-                {
-                    "paper_id": paper.paper_id,
-                    "parse_input_manifest_id": parse_input.input_manifest_id,
-                    "structured_preprocess_preview": self.structured_consumer.preview(
-                        bundle
-                    ),
-                    "structured_preprocess_row_counts": structured_outputs.count_summary(),
-                }
-            )
+            processed_payload = {
+                "paper_id": paper.paper_id,
+                "parse_input_manifest_id": parse_input.input_manifest_id,
+                "parse_disposition": parse_result.disposition,
+                "parse_status": parse_result.parse_status.value,
+                "parse_bundle_present": parse_result.has_bundle,
+                "structured_preprocess_skipped": not parse_result.has_bundle,
+                "structured_preprocess_skip_reason": (
+                    parse_result.reason if not parse_result.has_bundle else None
+                ),
+            }
+            if parse_result.bundle:
+                structured_outputs = self.structured_consumer.run(
+                    run_id=run_id,
+                    bundle=parse_result.bundle,
+                    repository=self.structured_repository,
+                    provider_context=build_structured_preprocess_provider_context(),
+                )
+                processed_payload["structured_preprocess_preview"] = (
+                    self.structured_consumer.preview(parse_result.bundle)
+                )
+                processed_payload["structured_preprocess_row_counts"] = (
+                    structured_outputs.count_summary()
+                )
+            else:
+                processed_payload["structured_preprocess_preview"] = None
+                processed_payload["structured_preprocess_row_counts"] = {}
+            processed_papers.append(processed_payload)
         return {
             "run_id": run_id,
             "matched_papers": len(processed_papers),

@@ -23,5 +23,8 @@ class ParseStatus(StrEnum):
     PENDING = "pending"
     READY = "ready"
     REUSED = "reused"
+    DEGRADED = "degraded"
     NOT_APPLICABLE = "not_applicable"
     MISSING_PDF = "missing_pdf"
+    FAILED = "failed"
+    SKIPPED_MISSING_TOKEN = "skipped_missing_token"

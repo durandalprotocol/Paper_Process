@@ -1,9 +1,12 @@
 import json
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path
+from zipfile import ZipFile
 
-from server.domain.enums.upstream import ContentFetchStatus
+from server.core.settings import MineruSettings
+from server.domain.enums.upstream import ContentFetchStatus, ParseStatus
 from server.domain.models.upstream import (
     PaperContentsContentAcquisitionRecord,
     PaperParsesMineruStructuredExtractionRecord,
@@ -13,10 +16,15 @@ from server.infrastructure.clients.mineru_client import LocalMineruBundleClient
 from server.infrastructure.db.repositories.upstream_authority import (
     InMemoryUpstreamAuthorityRepository,
 )
+from server.infrastructure.db.repositories.structured_preprocess import (
+    InMemoryStructuredPreprocessRepository,
+)
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+from server.orchestrator.pipeline import ArchitectAdditionPipeline
 from server.stages.paper_intake.service import PaperIntakeService
 from server.stages.paper_parse.service import PaperParseService
 from server.stages.plugin_preprocess.service import PluginPreprocessService
+from server.stages.structured_preprocess.consumer import StructuredPreprocessConsumer
 
 
 class _StubSeed:
@@ -44,6 +52,61 @@ class _StubRetrievalClient:
 
     def search(self, **_: object) -> list[_StubSeed]:
         return [self.seed]
+
+
+class _StubLiveMineruPreciseClient:
+    def __init__(self, zip_bytes: bytes) -> None:
+        self.zip_bytes = zip_bytes
+
+    def create_batch(self, *, file_name: str, data_id: str):
+        return type(
+            "Batch",
+            (),
+            {"batch_id": f"batch-{data_id}", "upload_url": "memory://upload"},
+        )()
+
+    def upload(self, *, upload_url: str, pdf_bytes: bytes) -> None:
+        self.upload_url = upload_url
+        self.uploaded_pdf_bytes = pdf_bytes
+
+    def poll(self, batch_id: str, *, max_attempts: int = 40) -> dict[str, object]:
+        return {
+            "data": {
+                "extract_result": [
+                    {
+                        "task_id": f"task-{batch_id}",
+                        "state": "done",
+                        "full_zip_url": "memory://result.zip",
+                    }
+                ]
+            }
+        }
+
+    def download(self, zip_url: str) -> bytes:
+        self.download_url = zip_url
+        return self.zip_bytes
+
+    def extract(self, *, zip_bytes: bytes, destination: Path) -> list[str]:
+        destination.mkdir(parents=True, exist_ok=True)
+        with ZipFile(BytesIO(zip_bytes)) as archive:
+            archive.extractall(destination)
+        return sorted(
+            str(path.relative_to(destination)).replace("\\", "/")
+            for path in destination.rglob("*")
+            if path.is_file()
+        )
+
+
+def _build_structured_zip_bytes() -> bytes:
+    buffer = BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        archive.writestr("full.md", "demo")
+        archive.writestr("content_list_v2.json", "[]")
+        archive.writestr("layout.json", "{}")
+        archive.writestr("page_1_content_list.json", "[]")
+        archive.writestr("page_1_model.json", "{}")
+        archive.writestr("images/fig-1.png", b"png")
+    return buffer.getvalue()
 
 
 class UpstreamPrdAlignmentTests(unittest.TestCase):
@@ -243,14 +306,17 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                 MineruClientRouter(local_client=LocalMineruBundleClient(workspace)),
                 workspace,
             )
-            bundle = service.run(
+            result = service.run(
                 run_id="run-1",
                 paper_id=paper_id,
                 repository=repository,
                 parse_reuse_candidate=True,
             )
 
-            self.assertTrue(bundle.parse_structured_ready)
+            self.assertIsNotNone(result.bundle)
+            assert result.bundle is not None
+            self.assertTrue(result.bundle.parse_structured_ready)
+            self.assertEqual(result.parse_status, ParseStatus.REUSED)
             self.assertEqual(
                 repository.snapshot()["run_paper_links_paper_retrieval"][0][
                     "parse_status"
@@ -262,6 +328,157 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
             )
             self.assertIn("structured_files", manifest)
             self.assertEqual(manifest["structured_files"]["images_dir"], "images")
+
+    def test_parse_non_eligible_returns_skip_outcome_without_parse_rows(self) -> None:
+        repository = InMemoryUpstreamAuthorityRepository()
+        repository._run_paper_links[("run-1", "paper-a")] = {
+            "run_id": "run-1",
+            "paper_id": "paper-a",
+            "parse_status": "pending",
+        }
+        repository._input_manifests[("run-1", "paper-a")] = {
+            "run_id": "run-1",
+            "paper_id": "paper-a",
+            "parse_reuse_candidate": False,
+            "manifest_payload": {
+                "paper_id": "paper-a",
+                "source_basis": "abstract_only",
+                "parse_eligible": False,
+                "normalized_pdf_path": None,
+            },
+        }
+
+        result = PaperParseService(
+            MineruClientRouter(local_client=LocalMineruBundleClient()),
+        ).run(run_id="run-1", paper_id="paper-a", repository=repository)
+
+        self.assertFalse(result.has_bundle)
+        self.assertEqual(result.disposition, "skipped")
+        self.assertEqual(result.parse_status, ParseStatus.NOT_APPLICABLE)
+        self.assertEqual(result.reason, ParseStatus.NOT_APPLICABLE.value)
+        snapshot = repository.snapshot()
+        self.assertEqual(
+            snapshot["run_paper_links_paper_retrieval"][0]["parse_status"],
+            ParseStatus.NOT_APPLICABLE.value,
+        )
+        self.assertEqual(snapshot["paper_parses_mineru_structured_extraction"], [])
+        self.assertEqual(snapshot["parse_bundles_mineru_structured_extraction"], [])
+
+    def test_pipeline_abstract_only_skips_parse_and_structured_preprocess(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            workspace = PaperAssetWorkspace(Path(tmpdir))
+            pipeline = ArchitectAdditionPipeline(
+                repository=InMemoryUpstreamAuthorityRepository(),
+                structured_repository=InMemoryStructuredPreprocessRepository(),
+                intake_service=PaperIntakeService(
+                    _StubRetrievalClient(_StubSeed(paper_id="paper-a", pdf_path=None))
+                ),
+                preprocess_service=PluginPreprocessService(workspace),
+                parse_service=PaperParseService(
+                    MineruClientRouter(local_client=LocalMineruBundleClient(workspace)),
+                    workspace,
+                ),
+                structured_consumer=StructuredPreprocessConsumer(),
+            )
+
+            result = pipeline.seed_upstream_authority(
+                run_id="run-1",
+                query="demo",
+                paper_ids=["paper-a"],
+            )
+
+            processed = result["processed_papers"][0]
+            self.assertEqual(processed["parse_disposition"], "skipped")
+            self.assertEqual(
+                processed["parse_status"], ParseStatus.NOT_APPLICABLE.value
+            )
+            self.assertTrue(processed["structured_preprocess_skipped"])
+            self.assertEqual(
+                processed["structured_preprocess_skip_reason"],
+                ParseStatus.NOT_APPLICABLE.value,
+            )
+            self.assertIsNone(processed["structured_preprocess_preview"])
+            self.assertEqual(processed["structured_preprocess_row_counts"], {})
+            upstream_snapshot = pipeline.repository.snapshot()
+            self.assertEqual(
+                upstream_snapshot["run_paper_links_paper_retrieval"][0]["parse_status"],
+                ParseStatus.NOT_APPLICABLE.value,
+            )
+            self.assertEqual(
+                upstream_snapshot["paper_parses_mineru_structured_extraction"], []
+            )
+            self.assertEqual(
+                upstream_snapshot["parse_bundles_mineru_structured_extraction"], []
+            )
+            structured_counts = pipeline.structured_repository.count_rows_by_table(
+                "run-1"
+            )
+            self.assertTrue(all(count == 0 for count in structured_counts.values()))
+
+    def test_parse_live_route_normalizes_manifest_and_updates_status(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-live"
+            workspace = PaperAssetWorkspace(root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 live")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository._run_paper_links[("run-1", paper_id)] = {
+                "run_id": "run-1",
+                "paper_id": paper_id,
+                "parse_status": "pending",
+            }
+            repository._input_manifests[("run-1", paper_id)] = {
+                "run_id": "run-1",
+                "paper_id": paper_id,
+                "parse_reuse_candidate": False,
+                "manifest_payload": {
+                    "paper_id": paper_id,
+                    "source_basis": "full_text",
+                    "parse_eligible": True,
+                    "normalized_pdf_path": str(pdf_path.relative_to(root)),
+                },
+            }
+
+            router = MineruClientRouter(
+                settings=MineruSettings(
+                    provider="mineru",
+                    base_url="https://example.test",
+                    model="vlm",
+                    api_key="token",
+                    mode="precise",
+                    poll_interval_sec=1,
+                    request_timeout_sec=30,
+                ),
+                local_client=LocalMineruBundleClient(workspace),
+                live_client=_StubLiveMineruPreciseClient(_build_structured_zip_bytes()),
+            )
+            result = PaperParseService(router, workspace).run(
+                run_id="run-1",
+                paper_id=paper_id,
+                repository=repository,
+                parse_reuse_candidate=False,
+            )
+
+            self.assertIsNotNone(result.bundle)
+            assert result.bundle is not None
+            self.assertEqual(result.parse_status, ParseStatus.READY)
+            self.assertTrue(result.bundle.parse_structured_ready)
+            self.assertEqual(
+                repository.snapshot()["run_paper_links_paper_retrieval"][0][
+                    "parse_status"
+                ],
+                ParseStatus.READY.value,
+            )
+            manifest = json.loads(
+                workspace.parse_manifest_path(paper_id).read_text(encoding="utf-8")
+            )
+            self.assertEqual(manifest["structured_files"]["images_dir"], "images")
+            self.assertIn(
+                "page_1_model.json", manifest["structured_files"]["model_jsons"]
+            )
 
 
 if __name__ == "__main__":

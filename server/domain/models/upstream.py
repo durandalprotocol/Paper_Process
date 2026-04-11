@@ -170,6 +170,28 @@ class ParseBundlesMineruStructuredExtractionRecord:
 
 
 @dataclass(slots=True)
+class PaperParseResult:
+    paper_id: str
+    parse_status: ParseStatus
+    disposition: str
+    bundle: ParseBundlesMineruStructuredExtractionRecord | None = None
+    reason: str | None = None
+
+    @property
+    def has_bundle(self) -> bool:
+        return self.bundle is not None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "paper_id": self.paper_id,
+            "parse_status": self.parse_status.value,
+            "disposition": self.disposition,
+            "bundle": self.bundle.to_dict() if self.bundle else None,
+            "reason": self.reason,
+        }
+
+
+@dataclass(slots=True)
 class StructuredPreprocessAuthoritySource:
     paper_id: str
     content_path: str

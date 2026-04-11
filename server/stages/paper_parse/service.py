@@ -3,8 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 from uuid import uuid4
 
+from server.domain.enums.upstream import ParseStatus
 from server.domain.models.upstream import (
     PaperParsesMineruStructuredExtractionRecord,
+    PaperParseResult,
     ParseBundlesMineruStructuredExtractionRecord,
 )
 from server.infrastructure.clients.mineru_client import MineruClientRouter
@@ -27,7 +29,7 @@ class PaperParseService:
         paper_id: str,
         repository,
         parse_reuse_candidate: bool = True,
-    ) -> ParseBundlesMineruStructuredExtractionRecord:
+    ) -> PaperParseResult:
         parse_input = repository.get_parse_input_manifests_asset_normalization(
             run_id=run_id,
             paper_id=paper_id,
@@ -51,6 +53,23 @@ class PaperParseService:
             )
         else:
             pdf_path = self.workspace.content_pdf_path(paper_id)
+        if not parse_eligible or source_basis != "full_text" or not pdf_path.exists():
+            parse_status = (
+                ParseStatus.NOT_APPLICABLE
+                if source_basis != "full_text"
+                else ParseStatus.MISSING_PDF
+            )
+            repository.update_run_paper_link_parse_status(
+                run_id=run_id,
+                paper_id=paper_id,
+                parse_status=parse_status.value,
+            )
+            return PaperParseResult(
+                paper_id=paper_id,
+                parse_status=parse_status,
+                disposition="skipped",
+                reason=parse_status.value,
+            )
         plan = self.mineru_router.plan(
             paper_id=paper_id,
             reuse_candidate=parse_reuse_candidate
@@ -78,24 +97,11 @@ class PaperParseService:
             repository.update_run_paper_link_parse_status(
                 run_id=run_id,
                 paper_id=paper_id,
-                parse_status="reused"
+                parse_status=ParseStatus.REUSED.value
                 if inspection.parse_structured_ready
-                else "degraded",
+                else ParseStatus.DEGRADED.value,
             )
         elif plan.route == "live_precise_upload":
-            if (
-                not parse_eligible
-                or source_basis != "full_text"
-                or not pdf_path.exists()
-            ):
-                repository.update_run_paper_link_parse_status(
-                    run_id=run_id,
-                    paper_id=paper_id,
-                    parse_status="not_applicable"
-                    if source_basis != "full_text"
-                    else "missing_pdf",
-                )
-                raise RuntimeError("parse_not_eligible")
             live_client = self.mineru_router.live_client
             batch = live_client.create_batch(file_name=pdf_path.name, data_id=paper_id)
             live_client.upload(
@@ -109,9 +115,11 @@ class PaperParseService:
             zip_url = item.get("full_zip_url")
             if not zip_url:
                 repository.update_run_paper_link_parse_status(
-                    run_id=run_id, paper_id=paper_id, parse_status="failed"
+                    run_id=run_id,
+                    paper_id=paper_id,
+                    parse_status=ParseStatus.FAILED.value,
                 )
-                raise RuntimeError("failed")
+                raise RuntimeError(ParseStatus.FAILED.value)
             zip_bytes = live_client.download(str(zip_url))
             result_zip_path = self.workspace.write_bytes(
                 self.workspace.parse_root(paper_id) / "result.zip", zip_bytes
@@ -140,9 +148,9 @@ class PaperParseService:
             repository.update_run_paper_link_parse_status(
                 run_id=run_id,
                 paper_id=paper_id,
-                parse_status="ready"
+                parse_status=ParseStatus.READY.value
                 if inspection.parse_structured_ready
-                else "degraded",
+                else ParseStatus.DEGRADED.value,
             )
         else:
             raise RuntimeError(plan.reason)
@@ -173,4 +181,17 @@ class PaperParseService:
             block_object_count=inspection.block_object_count,
         )
         repository.upsert_parse_bundles_mineru_structured_extraction(bundle)
-        return bundle
+        return PaperParseResult(
+            paper_id=paper_id,
+            parse_status=(
+                ParseStatus.REUSED
+                if plan.route == "local_reuse" and inspection.parse_structured_ready
+                else ParseStatus.DEGRADED
+                if plan.route == "local_reuse"
+                else ParseStatus.READY
+                if inspection.parse_structured_ready
+                else ParseStatus.DEGRADED
+            ),
+            disposition="bundle_ready",
+            bundle=bundle,
+        )
