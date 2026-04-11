@@ -195,11 +195,15 @@ class PluginPreprocessService:
         if not configured_pdf_path:
             return None
         configured_path = Path(configured_pdf_path)
-        return (
-            configured_path
-            if configured_path.is_absolute()
-            else self.workspace.root / configured_path
-        )
+        if configured_path.is_absolute():
+            return configured_path
+        workspace_relative = self.workspace.root / configured_path
+        if workspace_relative.exists():
+            return workspace_relative
+        workspace_parent_relative = self.workspace.root.parent / configured_path
+        if workspace_parent_relative.exists():
+            return workspace_parent_relative
+        return workspace_relative
 
     def _relative_or_absolute(self, path: Path) -> str:
         if path.is_relative_to(self.workspace.root):

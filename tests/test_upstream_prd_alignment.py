@@ -301,6 +301,50 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                 "pdf_object_key_missing_or_unreadable",
             )
 
+    def test_preprocess_accepts_repo_relative_pdf_object_key(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            workspace_root = root / "paper-assets"
+            paper_id = "paper-a"
+            workspace = PaperAssetWorkspace(workspace_root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 demo")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository.upsert_paper_contents_content_acquisition(
+                PaperContentsContentAcquisitionRecord(
+                    id="content-1",
+                    paper_id=paper_id,
+                    source_basis="full_text",
+                    abstract_text="demo",
+                    oa_url=None,
+                    pdf_object_key=f"paper-assets/{paper_id}/content/content.pdf",
+                    xml_object_key=None,
+                    fetch_status=ContentFetchStatus.FULL_TEXT_READY,
+                    provider="local",
+                    provider_payload_ref={},
+                )
+            )
+
+            manifest = PluginPreprocessService(workspace).run(
+                run_id="run-1", paper_id=paper_id, repository=repository
+            )
+
+            prepared = repository.get_plugin_prepared_assets_asset_normalization(
+                run_id="run-1", paper_id=paper_id
+            )
+            assert prepared is not None
+            self.assertTrue(prepared["pdf_ready"])
+            self.assertEqual(prepared["reuse_decision"], "parse_required")
+            self.assertEqual(prepared["degraded_flags"], {})
+            self.assertTrue(manifest.manifest_payload["pdf_object_key_exists"])
+            normalized_pdf = workspace_root / str(
+                manifest.manifest_payload["normalized_pdf_path"]
+            )
+            self.assertTrue(normalized_pdf.exists())
+            self.assertEqual(normalized_pdf.read_bytes(), pdf_path.read_bytes())
+
     def test_preprocess_job_uses_run_paper_business_key_in_memory(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
