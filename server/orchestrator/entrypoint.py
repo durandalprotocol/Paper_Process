@@ -34,6 +34,7 @@ def main() -> None:
             "tables": [
                 {
                     "name": table.name,
+                    "unique_keys": [list(key) for key in table.unique_keys],
                     "columns": [
                         {
                             "name": column.name,

@@ -14,6 +14,7 @@ class ColumnSpec:
 class TableSpec:
     name: str
     columns: tuple[ColumnSpec, ...]
+    unique_keys: tuple[tuple[str, ...], ...] = ()
 
 
 def upstream_table_specs() -> tuple[TableSpec, ...]:
@@ -26,6 +27,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("title", "TEXT", True),
                 ColumnSpec("metadata_status", "TEXT", True),
             ),
+            unique_keys=(("paper_id",), ("canonical_key",)),
         ),
         TableSpec(
             "run_paper_links_paper_retrieval",
@@ -36,6 +38,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("selection_status", "TEXT", True),
                 ColumnSpec("parse_status", "TEXT", True),
             ),
+            unique_keys=(("id",), ("run_id", "paper_id")),
         ),
         TableSpec(
             "paper_contents_content_acquisition",
@@ -45,6 +48,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("source_basis", "TEXT", True),
                 ColumnSpec("fetch_status", "TEXT", True),
             ),
+            unique_keys=(("id",), ("paper_id",)),
         ),
         TableSpec(
             "plugin_prepared_assets_asset_normalization",
@@ -54,6 +58,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("paper_id", "UUID", True),
                 ColumnSpec("parse_reuse_candidate", "BOOLEAN", True),
             ),
+            unique_keys=(("id",), ("run_id", "paper_id")),
         ),
         TableSpec(
             "plugin_preprocess_jobs_asset_normalization",
@@ -63,6 +68,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("paper_id", "UUID", True),
                 ColumnSpec("inspection_status", "TEXT", True),
             ),
+            unique_keys=(("preprocess_job_id",), ("run_id", "paper_id")),
         ),
         TableSpec(
             "parse_input_manifests_asset_normalization",
@@ -72,6 +78,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("paper_id", "UUID", True),
                 ColumnSpec("manifest_payload", "JSONB", True),
             ),
+            unique_keys=(("input_manifest_id",), ("run_id", "paper_id")),
         ),
         TableSpec(
             "paper_parses_mineru_structured_extraction",
@@ -81,6 +88,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("parse_provider", "TEXT", True),
                 ColumnSpec("workspace_ref", "TEXT", True),
             ),
+            unique_keys=(("id",), ("paper_id",)),
         ),
         TableSpec(
             "parse_bundles_mineru_structured_extraction",
@@ -90,6 +98,7 @@ def upstream_table_specs() -> tuple[TableSpec, ...]:
                 ColumnSpec("workspace_path", "TEXT", True),
                 ColumnSpec("files", "TEXT[]", True),
             ),
+            unique_keys=(("paper_id",),),
         ),
     )
 

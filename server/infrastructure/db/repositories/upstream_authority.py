@@ -26,7 +26,7 @@ class InMemoryUpstreamAuthorityRepository:
         self._run_paper_links: dict[tuple[str, str], dict[str, Any]] = {}
         self._paper_contents: dict[str, dict[str, Any]] = {}
         self._prepared_assets: dict[tuple[str, str], dict[str, Any]] = {}
-        self._preprocess_jobs: dict[str, dict[str, Any]] = {}
+        self._preprocess_jobs: dict[tuple[str, str], dict[str, Any]] = {}
         self._input_manifests: dict[tuple[str, str], dict[str, Any]] = {}
         self._paper_parses: dict[str, dict[str, Any]] = {}
         self._parse_bundles: dict[str, dict[str, Any]] = {}
@@ -64,15 +64,7 @@ class InMemoryUpstreamAuthorityRepository:
     def upsert_plugin_preprocess_jobs_asset_normalization(
         self, record: PluginPreprocessJobsAssetNormalizationRecord
     ) -> None:
-        stale_keys = [
-            key
-            for key, payload in self._preprocess_jobs.items()
-            if payload.get("run_id") == record.run_id
-            and payload.get("paper_id") == record.paper_id
-        ]
-        for key in stale_keys:
-            self._preprocess_jobs.pop(key, None)
-        self._preprocess_jobs[record.preprocess_job_id] = record.to_dict()
+        self._preprocess_jobs[record.business_key] = record.to_dict()
 
     def upsert_parse_input_manifests_asset_normalization(
         self, record: ParseInputManifestsAssetNormalizationRecord
@@ -362,15 +354,6 @@ class PostgresUpstreamAuthorityRepository:
         with connect_database() as connection, connection.cursor() as cursor:
             cursor.execute(
                 """
-                SELECT preprocess_job_id
-                FROM plugin_preprocess_jobs_asset_normalization
-                WHERE run_id = %s::uuid AND paper_id = %s::uuid
-                """,
-                (payload["run_id"], payload["paper_id"]),
-            )
-            existing = cursor.fetchone()
-            cursor.execute(
-                """
                 INSERT INTO plugin_preprocess_jobs_asset_normalization (
                     preprocess_job_id, run_id, paper_id, inspection_status,
                     reuse_decision, degraded_flags, notes, completed_at
@@ -378,7 +361,8 @@ class PostgresUpstreamAuthorityRepository:
                     %s::uuid, %s::uuid, %s::uuid, %s,
                     %s, %s::jsonb, %s, %s::timestamptz
                 )
-                ON CONFLICT (preprocess_job_id) DO UPDATE SET
+                ON CONFLICT (run_id, paper_id) DO UPDATE SET
+                    preprocess_job_id = EXCLUDED.preprocess_job_id,
                     inspection_status = EXCLUDED.inspection_status,
                     reuse_decision = EXCLUDED.reuse_decision,
                     degraded_flags = EXCLUDED.degraded_flags,
@@ -386,7 +370,7 @@ class PostgresUpstreamAuthorityRepository:
                     completed_at = EXCLUDED.completed_at
                 """,
                 (
-                    existing[0] if existing else payload["preprocess_job_id"],
+                    payload["preprocess_job_id"],
                     payload["run_id"],
                     payload["paper_id"],
                     payload["inspection_status"],

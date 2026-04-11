@@ -13,6 +13,7 @@ from server.domain.models.upstream import (
 )
 from server.infrastructure.clients.mineru_client import MineruClientRouter
 from server.infrastructure.clients.mineru_client import LocalMineruBundleClient
+from server.infrastructure.db.models.upstream_authority import upstream_table_specs
 from server.infrastructure.db.repositories.upstream_authority import (
     InMemoryUpstreamAuthorityRepository,
 )
@@ -110,6 +111,10 @@ def _build_structured_zip_bytes() -> bytes:
 
 
 class UpstreamPrdAlignmentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo_root = Path(__file__).resolve().parents[1]
+
     def test_paper_intake_marks_full_text_parse_as_pending(self) -> None:
         repository = InMemoryUpstreamAuthorityRepository()
         service = PaperIntakeService(
@@ -234,7 +239,7 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                 "pdf_object_key_missing_or_unreadable",
             )
 
-    def test_preprocess_job_is_replaced_per_run_and_paper(self) -> None:
+    def test_preprocess_job_uses_run_paper_business_key_in_memory(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
             paper_id = "paper-a"
@@ -261,11 +266,71 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
 
             service = PluginPreprocessService(workspace)
             service.run(run_id="run-1", paper_id=paper_id, repository=repository)
+            first_job = repository.snapshot()[
+                "plugin_preprocess_jobs_asset_normalization"
+            ][0]
             service.run(run_id="run-1", paper_id=paper_id, repository=repository)
 
             jobs = repository.snapshot()["plugin_preprocess_jobs_asset_normalization"]
             self.assertEqual(len(jobs), 1)
             self.assertEqual(jobs[0]["inspection_status"], "rerun_required")
+            self.assertNotEqual(
+                jobs[0]["preprocess_job_id"], first_job["preprocess_job_id"]
+            )
+
+    def test_plugin_preprocess_job_db_contract_alignment(self) -> None:
+        migration_sql = (
+            self.repo_root
+            / "migrations"
+            / "0009_g10_plugin_preprocess_job_idempotence.sql"
+        ).read_text(encoding="utf-8")
+        registry_md = (
+            self.repo_root
+            / "human_input_doc"
+            / "2026-04-01-architect-addition"
+            / "PSQL-Schema-Registry.md"
+        ).read_text(encoding="utf-8")
+        repository_code = (
+            self.repo_root
+            / "server"
+            / "infrastructure"
+            / "db"
+            / "repositories"
+            / "upstream_authority.py"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn(
+            "DELETE FROM plugin_preprocess_jobs_asset_normalization AS jobs",
+            migration_sql,
+        )
+        self.assertIn("PARTITION BY run_id, paper_id", migration_sql)
+        self.assertIn(
+            "UNIQUE (run_id, paper_id)",
+            migration_sql,
+        )
+        self.assertIn(
+            "UNIQUE(run_id, paper_id)",
+            registry_md,
+        )
+        self.assertIn(
+            "ON CONFLICT (run_id, paper_id) DO UPDATE SET",
+            repository_code,
+        )
+        self.assertNotIn(
+            "SELECT preprocess_job_id\n                FROM plugin_preprocess_jobs_asset_normalization",
+            repository_code,
+        )
+
+    def test_plugin_preprocess_job_schema_metadata_exposes_unique_business_key(
+        self,
+    ) -> None:
+        job_spec = next(
+            spec
+            for spec in upstream_table_specs()
+            if spec.name == "plugin_preprocess_jobs_asset_normalization"
+        )
+
+        self.assertIn(("run_id", "paper_id"), job_spec.unique_keys)
 
     def test_parse_reuse_normalizes_manifest_and_updates_status(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

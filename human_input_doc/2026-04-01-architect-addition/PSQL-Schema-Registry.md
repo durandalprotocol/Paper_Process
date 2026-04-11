@@ -67,7 +67,7 @@ outputs:
 | 表名 | 字段 | 类型 | 约束 | 说明 | 所属阶段 | 上游来源 / 下游用途 |
 |---|---|---|---|---|---|---|
 | `plugin_prepared_assets_asset_normalization` | `id, run_id, paper_id, normalized_pdf_path, normalized_asset_root, pdf_ready, parse_reuse_candidate, reuse_decision, preprocess_flags, degraded_flags, input_manifest, created_at, updated_at` | `UUID, TEXT, BOOLEAN, JSONB, TIMESTAMPTZ` | `PK id; UNIQUE(run_id, paper_id); FK run_id/paper_id` | 解析前稳定资产对象 | `PluginPreprocess` | 上游 content 资产；下游 parse 执行 |
-| `plugin_preprocess_jobs_asset_normalization` | `preprocess_job_id, run_id, paper_id, inspection_status, reuse_decision, degraded_flags, notes, completed_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK preprocess_job_id; FK run_id/paper_id` | 预处理检查与决策日志 | `PluginPreprocess` | 下游编排器 / 审计 |
+| `plugin_preprocess_jobs_asset_normalization` | `preprocess_job_id, run_id, paper_id, inspection_status, reuse_decision, degraded_flags, notes, completed_at` | `UUID, TEXT, JSONB, TIMESTAMPTZ` | `PK preprocess_job_id; UNIQUE(run_id, paper_id); FK run_id/paper_id` | 预处理检查与决策日志 | `PluginPreprocess` | 下游编排器 / 审计 |
 | `parse_input_manifests_asset_normalization` | `input_manifest_id, run_id, paper_id, normalized_pdf_path, normalized_asset_root, parse_reuse_candidate, manifest_payload, created_at, updated_at` | `UUID, TEXT, BOOLEAN, JSONB, TIMESTAMPTZ` | `PK input_manifest_id; UNIQUE(run_id, paper_id); FK run_id/paper_id` | MinerU 输入 manifest | `PluginPreprocess` | 下游 `PaperParse` |
 
 ### 关键表字段：`parse_input_manifests_asset_normalization`

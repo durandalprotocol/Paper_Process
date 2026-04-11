@@ -112,6 +112,10 @@ class PluginPreprocessJobsAssetNormalizationRecord:
     notes: str | None
     completed_at: str
 
+    @property
+    def business_key(self) -> tuple[str, str]:
+        return (self.run_id, self.paper_id)
+
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
