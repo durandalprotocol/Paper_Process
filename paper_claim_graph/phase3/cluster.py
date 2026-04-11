@@ -573,6 +573,17 @@ def _representative_claim(
     return ordered[0]
 
 
+def _cluster_link_surface_guard(
+    source_record: dict[str, Any], target_record: dict[str, Any]
+) -> bool:
+    source_role = str(source_record.get("surface_role") or "outcome")
+    target_role = str(target_record.get("surface_role") or "outcome")
+    if source_role == target_role:
+        return True
+    blocked_roles = {source_role, target_role}
+    return "method" not in blocked_roles and "recommendation" not in blocked_roles
+
+
 def build_clusters(
     run_id: str,
     generated_at: str,
@@ -647,6 +658,7 @@ def build_clusters(
         if (
             source_record is None
             or target_record is None
+            or not _cluster_link_surface_guard(source_record, target_record)
             or not relation_supports_cluster_link(
                 source_record,
                 target_record,

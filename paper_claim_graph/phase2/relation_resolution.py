@@ -353,6 +353,28 @@ DRUG_ONLY_MIN_TOKEN_OVERLAP = float(
 DRUG_ONLY_MIN_SEQUENCE_SCORE = float(
     os.environ.get("PAPER_CLAIM_GRAPH_DRUG_ONLY_MIN_SEQUENCE_SCORE") or 0.45
 )
+RECOMMENDATION_CLAIM_PATTERNS = [
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in [
+        r"\brecommend(?:ed|ation|ations)?\b",
+        r"\bstrong(?:ly)? recommended\b",
+        r"\bguideline\b",
+    ]
+]
+METHOD_CLAIM_PATTERNS = [
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in [
+        r"\bmeta-analysis included\b",
+        r"\bincluded randomized\b",
+        r"\bdouble-blind\b",
+        r"\bsingle-blind\b",
+        r"\bparallel-group\b",
+        r"\bclinical trials?\b",
+        r"\bevaluating the efficacy and safety\b",
+        r"\bversus placebo\b",
+        r"\bstandard of care\b",
+    ]
+]
 
 
 def normalize_drug_name(name: str) -> str:
@@ -416,49 +438,59 @@ def _extract_relation_semantic_drugs(
         if normalize_drug_name(item)
     }
 
-    text = f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')}"
+    text = str(claim.get("claim_text") or "")
     for canonical_name, pattern in DRUG_TEXT_PATTERNS.items():
         if pattern.search(text):
             canonical_drugs.add(canonical_name)
 
+    lower_text = text.lower()
     for drug_name in list(canonical_drugs):
         for therapy_class in THERAPY_CLASS_EXPANSIONS.get(drug_name, []):
-            therapy_classes.add(therapy_class)
+            if therapy_class.lower() in lower_text:
+                therapy_classes.add(therapy_class)
 
     return sorted(canonical_drugs), sorted(therapy_classes - canonical_drugs)
+
+
+def _relation_surface_text(claim: dict[str, Any]) -> str:
+    return str(claim.get("claim_text") or "")
+
+
+def _claim_surface_role(claim: dict[str, Any], text: str) -> str:
+    lowered = text.lower()
+    claim_type = str(claim.get("claim_type") or "")
+    if claim_type in {"methodological", "limitation", "gap"}:
+        return "method"
+    if any(pattern.search(lowered) for pattern in METHOD_CLAIM_PATTERNS):
+        return "method"
+    if any(pattern.search(lowered) for pattern in RECOMMENDATION_CLAIM_PATTERNS):
+        return "recommendation"
+    return "outcome"
 
 
 def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
     relation_semantics = claim.get("relation_semantics") or {}
     canonical_drugs, therapy_classes = _extract_relation_semantic_drugs(claim)
     semantic_drugs = sorted(set(canonical_drugs) | set(therapy_classes))
-    semantic_context = " ".join(
-        str(item)
-        for item in (
-            relation_semantics.get("semantic_context_text") or "",
-            " ".join(str(item) for item in relation_semantics.get("topic_terms", [])),
-        )
-        if str(item).strip()
-    )
-    normalized_text = _normalize_text(
-        f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')} {' '.join(semantic_drugs)} {semantic_context}"
-    )
+    surface_text = _relation_surface_text(claim)
+    normalized_text = _normalize_text(f"{surface_text} {' '.join(semantic_drugs)}")
     tokens = _tokenize(normalized_text)
     outcome_anchors = sorted(
-        set(_extract_outcome_anchors(normalized_text))
+        set(_extract_outcome_anchors(surface_text))
         | {
             str(item)
             for item in relation_semantics.get("outcome_anchors", [])
             if str(item).strip()
+            and str(item).strip().lower().replace("_", " ") in surface_text.lower()
         }
-        | {str(item) for item in claim.get("outcomes", []) if str(item).strip()}
     )
     topic_terms = sorted(
-        set(_extract_topic_terms(normalized_text))
+        set(_extract_topic_terms(surface_text))
         | {
             str(item)
             for item in relation_semantics.get("topic_terms", [])
             if str(item).strip()
+            and str(item).strip().lower().replace("_", " ") in surface_text.lower()
         }
     )
     requested_theme_bucket = str(relation_semantics.get("theme_bucket") or "").strip()
@@ -466,6 +498,7 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
         requested_theme_bucket
         if requested_theme_bucket
         and requested_theme_bucket not in GENERIC_THEME_BUCKETS
+        and requested_theme_bucket.replace("_", " ") in surface_text.lower()
         else _theme_bucket(claim, tokens, semantic_drugs, outcome_anchors, topic_terms)
     )
     return {
@@ -477,6 +510,7 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
         "normalized_text": normalized_text,
         "token_set": sorted(tokens),
         "theme_bucket": theme_bucket,
+        "surface_role": _claim_surface_role(claim, surface_text),
     }
 
 
@@ -810,6 +844,7 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "topic_terms": sorted(topic_terms),
         "normalized_text": normalized_text,
         "theme_bucket": theme_bucket,
+        "surface_role": str(semantics.get("surface_role") or "outcome"),
         "relation_authority_included": bool(
             authority_fields.get("relation_authority_included", False)
         ),
@@ -899,8 +934,15 @@ def explain_relation_viability(
     same_theme = left["theme_bucket"] == right["theme_bucket"]
     both_have_drugs = bool(left["normalized_drugs"]) and bool(right["normalized_drugs"])
     both_have_anchors = bool(left["outcome_anchors"]) and bool(right["outcome_anchors"])
+    left_role = str(left.get("surface_role") or "outcome")
+    right_role = str(right.get("surface_role") or "outcome")
     blocked_reason = ""
-    if (
+    if left_role != right_role and (
+        "method" in {left_role, right_role}
+        or "recommendation" in {left_role, right_role}
+    ):
+        blocked_reason = "claim_surface_role_mismatch"
+    elif (
         both_have_drugs
         and not shared_drugs
         and not (shared_anchors or same_theme or topic_overlap >= 0.2)
@@ -939,6 +981,8 @@ def explain_relation_viability(
             "topic_overlap": round(topic_overlap, 3),
             "sequence_score": round(sequence_score, 3),
             "same_theme": same_theme,
+            "left_surface_role": left_role,
+            "right_surface_role": right_role,
             "blocked_reason": blocked_reason,
         },
     )
@@ -961,6 +1005,8 @@ def explain_candidate_seed(
         None, left["normalized_text"], right["normalized_text"]
     ).ratio()
     same_theme = left["theme_bucket"] == right["theme_bucket"]
+    left_role = str(left.get("surface_role") or "outcome")
+    right_role = str(right.get("surface_role") or "outcome")
     specific_shared_topics = [
         topic for topic in shared_topics if topic not in GENERIC_REVIEW_TOPICS
     ]
@@ -970,6 +1016,11 @@ def explain_candidate_seed(
     blocked_reason = ""
     if left["paper_id"] == right["paper_id"]:
         blocked_reason = "same_paper"
+    elif left_role != right_role and (
+        "method" in {left_role, right_role}
+        or "recommendation" in {left_role, right_role}
+    ):
+        blocked_reason = "claim_surface_role_mismatch"
     elif left.get("phase1b_cluster_id") and left.get("phase1b_cluster_id") == right.get(
         "phase1b_cluster_id"
     ):
@@ -1019,6 +1070,8 @@ def explain_candidate_seed(
             "token_overlap": round(token_overlap, 3),
             "sequence_score": round(sequence_score, 3),
             "same_theme": same_theme,
+            "left_surface_role": left_role,
+            "right_surface_role": right_role,
             "blocked_reason": blocked_reason,
         },
     )
@@ -1039,6 +1092,7 @@ def _pair_audit_surface(
             "claim_id": left["claim_id"],
             "paper_id": left["paper_id"],
             "claim_type": left["claim"].get("claim_type"),
+            "surface_role": left.get("surface_role", "outcome"),
             "direction": left["claim"].get("direction"),
             "authority_lane": left.get("relation_authority_lane", ""),
             "authority_category": left.get("relation_authority_category", ""),
@@ -1052,6 +1106,7 @@ def _pair_audit_surface(
             "claim_id": right["claim_id"],
             "paper_id": right["paper_id"],
             "claim_type": right["claim"].get("claim_type"),
+            "surface_role": right.get("surface_role", "outcome"),
             "direction": right["claim"].get("direction"),
             "authority_lane": right.get("relation_authority_lane", ""),
             "authority_category": right.get("relation_authority_category", ""),
@@ -1080,6 +1135,8 @@ def relation_supports_cluster_link(
     left: dict[str, Any], right: dict[str, Any], relation: str
 ) -> bool:
     if relation not in {"AGREE", "REFINE"}:
+        return False
+    if left.get("surface_role") != right.get("surface_role"):
         return False
     viable, detail = explain_relation_viability(left, right)
     if not viable:
