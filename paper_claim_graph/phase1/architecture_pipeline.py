@@ -132,6 +132,14 @@ STATISTICAL_FRAGMENT_START = re.compile(
     r"^\s*(?:\(?\s*)?(?:p\s*[<=>]|i[²2]\s*=|(?:95%\s*)?ci\b|or\b|rr\b|hr\b|md\b|smd\b|wmd\b)",
     re.IGNORECASE,
 )
+CERTAINTY_ONLY_FRAGMENT = re.compile(
+    r"^(?:very\s+)?(?:low|moderate|high)\s+certainty(?:\s+evidence)?[.!)]*$",
+    re.IGNORECASE,
+)
+STUDY_COUNT_ONLY_FRAGMENT = re.compile(
+    r"^(?:\(?\s*)?\d+\s+stud(?:y|ies)\b(?:\s*,\s*n\s*=\s*[\d,]+)?\)?[.!)]*$",
+    re.IGNORECASE,
+)
 CURRENT_STUDY_GENERIC_TOKENS = {
     "current study",
     "this study",
@@ -804,9 +812,17 @@ def _is_atomic_release_candidate(text: str) -> bool:
         return False
     if STATISTICAL_FRAGMENT_START.match(raw_text):
         return False
+    if CERTAINTY_ONLY_FRAGMENT.match(raw_text):
+        return False
+    if STUDY_COUNT_ONLY_FRAGMENT.match(raw_text):
+        return False
     if raw_text.count(")") > raw_text.count("(") and any(
         lowered.startswith(prefix)
         for prefix in ("p=", "p <", "p>", "i²=", "i2=", "95% ci", "ci ")
+    ):
+        return False
+    if raw_text.count(")") > raw_text.count("(") and STUDY_COUNT_ONLY_FRAGMENT.match(
+        raw_text.rstrip(") ")
     ):
         return False
     noisy_fragments = {
