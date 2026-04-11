@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "table",
+      "score": 0.344,
+      "content": "Table 6 Evaluation of Dose-Exposure Ratio Columns: Parameter, Dose range, n, Slope, 90% Confidence Interval, P Value Parameter=AUC0-∞ (μg·day/mL); Dose range=20 mg-900 mg; n=27a; Slope=1.05; 90% Confidence Interval=(1.00,1.10); P Value=<0.0001 Parameter=Cmax(μg/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.07; 90% Confidence Interval=(1.02,1.13); P Value=<0.0001 Parameter=AUClast (μg·day/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.12; 90% Confidence Interval=(1.07,1.16); P Value=<0.0001",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0022",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "chunk",
+      "score": 0.332,
+      "content": "Table 2: Efficacy and safety outcomes of patients with different antiplatelet therapies stratified by insulin resistance status measured by estimated glucose disposal rate Note: ASA = acetylsalicylic acid, CI =confidence interval, eGDR=estimated glucose disposal rate, HR = hazard ratio, TIA = transient ischemic attack. *Event rates for ordinal stroke or TIA are raw estimates (proportions), whereas event rates for other outcomes are Kaplan-Meier estimates of the percentage of patients with events at 90 or 30 days. †Composite vascular events include ischemic stroke, hemorrhagic stroke, TIA, myocardial infarction, and vascular death. ‡Severe or moderate bleeding and mild bleeding were defined according to Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries criteria. A High insulin resistance (eGDR < 8 mg/kg/min) ![](images/d8842cbe327f625f337f",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0009",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.331,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "section:0022:ddd36cc0a0d8"
+    },
+    {
+      "type": "chunk",
+      "score": 0.292,
+      "content": "Te baseline diference between the total scores of the medication belief-specifc scale between the two groups was not statistically signifcant Z = 0.54 , P = 0.558 ), and after the frst year of treatment the experimental group was higher than the control group (9.00 vs. 8.00), and the diference was statistically signifcant ( Z = - 9.83 , P < 0.001 ~ , ~ ), with the total scores of the control and experimental groups being higher than the baseline totals at Represents Fisher’s exact probability method the end of the frst year (8.00 vs. 7.00 and 9.00 vs. 7.00) and the diference was statistically signifcant Z = 3.29 P < 0.001 and Z = - 6.90 , P < 0.001 ). Te diferences in the medication belief necessity dimension scores at baseline, at 1 year of treatment, and at 1 year of treatment for both groups compared to baseline were not statistically signifcant ( P > 0.05 ) . Te diference in medicati",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "chunk",
+      "score": 0.292,
+      "content": "Compared with clopidogrel-ASA, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group (71[ 7.8% ]v. 36\\left[ 3.9% \\right]; HR 0.52,95%CI 0.34 to 0.79), while there was no apparent difference in the high-insulin resistance group (120[ 7.7% ]v. 120[ 7.7% ]]; HR 0.96,95%CI 0.74 to 1.24;p = 0.01for interaction) (Table 2, Figure 2, and Appendix 1, Figure S2). Similarly, after adjustment for baseline characteristics, ticagrelor-ASA reduced the risk of recurrent stroke compared with clopidogrel-ASA in the low-insulin resistance group (HR 0.67,95%CI 0.46 to 0.97), but not in the high-insulin resistance group (HR 0.86,95%CI 0.67 to 1.11) (Appendix 1, Table S3). When considered as a continuous variable (Figure 3A), eGDR significantly modulated the effect of ticagrelor-ASA on the primary outcome when the relationship was evaluated assumi",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0008",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "table",
+      "score": 0.292,
+      "content": "Table 2 Diferential analysis of the incidence of fungal infections Columns: Variant, (Grand) total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Incidence of genital fungal infections; Statistic=χ2= 10.07; P=0.002 Variant=No; (Grand) total=1311 (98.06); Control group (n = 669)=664 (99.25); Test group (n = 668)=647 (96.86) Variant=Yes; (Grand) total=26 (1.94); Control group (n = 669)=5 (0.75); Test group (n = 668)=21 (3.14)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0021",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "chunk",
+      "score": 0.287,
+      "content": "ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group only( pfor interaction= 0.003and 0.04, respectively; Appendix 1, Tables S4 and S5). Subgroup analysis showed that the benefit of ticagrelor-ASA versus clopidogrel-ASA in reducing recurrent stroke within 90 days was consistent in the low-insulin resistance group among patients with and without diabetes (Appendix 1, Tables S6 to S8 and Figure S3). # Interpretation We found that, among CYP2C19 loss-of-function carriers with minor stroke or TIA, the benefit of ticagrelor-ASA versus clopidogrel-ASA differed by insulin resistance status. Specifically, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days without an increase in bleeding events among patients with low insulin resistance. The findings generated the hypothesis that insulin resistance may n",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0010",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "table",
+      "score": 0.275,
+      "content": "Table 3 Analysis of variance between the two groups of patients taking medication beliefs between groups and within groups as well as full year versus baseline Columns: Variant, Base line, One year, Statistic, P Variant=Medication taking belief necessity dimension score Variant=Control group; Base line=17.41 ± 3.68; One year=17.58 ± 3.69; Statistic=t=-0.85; P=0.398 Variant=Test group; Base line=17.49 ± 3.78; One year=17.60 ± 3.78; Statistic=t=-0.52; P=0.602",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0022",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "table",
+      "score": 0.272,
+      "content": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
+      "source_id": "section:0023:95b4de9df10e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.271,
+      "content": "Results from the power model analysis are shown in Table 6. The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max and AUC) increased near dose-proportionally over the range of 20-900 mg.",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0010",
+      "source_id": "section:0016:02325fa1cbe3"
+    }
+  ],
+  "claim_ids": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:006"
+  ],
+  "cluster_id": "phase1b:cross:137",
+  "source_papers": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+  ]
+}

@@ -2,87 +2,87 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.846,
-      "content": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways. These approaches can deliver improvements in fibre-related appetite and weight control,83-85 as well as additional metabolic benefits, including improvements in blood pressure, lipid profi",
+      "score": 0.576,
+      "content": "Stepped-food Reintroduction: (Weeks 12-20). During the first 8 weeks of the weight loss maintenance phase, participants will start steppedfood reintroduction. Participants will meet with study dietitians every 2 weeks to replace 1 of their daily TDR products with a heart-healthy plant-based meal or snack providing an additional \u0001300 kcal that aligns with the pillars of the Portfolio Diet. Participants will be supported to reach their individualised weight maintenance calorie goals calculated using the Mifflin St. Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial. Participants will begin the Portfolio Diet",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
+      "source_id": "section:0018:ffacd18ec5c3"
     },
     {
       "type": "chunk",
-      "score": 0.791,
-      "content": "Landmark studies have demonstrated that dietary ILIs produce remission rates through weight loss, with uptake in health services. The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and T A B L E 2 Sample size. sustainable remission in the Canadian context, the intervention may be scalable within the publi",
+      "score": 0.576,
+      "content": "If a participant regains > 2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+      "source_id": "section:0019:cabb968f1d72"
     },
     {
       "type": "chunk",
-      "score": 0.722,
-      "content": "Aims: As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting 15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population. Materials and Methods: The REPAIR trial is a prospective, randomised, 2-arm, openlabel, blinded-endpoint efficacy trial. Participants will include 160 adults with ",
+      "score": 0.556,
+      "content": "During the first 12 weeks, participants will be instructed by study dietitians to consume 4 plant-based calorie-restricted TDR products per day using either Optifast (Nestlé), Ensure® Plant-Based Protein Nutrition Shake (Abbott, Columbus, OH), or Vega (Vega) products. Nestle and Abbott TDR products are not available in Canada, and a Temporary Marketing Approval will be obtained from Health Canada. A psyllium-based fibre (Metamucil, Procter & Gamble) and plant sterol supplement (Cardiosmile, Mantra Pharma Inc) will be provided, as well as a flax oil and complete multivitamin to ensure nutrient adequacy. This will provide participants with approximately 830-920 kcal/day ( 36 - 40% energy protein, 39 - 47% energy carbohydrate, 30 ~ g/d dietary fibre, 22 - 28% energy fat). Participants will be advised to drink at least 2 L (8 cups) of calorie-free fluid daily. All TDR products and supplement",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0005",
+      "source_id": "section:0017:241db65219e7"
     },
     {
       "type": "chunk",
-      "score": 0.602,
-      "content": "The primary outcome is the proportion achieving diabetes remission (defined as an HbA1c < 6.5% without glucose-lowering medication for ≥3-months) at 52 weeks.63 HbA1c will be assessed using capillary blood and the Roche Cobas b101 system. The key secondary outcome is the proportion achieving 15% weight loss from baseline at 52 weeks. Body weight will be assessed fasting and by beam scale. Safety outcomes include symptoms questionnaires and adverse events. Serious adverse events will be reported to all REBs within 7 days.",
+      "score": 0.523,
+      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants wil",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0010",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:023"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "source_id": "section:0018:ffacd18ec5c3"
     },
     {
-      "type": "chunk",
-      "score": 0.592,
-      "content": "Obesity is a complicated disease defined by excessive fat buildup that is caused by genetic, environmental, and other influences. Obesity has increased morbidity, disability, and mortality in recent years, posing a significant threat to people’s health and lives while also raising public health care costs. Previous research suggests that weight loss can greatly reduce the risk of obesity-related comorbidities and chronic Figure3.Thepercentage ofpeople who lost weight after taking either semaglutide or other agents Figure 3. The percentage of people who lost weight after taking either semaglutide or other agents. CI = confidence interval. diseases.[38] Diet management, moderate exercise, behavior modification programs, bariatric surgery, and prescription drug therapy are the most common strategies to help patients lose weight. Anti-obesity medications, for example, have good compliance ra",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0005",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
-    },
-    {
-      "type": "chunk",
-      "score": 0.59,
-      "content": "The REPAIR trial was designed with consideration of potential challenges. To mitigate challenges in participant recruitment, recruitment is planned across a broad catchment area and will use multiple platforms to enhance representativeness. To support adherence to the ILI, the intervention includes provision of the TDR and key Portfolio Diet foods with review of food records by dietitians and heart rate/physical activity monitors with review of exercise diaries by kinesiologists, and a structured educational curriculum and digital support tools designed with integration of behaviour change theories to enhance participant retention and success. To address the role of adherence, these measures, enhanced with objective biomarkers of adherence across key dietary components, will be included in analyses. To mitigate bias, outcome assessors and statisticians will be blinded throughout. The REP",
+      "type": "figure",
+      "score": 0.519,
+      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product p Figure type: other",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0013",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0018",
+      "source_id": "section:0018:ffacd18ec5c3"
     },
     {
       "type": "chunk",
-      "score": 0.589,
-      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
-    },
-    {
-      "type": "chunk",
-      "score": 0.582,
-      "content": "An initial search from Medline and Embase and an independent search yielded management and its associated metabolic comorbidities in the past decade. Among the many GLP-1 RAs introduced, semaglutide produced by Novo Nordisk was the major game changer to the metabolic disease industry. Initially approved for the management of T2DM, semaglutide was later approved for chronic weight management in patients with obesity and obesity-related complications, with or without T2DM. Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in oth",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011"
-    },
-    {
-      "type": "chunk",
-      "score": 0.581,
-      "content": "The ILI will consist of a 12-week weight loss phase using a plantbased TDR, followed by a 40-week weight loss maintenance phase beginning with an 8-week stepped-food reintroduction on a plantbased diet. Plant-based diets can encompass a spectrum of dietary patterns50 where foods of animal origin are completely or mostly excluded.51 For this study, the plant-based intervention will be based on the Portfolio Diet as it provides a quantitative framework for the intake of plant-based foods, particularly for protein. The core pillars of the Portfolio Diet are plant protein (50 g/day from soy and/or dietary pulses), nuts and seeds ( 45 \\ g/d a y ) , viscous fibre (20 g/day), plant sterols ( 2 ~ g/d a y ) , and monounsaturated fatty acids ( 45 \\ g/d a y ) . The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has be",
+      "score": 0.477,
+      "content": "Program to support sustainable dietary changes. They will be instructed to continue taking the psyllium-based fibre and plant sterol supplements, and flax oil and complete multivitamin to maintain nutrition adequacy. Food baskets containing some plant-based foods will be delivered to participants every 4 weeks. Participants will attend on-site clinic visits every 2 weeks and continue to be monitored by study dietitians (with review of food records and checklists) and physicians. Participants who elect to continue the TDR beyond the 12 weeks will initiate the stepped-food reintroduction phase at the end of their TDR (up to week 20). Full-food Diet (Weeks 20-52). In the full-food diet phase, participants will be advised to continue the Portfolio Diet Program, following the Portfolio Diet, high in plant protein (total protein, 1.2 \\ g/k g body weight), low glycemic index (GI <55 on a glucos",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0008",
+      "source_id": "section:0018:ffacd18ec5c3"
+    },
+    {
+      "type": "figure",
+      "score": 0.472,
+      "content": "F I G U R E 1 Trial design. ACR, albumin creatinine ratio; BMI, body mass index; EDE-Q, eating disorder examination - questionnaire; eGFR, estimated glomerular filtration rate; EQ5D-5L, European Quality of Life 5 dimensions 5 Level version; FPG, fasting plasma glucose; HADS, Hospital Anxiety and Depression Scale; HbA1c, glycated haemoglobin; hs-CRP, high sensitivity-c-reactive protein; ILI, intensive lifestyle intervention; SDoH-G, Social Determinants of Health & Gender Questionnaire; T2D, type 2 diabetes; WC, waist circumference; Y2, year 2; Y5, year 5. a Assessments will be done at run-in an Figure type: other",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0016",
+      "source_id": "section:0011:38dc56118dce"
     },
     {
       "type": "chunk",
-      "score": 0.575,
-      "content": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patien",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+      "score": 0.446,
+      "content": "Healthy adults (18-50 years, BMI 18 - 28kg/m^2 ) meeting gender-specific weight criteria ( 50 kg for males; 45 kg for females) were recruited. All subjects were assessed as healthy based on normal or clinically insignificant findings from required examinations, as determined by the investigator. Exclusion criteria included: a history of allergic or hypersensitivity reactions, any clinically significant concomitant disease as determined by the investigator; clinical signs of active infection at screening; history of organ transplantation; receipt of immunosuppressive therapy (except topical glucocorticoids) within 6 months prior to randomization; previous exposure to any biological therapy or participation in other clinical trials with study drug administration within 90 days or 5 half-lives of the study drug prior to randomization; use of prescription drugs, health products, herbal suppl",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0001",
+      "source_id": "section:0004:9efbef3a13ee"
+    },
+    {
+      "type": "chunk",
+      "score": 0.438,
+      "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 We calculated eGDR using body mass index (BMI), presence of hypertension _ 1 = yes, 0 = n o _ . ^ ), and glycated hemoglobin ( H b A _ 1 c ) , as collected on admission:",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0005",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "figure",
+      "score": 0.433,
+      "content": "Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical examination, vital signs, ECG, lab safety parameter Figure type: other",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0024",
+      "source_id": "section:0013:fe9069ca6178"
     }
   ],
   "claim_ids": [
-    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009"
+    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:008"
   ],
   "cluster_id": "phase1b:cross:059",
   "source_papers": [

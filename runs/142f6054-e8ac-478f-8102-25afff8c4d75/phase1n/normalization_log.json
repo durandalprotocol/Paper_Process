@@ -1,6 +1,104 @@
 {
-  "items": [],
+  "items": [
+    {
+      "action": "split_applied",
+      "review_id": "review:011",
+      "evidence_quotes": [],
+      "rejected_residue": [],
+      "final_release_status": "ready",
+      "produced_claim_texts": [
+        "In meta-analyses of blood pressure outcomes, text messaging versus usual care showed little to no effect under random-effects models for systolic and diastolic blood pressure, while fixed-effect sensitivity analyses suggested small reductions in both.",
+        "All estimates were based on very low-certainty evidence and were described as very uncertain."
+      ],
+      "source_release_status": "withhold_split"
+    },
+    {
+      "action": "atomic_rewrite_applied",
+      "review_id": "review:026",
+      "evidence_quotes": [],
+      "rejected_residue": [],
+      "final_release_status": "ready",
+      "produced_claim_texts": [
+        "In adults with overweight or obesity and established cardiovascular disease, semaglutide probably results in a small reduction in cardiovascular death and all-cause mortality."
+      ],
+      "source_release_status": "withhold_split"
+    },
+    {
+      "action": "split_applied",
+      "review_id": "review:028",
+      "evidence_quotes": [],
+      "rejected_residue": [],
+      "final_release_status": "ready",
+      "produced_claim_texts": [
+        "Among adults with overweight or obesity and type 2 diabetes, obesity medications in aggregate may result in a small increase in serious adverse events versus control.",
+        "In weight-loss maintenance trials among prior responders, continued obesity-medication treatment probably results in a small increase in serious adverse events versus stopping treatment."
+      ],
+      "source_release_status": "withhold_split"
+    },
+    {
+      "action": "split_applied",
+      "review_id": "review:071",
+      "evidence_quotes": [],
+      "rejected_residue": [],
+      "final_release_status": "ready",
+      "produced_claim_texts": [
+        "Semaglutide and tirzepatide demonstrated greater weight loss efficacy than other GLP-1 receptor agonists.",
+        "Tirzepatide appeared more effective than semaglutide."
+      ],
+      "source_release_status": "withhold_split"
+    },
+    {
+      "action": "invalid_output_rejected",
+      "review_id": "review:087",
+      "evidence_quotes": [],
+      "rejected_residue": [
+        "(1) History of genital fungal infection within 1 year prior to enrollment; (2) prolonged systemic antibiotic therapy; (3) chronic systemic glucocorticoid therapy; (4) active malignancy; (5) unresolved obstructive urological conditions; (6) end-stage renal disease (ESRD); (7) cognitive disorders including Alzheimer’s disease; (8) Parkinson’s disease; (9) history of frequent urinary catheterization 3 times/year); (10) inability to provide informed consent; (11) participation in other clinical trials; (12) HbA1c > 8.5% for patients with comorbid diabetes mellitus."
+      ],
+      "final_release_status": "withhold_unresolved",
+      "produced_claim_texts": [],
+      "source_release_status": "ready"
+    },
+    {
+      "action": "split_applied",
+      "review_id": "review:118",
+      "evidence_quotes": [],
+      "rejected_residue": [
+        "P=0.15), while liraglutide 1.8 mg showed a significant reduction in weight mean difference -2.30 kg, 95% CI -3.51 to -1.09.",
+        "P=0.0002)."
+      ],
+      "final_release_status": "ready",
+      "produced_claim_texts": [
+        "In the original analysis versus GLTs, liraglutide 1.2 mg showed a non-significant reduction in weight mean difference -1.24 kg, 95% CI -2.93 to 0.46."
+      ],
+      "source_release_status": "withhold_split"
+    },
+    {
+      "action": "invalid_output_rejected",
+      "review_id": "review:118",
+      "evidence_quotes": [],
+      "rejected_residue": [
+        "P=0.15), while liraglutide 1.8 mg showed a significant reduction in weight mean difference -2.30 kg, 95% CI -3.51 to -1.09.",
+        "P=0.0002)."
+      ],
+      "final_release_status": "ready",
+      "produced_claim_texts": [
+        "In the original analysis versus GLTs, liraglutide 1.2 mg showed a non-significant reduction in weight mean difference -1.24 kg, 95% CI -2.93 to 0.46."
+      ],
+      "source_release_status": "withhold_split"
+    },
+    {
+      "action": "invalid_output_rejected",
+      "review_id": "review:123",
+      "evidence_quotes": [],
+      "rejected_residue": [
+        "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis)."
+      ],
+      "final_release_status": "withhold_unresolved",
+      "produced_claim_texts": [],
+      "source_release_status": "ready"
+    }
+  ],
   "summary": {
-    "count": 0
+    "count": 8
   }
 }

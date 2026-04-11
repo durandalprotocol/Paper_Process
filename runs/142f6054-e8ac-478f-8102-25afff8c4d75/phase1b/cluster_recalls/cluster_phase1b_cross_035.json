@@ -1,91 +1,91 @@
 {
   "ann_top10": [
     {
-      "type": "chunk",
-      "score": 0.821,
-      "content": "Recent studies have reported outcomes of patients with obesity initially assigned to an obesity medication for at least 1 year who were then re-randomized to active drug or placebo with continued follow-up of weight loss maintenance. In these patients, continued treatment with an obesity medication: • Body weight: Results in a large reduction in body weight, of about 16 kg more than stopping treatment (mean difference 16.38 k g lower; 95% CI 17.41 to 15.36 lower; high certainty; 2 studies, n = 1473 ). • Serious adverse events: Probably results in a small increase (about 10 more per 1000;95% CI 9 fewer to 42 more; moderate certainty; 2 studies, n = 1473 ). • Mortality: Probably results in a small reduction in mortality (about 1 fewer death per 1000;95% CI 3 fewer to 13 more; moderate certainty; 2 studies, n = 1473 ). • Health-related quality of life: Results in a small improvement in heal",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0015",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:023"
-    },
-    {
-      "type": "chunk",
-      "score": 0.688,
-      "content": "Outcomes data for type 2 diabetes were considered for the group of obesity medications in aggregate. The panel acknowledges that drugs in the GLP-1 ( + ) category demonstrate superiority for glycemic control (hemoglobin A1c), MACE, and mortality. In adults with overweight or obesity and type 2 diabetes: • Mean weight change (kg): Obesity medications may result in a trivial reduction in body weight (mean difference 0.21 ~ k g lower; 95% CI 0.27 to 0.14 lower; low certainty; 10 studies, n = 4024. ). • Body weight percentage change: Obesity medications may result in a small reduction in body weight percentage (mean difference 2.67% points lower; 95% CI 3.00 to 2.58 lower; low certainty; 13 studies, n = 5322 ). • Weight loss 5% : Obesity medications probably result in a large increase in the proportion achieving 5% weight loss (about 329 more per 1000;95% CI 237 to 439 more; moderate certain",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0024",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:031"
-    },
-    {
-      "type": "chunk",
-      "score": 0.678,
-      "content": "○ Physical function composite: mean difference + 9.40 ( 95% CI + 6.86 to + 11.94 ; high certainty; 1 study, n = 670 ). Additional considerations for all obesity medications can be found in online Supporting Information: Appendix 3.",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0016",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:024"
-    },
-    {
-      "type": "table",
-      "score": 0.598,
-      "content": "4E Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Total Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Total Weight=Mean; Mean difference IV, Random, 95% CI=SD Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-23.42; Placebo=30.63; Total Weight=24; Mean difference IV, Random, 95% CI=-7.2; Mean difference IV, Random, 95% CI=36; 24; 29.1%; -16.22 [-35.13, -2.69] Study or Subgroup=Lind et al 2015 (Placebo); Liraglutide 1.8 mg=-35.13; Placebo=61.44; Total Weight=58; Mean difference IV, Random, 95% CI=-1.08; Mean difference IV, Random, 95% CI=53.69; 55; 26.8%; -34.05 [-55.30, -12.80]",
+      "type": "figure",
+      "score": 0.463,
+      "content": "Figure 7 Liraglutide MA Forest Plots - Funnel plots. (A) Funnel plot for studies comparing Weight reduction, (B) Funnel plot for studies comparing HbA1c reduction. Notes: Funnel plot assessing publication bias for studies comparing weight reduction with liraglutide versus glucose-lowering therapies (GLTs). Each circle represents an individual study. The vertical dashed line indicates the pooled mean difference (MD), and the y-axis shows the standard error [SE(MD)]. Symmetry suggests low risk of publication bias; asymmetry may indicate potential bias. Figure type: forest_plot",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0039",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021"
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0049",
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "chunk",
-      "score": 0.592,
-      "content": "This guidance statement focuses on the FDA-approved obesity medications for adults with B M I 27 ~ k g/m ² with at least one complication or B M I 30 k g/m ² . The medications considered included orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, and tirzepatide. While some of the included obesity medications had an approved generic form, only studies of the nongeneric formulations were considered in the analysis. All should be used in conjunction with a healthy lifestyle. Results for each medication provide a narrative description of the Summary of Findings tables found in online Supporting Information: Supplementary Data. The list of included studies and references in the review for each research question is available in online Supporting Information: Appendix 2. All reported outcomes are presented as comparisons with placebo.",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0006",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:014"
+      "score": 0.44,
+      "content": "We also downgraded the certainty of the evidence for all outcomes by one level for imprecision because the included studies showed diDerent directions of eDect, and CIs crossed the no-eDect line and encompassed positive and negative eDects. Indirectness was less of an issue in this review update. All included participants had CVDs, indicating an appropriate representation of population. Publication bias could not be assessed reliably for outcomes due to the small number of studies ( < 10 ) that could be included in the meta-analysis.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0031",
+      "source_id": "section:0101:c210a9f6a94d"
+    },
+    {
+      "type": "figure",
+      "score": 0.44,
+      "content": "Figure 3. Risk of bias summary: review authors' judgements about each risk of bias item for each included study. Figure type: other",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0113",
+      "source_id": "section:0074:2a9657d29a70"
+    },
+    {
+      "type": "figure",
+      "score": 0.43,
+      "content": "Figure 7. SUCRA ranking of treatments in network meta-analysis. SUCRA = surface under the cumulative ranking curve. Figure type: ranking_chart",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0019",
+      "source_id": "section:0010:98b271804410"
+    },
+    {
+      "type": "figure",
+      "score": 0.428,
+      "content": "Figure 2. Risk of bias graph: review authors' judgements about each risk of bias item presented as percentages across all included studies. Figure type: other",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0112",
+      "source_id": "section:0074:2a9657d29a70"
     },
     {
       "type": "chunk",
-      "score": 0.591,
-      "content": "• Obesity is a chronic, often progressive, disease requiring sustained and comprehensive treatment. Obesity medications are safe and effective when used long-term. • Quality of life, management of obesity complications, and long-term weight maintenance are as important as initial weight reduction. • Obesity care should be collaborative, individualized, accessible, and stigma-free. world evidence is needed to examine access, or lack thereof, on health equity. Implementation research should also test strategies to improve access, manage long-term therapy, and integrate obesity medications into routine obesity care while addressing affordability and equity. Three initially formulated PICO questions were ultimately excluded from formal recommendation development due to insufficient evidence, though each highlights important gaps and priorities for future research. First, regarding the use of",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0038",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:043"
+      "score": 0.412,
+      "content": "3,264 studies. After removing duplicates, 2,597 articles were included in the screening process. After the removal of 2,142 studies (the studies were not RCTs or not related to the outcomes required for the analysis), 455 full-text studies were assessed for eligibility. In total, 33 articles were included in the meta-analysis after 422 studies were further excluded for not meeting the inclusion criteria after detailed scrutiny (Figure 1). The outcomes of 21,023 patients using semaglutide were extracted from these studies, and the mean time from study enrollment to last follow-up was 59 weeks. Overall, the included studies focused on the efficacy of semaglutide in total body weight reduction and HbA1c reduction in patients with obesity and T2DM, respectively. The summarized characteristics of each study can be found in Table S2. The complete risk of bias in the included trials was low acr",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
+      "source_id": "section:0011:e288632150d7"
     },
     {
-      "type": "chunk",
-      "score": 0.588,
-      "content": "Background: Obesity affects over 40% of US adults, with severe obesity on the rise. Despite recognition of obesity as a chronic disease, it remains underdiagnosed and undertreated. Access to evidence-based obesity treatment is limited, leading to increased obesity severity and related complications. Barriers to obesity treatment include socioeconomic disparities, limited clinician training, stigma, and restrictive or absent reimbursement policies. FDA-approved obesity medications offer significant health benefits, prompting the need for updated, evidence-based guidance. Results: The panel issued recommendations on FDA-approved obesity medications including orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, tirzepatide, and setmelanotide. Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002"
-    },
-    {
-      "type": "chunk",
-      "score": 0.588,
-      "content": "Obesity medications vary widely in terms of clinical efficacy, safety, accessibility, and economic cost. Established agents such as phentermine, orlistat, and liraglutide offer options supported by long-term clinical use, favorable safety profiles, and moderate effects on weight reduction, though tolerability issues can limit adherence; however, the current pricing of liraglutide may not represent a low-cost alternative despite its generic availability. Combination products such as phentermine-topiramate provide more substantial weight reduction benefits at moderate cost, yet access remains inconsistent due to insurance nonor restricted coverage and regulatory constraints. Similarly, the combination of bupropion/naltrexone offers moderate efficacy with an oral route of administration, though gastrointestinal and neuropsychiatric side effects can limit tolerability and adherence. In contr",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0026",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:033"
-    },
-    {
-      "type": "table",
-      "score": 0.583,
-      "content": "3F Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Mean difference, IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Mean difference=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total; Weight Study or Subgroup=Bizino et al 2019 (Placebo); Liraglutide 1.8 mg=-1.1; Placebo=1; Mean difference=22; IV, Random, 95% CI=-0.7; Mean difference IV, Random, 95% CI=0.9; 28; 13.6%; -0.40 [-0.93,0.13] Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-1; Placebo=0.9; Mean difference=24; IV, Random, 95% CI=-0.7; Mean difference IV, Random, 95% CI=1.3; 24; 13.0%; -0.30 [-0.93,0.33]",
+      "type": "figure",
+      "score": 0.398,
+      "content": "Figure 2 Liraglutide MA ROB. (A) Risk of Bias assessment Table of all the included studies. (B) Summary figure for risk of Bias assessment of all the included studies. Notes: Risk of bias assessment of all included studies evaluating liraglutide, conducted using the Cochrane Risk of Bias tool. Domains assessed include random sequence generation, allocation concealment, blinding of participants and personnel, blinding of outcome assessment, incomplete outcome data, selective reporting, and other sources of bias. Green (+): low risk; yellow (?): unclear risk; red (-): high risk. Figure type: other",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0032",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0047",
+      "source_id": "section:0010:591b7aef9f0e"
     },
     {
-      "type": "table",
-      "score": 0.581,
-      "content": "2F Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=7.2.1 Liraglutide 1.8 mg vs Placebo Study or Subgroup=Ahmann et al 2015 (Placebo); Liraglutide 1.8 mg=-3.5; Placebo=3.15; Weight=226; Mean difference IV, Random, 95% CI=-0.4; Mean difference IV, Random, 95% CI=3.1; 225; 15.6%; -3.10 [-3.68, -2.52]",
+      "type": "chunk",
+      "score": 0.397,
+      "content": "Sensitivity analysis using the LOO approach was conducted for the primary outcome of weight reduction to assess the stability of the pooled estimates for both liraglutide dose groups. For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ). Following LOO analysis, the effect estimate remained comparable (-1.50kg , [95% CI -3.40 to 0.39]; p = 0.12 ), indicating that the overall finding was not driven by any individual study (Supplementary Figure 1). Similarly, for liraglutide 1.8mg , the original pooled analysis demonstrated a significant weight reduction relative to GLTs (mean difference: -2.30kg , [95% CI -3.51 to -1.09]; p = 0.0002 ). After sequentially removing the study, effect size remained robust (-2.17kg [95% CI -3.42 to -0.91]; p = 0.0007 ), confirming the consiste",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0024",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008",
+      "source_id": "section:0021:7db6e865af72"
+    },
+    {
+      "type": "chunk",
+      "score": 0.395,
+      "content": "For continuous outcomes, to enable pooling and comparison of the outcomes, mean diDerence (MD) with 95% confidence interval (CI) was calculated as eDect size. For dichotomous outcomes, odds ratio (OR) with 95% CI was calculated as eDective size (Higgins 2022). For dichotomous outcomes (e.g. medication adherence) that were reported as risk ratio (RR) in the original study and did not allow for meta-analysis, we reported RR as per the original reporting. We entered data presented as a scale with a consistent direction of eDect. We narratively described skewed data reported as medians and interquartile ranges.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0009",
+      "source_id": "section:0051:690d8161e3f8"
+    },
+    {
+      "type": "figure",
+      "score": 0.391,
+      "content": "Figure 1. Flowchart of included studies. Figure type: flowchart",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0015",
+      "source_id": "section:0009:120d51e0e5e6"
     }
   ],
   "claim_ids": [
-    "047df938-9adf-4249-b4ff-f329659c4149:claim:013"
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:002"
   ],
   "cluster_id": "phase1b:cross:035",
   "source_papers": [
-    "047df938-9adf-4249-b4ff-f329659c4149"
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e"
   ]
 }

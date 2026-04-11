@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.782,
-      "content": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy. Insulin resistance, as calculated using several convenient parameters, may be used to guide individualized antiplatelet therapy in clinical practice. Further research is needed to confirm this hypothesis.",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007"
+      "score": 0.927,
+      "content": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide 3mg on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both 1.2mg and 1.8mg Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of 3mg Liraglutide for weight management.[39,40] In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weigh",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "chunk",
-      "score": 0.761,
-      "content": "Background: Insulin resistance is associated with increased platelet reactivity. We sought to investigate the effects of insulin resistance on dual antiplatelet therapy in CYP2C19 loss-of-function carriers with minor stroke or transient ischemic attack (TIA). The primary efficacy outcome was recurrent stroke. The primary safety outcome was severe or moderate bleeding within 90 days of starting the intervention. Results: Among 4954 patients included, 3122 ( 63.0% ) had high insulin resistance and 1832 ( 37.0% ) had low insulin resistance. Compared with clopidogrel- ASA, ticagrelor-ASA reduced the risk of recurrent stroke in the low-insulin resistance group (71 [ 7.8% ] ] v. 36 [ 3.9% ] ; hazard ratio [HR] 0.52,95% confidence interval [CI] 0.34 to 0.79), but not in the high-insulin resistance group (120 [ 7.7% ] v. 120 [ 7.7% ] ; HR 0.96,95% CI 0.74 to 1.24) ( p = 0.01 for interaction). Re",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002"
+      "score": 0.853,
+      "content": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical signifi",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
+      "source_id": "section:0015:c14ba62af7fb"
     },
     {
       "type": "chunk",
-      "score": 0.746,
-      "content": "34 Ticagrelor has been shown to inhibit platelet aggregation effectively among patients nonresponsive to clopidogrel, especially CYP2C19 loss-of-function carriers. We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA. The findings indicated that the effect of insulin resistance may be stronger than the relative effectiveness of ticagrelor over clopidogrel among CYP2C19 carriers and that the advantage of ticagrelor may be lost when insulin resistance is high. However, given that we conducted a post hoc analysis, our findings needed to be further validated. Our findings suggested that insulin resistance, as easily measured with available clinical data, may be a potential bi",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.85,
+      "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "chunk",
-      "score": 0.744,
-      "content": "ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group only( pfor interaction= 0.003and 0.04, respectively; Appendix 1, Tables S4 and S5). Subgroup analysis showed that the benefit of ticagrelor-ASA versus clopidogrel-ASA in reducing recurrent stroke within 90 days was consistent in the low-insulin resistance group among patients with and without diabetes (Appendix 1, Tables S6 to S8 and Figure S3). # Interpretation We found that, among CYP2C19 loss-of-function carriers with minor stroke or TIA, the benefit of ticagrelor-ASA versus clopidogrel-ASA differed by insulin resistance status. Specifically, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days without an increase in bleeding events among patients with low insulin resistance. The findings generated the hypothesis that insulin resistance may n",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0010",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.845,
+      "content": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+      "source_id": "section:0023:fe312dc53a6e"
     },
     {
       "type": "chunk",
-      "score": 0.704,
-      "content": "25 Data from the Platelet Function and Genotype-Related Long-Term Prognosis in Drug Eluting Stent-Treated Patients (PTRG-DES) consortium showed that the platelet reactivity was related to insulin treatment among patients treated with clopidogrel after percutaneous cutaneous intervention.26 Additionally, the Insulin Resistance Intervention after Stroke (IRIS) trial found that, among patients without diabetes who had insulin resistance along with a recent history of ischemic stroke or TIA, the risk of stroke or myocardial infarction was lower among patients who received pioglitazone than among those who received placebo.27 Insulin resistance escalates platelet reactivity via several mechanisms. Human platelets are targets of insulin, which interacts with its own receptor on the surface of the platelet, leading to loss of G protein activity.12 Insulin resistance increases platelet reactivit",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0011",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.842,
+      "content": "a 10.46% weight (kg) over nine months was reported. ^ 42 Moreover, the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy. ^ 1 Collectively, these findings highlight the compelling evidence for the effectiveness of Liraglutide 1.8mg in achieving sustained weight reduction in the South Asian demographic. In the context of the ethnic minority phenotype of T2DM, a unique challenge arises due to the prevalence of lean fat body mass with abdominal obesity or adiposity in this population.[43-47] This distinctive body composition, characterized by a higher prevalence of subcutaneous abdominal fat despite a leaner overall body mass, presents a complex scenario for managing T2DM in Asian-Indian individuals.[48-51] The use of 3mg Liraglutide has been widely ben",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "chunk",
-      "score": 0.701,
-      "content": "Dual antiplatelet therapy with P 2 Y _ 12 inhibitors and acetylsalicylic acid (ASA) is the cornerstone therapy for the prevention of recurrent stroke among patients with an acute minor stroke or transient ischemic attack (TIA).1-4 However, patients with poor response to antiplatelet therapy are at high risk of recurrent stroke.5,6 Early recognition and management of these high-risk patients is of paramount importance and emphasizes the need for individualized antiplatelet treatment regimens in the secondary prevention of stroke. Insulin antagonizes the effect of platelet agonists such as collagen, adenosine diphosphate, epinephrine, and platelet- activating factor.7 This antagonism is mediated by activation of an inhibitory G protein by insulin receptor substrate 1.8 Insulin resistance reflects impaired insulin signalling, predominantly mediated by insulin receptor substrate. Platelet re",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0002",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002"
+      "score": 0.826,
+      "content": "The meta-analysis on the efficacy and safety of lower doses of Liraglutide provides substantial evidence for its use in weight reduction and glycemic control, particularly in people who are overweight or slightly obese such as Asian population where abdominal adiposity poses a significant challenge. By incorporating data from RCTs with varying durations and patient profiles, our study offers a unique and comprehensive analysis that sets it apart from existing meta-analyses and pooled analyses available. This meta-analysis suggests that clinicians may consider lower doses of liraglutide as pragmatic options to optimize both glycemic control and weight reduction, particularly in Asian and lean-fat phenotypes. This fills a critical gap, as no previous meta-analysis comprehensively covered the glycemic control and weight reduction properties of Liraglutide 1.2mg compared to 1.8mg in T2DM pat",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0013",
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "chunk",
-      "score": 0.662,
-      "content": "Clopidogrel is a prodrug requiring hepatic cytochrome P450- mediated conversion into its active metabolite, whereas ticagrelor is a reversible oral P 2 Y _ 12 antagonist that directly inhibits platelet activation without requiring metabolic activation. Therefore, clopidogrel is less effective for the secondary prevention of stroke in carriers of CYP2C19 loss-of-function alleles, which are present in 25% of White patients and in 58.8% of Chinese patients (Appendix 1, Figure S1, available at www.cmaj.ca/ lookup/doi/10.1503/cmaj.241581/tab-related-content). The Clopidogrel in High-Risk Patients with Acute Nondisabling Cerebrovascular Events II (CHANCE-2) trial showed that ticagrelor- ASA was more effective than clopidogrel-ASA for secondary prevention after minor ischemic stroke or TIA among carriers of CYP2C19 loss-of-function alleles.4 However, whether the benefit of ticagrelor-ASA differ",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0003",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002"
+      "score": 0.775,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "section:0014:0e38ac87c437"
     },
     {
       "type": "chunk",
-      "score": 0.652,
-      "content": "40,41 Therefore, high levels of platelet inhibition may not be sufficient for adequate protection against ischemic events among patients with insulin resistance, and the benefit of ticagrelor over clopidogrel may not be evident in these patients. The precise mechanisms underlying our results need further investigation. # Limitations We were unable to use the homeostasis model assessment of insulin resistance or clamp test for hyperinsulinemia to measure insulin resistance. However, the eGDR has been reported to be highly correlated with the homeostasis model assessment and was a good surrogate measure of insulin resistance. We excluded about20% of patients with missing data for the calculation of eGDR; however, most baseline characteristics and the primary efficacy outcome did not differ significantly between those excluded and included in the study. This was a post hoc analysis; therefo",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0013",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
-    },
-    {
-      "type": "chunk",
-      "score": 0.595,
-      "content": "Table 2: Efficacy and safety outcomes of patients with different antiplatelet therapies stratified by insulin resistance status measured by estimated glucose disposal rate Note: ASA = acetylsalicylic acid, CI =confidence interval, eGDR=estimated glucose disposal rate, HR = hazard ratio, TIA = transient ischemic attack. *Event rates for ordinal stroke or TIA are raw estimates (proportions), whereas event rates for other outcomes are Kaplan-Meier estimates of the percentage of patients with events at 90 or 30 days. †Composite vascular events include ischemic stroke, hemorrhagic stroke, TIA, myocardial infarction, and vascular death. ‡Severe or moderate bleeding and mild bleeding were defined according to Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries criteria. A High insulin resistance (eGDR < 8 mg/kg/min) ![](images/d8842cbe327f625f337f",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0009",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.771,
+      "content": "Liraglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2014 and is administered subcutaneously once daily. In adults with overweight or obesity: • Weight loss 5% : Liraglutide may be associated with a large increase in the proportion achieving 5% weight loss (about 282 more per 1000;95% CI 19 to − 393 more; high certainty; 7 studies, n = 5239 _ . ). • Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; 7 studies, n = 5239). • Weight loss 15% : Liraglutide may result in a small increase in the proportion achieving 15% weight loss (about 61 fewer",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0011",
+      "source_id": "section:0019:61ec361d9328"
     },
     {
       "type": "table",
-      "score": 0.592,
-      "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W Columns: Outcome, High insulin resistance (eGDR < 8 mg/kg/min) n = 3122, Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832, pinteration Outcome=No. (%) of patients on ticagrelor-ASA with event* n = 1568; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=No. (%) of patients on clopidogrel-ASA with event* n = 1554; Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832=HR (95% CI); pinteration=No. (%) of patients on ticagrelor-ASA with event* n = 925; No. (%) of patients on clopidogrel-ASA with event* n = 907; HR (95% CI) Outcome=Primary outcome Outcome=Stroke; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=120 (7.7); Low insulin resistance ",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0016",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.759,
+      "content": "5D Columns: Study or Subgroup, Liraglutide 1.8 mg, other GLP-1RA, Weight, Odds ratio IV, Random, 95% CI, Odds ratio IV, Random, 95% CI Study or Subgroup=Events; Liraglutide 1.8 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Buse et al 2009 (Exenatide); Liraglutide 1.8 mg=14; other GLP-1RA=232; Weight=23; Odds ratio IV, Random, 95% CI=232; Odds ratio IV, Random, 95% CI=14.6%; 0.58 [0.29,1.16] Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=48; other GLP-1RA=450; Weight=17; Odds ratio IV, Random, 95% CI=461; Odds ratio IV, Random, 95% CI=15.9%; 3.12 [1.76,5.51]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0045",
+      "source_id": "section:0022:256de3d5e38d"
+    },
+    {
+      "type": "chunk",
+      "score": 0.757,
+      "content": "(Continued) (Continued) 2A 2B 2C 2D 2E 2F 2G 2H Figure 3 Liraglutide MA Forest Plots - Weight reduction. (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OADs, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg Subgroup analysis), (E) Liraglutide 1.8 mg v/s GLTs, (F) Liraglutide 1.8 mg v/s Placebo, (G) Liraglutide 1.8 mg v/s OAD, (H) Liraglutide 1.8mg (Subgroup analysis). Note: Mean difference shown with 95% CI using random-effects model. [0 to 3.7]. The reduction in weight observed with Liraglutide against all comparators in consideration is explained using a forest plot.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0003",
+      "source_id": "section:0015:c14ba62af7fb"
     }
   ],
   "claim_ids": [
-    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:009"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:011"
   ],
   "cluster_id": "phase1b:cross:125",
   "source_papers": [
-    "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
   ]
 }

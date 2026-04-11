@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.81,
-      "content": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G). Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\)",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
-    },
-    {
-      "type": "chunk",
-      "score": 0.807,
-      "content": "Liraglutide 1.2mg demonstrated a comparable mean reduction in HbA1c levels relative to GLTs (mean difference: -0.09% , [95% CI: -0.28,0.11], p = 0.39 (Figure 4A). Statistically significant mean reductions were observed compared to OADs (mean difference: -0.24% , [95% CI: -0.45, -0.03], p = 0.02 (Figure 4B) and against the placebo arm, with a (mean difference of -1.05% , [95% CI: -1.15, -0.95], p < 0.00001 (Figure 4C). In subgroup analyses, liraglutide 1.2mg demonstrated significantly greater HbA1c reduction compared to DPP-4 inhibitors (mean difference: -0.27% ; 95% CI: -0.32 to -0.22; p < 0.00001 ) and SGLT2 inhibitors (mean difference: -0.36% ; 95% CI: -0.42 to -0.30; p < 3A 3B 3C 3D 3E 3F 3G 3H Figure 4 Liraglutide MA Forest Plots - Glycated Haemoglobin (HbA1c). (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OAD, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg ",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0004",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
-    },
-    {
-      "type": "chunk",
-      "score": 0.752,
-      "content": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38,12.45] (Figure 5A), with a comparable p -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59,7.64], p = 0.82 ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.23]; p < 0.00001 ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, p = 0.18 ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
-    },
-    {
-      "type": "chunk",
-      "score": 0.752,
-      "content": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023"
-    },
-    {
-      "type": "chunk",
-      "score": 0.709,
-      "content": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical signifi",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
-    },
-    {
-      "type": "chunk",
-      "score": 0.707,
-      "content": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide 3mg on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both 1.2mg and 1.8mg Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of 3mg Liraglutide for weight management.[39,40] In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weigh",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
-    },
-    {
-      "type": "chunk",
-      "score": 0.7,
-      "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
-    },
-    {
-      "type": "chunk",
-      "score": 0.697,
-      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014"
+      "score": 0.801,
+      "content": "Results from the power model analysis are shown in Table 6. The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max and AUC) increased near dose-proportionally over the range of 20-900 mg.",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0010",
+      "source_id": "section:0016:02325fa1cbe3"
     },
     {
       "type": "table",
-      "score": 0.686,
-      "content": "3H Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=5.6.1 Liraglutide 1.8 mg vs DPP4i Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-1.4; GLTs=0.1; Weight=327; IV, Random, 95% CI=-1.3; Mean difference IV, Random, 95% CI=0.1; 326; 11.9%; -0.10 [-0.12, -0.08]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0034",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+      "score": 0.746,
+      "content": "Table 6 Evaluation of Dose-Exposure Ratio Columns: Parameter, Dose range, n, Slope, 90% Confidence Interval, P Value Parameter=AUC0-∞ (μg·day/mL); Dose range=20 mg-900 mg; n=27a; Slope=1.05; 90% Confidence Interval=(1.00,1.10); P Value=<0.0001 Parameter=Cmax(μg/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.07; 90% Confidence Interval=(1.02,1.13); P Value=<0.0001 Parameter=AUClast (μg·day/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.12; 90% Confidence Interval=(1.07,1.16); P Value=<0.0001",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0022",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "chunk",
+      "score": 0.563,
+      "content": "Serum concentrations of HBM9378 post single SC dose were measured in the 40 subjects received HBM9378. PK parameters are summarized in Table 5, and PK profiles are presented in Figure 2 and 3. Following a single SC injection of 20mg , 60mg , 200mg , 600mg , and 900mg HBM9378, the median T_ max ranged from 4.05-14.1 days. The mean C_ max (mean SD) was 1.710.2171,5.121.593,22.36.892,54.217.64 and 11419.94~ g/mL , respectively. The mean AUC_ last (mean SD) was 12217.40,33285.24,1240280.9,47401254 and 85501728~ g day/mL , respectively. The mean AUC_ 0 - (mean SD) for 20,200,600 and 900mg cohorts was 15620.88,1730419.4,51001362 and 94302220~ g day/mL , respectively. Due to the small sample size in 60mg cohort ( n = 2 ), the AUC_ 0 - [mean (minimum, maximum)] was reported as 467 (463,471) g day/mL . Exposure to HBM9378 ( C_ max and AUC) increased in a dose-proportional manner across the 20 - 9",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0009",
+      "source_id": "section:0015:244732cd398a"
     },
     {
       "type": "table",
-      "score": 0.669,
-      "content": "Figure 5 Continued. Columns: Study or Subgroup, Liraglutide 1.8 mg, Mean, GLTs, Total, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Mean=Total; GLTs=SD; Total=Total Study or Subgroup=3.4.1 Liraglutide 1.8 mg vs Sultonylureas Study or Subgroup=Nauck et al 2009 (Glimepiride); Liraglutide 1.8 mg=-30.63; Mean=1.8; GLTs=242; Total=-19.82; Weight=1.26; Mean difference IV, Random, 95% CI=242; Mean difference IV, Random, 95% CI=20.0%; -10.81 [-11.09, -10.53]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0040",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021"
+      "score": 0.521,
+      "content": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS) Columns: Parameter, HBM9378 (SKB378) Parameter=Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Cohort 3:200 mg; Cohort 4:600 mg; Cohort 5:900 mg Parameter=n; HBM9378 (SKB378)=(N = 8); n; (N = 8); n; (N = 8); n; (N = 8); n; (N = 8) Parameter=Cmax(μg/mL); HBM9378 (SKB378)=8; 1.71 ± 0.2171; 8; 5.12 ± 1.593; 8; 22.3 ± 6.892; 8; 54.2 ± 17.64; 8; 114 ± 19.94",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0021",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "table",
+      "score": 0.52,
+      "content": "Table 3 Exposure of HBM9378 (SKB378) Columns: , HBM9378 (SKB378), Placebo, Total Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Placebo=Cohort 3:200 mg; Total=Cohort 4:600 mg; Cohort 5:900 mg (N = 8); HBM9378 (SKB378)=(N = 8); Placebo=(N = 8); Total=(N = 8); (N = 8); (N = 10); (N = 50) Infusion to end of follow-up (Days)a",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0019",
+      "source_id": "section:0015:244732cd398a"
+    },
+    {
+      "type": "chunk",
+      "score": 0.488,
+      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "chunk",
+      "score": 0.485,
+      "content": "The PK profile of HBM9378 was characterized in 40 healthy subjects. Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation. The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days). This extended half-life may be attributable to molecular modifications within the Fc domain of HBM9378. The recommended dosing regimen for tezepelumab in severe asthma is 210mg every 4 weeks; the extended half-life of HBM9378 may allow for less frequent administration in clinical practice, potentially improving patient adherence and convenience during long-term treatment. Immunogenicity was also evaluated following a single SC injection of HBM9378 in 40 healthy subjects. Only two subjects tested positive for ADA - one each in the 20mg and 60mg cohorts - resulting in an overall ",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "table",
+      "score": 0.475,
+      "content": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection Columns: , HBM9378 (SKB378) Cohort 1:20 mg (N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8) n (%); Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg (N = 8) n (%); Cohort 5:900 mg (N = 8) n (%) Subjects with at least one ADA data; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100) Subjects with at least one post treatment ADA; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100)",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0023",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "chunk",
+      "score": 0.465,
+      "content": "Serum concentrations of HBM9378 were measured using a fully validated enzyme-linked immunosorbent assay (ELISA). The assay utilized the drug target (TSLP), which was coated onto 96-well ELISA plates to capture HBM9378. Bound HBM9378 was detected with a specific detection antibody, followed by Goat anti-Mouse IgG conjugated to horseradish peroxidase (HRP). Tetramethylbenzidine (TMB) substrate solution was added for color development, which was terminated by the addition of 2N sulfuric acid. Absorbance was measured at 450~nm and 620~nm using a Molecule Devices SpectraMax plate reader. Serum concentrations of HBM9378 were determined by nonlinear regression curve. The quantification range of the assay was 40.0 - 2000~ng/mL . PK parameters were calculated using a non-compartment model with Phoenix WinNonlin version 8.4 (Certara, L.P., Princeton, NJ, USA). Key PK parameters included maximum ob",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0003",
+      "source_id": "section:0007:fb297be9edf9"
+    },
+    {
+      "type": "figure",
+      "score": 0.464,
+      "content": "Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure type: other",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0025",
+      "source_id": "section:0018:15f59261bd91"
     }
   ],
   "claim_ids": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:015"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:012"
   ],
   "cluster_id": "phase1b:cross:114",
   "source_papers": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
   ]
 }

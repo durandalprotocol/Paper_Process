@@ -2,87 +2,87 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.727,
+      "score": 0.788,
       "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
       "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
       "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.677,
-      "content": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical signifi",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
-    },
-    {
-      "type": "chunk",
-      "score": 0.673,
-      "content": "Figure 5 shows the number and proportion of patients who lost weight while taking tirzepatide or other drugs. Lingvay et al found that 62% of the individuals who used tirzepatide and 51% of the individuals who used semaglutide lost weight.[18] GLP-1 = glucagon-like peptide-1. RCT = randomized controlled trial. Inagaki et al found that 61% of the individuals who used tirzepatide and 10.7% of the individuals who used dulaglutide lost weight.[17] The present study showed that tirzepatide is more effective than other agents in reducing weight (OR: 4.45, CI: 0.55-35.74, P value = 0.16 ) ). I ² was 98% , which indicates high heterogeneity between the included studies. Figure 6 shows the number and proportion of individuals who lost weight while on liraglutide or other medications. Silver et al found that 22.7% of those who used liraglutide and 4.5% of those who used sitagliptin lost weight.[29",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
-    },
-    {
-      "type": "chunk",
-      "score": 0.671,
-      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
-    },
-    {
-      "type": "chunk",
-      "score": 0.664,
+      "score": 0.775,
       "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
       "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
       "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.662,
-      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014"
-    },
-    {
-      "type": "table",
-      "score": 0.659,
-      "content": "4D Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=-29.09; GLTs=3.6; Weight=232; Mean difference IV, Random, 95% CI=-10.81; Mean difference IV, Random, 95% CI=3.6; 232; 20.0%; -18.28 [-18.94, -17.62]; * Study or Subgroup=Dungan et al 2014 (Dulaglutide); Liraglutide 1.8 mg=-34.25; GLTs=2.11; Weight=300; Mean difference IV, Random, 95% CI=-34.81; Mean difference IV, Random, 95% CI=2.13; 299; 20.0%; 0.56 [0.22,0.90]; *",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0038",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021"
+      "score": 0.761,
+      "content": "Semaglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2021 and is administered subcutaneously once weekly. In adults with overweight or obesity: • Body weight (kg): Semaglutide probably results in a large reduction in body weight, by about 12.3 k g on average (mean difference 12.27 kg lower; 95% CI 12.77 to 12.62 lower; moderate certainty; 7 studies, n = 4051 ), • Body weight ( % ) : Semaglutide probably results in a large reduction in body weight, corresponding to an 8.6% to point greater loss in body weight (mean difference 8.61% points lower; 95% CI 8.84 to 8.37 lower; low certainty; 2 studies, n = 15,225 , ). • Weight loss 5% : Semaglutide probably results in a lar",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0012",
+      "source_id": "section:0020:837754bcbe7e"
     },
     {
       "type": "chunk",
-      "score": 0.653,
-      "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+      "score": 0.731,
+      "content": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a subst",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+      "source_id": "section:0008:803e35ea25c6"
     },
     {
       "type": "chunk",
-      "score": 0.651,
+      "score": 0.73,
       "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
       "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
       "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011"
+      "source_id": "section:0011:5f1f6260cdc3"
     },
     {
-      "type": "table",
-      "score": 0.638,
-      "content": "3A Columns: Study or Subgroup, Lirglitide 1.2 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, IV, Random, 95% CI Study or Subgroup=Mean; Lirglitide 1.2 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; IV, Random, 95% CI=Total Study or Subgroup=C J Li et al 2014 (Vildagliptin); Lirglitide 1.2 mg=-1.5; GLTs=0.16; Weight=68; Mean difference IV, Random, 95% CI=-1.23; IV, Random, 95% CI=0.12; 68; 20.3%; -0.27 [-0.32, -0.22] Study or Subgroup=Capecshorn et al 2020 (Semaglutide); Lirglitide 1.2 mg=-1.1; GLTs=1; Weight=287; Mean difference IV, Random, 95% CI=-1.7; IV, Random, 95% CI=0.9; 290; 18.3%; 0.60 [0.44,0.76]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0027",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+      "type": "chunk",
+      "score": 0.728,
+      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "source_id": "section:0002:58c6d50d232e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.711,
+      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "source_id": "section:0010:98b271804410"
+    },
+    {
+      "type": "chunk",
+      "score": 0.71,
+      "content": "3,264 studies. After removing duplicates, 2,597 articles were included in the screening process. After the removal of 2,142 studies (the studies were not RCTs or not related to the outcomes required for the analysis), 455 full-text studies were assessed for eligibility. In total, 33 articles were included in the meta-analysis after 422 studies were further excluded for not meeting the inclusion criteria after detailed scrutiny (Figure 1). The outcomes of 21,023 patients using semaglutide were extracted from these studies, and the mean time from study enrollment to last follow-up was 59 weeks. Overall, the included studies focused on the efficacy of semaglutide in total body weight reduction and HbA1c reduction in patients with obesity and T2DM, respectively. The summarized characteristics of each study can be found in Table S2. The complete risk of bias in the included trials was low acr",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
+      "source_id": "section:0011:e288632150d7"
+    },
+    {
+      "type": "chunk",
+      "score": 0.694,
+      "content": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studi",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
+      "source_id": "section:0017:2a67c2195c2d"
+    },
+    {
+      "type": "chunk",
+      "score": 0.693,
+      "content": "A pooled proportion was performed to assess those who did not achieve weight reduction in patients with obesity and patients with T2DM. The dose of semaglutide standardized for this analysis was 2.4 ~ m g in patients without T2DM and 1 mg in patients with T2DM.11-19 Among the patients without T2DM, 14.1% 95% confidence interval [CI]: 12.2-16.2; I 2:44.7% ) and 30.1% 95% CI: 25.6-35.0; I 2:81.6% ) did not achieve 25% or 210% weight reduction. Lastly, among the patients with T2DM, 46.1% 95% CI: 42.9-49.3; I 2:76.4% ) did not achieve 25% weight reduction (Table 1). Subsequently, the proportion of patients who did not achieve 15% and 20% weight reduction was evaluated, with results ranging between 50% - 70% in patients without T2DM and 90% - 95% in patients with T2DM (Table S4). Only one study had assessed patients with obesity and T2DM (STEP 2) treated with 2.4 m g of semaglutide and report",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0004",
+      "source_id": "section:0012:023275fc47f3"
     }
   ],
   "claim_ids": [
-    "6b096273-6ddd-406f-838d-753be2b99ff0:claim:003"
+    "6b096273-6ddd-406f-838d-753be2b99ff0:claim:001"
   ],
   "cluster_id": "phase1b:cross:062",
   "source_papers": [

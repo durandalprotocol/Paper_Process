@@ -2,83 +2,83 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.842,
+      "score": 0.863,
       "content": "Due to diDerent evaluation score systems and inconsistent definitions applied for the measurement of medication adherence, we did not conduct meta-analysis for medication adherence. Ten out of 18 studies showed a beneficial eDect of mobile phone text messaging for medication adherence compared to usual care, whereas the other eight studies showed either a reduction or no diDerence in medication adherence with text messaging compared to usual care. Overall, the evidence is very uncertain about the eDects of mobile phone text messaging for medication adherence when compared to usual care.",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0002",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:012"
-    },
-    {
-      "type": "table",
-      "score": 0.718,
-      "content": "Comparison: usual care Columns: Outcomes, Anticipated absolute effects, Relative effect (95% CI), No. of partici- pants (studies), Certainty of the evidence (GRADE) Outcomes=Risk with usual care; Anticipated absolute effects=Risk with text messaging interven- tions Outcomes=Medication adherence (self-reported adherence, questionnaire, tablet counts, medication event monitoring systems, pharm- macy prescription data) Follow-up: range 1 to 12 months; Anticipated absolute effects=10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as pres",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029"
+      "source_id": "section:0012:877140e8f9bc"
     },
     {
       "type": "chunk",
-      "score": 0.717,
+      "score": 0.74,
       "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+      "source_id": "section:0100:8eb7aabadce1"
+    },
+    {
+      "type": "table",
+      "score": 0.739,
+      "content": "Comparison: usual care Columns: Outcomes, Anticipated absolute effects, Relative effect (95% CI), No. of partici- pants (studies), Certainty of the evidence (GRADE) Outcomes=Risk with usual care; Anticipated absolute effects=Risk with text messaging interven- tions Outcomes=Medication adherence (self-reported adherence, questionnaire, tablet counts, medication event monitoring systems, pharm- macy prescription data) Follow-up: range 1 to 12 months; Anticipated absolute effects=10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as pres",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
+      "source_id": "section:0029:d5f704f2428f"
     },
     {
       "type": "chunk",
-      "score": 0.703,
+      "score": 0.719,
       "content": "All 18 included studies (8136 randomised participants) reported on indirect measures of medication adherence. Of the 18 studies, improvement in medication adherence were observed in 10 studies (Bae 2021; Chen 2019; Dale 2015a; Fang 2016; Kamal 2015; Khonsari 2015; Ni 2022; Pandey 2017; Park 2014a; Quilici 2013). We found significant heterogeneity amongst studies in terms of measurement approach and timing of assessment. First, diDerent evaluation score systems and inconsistent definitions were applied for the measurement of medication adherence. Second, characteristics of text messages varied in terms of content, duration, theoretic framework, personalisation, and directionality. Third, although all included participants were people with CVD, participant characteristics varied across studies. An overview of the trial results for medication adherence is presented in Table 2. Studies measu",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0014",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:082"
+      "source_id": "section:0082:f53351c61821"
     },
     {
       "type": "chunk",
-      "score": 0.67,
+      "score": 0.705,
       "content": "Due to limited evidence, we are uncertain if text messaging reduces medication adherence, fatal and non-fatal cardiovascular events, and combined cardiovascular events in people with cardiovascular diseases when compared to usual care. Furthermore, text messaging may result in little or no eDect on low-density lipoprotein cholesterol, blood pressure, and heart rate compared to usual care. The included studies were of low methodological quality, and no studies assessed the eDects of text messaging in low-income countries or beyond the 12-month follow-up. Long-term and high-quality randomised trials are needed, particularly in low-income countries.",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0008",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:019"
+      "source_id": "section:0019:fdd35c878dc7"
+    },
+    {
+      "type": "chunk",
+      "score": 0.668,
+      "content": "All studies used text messaging as a central component of the intervention. However, the characteristics of text messaging (e.g. message frequencies, timing, content, degree of personalisation, ability for patients to respond, and degree of automation) varied across the 18 studies. The various characteristics and delivery method of text messages may have influenced how the intervention might work in a CVD population. In addition, details about the specific theoretical framework, directionality, and personalisation of text messages were lacking in some studies. Seven out of 18 studies did not specify if text messages were designed based on a theoretical approach or framework (e.g. behavioural change techniques or psychological theories). We attempted but were unable to classify the content of messages according to behaviour change techniques due to limited description of behaviour change ",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0027",
+      "source_id": "section:0100:8eb7aabadce1"
+    },
+    {
+      "type": "chunk",
+      "score": 0.653,
+      "content": "In addition to self-reported aspirin adherence, Quilici 2013 also objectively measured aspirin adherence by platelet function testing. They found that text messaging might result in a reduction in non-adherence to medication (OR 0.43,95% CI 0.22 to 0.86; P = 0.01).",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0018",
+      "source_id": "section:0084:a7548bb53678"
+    },
+    {
+      "type": "chunk",
+      "score": 0.652,
+      "content": "Four studies stated that bi-directional text messaging was employed, and a response from the participants was required (Chow 2022; Dale 2015a; Kamal 2015; Park 2014a). Nine studies stated that unidirectional text messaging was employed (Bae 2021; Bermon 2021; Chen 2019; Chow 2015; Khonsari 2015; Maddison 2021; Pandey 2017; Passaglia 2021; Ross 2021). Two studies stated that messages were predominately unidirectional, with some messages assessing medication usage and blood pressure/glucose level measurements bidirectional (Huo 2019; Zheng 2019). Three studies did not provide information on whether the messages were bi-directional or unidirectional (Fang 2016; Ni 2022; Quilici 2013). Thirteen studies provided details on the template texts used for the text messages (Chen 2019; Chow 2015; Chow 2022; Dale 2015a; Huo 2019; Khonsari 2015; Maddison 2021; Ni 2022; Pandey 2017; Park 2014a; Passag",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0013",
+      "source_id": "section:0066:b242afdfd4ab"
+    },
+    {
+      "type": "table",
+      "score": 0.645,
+      "content": "Comparison 1. Text messaging versus usual care Columns: Outcome or subgroup title, No. of studies, No. of partici-pants, Statistical method, Effect size Outcome or subgroup title=1.1 Fatal cardiovascular events; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Random, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.2 Fatal cardiovascular events: sensitivity analysis using fixed-effect model; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Fixed, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.3 Low-density lipoprotein cholesterol; No. of studies=8; No. of partici-pants=4983; Statistical method=Mean Difference (IV, Ran-dom, 95% CI); Effect size=-1.79 [-4.71,1.12]",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0080",
+      "source_id": "section:0254:2816deac97a4"
     },
     {
       "type": "chunk",
       "score": 0.639,
-      "content": "All studies used text messaging as a central component of the intervention. However, the characteristics of text messaging (e.g. message frequencies, timing, content, degree of personalisation, ability for patients to respond, and degree of automation) varied across the 18 studies. The various characteristics and delivery method of text messages may have influenced how the intervention might work in a CVD population. In addition, details about the specific theoretical framework, directionality, and personalisation of text messages were lacking in some studies. Seven out of 18 studies did not specify if text messages were designed based on a theoretical approach or framework (e.g. behavioural change techniques or psychological theories). We attempted but were unable to classify the content of messages according to behaviour change techniques due to limited description of behaviour change ",
+      "content": "All studies used text messaging as a central component of the intervention. The message content was predominantly medication reminders. Thirteen studies reported that the SMS was developed as a reminder to take their medications (Bae 2021; Chen 2019; Chow 2022; Fang 2016; Huo 2019; Kamal 2015; Khonsari 2015; Maddison 2021; Ni 2022; Pandey 2017; Park 2014a; Ross 2021; Zheng 2019). Of the 13 studies, 11 studies also included education or lifestyle modification information (e.g. healthy diet and physical activity) as part of the text messages in addition to the medication reminders. Two studies provided access to a supporting website as an additional intervention component (Bae 2021; Dale 2015a). Details regarding the development of SMS are summarised in Table 1. Four studies specified that the automated computer program from which the messages were sent was developed particularly for this ",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0027",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
-    },
-    {
-      "type": "table",
-      "score": 0.636,
-      "content": "Comparison 1. Text messaging versus usual care Columns: Outcome or subgroup title, No. of studies, No. of partici-pants, Statistical method, Effect size Outcome or subgroup title=1.1 Fatal cardiovascular events; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Random, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.2 Fatal cardiovascular events: sensitivity analysis using fixed-effect model; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Fixed, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.3 Low-density lipoprotein cholesterol; No. of studies=8; No. of partici-pants=4983; Statistical method=Mean Difference (IV, Ran-dom, 95% CI); Effect size=-1.79 [-4.71,1.12]",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0080",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:254"
-    },
-    {
-      "type": "chunk",
-      "score": 0.628,
-      "content": "Four studies stated that bi-directional text messaging was employed, and a response from the participants was required (Chow 2022; Dale 2015a; Kamal 2015; Park 2014a). Nine studies stated that unidirectional text messaging was employed (Bae 2021; Bermon 2021; Chen 2019; Chow 2015; Khonsari 2015; Maddison 2021; Pandey 2017; Passaglia 2021; Ross 2021). Two studies stated that messages were predominately unidirectional, with some messages assessing medication usage and blood pressure/glucose level measurements bidirectional (Huo 2019; Zheng 2019). Three studies did not provide information on whether the messages were bi-directional or unidirectional (Fang 2016; Ni 2022; Quilici 2013). Thirteen studies provided details on the template texts used for the text messages (Chen 2019; Chow 2015; Chow 2022; Dale 2015a; Huo 2019; Khonsari 2015; Maddison 2021; Ni 2022; Pandey 2017; Park 2014a; Passag",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0013",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:066"
-    },
-    {
-      "type": "chunk",
-      "score": 0.623,
-      "content": "In addition to self-reported aspirin adherence, Quilici 2013 also objectively measured aspirin adherence by platelet function testing. They found that text messaging might result in a reduction in non-adherence to medication (OR 0.43,95% CI 0.22 to 0.86; P = 0.01).",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0018",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084"
-    },
-    {
-      "type": "chunk",
-      "score": 0.615,
-      "content": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (OR 0.83,95% CI 0.47 to 1.45;12 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.1). When using a fixed-eDect model in our sensitivity analysis, the estimate was exactly the same as the results from a random-eDects model (OR 0.83,95% CI 0.47 to 1.45; | 2 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.2).",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0019",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:086"
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0011",
+      "source_id": "section:0066:b242afdfd4ab"
     }
   ],
   "claim_ids": [

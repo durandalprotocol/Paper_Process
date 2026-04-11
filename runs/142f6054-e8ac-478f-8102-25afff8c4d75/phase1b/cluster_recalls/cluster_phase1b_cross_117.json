@@ -2,87 +2,87 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.806,
-      "content": "a 10.46% weight (kg) over nine months was reported. ^ 42 Moreover, the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy. ^ 1 Collectively, these findings highlight the compelling evidence for the effectiveness of Liraglutide 1.8mg in achieving sustained weight reduction in the South Asian demographic. In the context of the ethnic minority phenotype of T2DM, a unique challenge arises due to the prevalence of lean fat body mass with abdominal obesity or adiposity in this population.[43-47] This distinctive body composition, characterized by a higher prevalence of subcutaneous abdominal fat despite a leaner overall body mass, presents a complex scenario for managing T2DM in Asian-Indian individuals.[48-51] The use of 3mg Liraglutide has been widely ben",
+      "score": 0.904,
+      "content": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38,12.45] (Figure 5A), with a comparable p -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59,7.64], p = 0.82 ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.23]; p < 0.00001 ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, p = 0.18 ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006",
+      "source_id": "section:0016:70adc509ea92"
     },
     {
       "type": "chunk",
-      "score": 0.773,
-      "content": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023"
-    },
-    {
-      "type": "chunk",
-      "score": 0.745,
+      "score": 0.86,
       "content": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical signifi",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
       "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
+      "source_id": "section:0015:c14ba62af7fb"
     },
     {
       "type": "chunk",
-      "score": 0.728,
-      "content": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide 3mg on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both 1.2mg and 1.8mg Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of 3mg Liraglutide for weight management.[39,40] In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weigh",
+      "score": 0.825,
+      "content": "Liraglutide 1.2mg demonstrated a comparable mean reduction in HbA1c levels relative to GLTs (mean difference: -0.09% , [95% CI: -0.28,0.11], p = 0.39 (Figure 4A). Statistically significant mean reductions were observed compared to OADs (mean difference: -0.24% , [95% CI: -0.45, -0.03], p = 0.02 (Figure 4B) and against the placebo arm, with a (mean difference of -1.05% , [95% CI: -1.15, -0.95], p < 0.00001 (Figure 4C). In subgroup analyses, liraglutide 1.2mg demonstrated significantly greater HbA1c reduction compared to DPP-4 inhibitors (mean difference: -0.27% ; 95% CI: -0.32 to -0.22; p < 0.00001 ) and SGLT2 inhibitors (mean difference: -0.36% ; 95% CI: -0.42 to -0.30; p < 3A 3B 3C 3D 3E 3F 3G 3H Figure 4 Liraglutide MA Forest Plots - Glycated Haemoglobin (HbA1c). (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OAD, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg ",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0004",
+      "source_id": "section:0016:70adc509ea92"
     },
     {
       "type": "chunk",
-      "score": 0.726,
+      "score": 0.824,
+      "content": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G). Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\)",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
+      "source_id": "section:0016:70adc509ea92"
+    },
+    {
+      "type": "chunk",
+      "score": 0.806,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "section:0014:0e38ac87c437"
+    },
+    {
+      "type": "chunk",
+      "score": 0.793,
+      "content": "Sensitivity analysis using the LOO approach was conducted for the primary outcome of weight reduction to assess the stability of the pooled estimates for both liraglutide dose groups. For liraglutide 1.2mg , the original analysis showed a non-significant reduction in weight compared with GLTs (mean difference: -1.24kg , [95% CI -2.93 to 0.46]; p = 0.15 ). Following LOO analysis, the effect estimate remained comparable (-1.50kg , [95% CI -3.40 to 0.39]; p = 0.12 ), indicating that the overall finding was not driven by any individual study (Supplementary Figure 1). Similarly, for liraglutide 1.8mg , the original pooled analysis demonstrated a significant weight reduction relative to GLTs (mean difference: -2.30kg , [95% CI -3.51 to -1.09]; p = 0.0002 ). After sequentially removing the study, effect size remained robust (-2.17kg [95% CI -3.42 to -0.91]; p = 0.0007 ), confirming the consiste",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0008",
+      "source_id": "section:0021:7db6e865af72"
+    },
+    {
+      "type": "chunk",
+      "score": 0.774,
       "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
       "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "table",
-      "score": 0.71,
-      "content": "3H Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=5.6.1 Liraglutide 1.8 mg vs DPP4i Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-1.4; GLTs=0.1; Weight=327; IV, Random, 95% CI=-1.3; Mean difference IV, Random, 95% CI=0.1; 326; 11.9%; -0.10 [-0.12, -0.08]",
+      "score": 0.77,
+      "content": "2D Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Mean difference, Mean difference Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Mean difference=Mean; Mean difference=SD; Total; Weight; IV, Random, 95% CI; IV, Random, 95% CI Study or Subgroup=6.1.1 Liraglutide 1.2 mg vs DPP4i Study or Subgroup=C J Li et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-6; GLTs=0.75; Mean difference=68; Mean difference=-0.9; 0.55; 68; 20.1%; -5.10 [-5.32, -4.88]",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0034",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0022",
+      "source_id": "section:0015:c14ba62af7fb"
+    },
+    {
+      "type": "table",
+      "score": 0.762,
+      "content": "3G Columns: Study or Subgroup, Liraglutide 1.8 mg, OAD, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; OAD=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-1.4; OAD=0.1; Weight=327; Mean difference IV, Random, 95% CI=-1.3; Mean difference IV, Random, 95% CI=0.1; 326; 25.2%; -0.10 [-0.12, -0.08] Study or Subgroup=Garber et al 2009 (Glinipiride); Liraglutide 1.8 mg=-1.14; OAD=0.08; Weight=247; Mean difference IV, Random, 95% CI=-0.51; Mean difference IV, Random, 95% CI=0.08; 248; 25.2%; -0.63 [-0.64, -0.62]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0033",
+      "source_id": "section:0016:70adc509ea92"
     },
     {
       "type": "chunk",
-      "score": 0.704,
-      "content": "Liraglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2014 and is administered subcutaneously once daily. In adults with overweight or obesity: • Weight loss 5% : Liraglutide may be associated with a large increase in the proportion achieving 5% weight loss (about 282 more per 1000;95% CI 19 to − 393 more; high certainty; 7 studies, n = 5239 _ . ). • Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; 7 studies, n = 5239). • Weight loss 15% : Liraglutide may result in a small increase in the proportion achieving 15% weight loss (about 61 fewer",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0011",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:019"
-    },
-    {
-      "type": "table",
-      "score": 0.697,
-      "content": "2F Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=7.2.1 Liraglutide 1.8 mg vs Placebo Study or Subgroup=Ahmann et al 2015 (Placebo); Liraglutide 1.8 mg=-3.5; Placebo=3.15; Weight=226; Mean difference IV, Random, 95% CI=-0.4; Mean difference IV, Random, 95% CI=3.1; 225; 15.6%; -3.10 [-3.68, -2.52]",
+      "score": 0.76,
+      "content": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide 3mg on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both 1.2mg and 1.8mg Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of 3mg Liraglutide for weight management.[39,40] In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weigh",
       "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0024",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
-    },
-    {
-      "type": "table",
-      "score": 0.688,
-      "content": "4E Columns: Study or Subgroup, Liraglutide 1.8 mg, Placebo, Total Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Placebo=Total; Total Weight=Mean; Mean difference IV, Random, 95% CI=SD Study or Subgroup=Jinhua et al 2019 (Placebo); Liraglutide 1.8 mg=-23.42; Placebo=30.63; Total Weight=24; Mean difference IV, Random, 95% CI=-7.2; Mean difference IV, Random, 95% CI=36; 24; 29.1%; -16.22 [-35.13, -2.69] Study or Subgroup=Lind et al 2015 (Placebo); Liraglutide 1.8 mg=-35.13; Placebo=61.44; Total Weight=58; Mean difference IV, Random, 95% CI=-1.08; Mean difference IV, Random, 95% CI=53.69; 55; 26.8%; -34.05 [-55.30, -12.80]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0039",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021"
-    },
-    {
-      "type": "table",
-      "score": 0.687,
-      "content": "2H Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, Mean difference IV, Random, 95% CI, IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; Mean difference IV, Random, 95% CI=SD; IV, Random, 95% CI=Total Study or Subgroup=7.1.1 Liraglutide 1.8 mg v/s Insulin Study or Subgroup=Guo et al 2020 (Insulin Glargine); Liraglutide 1.8 mg=-5.1; GLTs=4.3; Weight=32; Mean difference IV, Random, 95% CI=-0.9; IV, Random, 95% CI=3.6; 32; 7.2%; -4.20 [-6.14, -2.26]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0026",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+      "source_id": "section:0022:256de3d5e38d"
     }
   ],
   "claim_ids": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:018"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:002"
   ],
   "cluster_id": "phase1b:cross:117",
   "source_papers": [

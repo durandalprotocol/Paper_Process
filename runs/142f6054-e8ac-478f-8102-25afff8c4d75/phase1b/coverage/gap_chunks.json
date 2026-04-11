@@ -1,54 +1,48 @@
 [
   {
-    "score": 0.463,
+    "score": 0.484,
+    "content": "For continuous outcomes, to enable pooling and comparison of the outcomes, mean diDerence (MD) with 95% confidence interval (CI) was calculated as eDect size. For dichotomous outcomes, odds ratio (OR) with 95% CI was calculated as eDective size (Higgins 2022). For dichotomous outcomes (e.g. medication adherence) that were reported as risk ratio (RR) in the original study and did not allow for meta-analysis, we reported RR as per the original reporting. We entered data presented as a scale with a",
+    "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+    "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0009"
+  },
+  {
+    "score": 0.474,
     "content": "☆ This paper was jointly developed by Obesity Pillars and Obesity and jointly published by Elsevier Inc and John Wiley and Sons Inc. The articles are identical except for minor stylistic and spelling differences in keeping with each journal's style. Either citation can be used when citing this article. * Corresponding author. E-mail address: purnellj@ohsu.edu (J.Q. Purnell). 1 Lydia Alexander and Jonathan Q. Purnell are co-first authors. https://doi.org/10.1016/j.obpill.2026.100254",
     "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
     "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0002"
   },
   {
-    "score": 0.475,
+    "score": 0.477,
     "content": "1. Define the clinically important cutoffs. 2. Identify a range the results suggest is a true treatment effect, which becomes the target. 3. Assess factors that could make results misleading, such as risk of bias, inconsistency, indirectness, imprecision, and publication bias. 4. Adjust certainty only if these concerns could plausibly shift the effect across an important cutoff. Certainty may be raised only if the observed effect is unlikely to be due to bias or confounding. Based on this proces",
     "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
     "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0003"
   },
   {
-    "score": 0.453,
+    "score": 0.495,
     "content": "a Referential decision thresholds for classifying the magnitude of absolute effects according to the relative importance of the outcome (RIO). Values are expressed as absolute risk differences per 1000 participants over the study follow-up period (i.e., not per year). For each RIO level 5 = critical, 4 = important, 3 = important but not critical, 2 = surrogate outcomes), absolute effects are categorized as large, moderate, small, or trivial according to the ranges shown. These thresholds were de",
     "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
     "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0005"
   },
   {
-    "score": 0.489,
+    "score": 0.466,
     "content": "Recommendation strength Conditional Certainty of the evidence 田田OOLow Recommendation strength Strong Certainty of the evidence OModerate Recommendation strength Strong √ Certainty of the evidence OModerate Recommendation strength Strong Certainty of the evidence OModerate Recommendation strength Strong √ Certainty of the evidence O Moderate Recommendation strength Conditional Certainty of the evidence 田田OO Low",
     "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
     "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0030"
   },
   {
-    "score": 0.407,
+    "score": 0.423,
     "content": "L.A. reports consulting fees from Novo Nordisk, Eli Lilly, Amgen; payment or honoraria from Eli Lilly, OMA, TOS, ASMBS, ACLM; meetings/travel support from OMA, ASMBS, TOS, ACLM; participation on advisory board for Novo Nordisk; leadership or fiduciary role for OMA; stock/stock options from Enara Health; advisor to AMGA Obesity QuIC Program. J.Q.P. reports grants from NIH; consulting fees from Novo Nordisk, Regeneron, Boehringer Ingelheim, Zealand Pharmaceuticals; payment or honoraria from TOS; m",
     "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
     "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0039"
   },
   {
-    "score": 0.305,
+    "score": 0.315,
     "content": "*Correspondence: Bin Zhu lzlinzhiqiu@163.com 1 Department of Cardiovascular Medicine,Luzhou Hospital of Traditional Chinese Medicine, Southwest Medical University, No. 11, Jiangyang South Road, Jiangyang District, Luzhou 646000, Sichuan Province, China 2 Department of Cardiovascular Medicine, Wuhan Red Cross Hospital, 392 Hong Kong Road, Jianghan District, Wuhan 430015, Hubei, China 3 Department of Medicine, Suining Central Hospital, 127 Desheng West Road, Funshan District, Suining 629000, Sichu",
     "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
     "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0002"
   },
   {
-    "score": 0.463,
-    "content": "(1) History of genital fungal infection within 1 year prior to enrollment; (2) prolonged systemic antibiotic therapy; (3) chronic systemic glucocorticoid therapy; (4) active malignancy; (5) unresolved obstructive urological conditions; (6) end-stage renal disease (ESRD); (7) cognitive disorders including Alzheimer’s disease; (8) Parkinson’s disease; (9) history of frequent urinary catheterization 3 times/year); (10) inability to provide informed consent; (11) participation in other clinical tria",
-    "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-    "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0004"
-  },
-  {
-    "score": 0.46,
-    "content": "The baseline, 6-month, and 12-month (for patients still on PD) Renal Lifecycle Trial study visits are complemented by an *Study procedure only performed in participants who still receive PD treatment at that time point. ^ 424 h urine collection not applicable for anuric patients. echocardiography, a 6-minute walking test (6MWT), the Kansas City Cardiomyopathy Questionnaire 12 (KCCQ-12) and biobanking of blood, ^ 24 ~ h ~ urine (if not anuric) and peritoneal dialysate effluent. Measurements will ",
-    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-    "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0010"
-  },
-  {
-    "score": 0.418,
+    "score": 0.419,
     "content": "Transthoracic echocardiography is performed by experienced echocardiographists at the study sites using local equipment and following a predetermined study protocol. In accordance with the European Association of Cardiovascular Imaging and American Society of Echocardiography guidelines [20,21]. A standard echocardiogram will be performed including focused four-, two-, and three-chamber views. All images will be pseudonymized and centrally analyzed by a blinded experienced analyst using ViewPoin",
     "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
     "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0011"
@@ -64,29 +58,5 @@
     "content": "The KCCQ-12 is a heart failure focused questionnaire assessing health status [23]. On a 0-to-100-point scale, scores are given for physical limitation, symptom frequency, quality of life, and social limitation, and an overall score.",
     "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
     "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0013"
-  },
-  {
-    "score": 0.403,
-    "content": "At the baseline, 6-month, and 12-month visits of the echocardiography sub-study, 5 ml of serum, 14.5 ~ m l of plasma, 100 ~ m l of peritoneal dialysis effluent, and a 24-h urine sample (if not anuric) are collected and processed for biobanking following a standardized protocol. The baseline and 12-month Renal Lifecycle Trial visits are expanded with a noncontrast cardiac MRI, within a time window of 28 days.",
-    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-    "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0014"
-  },
-  {
-    "score": 0.469,
-    "content": "The echocardiography sub-study is coordinated by researchers at the Amsterdam University Medical Center in the Netherlands and the cardiac MRI sub-study by investigators at The George Institute for Global Health in Sydney Australia. The overarching Renal Lifecycle Trial (NCT05374291) is overseen by a steering committee comprising members from university medical centers in the Netherlands, Belgium, Germany, Spain, Singapore, and Australia. This committee supervises trial design, protocol, conduct",
-    "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-    "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0021"
-  },
-  {
-    "score": 0.486,
-    "content": "Healthy adults (18-50 years, BMI 18 - 28kg/m^2 ) meeting gender-specific weight criteria ( 50 kg for males; 45 kg for females) were recruited. All subjects were assessed as healthy based on normal or clinically insignificant findings from required examinations, as determined by the investigator. Exclusion criteria included: a history of allergic or hypersensitivity reactions, any clinically significant concomitant disease as determined by the investigator; clinical signs of active infection at s",
-    "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-    "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0001"
-  },
-  {
-    "score": 0.456,
-    "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 We calculated eGDR using body mass index (BMI), presence of hypertension _ 1 = yes, 0 = n o _ . ^ ), and glycated hemoglobin ( H b A _ 1 c ) , as collected on admission:",
-    "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-    "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0005"
   }
 ]

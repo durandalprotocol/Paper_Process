@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.713,
+      "content": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+      "source_id": "section:0023:fe312dc53a6e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.698,
+      "content": "The meta-analysis on the efficacy and safety of lower doses of Liraglutide provides substantial evidence for its use in weight reduction and glycemic control, particularly in people who are overweight or slightly obese such as Asian population where abdominal adiposity poses a significant challenge. By incorporating data from RCTs with varying durations and patient profiles, our study offers a unique and comprehensive analysis that sets it apart from existing meta-analyses and pooled analyses available. This meta-analysis suggests that clinicians may consider lower doses of liraglutide as pragmatic options to optimize both glycemic control and weight reduction, particularly in Asian and lean-fat phenotypes. This fills a critical gap, as no previous meta-analysis comprehensively covered the glycemic control and weight reduction properties of Liraglutide 1.2mg compared to 1.8mg in T2DM pat",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0013",
+      "source_id": "section:0022:256de3d5e38d"
+    },
+    {
+      "type": "chunk",
+      "score": 0.674,
+      "content": "a 10.46% weight (kg) over nine months was reported. ^ 42 Moreover, the SCALE trial indicated a mean weight loss of 4.7% with the 1.8mg dose of Liraglutide, compared to 6.0% with the 3.0mg dose, suggesting that the lower dose achieves nearly equivalent efficacy. ^ 1 Collectively, these findings highlight the compelling evidence for the effectiveness of Liraglutide 1.8mg in achieving sustained weight reduction in the South Asian demographic. In the context of the ethnic minority phenotype of T2DM, a unique challenge arises due to the prevalence of lean fat body mass with abdominal obesity or adiposity in this population.[43-47] This distinctive body composition, characterized by a higher prevalence of subcutaneous abdominal fat despite a leaner overall body mass, presents a complex scenario for managing T2DM in Asian-Indian individuals.[48-51] The use of 3mg Liraglutide has been widely ben",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0011",
+      "source_id": "section:0022:256de3d5e38d"
+    },
+    {
+      "type": "chunk",
+      "score": 0.663,
+      "content": "In diabetes management, addressing weight is critical as it plays a key role in disease progression and reducing the risk of complications such as hypertension, dyslipidemia, and cardiovascular conditions.[35-37] Extensive research has elucidated the effects of Liraglutide 3mg on weight reduction in T2DM patients, yielding valuable insights into its therapeutic potential as an anti-obesity agent.[1,38] However, despite the proven efficacy of both 1.2mg and 1.8mg Liraglutide, there is a paucity of meta-analyses focusing on these doses, as recent meta-analyses address the utilization of 3mg Liraglutide for weight management.[39,40] In our meta-analysis, Liraglutide 1.8mg resulted in a mean weight reduction of -2.81kg compared to OADs, which is more substantial than the -2.56kg reduction reported in a prior meta-analysis when OADs were used.[41] Our findings align with the substantial weigh",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0010",
+      "source_id": "section:0022:256de3d5e38d"
+    },
+    {
+      "type": "chunk",
+      "score": 0.654,
+      "content": "Liraglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2014 and is administered subcutaneously once daily. In adults with overweight or obesity: • Weight loss 5% : Liraglutide may be associated with a large increase in the proportion achieving 5% weight loss (about 282 more per 1000;95% CI 19 to − 393 more; high certainty; 7 studies, n = 5239 _ . ). • Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; 7 studies, n = 5239). • Weight loss 15% : Liraglutide may result in a small increase in the proportion achieving 15% weight loss (about 61 fewer",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0011",
+      "source_id": "section:0019:61ec361d9328"
+    },
+    {
+      "type": "chunk",
+      "score": 0.651,
+      "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+      "source_id": "section:0022:256de3d5e38d"
+    },
+    {
+      "type": "chunk",
+      "score": 0.637,
+      "content": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical signifi",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
+      "source_id": "section:0015:c14ba62af7fb"
+    },
+    {
+      "type": "chunk",
+      "score": 0.632,
+      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "source_id": "section:0010:98b271804410"
+    },
+    {
+      "type": "chunk",
+      "score": 0.632,
+      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "source_id": "section:0002:58c6d50d232e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.611,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "section:0014:0e38ac87c437"
+    }
+  ],
+  "claim_ids": [
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:015"
+  ],
+  "cluster_id": "phase1b:cross:129",
+  "source_papers": [
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+  ]
+}

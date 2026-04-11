@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.867,
+      "content": "Clopidogrel is a prodrug requiring hepatic cytochrome P450- mediated conversion into its active metabolite, whereas ticagrelor is a reversible oral P 2 Y _ 12 antagonist that directly inhibits platelet activation without requiring metabolic activation. Therefore, clopidogrel is less effective for the secondary prevention of stroke in carriers of CYP2C19 loss-of-function alleles, which are present in 25% of White patients and in 58.8% of Chinese patients (Appendix 1, Figure S1, available at www.cmaj.ca/ lookup/doi/10.1503/cmaj.241581/tab-related-content). The Clopidogrel in High-Risk Patients with Acute Nondisabling Cerebrovascular Events II (CHANCE-2) trial showed that ticagrelor- ASA was more effective than clopidogrel-ASA for secondary prevention after minor ischemic stroke or TIA among carriers of CYP2C19 loss-of-function alleles.4 However, whether the benefit of ticagrelor-ASA differ",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0003",
+      "source_id": "section:0002:e764ce6611e8"
+    },
+    {
+      "type": "chunk",
+      "score": 0.82,
+      "content": "34 Ticagrelor has been shown to inhibit platelet aggregation effectively among patients nonresponsive to clopidogrel, especially CYP2C19 loss-of-function carriers. We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA. The findings indicated that the effect of insulin resistance may be stronger than the relative effectiveness of ticagrelor over clopidogrel among CYP2C19 carriers and that the advantage of ticagrelor may be lost when insulin resistance is high. However, given that we conducted a post hoc analysis, our findings needed to be further validated. Our findings suggested that insulin resistance, as easily measured with available clinical data, may be a potential bi",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.814,
+      "content": "ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group only( pfor interaction= 0.003and 0.04, respectively; Appendix 1, Tables S4 and S5). Subgroup analysis showed that the benefit of ticagrelor-ASA versus clopidogrel-ASA in reducing recurrent stroke within 90 days was consistent in the low-insulin resistance group among patients with and without diabetes (Appendix 1, Tables S6 to S8 and Figure S3). # Interpretation We found that, among CYP2C19 loss-of-function carriers with minor stroke or TIA, the benefit of ticagrelor-ASA versus clopidogrel-ASA differed by insulin resistance status. Specifically, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days without an increase in bleeding events among patients with low insulin resistance. The findings generated the hypothesis that insulin resistance may n",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0010",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.807,
+      "content": "Background: Insulin resistance is associated with increased platelet reactivity. We sought to investigate the effects of insulin resistance on dual antiplatelet therapy in CYP2C19 loss-of-function carriers with minor stroke or transient ischemic attack (TIA). The primary efficacy outcome was recurrent stroke. The primary safety outcome was severe or moderate bleeding within 90 days of starting the intervention. Results: Among 4954 patients included, 3122 ( 63.0% ) had high insulin resistance and 1832 ( 37.0% ) had low insulin resistance. Compared with clopidogrel- ASA, ticagrelor-ASA reduced the risk of recurrent stroke in the low-insulin resistance group (71 [ 7.8% ] ] v. 36 [ 3.9% ] ; hazard ratio [HR] 0.52,95% confidence interval [CI] 0.34 to 0.79), but not in the high-insulin resistance group (120 [ 7.7% ] v. 120 [ 7.7% ] ; HR 0.96,95% CI 0.74 to 1.24) ( p = 0.01 for interaction). Re",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
+      "source_id": "section:0002:e764ce6611e8"
+    },
+    {
+      "type": "chunk",
+      "score": 0.786,
+      "content": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy. Insulin resistance, as calculated using several convenient parameters, may be used to guide individualized antiplatelet therapy in clinical practice. Further research is needed to confirm this hypothesis.",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014",
+      "source_id": "section:0007:37c5a21a43d9"
+    },
+    {
+      "type": "chunk",
+      "score": 0.764,
+      "content": "Compared with clopidogrel-ASA, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group (71[ 7.8% ]v. 36\\left[ 3.9% \\right]; HR 0.52,95%CI 0.34 to 0.79), while there was no apparent difference in the high-insulin resistance group (120[ 7.7% ]v. 120[ 7.7% ]]; HR 0.96,95%CI 0.74 to 1.24;p = 0.01for interaction) (Table 2, Figure 2, and Appendix 1, Figure S2). Similarly, after adjustment for baseline characteristics, ticagrelor-ASA reduced the risk of recurrent stroke compared with clopidogrel-ASA in the low-insulin resistance group (HR 0.67,95%CI 0.46 to 0.97), but not in the high-insulin resistance group (HR 0.86,95%CI 0.67 to 1.11) (Appendix 1, Table S3). When considered as a continuous variable (Figure 3A), eGDR significantly modulated the effect of ticagrelor-ASA on the primary outcome when the relationship was evaluated assumi",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0008",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.747,
+      "content": "Dual antiplatelet therapy with P 2 Y _ 12 inhibitors and acetylsalicylic acid (ASA) is the cornerstone therapy for the prevention of recurrent stroke among patients with an acute minor stroke or transient ischemic attack (TIA).1-4 However, patients with poor response to antiplatelet therapy are at high risk of recurrent stroke.5,6 Early recognition and management of these high-risk patients is of paramount importance and emphasizes the need for individualized antiplatelet treatment regimens in the secondary prevention of stroke. Insulin antagonizes the effect of platelet agonists such as collagen, adenosine diphosphate, epinephrine, and platelet- activating factor.7 This antagonism is mediated by activation of an inhibitory G protein by insulin receptor substrate 1.8 Insulin resistance reflects impaired insulin signalling, predominantly mediated by insulin receptor substrate. Platelet re",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0002",
+      "source_id": "section:0002:e764ce6611e8"
+    },
+    {
+      "type": "chunk",
+      "score": 0.745,
+      "content": "40,41 Therefore, high levels of platelet inhibition may not be sufficient for adequate protection against ischemic events among patients with insulin resistance, and the benefit of ticagrelor over clopidogrel may not be evident in these patients. The precise mechanisms underlying our results need further investigation. # Limitations We were unable to use the homeostasis model assessment of insulin resistance or clamp test for hyperinsulinemia to measure insulin resistance. However, the eGDR has been reported to be highly correlated with the homeostasis model assessment and was a good surrogate measure of insulin resistance. We excluded about20% of patients with missing data for the calculation of eGDR; however, most baseline characteristics and the primary efficacy outcome did not differ significantly between those excluded and included in the study. This was a post hoc analysis; therefo",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0013",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.731,
+      "content": "[](images/745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b.jpg) Figure 1: Study flowchart. Note: ASA=acetylsalicylic acid, eGDR=estimated glucose disposal rate. See Related Content tab for accessible version. association, we plotted the HR for the treatment effect across the range of eGDR values under the assumption of a linear relationship, as previously described.21,22 In the sensitivity analysis, we imputed missing H b A _ 1 c data with multiple imputation by chained equations, assuming data were missing at random. We applied Rubin’s rule to pool results over the 10 imputed data sets and recalculated eGDR values for the primary efficacy analysis. We also performed a competing risk model by considering nonstroke death as a competing event in the analysis of the primary outcome. Finally, we performed a subgroup analysis stratified by patients with and without diabetes. W",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.72,
+      "content": "Table 2: Efficacy and safety outcomes of patients with different antiplatelet therapies stratified by insulin resistance status measured by estimated glucose disposal rate Note: ASA = acetylsalicylic acid, CI =confidence interval, eGDR=estimated glucose disposal rate, HR = hazard ratio, TIA = transient ischemic attack. *Event rates for ordinal stroke or TIA are raw estimates (proportions), whereas event rates for other outcomes are Kaplan-Meier estimates of the percentage of patients with events at 90 or 30 days. †Composite vascular events include ischemic stroke, hemorrhagic stroke, TIA, myocardial infarction, and vascular death. ‡Severe or moderate bleeding and mild bleeding were defined according to Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries criteria. A High insulin resistance (eGDR < 8 mg/kg/min) ![](images/d8842cbe327f625f337f",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0009",
+      "source_id": "section:0006:263ed0a75526"
+    }
+  ],
+  "claim_ids": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:003"
+  ],
+  "cluster_id": "phase1b:cross:134",
+  "source_papers": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+  ]
+}

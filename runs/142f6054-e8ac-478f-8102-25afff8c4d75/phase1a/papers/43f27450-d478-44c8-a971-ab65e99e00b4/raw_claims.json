@@ -2,7 +2,7 @@
   "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
   "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
   "phase": "phase1a",
-  "generated_at": "2026-04-01T02:09:22Z",
+  "generated_at": "2026-04-11T17:03:11Z",
   "items": [
     {
       "drugs": [],
@@ -20,58 +20,33 @@
       "char_start": 950,
       "claim_text": "They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
       "claim_type": "efficacy",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:004",
+      "section_id": "section:0004:c5b0cdfa7e82",
       "exact_quote": "They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
       "section_type": "ABSTRACT",
-      "provider_tier": "L1",
-      "extraction_method": "auditable-empty-live-fallback"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
-      "score": 0.84,
+      "score": 0.95,
       "stats": [
-        "58% reduction in incidence after 2.8 years",
-        "11% remission after 1 year"
+        "7%",
+        "58%",
+        "11%"
       ],
-      "char_end": 1515,
+      "char_end": 1990,
       "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:002",
       "degraded": false,
-      "sig_flag": "not_reported",
+      "sig_flag": "significant",
       "strength": "moderate",
-      "direction": "positive",
-      "char_start": 1357,
-      "claim_text": "The DPP was associated with a 58% reduction in type 2 diabetes incidence after 2.8 years, and LOOKAHEAD showed 11% remission after 1 year.",
+      "direction": "negative",
+      "char_start": 1165,
+      "claim_text": "A notable example is the DPP, which promotes modest weight loss (5 - 7%) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D (58%) after 2.8 years in the D P P ^ 87 and to remission (11%) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89 Moreover, incorporation of innovative plant-based foods that provide familiar food platforms (e.g., meat and dairy alternatives), in addition to traditional plant-based foods, will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant-based dietary patterns.90,91.",
       "claim_type": "efficacy",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
-      "exact_quote": "This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.",
+      "section_id": "section:0031:8b84fc6be4af",
+      "exact_quote": "A notable example is the DPP, which promotes modest weight loss ( 5 - 7% ) through increased physical activity and a 26-module curriculum focused on behaviour modification and goal setting.87 This approach contributed to a reduction in the incidence of T2D ( 58% ) after 2.8 years in the D P P ^ 87 and to remission ( 11% ) in LOOKAHEAD after 1 year.88 Use of specific behavioural change techniques, such as social support, problem-solving, and goal setting, has also shown improvements in glycemic control.89 Moreover, incorporation of innovative plant-based foods that provide familiar food platforms (e.g., meat and dairy alternatives), in addition to traditional plant-based foods, will help decrease feasibility barriers and cognitive dissonance among participants not as familiar with plant-based dietary patterns.90,91",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "live-llm"
-    },
-    {
-      "drugs": [],
-      "score": 0.91,
-      "stats": [
-        "46% remission at 12 months",
-        "36% remission at 24 months",
-        ">80% remission among those who achieved 15 kg weight loss"
-      ],
-      "char_end": 286,
-      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:003",
-      "degraded": false,
-      "sig_flag": "not_reported",
-      "strength": "moderate",
-      "direction": "positive",
-      "char_start": 130,
-      "claim_text": "The DiRECT trial and related replication studies showed substantial type 2 diabetes remission, including 46% at 12 months, 36% at 24 months, and over 80% remission among participants who achieved 15 kg weight loss.",
-      "claim_type": "efficacy",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
-      "exact_quote": "The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.",
-      "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "live-llm"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
@@ -81,7 +56,7 @@
       ],
       "char_end": 1474,
       "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:004",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:003",
       "degraded": false,
       "sig_flag": "significant",
       "strength": "moderate",
@@ -89,11 +64,10 @@
       "char_start": 761,
       "claim_text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
       "claim_type": "efficacy",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016",
+      "section_id": "section:0016:0de93c92881e",
       "exact_quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
       "section_type": "OTHER",
-      "provider_tier": "L1",
-      "extraction_method": "auditable-empty-live-fallback"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
@@ -103,7 +77,7 @@
       ],
       "char_end": 423,
       "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0003",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:005",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:004",
       "degraded": false,
       "sig_flag": "not_reported",
       "strength": "preliminary",
@@ -111,15 +85,35 @@
       "char_start": 54,
       "claim_text": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up.",
       "claim_type": "epidemiological",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014",
+      "section_id": "section:0014:014e2966be72",
       "exact_quote": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up.",
       "section_type": "OTHER",
-      "provider_tier": "L1",
-      "extraction_method": "auditable-empty-live-fallback"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
-      "score": 0.87,
+      "score": 0.95,
+      "stats": [
+        "6.5%"
+      ],
+      "char_end": 238,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0010",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:005",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "negative",
+      "char_start": 0,
+      "claim_text": "The primary outcome is the proportion achieving diabetes remission (defined as an HbA1c < 6.5% without glucose-lowering medication for ≥3-months) at 52 weeks.63 HbA1c will be assessed using capillary blood and the Roche Cobas b101 system.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0023:3acb03bf9e37",
+      "exact_quote": "The primary outcome is the proportion achieving diabetes remission (defined as an HbA1c < 6.5% without glucose-lowering medication for ≥3-months) at 52 weeks.63 HbA1c will be assessed using capillary blood and the Roche Cobas b101 system.",
+      "section_type": "OTHER",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.79,
       "stats": [
         "or 4"
       ],
@@ -133,21 +127,43 @@
       "char_start": 541,
       "claim_text": "Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants will resume full-TDR (4 TDR products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 of their daily TDR products with a meal each week, and then transition to the full-food diet. d Participants will complete 19 interactive behaviour change modules as part of the sustainable behaviour change curriculum, delivered every 2 weeks to week 20 and then monthly to week 52, led by trial dietitians.",
       "claim_type": "efficacy",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+      "section_id": "section:0018:ffacd18ec5c3",
       "exact_quote": "Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants will resume full-TDR (4 TDR products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 of their daily TDR products with a meal each week, and then transition to the full-food diet. d Participants will complete 19 interactive behaviour change modules as part of the sustainable behaviour change curriculum, delivered every 2 weeks to week 20 and then monthly to week 52, led by trial dietitians.",
       "section_type": "OTHER",
-      "provider_tier": "L1",
-      "extraction_method": "auditable-empty-live-fallback"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
-      "score": 0.87,
+      "score": 0.81,
+      "stats": [
+        "40%",
+        "47%",
+        "28%"
+      ],
+      "char_end": 779,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0005",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007",
+      "degraded": false,
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "char_start": 610,
+      "claim_text": "This will provide participants with approximately 830-920 kcal/day (36 - 40% energy protein, 39 - 47% energy carbohydrate, 30 ~ g/d dietary fibre, 22 - 28% energy fat).",
+      "claim_type": "epidemiological",
+      "section_id": "section:0017:241db65219e7",
+      "exact_quote": "This will provide participants with approximately 830-920 kcal/day ( 36 - 40% energy protein, 39 - 47% energy carbohydrate, 30 ~ g/d dietary fibre, 22 - 28% energy fat).",
+      "section_type": "OTHER",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.79,
       "stats": [
         "55 Participants"
       ],
       "char_end": 714,
       "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:008",
       "degraded": false,
       "sig_flag": "not_reported",
       "strength": "preliminary",
@@ -155,21 +171,20 @@
       "char_start": 519,
       "claim_text": "Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.",
       "claim_type": "epidemiological",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018",
+      "section_id": "section:0018:ffacd18ec5c3",
       "exact_quote": "Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.",
       "section_type": "OTHER",
-      "provider_tier": "L1",
-      "extraction_method": "auditable-empty-live-fallback"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
-      "score": 0.87,
+      "score": 0.79,
       "stats": [
         "or 4"
       ],
       "char_end": 355,
       "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:008",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009",
       "degraded": false,
       "sig_flag": "not_reported",
       "strength": "preliminary",
@@ -177,21 +192,20 @@
       "char_start": 105,
       "claim_text": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
       "claim_type": "epidemiological",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019",
+      "section_id": "section:0019:cabb968f1d72",
       "exact_quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
       "section_type": "OTHER",
-      "provider_tier": "L1",
-      "extraction_method": "auditable-empty-live-fallback"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
-      "score": 0.87,
+      "score": 0.81,
       "stats": [
         "15%"
       ],
       "char_end": 711,
       "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0011",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:claim:010",
       "degraded": false,
       "sig_flag": "significant",
       "strength": "moderate",
@@ -199,15 +213,14 @@
       "char_start": 0,
       "claim_text": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways.",
       "claim_type": "mechanism",
-      "section_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031",
+      "section_id": "section:0031:8b84fc6be4af",
       "exact_quote": "With the recognition of remission as a therapeutic goal in diabetes clinical practice guidelines, ILIs targeting 15% weight loss have emerged, along with bariatric surgery, as effective strategies to achieve remission.14 While weight loss has been well established as a key mechanism for remission, as described by the twin-cycle hypothesis through ectopic fat loss in the liver and pancreas restoring hepatic insulin sensitivity and beta cell function,82 intervention designs that emphasize plant-based dietary patterns, consistent with current clinical practice guidelines for obesity and diabetes, as well as behavioural strategies, can support both weight loss-dependent and weight lossindependent pathways.",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "auditable-empty-live-fallback"
+      "provider_tier": "L1"
     }
   ],
   "summary": {
-    "claim_count": 9
+    "claim_count": 10
   },
   "authority": {
     "mode": "db_projection",
@@ -215,6 +228,6 @@
     "phase": "phase1",
     "artifact_name": "paper/43f27450-d478-44c8-a971-ab65e99e00b4/extraction",
     "projection_source": "phase1.paper_extractions",
-    "generated_at": "2026-04-01T02:11:49Z"
+    "generated_at": "2026-04-11T17:03:40Z"
   }
 }

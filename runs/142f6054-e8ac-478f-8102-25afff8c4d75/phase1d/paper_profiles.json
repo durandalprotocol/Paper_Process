@@ -1,0 +1,281 @@
+{
+  "items": [
+    {
+      "title": "Mobile phone text messaging for medication adherence in secondary prevention of cardiovascular disease (Review)",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "paper_genre": "systematic_review",
+      "typing_notes": [
+        "Title explicitly includes '(Review)'.",
+        "Headings include 'Intervention Review', consistent with a systematic review format.",
+        "Section structure includes 'Objectives', 'Search methods', 'Selection criteria', and 'Data collection and analysis', which are characteristic of systematic reviews.",
+        "No clear indication in the provided text that quantitative pooling/meta-analysis was performed, so classify as systematic_review rather than meta_analysis."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "allow_background_context_only",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design"
+      ],
+      "paper_primary_evidence_mode": "review_of_existing_studies"
+    },
+    {
+      "title": "Joint TOS/OMA/OAC expert guidance statement on the pharmacological management of United States adults with overweight or obesity using the GRADE approach☆",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "paper_genre": "guideline",
+      "typing_notes": [
+        "Title explicitly states 'expert guidance statement'.",
+        "Abstract describes a multidisciplinary panel convened to develop recommendations using the GRADE approach.",
+        "Methods include systematic evidence synthesis and Evidence-to-Decision framework, but the primary document purpose is issuing clinical recommendations rather than reporting a standalone review.",
+        "Headings focus on recommendation development and sections for specific FDA-approved medications, consistent with a clinical guidance/guideline document."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "GRADE",
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "route_to_context_layer",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan"
+      ],
+      "paper_primary_evidence_mode": "evidence synthesis with GRADE-based expert recommendations"
+    },
+    {
+      "title": "Suboptimal therapeutic responses associated with semaglutide in type 2 diabetes and obesity: A metaanalysis of randomized controlled trials",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "paper_genre": "meta_analysis",
+      "typing_notes": [
+        "The title explicitly states 'A meta-analysis of randomized controlled trials'.",
+        "The abstract reports inclusion of 33 randomized controlled trials and pooled proportions across studies.",
+        "PROSPERO registration and headings such as 'Search results' are consistent with evidence synthesis rather than a primary trial.",
+        "Because the allowed genres include both systematic_review and meta_analysis, the more specific label meta_analysis is the best fit."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "T2DM",
+        "CRD420251086132",
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "allow_background_context_only",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design"
+      ],
+      "paper_primary_evidence_mode": "secondary synthesis of randomized controlled trials"
+    },
+    {
+      "title": "Rationale and design of a parallel randomised trial of a plantbased intensive lifestyle intervention for diabetes remission: The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "paper_genre": "protocol",
+      "typing_notes": [
+        "Title states 'Rationale and design' of a randomised trial, indicating a study protocol/design paper.",
+        "Abstract describes planned trial methods, interventions, sample size, outcomes, and design rather than reporting completed results.",
+        "Headings emphasize study design and methods sections without results."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "REPAIR",
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "route_to_context_layer",
+      "allowed_final_claim_roles": [
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan"
+      ],
+      "paper_primary_evidence_mode": "interventional_randomized_planned_trial"
+    },
+    {
+      "title": "GLP-1 receptor agonists for weight loss A systematic review and meta-analysis of randomized controlled trials",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "paper_genre": "meta_analysis",
+      "typing_notes": [
+        "Title explicitly states 'A systematic review and meta-analysis of randomized controlled trials'.",
+        "Abstract describes literature search, trial inclusion/exclusion, pooled odds ratios, heterogeneity (I²), and network meta-analysis.",
+        "Paper synthesizes prior randomized trials rather than reporting a new single trial or observational cohort."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "GLP-1",
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "allow_background_context_only",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design"
+      ],
+      "paper_primary_evidence_mode": "systematic_review"
+    },
+    {
+      "title": "RESEARCH",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "paper_genre": "rct_result",
+      "typing_notes": [
+        "Abstract explicitly states a multicenter, randomized, single-blind, parallel-controlled study.",
+        "Reports comparative outcomes between test and control groups over 1 year.",
+        "Includes intervention, outcome measures, statistical analysis, and results headings.",
+        "This is a results paper rather than a protocol because outcome data and P values are reported."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "allow_background_context_only",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan"
+      ],
+      "paper_primary_evidence_mode": "interventional randomized controlled trial results"
+    },
+    {
+      "title": "ORIGINAL ARTICLE",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "paper_genre": "protocol",
+      "typing_notes": [
+        "Title and abstract describe the rationale and design of cardiac imaging sub-studies rather than reporting completed outcomes.",
+        "Abstract states participants are randomized to dapagliflozin or placebo, indicating a planned randomized interventional trial.",
+        "Headings emphasize trial design, study procedures, objectives, and methods, with no results section or efficacy/safety outcome reporting."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "SGLT2",
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "route_to_context_layer",
+      "allowed_final_claim_roles": [
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan"
+      ],
+      "paper_primary_evidence_mode": "interventional_randomized_planned_trial"
+    },
+    {
+      "title": "Safety, Tolerability, and Pharmacokinetics of HBM9378 (SKB378/WIN378), a Fully Human IgGI Monoclonal Antibody Against TSLP After Single Ascending Doses in Chinese Healthy Subjects",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "paper_genre": "unknown",
+      "typing_notes": [
+        "live L2 paper typing -> unknown"
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "allow_background_context_only",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan"
+      ],
+      "paper_primary_evidence_mode": "interventional early-phase clinical trial in healthy subjects"
+    },
+    {
+      "title": "A Systematic Review and Meta-Analysis of Efficacy and Safety of Liraglutide in Patients with Type 2 Diabetes Mellitus",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "paper_genre": "meta_analysis",
+      "typing_notes": [
+        "live L2 paper typing -> meta_analysis"
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "allow_background_context_only",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design"
+      ],
+      "paper_primary_evidence_mode": "secondary"
+    },
+    {
+      "title": "Effect of insulin resistance on ticagrelor- versus clopidogrel-based dual antiplatelet therapy for secondary prevention of stroke in carriers of CYP2C19 loss-of-function mutations",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "paper_genre": "rct_result",
+      "typing_notes": [
+        "Abstract states this is a post hoc analysis of the CHANCE-2 trial.",
+        "Parent trial randomized patients to ticagrelor-ASA versus clopidogrel-ASA.",
+        "Reports clinical outcomes including recurrent stroke and bleeding within 90 days.",
+        "Therefore best fit among allowed genres is rct_result rather than observational."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "CHANCE-2",
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "allow_background_context_only",
+      "allowed_final_claim_roles": [
+        "paper_primary_finding",
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan"
+      ],
+      "paper_primary_evidence_mode": "post hoc subgroup analysis of a randomized controlled trial"
+    }
+  ],
+  "summary": {
+    "paper_count": 10
+  }
+}

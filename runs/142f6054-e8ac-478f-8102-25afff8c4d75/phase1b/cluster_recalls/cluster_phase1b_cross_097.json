@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.584,
-      "content": "Serum concentrations of HBM9378 post single SC dose were measured in the 40 subjects received HBM9378. PK parameters are summarized in Table 5, and PK profiles are presented in Figure 2 and 3. Following a single SC injection of 20mg , 60mg , 200mg , 600mg , and 900mg HBM9378, the median T_ max ranged from 4.05-14.1 days. The mean C_ max (mean SD) was 1.710.2171,5.121.593,22.36.892,54.217.64 and 11419.94~ g/mL , respectively. The mean AUC_ last (mean SD) was 12217.40,33285.24,1240280.9,47401254 and 85501728~ g day/mL , respectively. The mean AUC_ 0 - (mean SD) for 20,200,600 and 900mg cohorts was 15620.88,1730419.4,51001362 and 94302220~ g day/mL , respectively. Due to the small sample size in 60mg cohort ( n = 2 ), the AUC_ 0 - [mean (minimum, maximum)] was reported as 467 (463,471) g day/mL . Exposure to HBM9378 ( C_ max and AUC) increased in a dose-proportional manner across the 20 - 9",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0009",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+      "score": 0.282,
+      "content": "a Referential decision thresholds for classifying the magnitude of absolute effects according to the relative importance of the outcome (RIO). Values are expressed as absolute risk differences per 1000 participants over the study follow-up period (i.e., not per year). For each RIO level 5 = critical, 4 = important, 3 = important but not critical, 2 = surrogate outcomes), absolute effects are categorized as large, moderate, small, or trivial according to the ranges shown. These thresholds were developed a priori, informed by GRADE guidance and consensus among the panel, and were used within the GRADE Evidence-to-Decision framework to support panel judgments about the magnitude of desirable and undesirable effects. quality of life was deemed equally critical alongside the other outcomes, its evidence was considered with equal weight, which strengthened the overall certainty of the evidence",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0005",
+      "source_id": "section:0010:42bd6406f17c"
     },
     {
       "type": "chunk",
-      "score": 0.54,
-      "content": "Results from the power model analysis are shown in Table 6. The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max and AUC) increased near dose-proportionally over the range of 20-900 mg.",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0010",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:016"
+      "score": 0.276,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "section:0022:ddd36cc0a0d8"
     },
     {
       "type": "table",
-      "score": 0.52,
-      "content": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS) Columns: Parameter, HBM9378 (SKB378) Parameter=Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Cohort 3:200 mg; Cohort 4:600 mg; Cohort 5:900 mg Parameter=n; HBM9378 (SKB378)=(N = 8); n; (N = 8); n; (N = 8); n; (N = 8); n; (N = 8) Parameter=Cmax(μg/mL); HBM9378 (SKB378)=8; 1.71 ± 0.2171; 8; 5.12 ± 1.593; 8; 22.3 ± 6.892; 8; 54.2 ± 17.64; 8; 114 ± 19.94",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0021",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.274,
+      "content": "Table 2 Diferential analysis of the incidence of fungal infections Columns: Variant, (Grand) total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Incidence of genital fungal infections; Statistic=χ2= 10.07; P=0.002 Variant=No; (Grand) total=1311 (98.06); Control group (n = 669)=664 (99.25); Test group (n = 668)=647 (96.86) Variant=Yes; (Grand) total=26 (1.94); Control group (n = 669)=5 (0.75); Test group (n = 668)=21 (3.14)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0021",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "table",
+      "score": 0.272,
+      "content": "Table 2 Thresholds for the minimal important difference according to their relative importance. Columns: Relative importance of the outcome (RIO), Large effect, Moderate effect, Small effect, Trivial effect Relative importance of the outcome (RIO)=5; Large effect=Critical; Moderate effect=50 per 1000a; Small effect=25 per 1000; Trivial effect=10 per 1000; <10 per 1000 Relative importance of the outcome (RIO)=4; Moderate effect=100 per 1000; Small effect=50 per 1000; Trivial effect=25 per 1000; <25 per 1000 Relative importance of the outcome (RIO)=3; Large effect=Important but not critical; Moderate effect=200 per 1000; Small effect=100 per 1000; Trivial effect=50 per 1000; <50 per 1000",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0041",
+      "source_id": "section:0010:42bd6406f17c"
+    },
+    {
+      "type": "chunk",
+      "score": 0.271,
+      "content": "During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control group, and the diference was statistically signifcant ( ² = 10.07 , P = 0.002 ) ). Te efect size, calculated as the risk ratio (RR), was 0.2495% CI: 0.08-0.67), indicating a signifcant reduction in the incidence of genital fungal infections in the test group compared to the control group. See Table 2 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010",
+      "source_id": "section:0020:bb89e21e8f94"
+    },
+    {
+      "type": "chunk",
+      "score": 0.268,
+      "content": "The primary endpoints of both cardiac imaging sub-studies, as well as their secondary endpoints will be analyzed using analysis of covariance based on an intention-to-treat principle on the full analysis set, with treatment group as fixed effect and adjusting for baseline values. A P value of < . 05 is considered statistically significant. Prespecified exploratory subgroups of both cardiac imaging studies in which the primary outcome will be analyzed, include sex, the presence of type 2 diabetes mellitus or anuria at baseline and a medical history of heart failure. In addition, for the echocardiography substudy prespecified subgroups will be based on PD-treatment vintage _ 2 years or > 2 years) and for the cardiac MRI substudy, the patient category (i.e. advanced CKD, HD, PD, or kidney transplant recipients). Patients who switch categories during the trial will be analyzed according to t",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0019",
+      "source_id": "section:0030:0609f66ffe6a"
+    },
+    {
+      "type": "table",
+      "score": 0.251,
+      "content": "T A B L E 2 Sample size. Columns: Outcome, Timepoint, Alpha, Power, Absolute difference Outcome=Primary Outcome: Diabetes remission; Timepoint=28 weeks; Alpha=0.01; Power=80%; Absolute difference=28%(46% vs. 18%) Outcome=52 weeks; Timepoint=0.04; Alpha=92%; Power=28%(46% vs. 18%) Outcome=Key Secondary Outcome: Proportion achieving weight loss ≥15%; Timepoint=28 weeks; Alpha=0.01; Power=86%; Absolute difference=24%(29% vs. 5%)",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0015",
+      "source_id": "section:0031:8b84fc6be4af"
     },
     {
       "type": "figure",
-      "score": 0.514,
-      "content": "Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure type: other",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0025",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
-    },
-    {
-      "type": "figure",
-      "score": 0.512,
-      "content": "Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL . For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure type: other",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0026",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
-    },
-    {
-      "type": "chunk",
-      "score": 0.512,
-      "content": "Serum concentrations of HBM9378 were measured using a fully validated enzyme-linked immunosorbent assay (ELISA). The assay utilized the drug target (TSLP), which was coated onto 96-well ELISA plates to capture HBM9378. Bound HBM9378 was detected with a specific detection antibody, followed by Goat anti-Mouse IgG conjugated to horseradish peroxidase (HRP). Tetramethylbenzidine (TMB) substrate solution was added for color development, which was terminated by the addition of 2N sulfuric acid. Absorbance was measured at 450~nm and 620~nm using a Molecule Devices SpectraMax plate reader. Serum concentrations of HBM9378 were determined by nonlinear regression curve. The quantification range of the assay was 40.0 - 2000~ng/mL . PK parameters were calculated using a non-compartment model with Phoenix WinNonlin version 8.4 (Certara, L.P., Princeton, NJ, USA). Key PK parameters included maximum ob",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0003",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:007"
-    },
-    {
-      "type": "chunk",
-      "score": 0.511,
-      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
-    },
-    {
-      "type": "chunk",
-      "score": 0.51,
-      "content": "Exposure to HBM9378 is summarized in Table 3. All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing. Subjects in Cohorts 1,2 and 3 were followed for 107 to 115 days post-injection, while those in Cohorts 4 and 5 were followed for 188 to 225 days. Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0007",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:013"
+      "score": 0.245,
+      "content": "Fig. 1. Evidence certainty. Figure type: other Description: We are very confident that the true effect lies close to that of the estimate of the effect.",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0045",
+      "source_id": "section:0015:92b0e134d30c"
     },
     {
       "type": "table",
-      "score": 0.507,
-      "content": "Table 3 Exposure of HBM9378 (SKB378) Columns: , HBM9378 (SKB378), Placebo, Total Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Placebo=Cohort 3:200 mg; Total=Cohort 4:600 mg; Cohort 5:900 mg (N = 8); HBM9378 (SKB378)=(N = 8); Placebo=(N = 8); Total=(N = 8); (N = 8); (N = 10); (N = 50) Infusion to end of follow-up (Days)a",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0019",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+      "score": 0.244,
+      "content": "Table 2. Overview of the trial results for medication adherence (Continued) Columns: Medication - as-pirin + statin, 81.3%, 80.3%, RR 1.00,95% CI 0.95 to 1.05; P = 0.99",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0109",
+      "source_id": "section:0256:343b34e36094"
     },
     {
       "type": "table",
-      "score": 0.498,
-      "content": "Table 6 Evaluation of Dose-Exposure Ratio Columns: Parameter, Dose range, n, Slope, 90% Confidence Interval, P Value Parameter=AUC0-∞ (μg·day/mL); Dose range=20 mg-900 mg; n=27a; Slope=1.05; 90% Confidence Interval=(1.00,1.10); P Value=<0.0001 Parameter=Cmax(μg/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.07; 90% Confidence Interval=(1.02,1.13); P Value=<0.0001 Parameter=AUClast (μg·day/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.12; 90% Confidence Interval=(1.07,1.16); P Value=<0.0001",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0022",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.236,
+      "content": "• Weight loss 5% : Phentermine may be associated with a large increase in the proportion achieving 5% weight loss (absolute increase 493 more per 1000;95% CI 101 to 1283 more per 1000; low certainty; 4 RCTs, n = 528 ). Columns: , \"Recommend...\", \"Recommend against...\", \"Suggests...\", \"Suggests against...\" Interpretation of Strong Recommendations; \"Recommend...\"=Interpretation of Conditional Recommendations Patients; \"Recommend...\"=Most individuals in this situation would want the recommended course of action, and only a small proportion would not.; \"Recommend against...\"=Most individuals in this situation would want the suggested course of action, but many would not. Decision aids may be useful in helping patients to make decisions consistent with their individual risks, values, and preferences.",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0043",
+      "source_id": "section:0017:f01170795469"
     }
   ],
   "claim_ids": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:009"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:008"
   ],
   "cluster_id": "phase1b:cross:097",
   "source_papers": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
   ]
 }

@@ -2,11 +2,11 @@
   "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
   "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
   "phase": "phase1a",
-  "generated_at": "2026-04-01T02:10:41Z",
+  "generated_at": "2026-04-11T17:03:24Z",
   "items": [
     {
       "drugs": [],
-      "score": 0.74,
+      "score": 0.95,
       "stats": [
         "26 studies"
       ],
@@ -14,17 +14,163 @@
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
       "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:001",
       "degraded": false,
-      "sig_flag": "non_significant",
-      "strength": "weak",
-      "direction": "neutral",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
       "char_start": 415,
-      "claim_text": "A meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, although the evidence is limited by methodological limitations of the included studies.",
-      "claim_type": "efficacy",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "claim_text": "A meta-analysis of 26 studies found no significant change in LVMi in kidney transplant recipients after kidney transplantation.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47].",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "live-llm"
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [
+        "SGLT2 inhibitors"
+      ],
+      "score": 0.79,
+      "stats": [],
+      "char_end": 280,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0002",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:002",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 13,
+      "claim_text": "The Renal Lifecycle Trial cardiac imaging sub-studies will generate novel data on the effects of SGLT2-inhibition on cardiac structure and function in a population with advanced CKD, in whom SGLT2-inhibitor induced cardiovascular protection remains to be established.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0003:f226597bb24b",
+      "exact_quote": "The Renal Lifecycle Trial cardiac imaging sub-studies will generate novel data on the effects of SGLT2-inhibition on cardiac structure and function in a population with advanced CKD, in whom SGLT2-inhibitor induced cardiovascular protection remains to be established.",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.95,
+      "stats": [],
+      "char_end": 1543,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0001",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:003",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 1356,
+      "claim_text": "The primary endpoint of STOP-HF-in-PD is the difference in left ventricular global longitudinal strain, a measure of cardiac function, after 6-months of dapagliflozin compared to placebo.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0003:f226597bb24b",
+      "exact_quote": "The primary endpoint of STOP-HF-in-PD is the difference in left ventricular global longitudinal strain, a measure of cardiac function, after 6-months of dapagliflozin compared to placebo.",
+      "section_type": "ABSTRACT",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.87,
+      "stats": [],
+      "char_end": 279,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0016",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:004",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 117,
+      "claim_text": "Other secondary objectives are the differences between dapagliflozin compared to placebo for additional echocardiographic parameters representative of HFpEF (i.e.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0022:db8e3dcddd81",
+      "exact_quote": "Other secondary objectives are the differences between dapagliflozin compared to placebo for additional echocardiographic parameters representative of HFpEF (i.e.",
+      "section_type": "OTHER",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.87,
+      "stats": [],
+      "char_end": 343,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0017",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:005",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 0,
+      "claim_text": "Secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters: non-indexed LVM, indexed left atrial volume, non-indexed left atrial volume, indexed left and right ventricular end-diastolic volume, indexed left and right ventricular end systolic volume, and ejection fraction.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0025:85642673a910",
+      "exact_quote": "Secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters: non-indexed LVM, indexed left atrial volume, non-indexed left atrial volume, indexed left and right ventricular end-diastolic volume, indexed left and right ventricular end systolic volume, and ejection fraction.",
+      "section_type": "OTHER",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.87,
+      "stats": [],
+      "char_end": 1393,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:006",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 1113,
+      "claim_text": "Prior HF trials reported that dapagliflozin increased 6MWT distance in HFpEF and improved KCCQ scores regardless of ejection fraction.",
+      "claim_type": "efficacy",
+      "section_id": "section:0034:e36452d7e1e5",
+      "exact_quote": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo [41], and a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction, findings consistent with the DELIVER trial [9,42].",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.71,
+      "stats": [],
+      "char_end": 830,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:007",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 547,
+      "claim_text": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+      "claim_type": "efficacy",
+      "section_id": "section:0034:e36452d7e1e5",
+      "exact_quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+      "section_type": "DISCUSSION",
+      "provider_tier": "L1"
+    },
+    {
+      "drugs": [],
+      "score": 0.71,
+      "stats": [],
+      "char_end": 341,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0019",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:008",
+      "degraded": false,
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 281,
+      "claim_text": "A P value of <. 05 is considered statistically significant.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0030:0609f66ffe6a",
+      "exact_quote": "A P value of < . 05 is considered statistically significant.",
+      "section_type": "OTHER",
+      "provider_tier": "L1"
     },
     {
       "drugs": [
@@ -32,21 +178,20 @@
       ],
       "score": 0.71,
       "stats": [],
-      "char_end": 830,
-      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:002",
+      "char_end": 1208,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0026",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:009",
       "degraded": false,
       "sig_flag": "not_applicable",
-      "strength": "weak",
-      "direction": "neutral",
-      "char_start": 547,
-      "claim_text": "The effects of SGLT2 inhibitors on LV-GLS in CKD or kidney failure remain unknown.",
-      "claim_type": "gap",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-      "exact_quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
+      "strength": "preliminary",
+      "direction": "positive",
+      "char_start": 853,
+      "claim_text": "In conclusion, the Renal Lifecycle Trial cardiac imaging substudies will establish the cardiac effects of SGLT2-inhibitors in patients lacking substantial kidney function and will generate novel data on the mechanisms underpinning the putative cardio-protective effects of SGLT2-inhibitors in this high-risk, yet understudied population with advanced CKD.",
+      "claim_type": "mechanism",
+      "section_id": "section:0034:e36452d7e1e5",
+      "exact_quote": "In conclusion, the Renal Lifecycle Trial cardiac imaging substudies will establish the cardiac effects of SGLT2-inhibitors in patients lacking substantial kidney function and will generate novel data on the mechanisms underpinning the putative cardio-protective effects of SGLT2-inhibitors in this high-risk, yet understudied population with advanced CKD.",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "live-llm"
+      "provider_tier": "L1"
     },
     {
       "drugs": [
@@ -56,7 +201,7 @@
       "stats": [],
       "char_end": 1058,
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:003",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:010",
       "degraded": false,
       "sig_flag": "not_applicable",
       "strength": "moderate",
@@ -64,11 +209,10 @@
       "char_start": 831,
       "claim_text": "Most ongoing advanced-CKD SGLT2 inhibitor trials assessing cardiac function focus on maintenance HD and do not use LV-GLS as the main cardiac outcome.",
       "claim_type": "limitation",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardiac function, focus exclusively on patients treated with maintenance HD (except for the DARE-ESKD-2 trial [38]) and do not include LV-GLS as a primary endpoint",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
@@ -76,7 +220,7 @@
       "stats": [],
       "char_end": 830,
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:004",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:011",
       "degraded": false,
       "sig_flag": "not_reported",
       "strength": "moderate",
@@ -84,11 +228,10 @@
       "char_start": 547,
       "claim_text": "Short-term studies have reported improved LV-GLS with SGLT2 inhibitors in patients with type 2 diabetes, heart failure, or subclinical cardiac dysfunction, but their effects on LV-GLS in chronic kidney disease or kidney failure remain unknown.",
       "claim_type": "efficacy",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown.",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
+      "provider_tier": "L1"
     },
     {
       "drugs": [
@@ -99,7 +242,7 @@
       "stats": [],
       "char_end": 1216,
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:005",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:012",
       "degraded": false,
       "sig_flag": "not_reported",
       "strength": "moderate",
@@ -107,11 +250,10 @@
       "char_start": 1113,
       "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT distance in patients with HFpEF versus placebo.",
       "claim_type": "comparison",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
@@ -119,7 +261,7 @@
       "stats": [],
       "char_end": 1341,
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:006",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:013",
       "degraded": false,
       "sig_flag": "not_reported",
       "strength": "moderate",
@@ -127,11 +269,10 @@
       "char_start": 1227,
       "claim_text": "A pooled DEFINE-HF and PRESERVED-HF analysis showed improved KCCQ scores regardless of ejection fraction.",
       "claim_type": "comparison",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
+      "provider_tier": "L1"
     },
     {
       "drugs": [
@@ -141,7 +282,7 @@
       "stats": [],
       "char_end": 2022,
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:007",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:014",
       "degraded": false,
       "sig_flag": "not_applicable",
       "strength": "moderate",
@@ -149,33 +290,10 @@
       "char_start": 1777,
       "claim_text": "SGLT2 inhibitors may preserve the peritoneal membrane and enhance ultrafiltration, but current observations remain inconsistent and need clinical validation.",
       "claim_type": "limitation",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "Preclinical studies suggest that SGLT2-inhibitors may preserve the peritoneal membrane and enhance ultrafiltration, thereby potentially extending PD technique survival, although these observations are inconsistent and require clinical validation",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
-    },
-    {
-      "drugs": [],
-      "score": 0.9,
-      "stats": [
-        "26 studies"
-      ],
-      "char_end": 518,
-      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:008",
-      "degraded": false,
-      "sig_flag": "not_applicable",
-      "strength": "moderate",
-      "direction": "neutral",
-      "char_start": 426,
-      "claim_text": "A meta-analysis of 26 studies found no significant change in LVMi in kidney transplant recipients after kidney transplantation.",
-      "claim_type": "limitation",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
-      "exact_quote": "meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation",
-      "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
@@ -185,7 +303,7 @@
       ],
       "char_end": 706,
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:009",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:015",
       "degraded": false,
       "sig_flag": "not_applicable",
       "strength": "moderate",
@@ -193,11 +311,10 @@
       "char_start": 415,
       "claim_text": "Evidence on post-transplant LVMi change remains limited by methodological weaknesses in the included studies.",
       "claim_type": "limitation",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
+      "provider_tier": "L1"
     },
     {
       "drugs": [],
@@ -205,7 +322,7 @@
       "stats": [],
       "char_end": 1140,
       "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
-      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:010",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:016",
       "degraded": false,
       "sig_flag": "not_applicable",
       "strength": "moderate",
@@ -213,15 +330,14 @@
       "char_start": 708,
       "claim_text": "Prior randomized trials of MRI-measured LVMi in type 2 diabetes with or without heart failure reported mixed results, with some showing improvement and others no significant effect.",
       "claim_type": "limitation",
-      "section_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034",
+      "section_id": "section:0034:e36452d7e1e5",
       "exact_quote": "Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed results; some trials (e.g. EMPA-HEART CardioLink-6 [29], SUGAR-DM-HF [48], and DAPA-LVH [28]) reported SGLT2-inhibition induced improvements in LVMi, others (e.g. REFORM [49], and EMPA-HEART 2 CardioLink-7 [50]) found no significant effect",
       "section_type": "DISCUSSION",
-      "provider_tier": "L1",
-      "extraction_method": "posthoc-heuristic"
+      "provider_tier": "L1"
     }
   ],
   "summary": {
-    "claim_count": 10
+    "claim_count": 16
   },
   "authority": {
     "mode": "db_projection",
@@ -229,6 +345,6 @@
     "phase": "phase1",
     "artifact_name": "paper/9e4e43f4-9eb4-4a00-b531-bce32dac7826/extraction",
     "projection_source": "phase1.paper_extractions",
-    "generated_at": "2026-04-01T02:11:49Z"
+    "generated_at": "2026-04-11T17:03:40Z"
   }
 }

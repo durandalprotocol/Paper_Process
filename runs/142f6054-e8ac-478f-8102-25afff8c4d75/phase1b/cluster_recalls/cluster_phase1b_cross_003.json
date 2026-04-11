@@ -2,43 +2,43 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.76,
+      "score": 0.763,
       "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+      "source_id": "section:0100:8eb7aabadce1"
     },
     {
       "type": "chunk",
-      "score": 0.713,
-      "content": "Due to diDerent evaluation score systems and inconsistent definitions applied for the measurement of medication adherence, we did not conduct meta-analysis for medication adherence. Ten out of 18 studies showed a beneficial eDect of mobile phone text messaging for medication adherence compared to usual care, whereas the other eight studies showed either a reduction or no diDerence in medication adherence with text messaging compared to usual care. Overall, the evidence is very uncertain about the eDects of mobile phone text messaging for medication adherence when compared to usual care.",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0002",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:012"
-    },
-    {
-      "type": "chunk",
-      "score": 0.712,
+      "score": 0.71,
       "content": "Due to limited evidence, we are uncertain if text messaging reduces medication adherence, fatal and non-fatal cardiovascular events, and combined cardiovascular events in people with cardiovascular diseases when compared to usual care. Furthermore, text messaging may result in little or no eDect on low-density lipoprotein cholesterol, blood pressure, and heart rate compared to usual care. The included studies were of low methodological quality, and no studies assessed the eDects of text messaging in low-income countries or beyond the 12-month follow-up. Long-term and high-quality randomised trials are needed, particularly in low-income countries.",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0008",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:019"
+      "source_id": "section:0019:fdd35c878dc7"
     },
     {
       "type": "chunk",
-      "score": 0.687,
+      "score": 0.709,
+      "content": "Due to diDerent evaluation score systems and inconsistent definitions applied for the measurement of medication adherence, we did not conduct meta-analysis for medication adherence. Ten out of 18 studies showed a beneficial eDect of mobile phone text messaging for medication adherence compared to usual care, whereas the other eight studies showed either a reduction or no diDerence in medication adherence with text messaging compared to usual care. Overall, the evidence is very uncertain about the eDects of mobile phone text messaging for medication adherence when compared to usual care.",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0002",
+      "source_id": "section:0012:877140e8f9bc"
+    },
+    {
+      "type": "chunk",
+      "score": 0.686,
       "content": "Text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (odds ratio 0.83,95% confidence interval (CI) 0.47 to 1.45;4 studies, 1654 participants; low-certainty evidence).",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0003",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:013"
+      "source_id": "section:0013:ec5226c4359d"
     },
     {
       "type": "table",
-      "score": 0.686,
+      "score": 0.68,
       "content": "Comparison: usual care Columns: Outcomes, Anticipated absolute effects, Relative effect (95% CI), No. of partici- pants (studies), Certainty of the evidence (GRADE) Outcomes=Risk with usual care; Anticipated absolute effects=Risk with text messaging interven- tions Outcomes=Medication adherence (self-reported adherence, questionnaire, tablet counts, medication event monitoring systems, pharm- macy prescription data) Follow-up: range 1 to 12 months; Anticipated absolute effects=10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as pres",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029"
+      "source_id": "section:0029:d5f704f2428f"
     },
     {
       "type": "chunk",
@@ -46,39 +46,39 @@
       "content": "We found very low-certainty evidence that text messaging may have little to no eDect on combined CVD events. Only one study reported combined CVD events, and did not find evidence of a diDerence between groups.",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0005",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:015"
+      "source_id": "section:0015:8fac50d7229d"
     },
     {
       "type": "chunk",
-      "score": 0.67,
+      "score": 0.669,
       "content": "We found very low-certainty evidence that text messaging may have little to no eDect on non-fatal cardiovascular events. Two studies reported non-fatal cardiovascular events, neither of which found evidence of a diDerence between groups.",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0004",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:014"
+      "source_id": "section:0014:73e430c59095"
     },
     {
       "type": "chunk",
-      "score": 0.664,
+      "score": 0.661,
       "content": "Text messaging may have little to no eDect on low-density lipoprotein cholesterol compared to usual care (mean diDerence (MD) −1.79 mg/ dL, 95% CI −4.71 to 1.12;8 studies, 4983 participants; very low-certainty evidence).",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0006",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:016"
+      "source_id": "section:0016:6ba5d59991a2"
     },
     {
       "type": "chunk",
-      "score": 0.651,
+      "score": 0.653,
       "content": "Meta-analysis for combined CVD event was not possible because of the lack of reported data. Based on one study, we found very low-certainty evidence that text messaging may have little to no eDect on combined CVD event. Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot).",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088"
+      "source_id": "section:0088:415b0f528571"
     },
     {
-      "type": "table",
+      "type": "chunk",
       "score": 0.644,
-      "content": "Comparison 1. Text messaging versus usual care Columns: Outcome or subgroup title, No. of studies, No. of partici-pants, Statistical method, Effect size Outcome or subgroup title=1.1 Fatal cardiovascular events; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Random, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.2 Fatal cardiovascular events: sensitivity analysis using fixed-effect model; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Fixed, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.3 Low-density lipoprotein cholesterol; No. of studies=8; No. of partici-pants=4983; Statistical method=Mean Difference (IV, Ran-dom, 95% CI); Effect size=-1.79 [-4.71,1.12]",
+      "content": "Meta-analysis using a random-eDects model found that text messaging may have little to no eDect on fatal cardiovascular events compared to usual care (OR 0.83,95% CI 0.47 to 1.45;12 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.1). When using a fixed-eDect model in our sensitivity analysis, the estimate was exactly the same as the results from a random-eDects model (OR 0.83,95% CI 0.47 to 1.45; | 2 = 0% ; 4 studies, 1654 participants; low-certainty evidence; Analysis 1.2).",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0080",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:254"
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0019",
+      "source_id": "section:0086:2d606f9475cc"
     }
   ],
   "claim_ids": [

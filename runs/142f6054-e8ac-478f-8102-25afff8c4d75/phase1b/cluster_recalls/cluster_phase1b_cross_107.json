@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.774,
-      "content": "Liraglutide 1.2mg demonstrated a comparable mean reduction in HbA1c levels relative to GLTs (mean difference: -0.09% , [95% CI: -0.28,0.11], p = 0.39 (Figure 4A). Statistically significant mean reductions were observed compared to OADs (mean difference: -0.24% , [95% CI: -0.45, -0.03], p = 0.02 (Figure 4B) and against the placebo arm, with a (mean difference of -1.05% , [95% CI: -1.15, -0.95], p < 0.00001 (Figure 4C). In subgroup analyses, liraglutide 1.2mg demonstrated significantly greater HbA1c reduction compared to DPP-4 inhibitors (mean difference: -0.27% ; 95% CI: -0.32 to -0.22; p < 0.00001 ) and SGLT2 inhibitors (mean difference: -0.36% ; 95% CI: -0.42 to -0.30; p < 3A 3B 3C 3D 3E 3F 3G 3H Figure 4 Liraglutide MA Forest Plots - Glycated Haemoglobin (HbA1c). (A) Liraglutide 1.2 mg v/s GLTs, (B) Liraglutide 1.2 mg v/s OAD, (C) Liraglutide 1.2 mg v/s Placebo, (D) Liraglutide 1.2 mg ",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0004",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
-    },
-    {
-      "type": "chunk",
-      "score": 0.742,
-      "content": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G). Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\)",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
-    },
-    {
-      "type": "chunk",
-      "score": 0.729,
-      "content": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38,12.45] (Figure 5A), with a comparable p -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59,7.64], p = 0.82 ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.23]; p < 0.00001 ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, p = 0.18 ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+      "score": 0.57,
+      "content": "A total of 209 healthy subjects were screened, of whom 50 were enrolled in the study, as depicted in Figure 1. Of these, 40 subjects received HBM9378 and 10 received placebo. Forty-eight subjects completed the study. One subject from Cohort 4 was found to be pregnant on Day 175 (with an estimated conception date on Day 136), underwent elective abortion on Day 179, and was subsequently withdrawn prematurely from the study on Day 188. Another subject from the placebo cohort was withdrawn due to an AE of ruptured ectopic pregnancy. The mean (SD) age of the enrolled subjects was 27 (5.3) years, ranging from 20 to 41 years. Among the subjects, 70.0% were male and 30.0% were female, all were of Asian descent. Regarding smoking status, 48 subjects (96.0%) were never smokers while 2 subjects (4.0%) were former smokers. Demographics and baseline characteristics are presented in Table 2, all group",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0006",
+      "source_id": "section:0012:e71d69ff44a0"
     },
     {
       "type": "table",
-      "score": 0.696,
-      "content": "Figure 5 Continued. Columns: Study or Subgroup, Liraglutide 1.8 mg, Mean, GLTs, Total, Weight, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; Mean=Total; GLTs=SD; Total=Total Study or Subgroup=3.4.1 Liraglutide 1.8 mg vs Sultonylureas Study or Subgroup=Nauck et al 2009 (Glimepiride); Liraglutide 1.8 mg=-30.63; Mean=1.8; GLTs=242; Total=-19.82; Weight=1.26; Mean difference IV, Random, 95% CI=242; Mean difference IV, Random, 95% CI=20.0%; -10.81 [-11.09, -10.53]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0040",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:021"
+      "score": 0.547,
+      "content": "Table 2 The Demographics and Baseline Characteristics Columns: , HBM9378 (SKB378), Placebo (N = 10), Total (N = 50) Cohort 1:20 mg (N = 8); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8); Placebo (N = 10)=Cohort 3:200 mg (N = 8); Total (N = 50)=Cohort 4:600 mg (N = 8); Cohort 5:900 mg (N = 8) Age (years) Mean (SD); HBM9378 (SKB378)=25 (3.3); Placebo (N = 10)=31 (6.8); Total (N = 50)=26 (6.0); 25 (2.0); 28 (5.6); 29 (5.3); 27 (5.3)",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0018",
+      "source_id": "section:0015:244732cd398a"
     },
     {
       "type": "chunk",
-      "score": 0.694,
-      "content": "The weight reduction efficacy of Liraglutide 1.2mg and 1.8mg was assessed across the comparator groups. When comparing Liraglutide 1.2mg to GLTs, OADs, and Placebo, the mean difference in weight reductions were -1.24kg ([95% CI: -2.93,0.46], p = 0.15), -2.46kg ([95% CI: -4.32, -0.60], p = 0.010) , and -0.75kg ([95% CI: -1.44, -0.06], p = 0.03) respectively. (Figure 3A-C) In subgroup analysis, Liraglutide 1.2mg showed significant weight reduction compared to DPP-4 inhibitors (-5.10kg [95% CI: -5.32, -4.88]; p < 0.00001) . In contrast, when compared with Other GLP-1 RA (semaglutide), liraglutide 1.2mg resulted in significant less weight reduction (+3.80kg [95% CI: 3.08,4.52]; p < 0.00001) . Additionally, there was a comparable reduction with sulfonylureas (-2.27kg [95% CI: -4.88,0.35]; p = 0.09) and SGLT2 inhibitors (-0.19kg [95% CI: -0.51,0.13]; p = 0.24) did not reach statistical signifi",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0002",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
+      "score": 0.547,
+      "content": "Healthy adults (18-50 years, BMI 18 - 28kg/m^2 ) meeting gender-specific weight criteria ( 50 kg for males; 45 kg for females) were recruited. All subjects were assessed as healthy based on normal or clinically insignificant findings from required examinations, as determined by the investigator. Exclusion criteria included: a history of allergic or hypersensitivity reactions, any clinically significant concomitant disease as determined by the investigator; clinical signs of active infection at screening; history of organ transplantation; receipt of immunosuppressive therapy (except topical glucocorticoids) within 6 months prior to randomization; previous exposure to any biological therapy or participation in other clinical trials with study drug administration within 90 days or 5 half-lives of the study drug prior to randomization; use of prescription drugs, health products, herbal suppl",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0001",
+      "source_id": "section:0004:9efbef3a13ee"
     },
     {
-      "type": "table",
-      "score": 0.689,
-      "content": "2D Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Mean difference, Mean difference Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Mean difference=Mean; Mean difference=SD; Total; Weight; IV, Random, 95% CI; IV, Random, 95% CI Study or Subgroup=6.1.1 Liraglutide 1.2 mg vs DPP4i Study or Subgroup=C J Li et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-6; GLTs=0.75; Mean difference=68; Mean difference=-0.9; 0.55; 68; 20.1%; -5.10 [-5.32, -4.88]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0022",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:015"
-    },
-    {
-      "type": "table",
-      "score": 0.682,
-      "content": "3D Columns: Study or Subgroup, Liraglutide 1.2 mg, GLTs, Mean difference IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.2 mg=SD; GLTs=Total; Mean difference IV, Random, 95% CI=Mean; Mean difference IV, Random, 95% CI=SD; Total; Weight Study or Subgroup=4.1.1 Liraglutide 1.2 mg vs DPP4i Study or Subgroup=C J Li et al 2014 (Vildagliptin); Liraglutide 1.2 mg=-1.5; GLTs=0.16; Mean difference IV, Random, 95% CI=68; Mean difference IV, Random, 95% CI=-1.23; 0.12; 68; 20.3%; -0.27 [-0.32, -0.22]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0030",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+      "type": "figure",
+      "score": 0.513,
+      "content": "Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical examination, vital signs, ECG, lab safety parameter Figure type: other",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0024",
+      "source_id": "section:0013:fe9069ca6178"
     },
     {
       "type": "chunk",
-      "score": 0.676,
-      "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+      "score": 0.49,
+      "content": "Exposure to HBM9378 is summarized in Table 3. All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing. Subjects in Cohorts 1,2 and 3 were followed for 107 to 115 days post-injection, while those in Cohorts 4 and 5 were followed for 188 to 225 days. Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0007",
+      "source_id": "section:0013:fe9069ca6178"
     },
     {
       "type": "chunk",
-      "score": 0.671,
-      "content": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:023"
+      "score": 0.481,
+      "content": "Notes: ADA positive is defined as subjects with at least one positive ADA. Treatment-Enhanced ADA is defined as subjects who had a baseline-positive ADA results and at least one enhanced result (greater than 4-fold of baseline-positive ADA titer) at any time after first drug administration. Treatment-Induced ADA is defined as subjects who had a baseline-negative ADA results and at least one positive ADA results at any time after first drug administration. ADA negative is defined as subjects with all ADA negative results. Abbreviation: ADA, anti-drug antibody. A limitation of this study is the inability to evaluate biomarkers of disease activity due to enrollment of healthy subjects. Additionally, a gender imbalance (approximately 70% male), and the enrolled population was predominately young (mean age approximately 27 years), potentially reducing age-related variability and limiting extr",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0015",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "chunk",
+      "score": 0.472,
+      "content": "A total of 1337 participants were included in the fnal analysis, with 669 ( 50.03% ) in the control group and 668 ( 49.96% ) in the test group. Baseline characteristics showed a mean age of 62.4312.61 years, with an obesity prevalence of 33.96% . Circumcision was reported in 4.94% of participants. At enrollment, the New York Heart Association (NYHA) functional classifcation was predominantly Class II ( 87.51% ) ). Heart failure classifcation was primarily preserved ejection fraction (HFpEF, 45.50% ), followed by reduced ejection fraction (HFrEF, 40.39% ). Comorbidities included type 2 diabetes mellitus ( 34.18% ) , urinary tract obstructive disease ( 38.37% ) , and chronic renal insufciency ( 17.13% ) . Comparability analysis demonstrated no statistically signifcant diferences in baseline characteristics between the control and test groups P > 0.05 for all variables), confrming good base",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0009",
+      "source_id": "section:0019:79473453d40b"
     },
     {
       "type": "table",
-      "score": 0.658,
-      "content": "3H Columns: Study or Subgroup, Liraglutide 1.8 mg, GLTs, Weight, IV, Random, 95% CI, Mean difference IV, Random, 95% CI Study or Subgroup=Mean; Liraglutide 1.8 mg=SD; GLTs=Total; Weight=Mean; IV, Random, 95% CI=SD; Mean difference IV, Random, 95% CI=Total Study or Subgroup=5.6.1 Liraglutide 1.8 mg vs DPP4i Study or Subgroup=Charbonnel et al 2013 (Sitagliptin); Liraglutide 1.8 mg=-1.4; GLTs=0.1; Weight=327; IV, Random, 95% CI=-1.3; Mean difference IV, Random, 95% CI=0.1; 326; 11.9%; -0.10 [-0.12, -0.08]",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0034",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
+      "score": 0.426,
+      "content": "Table 1 Baseline quantifcation Columns: Variant, (Grand) total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Age (years); (Grand) total=62.43 ± 12.61; Control group (n = 669)=62.22 ± 12.63; Test group (n = 668)=62.64 ± 12.60; Statistic=t = -0.61; P=0.543 Variant=Obese; Statistic=χ²=0.13; P=0.714 Variant=No; (Grand) total=883 (66.04); Control group (n = 669)=445 (66.52); Test group (n = 668)=438 (65.57)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0020",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "chunk",
+      "score": 0.414,
+      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
+      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
+      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
+      "source_id": "section:0018:15f59261bd91"
+    },
+    {
+      "type": "chunk",
+      "score": 0.408,
+      "content": "The current study presents the most recent updates on semaglutide in patients with different underlying conditions. However, there are several limitations. Inherent heterogeneity was also present due to the presence of different antidiabetic medications, baseline BMI, and other comorbidities. Although the present study reports substantial heterogeneity, | ² , a surrogate measure of absolute heterogeneity, has been shown to be artificially inflated in studies of larger sample sizes.55 A large sample from the studies originated from North America, for which our results should be interpreted with caution. As this is a metadata approach, subgroup analysis required beyond the information presented in the included trials is limited. Furthermore, the present study was unable to account for other factors that might mitigate or aggravate the effect of semaglutide. For instance, the different dose",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0014",
+      "source_id": "section:0018:374aeb2d2e68"
     }
   ],
   "claim_ids": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:008"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:005"
   ],
   "cluster_id": "phase1b:cross:107",
   "source_papers": [
-    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
   ]
 }

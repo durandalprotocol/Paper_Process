@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.741,
-      "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+      "score": 0.817,
+      "content": "If a participant regains > 2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+      "source_id": "section:0019:cabb968f1d72"
     },
     {
       "type": "chunk",
-      "score": 0.717,
-      "content": "Semaglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2021 and is administered subcutaneously once weekly. In adults with overweight or obesity: • Body weight (kg): Semaglutide probably results in a large reduction in body weight, by about 12.3 k g on average (mean difference 12.27 kg lower; 95% CI 12.77 to 12.62 lower; moderate certainty; 7 studies, n = 4051 ), • Body weight ( % ) : Semaglutide probably results in a large reduction in body weight, corresponding to an 8.6% to point greater loss in body weight (mean difference 8.61% points lower; 95% CI 8.84 to 8.37 lower; low certainty; 2 studies, n = 15,225 , ). • Weight loss 5% : Semaglutide probably results in a lar",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0012",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:020"
+      "score": 0.748,
+      "content": "Stepped-food Reintroduction: (Weeks 12-20). During the first 8 weeks of the weight loss maintenance phase, participants will start steppedfood reintroduction. Participants will meet with study dietitians every 2 weeks to replace 1 of their daily TDR products with a heart-healthy plant-based meal or snack providing an additional \u0001300 kcal that aligns with the pillars of the Portfolio Diet. Participants will be supported to reach their individualised weight maintenance calorie goals calculated using the Mifflin St. Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial. Participants will begin the Portfolio Diet",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
+      "source_id": "section:0018:ffacd18ec5c3"
+    },
+    {
+      "type": "figure",
+      "score": 0.745,
+      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product p Figure type: other",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0018",
+      "source_id": "section:0018:ffacd18ec5c3"
     },
     {
       "type": "chunk",
-      "score": 0.713,
-      "content": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a subst",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:008"
+      "score": 0.704,
+      "content": "Program to support sustainable dietary changes. They will be instructed to continue taking the psyllium-based fibre and plant sterol supplements, and flax oil and complete multivitamin to maintain nutrition adequacy. Food baskets containing some plant-based foods will be delivered to participants every 4 weeks. Participants will attend on-site clinic visits every 2 weeks and continue to be monitored by study dietitians (with review of food records and checklists) and physicians. Participants who elect to continue the TDR beyond the 12 weeks will initiate the stepped-food reintroduction phase at the end of their TDR (up to week 20). Full-food Diet (Weeks 20-52). In the full-food diet phase, participants will be advised to continue the Portfolio Diet Program, following the Portfolio Diet, high in plant protein (total protein, 1.2 \\ g/k g body weight), low glycemic index (GI <55 on a glucos",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0008",
+      "source_id": "section:0018:ffacd18ec5c3"
     },
     {
       "type": "chunk",
-      "score": 0.71,
-      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
-    },
-    {
-      "type": "chunk",
-      "score": 0.693,
-      "content": "3,264 studies. After removing duplicates, 2,597 articles were included in the screening process. After the removal of 2,142 studies (the studies were not RCTs or not related to the outcomes required for the analysis), 455 full-text studies were assessed for eligibility. In total, 33 articles were included in the meta-analysis after 422 studies were further excluded for not meeting the inclusion criteria after detailed scrutiny (Figure 1). The outcomes of 21,023 patients using semaglutide were extracted from these studies, and the mean time from study enrollment to last follow-up was 59 weeks. Overall, the included studies focused on the efficacy of semaglutide in total body weight reduction and HbA1c reduction in patients with obesity and T2DM, respectively. The summarized characteristics of each study can be found in Table S2. The complete risk of bias in the included trials was low acr",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:011"
-    },
-    {
-      "type": "chunk",
-      "score": 0.689,
-      "content": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studi",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
-    },
-    {
-      "type": "chunk",
-      "score": 0.689,
-      "content": "A pooled proportion was performed to assess those who did not achieve weight reduction in patients with obesity and patients with T2DM. The dose of semaglutide standardized for this analysis was 2.4 ~ m g in patients without T2DM and 1 mg in patients with T2DM.11-19 Among the patients without T2DM, 14.1% 95% confidence interval [CI]: 12.2-16.2; I 2:44.7% ) and 30.1% 95% CI: 25.6-35.0; I 2:81.6% ) did not achieve 25% or 210% weight reduction. Lastly, among the patients with T2DM, 46.1% 95% CI: 42.9-49.3; I 2:76.4% ) did not achieve 25% weight reduction (Table 1). Subsequently, the proportion of patients who did not achieve 15% and 20% weight reduction was evaluated, with results ranging between 50% - 70% in patients without T2DM and 90% - 95% in patients with T2DM (Table S4). Only one study had assessed patients with obesity and T2DM (STEP 2) treated with 2.4 m g of semaglutide and report",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0004",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:012"
+      "score": 0.701,
+      "content": "During the first 12 weeks, participants will be instructed by study dietitians to consume 4 plant-based calorie-restricted TDR products per day using either Optifast (Nestlé), Ensure® Plant-Based Protein Nutrition Shake (Abbott, Columbus, OH), or Vega (Vega) products. Nestle and Abbott TDR products are not available in Canada, and a Temporary Marketing Approval will be obtained from Health Canada. A psyllium-based fibre (Metamucil, Procter & Gamble) and plant sterol supplement (Cardiosmile, Mantra Pharma Inc) will be provided, as well as a flax oil and complete multivitamin to ensure nutrient adequacy. This will provide participants with approximately 830-920 kcal/day ( 36 - 40% energy protein, 39 - 47% energy carbohydrate, 30 ~ g/d dietary fibre, 22 - 28% energy fat). Participants will be advised to drink at least 2 L (8 cups) of calorie-free fluid daily. All TDR products and supplement",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0005",
+      "source_id": "section:0017:241db65219e7"
     },
     {
       "type": "chunk",
       "score": 0.688,
-      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011"
+      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants wil",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
+      "source_id": "section:0018:ffacd18ec5c3"
     },
     {
       "type": "chunk",
-      "score": 0.67,
-      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+      "score": 0.555,
+      "content": "The ILI will consist of a 12-week weight loss phase using a plantbased TDR, followed by a 40-week weight loss maintenance phase beginning with an 8-week stepped-food reintroduction on a plantbased diet. Plant-based diets can encompass a spectrum of dietary patterns50 where foods of animal origin are completely or mostly excluded.51 For this study, the plant-based intervention will be based on the Portfolio Diet as it provides a quantitative framework for the intake of plant-based foods, particularly for protein. The core pillars of the Portfolio Diet are plant protein (50 g/day from soy and/or dietary pulses), nuts and seeds ( 45 \\ g/d a y ) , viscous fibre (20 g/day), plant sterols ( 2 ~ g/d a y ) , and monounsaturated fatty acids ( 45 \\ g/d a y ) . The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has be",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
+      "source_id": "section:0016:0de93c92881e"
     },
     {
-      "type": "figure",
-      "score": 0.668,
-      "content": "Figure3.Thepercentage ofpeople who lost weight after taking either semaglutide or other agents Figure 3. The percentage of people who lost weight after taking either semaglutide or other agents. CI = confidence interval. Figure type: other",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0017",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
+      "type": "chunk",
+      "score": 0.523,
+      "content": "Figure 3 presents an overview of the plant-based ILI. Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up. They will receive phone calls at day 3 and week 3 for additional support. F I G U R E 2 Recruitment flow diagram for the REPAIR trial. Participants progress from advertisements and eligibility screening through consent, interviews, and a run-in period before randomisation to the intervention group ( n = 80 ) ) or control group ( n = 80 ) .a Selfadministered questionnaire; b Questionnaire completed with the help of the study staff.",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0003",
+      "source_id": "section:0014:014e2966be72"
+    },
+    {
+      "type": "chunk",
+      "score": 0.499,
+      "content": "Aims: As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting 15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population. Materials and Methods: The REPAIR trial is a prospective, randomised, 2-arm, openlabel, blinded-endpoint efficacy trial. Participants will include 160 adults with ",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "source_id": "section:0004:c5b0cdfa7e82"
+    },
+    {
+      "type": "chunk",
+      "score": 0.488,
+      "content": "Landmark studies have demonstrated that dietary ILIs produce remission rates through weight loss, with uptake in health services. The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and T A B L E 2 Sample size. sustainable remission in the Canadian context, the intervention may be scalable within the publi",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
+      "source_id": "section:0031:8b84fc6be4af"
     }
   ],
   "claim_ids": [
-    "6b096273-6ddd-406f-838d-753be2b99ff0:claim:001"
+    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009"
   ],
   "cluster_id": "phase1b:cross:060",
   "source_papers": [
-    "6b096273-6ddd-406f-838d-753be2b99ff0"
+    "43f27450-d478-44c8-a971-ab65e99e00b4"
   ]
 }

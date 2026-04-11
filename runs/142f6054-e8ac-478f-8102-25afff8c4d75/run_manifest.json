@@ -1,7 +1,7 @@
 {
   "run_id": "142f6054-e8ac-478f-8102-25afff8c4d75",
   "created_at": "2026-04-01T02:06:55Z",
-  "updated_at": "2026-04-01T04:03:44Z",
+  "updated_at": "2026-04-11T17:07:53Z",
   "workspace_root": "runs/142f6054-e8ac-478f-8102-25afff8c4d75",
   "input_root": "paper-assets",
   "paper_manifest_path": "runs/142f6054-e8ac-478f-8102-25afff8c4d75/paper-manifest.json",
@@ -22,10 +22,10 @@
         "model": "gpt-5.4-mini-L",
         "config_source": "repo_credentials",
         "sdk_family": "openai-compatible",
-        "sdk_reason": "Provider/base_url matches an OpenAI-compatible API surface.",
-        "request_mode": "chat.completions",
-        "request_path": "/chat/completions",
-        "transport_surface": "openai-compatible/chat.completions",
+        "sdk_reason": "Provider family is pinned to the OpenAI-compatible SDK for L1/L2/embedding runtime unification.",
+        "request_mode": "responses",
+        "request_path": "/responses",
+        "transport_surface": "openai-compatible/responses",
         "model_role": "L1",
         "base_url_present": true,
         "api_key_present": true,
@@ -41,10 +41,10 @@
         "model": "gpt-5.4-L",
         "config_source": "repo_credentials",
         "sdk_family": "openai-compatible",
-        "sdk_reason": "Provider/base_url matches an OpenAI-compatible API surface.",
-        "request_mode": "chat.completions",
-        "request_path": "/chat/completions",
-        "transport_surface": "openai-compatible/chat.completions",
+        "sdk_reason": "Provider family is pinned to the OpenAI-compatible SDK for L1/L2/embedding runtime unification.",
+        "request_mode": "responses",
+        "request_path": "/responses",
+        "transport_surface": "openai-compatible/responses",
         "model_role": "L2",
         "base_url_present": true,
         "api_key_present": true,
@@ -236,7 +236,7 @@
               "priority_chunk_count": 12,
               "claim_count": 13,
               "evidence_count": 13,
-              "entity_count": 9
+              "entity_count": 10
             }
           }
         }
@@ -307,9 +307,9 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 12,
-              "claim_count": 16,
-              "evidence_count": 16,
-              "entity_count": 3
+              "claim_count": 18,
+              "evidence_count": 18,
+              "entity_count": 5
             }
           }
         }
@@ -380,8 +380,8 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 12,
-              "claim_count": 9,
-              "evidence_count": 9,
+              "claim_count": 10,
+              "evidence_count": 10,
               "entity_count": 3
             }
           }
@@ -453,9 +453,9 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 7,
-              "claim_count": 10,
-              "evidence_count": 10,
-              "entity_count": 9
+              "claim_count": 13,
+              "evidence_count": 13,
+              "entity_count": 10
             }
           }
         }
@@ -528,8 +528,8 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 12,
-              "claim_count": 12,
-              "evidence_count": 12,
+              "claim_count": 17,
+              "evidence_count": 17,
               "entity_count": 7
             }
           }
@@ -606,9 +606,9 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 10,
-              "claim_count": 10,
-              "evidence_count": 10,
-              "entity_count": 14
+              "claim_count": 16,
+              "evidence_count": 16,
+              "entity_count": 15
             }
           }
         }
@@ -679,9 +679,9 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 10,
-              "claim_count": 12,
-              "evidence_count": 12,
-              "entity_count": 1
+              "claim_count": 13,
+              "evidence_count": 13,
+              "entity_count": 2
             }
           }
         }
@@ -752,9 +752,9 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 12,
-              "claim_count": 18,
-              "evidence_count": 18,
-              "entity_count": 6
+              "claim_count": 17,
+              "evidence_count": 17,
+              "entity_count": 8
             }
           }
         }
@@ -825,9 +825,9 @@
             "failures": [],
             "metrics": {
               "priority_chunk_count": 11,
-              "claim_count": 10,
-              "evidence_count": 10,
-              "entity_count": 8
+              "claim_count": 16,
+              "evidence_count": 16,
+              "entity_count": 9
             }
           }
         }
@@ -981,6 +981,7 @@
         "runs/142f6054-e8ac-478f-8102-25afff8c4d75/papers/d9d50700-a37f-4efe-857a-06d0ef06ca1c/phase1/extraction.json",
         "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase1/phase1b.json",
         "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase1/phase1c.json",
+        "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase1/phase1n.json",
         "runs/142f6054-e8ac-478f-8102-25afff8c4d75/graph/phase1/phase1d.json",
         "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/017e8499-ef4b-4594-a8b9-41f53cb4e00a/raw_claims.json",
         "runs/142f6054-e8ac-478f-8102-25afff8c4d75/phase1a/papers/047df938-9adf-4249-b4ff-f329659c4149/raw_claims.json",
@@ -1103,7 +1104,7 @@
       "papers_failed_gate": 0
     },
     "phase1": {
-      "duration_sec": 367.021,
+      "duration_sec": 318.69,
       "paper_count": 10,
       "papers_completed": 10,
       "papers_failed_gate": 0
@@ -1125,29 +1126,31 @@
     "paper_max": 5,
     "paper_avg": 3.826,
     "chunk_max": 12,
-    "chunk_avg": 5.167,
+    "chunk_avg": 6.467,
     "llm_peak_inflight": 12
   },
   "llm_stats": {
     "attempted": 110,
     "success": 110,
     "failed": 0,
-    "retried": 0,
-    "p95_latency_ms": 18774
+    "retried": 13,
+    "p95_latency_ms": 5663
   },
   "embedding_stats": {
-    "attempted": 511,
+    "attempted": 534,
     "batched_calls": 17,
     "single_calls": 0,
     "fallback_count": 0,
     "transport_surface": "openai-compatible/embeddings",
     "degraded": false,
-    "error": ""
+    "error": "",
+    "cache_hits": 9,
+    "cache_misses": 149
   },
   "invalid_run": false,
   "blocked_after_phase": null,
   "gate_failures": [],
-  "gate_message": "Phase3 hard gate evaluation completed.",
+  "gate_message": "Phase1 hard gate evaluation completed.",
   "run_control": {
     "authority_mode": "db_progress",
     "authority_source": "meta.runs",

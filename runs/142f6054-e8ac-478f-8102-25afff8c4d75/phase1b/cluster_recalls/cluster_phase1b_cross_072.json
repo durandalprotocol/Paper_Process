@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.617,
-      "content": "study also reported that the proportion of participants with low adherence at two-month follow-up was 16.1% in the intervention group and 58.1% in the control group. Park 2014a, with the shortest follow-up of 30 days and 28 participants analysed in each group, reported a baseline MMAS-8 score of 6.20 (SD 1.66) for the intervention group and 5.85 (SD 2.10) for the control group. At follow-up, the score had risen for both groups, but was higher for the control group at 6.73 (SD 1.49) than for the intervention group at 6.43 (SD 1.22) (no P value reported). Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ). Passaglia 2021 reported no diDerence in the proportion of participants who adhered to the medications between intervention ( 88% ) and control ",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0016",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
+      "score": 0.747,
+      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "source_id": "section:0011:5f1f6260cdc3"
     },
     {
       "type": "chunk",
-      "score": 0.553,
-      "content": "Several limitations should be acknowledged. First, the single-blind design may introduce performance bias as participants were aware of their group allocation. Second, compliance with the cleaning intervention was assessed through self-report, which may be subject to recall bias. Tird, the study was conducted exclusively in Chinese male patients, potentially limiting generalizability to other populations. Fourth, the 1-year follow-up period may not capture long-term adherence patterns. Fifth, we did not assess the economic impact or quality of life measures related to the intervention. Finally, the diference between intervention and control groups may appear modest, requiring larger studies to confrm clinical signifcance.",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0018",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:024"
+      "score": 0.72,
+      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "source_id": "section:0010:98b271804410"
     },
     {
       "type": "chunk",
-      "score": 0.529,
-      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022"
+      "score": 0.705,
+      "content": "Semaglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2021 and is administered subcutaneously once weekly. In adults with overweight or obesity: • Body weight (kg): Semaglutide probably results in a large reduction in body weight, by about 12.3 k g on average (mean difference 12.27 kg lower; 95% CI 12.77 to 12.62 lower; moderate certainty; 7 studies, n = 4051 ), • Body weight ( % ) : Semaglutide probably results in a large reduction in body weight, corresponding to an 8.6% to point greater loss in body weight (mean difference 8.61% points lower; 95% CI 8.84 to 8.37 lower; low certainty; 2 studies, n = 15,225 , ). • Weight loss 5% : Semaglutide probably results in a lar",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0012",
+      "source_id": "section:0020:837754bcbe7e"
     },
     {
       "type": "chunk",
-      "score": 0.525,
-      "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
-    },
-    {
-      "type": "table",
-      "score": 0.524,
-      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month, -, Categori-cal, 6 months, 377, 98.2%, 350, 92.1%, Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001 Bermon 2021; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=Medication adherence; -=Medica-tion Adher-ence Re-report Scale-5 (high score indicates better adherence); Categori-cal=Continu-ous; 6 months=1 month; 377=462; 98.2%=Mean dif-ference (SD) = -0.02 (3.4); 350=468; 92.1%=Mean dif-ference (SD) = 0.2 (3.7); Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001=Adjusted mean difference -0.01,95% CI -0.40 to 0.40; P = 0.96 Subjective medica-tion intake compli-ance; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=-; -=",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0102",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
-    },
-    {
-      "type": "table",
-      "score": 0.521,
-      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: Ni 2022, Medication non-adherence, 3-item, 5-point Voids Extent Scale (high score indicates worse adherence), Continuous, 3 months, 103, Mean difference (SD) = -1.58 (2.49), 93, Mean difference (SD) = -0.08 (3.15), The mean decrease in medication non-adherence score in the intervention group was greater than the mean decrease in the control group (P < 0.001). Ni 2022=Pandey 2017; Medication non-adherence=Average percentage of days covered during 12 months' follow-up; 3-item, 5-point Voids Extent Scale (high score indicates worse adherence)=Logbooks; Continuous=Categorical; 3 months=12 months; 103=17; Mean difference (SD) = -1.58 (2.49)=94% (95% CI 92 to 96); 93=16; Mean difference (SD) = -0.08 (3.15)=80% (95% CI 73 to 86); The mean decrease in medication non-adherence score in the intervention",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0106",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
-    },
-    {
-      "type": "table",
-      "score": 0.518,
-      "content": "Control group: usual care (secondary prevention as determined by the treating clinician) Columns: Outcomes, Primary outcome · self-reported medication adherence to the 5 classes of medications indicated for secondary prevention after ACS at 6 and 12 months (measured by asking participants to self-report on how many days in the past 30 days they missed taking a medication). Participants were defined as adherent if at both 6 and 12 months the proportion of indicated medications taken was > 80% (24/30 days in the preceding 1 month)). The 5 classes of medications were aspirin, beta-blocker, ACE(I)/ARB, statin, and antiplatelet. Outcomes=Secondary outcomes · proportion of participants adherent to separate drug classes at 6 and 12 months · LDL-C at 6 and 12 months (assessed by fasting blood sample) · blood pressure at 6 and 12 months · heart rate at 6 and 12 months · cardiovascular events at 6",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0041",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:219"
-    },
-    {
-      "type": "table",
-      "score": 0.516,
-      "content": "Table 2. Overview of the trial results for medication adherence Columns: Study, Outcome measure, Scale used/measure-tool, Continu-ous/cat-egorical data, Time point (months), Number in inter-vention group, Interv-vention group ef-fect, Number in control group, Control group ef-fect, Narrative results Study=Bae 2021; Outcome measure=Medication adherence; Scale used/measure-tool=6-item Modi- fied Morisky Scale (high score indi-; Continu-ous/cat-egorical data=Continu-ous; Time point (months)=6 months; Number in inter-vention group=377; Interv-vention group ef-fect=Median (IQR) = 5 (5 to 5); Number in control group=350; Control group ef-fect=Median (IQR) = 5 (5 to 5); Narrative results=Mean difference 0.07,95% CI -0.03 to 0.16; P = 0.19",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0101",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+      "score": 0.703,
+      "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.512,
-      "content": "The most commonly used method to assess medication adherence was survey. A total of 11 studies used validated surveys to measure medication adherence. Eight studies measured medication adherence with the validated eight-item Morisky Medication Adherence Scale (MMAS-8) (Bae 2021; Dale 2015a; Fang 2016; Kamal 2015; Khonsari 2015; Maddison 2021; Park 2014a; Ross 2021). MMAS-8 is a patient-reported metric and validated tool that is widely used in adherence research. Three studies used other validated surveys to measure medication adherence, including the three-item, five-point Voils Extent Scale (Ni 2022), Measurement of Adherence to Treatments (MAT) form (Passaglia 2021), and Medication Adherence Report Scale-5 (MARS-5) (Bermon 2021). Dale 2015a followed up 116 participants for six months and found that participants in the intervention group had a greater medication adherence score (mean di",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
+      "score": 0.694,
+      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "source_id": "section:0002:58c6d50d232e"
     },
     {
       "type": "chunk",
-      "score": 0.501,
-      "content": "In addition to the MMAS-8 score, Park 2014a used a medication event monitoring system (MEMS) (opening of the two electronic pill bottles provided a time-stamp corresponding with medication self-administration) to test for medication adherence, with the following results. Antiplatelet doses taken on schedule were 86.2% (SD 15.4) in the intervention group and 85.7% (SD 18.2) in the control group. For statins, 84.1% (SD 19.4) of doses were taken on schedule by the intervention group and 79.7% (SD 19.3) in the control group. The correct number of antiplatelet doses taken were 88.0% (SD 14.0) in the intervention group and 87.2% (SD 16.5) in the control group. For statins, the correct number of doses taken was 85.4% (SD 16.6) in the intervention group and 81.3% (SD 16.4) in the control group. Maddison 2021 provided an objective assessment of medication adherence at 24 and 52 weeks based on a m",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0017",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084"
+      "score": 0.688,
+      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "source_id": "section:0010:98b271804410"
+    },
+    {
+      "type": "chunk",
+      "score": 0.683,
+      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "source_id": "section:0009:120d51e0e5e6"
+    },
+    {
+      "type": "chunk",
+      "score": 0.677,
+      "content": "An initial search from Medline and Embase and an independent search yielded management and its associated metabolic comorbidities in the past decade. Among the many GLP-1 RAs introduced, semaglutide produced by Novo Nordisk was the major game changer to the metabolic disease industry. Initially approved for the management of T2DM, semaglutide was later approved for chronic weight management in patients with obesity and obesity-related complications, with or without T2DM. Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in oth",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
+      "source_id": "section:0011:e288632150d7"
+    },
+    {
+      "type": "chunk",
+      "score": 0.645,
+      "content": "Liraglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2014 and is administered subcutaneously once daily. In adults with overweight or obesity: • Weight loss 5% : Liraglutide may be associated with a large increase in the proportion achieving 5% weight loss (about 282 more per 1000;95% CI 19 to − 393 more; high certainty; 7 studies, n = 5239 _ . ). • Weight loss 10% : Liraglutide may be associated with a moderate increase in the proportion achieving 10% weight loss (about 186 more per 1000;95% CI 65 to 397 more; low certainty; 7 studies, n = 5239). • Weight loss 15% : Liraglutide may result in a small increase in the proportion achieving 15% weight loss (about 61 fewer",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0011",
+      "source_id": "section:0019:61ec361d9328"
+    },
+    {
+      "type": "chunk",
+      "score": 0.629,
+      "content": "Semaglutide represents a paradigm-shifting advancement in medicine with significant implications on the management of metabolic diseases. The efficacy in inducing sustained weight loss, enhancing glycemic control, and improving a spectrum of cardiometabolic risk factors is well established and continues to reshape clinical practice. However, while the therapeutic benefits are substantial, it is equally important to recognize that a significant proportion of patients may experience variable clinical responses or discontinue treatment due to AEs, even within the context of well-controlled RCTs. As such, a nuanced and comprehensive understanding of both the transformative potential and the clinical limitation of semaglutide is essential for guiding future research, optimizing patient selection, and maximizing long-term outcomes in the field of metabolic disease. Treating patients with subop",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0015",
+      "source_id": "section:0019:e26e1d12dcbc"
     }
   ],
   "claim_ids": [
-    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:003"
+    "6b096273-6ddd-406f-838d-753be2b99ff0:claim:011"
   ],
   "cluster_id": "phase1b:cross:072",
   "source_papers": [
-    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+    "6b096273-6ddd-406f-838d-753be2b99ff0"
   ]
 }

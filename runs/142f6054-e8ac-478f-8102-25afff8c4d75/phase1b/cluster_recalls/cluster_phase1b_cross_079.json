@@ -2,87 +2,87 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.565,
-      "content": "study also reported that the proportion of participants with low adherence at two-month follow-up was 16.1% in the intervention group and 58.1% in the control group. Park 2014a, with the shortest follow-up of 30 days and 28 participants analysed in each group, reported a baseline MMAS-8 score of 6.20 (SD 1.66) for the intervention group and 5.85 (SD 2.10) for the control group. At follow-up, the score had risen for both groups, but was higher for the control group at 6.73 (SD 1.49) than for the intervention group at 6.43 (SD 1.22) (no P value reported). Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ). Passaglia 2021 reported no diDerence in the proportion of participants who adhered to the medications between intervention ( 88% ) and control ",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0016",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
-    },
-    {
-      "type": "chunk",
-      "score": 0.478,
-      "content": "Several limitations should be acknowledged. First, the single-blind design may introduce performance bias as participants were aware of their group allocation. Second, compliance with the cleaning intervention was assessed through self-report, which may be subject to recall bias. Tird, the study was conducted exclusively in Chinese male patients, potentially limiting generalizability to other populations. Fourth, the 1-year follow-up period may not capture long-term adherence patterns. Fifth, we did not assess the economic impact or quality of life measures related to the intervention. Finally, the diference between intervention and control groups may appear modest, requiring larger studies to confrm clinical signifcance.",
+      "score": 0.691,
+      "content": "Patients’ beliefs about dapaglifozin were assessed by cardiovascular physicians using the Beliefs about Medicines Questionnaire-Specifc (BMQ-Specifc) before the study began and after the 1-year clinical period. Te BMQ-Specifc comprises two dimensions: beliefs about medication necessity and beliefs about medication concerns, refecting the patient’s perceived beneft-risk balance of treatment. Te questionnaire includes 10 items scored on a 5-point Likert scale, ranging from 1 (“Strongly Disagree”) to 5 (“Strongly Agree”). Each dimension is scored between 5 and 25 points. Te total score is calculated as the necessity score minus the concern score, ranging from - 20 to 20. A positive total score indicates that the patient perceives the necessity of medication as outweighing their concerns, with higher scores refecting stronger belief in the medication [14,15].",
       "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0018",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:024"
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0006",
+      "source_id": "section:0014:5936f3cad2a1"
     },
     {
       "type": "chunk",
-      "score": 0.464,
-      "content": "The most commonly used method to assess medication adherence was survey. A total of 11 studies used validated surveys to measure medication adherence. Eight studies measured medication adherence with the validated eight-item Morisky Medication Adherence Scale (MMAS-8) (Bae 2021; Dale 2015a; Fang 2016; Kamal 2015; Khonsari 2015; Maddison 2021; Park 2014a; Ross 2021). MMAS-8 is a patient-reported metric and validated tool that is widely used in adherence research. Three studies used other validated surveys to measure medication adherence, including the three-item, five-point Voils Extent Scale (Ni 2022), Measurement of Adherence to Treatments (MAT) form (Passaglia 2021), and Medication Adherence Report Scale-5 (MARS-5) (Bermon 2021). Dale 2015a followed up 116 participants for six months and found that participants in the intervention group had a greater medication adherence score (mean di",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:083"
-    },
-    {
-      "type": "chunk",
-      "score": 0.463,
-      "content": "In addition to the MMAS-8 score, Park 2014a used a medication event monitoring system (MEMS) (opening of the two electronic pill bottles provided a time-stamp corresponding with medication self-administration) to test for medication adherence, with the following results. Antiplatelet doses taken on schedule were 86.2% (SD 15.4) in the intervention group and 85.7% (SD 18.2) in the control group. For statins, 84.1% (SD 19.4) of doses were taken on schedule by the intervention group and 79.7% (SD 19.3) in the control group. The correct number of antiplatelet doses taken were 88.0% (SD 14.0) in the intervention group and 87.2% (SD 16.5) in the control group. For statins, the correct number of doses taken was 85.4% (SD 16.6) in the intervention group and 81.3% (SD 16.4) in the control group. Maddison 2021 provided an objective assessment of medication adherence at 24 and 52 weeks based on a m",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0017",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:084"
+      "score": 0.639,
+      "content": "Preventing SGLT2i discontinuation remains a critical clinical priority, given that side efects like genital infections contribute signifcantly to treatment cessation. Our fndings indicate that patient education emphasizing hygiene practices and the preventive role of external genital cleansing can efectively mitigate concerns regarding medication side efects, thereby improving adherence. Te signifcantly higher medication adherence observed in the test group underscores the value of addressing patient concerns through structured education protocols. An optimal patient education framework should comprehensively address dapaglifozin’s benefts, potential adverse efects, and the crucial role of hygiene in preventing genital fungal infections. By emphasizing these elements, healthcare providers can foster patient confdence in treatment regimens, ultimately enhancing adherence and clinical outc",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0015",
+      "source_id": "section:0023:95b4de9df10e"
     },
     {
       "type": "table",
-      "score": 0.456,
-      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month, -, Categori-cal, 6 months, 377, 98.2%, 350, 92.1%, Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001 Bermon 2021; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=Medication adherence; -=Medica-tion Adher-ence Re-report Scale-5 (high score indicates better adherence); Categori-cal=Continu-ous; 6 months=1 month; 377=462; 98.2%=Mean dif-ference (SD) = -0.02 (3.4); 350=468; 92.1%=Mean dif-ference (SD) = 0.2 (3.7); Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001=Adjusted mean difference -0.01,95% CI -0.40 to 0.40; P = 0.96 Subjective medica-tion intake compli-ance; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=-; -=",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0102",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
-    },
-    {
-      "type": "table",
-      "score": 0.454,
-      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: Ni 2022, Medication non-adherence, 3-item, 5-point Voids Extent Scale (high score indicates worse adherence), Continuous, 3 months, 103, Mean difference (SD) = -1.58 (2.49), 93, Mean difference (SD) = -0.08 (3.15), The mean decrease in medication non-adherence score in the intervention group was greater than the mean decrease in the control group (P < 0.001). Ni 2022=Pandey 2017; Medication non-adherence=Average percentage of days covered during 12 months' follow-up; 3-item, 5-point Voids Extent Scale (high score indicates worse adherence)=Logbooks; Continuous=Categorical; 3 months=12 months; 103=17; Mean difference (SD) = -1.58 (2.49)=94% (95% CI 92 to 96); 93=16; Mean difference (SD) = -0.08 (3.15)=80% (95% CI 73 to 86); The mean decrease in medication non-adherence score in the intervention",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0106",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:256"
+      "score": 0.639,
+      "content": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
+      "source_id": "section:0023:95b4de9df10e"
     },
     {
       "type": "chunk",
-      "score": 0.446,
+      "score": 0.632,
+      "content": "Recent investigations have further elucidated the association between SGLT2i and genital mycotic infections. Banerjee et al. [22] identifed baseline predictors for these infections in men with type 2 diabetes, while Yang et al. [23] established a broader epidemiological link through analysis of the FDA Adverse Event Reporting System. Kumar et al. [24] documented severe infections including Candida tropicalis fungemia, highlighting the necessity for vigilant fungal infection monitoring in SGLT2i users. In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
+      "source_id": "section:0023:95b4de9df10e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.594,
+      "content": "Te baseline diference between the total scores of the medication belief-specifc scale between the two groups was not statistically signifcant Z = 0.54 , P = 0.558 ), and after the frst year of treatment the experimental group was higher than the control group (9.00 vs. 8.00), and the diference was statistically signifcant ( Z = - 9.83 , P < 0.001 ~ , ~ ), with the total scores of the control and experimental groups being higher than the baseline totals at Represents Fisher’s exact probability method the end of the frst year (8.00 vs. 7.00 and 9.00 vs. 7.00) and the diference was statistically signifcant Z = 3.29 P < 0.001 and Z = - 6.90 , P < 0.001 ). Te diferences in the medication belief necessity dimension scores at baseline, at 1 year of treatment, and at 1 year of treatment for both groups compared to baseline were not statistically signifcant ( P > 0.05 ) . Te diference in medicati",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "chunk",
+      "score": 0.586,
+      "content": "Furthermore, dapaglifozin plays a pivotal role in renal protection, particularly crucial for HFrEF management. Te renal safety profle of dapaglifozin has been extensively validated, with multiple studies confrming its kidney-protective properties despite systemic physiological alterations. Recent research by Tezcan and Büyükterzi [11] examining Ramadan fasting’s efects on blood pressure and renal function in hypertensive patients underscores how metabolic factors infuence renal safety. Tese observations align with the nephroprotective efects observed in SGLT2i users, providing additional reassurance regarding long-term medication safety. When interpreting our results, several methodological considerations warrant attention. Te open-label design introduces potential performance bias, as participants were aware of their group assignment, which might have infuenced behavioral patterns, part",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0014",
+      "source_id": "section:0023:95b4de9df10e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.559,
       "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
       "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
       "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022"
+      "source_id": "section:0022:ddd36cc0a0d8"
     },
     {
       "type": "chunk",
-      "score": 0.431,
+      "score": 0.559,
       "content": "Medication adherence to dapaglifozin was evaluated at the end of the 1-year study period using the 8-Item Morisky Medication Adherence Scale (MMAS-8), administered by cardiovascular physicians in both groups. Te MMAS-8 includes eight items that assess various medication-taking behaviors, such as forgetting doses, carelessness, and discontinuing medication when feeling better or worse. Items 1-7 are dichotomous (yes/ no, scored as 0/1), and item 8 uses a 5-point Likert scale. Total scores range from 0 to 8, with scores below 6 indicating poor adherence and scores of 6 or above indicating good adherence [16,17].",
       "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
       "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0007",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015"
-    },
-    {
-      "type": "table",
-      "score": 0.428,
-      "content": "Control group: usual care (secondary prevention as determined by the treating clinician) Columns: Outcomes, Primary outcome · self-reported medication adherence to the 5 classes of medications indicated for secondary prevention after ACS at 6 and 12 months (measured by asking participants to self-report on how many days in the past 30 days they missed taking a medication). Participants were defined as adherent if at both 6 and 12 months the proportion of indicated medications taken was > 80% (24/30 days in the preceding 1 month)). The 5 classes of medications were aspirin, beta-blocker, ACE(I)/ARB, statin, and antiplatelet. Outcomes=Secondary outcomes · proportion of participants adherent to separate drug classes at 6 and 12 months · LDL-C at 6 and 12 months (assessed by fasting blood sample) · blood pressure at 6 and 12 months · heart rate at 6 and 12 months · cardiovascular events at 6",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0041",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:219"
+      "source_id": "section:0015:a3ef4744f855"
     },
     {
       "type": "chunk",
-      "score": 0.427,
-      "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
-      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
-      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+      "score": 0.558,
+      "content": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients. Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs. Given its feasibility, cost-efectiveness, and clinical efcacy, this practice warrants widespread implementation in clinical settings.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
+      "source_id": "section:0025:ceef87632066"
+    },
+    {
+      "type": "chunk",
+      "score": 0.549,
+      "content": "Background While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients. Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy. The test group performed simple external genital cleaning posturination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated si",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "source_id": "section:0004:b9c7796175f3"
     }
   ],
   "claim_ids": [
-    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:010"
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:006"
   ],
   "cluster_id": "phase1b:cross:079",
   "source_papers": [

@@ -1,0 +1,91 @@
+{
+  "ann_top10": [
+    {
+      "type": "chunk",
+      "score": 0.931,
+      "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 We calculated eGDR using body mass index (BMI), presence of hypertension _ 1 = yes, 0 = n o _ . ^ ), and glycated hemoglobin ( H b A _ 1 c ) , as collected on admission:",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0005",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "table",
+      "score": 0.796,
+      "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W Columns: Outcome, High insulin resistance (eGDR < 8 mg/kg/min) n = 3122, Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832, pinteration Outcome=No. (%) of patients on ticagrelor-ASA with event* n = 1568; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=No. (%) of patients on clopidogrel-ASA with event* n = 1554; Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832=HR (95% CI); pinteration=No. (%) of patients on ticagrelor-ASA with event* n = 925; No. (%) of patients on clopidogrel-ASA with event* n = 907; HR (95% CI) Outcome=Primary outcome Outcome=Stroke; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=120 (7.7); Low insulin resistance ",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0016",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "table",
+      "score": 0.782,
+      "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W Columns: Characteristic, High insulin resistance (eGDR < 8 mg/kg/min), Low insulin resistance (eGDR ≥ 8 mg/kg/min) Characteristic=No. (%) of patients on ticagrelor-ASA n = 1568; High insulin resistance (eGDR < 8 mg/kg/min)=No. (%) of patients on clopidogrel-ASA n = 1554; Low insulin resistance (eGDR ≥ 8 mg/kg/min)=No. (%) of patients on ticagrelor-ASA n = 925; No. (%) of patients on clopidogrel-ASA n = 907 Characteristic=Age, yr, median (IQR); High insulin resistance (eGDR < 8 mg/kg/min)=65.4 (57.3-71.7); Low insulin resistance (eGDR ≥ 8 mg/kg/min)=65.1 (57.1-71.4); 64.4 (56.9-72.4); 64.4 (56.7-71.8) Characteristic=Sex, female; High insulin resistance",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0015",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.667,
+      "content": "e G D R = 19.02 - (0.22 B M I) - (3.26 h y p e r t e n s i o n) - (0.61 H b A _ 1 c )A lower eGDR indicates greater insulin resistance. We used an eGDR cut-off value of\\boldsymbol 8 \\ : m g / k g / m i n to define high insulin resistance, as values below this cut-off have been associated with several adverse outcomes.17-19 # Outcomes The primary efficacy outcome was new ischemic or hemorrhagic stroke within 90 days of intervention. The secondary efficacy outcomes included new stroke within 30 days, a vascular event (a composite of stroke, TIA, myocardial infarction, or vascular death) within 90 days, and ischemic stroke within 90 days. The primary safety outcome was severe or moderate bleeding within 90 days, which we defined using the Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries (GUSTO) criteria.20 Secondary safety outcomes were any",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0006",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.597,
+      "content": "40,41 Therefore, high levels of platelet inhibition may not be sufficient for adequate protection against ischemic events among patients with insulin resistance, and the benefit of ticagrelor over clopidogrel may not be evident in these patients. The precise mechanisms underlying our results need further investigation. # Limitations We were unable to use the homeostasis model assessment of insulin resistance or clamp test for hyperinsulinemia to measure insulin resistance. However, the eGDR has been reported to be highly correlated with the homeostasis model assessment and was a good surrogate measure of insulin resistance. We excluded about20% of patients with missing data for the calculation of eGDR; however, most baseline characteristics and the primary efficacy outcome did not differ significantly between those excluded and included in the study. This was a post hoc analysis; therefo",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0013",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.59,
+      "content": "Table 2: Efficacy and safety outcomes of patients with different antiplatelet therapies stratified by insulin resistance status measured by estimated glucose disposal rate Note: ASA = acetylsalicylic acid, CI =confidence interval, eGDR=estimated glucose disposal rate, HR = hazard ratio, TIA = transient ischemic attack. *Event rates for ordinal stroke or TIA are raw estimates (proportions), whereas event rates for other outcomes are Kaplan-Meier estimates of the percentage of patients with events at 90 or 30 days. †Composite vascular events include ischemic stroke, hemorrhagic stroke, TIA, myocardial infarction, and vascular death. ‡Severe or moderate bleeding and mild bleeding were defined according to Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries criteria. A High insulin resistance (eGDR < 8 mg/kg/min) ![](images/d8842cbe327f625f337f",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0009",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.556,
+      "content": "ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group only( pfor interaction= 0.003and 0.04, respectively; Appendix 1, Tables S4 and S5). Subgroup analysis showed that the benefit of ticagrelor-ASA versus clopidogrel-ASA in reducing recurrent stroke within 90 days was consistent in the low-insulin resistance group among patients with and without diabetes (Appendix 1, Tables S6 to S8 and Figure S3). # Interpretation We found that, among CYP2C19 loss-of-function carriers with minor stroke or TIA, the benefit of ticagrelor-ASA versus clopidogrel-ASA differed by insulin resistance status. Specifically, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days without an increase in bleeding events among patients with low insulin resistance. The findings generated the hypothesis that insulin resistance may n",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0010",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.539,
+      "content": "25 Data from the Platelet Function and Genotype-Related Long-Term Prognosis in Drug Eluting Stent-Treated Patients (PTRG-DES) consortium showed that the platelet reactivity was related to insulin treatment among patients treated with clopidogrel after percutaneous cutaneous intervention.26 Additionally, the Insulin Resistance Intervention after Stroke (IRIS) trial found that, among patients without diabetes who had insulin resistance along with a recent history of ischemic stroke or TIA, the risk of stroke or myocardial infarction was lower among patients who received pioglitazone than among those who received placebo.27 Insulin resistance escalates platelet reactivity via several mechanisms. Human platelets are targets of insulin, which interacts with its own receptor on the surface of the platelet, leading to loss of G protein activity.12 Insulin resistance increases platelet reactivit",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0011",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.536,
+      "content": "[](images/745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b.jpg) Figure 1: Study flowchart. Note: ASA=acetylsalicylic acid, eGDR=estimated glucose disposal rate. See Related Content tab for accessible version. association, we plotted the HR for the treatment effect across the range of eGDR values under the assumption of a linear relationship, as previously described.21,22 In the sensitivity analysis, we imputed missing H b A _ 1 c data with multiple imputation by chained equations, assuming data were missing at random. We applied Rubin’s rule to pool results over the 10 imputed data sets and recalculated eGDR values for the primary efficacy analysis. We also performed a competing risk model by considering nonstroke death as a competing event in the analysis of the primary outcome. Finally, we performed a subgroup analysis stratified by patients with and without diabetes. W",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007",
+      "source_id": "section:0006:263ed0a75526"
+    },
+    {
+      "type": "chunk",
+      "score": 0.519,
+      "content": "Compared with clopidogrel-ASA, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group (71[ 7.8% ]v. 36\\left[ 3.9% \\right]; HR 0.52,95%CI 0.34 to 0.79), while there was no apparent difference in the high-insulin resistance group (120[ 7.7% ]v. 120[ 7.7% ]]; HR 0.96,95%CI 0.74 to 1.24;p = 0.01for interaction) (Table 2, Figure 2, and Appendix 1, Figure S2). Similarly, after adjustment for baseline characteristics, ticagrelor-ASA reduced the risk of recurrent stroke compared with clopidogrel-ASA in the low-insulin resistance group (HR 0.67,95%CI 0.46 to 0.97), but not in the high-insulin resistance group (HR 0.86,95%CI 0.67 to 1.11) (Appendix 1, Table S3). When considered as a continuous variable (Figure 3A), eGDR significantly modulated the effect of ticagrelor-ASA on the primary outcome when the relationship was evaluated assumi",
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0008",
+      "source_id": "section:0006:263ed0a75526"
+    }
+  ],
+  "claim_ids": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:013"
+  ],
+  "cluster_id": "phase1b:cross:142",
+  "source_papers": [
+    "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+  ]
+}

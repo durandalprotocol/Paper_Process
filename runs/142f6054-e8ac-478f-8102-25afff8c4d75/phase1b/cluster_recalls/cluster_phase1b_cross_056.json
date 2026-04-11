@@ -2,87 +2,87 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.851,
-      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product per day throughout the remainder of the trial. c Full-food Diet phase: Participants will follow the Portfolio Diet for weight loss maintenance until the end of the trial. *If a participant regains > 2 during the weight loss maintenance phase, they will be offered rescue therapy where participants wil",
+      "score": 0.903,
+      "content": "The primary outcome is the proportion achieving diabetes remission (defined as an HbA1c < 6.5% without glucose-lowering medication for ≥3-months) at 52 weeks.63 HbA1c will be assessed using capillary blood and the Roche Cobas b101 system. The key secondary outcome is the proportion achieving 15% weight loss from baseline at 52 weeks. Body weight will be assessed fasting and by beam scale. Safety outcomes include symptoms questionnaires and adverse events. Serious adverse events will be reported to all REBs within 7 days.",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0007",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0010",
+      "source_id": "section:0023:3acb03bf9e37"
+    },
+    {
+      "type": "table",
+      "score": 0.642,
+      "content": "T A B L E 2 Sample size. Columns: Outcome, Timepoint, Alpha, Power, Absolute difference Outcome=Primary Outcome: Diabetes remission; Timepoint=28 weeks; Alpha=0.01; Power=80%; Absolute difference=28%(46% vs. 18%) Outcome=52 weeks; Timepoint=0.04; Alpha=92%; Power=28%(46% vs. 18%) Outcome=Key Secondary Outcome: Proportion achieving weight loss ≥15%; Timepoint=28 weeks; Alpha=0.01; Power=86%; Absolute difference=24%(29% vs. 5%)",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0015",
+      "source_id": "section:0031:8b84fc6be4af"
     },
     {
       "type": "chunk",
-      "score": 0.849,
-      "content": "Stepped-food Reintroduction: (Weeks 12-20). During the first 8 weeks of the weight loss maintenance phase, participants will start steppedfood reintroduction. Participants will meet with study dietitians every 2 weeks to replace 1 of their daily TDR products with a heart-healthy plant-based meal or snack providing an additional \u0001300 kcal that aligns with the pillars of the Portfolio Diet. Participants will be supported to reach their individualised weight maintenance calorie goals calculated using the Mifflin St. Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial. Participants will begin the Portfolio Diet",
+      "score": 0.595,
+      "content": "Aims: As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting 15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population. Materials and Methods: The REPAIR trial is a prospective, randomised, 2-arm, openlabel, blinded-endpoint efficacy trial. Participants will include 160 adults with ",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
-    },
-    {
-      "type": "chunk",
-      "score": 0.814,
-      "content": "If a participant regains > 2 during the weight loss maintenance phase, rescue therapy will be initiated. Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:019"
-    },
-    {
-      "type": "chunk",
-      "score": 0.81,
-      "content": "Program to support sustainable dietary changes. They will be instructed to continue taking the psyllium-based fibre and plant sterol supplements, and flax oil and complete multivitamin to maintain nutrition adequacy. Food baskets containing some plant-based foods will be delivered to participants every 4 weeks. Participants will attend on-site clinic visits every 2 weeks and continue to be monitored by study dietitians (with review of food records and checklists) and physicians. Participants who elect to continue the TDR beyond the 12 weeks will initiate the stepped-food reintroduction phase at the end of their TDR (up to week 20). Full-food Diet (Weeks 20-52). In the full-food diet phase, participants will be advised to continue the Portfolio Diet Program, following the Portfolio Diet, high in plant protein (total protein, 1.2 \\ g/k g body weight), low glycemic index (GI <55 on a glucos",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0008",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "source_id": "section:0004:c5b0cdfa7e82"
     },
     {
       "type": "figure",
-      "score": 0.805,
-      "content": "F I G U R E 3 Design of the plant-based intensive lifestyle intervention. a Total Diet Replacement (TDR) phase: Participants will consume 4 TDR products daily for 12 weeks, with the option to continue up to week 20. b Stepped-food reintroduction phase: Over an 8-week period, participants will meet with study dietitians every 2 weeks where they will be advised on replacing 1 of their daily TDR products with a hearthealthy plant-based meal or snack providing an additional 300 \\ k c a | that aligns with the pillars of the Portfolio Diet. Participants will have the option to retain 1 TDR product p Figure type: other",
+      "score": 0.566,
+      "content": "F I G U R E 1 Trial design. ACR, albumin creatinine ratio; BMI, body mass index; EDE-Q, eating disorder examination - questionnaire; eGFR, estimated glomerular filtration rate; EQ5D-5L, European Quality of Life 5 dimensions 5 Level version; FPG, fasting plasma glucose; HADS, Hospital Anxiety and Depression Scale; HbA1c, glycated haemoglobin; hs-CRP, high sensitivity-c-reactive protein; ILI, intensive lifestyle intervention; SDoH-G, Social Determinants of Health & Gender Questionnaire; T2D, type 2 diabetes; WC, waist circumference; Y2, year 2; Y5, year 5. a Assessments will be done at run-in an Figure type: other",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0018",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:018"
+      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0016",
+      "source_id": "section:0011:38dc56118dce"
     },
     {
       "type": "chunk",
-      "score": 0.743,
-      "content": "During the first 12 weeks, participants will be instructed by study dietitians to consume 4 plant-based calorie-restricted TDR products per day using either Optifast (Nestlé), Ensure® Plant-Based Protein Nutrition Shake (Abbott, Columbus, OH), or Vega (Vega) products. Nestle and Abbott TDR products are not available in Canada, and a Temporary Marketing Approval will be obtained from Health Canada. A psyllium-based fibre (Metamucil, Procter & Gamble) and plant sterol supplement (Cardiosmile, Mantra Pharma Inc) will be provided, as well as a flax oil and complete multivitamin to ensure nutrient adequacy. This will provide participants with approximately 830-920 kcal/day ( 36 - 40% energy protein, 39 - 47% energy carbohydrate, 30 ~ g/d dietary fibre, 22 - 28% energy fat). Participants will be advised to drink at least 2 L (8 cups) of calorie-free fluid daily. All TDR products and supplement",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0005",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:017"
+      "score": 0.556,
+      "content": "An analysis to determine the efficacy of semaglutide in patients with T2DM was performed. Studies included for this analysis were mostly from the SUSTAIN trials.20-39 The dose of semaglutide standardized for this analysis was 1 mg weekly, and it was compared to the standard level of care with oral antidiabetic medications or basal insulin. Overall, 38.3% ( 95% CI: 30.8- 46.5; I 2:96.3% ) and 22.5% 95% CI: 17.0-29.1; I 2:95.7% ) ) of 5,470 patients with T2DM did not achieve a reduction of HbA1c below 6.5% and 7% , respectively (Table 2) (Figure 2).",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0005",
+      "source_id": "section:0013:f12a1a70e8c6"
+    },
+    {
+      "type": "table",
+      "score": 0.548,
+      "content": "Table 2. Pooled prevalence of suboptimal therapeutic response in HbA1c reduction Columns: , Sample size, n, Studies, n, HbA1c ≤ 6.5% (%) (95% CI), I² (%), Subgroup difference, Sample size, n, Studies, n, HbA1c ≤ 7% (%) (95% CI), I² (%), Subgroup difference Overall; Sample size, n=5,470; Studies, n=17; HbA1c ≤ 6.5% (%) (95% CI)=38.34 (30.82-46.45); I² (%)=96.30; Subgroup difference=-; Sample size, n=5,470; Studies, n=17; HbA1c ≤ 7% (%) (95% CI)=22.47 (17.00-29.09); I² (%)=95.70; Subgroup difference=- Duration of the study - ≤52 weeks; Sample size, n=4,040; Studies, n=13; HbA1c ≤ 6.5% (%) (95% CI)=39.08 (29.88-49.12); I² (%)=96.4; Subgroup difference=0.7057; Sample size, n=4,040; Studies, n=13; HbA1c ≤ 7% (%) (95% CI)=22.80 (16.25-31.01); I² (%)=96.0; Subgroup difference=0.8107",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0017",
+      "source_id": "section:0017:2a67c2195c2d"
+    },
+    {
+      "type": "table",
+      "score": 0.542,
+      "content": "cipients. Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT05179668 (DAPA-HD); Country=Austria; Design=Double-blind single-center RCT; N=108; Study population=Maintenance HD AND BMI <45 kg/m2; Intervention=Dapagliflozin 10 mg/day OR placebo for 6 months; Primary outcome=LVMi (cardiac MRI) at 6 months; Secondary \\( outcomes^a \\)=At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis Study=NCT06182839 (CARe-MRI); Country=Canada; Design=Double-blind single-center RCT; N=92; Study population=eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc; Intervention=Canagliflozin 300 mg/day OR placebo for 12 months; Primary outcome=LVM to volume ratio (cardiac MRI) at 12 ",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0029",
+      "source_id": "section:0034:e36452d7e1e5"
     },
     {
       "type": "chunk",
-      "score": 0.726,
-      "content": "The ILI will consist of a 12-week weight loss phase using a plantbased TDR, followed by a 40-week weight loss maintenance phase beginning with an 8-week stepped-food reintroduction on a plantbased diet. Plant-based diets can encompass a spectrum of dietary patterns50 where foods of animal origin are completely or mostly excluded.51 For this study, the plant-based intervention will be based on the Portfolio Diet as it provides a quantitative framework for the intake of plant-based foods, particularly for protein. The core pillars of the Portfolio Diet are plant protein (50 g/day from soy and/or dietary pulses), nuts and seeds ( 45 \\ g/d a y ) , viscous fibre (20 g/day), plant sterols ( 2 ~ g/d a y ) , and monounsaturated fatty acids ( 45 \\ g/d a y ) . The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has be",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:016"
+      "score": 0.54,
+      "content": "As secondary outcomes, we will assess the difference in LV-GLS after 12 months of dapagliflozin compared to placebo. Other secondary objectives are the differences between dapagliflozin compared to placebo for additional echocardiographic parameters representative of HFpEF (i.e. E/e’-ratio, left atrial volume index, left atrial strain, tricuspid velocity), left ventricular ejection fraction and LVMi, after 6 and 12 months post-randomization, respectively. We will explore differences between intervention groups in PD-related outcomes after 6- and 12-months post-randomization, including: physical functioning, 24 h urine volume and residual eGFR, average daily ultrafiltration volume, peritoneal glucose exposure, and peritoneal membrane characteristics. The primary objective of the cardiac MRI sub-study is to determine the difference in LVMi after 12 months dapagliflozin compared with placeb",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0016",
+      "source_id": "section:0022:db8e3dcddd81"
     },
     {
       "type": "chunk",
-      "score": 0.644,
+      "score": 0.536,
       "content": "Landmark studies have demonstrated that dietary ILIs produce remission rates through weight loss, with uptake in health services. The DiRECT trial reported 46% remission at 12 months and 36% at 24 months, with remission rates exceeding 80% among those who achieved 15 ~ k g weight loss.15 Similarly, replication studies including DIADEM-I in Qatar achieved remission in 61% of participants at 12 months17 and the STANDby trial in South Asian populations in the UK reported 39% remission at 12 months.18 The success of DiRECT has been translated into health policy through the National Health Service Type 2 Diabetes Path to Remission Programme, where those who have completed the 12-month program have demonstrated 32% remission.86 If the REPAIR trial demonstrates effective and T A B L E 2 Sample size. sustainable remission in the Canadian context, the intervention may be scalable within the publi",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
       "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0012",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+      "source_id": "section:0031:8b84fc6be4af"
     },
     {
       "type": "chunk",
-      "score": 0.63,
-      "content": "Figure 3 presents an overview of the plant-based ILI. Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up. They will receive phone calls at day 3 and week 3 for additional support. F I G U R E 2 Recruitment flow diagram for the REPAIR trial. Participants progress from advertisements and eligibility screening through consent, interviews, and a run-in period before randomisation to the intervention group ( n = 80 ) ) or control group ( n = 80 ) .a Selfadministered questionnaire; b Questionnaire completed with the help of the study staff.",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0003",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:014"
-    },
-    {
-      "type": "chunk",
-      "score": 0.628,
-      "content": "The REPAIR trial was designed with consideration of potential challenges. To mitigate challenges in participant recruitment, recruitment is planned across a broad catchment area and will use multiple platforms to enhance representativeness. To support adherence to the ILI, the intervention includes provision of the TDR and key Portfolio Diet foods with review of food records by dietitians and heart rate/physical activity monitors with review of exercise diaries by kinesiologists, and a structured educational curriculum and digital support tools designed with integration of behaviour change theories to enhance participant retention and success. To address the role of adherence, these measures, enhanced with objective biomarkers of adherence across key dietary components, will be included in analyses. To mitigate bias, outcome assessors and statisticians will be blinded throughout. The REP",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "corpus_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0013",
-      "source_id": "43f27450-d478-44c8-a971-ab65e99e00b4:section:031"
+      "score": 0.534,
+      "content": "The primary endpoints of both cardiac imaging sub-studies, as well as their secondary endpoints will be analyzed using analysis of covariance based on an intention-to-treat principle on the full analysis set, with treatment group as fixed effect and adjusting for baseline values. A P value of < . 05 is considered statistically significant. Prespecified exploratory subgroups of both cardiac imaging studies in which the primary outcome will be analyzed, include sex, the presence of type 2 diabetes mellitus or anuria at baseline and a medical history of heart failure. In addition, for the echocardiography substudy prespecified subgroups will be based on PD-treatment vintage _ 2 years or > 2 years) and for the cardiac MRI substudy, the patient category (i.e. advanced CKD, HD, PD, or kidney transplant recipients). Patients who switch categories during the trial will be analyzed according to t",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0019",
+      "source_id": "section:0030:0609f66ffe6a"
     }
   ],
   "claim_ids": [
-    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:006"
+    "43f27450-d478-44c8-a971-ab65e99e00b4:claim:005"
   ],
   "cluster_id": "phase1b:cross:056",
   "source_papers": [

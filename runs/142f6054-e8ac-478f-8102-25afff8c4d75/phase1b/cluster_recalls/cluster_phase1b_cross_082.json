@@ -2,92 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
+      "score": 0.867,
+      "content": "Te baseline diference between the total scores of the medication belief-specifc scale between the two groups was not statistically signifcant Z = 0.54 , P = 0.558 ), and after the frst year of treatment the experimental group was higher than the control group (9.00 vs. 8.00), and the diference was statistically signifcant ( Z = - 9.83 , P < 0.001 ~ , ~ ), with the total scores of the control and experimental groups being higher than the baseline totals at Represents Fisher’s exact probability method the end of the frst year (8.00 vs. 7.00 and 9.00 vs. 7.00) and the diference was statistically signifcant Z = 3.29 P < 0.001 and Z = - 6.90 , P < 0.001 ). Te diferences in the medication belief necessity dimension scores at baseline, at 1 year of treatment, and at 1 year of treatment for both groups compared to baseline were not statistically signifcant ( P > 0.05 ) . Te diference in medicati",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "table",
+      "score": 0.716,
+      "content": "Table 3 Analysis of variance between the two groups of patients taking medication beliefs between groups and within groups as well as full year versus baseline Columns: Variant, Base line, One year, Statistic, P Variant=Medication taking belief necessity dimension score Variant=Control group; Base line=17.41 ± 3.68; One year=17.58 ± 3.69; Statistic=t=-0.85; P=0.398 Variant=Test group; Base line=17.49 ± 3.78; One year=17.60 ± 3.78; Statistic=t=-0.52; P=0.602",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0022",
+      "source_id": "section:0021:64d466b3273c"
+    },
+    {
+      "type": "chunk",
+      "score": 0.646,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "section:0022:ddd36cc0a0d8"
+    },
+    {
+      "type": "chunk",
+      "score": 0.612,
+      "content": "Patients’ beliefs about dapaglifozin were assessed by cardiovascular physicians using the Beliefs about Medicines Questionnaire-Specifc (BMQ-Specifc) before the study began and after the 1-year clinical period. Te BMQ-Specifc comprises two dimensions: beliefs about medication necessity and beliefs about medication concerns, refecting the patient’s perceived beneft-risk balance of treatment. Te questionnaire includes 10 items scored on a 5-point Likert scale, ranging from 1 (“Strongly Disagree”) to 5 (“Strongly Agree”). Each dimension is scored between 5 and 25 points. Te total score is calculated as the necessity score minus the concern score, ranging from - 20 to 20. A positive total score indicates that the patient perceives the necessity of medication as outweighing their concerns, with higher scores refecting stronger belief in the medication [14,15].",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0006",
+      "source_id": "section:0014:5936f3cad2a1"
+    },
+    {
+      "type": "chunk",
       "score": 0.611,
-      "content": "The cardiac MRI sub-study will establish whether dapagliflozin slows left ventricular hypertrophy progression in 250 participants from the overall Renal Lifecycle Trial study population. Left ventricular hypertrophy, present even in early CKD and worsening with progressing to kidney failure [43,44], is a strong predictor for major adverse cardiovascular events, all-cause and cardiovascular mortality [17,45,46]. Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]. Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
-    },
-    {
-      "type": "chunk",
-      "score": 0.517,
-      "content": "Finally, a subset of participants treated with PD will undergo both echocardiography and cardiac MRI, allowing us to explore whether changes in myocardial function, as measured with LV-GLS, are associated with concurrent changes in cardiac structure, as measured with LVMi, after 12 months. This provides a unique opportunity to analyze the relationship between cardiac function and structure in dialysis treated patients and how this is affected by dapagliflozin. This will provide insight in the value of cardiac MRI and less costly and more accessible echocardiographic techniques to identify patients at the highest heart failure risk and those that may benefit from SGLT2-inhibition induced cardio-protection. This may result in an easily applicable means for personalized care for patients with advanced CKD, a highly heterogeneous patient group. In conclusion, the Renal Lifecycle Trial cardia",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0026",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+      "content": "study also reported that the proportion of participants with low adherence at two-month follow-up was 16.1% in the intervention group and 58.1% in the control group. Park 2014a, with the shortest follow-up of 30 days and 28 participants analysed in each group, reported a baseline MMAS-8 score of 6.20 (SD 1.66) for the intervention group and 5.85 (SD 2.10) for the control group. At follow-up, the score had risen for both groups, but was higher for the control group at 6.73 (SD 1.49) than for the intervention group at 6.43 (SD 1.22) (no P value reported). Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ). Passaglia 2021 reported no diDerence in the proportion of participants who adhered to the medications between intervention ( 88% ) and control ",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0016",
+      "source_id": "section:0083:06059e3d068e"
     },
     {
       "type": "table",
-      "score": 0.504,
-      "content": "Table 2: Continued Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT04906213 (CREST-KT); Country=United States; Design=Double-blind single-center RCT; N=72; Study population=Kidney transplant recipients with eGFR ≥30 ml/min/1.73 m²; Intervention=Empagliflozin 10 mg/day OR placebo; Primary outcome=eGFR after 18 months AND cardiac structure (3D-TTE); Secondary \\( outcomes^a \\)=None described Study=NCT05938712 (HALLMARK); Country=Canada; Design=Open-label single-center RCT; N=20; Study population=kidney transplant recipients with eGFR ≥20 ml/min/1.73 m²; Intervention=Dapagliflozin 10 mg/day OR semaglutide up-titrated as tolerated from 0.25 mg to 1 mg once weekly; Primary outcome=Proximal tubular natriuresis at 12 weeks; Secondary \\( outcomes^a \\)=At 12 weeks: TTE: diastolic function",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0030",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+      "score": 0.584,
+      "content": "Table 2. Overview of the trial results for medication adherence Columns: Study, Outcome measure, Scale used/measure-tool, Continu-ous/cat-egorical data, Time point (months), Number in inter-vention group, Interv-vention group ef-fect, Number in control group, Control group ef-fect, Narrative results Study=Bae 2021; Outcome measure=Medication adherence; Scale used/measure-tool=6-item Modi- fied Morisky Scale (high score indi-; Continu-ous/cat-egorical data=Continu-ous; Time point (months)=6 months; Number in inter-vention group=377; Interv-vention group ef-fect=Median (IQR) = 5 (5 to 5); Number in control group=350; Control group ef-fect=Median (IQR) = 5 (5 to 5); Narrative results=Mean difference 0.07,95% CI -0.03 to 0.16; P = 0.19",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0101",
+      "source_id": "section:0256:343b34e36094"
     },
     {
       "type": "table",
-      "score": 0.496,
-      "content": "cipients. Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT05179668 (DAPA-HD); Country=Austria; Design=Double-blind single-center RCT; N=108; Study population=Maintenance HD AND BMI <45 kg/m2; Intervention=Dapagliflozin 10 mg/day OR placebo for 6 months; Primary outcome=LVMi (cardiac MRI) at 6 months; Secondary \\( outcomes^a \\)=At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis Study=NCT06182839 (CARe-MRI); Country=Canada; Design=Double-blind single-center RCT; N=92; Study population=eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc; Intervention=Canagliflozin 300 mg/day OR placebo for 12 months; Primary outcome=LVM to volume ratio (cardiac MRI) at 12 ",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0029",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+      "score": 0.575,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month, -, Categori-cal, 6 months, 377, 98.2%, 350, 92.1%, Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001 Bermon 2021; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=Medication adherence; -=Medica-tion Adher-ence Re-report Scale-5 (high score indicates better adherence); Categori-cal=Continu-ous; 6 months=1 month; 377=462; 98.2%=Mean dif-ference (SD) = -0.02 (3.4); 350=468; 92.1%=Mean dif-ference (SD) = 0.2 (3.7); Adjusted RR 1.10,95% CI 1.00 to 1.10; P < 0.001=Adjusted mean difference -0.01,95% CI -0.40 to 0.40; P = 0.96 Subjective medica-tion intake compli-ance; Proportion of par-ticipants taking medications as in-structed on > 25 days in the last month=-; -=",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0102",
+      "source_id": "section:0256:343b34e36094"
     },
     {
-      "type": "chunk",
-      "score": 0.486,
-      "content": "Conclusion: The Renal Lifecycle Trial cardiac imaging sub-studies will generate novel insights into the mechanisms underlying the cardiac effects of SGTL2 inhibition in both advanced CKD and peritoneal dialysis. Karsten, M., et al. Clinical Kidney Journal (2025) l.jakulj@amsterdamumc.nl @CKJsocial",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0003",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004"
+      "type": "table",
+      "score": 0.566,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: Ni 2022, Medication non-adherence, 3-item, 5-point Voids Extent Scale (high score indicates worse adherence), Continuous, 3 months, 103, Mean difference (SD) = -1.58 (2.49), 93, Mean difference (SD) = -0.08 (3.15), The mean decrease in medication non-adherence score in the intervention group was greater than the mean decrease in the control group (P < 0.001). Ni 2022=Pandey 2017; Medication non-adherence=Average percentage of days covered during 12 months' follow-up; 3-item, 5-point Voids Extent Scale (high score indicates worse adherence)=Logbooks; Continuous=Categorical; 3 months=12 months; 103=17; Mean difference (SD) = -1.58 (2.49)=94% (95% CI 92 to 96); 93=16; Mean difference (SD) = -0.08 (3.15)=80% (95% CI 73 to 86); The mean decrease in medication non-adherence score in the intervention",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0106",
+      "source_id": "section:0256:343b34e36094"
     },
     {
-      "type": "chunk",
-      "score": 0.485,
-      "content": "The two sub-studies were independently conceived and designed and investigate different potential cardiac effects of SGLT2-inhibition in patients with advanced CKD. The cardiac MRI sub-study focuses on changes in cardiac structure and the echocardiography on changes in cardiac function, respectively. The sub-studies were integrated within the Renal Lifecycle Trial to maximize scientific yield, as both sub-studies will generate complementary mechanistic insights in terms of cardiac effects accomplished by SGLT2-inhibition in patients with advanced CKD. The echocardiography sub-study exclusively enrolls patients treated with dialysis, as these patients mostly lack (substantial) residual kidney function, allowing us to study the (largely) kidney-independent effects of SGLT2-inhibition on cardiac function. Furthermore, to allow for consistent longitudinal assessment of cardiac functional par",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0009",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:012"
+      "type": "table",
+      "score": 0.566,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , , Adherence Scale (high score indi-cates better adherence), , , , medium adherence = 19.4%; low adherence = 16.1%, , medium adherence = 29%; low adherence = 58.1%, vention group (RR 4.09,95% CI 1.82 to 9.18). Maddison 2021; Medication adherence; Adherence Scale (high score indi-cates better adherence)=8-item Morisky Medication Adherence Scale (High score indi-cates worse adherence); Continuous; 12 months; 153; medium adherence = 19.4%; low adherence = 16.1%=Not reported; 153; medium adherence = 29%; low adherence = 58.1%=Not reported; vention group (RR 4.09,95% CI 1.82 to 9.18).=Adjusted mean difference 0.30,95% CI 0.01 to 0.59; P = 0.04 Medication adherence - aspirin + statin + blood pressure-lowering drug (ACE inhibitor, ARB, beta-blocker); Medication posses-sion ratio by linking communi-t",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0105",
+      "source_id": "section:0256:343b34e36094"
     },
     {
-      "type": "chunk",
-      "score": 0.484,
-      "content": "Background. Patients with chronic kidney disease (CKD) are frequently hospitalized for heart failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors improve cardiorenal outcomes in CKD and heart failure, at least in estimated glomerular filtration rate (eGFR) ranges 20 - 60 \\ m l/m i n/1.73 \\ m ² , possibly through direct cardiac effects. In the cardiac imaging sub-studies of the Renal Lifecycle Trial, we aim to establish the effects of SGLT2-inhibition on cardiac structure and function in patients with advanced CKD, kidney failure and in kidney transplant recipients. Methods. In the Renal Lifecycle Trial, patients with advanced CKD (eGFR 25 \\ m l/m i n/1.73 \\ m ² . ), those treated with hemodialysis or peritoneal dialysis (PD) or kidney transplant recipients (eGFR 45 \\ m l/m i n/1.73 \\ m ² ) ), are randomized to receive either dapagliflozin or placebo. The echocardiography sub-study",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0001",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:003"
-    },
-    {
-      "type": "chunk",
-      "score": 0.477,
-      "content": "cipients. ofph asu aA selection of secondary outcomes is shown (only concerning TTE or cardiac MRI readouts, CV endpoints or measures of physical functionality) at the longest follow-up time. cBased on a morning spot urine collection (only applicable to patients who are on dialysis and have a urine output >500 ml/day). ays rfor dThe type of imaging is not described. Abbreviations: ACVD, atherosclerotic cardiovascular disease; BMI, body mass index; DT, mitral valve deceleration time; E/A ratio, early to atrial filling velocity ratio; E/e’-ratio, ratio of early mitral inflow velocity (E) to early diastolic llthic ftve mitral annular velocity (e\u0006); HFA-PEFF, Heart Failure Association Pre-test assessment, Echocardiography & natriuretic peptides, Functional testing, and Final etiological diagnosis; LAVi, indexed left atrial volume, LA, left atrial; LVEF, left ventricular ejection fraction; LV",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
-    },
-    {
-      "type": "chunk",
-      "score": 0.474,
-      "content": "The primary endpoints of both cardiac imaging sub-studies, as well as their secondary endpoints will be analyzed using analysis of covariance based on an intention-to-treat principle on the full analysis set, with treatment group as fixed effect and adjusting for baseline values. A P value of < . 05 is considered statistically significant. Prespecified exploratory subgroups of both cardiac imaging studies in which the primary outcome will be analyzed, include sex, the presence of type 2 diabetes mellitus or anuria at baseline and a medical history of heart failure. In addition, for the echocardiography substudy prespecified subgroups will be based on PD-treatment vintage _ 2 years or > 2 years) and for the cardiac MRI substudy, the patient category (i.e. advanced CKD, HD, PD, or kidney transplant recipients). Patients who switch categories during the trial will be analyzed according to t",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0019",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:030"
-    },
-    {
-      "type": "chunk",
-      "score": 0.46,
-      "content": "A noncontrast cardiac MRI is performed at the participating sites using the locally available 1.5 or 3 Tesla scanner. The scanprotocol is electrocardiogram-gated and according to the standardized cine imaging protocol. In short, imaging includes apical four-, three-, and two-chamber views and a full short-axis cinestack covering the entire heart in systole and diastole. Scans are conducted fasting and, in HD patients, within 24 hours postdialysis to approximate the patient’s dry-weight. All cardiac MRI data will be pseudonymized and sent for artificial intelligence aAdapted from Bakker et al. [10] Abbreviations: CKD, chronic kidney disease; eGFR, estimated glomerular filtration rate; HD, hemodialysis; MRI, magnetic resonance imaging; PD, peritoneal dialysis; SGLT2, sodium-glucose co-transporter 2. based blinded analysis by a central core laboratory (MYCARDIUM AI Ltd, UK). The primary obj",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0015",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:019"
+      "type": "table",
+      "score": 0.56,
+      "content": "Ta ble 2. Ove r v iew of the tr ial res ults for medicat io n adherence (Con ti nued ) Columns: , , , , , , doses: 88.0 (14.0), , doses: 72.4 (27.4), doses: 88.0 (14.0)=Per cent doses taken on schedule: 86.2 (15.4); doses: 72.4 (27.4)=Per cent doses taken on schedule: 69.0 (29.2) Medication adherence - statins; doses: 88.0 (14.0)=Mean doses taken: 27.7 (4.2); doses: 72.4 (27.4)=Mean doses taken: 25 (6.4); No difference between groups for statin medication doses: 88.0 (14.0)=Per cent doses tak- en: 92.4 (14); doses: 72.4 (27.4)=Per cent doses tak- en: 83.3 (21.3)",
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0107",
+      "source_id": "section:0256:343b34e36094"
     }
   ],
   "claim_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:001",
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:008",
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:009"
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:010"
   ],
   "cluster_id": "phase1b:cross:082",
   "source_papers": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
   ]
 }

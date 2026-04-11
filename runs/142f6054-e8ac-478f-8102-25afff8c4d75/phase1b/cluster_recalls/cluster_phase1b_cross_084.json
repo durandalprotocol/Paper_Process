@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.723,
-      "content": "SGLT2-inhibitors have an acceptable risk profile and improve survival, kidney, and CV outcomes in cardio-kidney-metabolic disease [5,32]. The ongoing Renal Lifecycle Trial is investigating whether these benefits extend to patients with advanced CKD, who face the highest cardiovascular burden and mortality risks [10]. Preclinical studies support cardiovascular efficacy of SGLT2-inhibitors, regardless of kidney function, through kidneyindependent cardiac mechanisms [13,15]. The two cardiac imaging sub-studies will generate novel clinical knowledge on SGLT2- inhibition induced cardio-modulation in advanced CKD. This is a unique opportunity, as such a large international trial is unlikely to be repeated in this population, due to the modest cost- benefit ratio for manufacturers, compared to the large populations with cardio-kidney-metabolic disease and less advanced CKD, in which SGLT2-inhib",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0022",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
-    },
-    {
-      "type": "chunk",
-      "score": 0.704,
-      "content": "The echocardiography sub-study will establish the effects of dapagliflozin on cardiac function (i.e. LV-GLS), physical functioning (i.e. 6MWT, KCCQ-12) and PD-related outcomes in 100 PD-treated patients. LV-GLS, a sensitive marker of early cardiac dysfunction and a strong predictor of cardiovascular outcomes and mortality [33,34], is associated with a reduced quality of life in advanced CKD [35]. Furthermore, it outperforms left ventricular ejection fraction in detecting subclinical impairment [33], and is frequently reduced in CKD [25,34]. While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown. Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardi",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
-    },
-    {
-      "type": "chunk",
-      "score": 0.699,
-      "content": "The cardiac echography sub-study of the Renal Lifecycle Trial will evaluate the impact of SGLT2-inhibitors on cardiac function in patients receiving peritoneal dialysis (PD). . The cardiac magnetic resonance imaging sub-study will assess the impact of SGLT2-inhibitors on cardiac remodeling in a broader cohort with advanced chronic kidney disease (CKD).",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0005",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:007"
-    },
-    {
-      "type": "chunk",
-      "score": 0.697,
-      "content": "Background. Patients with chronic kidney disease (CKD) are frequently hospitalized for heart failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors improve cardiorenal outcomes in CKD and heart failure, at least in estimated glomerular filtration rate (eGFR) ranges 20 - 60 \\ m l/m i n/1.73 \\ m ² , possibly through direct cardiac effects. In the cardiac imaging sub-studies of the Renal Lifecycle Trial, we aim to establish the effects of SGLT2-inhibition on cardiac structure and function in patients with advanced CKD, kidney failure and in kidney transplant recipients. Methods. In the Renal Lifecycle Trial, patients with advanced CKD (eGFR 25 \\ m l/m i n/1.73 \\ m ² . ), those treated with hemodialysis or peritoneal dialysis (PD) or kidney transplant recipients (eGFR 45 \\ m l/m i n/1.73 \\ m ² ) ), are randomized to receive either dapagliflozin or placebo. The echocardiography sub-study",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0001",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:003"
+      "score": 0.879,
+      "content": "During the 1-year study period, the incidence of male genital fungal infections was 5 ( 0.75% ) ) cases in the test group, which was lower than 21 ( 3.14% ) cases in the control group, and the diference was statistically signifcant ( ² = 10.07 , P = 0.002 ) ). Te efect size, calculated as the risk ratio (RR), was 0.2495% CI: 0.08-0.67), indicating a signifcant reduction in the incidence of genital fungal infections in the test group compared to the control group. See Table 2 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0010",
+      "source_id": "section:0020:bb89e21e8f94"
     },
     {
       "type": "table",
-      "score": 0.693,
-      "content": "GRAPHICAL ABSTRACT Columns: SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD. SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=Renal Lifecycle Trial; Echocardiography sub-study; Cardiac MRI sub-study SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=N ~ 1750 • Advanced CKD (eGFR ≤ 25) • Hemodialysis or peritoneal dialysis • Kidney transplant recipients (eGFR ≤ 45); N = 100 Peritoneal dialysis; N",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0027",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:004"
+      "score": 0.692,
+      "content": "Table 2 Diferential analysis of the incidence of fungal infections Columns: Variant, (Grand) total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Incidence of genital fungal infections; Statistic=χ2= 10.07; P=0.002 Variant=No; (Grand) total=1311 (98.06); Control group (n = 669)=664 (99.25); Test group (n = 668)=647 (96.86) Variant=Yes; (Grand) total=26 (1.94); Control group (n = 669)=5 (0.75); Test group (n = 668)=21 (3.14)",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0021",
+      "source_id": "section:0021:64d466b3273c"
     },
     {
       "type": "chunk",
-      "score": 0.683,
-      "content": "The cardiac MRI sub-study will establish whether dapagliflozin slows left ventricular hypertrophy progression in 250 participants from the overall Renal Lifecycle Trial study population. Left ventricular hypertrophy, present even in early CKD and worsening with progressing to kidney failure [43,44], is a strong predictor for major adverse cardiovascular events, all-cause and cardiovascular mortality [17,45,46]. Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]. Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+      "score": 0.631,
+      "content": "In both groups, patients underwent monthly dermatological assessments. Genital fungal infections were evaluated based on a combination of clinical presentation and mycological laboratory tests [13]. Clinically, infections were identifed through symptoms such as itching, erythema, and discomfort in the genital region. To confrm the diagnosis and exclude other potential causes, laboratory tests were performed, including microscopy of skin scrapings, fungal cultures, and polymerase chain reaction (PCR) assays for fungal DNA, which provided defnitive evidence of fungal infection.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0005",
+      "source_id": "section:0013:fea53833f100"
     },
     {
       "type": "chunk",
-      "score": 0.674,
-      "content": "· These sub-studies will generate novel clinical insights into the mechanisms underlying SGLT2-inhibitor induced cardiac effects in a broad population with advanced CKD, as well as PD patients without substantial residual kidney function. This will enhance understanding of mechanisms of SGLT2-inhibitor induced cardio-protection and help clinical decisionmaking in this high-risk, yet far understudied population.",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0006",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:008"
+      "score": 0.598,
+      "content": "Tis study demonstrates that simple external genital cleansing after urination signifcantly reduces the incidence of genital fungal infections in male heart failure patients treated with dapaglifozin over a 1-year period. Genital fungal infections represent a well-established adverse efect of SGLT2i therapy, primarily attributable to increased urinary glucose excretion creating a favorable environment for fungal growth [18]. Consistent with previous research, our fndings confrm that SGLT2i like dapaglifozin elevate the risk of genital infections, particularly in male diabetic patients [18]. Notably, these infections may present subclinically and remain undetectable without laboratory confrmation, yet still contribute to patient discomfort and medication concerns. In our investigation, we employed comprehensive clinical evaluation complemented by laboratory methods including microscopy and",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0013",
+      "source_id": "section:0023:95b4de9df10e"
     },
     {
       "type": "chunk",
-      "score": 0.674,
-      "content": "The two sub-studies were independently conceived and designed and investigate different potential cardiac effects of SGLT2-inhibition in patients with advanced CKD. The cardiac MRI sub-study focuses on changes in cardiac structure and the echocardiography on changes in cardiac function, respectively. The sub-studies were integrated within the Renal Lifecycle Trial to maximize scientific yield, as both sub-studies will generate complementary mechanistic insights in terms of cardiac effects accomplished by SGLT2-inhibition in patients with advanced CKD. The echocardiography sub-study exclusively enrolls patients treated with dialysis, as these patients mostly lack (substantial) residual kidney function, allowing us to study the (largely) kidney-independent effects of SGLT2-inhibition on cardiac function. Furthermore, to allow for consistent longitudinal assessment of cardiac functional par",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0009",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:012"
+      "score": 0.565,
+      "content": "Background While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients. Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy. The test group performed simple external genital cleaning posturination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated si",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
+      "source_id": "section:0004:b9c7796175f3"
     },
     {
       "type": "chunk",
-      "score": 0.666,
-      "content": "Finally, a subset of participants treated with PD will undergo both echocardiography and cardiac MRI, allowing us to explore whether changes in myocardial function, as measured with LV-GLS, are associated with concurrent changes in cardiac structure, as measured with LVMi, after 12 months. This provides a unique opportunity to analyze the relationship between cardiac function and structure in dialysis treated patients and how this is affected by dapagliflozin. This will provide insight in the value of cardiac MRI and less costly and more accessible echocardiographic techniques to identify patients at the highest heart failure risk and those that may benefit from SGLT2-inhibition induced cardio-protection. This may result in an easily applicable means for personalized care for patients with advanced CKD, a highly heterogeneous patient group. In conclusion, the Renal Lifecycle Trial cardia",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0026",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+      "score": 0.562,
+      "content": "Recent investigations have further elucidated the association between SGLT2i and genital mycotic infections. Banerjee et al. [22] identifed baseline predictors for these infections in men with type 2 diabetes, while Yang et al. [23] established a broader epidemiological link through analysis of the FDA Adverse Event Reporting System. Kumar et al. [24] documented severe infections including Candida tropicalis fungemia, highlighting the necessity for vigilant fungal infection monitoring in SGLT2i users. In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
+      "source_id": "section:0023:95b4de9df10e"
     },
     {
-      "type": "table",
-      "score": 0.663,
-      "content": "cipients. Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT05179668 (DAPA-HD); Country=Austria; Design=Double-blind single-center RCT; N=108; Study population=Maintenance HD AND BMI <45 kg/m2; Intervention=Dapagliflozin 10 mg/day OR placebo for 6 months; Primary outcome=LVMi (cardiac MRI) at 6 months; Secondary \\( outcomes^a \\)=At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis Study=NCT06182839 (CARe-MRI); Country=Canada; Design=Double-blind single-center RCT; N=92; Study population=eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc; Intervention=Canagliflozin 300 mg/day OR placebo for 12 months; Primary outcome=LVM to volume ratio (cardiac MRI) at 12 ",
-      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
-      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0029",
-      "source_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:section:034"
+      "type": "chunk",
+      "score": 0.525,
+      "content": "Anatomical characteristics of male genitalia, including urethral length and potential for incomplete urinary drainage, inherently predispose to infections. Tis vulnerability is compounded by the immune dysfunction prevalent in heart failure patients [18]. Additionally, heart failure patients frequently experience lower urinary tract symptoms such as overactive bladder, which promotes urinary retention and further elevates fungal infection risk [20]. Tese factors collectively underscore the importance of early intervention and consistent genital hygiene to prevent infections and maintain dapaglifozin adherence. Other urological conditions, including urinary incontinence and detrusor muscle impairment, may contribute to residual urine accumulation, creating environments conducive to fungal proliferation. Comprehensive management of these conditions can substantially reduce genital fungal i",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0016",
+      "source_id": "section:0023:95b4de9df10e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.522,
+      "content": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients. Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs. Given its feasibility, cost-efectiveness, and clinical efcacy, this practice warrants widespread implementation in clinical settings.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
+      "source_id": "section:0025:ceef87632066"
+    },
+    {
+      "type": "chunk",
+      "score": 0.52,
+      "content": "A total of 1337 participants were included in the fnal analysis, with 669 ( 50.03% ) in the control group and 668 ( 49.96% ) in the test group. Baseline characteristics showed a mean age of 62.4312.61 years, with an obesity prevalence of 33.96% . Circumcision was reported in 4.94% of participants. At enrollment, the New York Heart Association (NYHA) functional classifcation was predominantly Class II ( 87.51% ) ). Heart failure classifcation was primarily preserved ejection fraction (HFpEF, 45.50% ), followed by reduced ejection fraction (HFrEF, 40.39% ). Comorbidities included type 2 diabetes mellitus ( 34.18% ) , urinary tract obstructive disease ( 38.37% ) , and chronic renal insufciency ( 17.13% ) . Comparability analysis demonstrated no statistically signifcant diferences in baseline characteristics between the control and test groups P > 0.05 for all variables), confrming good base",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0009",
+      "source_id": "section:0019:79473453d40b"
+    },
+    {
+      "type": "chunk",
+      "score": 0.501,
+      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
+      "source_id": "section:0022:ddd36cc0a0d8"
     }
   ],
   "claim_ids": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:003"
+    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:012"
   ],
   "cluster_id": "phase1b:cross:084",
   "source_papers": [
-    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+    "8600173d-3f5a-454b-8a18-1616e2f83a74"
   ]
 }

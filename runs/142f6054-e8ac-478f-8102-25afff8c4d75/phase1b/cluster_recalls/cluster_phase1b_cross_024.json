@@ -2,83 +2,83 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.558,
-      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002"
-    },
-    {
-      "type": "chunk",
-      "score": 0.537,
-      "content": "• Serious adverse events: GLP-1 treatment may result in little to no effect in serious adverse events (about 41 more per 1000;95% CI 25 fewer to 160 more; very low certainty; 3 studies, n = 442 ). • Health-related quality of life: GLP-1 treatment may lead to a small improvement in quality of life (mean difference 2.49 points higher; 95% CI 0.62 to 4.34 higher; low certainty; 2 studies, n = 339 ).",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0021",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:028"
-    },
-    {
-      "type": "chunk",
-      "score": 0.534,
-      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
-    },
-    {
-      "type": "chunk",
-      "score": 0.53,
-      "content": "TOS,OMA,and OAC suggest using GLP-1 receptor agonists compared to lifestyle interventions/placebo in adults aged 18 years or older with osteoarthritis (conditional recommendation for the intervention; low certainty of the evidence).",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0033",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:038"
-    },
-    {
-      "type": "chunk",
-      "score": 0.53,
-      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
-    },
-    {
-      "type": "chunk",
-      "score": 0.528,
-      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:014"
-    },
-    {
-      "type": "chunk",
-      "score": 0.515,
-      "content": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38,12.45] (Figure 5A), with a comparable p -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59,7.64], p = 0.82 ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.23]; p < 0.00001 ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, p = 0.18 ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:016"
-    },
-    {
-      "type": "chunk",
-      "score": 0.512,
-      "content": "In adults with overweight or obesity and HFpEF: • Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; high certainty; 1 study, n = 17,604 ) . • Heart failure hospitalization: GLP-1 receptor agonists probably result in a small reduction in heart failure requiring hospitalization (about 3 fewer per 1000;95% CI 5 fewer to 1 more; moderate certainty; 1 study, n = 17,604 ) ). • Cardiovascular death: GLP-1 receptor agonists probably result in a small reduction in cardiovascular death (about 4 fewer per 1000;95% CI 8 fewer to 1 more; moderate cer-tainty; 3 studies, n = 18,864). • All-cause mortality: GLP-1 receptor agonists probably lead to a small reduction in all-cause mortality (about 8 fewer per 1000;95% CI 14 fewer to 3 fewer; high certainty; 3 studies, n = 18,864",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0019",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:027"
-    },
-    {
-      "type": "chunk",
-      "score": 0.512,
-      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011"
-    },
-    {
-      "type": "chunk",
-      "score": 0.504,
+      "score": 0.876,
       "content": "• Obesity is a chronic, often progressive, disease requiring sustained and comprehensive treatment. Obesity medications are safe and effective when used long-term. • Quality of life, management of obesity complications, and long-term weight maintenance are as important as initial weight reduction. • Obesity care should be collaborative, individualized, accessible, and stigma-free. world evidence is needed to examine access, or lack thereof, on health equity. Implementation research should also test strategies to improve access, manage long-term therapy, and integrate obesity medications into routine obesity care while addressing affordability and equity. Three initially formulated PICO questions were ultimately excluded from formal recommendation development due to insufficient evidence, though each highlights important gaps and priorities for future research. First, regarding the use of",
       "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
       "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0038",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:043"
+      "source_id": "section:0043:33c7ad0d33ea"
+    },
+    {
+      "type": "chunk",
+      "score": 0.719,
+      "content": "Obesity medications vary widely in terms of clinical efficacy, safety, accessibility, and economic cost. Established agents such as phentermine, orlistat, and liraglutide offer options supported by long-term clinical use, favorable safety profiles, and moderate effects on weight reduction, though tolerability issues can limit adherence; however, the current pricing of liraglutide may not represent a low-cost alternative despite its generic availability. Combination products such as phentermine-topiramate provide more substantial weight reduction benefits at moderate cost, yet access remains inconsistent due to insurance nonor restricted coverage and regulatory constraints. Similarly, the combination of bupropion/naltrexone offers moderate efficacy with an oral route of administration, though gastrointestinal and neuropsychiatric side effects can limit tolerability and adherence. In contr",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0026",
+      "source_id": "section:0033:d406e9f48519"
+    },
+    {
+      "type": "chunk",
+      "score": 0.713,
+      "content": "Background: Obesity affects over 40% of US adults, with severe obesity on the rise. Despite recognition of obesity as a chronic disease, it remains underdiagnosed and undertreated. Access to evidence-based obesity treatment is limited, leading to increased obesity severity and related complications. Barriers to obesity treatment include socioeconomic disparities, limited clinician training, stigma, and restrictive or absent reimbursement policies. FDA-approved obesity medications offer significant health benefits, prompting the need for updated, evidence-based guidance. Results: The panel issued recommendations on FDA-approved obesity medications including orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, tirzepatide, and setmelanotide. Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
+      "source_id": "section:0002:77e62717db51"
+    },
+    {
+      "type": "chunk",
+      "score": 0.689,
+      "content": "This guidance statement is the first step in improving obesity care and is intended to summarize the current highest-level evidence base, clinical expertise, and patient perspectives. A second phase needs to involve guidance statement dissemination and implementation strategies that will include lower-level evidence (e.g., non-randomized studies, retrospective analysis, case studies, expert opinion). TOS, OMA, and OAC are committed to developing guidance implementation strategies and tools (e.g., clinical decision aids, education programs for health care professionals, patient education materials, policy briefs) that serve the needs of patients, clinicians, and policy makers. When used appropriately, acceptability of obesity medications is generally high among patients and clinicians, particularly for oral agents and once-weekly injectable formulations [25,26], but feasibility is frequen",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0027",
+      "source_id": "section:0033:d406e9f48519"
+    },
+    {
+      "type": "chunk",
+      "score": 0.681,
+      "content": "Recent studies have reported outcomes of patients with obesity initially assigned to an obesity medication for at least 1 year who were then re-randomized to active drug or placebo with continued follow-up of weight loss maintenance. In these patients, continued treatment with an obesity medication: • Body weight: Results in a large reduction in body weight, of about 16 kg more than stopping treatment (mean difference 16.38 k g lower; 95% CI 17.41 to 15.36 lower; high certainty; 2 studies, n = 1473 ). • Serious adverse events: Probably results in a small increase (about 10 more per 1000;95% CI 9 fewer to 42 more; moderate certainty; 2 studies, n = 1473 ). • Mortality: Probably results in a small reduction in mortality (about 1 fewer death per 1000;95% CI 3 fewer to 13 more; moderate certainty; 2 studies, n = 1473 ). • Health-related quality of life: Results in a small improvement in heal",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0015",
+      "source_id": "section:0023:1fe80bededae"
+    },
+    {
+      "type": "chunk",
+      "score": 0.671,
+      "content": "At the same time, the availability of non-compounded, lowercost, and generic formulations offers opportunities to improve equity by expanding access to underserved populations. Generic medications should be priced substantially lower than branded products, perhaps via a transparent cost-plus or reference pricing model, as cost feasibility often determines whether patients choose medical treatment at all. Ensuring sustainable, affordable, and equitable access to these therapies will be essential for realizing their full public health potential. Weight reduction represents the initial phase of obesity treatment, but sustained weight reduction is essential to preserve achieved health benefits. Maintaining weight reduction confers ongoing health advantages valued by both patients and clinicians, including reductions in cardiovascular disease risk, improvements in conditions such as HFpEF and",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0036",
+      "source_id": "section:0040:413718fc1a64"
+    },
+    {
+      "type": "chunk",
+      "score": 0.667,
+      "content": "Recommendations are summarized in Table 4. As with any chronic disease management strategy, all pharmacotherapy recommendations and suggestions for the treatment of overweight and obesity are intended to be implemented alongside lifestyle/behavioral interventions to reflect the evidence base. These recommendations are not presented in a prioritized manner and are therefore not numbered. Specific recommendations for the use of obesity medications for patients with overweight or obesity should include shared decision-making that is personcentric. Important outcomes to be considered include initial weight, achieved weight with medication(s), tolerability, cost and availability, number and severity of obesity-related complications, and degree of response of the complication(s) to the obesity medication intervention. The list of included studies in the review for each research question is ava",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0025",
+      "source_id": "section:0032:4e7a8e0e29b8"
+    },
+    {
+      "type": "chunk",
+      "score": 0.667,
+      "content": "It is the hope of the three organizations supporting this guidance statement to provide updates as new evidence emerges, so that health care providers, policy makers, and patients can make informed obesity care decisions rooted in the latest science. However, even the best science and breakthrough treatments will remain ineffectual at the population level so long as access to obesity medications and other obesity treatments and supports remains elusive due to allowed insurance exclusion, high costs, inequitable and non-evidence-based barriers within approval and reimbursement pathways, obesity stigma, and a lack of education among stakeholders, patients, and prescribers alike. Future efforts should continue advancing obesity medication options, while also implementing comprehensive and integrated obesity care pathways, reducing obesity stigma, expanding access and coverage, and updating ",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0037",
+      "source_id": "section:0042:0a0c783a9154"
+    },
+    {
+      "type": "chunk",
+      "score": 0.657,
+      "content": "Outcomes data for type 2 diabetes were considered for the group of obesity medications in aggregate. The panel acknowledges that drugs in the GLP-1 ( + ) category demonstrate superiority for glycemic control (hemoglobin A1c), MACE, and mortality. In adults with overweight or obesity and type 2 diabetes: • Mean weight change (kg): Obesity medications may result in a trivial reduction in body weight (mean difference 0.21 ~ k g lower; 95% CI 0.27 to 0.14 lower; low certainty; 10 studies, n = 4024. ). • Body weight percentage change: Obesity medications may result in a small reduction in body weight percentage (mean difference 2.67% points lower; 95% CI 3.00 to 2.58 lower; low certainty; 13 studies, n = 5322 ). • Weight loss 5% : Obesity medications probably result in a large increase in the proportion achieving 5% weight loss (about 329 more per 1000;95% CI 237 to 439 more; moderate certain",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0024",
+      "source_id": "section:0031:4b18f48f3a1f"
+    },
+    {
+      "type": "chunk",
+      "score": 0.647,
+      "content": "TOS,OMA,and OAC suggest using FDA-approved obesity medications in adults aged 18 years or older with type 2 diabetes (conditional recommendation for the intervention; low certainty of the evidence). Remarks: Certainty of evidence and recommendation strength were notably affected by heterogeneity across drug classes and trials and do not preclude FDA approvals for certain drug classes (e.g., GLP-1 ( + ) ) or standards of care for type 2 diabetes. Recommendation strength Conditional Certainty of the evidence 田田OOLow Recommendation strength Conditional Certainty of the evidence 田田OOLow Recommendation strength Conditional Certainty of the evidence 田田OOLow Recommendation strength Conditional Certainty of the evidence 田田OOLow Recommendation strength Conditional Certainty of the evidence 田OOLow states. Medicare generally excludes obesity medications unless the medication has a separate FDA-appr",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0035",
+      "source_id": "section:0040:413718fc1a64"
     }
   ],
   "claim_ids": [

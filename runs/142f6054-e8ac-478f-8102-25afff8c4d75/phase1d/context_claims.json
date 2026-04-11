@@ -1,0 +1,3073 @@
+{
+  "items": [
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "OR 0.07",
+        "95% CI 0.18 to 0.63",
+        "95% CI 0.03 to 0.15",
+        "95%",
+        "271 participants"
+      ],
+      "verdict": "pass",
+      "char_end": 1636,
+      "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0015",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:context:001",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:002",
+      "char_start": 1163,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Fang 2016, had a three-arm design with SMS, SMS + micro letter, or telephone calls (follow-up of six months and 271 participants analysed) and reported that participants given SMS alone had reduced odds of being non-adherent compared to those who received telephone reminders (odds ratio (OR) 0.34,95% CI 0.18 to 0.63), and that participants given SMS ^ + micro letter had the lowest odds of being non-adherent compared to telephone reminders (OR 0.07,95% CI 0.03 to 0.15).",
+      "claim_type": "efficacy",
+      "section_id": "section:0083:06059e3d068e",
+      "exact_quote": "Fang 2016, had a three-arm design with SMS, SMS + micro letter, or telephone calls (follow-up of six months and 271 participants analysed) and reported that participants given SMS alone had reduced odds of being non-adherent compared to those who received telephone reminders (odds ratio (OR) 0.34,95% CI 0.18 to 0.63), and that participants given SMS ^ + micro letter had the lowest odds of being non-adherent compared to telephone reminders (OR 0.07,95% CI 0.03 to 0.15).",
+      "paper_genre": "systematic_review",
+      "section_type": "RESULTS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "sms:cited_background_finding:atomic",
+      "global_claim_id": "merged:002",
+      "merged_claim_id": "merged:002",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:002"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "SMS",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:002",
+      "relation_semantics": {
+        "token_set": [
+          "adherent",
+          "alone",
+          "analysed",
+          "arm",
+          "being",
+          "calls",
+          "design",
+          "fang",
+          "follow",
+          "given",
+          "had",
+          "letter",
+          "lowest",
+          "micro",
+          "months",
+          "non",
+          "received",
+          "reminders",
+          "reported",
+          "six",
+          "sms",
+          "telephone",
+          "three",
+          "who"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "adherent",
+        "canonical_drugs": [],
+        "normalized_text": "fang 2016 had a three arm design with sms sms micro letter or telephone calls follow up of six months and 271 participants analysed and reported that participants given sms alone had reduced odds of being non adherent compared to those who received telephone reminders odds ratio or 0 34 95% ci 0 18 to 0 63 and that participants given sms micro letter had the lowest odds of being non adherent compared to telephone reminders or 0 07 95% ci 0 03 to 0 15 fang 2016 had a three arm design with sms sms micro letter or telephone calls follow up of six months and 271 participants analysed and reported that participants given sms alone had reduced odds of being non adherent compared to those who received telephone reminders odds ratio or 0 34 95% ci 0 18 to 0 63 and that participants given sms micro letter had the lowest odds of being non adherent compared to telephone reminders or 0 07 95% ci 0 03 to 0 15",
+        "outcome_anchors": [],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:002",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        6
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 6
+    },
+    {
+      "drugs": [],
+      "score": 0.71,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 1290,
+      "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:context:002",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "adherence"
+      ],
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:003",
+      "char_start": 1136,
+      "claim_role": "cited_background_finding",
+      "claim_text": "There appears to be little or no diDerence between mobile text messaging and usual care in improving medication adherence for secondary prevention of CVD.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0100:8eb7aabadce1",
+      "exact_quote": "There appears to be little or no diDerence between mobile text messaging and usual care in improving medication adherence for secondary prevention of CVD.",
+      "paper_genre": "systematic_review",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "cvd:cited_background_finding:atomic",
+      "global_claim_id": "merged:003",
+      "merged_claim_id": "merged:003",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:003"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "CVD",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:003",
+      "relation_semantics": {
+        "token_set": [
+          "adherence",
+          "appears",
+          "between",
+          "care",
+          "cvd",
+          "diderence",
+          "little",
+          "messaging",
+          "mobile",
+          "prevention",
+          "secondary",
+          "text",
+          "there",
+          "usual"
+        ],
+        "topic_terms": [
+          "cardiovascular_disease",
+          "medication_adherence"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "medication_adherence",
+        "canonical_drugs": [],
+        "normalized_text": "there appears to be little or no diderence between mobile text messaging and usual care in improving medication adherence for secondary prevention of cvd there appears to be little or no diderence between mobile text messaging and usual care in improving medication adherence for secondary prevention of cvd",
+        "outcome_anchors": [
+          "adherence"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:003",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        4
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 4
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "80%"
+      ],
+      "verdict": "pass",
+      "char_end": 1036,
+      "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0017",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:context:003",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "adherence",
+        "blood_pressure"
+      ],
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "negative",
+      "review_id": "review:004",
+      "char_start": 798,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Maddison 2021 provided an objective assessment of medication adherence at 24 and 52 weeks based on a medication possession ratio (MPR) of 80% or more for three medication classes (statin, aspirin, and blood pressure-lowering medications).",
+      "claim_type": "epidemiological",
+      "section_id": "section:0084:a7548bb53678",
+      "exact_quote": "Maddison 2021 provided an objective assessment of medication adherence at 24 and 52 weeks based on a medication possession ratio (MPR) of 80% or more for three medication classes (statin, aspirin, and blood pressure-lowering medications).",
+      "paper_genre": "systematic_review",
+      "section_type": "RESULTS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "mpr:cited_background_finding:schedule",
+      "global_claim_id": "merged:004",
+      "merged_claim_id": "merged:004",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:004"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "MPR",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:004",
+      "relation_semantics": {
+        "token_set": [
+          "adherence",
+          "aspirin",
+          "assessment",
+          "based",
+          "blood",
+          "classes",
+          "lowering",
+          "maddison",
+          "more",
+          "mpr",
+          "objective",
+          "possession",
+          "pressure",
+          "provided",
+          "statin",
+          "three",
+          "weeks"
+        ],
+        "topic_terms": [
+          "medication_adherence"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "medication_adherence",
+        "canonical_drugs": [],
+        "normalized_text": "maddison 2021 provided an objective assessment of medication adherence at 24 and 52 weeks based on a medication possession ratio mpr of 80% or more for three medication classes statin aspirin and blood pressure lowering medications maddison 2021 provided an objective assessment of medication adherence at 24 and 52 weeks based on a medication possession ratio mpr of 80% or more for three medication classes statin aspirin and blood pressure lowering medications",
+        "outcome_anchors": [
+          "adherence",
+          "blood_pressure"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:004",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [],
+      "score": 0.89,
+      "stats": [
+        "P < 0.001"
+      ],
+      "verdict": "revise",
+      "char_end": 756,
+      "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0016",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:context:004",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "adherence"
+      ],
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "negative",
+      "review_id": "review:005",
+      "char_start": 560,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ).",
+      "claim_type": "comparison",
+      "section_id": "section:0083:06059e3d068e",
+      "exact_quote": "Ni 2022 found that the mean decrease in medication non-adherence score in the intervention group (−1.58, SD 2.49) was greater than in the control group (−0.08, SD 3.15) at 90 days ( P < 0.001 ) ).",
+      "paper_genre": "systematic_review",
+      "section_type": "RESULTS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "ni_2022:cited_background_finding:atomic",
+      "global_claim_id": "merged:005",
+      "merged_claim_id": "merged:005",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:005"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "Ni 2022",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:005",
+      "relation_semantics": {
+        "token_set": [
+          "adherence",
+          "control",
+          "days",
+          "decrease",
+          "found",
+          "greater",
+          "intervention",
+          "mean",
+          "non"
+        ],
+        "topic_terms": [
+          "medication_adherence"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "medication_adherence",
+        "canonical_drugs": [],
+        "normalized_text": "ni 2022 found that the mean decrease in medication non adherence score in the intervention group 1 58 sd 2 49 was greater than in the control group 0 08 sd 3 15 at 90 days p 0 001 ni 2022 found that the mean decrease in medication non adherence score in the intervention group 1 58 sd 2 49 was greater than in the control group 0 08 sd 3 15 at 90 days p 0 001",
+        "outcome_anchors": [
+          "adherence"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:005",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "95%",
+        "87%",
+        "8 studies",
+        "5173 participants"
+      ],
+      "verdict": "revise",
+      "char_end": 1047,
+      "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:context:005",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "blood_pressure"
+      ],
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "sig_flag": "mixed",
+      "strength": "moderate",
+      "direction": "neutral",
+      "review_id": "review:011",
+      "char_start": 739,
+      "claim_role": "cited_background_finding",
+      "claim_text": "In meta-analyses of blood pressure outcomes, text messaging versus usual care showed little to no effect under random-effects models for systolic and diastolic blood pressure, while fixed-effect sensitivity analyses suggested small reductions in both.",
+      "claim_type": "limitation",
+      "section_id": "section:0092:d845b371d693",
+      "exact_quote": "When using a fixed-eDect model in our sensitivity analysis, the results showed that text messaging may reduce SBP compared to usual care ( M D - 1.39 ~ m m H g , 95% CI −2.27 to - 0.51 ; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.7), but the evidence is very uncertain.",
+      "paper_genre": "systematic_review",
+      "section_type": "RESULTS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "sbp:cited_background_finding:atomic",
+      "global_claim_id": "merged:011",
+      "merged_claim_id": "merged:011",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:011",
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:012",
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:014",
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:015"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "SBP",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 2,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:011",
+      "relation_semantics": {
+        "token_set": [
+          "analyses",
+          "analysis",
+          "blood",
+          "both",
+          "but",
+          "care",
+          "certainty",
+          "diastolic",
+          "edect",
+          "effect",
+          "effects",
+          "evidence",
+          "fixed",
+          "little",
+          "low",
+          "may",
+          "messaging",
+          "model",
+          "models",
+          "our",
+          "outcomes",
+          "pressure",
+          "random",
+          "reduce",
+          "reductions",
+          "sbp",
+          "sensitivity",
+          "showed",
+          "small",
+          "studies",
+          "suggested",
+          "systolic",
+          "text",
+          "uncertain",
+          "under",
+          "usual",
+          "very",
+          "when",
+          "while"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "blood_pressure_control",
+        "canonical_drugs": [],
+        "normalized_text": "in meta analyses of blood pressure outcomes text messaging versus usual care showed little to no effect under random effects models for systolic and diastolic blood pressure while fixed effect sensitivity analyses suggested small reductions in both when using a fixed edect model in our sensitivity analysis the results showed that text messaging may reduce sbp compared to usual care m d 1 39 m m h g 95% ci 2 27 to 0 51 2 87% 8 studies 5173 participants very low certainty evidence analysis 1 7 but the evidence is very uncertain",
+        "outcome_anchors": [
+          "blood_pressure"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:011",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        6
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 6
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "95%",
+        "87%",
+        "8 studies",
+        "5173 participants"
+      ],
+      "verdict": "revise",
+      "char_end": 1047,
+      "chunk_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0023",
+      "claim_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:context:006",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "blood_pressure"
+      ],
+      "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
+      "sig_flag": "mixed",
+      "strength": "moderate",
+      "direction": "neutral",
+      "review_id": "review:011",
+      "char_start": 739,
+      "claim_role": "cited_background_finding",
+      "claim_text": "All estimates were based on very low-certainty evidence and were described as very uncertain.",
+      "claim_type": "limitation",
+      "section_id": "section:0092:d845b371d693",
+      "exact_quote": "When using a fixed-eDect model in our sensitivity analysis, the results showed that text messaging may reduce SBP compared to usual care ( M D - 1.39 ~ m m H g , 95% CI −2.27 to - 0.51 ; | 2 = 87% ; 8 studies, 5173 participants; very low-certainty evidence; Analysis 1.7), but the evidence is very uncertain.",
+      "paper_genre": "systematic_review",
+      "section_type": "RESULTS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "sbp:cited_background_finding:atomic",
+      "global_claim_id": "merged:011",
+      "merged_claim_id": "merged:011",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:011",
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:012",
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:014",
+        "017e8499-ef4b-4594-a8b9-41f53cb4e00a:claim:015"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "SBP",
+      "completion_action": "split_applied",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 2,
+      "split_child_index": 2,
+      "phase1b_cluster_id": "phase1b:cross:011",
+      "relation_semantics": {
+        "token_set": [
+          "all",
+          "analysis",
+          "based",
+          "but",
+          "care",
+          "certainty",
+          "described",
+          "edect",
+          "estimates",
+          "evidence",
+          "fixed",
+          "low",
+          "may",
+          "messaging",
+          "model",
+          "our",
+          "reduce",
+          "sbp",
+          "sensitivity",
+          "showed",
+          "studies",
+          "text",
+          "uncertain",
+          "usual",
+          "very",
+          "when"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "blood_pressure_control",
+        "canonical_drugs": [],
+        "normalized_text": "all estimates were based on very low certainty evidence and were described as very uncertain when using a fixed edect model in our sensitivity analysis the results showed that text messaging may reduce sbp compared to usual care m d 1 39 m m h g 95% ci 2 27 to 0 51 2 87% 8 studies 5173 participants very low certainty evidence analysis 1 7 but the evidence is very uncertain",
+        "outcome_anchors": [
+          "blood_pressure"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:final:012",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        6
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 6
+    },
+    {
+      "drugs": [
+        "GLP-1 receptor agonists"
+      ],
+      "score": 0.95,
+      "stats": [],
+      "verdict": "revise",
+      "char_end": 1040,
+      "chunk_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0038",
+      "claim_id": "047df938-9adf-4249-b4ff-f329659c4149:context:001",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:025",
+      "char_start": 873,
+      "claim_role": "cited_background_finding",
+      "claim_text": "First, regarding the use of intensive behavioral therapy (IBT) alongside GLP-1 ( + ) , no direct evidence was identified to demonstrate a significant additive benefit.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0043:33c7ad0d33ea",
+      "exact_quote": "First, regarding the use of intensive behavioral therapy (IBT) alongside GLP-1 ( + ) , no direct evidence was identified to demonstrate a significant additive benefit.",
+      "paper_genre": "guideline",
+      "section_type": "ABSTRACT",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "047df938-9adf-4249-b4ff-f329659c4149"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "GLP-1 receptor agonists"
+      ],
+      "claim_family_id": "ibt:cited_background_finding:atomic",
+      "global_claim_id": "merged:025",
+      "merged_claim_id": "merged:025",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "047df938-9adf-4249-b4ff-f329659c4149:claim:003"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "IBT",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:025",
+      "relation_semantics": {
+        "token_set": [
+          "additive",
+          "agonists",
+          "alongside",
+          "behavioral",
+          "benefit",
+          "demonstrate",
+          "direct",
+          "evidence",
+          "first",
+          "glp",
+          "ibt",
+          "identified",
+          "intensive",
+          "regarding",
+          "use"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "additive",
+        "canonical_drugs": [
+          "GLP-1 receptor agonists"
+        ],
+        "normalized_text": "first regarding the use of intensive behavioral therapy ibt alongside glp 1 no direct evidence was identified to demonstrate a significant additive benefit first regarding the use of intensive behavioral therapy ibt alongside glp 1 no direct evidence was identified to demonstrate a significant additive benefit glp 1 receptor agonists",
+        "outcome_anchors": [],
+        "therapy_classes": [],
+        "normalized_drugs": [
+          "GLP-1 receptor agonists"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "047df938-9adf-4249-b4ff-f329659c4149:final:003",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        4
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 4
+    },
+    {
+      "drugs": [
+        "placebo",
+        "semaglutide"
+      ],
+      "score": 0.95,
+      "stats": [
+        "41.0%",
+        "37.0%",
+        "11.0%",
+        "29.0%"
+      ],
+      "verdict": "revise",
+      "char_end": 829,
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0006",
+      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:context:001",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "fibrosis"
+      ],
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:038",
+      "char_start": 206,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Among the patients with stage F2 or F3 fibrosis treated with 0.4 mg daily, the proportion of those who did not achieve MASH resolution with no worsening of fibrosis was 41.0% at 72 weeks.40 Among those treated with 2.4 mg weekly, 37.0% of patients with F2 or F3 fibrosis did not achieve MASH resolution with no worsening of fibrosis at 240 weeks.7 One study of semaglutide with 2.4 ~ m g weekly in MASH-related cirrhosis showed no significant difference in the proportion of patients with an improvement in liver fibrosis of one stage or more without worsening of MASH ( 11.0% ) compared to placebo ( 29.0% ) at 48 weeks.41.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0014:8ba6a6d3eeb2",
+      "exact_quote": "Among the patients with stage F2 or F3 fibrosis treated with 0.4 mg daily, the proportion of those who did not achieve MASH resolution with no worsening of fibrosis was 41.0% at 72 weeks.40 Among those treated with 2.4 mg weekly, 37.0% of patients with F2 or F3 fibrosis did not achieve MASH resolution with no worsening of fibrosis at 240 weeks.7 One study of semaglutide with 2.4 ~ m g weekly in MASH-related cirrhosis showed no significant difference in the proportion of patients with an improvement in liver fibrosis of one stage or more without worsening of MASH ( 11.0% ) compared to placebo ( 29.0% ) at 48 weeks.41",
+      "paper_genre": "meta_analysis",
+      "section_type": "RESULTS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "placebo",
+        "semaglutide"
+      ],
+      "claim_family_id": "mash:cited_background_finding:schedule",
+      "global_claim_id": "merged:038",
+      "merged_claim_id": "merged:038",
+      "therapy_classes": [
+        "GLP-1 receptor agonists",
+        "anti-obesity medications"
+      ],
+      "l1_raw_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:005"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "MASH",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:038",
+      "relation_semantics": {
+        "token_set": [
+          "achieve",
+          "agonists",
+          "among",
+          "anti",
+          "cirrhosis",
+          "daily",
+          "did",
+          "difference",
+          "fibrosis",
+          "glp",
+          "improvement",
+          "liver",
+          "mash",
+          "more",
+          "not",
+          "obesity",
+          "one",
+          "patients",
+          "proportion",
+          "related",
+          "resolution",
+          "semaglutide",
+          "showed",
+          "stage",
+          "treated",
+          "weekly",
+          "weeks",
+          "who",
+          "without",
+          "worsening"
+        ],
+        "topic_terms": [
+          "mash"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "hepatic_response",
+        "canonical_drugs": [
+          "placebo",
+          "semaglutide"
+        ],
+        "normalized_text": "among the patients with stage f2 or f3 fibrosis treated with 0 4 mg daily the proportion of those who did not achieve mash resolution with no worsening of fibrosis was 41 0% at 72 weeks 40 among those treated with 2 4 mg weekly 37 0% of patients with f2 or f3 fibrosis did not achieve mash resolution with no worsening of fibrosis at 240 weeks 7 one study of semaglutide with 2 4 m g weekly in mash related cirrhosis showed no significant difference in the proportion of patients with an improvement in liver fibrosis of one stage or more without worsening of mash 11 0% compared to placebo 29 0% at 48 weeks 41 among the patients with stage f2 or f3 fibrosis treated with 0 4 mg daily the proportion of those who did not achieve mash resolution with no worsening of fibrosis was 41 0% at 72 weeks 40 among those treated with 2 4 mg weekly 37 0% of patients with f2 or f3 fibrosis did not achieve mash resolution with no worsening of fibrosis at 240 weeks 7 one study of semaglutide with 2 4 m g weekly in mash related cirrhosis showed no significant difference in the proportion of patients with an improvement in liver fibrosis of one stage or more without worsening of mash 11 0% compared to placebo 29 0% at 48 weeks 41 glp 1 receptor agonists anti obesity medications placebo semaglutide",
+        "outcome_anchors": [
+          "fibrosis"
+        ],
+        "therapy_classes": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications"
+        ],
+        "normalized_drugs": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications",
+          "placebo",
+          "semaglutide"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:005",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [
+        "semaglutide"
+      ],
+      "score": 0.95,
+      "stats": [],
+      "verdict": "revise",
+      "char_end": 1439,
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
+      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:context:002",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "cardiovascular_events",
+        "fibrosis",
+        "glycemic_control",
+        "weight_loss"
+      ],
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:044",
+      "char_start": 476,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in other chronic conditions.8 Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.9 Subsequently, the effects of semaglutide have also been shown to reduce major adverse cardiovascular events10 and have recently been shown to improve liver fibrosis in metabolic dysfunction-associated steatohepatitis (MASH).7 Although numerous randomized controlled trials (RCTs) and.",
+      "claim_type": "safety",
+      "section_id": "section:0011:e288632150d7",
+      "exact_quote": "Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in other chronic conditions.8 Principally, semaglutide works by activating glucagon-like-peptide-1 receptor (GLP-1R) throughout the different brain regions and specific nuclei essential for the physiological control of food intake, leading to weight reduction.9 Subsequently, the effects of semaglutide have also been shown to reduce major adverse cardiovascular events10 and have recently been shown to improve liver fibrosis in metabolic dysfunction-associated steatohepatitis (MASH).7 Although numerous randomized controlled trials (RCTs) and",
+      "paper_genre": "meta_analysis",
+      "section_type": "RESULTS",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "semaglutide"
+      ],
+      "claim_family_id": "glp-1r:cited_background_finding:atomic",
+      "global_claim_id": "merged:044",
+      "merged_claim_id": "merged:044",
+      "therapy_classes": [
+        "GLP-1 receptor agonists",
+        "anti-obesity medications"
+      ],
+      "l1_raw_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:011"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "GLP-1R",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:044",
+      "relation_semantics": {
+        "token_set": [
+          "activating",
+          "adverse",
+          "agonists",
+          "also",
+          "although",
+          "anti",
+          "associated",
+          "brain",
+          "cardiovascular",
+          "chronic",
+          "conditions",
+          "control",
+          "controlled",
+          "decades",
+          "different",
+          "dysfunction",
+          "effects",
+          "end",
+          "essential",
+          "events10",
+          "evidence",
+          "expected",
+          "fibrosis",
+          "filled",
+          "food",
+          "gained",
+          "glp",
+          "glucagon",
+          "glycemic",
+          "grow",
+          "hepatic",
+          "improve",
+          "improvements",
+          "increasing",
+          "intake",
+          "leading",
+          "like",
+          "liver",
+          "major",
+          "mash",
+          "metabolic",
+          "million",
+          "nuclei",
+          "number",
+          "numerous",
+          "obesity",
+          "other",
+          "over",
+          "parameters",
+          "peptide",
+          "physiological",
+          "popularity",
+          "prescriptions",
+          "principally",
+          "proven",
+          "randomized",
+          "rcts",
+          "recent",
+          "recently",
+          "reduce",
+          "regions",
+          "rising",
+          "semaglutide",
+          "shown",
+          "shows",
+          "specific",
+          "steatohepatitis",
+          "studies",
+          "subsequently",
+          "substantially",
+          "throughout",
+          "works"
+        ],
+        "topic_terms": [
+          "mash"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "cardiovascular_events",
+        "canonical_drugs": [
+          "semaglutide"
+        ],
+        "normalized_text": "semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss glycemic control and improvements in cardiovascular and hepatic parameters 4 7 recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially with over 2 6 million prescriptions filled by the end of 2023 and this is expected to grow as rising studies have proven its efficacy in other chronic conditions 8 principally semaglutide works by activating glucagon like peptide 1 receptor glp 1r throughout the different brain regions and specific nuclei essential for the physiological control of food intake leading to weight reduction 9 subsequently the effects of semaglutide have also been shown to reduce major adverse cardiovascular events10 and have recently been shown to improve liver fibrosis in metabolic dysfunction associated steatohepatitis mash 7 although numerous randomized controlled trials rcts and semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss glycemic control and improvements in cardiovascular and hepatic parameters 4 7 recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially with over 2 6 million prescriptions filled by the end of 2023 and this is expected to grow as rising studies have proven its efficacy in other chronic conditions 8 principally semaglutide works by activating glucagon like peptide 1 receptor glp 1r throughout the different brain regions and specific nuclei essential for the physiological control of food intake leading to weight reduction 9 subsequently the effects of semaglutide have also been shown to reduce major adverse cardiovascular events10 and have recently been shown to improve liver fibrosis in metabolic dysfunction associated steatohepatitis mash 7 although numerous randomized controlled trials rcts and glp 1 receptor agonists anti obesity medications semaglutide",
+        "outcome_anchors": [
+          "cardiovascular_events",
+          "fibrosis",
+          "glycemic_control",
+          "weight_loss"
+        ],
+        "therapy_classes": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications"
+        ],
+        "normalized_drugs": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications",
+          "semaglutide"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:011",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        4
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 4
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "hr370"
+      ],
+      "verdict": "pass",
+      "char_end": 1305,
+      "chunk_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0009",
+      "claim_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:context:003",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:051",
+      "char_start": 897,
+      "claim_role": "speculative_implication",
+      "claim_text": "Emerging evidence has also suggested that weight loss therapeutics may be modulated by genetic variations.42 Furthermore, some alleles, such as Gly168Ser and Thr370Met, have shown novel insight guiding future research studies into establishing possible management of patients with suboptimal response.43 However, the lack of weight loss remains significantly different between patients with and without T2DM.",
+      "claim_type": "efficacy",
+      "section_id": "section:0017:2a67c2195c2d",
+      "exact_quote": "Emerging evidence has also suggested that weight loss therapeutics may be modulated by genetic variations.42 Furthermore, some alleles, such as Gly168Ser and Thr370Met, have shown novel insight guiding future research studies into establishing possible management of patients with suboptimal response.43 However, the lack of weight loss remains significantly different between patients with and without T2DM.",
+      "paper_genre": "meta_analysis",
+      "section_type": "DISCUSSION",
+      "source_scope": "mixed_context",
+      "provider_tier": "L1",
+      "source_papers": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e"
+      ],
+      "context_reason": "mixed_or_speculative_context",
+      "canonical_drugs": [],
+      "claim_family_id": "context:speculative_implication:atomic",
+      "global_claim_id": "merged:051",
+      "merged_claim_id": "merged:051",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:018"
+      ],
+      "ownership_status": "ambiguous_mixed_context",
+      "cited_study_alias": "",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:051",
+      "relation_semantics": {
+        "token_set": [
+          "alleles",
+          "also",
+          "between",
+          "different",
+          "emerging",
+          "establishing",
+          "evidence",
+          "furthermore",
+          "future",
+          "genetic",
+          "gly168ser",
+          "guiding",
+          "however",
+          "insight",
+          "lack",
+          "may",
+          "modulated",
+          "novel",
+          "patients",
+          "possible",
+          "remains",
+          "research",
+          "response",
+          "shown",
+          "some",
+          "studies",
+          "suboptimal",
+          "such",
+          "suggested",
+          "t2dm",
+          "therapeutics",
+          "thr370met",
+          "variations",
+          "without"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [],
+        "normalized_text": "emerging evidence has also suggested that weight loss therapeutics may be modulated by genetic variations 42 furthermore some alleles such as gly168ser and thr370met have shown novel insight guiding future research studies into establishing possible management of patients with suboptimal response 43 however the lack of weight loss remains significantly different between patients with and without t2dm emerging evidence has also suggested that weight loss therapeutics may be modulated by genetic variations 42 furthermore some alleles such as gly168ser and thr370met have shown novel insight guiding future research studies into establishing possible management of patients with suboptimal response 43 however the lack of weight loss remains significantly different between patients with and without t2dm",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": true,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:final:018",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        4
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 4
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "15%"
+      ],
+      "verdict": "pass",
+      "char_end": 1330,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0001",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:context:001",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:052",
+      "char_start": 950,
+      "claim_role": "cited_background_finding",
+      "claim_text": "They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
+      "claim_type": "efficacy",
+      "section_id": "section:0004:c5b0cdfa7e82",
+      "exact_quote": "They will be randomised to standard of care or a 2-phase ILI targeting 15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum.",
+      "paper_genre": "protocol",
+      "section_type": "ABSTRACT",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "ili:cited_background_finding:schedule",
+      "global_claim_id": "merged:052",
+      "merged_claim_id": "merged:052",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:001"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "ILI",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:052",
+      "relation_semantics": {
+        "token_set": [
+          "based",
+          "behaviour",
+          "care",
+          "change",
+          "combined",
+          "consisting",
+          "curriculum",
+          "diet",
+          "dietary",
+          "exercise",
+          "followed",
+          "ili",
+          "maintenance",
+          "meal",
+          "pattern",
+          "phase",
+          "plant",
+          "program",
+          "randomised",
+          "replacement",
+          "session",
+          "standard",
+          "structured",
+          "sustainable",
+          "targeting",
+          "they",
+          "total",
+          "week",
+          "will"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [],
+        "normalized_text": "they will be randomised to standard of care or a 2 phase ili targeting 15% weight loss consisting of a 12 week weight loss phase on a plant based total diet meal replacement followed by a 40 week weight loss maintenance phase on a plant based dietary pattern combined with a 16 week structured exercise program and a 52 week 19 session sustainable behaviour change curriculum they will be randomised to standard of care or a 2 phase ili targeting 15% weight loss consisting of a 12 week weight loss phase on a plant based total diet meal replacement followed by a 40 week weight loss maintenance phase on a plant based dietary pattern combined with a 16 week structured exercise program and a 52 week 19 session sustainable behaviour change curriculum",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:001",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "30%"
+      ],
+      "verdict": "pass",
+      "char_end": 1474,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0004",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:context:002",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "lipids",
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "negative",
+      "review_id": "review:054",
+      "char_start": 761,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+      "claim_type": "efficacy",
+      "section_id": "section:0016:0de93c92881e",
+      "exact_quote": "The Portfolio Diet is recommended in diabetes and cardiovascular clinical practice guidelines in Canada and internationally13,43 and has been shown to lower low-density lipoprotein-cholesterol (LDL-C) by up to 30% ^ 52 among other cardiometabolic benefits independent of weight loss.32 The weight loss phase will include the plant protein, viscous fibre and plant sterol pillars, and the weight maintenance phase will include all 5 pillars and leverage the digital Portfolio Diet Program to support sustainable behaviour change.53 Both traditional (e.g., dietary pulses, soy) and innovative/processed plant-based foods (e.g., dairy and meat alternatives) will be permitted as part of the weight maintenance phase.",
+      "paper_genre": "protocol",
+      "section_type": "OTHER",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "ldl-c:cited_background_finding:atomic",
+      "global_claim_id": "merged:054",
+      "merged_claim_id": "merged:054",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:003"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "LDL-C",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:054",
+      "relation_semantics": {
+        "token_set": [
+          "all",
+          "alternatives",
+          "among",
+          "based",
+          "behaviour",
+          "benefits",
+          "both",
+          "canada",
+          "cardiometabolic",
+          "cardiovascular",
+          "change",
+          "cholesterol",
+          "dairy",
+          "density",
+          "diabetes",
+          "diet",
+          "dietary",
+          "digital",
+          "fibre",
+          "foods",
+          "guidelines",
+          "include",
+          "independent",
+          "innovative",
+          "internationally13",
+          "ldl",
+          "leverage",
+          "lipoprotein",
+          "low",
+          "maintenance",
+          "meat",
+          "other",
+          "part",
+          "permitted",
+          "phase",
+          "pillars",
+          "plant",
+          "portfolio",
+          "practice",
+          "processed",
+          "program",
+          "protein",
+          "pulses",
+          "recommended",
+          "shown",
+          "soy",
+          "sterol",
+          "support",
+          "sustainable",
+          "traditional",
+          "viscous",
+          "will"
+        ],
+        "topic_terms": [
+          "cardiovascular_disease",
+          "diabetes"
+        ],
+        "surface_role": "recommendation",
+        "theme_bucket": "cardiometabolic_benefit",
+        "canonical_drugs": [],
+        "normalized_text": "the portfolio diet is recommended in diabetes and cardiovascular clinical practice guidelines in canada and internationally13 43 and has been shown to lower low density lipoprotein cholesterol ldl c by up to 30% 52 among other cardiometabolic benefits independent of weight loss 32 the weight loss phase will include the plant protein viscous fibre and plant sterol pillars and the weight maintenance phase will include all 5 pillars and leverage the digital portfolio diet program to support sustainable behaviour change 53 both traditional e g dietary pulses soy and innovative processed plant based foods e g dairy and meat alternatives will be permitted as part of the weight maintenance phase the portfolio diet is recommended in diabetes and cardiovascular clinical practice guidelines in canada and internationally13 43 and has been shown to lower low density lipoprotein cholesterol ldl c by up to 30% 52 among other cardiometabolic benefits independent of weight loss 32 the weight loss phase will include the plant protein viscous fibre and plant sterol pillars and the weight maintenance phase will include all 5 pillars and leverage the digital portfolio diet program to support sustainable behaviour change 53 both traditional e g dietary pulses soy and innovative processed plant based foods e g dairy and meat alternatives will be permitted as part of the weight maintenance phase",
+        "outcome_anchors": [
+          "lipids",
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:003",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.95,
+      "stats": [
+        "22 study"
+      ],
+      "verdict": "pass",
+      "char_end": 423,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0003",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:context:003",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:055",
+      "char_start": 54,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0014:014e2966be72",
+      "exact_quote": "Participants randomised to the plant-based ILI arm will receive dietary, physical activity, and behavioural support interventions aligning with Diabetes Canada and Canadian Obesity clinical practice guidelines.13 Intervention participants will attend 22 study visits: weekly until week 2,2-weekly until week 20,4-weekly until week 52 and at years 2 and 5 for follow-up.",
+      "paper_genre": "protocol",
+      "section_type": "OTHER",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "ili:cited_background_finding:schedule",
+      "global_claim_id": "merged:055",
+      "merged_claim_id": "merged:055",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:004"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "ILI",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:055",
+      "relation_semantics": {
+        "token_set": [
+          "activity",
+          "aligning",
+          "arm",
+          "attend",
+          "based",
+          "behavioural",
+          "canada",
+          "canadian",
+          "diabetes",
+          "dietary",
+          "follow",
+          "guidelines",
+          "ili",
+          "intervention",
+          "interventions",
+          "obesity",
+          "physical",
+          "plant",
+          "practice",
+          "randomised",
+          "receive",
+          "support",
+          "until",
+          "visits",
+          "week",
+          "weekly",
+          "will",
+          "years"
+        ],
+        "topic_terms": [
+          "diabetes",
+          "obesity"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [],
+        "normalized_text": "participants randomised to the plant based ili arm will receive dietary physical activity and behavioural support interventions aligning with diabetes canada and canadian obesity clinical practice guidelines 13 intervention participants will attend 22 study visits weekly until week 2 2 weekly until week 20 4 weekly until week 52 and at years 2 and 5 for follow up participants randomised to the plant based ili arm will receive dietary physical activity and behavioural support interventions aligning with diabetes canada and canadian obesity clinical practice guidelines 13 intervention participants will attend 22 study visits weekly until week 2 2 weekly until week 20 4 weekly until week 52 and at years 2 and 5 for follow up",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:004",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.79,
+      "stats": [
+        "55 Participants"
+      ],
+      "verdict": "pass",
+      "char_end": 714,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0006",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:context:004",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:059",
+      "char_start": 519,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0018:ffacd18ec5c3",
+      "exact_quote": "Jeor equation based on age, sex, weight and height with adjustment for physical activity.54,55 Participants will have the option to remain on 1 TDR product per day for the remainder of the trial.",
+      "paper_genre": "protocol",
+      "section_type": "OTHER",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "tdr:cited_background_finding:atomic",
+      "global_claim_id": "merged:059",
+      "merged_claim_id": "merged:059",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:008"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "TDR",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:059",
+      "relation_semantics": {
+        "token_set": [
+          "activity",
+          "adjustment",
+          "age",
+          "based",
+          "day",
+          "equation",
+          "height",
+          "jeor",
+          "option",
+          "per",
+          "physical",
+          "product",
+          "remain",
+          "remainder",
+          "sex",
+          "tdr",
+          "trial",
+          "will"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "activity",
+        "canonical_drugs": [],
+        "normalized_text": "jeor equation based on age sex weight and height with adjustment for physical activity 54 55 participants will have the option to remain on 1 tdr product per day for the remainder of the trial jeor equation based on age sex weight and height with adjustment for physical activity 54 55 participants will have the option to remain on 1 tdr product per day for the remainder of the trial",
+        "outcome_anchors": [],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:008",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [],
+      "score": 0.79,
+      "stats": [
+        "or 4"
+      ],
+      "verdict": "pass",
+      "char_end": 355,
+      "chunk_id": "43f27450-d478-44c8-a971-ab65e99e00b4:chunk:0009",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:context:005",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:060",
+      "char_start": 105,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0019:cabb968f1d72",
+      "exact_quote": "Participants will resume full-TDR (4 products per day) for 4 weeks, followed by a 4-week stepped-food reintroduction where they will be advised to replace 1 TDR product per day with a meal or snack each week, and then transition to the fullfood diet.",
+      "paper_genre": "protocol",
+      "section_type": "OTHER",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "tdr:cited_background_finding:schedule",
+      "global_claim_id": "merged:060",
+      "merged_claim_id": "merged:060",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "TDR",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "schedule",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:060",
+      "relation_semantics": {
+        "token_set": [
+          "advised",
+          "day",
+          "diet",
+          "each",
+          "followed",
+          "food",
+          "full",
+          "fullfood",
+          "meal",
+          "per",
+          "product",
+          "products",
+          "reintroduction",
+          "replace",
+          "resume",
+          "snack",
+          "stepped",
+          "tdr",
+          "then",
+          "they",
+          "transition",
+          "week",
+          "weeks",
+          "where",
+          "will"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "advised",
+        "canonical_drugs": [],
+        "normalized_text": "participants will resume full tdr 4 products per day for 4 weeks followed by a 4 week stepped food reintroduction where they will be advised to replace 1 tdr product per day with a meal or snack each week and then transition to the fullfood diet participants will resume full tdr 4 products per day for 4 weeks followed by a 4 week stepped food reintroduction where they will be advised to replace 1 tdr product per day with a meal or snack each week and then transition to the fullfood diet",
+        "outcome_anchors": [],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final:009",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [
+        "semaglutide"
+      ],
+      "score": 0.71,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 440,
+      "chunk_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "claim_id": "6b096273-6ddd-406f-838d-753be2b99ff0:context:001",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "weight_loss"
+      ],
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:072",
+      "char_start": 357,
+      "claim_role": "cited_background_finding",
+      "claim_text": "It has been demonstrated to be even more effective in weight loss than semaglutide.",
+      "claim_type": "comparison",
+      "section_id": "section:0010:98b271804410",
+      "exact_quote": "It has been demonstrated to be even more effective in weight loss than semaglutide.",
+      "paper_genre": "meta_analysis",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "semaglutide"
+      ],
+      "claim_family_id": "context:cited_background_finding:atomic",
+      "global_claim_id": "merged:072",
+      "merged_claim_id": "merged:072",
+      "therapy_classes": [
+        "GLP-1 receptor agonists",
+        "anti-obesity medications"
+      ],
+      "l1_raw_claim_ids": [
+        "6b096273-6ddd-406f-838d-753be2b99ff0:claim:011"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:072",
+      "relation_semantics": {
+        "token_set": [
+          "agonists",
+          "anti",
+          "even",
+          "glp",
+          "more",
+          "obesity",
+          "semaglutide"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "weight_loss_effect",
+        "canonical_drugs": [
+          "semaglutide"
+        ],
+        "normalized_text": "it has been demonstrated to be even more effective in weight loss than semaglutide it has been demonstrated to be even more effective in weight loss than semaglutide glp 1 receptor agonists anti obesity medications semaglutide",
+        "outcome_anchors": [
+          "weight_loss"
+        ],
+        "therapy_classes": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications"
+        ],
+        "normalized_drugs": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications",
+          "semaglutide"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "6b096273-6ddd-406f-838d-753be2b99ff0:final:012",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        2
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 2
+    },
+    {
+      "drugs": [],
+      "score": 0.71,
+      "stats": [],
+      "verdict": "revise",
+      "char_end": 1965,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0015",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:context:001",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "adherence"
+      ],
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:076",
+      "char_start": 1776,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Male patients who perceived themselves as capable of preventing infections through hygiene measures demonstrated stronger belief in medication benefts, resulting in improved adherence [19].",
+      "claim_type": "epidemiological",
+      "section_id": "section:0023:95b4de9df10e",
+      "exact_quote": "Male patients who perceived themselves as capable of preventing infections through hygiene measures demonstrated stronger belief in medication benefts, resulting in improved adherence [19].",
+      "paper_genre": "rct_result",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "context:cited_background_finding:atomic",
+      "global_claim_id": "merged:076",
+      "merged_claim_id": "merged:076",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:003"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:076",
+      "relation_semantics": {
+        "token_set": [
+          "adherence",
+          "belief",
+          "benefts",
+          "capable",
+          "hygiene",
+          "infections",
+          "male",
+          "measures",
+          "patients",
+          "perceived",
+          "preventing",
+          "resulting",
+          "stronger",
+          "themselves",
+          "through",
+          "who"
+        ],
+        "topic_terms": [
+          "medication_adherence"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "medication_adherence",
+        "canonical_drugs": [],
+        "normalized_text": "male patients who perceived themselves as capable of preventing infections through hygiene measures demonstrated stronger belief in medication benefts resulting in improved adherence 19 male patients who perceived themselves as capable of preventing infections through hygiene measures demonstrated stronger belief in medication benefts resulting in improved adherence 19",
+        "outcome_anchors": [
+          "adherence"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:003",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        4
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 4
+    },
+    {
+      "drugs": [],
+      "score": 0.71,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 490,
+      "chunk_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0018",
+      "claim_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:context:002",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "adherence"
+      ],
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:086",
+      "char_start": 409,
+      "claim_role": "speculative_implication",
+      "claim_text": "Fourth, the 1-year follow-up period may not capture long-term adherence patterns.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0024:aec325b08a68",
+      "exact_quote": "Fourth, the 1-year follow-up period may not capture long-term adherence patterns.",
+      "paper_genre": "rct_result",
+      "section_type": "DISCUSSION",
+      "source_scope": "mixed_context",
+      "provider_tier": "L1",
+      "source_papers": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74"
+      ],
+      "context_reason": "mixed_or_speculative_context",
+      "canonical_drugs": [],
+      "claim_family_id": "context:speculative_implication:atomic",
+      "global_claim_id": "merged:086",
+      "merged_claim_id": "merged:086",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:014"
+      ],
+      "ownership_status": "ambiguous_mixed_context",
+      "cited_study_alias": "",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:086",
+      "relation_semantics": {
+        "token_set": [
+          "adherence",
+          "capture",
+          "follow",
+          "fourth",
+          "long",
+          "may",
+          "not",
+          "patterns",
+          "period",
+          "term",
+          "year"
+        ],
+        "topic_terms": [
+          "medication_adherence"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "medication_adherence",
+        "canonical_drugs": [],
+        "normalized_text": "fourth the 1 year follow up period may not capture long term adherence patterns fourth the 1 year follow up period may not capture long term adherence patterns",
+        "outcome_anchors": [
+          "adherence"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:final:013",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.95,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 1543,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0001",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:context:001",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "cardiac_structure"
+      ],
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:092",
+      "char_start": 1356,
+      "claim_role": "cited_background_finding",
+      "claim_text": "The primary endpoint of STOP-HF-in-PD is the difference in left ventricular global longitudinal strain, a measure of cardiac function, after 6-months of dapagliflozin compared to placebo.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0003:f226597bb24b",
+      "exact_quote": "The primary endpoint of STOP-HF-in-PD is the difference in left ventricular global longitudinal strain, a measure of cardiac function, after 6-months of dapagliflozin compared to placebo.",
+      "paper_genre": "protocol",
+      "section_type": "ABSTRACT",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "claim_family_id": "stop-hf-:cited_background_finding:atomic",
+      "global_claim_id": "merged:092",
+      "merged_claim_id": "merged:092",
+      "therapy_classes": [
+        "SGLT2 inhibitors"
+      ],
+      "l1_raw_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:003"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "STOP-HF-",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:092",
+      "relation_semantics": {
+        "token_set": [
+          "after",
+          "cardiac",
+          "dapagliflozin",
+          "difference",
+          "endpoint",
+          "function",
+          "global",
+          "inhibitors",
+          "left",
+          "longitudinal",
+          "measure",
+          "months",
+          "primary",
+          "sglt2",
+          "stop",
+          "strain",
+          "ventricular"
+        ],
+        "topic_terms": [
+          "cardiac_structure",
+          "heart_failure"
+        ],
+        "surface_role": "method",
+        "theme_bucket": "cardiac_structure",
+        "canonical_drugs": [
+          "dapagliflozin",
+          "placebo"
+        ],
+        "normalized_text": "the primary endpoint of stop hf in pd is the difference in left ventricular global longitudinal strain a measure of cardiac function after 6 months of dapagliflozin compared to placebo the primary endpoint of stop hf in pd is the difference in left ventricular global longitudinal strain a measure of cardiac function after 6 months of dapagliflozin compared to placebo sglt2 inhibitors dapagliflozin placebo",
+        "outcome_anchors": [
+          "cardiac_structure"
+        ],
+        "therapy_classes": [
+          "SGLT2 inhibitors"
+        ],
+        "normalized_drugs": [
+          "SGLT2 inhibitors",
+          "dapagliflozin",
+          "placebo"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:003",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.87,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 343,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0017",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:context:002",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:094",
+      "char_start": 0,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters: non-indexed LVM, indexed left atrial volume, non-indexed left atrial volume, indexed left and right ventricular end-diastolic volume, indexed left and right ventricular end systolic volume, and ejection fraction.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0025:85642673a910",
+      "exact_quote": "Secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters: non-indexed LVM, indexed left atrial volume, non-indexed left atrial volume, indexed left and right ventricular end-diastolic volume, indexed left and right ventricular end systolic volume, and ejection fraction.",
+      "paper_genre": "protocol",
+      "section_type": "OTHER",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "claim_family_id": "lvm:cited_background_finding:atomic",
+      "global_claim_id": "merged:094",
+      "merged_claim_id": "merged:094",
+      "therapy_classes": [
+        "SGLT2 inhibitors"
+      ],
+      "l1_raw_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:005"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "LVM",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:094",
+      "relation_semantics": {
+        "token_set": [
+          "after",
+          "atrial",
+          "between",
+          "dapagliflozin",
+          "diastolic",
+          "differences",
+          "ejection",
+          "end",
+          "following",
+          "fraction",
+          "include",
+          "indexed",
+          "inhibitors",
+          "left",
+          "lvm",
+          "months",
+          "non",
+          "outcomes",
+          "parameters",
+          "right",
+          "secondary",
+          "sglt2",
+          "systolic",
+          "ventricular",
+          "volume"
+        ],
+        "topic_terms": [],
+        "surface_role": "method",
+        "theme_bucket": "weight_loss_vs_placebo",
+        "canonical_drugs": [
+          "dapagliflozin",
+          "placebo"
+        ],
+        "normalized_text": "secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters non indexed lvm indexed left atrial volume non indexed left atrial volume indexed left and right ventricular end diastolic volume indexed left and right ventricular end systolic volume and ejection fraction secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters non indexed lvm indexed left atrial volume non indexed left atrial volume indexed left and right ventricular end diastolic volume indexed left and right ventricular end systolic volume and ejection fraction sglt2 inhibitors dapagliflozin placebo",
+        "outcome_anchors": [],
+        "therapy_classes": [
+          "SGLT2 inhibitors"
+        ],
+        "normalized_drugs": [
+          "SGLT2 inhibitors",
+          "dapagliflozin",
+          "placebo"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:005",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        1
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 1
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.87,
+      "stats": [],
+      "verdict": "revise",
+      "char_end": 1393,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:context:003",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "functional_capacity",
+        "quality_of_life"
+      ],
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:095",
+      "char_start": 1113,
+      "claim_role": "cited_background_finding",
+      "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo [41], and a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction, findings consistent with the DELIVER trial [9,42].",
+      "claim_type": "efficacy",
+      "section_id": "section:0034:e36452d7e1e5",
+      "exact_quote": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo [41], and a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction, findings consistent with the DELIVER trial [9,42].",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "claim_family_id": "preserved-hf:cited_background_finding:atomic",
+      "global_claim_id": "merged:095",
+      "merged_claim_id": "merged:095",
+      "therapy_classes": [
+        "SGLT2 inhibitors"
+      ],
+      "l1_raw_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:006"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "PRESERVED-HF",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:095",
+      "relation_semantics": {
+        "token_set": [
+          "6mwt",
+          "analysis",
+          "consistent",
+          "dapagliflozin",
+          "define",
+          "deliver",
+          "distance",
+          "ejection",
+          "findings",
+          "fraction",
+          "hfpef",
+          "improvements",
+          "inhibitors",
+          "kccq",
+          "patients",
+          "pooled",
+          "preserved",
+          "regardless",
+          "scores",
+          "sglt2",
+          "showed",
+          "trial"
+        ],
+        "topic_terms": [
+          "heart_failure",
+          "quality_of_life"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "functional_capacity",
+        "canonical_drugs": [
+          "dapagliflozin",
+          "placebo"
+        ],
+        "normalized_text": "in the preserved hf trial dapagliflozin increased 6mwt distance in patients with hfpef versus placebo 41 and a pooled analysis of define hf and preserved hf showed improvements in kccq scores regardless of ejection fraction findings consistent with the deliver trial 9 42 in the preserved hf trial dapagliflozin increased 6mwt distance in patients with hfpef versus placebo 41 and a pooled analysis of define hf and preserved hf showed improvements in kccq scores regardless of ejection fraction findings consistent with the deliver trial 9 42 sglt2 inhibitors dapagliflozin placebo",
+        "outcome_anchors": [
+          "functional_capacity",
+          "quality_of_life"
+        ],
+        "therapy_classes": [
+          "SGLT2 inhibitors"
+        ],
+        "normalized_drugs": [
+          "SGLT2 inhibitors",
+          "dapagliflozin",
+          "placebo"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:006",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        2
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 2
+    },
+    {
+      "drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "score": 0.9,
+      "stats": [],
+      "verdict": "revise",
+      "char_end": 1216,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:context:004",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "functional_capacity"
+      ],
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:099",
+      "char_start": 1113,
+      "claim_role": "cited_background_finding",
+      "claim_text": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo.",
+      "claim_type": "comparison",
+      "section_id": "section:0034:e36452d7e1e5",
+      "exact_quote": "In the PRESERVED-HF trial, dapagliflozin increased 6MWT-distance in patients with HFpEF, versus placebo",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "dapagliflozin",
+        "placebo"
+      ],
+      "claim_family_id": "preserved-hf:cited_background_finding:atomic",
+      "global_claim_id": "merged:099",
+      "merged_claim_id": "merged:099",
+      "therapy_classes": [
+        "SGLT2 inhibitors"
+      ],
+      "l1_raw_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:012"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "PRESERVED-HF",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "posthoc-heuristic",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:099",
+      "relation_semantics": {
+        "token_set": [
+          "6mwt",
+          "dapagliflozin",
+          "distance",
+          "hfpef",
+          "inhibitors",
+          "patients",
+          "preserved",
+          "sglt2",
+          "trial"
+        ],
+        "topic_terms": [
+          "heart_failure"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "functional_capacity",
+        "canonical_drugs": [
+          "dapagliflozin",
+          "placebo"
+        ],
+        "normalized_text": "in the preserved hf trial dapagliflozin increased 6mwt distance in patients with hfpef versus placebo in the preserved hf trial dapagliflozin increased 6mwt distance in patients with hfpef versus placebo sglt2 inhibitors dapagliflozin placebo",
+        "outcome_anchors": [
+          "functional_capacity"
+        ],
+        "therapy_classes": [
+          "SGLT2 inhibitors"
+        ],
+        "normalized_drugs": [
+          "SGLT2 inhibitors",
+          "dapagliflozin",
+          "placebo"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:010",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "relation_authority_phase2_reviewable": false
+    },
+    {
+      "drugs": [],
+      "score": 0.89,
+      "stats": [],
+      "verdict": "revise",
+      "char_end": 1341,
+      "chunk_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
+      "claim_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:context:005",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "quality_of_life"
+      ],
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:100",
+      "char_start": 1227,
+      "claim_role": "cited_background_finding",
+      "claim_text": "A pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction.",
+      "claim_type": "comparison",
+      "section_id": "section:0034:e36452d7e1e5",
+      "exact_quote": "a pooled analysis of DEFINE-HF and PRESERVED-HF showed improvements in KCCQ-scores regardless of ejection fraction",
+      "paper_genre": "protocol",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [],
+      "claim_family_id": "define-hf:cited_background_finding:atomic",
+      "global_claim_id": "merged:100",
+      "merged_claim_id": "merged:100",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:013"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "DEFINE-HF",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "posthoc-heuristic",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:100",
+      "relation_semantics": {
+        "token_set": [
+          "analysis",
+          "define",
+          "ejection",
+          "fraction",
+          "improvements",
+          "kccq",
+          "pooled",
+          "preserved",
+          "regardless",
+          "scores",
+          "showed"
+        ],
+        "topic_terms": [
+          "heart_failure",
+          "quality_of_life"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "quality_of_life",
+        "canonical_drugs": [],
+        "normalized_text": "a pooled analysis of define hf and preserved hf showed improvements in kccq scores regardless of ejection fraction a pooled analysis of define hf and preserved hf showed improvements in kccq scores regardless of ejection fraction",
+        "outcome_anchors": [
+          "quality_of_life"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": []
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:final:011",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "relation_authority_phase2_reviewable": false
+    },
+    {
+      "drugs": [
+        "liraglutide",
+        "placebo"
+      ],
+      "score": 0.95,
+      "stats": [
+        "p = 0.007",
+        "p = 0.005"
+      ],
+      "verdict": "revise",
+      "char_end": 1370,
+      "chunk_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+      "claim_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:context:001",
+      "decision": "revise",
+      "degraded": false,
+      "outcomes": [
+        "glycemic_control"
+      ],
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "sig_flag": "not_reported",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:127",
+      "char_start": 1198,
+      "claim_role": "cited_background_finding",
+      "claim_text": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0022:256de3d5e38d",
+      "exact_quote": "In terms of glycemic endpoints, Liraglutide 1.8mg demonstrated significant reductions in HbA1c levels compared to GLTs (p = 0.007) , and placebo (p = 0.005) , respectively.",
+      "paper_genre": "meta_analysis",
+      "section_type": "DISCUSSION",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "liraglutide",
+        "placebo"
+      ],
+      "claim_family_id": "context:cited_background_finding:atomic",
+      "global_claim_id": "merged:127",
+      "merged_claim_id": "merged:127",
+      "therapy_classes": [
+        "GLP-1 receptor agonists",
+        "anti-obesity medications"
+      ],
+      "l1_raw_claim_ids": [
+        "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:013"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:127",
+      "relation_semantics": {
+        "token_set": [
+          "8mg",
+          "agonists",
+          "anti",
+          "endpoints",
+          "glp",
+          "glts",
+          "glycemic",
+          "hba1c",
+          "levels",
+          "liraglutide",
+          "obesity",
+          "reductions",
+          "respectively",
+          "terms"
+        ],
+        "topic_terms": [],
+        "surface_role": "outcome",
+        "theme_bucket": "glycemic_control",
+        "canonical_drugs": [
+          "liraglutide",
+          "placebo"
+        ],
+        "normalized_text": "in terms of glycemic endpoints liraglutide 1 8mg demonstrated significant reductions in hba1c levels compared to glts p 0 007 and placebo p 0 005 respectively in terms of glycemic endpoints liraglutide 1 8mg demonstrated significant reductions in hba1c levels compared to glts p 0 007 and placebo p 0 005 respectively glp 1 receptor agonists anti obesity medications liraglutide placebo",
+        "outcome_anchors": [
+          "glycemic_control"
+        ],
+        "therapy_classes": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications"
+        ],
+        "normalized_drugs": [
+          "GLP-1 receptor agonists",
+          "anti-obesity medications",
+          "liraglutide",
+          "placebo"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:011",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [
+        "clopidogrel",
+        "clopidogrel-ASA",
+        "ticagrelor",
+        "ticagrelor-ASA"
+      ],
+      "score": 0.935,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 1152,
+      "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
+      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:context:001",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "insulin_resistance",
+        "stroke"
+      ],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "sig_flag": "significant",
+      "strength": "moderate",
+      "direction": "positive",
+      "review_id": "review:133",
+      "char_start": 991,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Among CYP2C19 loss-of-function carriers with minor stroke or TIA, the benefit of ticagrelor-ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased.",
+      "claim_type": "comparison",
+      "section_id": "section:0002:e764ce6611e8",
+      "exact_quote": "The benefit of ticagrelor- ASA versus clopidogrel-ASA for recurrent stroke increased continuously as insulin resistance decreased ( p f o r interaction = 0.03 ).",
+      "paper_genre": "rct_result",
+      "section_type": "ABSTRACT",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "clopidogrel",
+        "clopidogrel-ASA",
+        "ticagrelor",
+        "ticagrelor-ASA"
+      ],
+      "claim_family_id": "cyp2c19:cited_background_finding:atomic",
+      "global_claim_id": "merged:133",
+      "merged_claim_id": "merged:133",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:002",
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:014"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "CYP2C19",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:133",
+      "relation_semantics": {
+        "token_set": [
+          "among",
+          "asa",
+          "benefit",
+          "carriers",
+          "clopidogrel",
+          "continuously",
+          "cyp2c19",
+          "decreased",
+          "function",
+          "insulin",
+          "interaction",
+          "minor",
+          "recurrent",
+          "resistance",
+          "stroke",
+          "tia",
+          "ticagrelor"
+        ],
+        "topic_terms": [
+          "antiplatelet_therapy",
+          "insulin_resistance",
+          "stroke"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "stroke_outcomes",
+        "canonical_drugs": [
+          "clopidogrel",
+          "clopidogrel-ASA",
+          "ticagrelor",
+          "ticagrelor-ASA"
+        ],
+        "normalized_text": "among cyp2c19 loss of function carriers with minor stroke or tia the benefit of ticagrelor asa versus clopidogrel asa for recurrent stroke increased continuously as insulin resistance decreased the benefit of ticagrelor asa versus clopidogrel asa for recurrent stroke increased continuously as insulin resistance decreased p f o r interaction 0 03 clopidogrel clopidogrel asa ticagrelor ticagrelor asa",
+        "outcome_anchors": [
+          "insulin_resistance",
+          "stroke"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": [
+          "clopidogrel",
+          "clopidogrel-ASA",
+          "ticagrelor",
+          "ticagrelor-ASA"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:002",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        3
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 3
+    },
+    {
+      "drugs": [
+        "clopidogrel",
+        "ticagrelor"
+      ],
+      "score": 0.79,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 252,
+      "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0003",
+      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:context:002",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:135",
+      "char_start": 0,
+      "claim_role": "cited_background_finding",
+      "claim_text": "Clopidogrel is a prodrug requiring hepatic cytochrome P450- mediated conversion into its active metabolite, whereas ticagrelor is a reversible oral P 2 Y _ 12 antagonist that directly inhibits platelet activation without requiring metabolic activation.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0002:e764ce6611e8",
+      "exact_quote": "Clopidogrel is a prodrug requiring hepatic cytochrome P450- mediated conversion into its active metabolite, whereas ticagrelor is a reversible oral P 2 Y _ 12 antagonist that directly inhibits platelet activation without requiring metabolic activation.",
+      "paper_genre": "rct_result",
+      "section_type": "ABSTRACT",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "clopidogrel",
+        "ticagrelor"
+      ],
+      "claim_family_id": "p450:cited_background_finding:atomic",
+      "global_claim_id": "merged:135",
+      "merged_claim_id": "merged:135",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:004"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "P450",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:135",
+      "relation_semantics": {
+        "token_set": [
+          "activation",
+          "active",
+          "antagonist",
+          "clopidogrel",
+          "conversion",
+          "cytochrome",
+          "directly",
+          "hepatic",
+          "inhibits",
+          "mediated",
+          "metabolic",
+          "metabolite",
+          "oral",
+          "p450",
+          "platelet",
+          "prodrug",
+          "requiring",
+          "reversible",
+          "ticagrelor",
+          "whereas",
+          "without"
+        ],
+        "topic_terms": [
+          "antiplatelet_therapy"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "activation",
+        "canonical_drugs": [
+          "clopidogrel",
+          "ticagrelor"
+        ],
+        "normalized_text": "clopidogrel is a prodrug requiring hepatic cytochrome p450 mediated conversion into its active metabolite whereas ticagrelor is a reversible oral p 2 y 12 antagonist that directly inhibits platelet activation without requiring metabolic activation clopidogrel is a prodrug requiring hepatic cytochrome p450 mediated conversion into its active metabolite whereas ticagrelor is a reversible oral p 2 y 12 antagonist that directly inhibits platelet activation without requiring metabolic activation clopidogrel ticagrelor",
+        "outcome_anchors": [],
+        "therapy_classes": [],
+        "normalized_drugs": [
+          "clopidogrel",
+          "ticagrelor"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:004",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        2
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 2
+    },
+    {
+      "drugs": [
+        "clopidogrel",
+        "clopidogrel-ASA",
+        "ticagrelor",
+        "ticagrelor-ASA"
+      ],
+      "score": 0.87,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 1529,
+      "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0006",
+      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:context:003",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "insulin_resistance"
+      ],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "positive",
+      "review_id": "review:138",
+      "char_start": 1294,
+      "claim_role": "cited_background_finding",
+      "claim_text": "We compared baseline characteristics between patients in the ticagrelor-ASA and clopidogrel-ASA in different insulin resistance categories using the Wilcoxon test for continuous variables and the\\chi ^ 2 test for categorical variables.",
+      "claim_type": "epidemiological",
+      "section_id": "section:0006:263ed0a75526",
+      "exact_quote": "We compared baseline characteristics between patients in the ticagrelor-ASA and clopidogrel-ASA in different insulin resistance categories using the Wilcoxon test for continuous variables and the\\chi ^ 2 test for categorical variables.",
+      "paper_genre": "rct_result",
+      "section_type": "OTHER",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "clopidogrel",
+        "clopidogrel-ASA",
+        "ticagrelor",
+        "ticagrelor-ASA"
+      ],
+      "claim_family_id": "asa:cited_background_finding:atomic",
+      "global_claim_id": "merged:138",
+      "merged_claim_id": "merged:138",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:007"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "ASA",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:138",
+      "relation_semantics": {
+        "token_set": [
+          "asa",
+          "baseline",
+          "between",
+          "categorical",
+          "categories",
+          "characteristics",
+          "chi",
+          "clopidogrel",
+          "continuous",
+          "different",
+          "insulin",
+          "patients",
+          "resistance",
+          "test",
+          "ticagrelor",
+          "variables",
+          "wilcoxon"
+        ],
+        "topic_terms": [
+          "antiplatelet_therapy",
+          "insulin_resistance"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "asa",
+        "canonical_drugs": [
+          "clopidogrel",
+          "clopidogrel-ASA",
+          "ticagrelor",
+          "ticagrelor-ASA"
+        ],
+        "normalized_text": "we compared baseline characteristics between patients in the ticagrelor asa and clopidogrel asa in different insulin resistance categories using the wilcoxon test for continuous variables and the chi 2 test for categorical variables we compared baseline characteristics between patients in the ticagrelor asa and clopidogrel asa in different insulin resistance categories using the wilcoxon test for continuous variables and the chi 2 test for categorical variables clopidogrel clopidogrel asa ticagrelor ticagrelor asa",
+        "outcome_anchors": [
+          "insulin_resistance"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": [
+          "clopidogrel",
+          "clopidogrel-ASA",
+          "ticagrelor",
+          "ticagrelor-ASA"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:007",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        2
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 2
+    },
+    {
+      "drugs": [
+        "clopidogrel",
+        "clopidogrel-ASA",
+        "ticagrelor",
+        "ticagrelor-ASA"
+      ],
+      "score": 0.71,
+      "stats": [],
+      "verdict": "pass",
+      "char_end": 437,
+      "chunk_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
+      "claim_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:context:004",
+      "decision": "pass",
+      "degraded": false,
+      "outcomes": [
+        "insulin_resistance",
+        "stroke"
+      ],
+      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
+      "sig_flag": "not_reported",
+      "strength": "preliminary",
+      "direction": "neutral",
+      "review_id": "review:141",
+      "char_start": 164,
+      "claim_role": "cited_background_finding",
+      "claim_text": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
+      "claim_type": "prognostic",
+      "section_id": "section:0006:263ed0a75526",
+      "exact_quote": "We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA.",
+      "paper_genre": "rct_result",
+      "section_type": "OTHER",
+      "source_scope": "cited_paper",
+      "provider_tier": "L1",
+      "source_papers": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+      ],
+      "context_reason": "cited_or_guideline_context",
+      "canonical_drugs": [
+        "clopidogrel",
+        "clopidogrel-ASA",
+        "ticagrelor",
+        "ticagrelor-ASA"
+      ],
+      "claim_family_id": "asa:cited_background_finding:atomic",
+      "global_claim_id": "merged:141",
+      "merged_claim_id": "merged:141",
+      "therapy_classes": [],
+      "l1_raw_claim_ids": [
+        "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:012"
+      ],
+      "ownership_status": "cited_background",
+      "cited_study_alias": "ASA",
+      "completion_action": "review_ready_passthrough",
+      "extraction_method": "live-llm",
+      "granularity_level": "atomic",
+      "split_child_count": 1,
+      "split_child_index": 1,
+      "phase1b_cluster_id": "phase1b:cross:141",
+      "relation_semantics": {
+        "token_set": [
+          "among",
+          "asa",
+          "benefit",
+          "between",
+          "carriers",
+          "clopidogrel",
+          "cyp2c19",
+          "days",
+          "difference",
+          "found",
+          "function",
+          "high",
+          "insulin",
+          "lossof",
+          "low",
+          "more",
+          "recurrent",
+          "resistance",
+          "risk",
+          "showed",
+          "stroke",
+          "ticagrelor",
+          "while",
+          "within"
+        ],
+        "topic_terms": [
+          "antiplatelet_therapy",
+          "insulin_resistance"
+        ],
+        "surface_role": "outcome",
+        "theme_bucket": "stroke_outcomes",
+        "canonical_drugs": [
+          "clopidogrel",
+          "clopidogrel-ASA",
+          "ticagrelor",
+          "ticagrelor-ASA"
+        ],
+        "normalized_text": "we found no difference in the risk of recurrent stroke within 90 days between the ticagrelor asa and clopidogrel asa groups among cyp2c19 lossof function carriers with high insulin resistance while those with low insulin resistance showed more benefit with ticagrelor asa we found no difference in the risk of recurrent stroke within 90 days between the ticagrelor asa and clopidogrel asa groups among cyp2c19 lossof function carriers with high insulin resistance while those with low insulin resistance showed more benefit with ticagrelor asa clopidogrel clopidogrel asa ticagrelor ticagrelor asa",
+        "outcome_anchors": [
+          "insulin_resistance",
+          "stroke"
+        ],
+        "therapy_classes": [],
+        "normalized_drugs": [
+          "clopidogrel",
+          "clopidogrel-ASA",
+          "ticagrelor",
+          "ticagrelor-ASA"
+        ]
+      },
+      "claim_role_confidence": 0.7,
+      "current_study_alias_hit": false,
+      "relation_authority_lane": "excluded",
+      "linked_final_candidate_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:final:010",
+      "relation_authority_reason": "claim_identity_routes_to_context_layer",
+      "relation_authority_category": "context_only_claim",
+      "relation_authority_included": false,
+      "relation_authority_explanation": "This claim is typed as background/guideline/speculative context or cited-paper content, so it is intentionally excluded from the authoritative current-paper relation graph.",
+      "debug_candidate_sentence_indexes": [
+        2
+      ],
+      "relation_authority_phase2_reviewable": false,
+      "debug_primary_candidate_sentence_index": 2
+    }
+  ],
+  "summary": {
+    "claim_count": 28
+  }
+}

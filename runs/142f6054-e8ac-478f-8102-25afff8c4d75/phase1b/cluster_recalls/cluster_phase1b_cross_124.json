@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.716,
-      "content": "Compared with clopidogrel-ASA, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group (71[ 7.8% ]v. 36\\left[ 3.9% \\right]; HR 0.52,95%CI 0.34 to 0.79), while there was no apparent difference in the high-insulin resistance group (120[ 7.7% ]v. 120[ 7.7% ]]; HR 0.96,95%CI 0.74 to 1.24;p = 0.01for interaction) (Table 2, Figure 2, and Appendix 1, Figure S2). Similarly, after adjustment for baseline characteristics, ticagrelor-ASA reduced the risk of recurrent stroke compared with clopidogrel-ASA in the low-insulin resistance group (HR 0.67,95%CI 0.46 to 0.97), but not in the high-insulin resistance group (HR 0.86,95%CI 0.67 to 1.11) (Appendix 1, Table S3). When considered as a continuous variable (Figure 3A), eGDR significantly modulated the effect of ticagrelor-ASA on the primary outcome when the relationship was evaluated assumi",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0008",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.774,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "section:0014:0e38ac87c437"
     },
     {
       "type": "chunk",
-      "score": 0.685,
-      "content": "Table 2: Efficacy and safety outcomes of patients with different antiplatelet therapies stratified by insulin resistance status measured by estimated glucose disposal rate Note: ASA = acetylsalicylic acid, CI =confidence interval, eGDR=estimated glucose disposal rate, HR = hazard ratio, TIA = transient ischemic attack. *Event rates for ordinal stroke or TIA are raw estimates (proportions), whereas event rates for other outcomes are Kaplan-Meier estimates of the percentage of patients with events at 90 or 30 days. †Composite vascular events include ischemic stroke, hemorrhagic stroke, TIA, myocardial infarction, and vascular death. ‡Severe or moderate bleeding and mild bleeding were defined according to Global Utilization of Streptokinase and Tissue Plasminogen Activator for Occluded Coronary Arteries criteria. A High insulin resistance (eGDR < 8 mg/kg/min) ![](images/d8842cbe327f625f337f",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0009",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.629,
+      "content": "In terms of FPG reduction (mg/dL), Liraglutide 1.2 mg versus GLTs showed a mean difference of 4.04 [95% CI: -4.38,12.45] (Figure 5A), with a comparable p -value of 0.35. Similarly, Liraglutide 1.2 mg versus OADs had a mean difference of -0.98 ([95% CI: -9.59,7.64], p = 0.82 ) (Figure 5B) In subgroup analyses Liraglutide 1.2 mg significantly reduced FPG compared to DPP-4 inhibitors (-7.21 [95% CI: -8.36, -6.06]; p < 0.00001 ) and SGLT2 inhibitors (-2.16 [95% CI: -4.26, -0.06]; p = 0.04 ), a significantly smaller reduction in FPG with liraglutide 1.2 mg compared to sulfonylureas (+6.48 [95% CI: 4.77,8.19]; p < 0.00001 ) and other GLP-1 RAs (+21.44 [95% CI: 14.65,28.23]; p < 0.00001 ). (Figure 5C) In Liraglutide 1.8 mg versus GLTs demonstrated a comparable mean difference of -5.88 ([95% CI: -14.51], 2.74, p = 0.18 ) and against the placebo arm, with a mean difference of -15.44 ([95% CI: -32",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0006",
+      "source_id": "section:0016:70adc509ea92"
     },
     {
       "type": "chunk",
-      "score": 0.671,
-      "content": "Background: Insulin resistance is associated with increased platelet reactivity. We sought to investigate the effects of insulin resistance on dual antiplatelet therapy in CYP2C19 loss-of-function carriers with minor stroke or transient ischemic attack (TIA). The primary efficacy outcome was recurrent stroke. The primary safety outcome was severe or moderate bleeding within 90 days of starting the intervention. Results: Among 4954 patients included, 3122 ( 63.0% ) had high insulin resistance and 1832 ( 37.0% ) had low insulin resistance. Compared with clopidogrel- ASA, ticagrelor-ASA reduced the risk of recurrent stroke in the low-insulin resistance group (71 [ 7.8% ] ] v. 36 [ 3.9% ] ; hazard ratio [HR] 0.52,95% confidence interval [CI] 0.34 to 0.79), but not in the high-insulin resistance group (120 [ 7.7% ] v. 120 [ 7.7% ] ; HR 0.96,95% CI 0.74 to 1.24) ( p = 0.01 for interaction). Re",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0001",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:002"
-    },
-    {
-      "type": "chunk",
-      "score": 0.666,
-      "content": "ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days in the low-insulin resistance group only( pfor interaction= 0.003and 0.04, respectively; Appendix 1, Tables S4 and S5). Subgroup analysis showed that the benefit of ticagrelor-ASA versus clopidogrel-ASA in reducing recurrent stroke within 90 days was consistent in the low-insulin resistance group among patients with and without diabetes (Appendix 1, Tables S6 to S8 and Figure S3). # Interpretation We found that, among CYP2C19 loss-of-function carriers with minor stroke or TIA, the benefit of ticagrelor-ASA versus clopidogrel-ASA differed by insulin resistance status. Specifically, ticagrelor-ASA significantly reduced the risk of recurrent stroke within 90 days without an increase in bleeding events among patients with low insulin resistance. The findings generated the hypothesis that insulin resistance may n",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0010",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
-    },
-    {
-      "type": "chunk",
-      "score": 0.639,
-      "content": "34 Ticagrelor has been shown to inhibit platelet aggregation effectively among patients nonresponsive to clopidogrel, especially CYP2C19 loss-of-function carriers. We found no difference in the risk of recurrent stroke within 90 days between the ticagrelor-ASA and clopidogrel-ASA groups among CYP2C19 lossof-function carriers with high insulin resistance, while those with low insulin resistance showed more benefit with ticagrelor-ASA. The findings indicated that the effect of insulin resistance may be stronger than the relative effectiveness of ticagrelor over clopidogrel among CYP2C19 carriers and that the advantage of ticagrelor may be lost when insulin resistance is high. However, given that we conducted a post hoc analysis, our findings needed to be further validated. Our findings suggested that insulin resistance, as easily measured with available clinical data, may be a potential bi",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0012",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
-    },
-    {
-      "type": "chunk",
-      "score": 0.637,
-      "content": "40,41 Therefore, high levels of platelet inhibition may not be sufficient for adequate protection against ischemic events among patients with insulin resistance, and the benefit of ticagrelor over clopidogrel may not be evident in these patients. The precise mechanisms underlying our results need further investigation. # Limitations We were unable to use the homeostasis model assessment of insulin resistance or clamp test for hyperinsulinemia to measure insulin resistance. However, the eGDR has been reported to be highly correlated with the homeostasis model assessment and was a good surrogate measure of insulin resistance. We excluded about20% of patients with missing data for the calculation of eGDR; however, most baseline characteristics and the primary efficacy outcome did not differ significantly between those excluded and included in the study. This was a post hoc analysis; therefo",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0013",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
-    },
-    {
-      "type": "chunk",
-      "score": 0.637,
-      "content": "[](images/745b8ef9c3028bfb320b39abb26dd7ae4cc36e4b83652afb9e61f8cb475a754b.jpg) Figure 1: Study flowchart. Note: ASA=acetylsalicylic acid, eGDR=estimated glucose disposal rate. See Related Content tab for accessible version. association, we plotted the HR for the treatment effect across the range of eGDR values under the assumption of a linear relationship, as previously described.21,22 In the sensitivity analysis, we imputed missing H b A _ 1 c data with multiple imputation by chained equations, assuming data were missing at random. We applied Rubin’s rule to pool results over the 10 imputed data sets and recalculated eGDR values for the primary efficacy analysis. We also performed a competing risk model by considering nonstroke death as a competing event in the analysis of the primary outcome. Finally, we performed a subgroup analysis stratified by patients with and without diabetes. W",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0007",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.605,
+      "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "table",
-      "score": 0.632,
-      "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W Columns: Outcome, High insulin resistance (eGDR < 8 mg/kg/min) n = 3122, Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832, pinteration Outcome=No. (%) of patients on ticagrelor-ASA with event* n = 1568; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=No. (%) of patients on clopidogrel-ASA with event* n = 1554; Low insulin resistance (eGDR ≥ 8 mg/kg/min) n = 1832=HR (95% CI); pinteration=No. (%) of patients on ticagrelor-ASA with event* n = 925; No. (%) of patients on clopidogrel-ASA with event* n = 907; HR (95% CI) Outcome=Primary outcome Outcome=Stroke; High insulin resistance (eGDR < 8 mg/kg/min) n = 3122=120 (7.7); Low insulin resistance ",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0016",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.6,
+      "content": "5C Columns: Study or Subgroup, Liraglutide 1.8 mg, other GLP-1RA, Weight, Odds ratio IV, Random, 95% CI, Odds ratio IV, Random, 95% CI Study or Subgroup=Events; Liraglutide 1.8 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Buse et al 2009 (Exenatide); Liraglutide 1.8 mg=60; other GLP-1RA=232; Weight=65; Odds ratio IV, Random, 95% CI=232; Odds ratio IV, Random, 95% CI=14.9%; 0.90 [0.59,1.35] Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=93; other GLP-1RA=450; Weight=43; Odds ratio IV, Random, 95% CI=461; Odds ratio IV, Random, 95% CI=15.1%; 2.53 [1.72,3.73]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0044",
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "chunk",
-      "score": 0.62,
-      "content": "In this post hoc analysis of data from the CHANCE-2 trial of genotype-guided dual antiplatelet therapy in CYP2C19 loss-offunction carriers with minor stroke or TIA, we found that patients with low insulin resistance had a lower risk of recurrent stroke without an increase in bleeding events, when treated with ticagrelor-ASA compared with clopidogrel-ASA therapy. Insulin resistance, as calculated using several convenient parameters, may be used to guide individualized antiplatelet therapy in clinical practice. Further research is needed to confirm this hypothesis.",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0014",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:007"
+      "score": 0.599,
+      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "table",
-      "score": 0.613,
-      "content": "Insulin resistance was calculated using the estimated glucose disposal rate (eGDR), previously derived from hyperinsulinemic- euglycemic clamp studies of 24 study participants chosen to represent the full spectrum of insulin resistance.16 W Columns: Characteristic, High insulin resistance (eGDR < 8 mg/kg/min), Low insulin resistance (eGDR ≥ 8 mg/kg/min) Characteristic=No. (%) of patients on ticagrelor-ASA n = 1568; High insulin resistance (eGDR < 8 mg/kg/min)=No. (%) of patients on clopidogrel-ASA n = 1554; Low insulin resistance (eGDR ≥ 8 mg/kg/min)=No. (%) of patients on ticagrelor-ASA n = 925; No. (%) of patients on clopidogrel-ASA n = 907 Characteristic=Age, yr, median (IQR); High insulin resistance (eGDR < 8 mg/kg/min)=65.4 (57.3-71.7); Low insulin resistance (eGDR ≥ 8 mg/kg/min)=65.1 (57.1-71.4); 64.4 (56.9-72.4); 64.4 (56.7-71.8) Characteristic=Sex, female; High insulin resistance",
-      "paper_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c",
-      "corpus_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:chunk:0015",
-      "source_id": "d9d50700-a37f-4efe-857a-06d0ef06ca1c:section:006"
+      "score": 0.598,
+      "content": "7B Columns: Intention-to-treat, Unique ID, Study ID, Experimental, Comparator, Outcome, Weight, D1, D2, D3, D4, D5, Overall, Intention-to-treat=1; Unique ID=NCT02461589; Study ID=Semaglutide; Experimental=Liraglutide, Placebo; Comparator=HbA1c reduction(primary), Body; Outcome=1; Weight=+; D1=+; D2=+; D3=+; D4=+; D5=+; Overall=+; Low risk Intention-to-treat=2; Unique ID=ChCTR2000035091; Study ID=Liraglutide + Metformin; Experimental=Placebo + Metformin; Comparator=Reduction in IHL (primary); SAT, VAT,; Outcome=1; Weight=+; D1=!; D2=+; D3=+; D4=+; D5=!; Overall=!; Some concerns Intention-to-treat=3; Unique ID=NCT01617434; Study ID=Liraglutide 1.8 mg/day + basal insulin ±; Experimental=Placebo + basal insulin ± metformin; Comparator=Change in HbA1c(primary), body; Outcome=1; Weight=+; D1=+; D2=+; D3=+; D4=+; D5=!; Overall=!; High risk",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0015",
+      "source_id": "section:0010:591b7aef9f0e"
+    },
+    {
+      "type": "table",
+      "score": 0.596,
+      "content": "5D Columns: Study or Subgroup, Liraglutide 1.8 mg, other GLP-1RA, Weight, Odds ratio IV, Random, 95% CI, Odds ratio IV, Random, 95% CI Study or Subgroup=Events; Liraglutide 1.8 mg=Total; other GLP-1RA=Events; Weight=Total Study or Subgroup=Buse et al 2009 (Exenatide); Liraglutide 1.8 mg=14; other GLP-1RA=232; Weight=23; Odds ratio IV, Random, 95% CI=232; Odds ratio IV, Random, 95% CI=14.6%; 0.58 [0.29,1.16] Study or Subgroup=Buse et al 2013 (Exenatide); Liraglutide 1.8 mg=48; other GLP-1RA=450; Weight=17; Odds ratio IV, Random, 95% CI=461; Odds ratio IV, Random, 95% CI=15.9%; 3.12 [1.76,5.51]",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0045",
+      "source_id": "section:0022:256de3d5e38d"
+    },
+    {
+      "type": "chunk",
+      "score": 0.595,
+      "content": "Liraglutide \\(1.8 mg \\) demonstrated a significant reduction in HbA1c levels compared to both GLTs (mean difference: \\(-0.26\\), [95% CI: \\(-0.45, -0.07\\)), \\(p = 0.007\\) (Figure 4E) and against the placebo arm (mean difference: \\(-0.87%\\), [95% CI: \\(-1.48, -0.27\\]), \\(p = 0.005\\)). (Figure 4F) The pooled effect size which compared Liraglutide \\(1.8 mg \\) to OADs, exhibited a mean reduction of \\(-0.28%\\) (95% CI: \\(-0.63,0.06\\)) in HbA1c levels, \\(p = 0.11\\) (Figure 4G). Subgroup analysis demonstrated that Liraglutide \\(1.8 mg \\) significantly reduced HbA1c compared to insulin (mean difference: \\(-0.51%\\) [95% CI: \\(-0.95, -0.07\\)]; \\(p = 0.02\\)), while differences versus DPP-4 inhibitors (mean difference: \\(-0.25%\\) [95% CI: \\(-0.55,0.06\\)]; \\(p = 0.11\\)), sulfonylureas (mean difference: \\(-0.32%\\) [95% CI: \\(-0.93,0.30\\)]; \\(p = 0.32\\)), and other GLP-1 RAs (mean difference: \\(-0.11%\\)",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0005",
+      "source_id": "section:0016:70adc509ea92"
+    },
+    {
+      "type": "chunk",
+      "score": 0.594,
+      "content": "3,264 studies. After removing duplicates, 2,597 articles were included in the screening process. After the removal of 2,142 studies (the studies were not RCTs or not related to the outcomes required for the analysis), 455 full-text studies were assessed for eligibility. In total, 33 articles were included in the meta-analysis after 422 studies were further excluded for not meeting the inclusion criteria after detailed scrutiny (Figure 1). The outcomes of 21,023 patients using semaglutide were extracted from these studies, and the mean time from study enrollment to last follow-up was 59 weeks. Overall, the included studies focused on the efficacy of semaglutide in total body weight reduction and HbA1c reduction in patients with obesity and T2DM, respectively. The summarized characteristics of each study can be found in Table S2. The complete risk of bias in the included trials was low acr",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0003",
+      "source_id": "section:0011:e288632150d7"
+    },
+    {
+      "type": "table",
+      "score": 0.59,
+      "content": "Table I The Characteristics of the Included Studies for the Meta-Analysis Columns: Sr No, Study, Name, Trial Design, Patient Population, Duration (Weeks), Sample Size, Efficacy Endpoints, Safety Endpoints Sr No=Liraglutide; Study=Comparator ARM; Name=HbA1c; Trial Design=FPG; Patient Population=PPG; Duration (Weeks)=Weight; Sample Size=Nausea; Efficacy Endpoints=Vomiting Sr No=1; Study=A 26- Week Randomized Controlled Trial of Semaglutide Once Daily Versus Liraglutide and Placebo in Patients With Type 2 Diabetes Suboptimally Controlled on Diet and Exercise With or Without Metformin .; Name=Desouza et al 201812; Trial Design=Randomized, double blind trial; Patient Population=T2DM; Duration (Weeks)=26; Sample Size=1.2mg, 64;1.8mg, 65; Efficacy Endpoints=Semaglutide - 0.05mg, 64; Semaglutide - 0.1mg, 63; Semaglutide - 0.2mg, 65; Semaglutide - 0.3mg, 63; Semaglutide - flexible dose, 64; Place",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0016",
+      "source_id": "section:0015:c14ba62af7fb"
     }
   ],
   "claim_ids": [
-    "d9d50700-a37f-4efe-857a-06d0ef06ca1c:claim:008"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:claim:010"
   ],
   "cluster_id": "phase1b:cross:124",
   "source_papers": [
-    "d9d50700-a37f-4efe-857a-06d0ef06ca1c"
+    "d93e9a5b-ccfd-4beb-bb50-9990b9176da3"
   ]
 }

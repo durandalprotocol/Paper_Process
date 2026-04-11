@@ -2,90 +2,91 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.617,
-      "content": "HBM9378 was safe and well-tolerated in healthy subjects and exhibited a long half-life that may allow reduced dosing frequency and improved adherence compared to existing therapies. The low incidence of ADA suggests minimal impact of immunogenicity on PK profiles. Further studies are warranted to evaluate its safety, tolerability, PK, immunogenicity and efficacy of HBM9378 following repeated dosing in patients with asthma and related inflammatory airway disease mediated by the TSLP pathway.",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0016",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:019"
+      "score": 0.748,
+      "content": "SGLT2-inhibitors have an acceptable risk profile and improve survival, kidney, and CV outcomes in cardio-kidney-metabolic disease [5,32]. The ongoing Renal Lifecycle Trial is investigating whether these benefits extend to patients with advanced CKD, who face the highest cardiovascular burden and mortality risks [10]. Preclinical studies support cardiovascular efficacy of SGLT2-inhibitors, regardless of kidney function, through kidneyindependent cardiac mechanisms [13,15]. The two cardiac imaging sub-studies will generate novel clinical knowledge on SGLT2- inhibition induced cardio-modulation in advanced CKD. This is a unique opportunity, as such a large international trial is unlikely to be repeated in this population, due to the modest cost- benefit ratio for manufacturers, compared to the large populations with cardio-kidney-metabolic disease and less advanced CKD, in which SGLT2-inhib",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0022",
+      "source_id": "section:0034:e36452d7e1e5"
     },
     {
       "type": "chunk",
-      "score": 0.613,
-      "content": "ADA results for each dose group following SC injection of HBM9378 are summarized in Table 7. Two subjects tested positive for ADA; both were treatment-induced ADA and exhibited low titers. One subject in the 20mg cohort was ADA-positive on Day 85 but reverted to negative on Day 113. Another subject in the 60mg cohort was ADA-positive on Day 113 (end of study). The overall incidence of ADA was 5.0% (2/40).",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0011",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:017"
+      "score": 0.715,
+      "content": "• Declining kidney function is paralleled by rising cardiovascular risk, peaking in patients with kidney failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors consistently provide cardiovascular protection independent of estimated glomerular filtration rate (eGFR), with clinical evidence down to an eGFR of 20 m l/m i n/1.73 m ² . • Preclinical studies suggest kidney-independent SGLT2-inhibitor induced cardiac effects.",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0004",
+      "source_id": "section:0006:e363376ab127"
     },
     {
       "type": "chunk",
-      "score": 0.603,
-      "content": "Notes: ADA positive is defined as subjects with at least one positive ADA. Treatment-Enhanced ADA is defined as subjects who had a baseline-positive ADA results and at least one enhanced result (greater than 4-fold of baseline-positive ADA titer) at any time after first drug administration. Treatment-Induced ADA is defined as subjects who had a baseline-negative ADA results and at least one positive ADA results at any time after first drug administration. ADA negative is defined as subjects with all ADA negative results. Abbreviation: ADA, anti-drug antibody. A limitation of this study is the inability to evaluate biomarkers of disease activity due to enrollment of healthy subjects. Additionally, a gender imbalance (approximately 70% male), and the enrolled population was predominately young (mean age approximately 27 years), potentially reducing age-related variability and limiting extr",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0015",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.7,
+      "content": "· These sub-studies will generate novel clinical insights into the mechanisms underlying SGLT2-inhibitor induced cardiac effects in a broad population with advanced CKD, as well as PD patients without substantial residual kidney function. This will enhance understanding of mechanisms of SGLT2-inhibitor induced cardio-protection and help clinical decisionmaking in this high-risk, yet far understudied population.",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0006",
+      "source_id": "section:0008:6424b155a30d"
     },
     {
       "type": "chunk",
-      "score": 0.569,
-      "content": "The PK profile of HBM9378 was characterized in 40 healthy subjects. Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation. The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days). This extended half-life may be attributable to molecular modifications within the Fc domain of HBM9378. The recommended dosing regimen for tezepelumab in severe asthma is 210mg every 4 weeks; the extended half-life of HBM9378 may allow for less frequent administration in clinical practice, potentially improving patient adherence and convenience during long-term treatment. Immunogenicity was also evaluated following a single SC injection of HBM9378 in 40 healthy subjects. Only two subjects tested positive for ADA - one each in the 20mg and 60mg cohorts - resulting in an overall ",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.7,
+      "content": "The echocardiography sub-study will establish the effects of dapagliflozin on cardiac function (i.e. LV-GLS), physical functioning (i.e. 6MWT, KCCQ-12) and PD-related outcomes in 100 PD-treated patients. LV-GLS, a sensitive marker of early cardiac dysfunction and a strong predictor of cardiovascular outcomes and mortality [33,34], is associated with a reduced quality of life in advanced CKD [35]. Furthermore, it outperforms left ventricular ejection fraction in detecting subclinical impairment [33], and is frequently reduced in CKD [25,34]. While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown. Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardi",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+      "source_id": "section:0034:e36452d7e1e5"
     },
     {
       "type": "chunk",
-      "score": 0.552,
-      "content": "ADA levels were measured using a fully validated electrochemiluminescence (ECL) assay employing a bridging design. Anti-HBM9378 antibodies present in human serum were captured on ELISA plates pre-coated with HBM9378 and subsequently incubated with ruthenium-labeled HBM9378 and biotin-labeled HBM9378, forming a \"biotinylated-HBM9378-ADA-HBM9378-ruthenylated\" complex. The complex was then transferred to Streptavidin-coated Meso Scale Discovery (SA-MSD) plates. Following incubation and the addition of MSD read buffer, electrochemiluminescent signals were detected using an MSD reader. The ADA incidence was evaluated in all subjects who received the active drug.",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0004",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:008"
+      "score": 0.687,
+      "content": "Background. Patients with chronic kidney disease (CKD) are frequently hospitalized for heart failure. Sodium-glucose co-transporter 2 (SGLT2)-inhibitors improve cardiorenal outcomes in CKD and heart failure, at least in estimated glomerular filtration rate (eGFR) ranges 20 - 60 \\ m l/m i n/1.73 \\ m ² , possibly through direct cardiac effects. In the cardiac imaging sub-studies of the Renal Lifecycle Trial, we aim to establish the effects of SGLT2-inhibition on cardiac structure and function in patients with advanced CKD, kidney failure and in kidney transplant recipients. Methods. In the Renal Lifecycle Trial, patients with advanced CKD (eGFR 25 \\ m l/m i n/1.73 \\ m ² . ), those treated with hemodialysis or peritoneal dialysis (PD) or kidney transplant recipients (eGFR 45 \\ m l/m i n/1.73 \\ m ² ) ), are randomized to receive either dapagliflozin or placebo. The echocardiography sub-study",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0001",
+      "source_id": "section:0003:f226597bb24b"
     },
     {
       "type": "table",
-      "score": 0.542,
-      "content": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection Columns: , HBM9378 (SKB378) Cohort 1:20 mg (N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8) n (%); Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg (N = 8) n (%); Cohort 5:900 mg (N = 8) n (%) Subjects with at least one ADA data; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100) Subjects with at least one post treatment ADA; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100)",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0023",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.686,
+      "content": "GRAPHICAL ABSTRACT Columns: SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD. SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=Renal Lifecycle Trial; Echocardiography sub-study; Cardiac MRI sub-study SGLT2 inhibition improves cardiovascular outcomes regardless of eGFR, with evidence down to an eGFR of 20. This study will investigate the effect of SGLT2 inhibition on cardiac structure and function in advanced CKD.=N ~ 1750 • Advanced CKD (eGFR ≤ 25) • Hemodialysis or peritoneal dialysis • Kidney transplant recipients (eGFR ≤ 45); N = 100 Peritoneal dialysis; N",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0027",
+      "source_id": "section:0004:266afc16d915"
     },
     {
       "type": "chunk",
-      "score": 0.495,
-      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.672,
+      "content": "The cardiac MRI sub-study will establish whether dapagliflozin slows left ventricular hypertrophy progression in 250 participants from the overall Renal Lifecycle Trial study population. Left ventricular hypertrophy, present even in early CKD and worsening with progressing to kidney failure [43,44], is a strong predictor for major adverse cardiovascular events, all-cause and cardiovascular mortality [17,45,46]. Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]. Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+      "source_id": "section:0034:e36452d7e1e5"
     },
     {
       "type": "chunk",
-      "score": 0.48,
-      "content": "This study provides preliminary safety data in humans and a comprehensive evaluation of the PK characteristics following single escalating doses of HBM9378, a fully human IgG1 monoclonal antibody targeting TSLP. Overall, HBM9378 was safe and well tolerated after a single SC injection of 20 to 900mg in healthy Chinese subjects. The incidence of TEAEs in the HBM9378 dose groups was the same compared to that in the placebo group. Except for a single case of ruptured ectopic pregnancy requiring hospitalization in the placebo group, all other TEAEs were Grade 1-2. No SAEs, deaths, or TEAEs leading to study discontinuation or withdrawal occurred in any of the HBM9378 dose groups. No injection site reactions or hypersensitivity-related AEs were observed in either the HBM9378 or placebo groups. There was no evidence of an increased safety risk associated with escalating doses of HBM9378. In cont",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0012",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.664,
+      "content": "The cardiac echography sub-study of the Renal Lifecycle Trial will evaluate the impact of SGLT2-inhibitors on cardiac function in patients receiving peritoneal dialysis (PD). . The cardiac magnetic resonance imaging sub-study will assess the impact of SGLT2-inhibitors on cardiac remodeling in a broader cohort with advanced chronic kidney disease (CKD).",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0005",
+      "source_id": "section:0007:615f7d584a89"
     },
     {
       "type": "chunk",
-      "score": 0.449,
-      "content": "Exposure to HBM9378 is summarized in Table 3. All 50 subjects completed administration of the study drug (HBM9378 or placebo), achieving a treatment compliance rate of 100% with no interruptions in dosing. Subjects in Cohorts 1,2 and 3 were followed for 107 to 115 days post-injection, while those in Cohorts 4 and 5 were followed for 188 to 225 days. Note: Inclusion Criteria: healthy Chinese male and females aged 18 and 50 years, males weight 50kg , females 45kg , and all subjects with body mass index (BMI) 18 - 28kg/m^2 ; females of non-childbearing potential, or negative blood pregnancy test result at screening and agree to follow effective contraceptive measures if with childbearing potential, or males or their heterosexual partners agree to use effective contraceptive methods during the study participation Study Endpoints: Primary Endpoints 1) Safety and tolerability (include physical",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0007",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:013"
+      "score": 0.66,
+      "content": "Finally, a subset of participants treated with PD will undergo both echocardiography and cardiac MRI, allowing us to explore whether changes in myocardial function, as measured with LV-GLS, are associated with concurrent changes in cardiac structure, as measured with LVMi, after 12 months. This provides a unique opportunity to analyze the relationship between cardiac function and structure in dialysis treated patients and how this is affected by dapagliflozin. This will provide insight in the value of cardiac MRI and less costly and more accessible echocardiographic techniques to identify patients at the highest heart failure risk and those that may benefit from SGLT2-inhibition induced cardio-protection. This may result in an easily applicable means for personalized care for patients with advanced CKD, a highly heterogeneous patient group. In conclusion, the Renal Lifecycle Trial cardia",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0026",
+      "source_id": "section:0034:e36452d7e1e5"
     },
     {
       "type": "chunk",
-      "score": 0.446,
-      "content": "In cohorts 1,2 and 3, blood samples were collected at predetermined time points to measure serum concentrations of HBM9378. PK samples were collected at predose on Day 1 and at 4 hours, 24 hours, 48 hours, 96 hours, 168 hours, Day 15, Day 29, Day 43, Day 57, Day 85 and Day 113 postdose. Immunogenicity samples were collected at predose on Day 1 and on Day 29, Day 85 and Day 113 postdose. In Cohorts 4 and 5, PK samples were collected at predose on Day 1 and at 4 hours, 24 hours, 48 hours, 96 hours, 168 hours, Day 15, Day 29, Day 43, Day 57, Day 85, Day 113, Day 169 and Day 225 postdose. Immunogenicity samples were collected at predose on Day 1 and on Day 29, Day 85, Day 169 and Day 225 postdose. All samples were processed according to the lab manual and stored at -80^ C until transfer to the central lab for analysis.",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0002",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:006"
+      "score": 0.646,
+      "content": "The two sub-studies were independently conceived and designed and investigate different potential cardiac effects of SGLT2-inhibition in patients with advanced CKD. The cardiac MRI sub-study focuses on changes in cardiac structure and the echocardiography on changes in cardiac function, respectively. The sub-studies were integrated within the Renal Lifecycle Trial to maximize scientific yield, as both sub-studies will generate complementary mechanistic insights in terms of cardiac effects accomplished by SGLT2-inhibition in patients with advanced CKD. The echocardiography sub-study exclusively enrolls patients treated with dialysis, as these patients mostly lack (substantial) residual kidney function, allowing us to study the (largely) kidney-independent effects of SGLT2-inhibition on cardiac function. Furthermore, to allow for consistent longitudinal assessment of cardiac functional par",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0009",
+      "source_id": "section:0012:bdf0ec15fb23"
     }
   ],
   "claim_ids": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:008"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:007",
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:011"
   ],
   "cluster_id": "phase1b:cross:096",
   "source_papers": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
   ]
 }

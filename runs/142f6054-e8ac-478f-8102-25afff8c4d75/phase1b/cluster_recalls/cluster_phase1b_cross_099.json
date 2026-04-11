@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.767,
-      "content": "Results from the power model analysis are shown in Table 6. The β value for AUC_ 0 - was 1.05 (90% confidence interval: 1.00-1.10), and the β value for C_ max was 1.07 (90% confidence interval: 1.02-1.13), indicating that exposure ( C_ max and AUC) increased near dose-proportionally over the range of 20-900 mg.",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0010",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:016"
-    },
-    {
-      "type": "table",
-      "score": 0.716,
-      "content": "Table 6 Evaluation of Dose-Exposure Ratio Columns: Parameter, Dose range, n, Slope, 90% Confidence Interval, P Value Parameter=AUC0-∞ (μg·day/mL); Dose range=20 mg-900 mg; n=27a; Slope=1.05; 90% Confidence Interval=(1.00,1.10); P Value=<0.0001 Parameter=Cmax(μg/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.07; 90% Confidence Interval=(1.02,1.13); P Value=<0.0001 Parameter=AUClast (μg·day/mL); Dose range=20 mg-900 mg; n=40b; Slope=1.12; 90% Confidence Interval=(1.07,1.16); P Value=<0.0001",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0022",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.609,
+      "content": "cipients. ofph asu aA selection of secondary outcomes is shown (only concerning TTE or cardiac MRI readouts, CV endpoints or measures of physical functionality) at the longest follow-up time. cBased on a morning spot urine collection (only applicable to patients who are on dialysis and have a urine output >500 ml/day). ays rfor dThe type of imaging is not described. Abbreviations: ACVD, atherosclerotic cardiovascular disease; BMI, body mass index; DT, mitral valve deceleration time; E/A ratio, early to atrial filling velocity ratio; E/e’-ratio, ratio of early mitral inflow velocity (E) to early diastolic llthic ftve mitral annular velocity (e\u0006); HFA-PEFF, Heart Failure Association Pre-test assessment, Echocardiography & natriuretic peptides, Functional testing, and Final etiological diagnosis; LAVi, indexed left atrial volume, LA, left atrial; LVEF, left ventricular ejection fraction; LV",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0024",
+      "source_id": "section:0034:e36452d7e1e5"
     },
     {
       "type": "chunk",
-      "score": 0.528,
-      "content": "Serum concentrations of HBM9378 post single SC dose were measured in the 40 subjects received HBM9378. PK parameters are summarized in Table 5, and PK profiles are presented in Figure 2 and 3. Following a single SC injection of 20mg , 60mg , 200mg , 600mg , and 900mg HBM9378, the median T_ max ranged from 4.05-14.1 days. The mean C_ max (mean SD) was 1.710.2171,5.121.593,22.36.892,54.217.64 and 11419.94~ g/mL , respectively. The mean AUC_ last (mean SD) was 12217.40,33285.24,1240280.9,47401254 and 85501728~ g day/mL , respectively. The mean AUC_ 0 - (mean SD) for 20,200,600 and 900mg cohorts was 15620.88,1730419.4,51001362 and 94302220~ g day/mL , respectively. Due to the small sample size in 60mg cohort ( n = 2 ), the AUC_ 0 - [mean (minimum, maximum)] was reported as 467 (463,471) g day/mL . Exposure to HBM9378 ( C_ max and AUC) increased in a dose-proportional manner across the 20 - 9",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0009",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
-    },
-    {
-      "type": "table",
-      "score": 0.521,
-      "content": "Table 3 Exposure of HBM9378 (SKB378) Columns: , HBM9378 (SKB378), Placebo, Total Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Placebo=Cohort 3:200 mg; Total=Cohort 4:600 mg; Cohort 5:900 mg (N = 8); HBM9378 (SKB378)=(N = 8); Placebo=(N = 8); Total=(N = 8); (N = 8); (N = 10); (N = 50) Infusion to end of follow-up (Days)a",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0019",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
-    },
-    {
-      "type": "table",
-      "score": 0.489,
-      "content": "Table 5 Pharmacokinetic Parameters of HBM9378 (SKB378) After Single Dose Subcutaneous Injection (PKS) Columns: Parameter, HBM9378 (SKB378) Parameter=Cohort 1:20 mg; HBM9378 (SKB378)=Cohort 2:60 mg; Cohort 3:200 mg; Cohort 4:600 mg; Cohort 5:900 mg Parameter=n; HBM9378 (SKB378)=(N = 8); n; (N = 8); n; (N = 8); n; (N = 8); n; (N = 8) Parameter=Cmax(μg/mL); HBM9378 (SKB378)=8; 1.71 ± 0.2171; 8; 5.12 ± 1.593; 8; 22.3 ± 6.892; 8; 54.2 ± 17.64; 8; 114 ± 19.94",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0021",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.6,
+      "content": "Secondary outcomes include the differences between dapagliflozin compared to placebo after 12 months for the following parameters: non-indexed LVM, indexed left atrial volume, non-indexed left atrial volume, indexed left and right ventricular end-diastolic volume, indexed left and right ventricular end systolic volume, and ejection fraction.",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0017",
+      "source_id": "section:0025:85642673a910"
     },
     {
       "type": "chunk",
-      "score": 0.485,
-      "content": "The PK profile of HBM9378 was characterized in 40 healthy subjects. Following single SC doses ranging from 20mg to 900mg , exposure (C_ max and AUC) increased near dose-proportionally with dose escalation. The mean T_ 1/2 was 55.0-65.8 days, substantially longer than that reported for tezepelumab (19.9-25.7 days). This extended half-life may be attributable to molecular modifications within the Fc domain of HBM9378. The recommended dosing regimen for tezepelumab in severe asthma is 210mg every 4 weeks; the extended half-life of HBM9378 may allow for less frequent administration in clinical practice, potentially improving patient adherence and convenience during long-term treatment. Immunogenicity was also evaluated following a single SC injection of HBM9378 in 40 healthy subjects. Only two subjects tested positive for ADA - one each in the 20mg and 60mg cohorts - resulting in an overall ",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0014",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.567,
+      "content": "As secondary outcomes, we will assess the difference in LV-GLS after 12 months of dapagliflozin compared to placebo. Other secondary objectives are the differences between dapagliflozin compared to placebo for additional echocardiographic parameters representative of HFpEF (i.e. E/e’-ratio, left atrial volume index, left atrial strain, tricuspid velocity), left ventricular ejection fraction and LVMi, after 6 and 12 months post-randomization, respectively. We will explore differences between intervention groups in PD-related outcomes after 6- and 12-months post-randomization, including: physical functioning, 24 h urine volume and residual eGFR, average daily ultrafiltration volume, peritoneal glucose exposure, and peritoneal membrane characteristics. The primary objective of the cardiac MRI sub-study is to determine the difference in LVMi after 12 months dapagliflozin compared with placeb",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0016",
+      "source_id": "section:0022:db8e3dcddd81"
     },
     {
       "type": "chunk",
-      "score": 0.47,
-      "content": "In this study, the overall incidence of TRAEs in the HBM9378 group was the same compared to that in the placebo group (60.0% vs. 60.0%), as shown in Table 4. The most frequently reported TRAEs in HBM9378 recipients were transient Grade 1-2 laboratory abnormalities - including white blood cells urine positive (17.5%), alanine aminotransferase increased (15.0%), red blood cells urine positive (12.5%), and urinary occult blood positive (10.0%) - with no Figure 2 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Linear Scale; Semi-Logarithmic Scale). Notes: LLOQ (lower limit of quantitation) is 0.04~ g/mL For concentration with BLQ, set to zero in linear scale graph and omitted on log scale graph. Figure 3 Mean Serum Concentration-Time Curves of HBM9378 in Subjects After a Single Subcutaneous Injection in Each Dose Group (Se",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0013",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.515,
+      "content": "(1) Male patients aged 18-80 years with diagnosed heart failure; (2) established on guideline-directed medical therapy (GDMT) for 3 months, including dapaglifozin 10 \\ m g once daily (AstraZeneca Pharmaceuticals, Inc.); (3) appropriate device therapy (ICD/ CRT) when indicated according to current heart failure guidelines.",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0003",
+      "source_id": "section:0009:447fe151919f"
+    },
+    {
+      "type": "chunk",
+      "score": 0.511,
+      "content": "The echocardiography sub-study will establish the effects of dapagliflozin on cardiac function (i.e. LV-GLS), physical functioning (i.e. 6MWT, KCCQ-12) and PD-related outcomes in 100 PD-treated patients. LV-GLS, a sensitive marker of early cardiac dysfunction and a strong predictor of cardiovascular outcomes and mortality [33,34], is associated with a reduced quality of life in advanced CKD [35]. Furthermore, it outperforms left ventricular ejection fraction in detecting subclinical impairment [33], and is frequently reduced in CKD [25,34]. While SGLT2- inhibitors have improved LV-GLS in short-term studies among patients with type 2 diabetes mellitus, heart failure (both with a reduced and preserved ejection fraction), or subclinical cardiac dysfunction [19,36,37], their effects in CKD or kidney failure remain unknown. Most ongoing SGLT2-inhibitor trials in advanced CKD that assess cardi",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0023",
+      "source_id": "section:0034:e36452d7e1e5"
+    },
+    {
+      "type": "chunk",
+      "score": 0.511,
+      "content": "Furthermore, dapaglifozin plays a pivotal role in renal protection, particularly crucial for HFrEF management. Te renal safety profle of dapaglifozin has been extensively validated, with multiple studies confrming its kidney-protective properties despite systemic physiological alterations. Recent research by Tezcan and Büyükterzi [11] examining Ramadan fasting’s efects on blood pressure and renal function in hypertensive patients underscores how metabolic factors infuence renal safety. Tese observations align with the nephroprotective efects observed in SGLT2i users, providing additional reassurance regarding long-term medication safety. When interpreting our results, several methodological considerations warrant attention. Te open-label design introduces potential performance bias, as participants were aware of their group assignment, which might have infuenced behavioral patterns, part",
+      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
+      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0014",
+      "source_id": "section:0023:95b4de9df10e"
     },
     {
       "type": "table",
-      "score": 0.465,
-      "content": "Table 4 Summary of TRAEs with Higher Incidence (≥5%) in Any Dose Group of HBM9378 (SKB378) Compared with Placebo Columns: Category, HBM9378 (SKB378), Placebo(N = 10)n (%) Category=Cohort 1:20 mg(N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg(N = 8) n (%); Placebo(N = 10)n (%)=Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg(N = 8) n (%); Cohort 5:900 mg(N = 8) n (%); Total(N = 40)n (%) Category=AE Summary Category=TEAE; HBM9378 (SKB378)=8 (100); Placebo(N = 10)n (%)=8 (100); 6 (75.0); 8 (100); 6 (75.0); 36 (90.0); 9 (90.0)",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0020",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "score": 0.51,
+      "content": "cipients. Columns: Study, Country, Design, N, Study population, Intervention, Primary outcome, Secondary \\( outcomes^a \\) Study=NCT05179668 (DAPA-HD); Country=Austria; Design=Double-blind single-center RCT; N=108; Study population=Maintenance HD AND BMI <45 kg/m2; Intervention=Dapagliflozin 10 mg/day OR placebo for 6 months; Primary outcome=LVMi (cardiac MRI) at 6 months; Secondary \\( outcomes^a \\)=At 6 months: cardiac MRI: LVM indexed to body height, LVEF, cardiac fibrosis Study=NCT06182839 (CARe-MRI); Country=Canada; Design=Double-blind single-center RCT; N=92; Study population=eGFR <20 ml/min/1.73 m2OR HD/PD <6 months AND 1. LVM >130 g/m2in men/100 g/m2in women; OR 2. hospitalization for heart failure or ACVD in the last 12 months; OR 3. T2DM; OR 4. UACR >200 mg/gc; Intervention=Canagliflozin 300 mg/day OR placebo for 12 months; Primary outcome=LVM to volume ratio (cardiac MRI) at 12 ",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0029",
+      "source_id": "section:0034:e36452d7e1e5"
     },
     {
-      "type": "table",
-      "score": 0.464,
-      "content": "Table 7 ADA Results of HBM9378 (SKB378) After Single Dose Subcutaneous Injection Columns: , HBM9378 (SKB378) Cohort 1:20 mg (N = 8) n (%); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8) n (%); Cohort 3:200 mg (N = 8) n (%); Cohort 4:600 mg (N = 8) n (%); Cohort 5:900 mg (N = 8) n (%) Subjects with at least one ADA data; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100) Subjects with at least one post treatment ADA; HBM9378 (SKB378)=8 (100); 8 (100); 8 (100); 8 (100); 8 (100)",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0023",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:018"
+      "type": "chunk",
+      "score": 0.497,
+      "content": "The design and study protocol of the Renal Lifecycle Trial is described elsewhere in detail [10]. In short, a total of 1750 patients with advanced CKD and kidney failure will be randomized to treatment with dapagliflozin 10 ~ m g per day or a matching placebo, while continuing standard clinical care. Participants will be recruited from three subgroups: (i) advanced nondialysis-dependent CKD with an eGFR < 25 ~ m l/m i n/1.73 ~ m ² on a stable dose of a renin-angiotensin-aldosterone system inhibitor for at least 4 weeks prior to inclusion; (ii) dialysis-dependent CKD, either hemodialysis (HD) or peritoneal dialysis (PD); and (iii) kidney transplant recipients with an eGFR 45 \\ m l/m i n/1.73 m ² . The Renal Lifecycle Trial is an endpoint-driven trial, ending when 468 first primary outcomes have occurred. The primary endpoint is a composite of incident hospitalization for heart failure, al",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0007",
+      "source_id": "section:0011:0b416deecbde"
     },
     {
-      "type": "table",
-      "score": 0.44,
-      "content": "Table 2 The Demographics and Baseline Characteristics Columns: , HBM9378 (SKB378), Placebo (N = 10), Total (N = 50) Cohort 1:20 mg (N = 8); HBM9378 (SKB378)=Cohort 2:60 mg (N = 8); Placebo (N = 10)=Cohort 3:200 mg (N = 8); Total (N = 50)=Cohort 4:600 mg (N = 8); Cohort 5:900 mg (N = 8) Age (years) Mean (SD); HBM9378 (SKB378)=25 (3.3); Placebo (N = 10)=31 (6.8); Total (N = 50)=26 (6.0); 25 (2.0); 28 (5.6); 29 (5.3); 27 (5.3)",
-      "paper_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb",
-      "corpus_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:chunk:0018",
-      "source_id": "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:section:015"
+      "type": "chunk",
+      "score": 0.491,
+      "content": "The cardiac MRI sub-study will establish whether dapagliflozin slows left ventricular hypertrophy progression in 250 participants from the overall Renal Lifecycle Trial study population. Left ventricular hypertrophy, present even in early CKD and worsening with progressing to kidney failure [43,44], is a strong predictor for major adverse cardiovascular events, all-cause and cardiovascular mortality [17,45,46]. Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]. Previous randomized clinical trials, investigating the impact of SGLT2-inhibition on MRI-measured LVMi in patients with type 2 diabetes mellitus with or without heart failure, have shown mixed",
+      "paper_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826",
+      "corpus_id": "9e4e43f4-9eb4-4a00-b531-bce32dac7826:chunk:0025",
+      "source_id": "section:0034:e36452d7e1e5"
+    },
+    {
+      "type": "chunk",
+      "score": 0.49,
+      "content": "In adults with overweight or obesity and HFpEF: • Composite heart failure outcome: GLP-1 receptor agonists probably result in a small reduction in composite heart failure events (about 7 fewer per 1000;95% CI 12 fewer to 1 fewer; high certainty; 1 study, n = 17,604 ) . • Heart failure hospitalization: GLP-1 receptor agonists probably result in a small reduction in heart failure requiring hospitalization (about 3 fewer per 1000;95% CI 5 fewer to 1 more; moderate certainty; 1 study, n = 17,604 ) ). • Cardiovascular death: GLP-1 receptor agonists probably result in a small reduction in cardiovascular death (about 4 fewer per 1000;95% CI 8 fewer to 1 more; moderate cer-tainty; 3 studies, n = 18,864). • All-cause mortality: GLP-1 receptor agonists probably lead to a small reduction in all-cause mortality (about 8 fewer per 1000;95% CI 14 fewer to 3 fewer; high certainty; 3 studies, n = 18,864",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0019",
+      "source_id": "section:0027:41db63502854"
     }
   ],
   "claim_ids": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb:claim:011"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826:claim:012"
   ],
   "cluster_id": "phase1b:cross:099",
   "source_papers": [
-    "d314718b-6bec-4967-b2f9-6bf64e6c8ecb"
+    "9e4e43f4-9eb4-4a00-b531-bce32dac7826"
   ]
 }

@@ -6,7 +6,7 @@
       "content": "Although all 18 included studies reported the primary outcome of medication adherence, the variability in outcome measures and measurement tools used limited our ability to conduct meta-analysis. In addition, only a few studies reported data on adverse eDects, non-fatal cardiovascular events, and combined cardiovascular events, and no studies reported on urinary 11- dehydrothromboxane B2. InsuDicient reporting makes it diDicult to draw any conclusions for these outcomes. The most common comparator for the text messaging intervention was reported as \"usual care\". However, details on usual care were lacking in most of the included studies. In addition, definitions of usual care varied across studies, which were likely to influence the size of the eDect estimates. We identified nine ongoing studies, ranging from 78 participants, ISRCTN10549665, to 2500 participants, ACTRN12621000754842. Thr",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0028",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+      "source_id": "section:0100:8eb7aabadce1"
     },
     {
       "type": "table",
@@ -14,7 +14,7 @@
       "content": "Comparison: usual care Columns: Outcomes, Anticipated absolute effects, Relative effect (95% CI), No. of partici- pants (studies), Certainty of the evidence (GRADE) Outcomes=Risk with usual care; Anticipated absolute effects=Risk with text messaging interven- tions Outcomes=Medication adherence (self-reported adherence, questionnaire, tablet counts, medication event monitoring systems, pharm- macy prescription data) Follow-up: range 1 to 12 months; Anticipated absolute effects=10 out of 18 studies showed a beneficial effect of text messaging on medication adherence compared to usual care. The other 8 studies showed that text messaging resulted in either a reduction or no differ- ence in medication adherence when compared with usual care. Of the 10 studies showing beneficial effects, 4 studies found that text messaging improved the proportion of participants who took medica- tions as pres",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0032",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:029"
+      "source_id": "section:0029:d5f704f2428f"
     },
     {
       "type": "chunk",
@@ -22,39 +22,39 @@
       "content": "Due to limited evidence, we are uncertain if text messaging reduces medication adherence, fatal and non-fatal cardiovascular events, and combined cardiovascular events in people with cardiovascular diseases when compared to usual care. Furthermore, text messaging may result in little or no eDect on low-density lipoprotein cholesterol, blood pressure, and heart rate compared to usual care. The included studies were of low methodological quality, and no studies assessed the eDects of text messaging in low-income countries or beyond the 12-month follow-up. Long-term and high-quality randomised trials are needed, particularly in low-income countries.",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0008",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:019"
+      "source_id": "section:0019:fdd35c878dc7"
     },
     {
       "type": "chunk",
-      "score": 0.786,
+      "score": 0.787,
       "content": "Due to diDerent evaluation score systems and inconsistent definitions applied for the measurement of medication adherence, we did not conduct meta-analysis for medication adherence. Ten out of 18 studies showed a beneficial eDect of mobile phone text messaging for medication adherence compared to usual care, whereas the other eight studies showed either a reduction or no diDerence in medication adherence with text messaging compared to usual care. Overall, the evidence is very uncertain about the eDects of mobile phone text messaging for medication adherence when compared to usual care.",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0002",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:012"
+      "source_id": "section:0012:877140e8f9bc"
     },
     {
       "type": "chunk",
-      "score": 0.782,
+      "score": 0.783,
       "content": "All 18 included studies (8136 randomised participants) reported on indirect measures of medication adherence. Of the 18 studies, improvement in medication adherence were observed in 10 studies (Bae 2021; Chen 2019; Dale 2015a; Fang 2016; Kamal 2015; Khonsari 2015; Ni 2022; Pandey 2017; Park 2014a; Quilici 2013). We found significant heterogeneity amongst studies in terms of measurement approach and timing of assessment. First, diDerent evaluation score systems and inconsistent definitions were applied for the measurement of medication adherence. Second, characteristics of text messages varied in terms of content, duration, theoretic framework, personalisation, and directionality. Third, although all included participants were people with CVD, participant characteristics varied across studies. An overview of the trial results for medication adherence is presented in Table 2. Studies measu",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0014",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:082"
+      "source_id": "section:0082:f53351c61821"
     },
     {
       "type": "chunk",
-      "score": 0.745,
+      "score": 0.744,
       "content": "We included 18 RCTs involving a total of 8136 participants with CVDs. We identified 11 new studies in the review update and seven studies in the previous version of the review. Participants had various CVDs including acute coronary syndrome, coronary heart disease, stroke, myocardial infarction, and angina. All studies were conducted in middle- and high-income countries, with no studies conducted in lowincome countries. The mean age of participants was 53 to 64 years. Participants were recruited from hospitals or cardiac rehabilitation facilities. Follow-up ranged from one to 12 months. There was variation in the characteristics of text messages amongst studies (e.g. delivery method, frequency, theoretical grounding, content used, personalisation, and directionality). The content of text messages varied across studies, but generally included medication reminders and healthy lifestyle inf",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0001",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:011"
+      "source_id": "section:0011:c7f775081cf3"
     },
     {
       "type": "table",
-      "score": 0.743,
+      "score": 0.742,
       "content": "Comparison 1. Text messaging versus usual care Columns: Outcome or subgroup title, No. of studies, No. of partici-pants, Statistical method, Effect size Outcome or subgroup title=1.1 Fatal cardiovascular events; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Random, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.2 Fatal cardiovascular events: sensitivity analysis using fixed-effect model; No. of studies=4; No. of partici-pants=1654; Statistical method=Odds Ratio (IV, Fixed, 95% CI); Effect size=0.83 [0.47,1.45] Outcome or subgroup title=1.3 Low-density lipoprotein cholesterol; No. of studies=8; No. of partici-pants=4983; Statistical method=Mean Difference (IV, Ran-dom, 95% CI); Effect size=-1.79 [-4.71,1.12]",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0080",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:254"
+      "source_id": "section:0254:2816deac97a4"
     },
     {
       "type": "chunk",
@@ -62,15 +62,15 @@
       "content": "All studies used text messaging as a central component of the intervention. However, the characteristics of text messaging (e.g. message frequencies, timing, content, degree of personalisation, ability for patients to respond, and degree of automation) varied across the 18 studies. The various characteristics and delivery method of text messages may have influenced how the intervention might work in a CVD population. In addition, details about the specific theoretical framework, directionality, and personalisation of text messages were lacking in some studies. Seven out of 18 studies did not specify if text messages were designed based on a theoretical approach or framework (e.g. behavioural change techniques or psychological theories). We attempted but were unable to classify the content of messages according to behaviour change techniques due to limited description of behaviour change ",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0027",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:100"
+      "source_id": "section:0100:8eb7aabadce1"
     },
     {
       "type": "chunk",
-      "score": 0.733,
+      "score": 0.732,
       "content": "Meta-analysis for combined CVD event was not possible because of the lack of reported data. Based on one study, we found very low-certainty evidence that text messaging may have little to no eDect on combined CVD event. Chow 2022 reported no diDerence between the intervention group ( 18.2% ) and the control group ( 17.9% ) for combined CVD event (RR 1.02,95% CI 0.81 to 1.28; P = 0.87, results not shown in the forest plot).",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0021",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:088"
+      "source_id": "section:0088:415b0f528571"
     },
     {
       "type": "chunk",
@@ -78,7 +78,7 @@
       "content": "Meta-analysis for non-fatal cardiovascular events was not possible because of the lack of reported outcomes. We found very lowcertainty evidence that text messaging may have little to no eDect on non-fatal cardiovascular events. Only two studies reported non-fatal cardiovascular events, and neither reported a diDerence between groups. Chow 2022 reported a number of cardiovascular events, including myocardial infarction (intervention: 2.6% versus control: 2.8% ), acute coronary syndrome (intervention: 1.1% versus control: 1.2% ), new or worsening angina (intervention: 7.3% versus control: 8.1% ), new or worsening heart failure (intervention: 1.7% versus control: 1.3% ), coronary angiogram or percutaneous coronary intervention (PCI) (intervention: 8.8% versus control: 9.4% ), coronary artery bypass graP (intervention: 3.4% versus control: 2.2% ), stroke (intervention: 0.9% versus control: ",
       "paper_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a",
       "corpus_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:chunk:0020",
-      "source_id": "017e8499-ef4b-4594-a8b9-41f53cb4e00a:section:087"
+      "source_id": "section:0087:e3ea02203432"
     }
   ],
   "claim_ids": [

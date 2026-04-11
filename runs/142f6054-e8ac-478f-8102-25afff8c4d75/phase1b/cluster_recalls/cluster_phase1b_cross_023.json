@@ -2,83 +2,83 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.689,
+      "score": 0.73,
       "content": "Recommendation TOS,OMA,and OAC recommend using tirzepatide in adults aged 18 years or older with overweight or obesity (strong recommendation for the intervention; moderate certainty of the evidence). Recommendation TOS, OMA,and OAC recommend using setmelanotide in adults aged 18 years or older with monogenic obesity syndromes (e.g.,risk alleles for LEPR,POMC,PCSK1,and BBS) (strong recommendation for the intervention; moderate certainty of the evidence). Recommendation TOS, OMA,and OAC recommend continuing obesity medications in adults undergoing medical obesity treatment during the weight maintenance phase,compared with not continuing obesity medications (strong recommendation; moderate certainty of the evidence). Recommendation TOS, OMA,and OAC suggest using GLP-1 receptor agonists or GLP-1/ GIP receptor dual agonists in adults aged 18 years or older with obstructive sleep apnea (OSA) ",
       "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
       "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0029",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:035"
+      "source_id": "section:0035:5859929b6acb"
     },
     {
       "type": "chunk",
-      "score": 0.671,
+      "score": 0.725,
       "content": "Recommendations of pharmacotherapy for obesity. Recommendation TOS, OMA,and OAC suggest using orlstat in adults aged 18 years or older with overweight or obesity (conditional recommendation for the intervention; low certainty of the evidence). Recommendation TOS, OMA,and OAC recommend using bupropion-naltrexone in adults aged 18 years or older with overweight or obesity (strong recommendation for the intervention; moderate certainty of the evidence). Recommendation TOS, OMA,and OAC suggest using phentermine for 3 months or more in adults aged 18 years or older with overweight or obesity (conditional recommendation for the intervention; low certainty of the evidence). Remarks: Phentermine is FDA approved for short-term use (e.g., 3 months),and long-term use is considered off-label, which may be subject to state-specific regulations. Recommendation TOS,OMA,and OAC suggest using phentermine",
       "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
       "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0028",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:035"
+      "source_id": "section:0035:5859929b6acb"
+    },
+    {
+      "type": "chunk",
+      "score": 0.718,
+      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "source_id": "section:0011:5f1f6260cdc3"
+    },
+    {
+      "type": "chunk",
+      "score": 0.71,
+      "content": "This guidance statement focuses on the FDA-approved obesity medications for adults with B M I 27 ~ k g/m ² with at least one complication or B M I 30 k g/m ² . The medications considered included orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, and tirzepatide. While some of the included obesity medications had an approved generic form, only studies of the nongeneric formulations were considered in the analysis. All should be used in conjunction with a healthy lifestyle. Results for each medication provide a narrative description of the Summary of Findings tables found in online Supporting Information: Supplementary Data. The list of included studies and references in the review for each research question is available in online Supporting Information: Appendix 2. All reported outcomes are presented as comparisons with placebo.",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0006",
+      "source_id": "section:0014:c25f440fca0c"
+    },
+    {
+      "type": "chunk",
+      "score": 0.694,
+      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "source_id": "section:0002:58c6d50d232e"
+    },
+    {
+      "type": "chunk",
+      "score": 0.687,
+      "content": "Background: Obesity affects over 40% of US adults, with severe obesity on the rise. Despite recognition of obesity as a chronic disease, it remains underdiagnosed and undertreated. Access to evidence-based obesity treatment is limited, leading to increased obesity severity and related complications. Barriers to obesity treatment include socioeconomic disparities, limited clinician training, stigma, and restrictive or absent reimbursement policies. FDA-approved obesity medications offer significant health benefits, prompting the need for updated, evidence-based guidance. Results: The panel issued recommendations on FDA-approved obesity medications including orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, tirzepatide, and setmelanotide. Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
+      "source_id": "section:0002:77e62717db51"
+    },
+    {
+      "type": "chunk",
+      "score": 0.674,
+      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "source_id": "section:0010:98b271804410"
     },
     {
       "type": "chunk",
       "score": 0.667,
-      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:011"
-    },
-    {
-      "type": "chunk",
-      "score": 0.652,
-      "content": "This guidance statement focuses on the FDA-approved obesity medications for adults with B M I 27 ~ k g/m ² with at least one complication or B M I 30 k g/m ² . The medications considered included orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, and tirzepatide. While some of the included obesity medications had an approved generic form, only studies of the nongeneric formulations were considered in the analysis. All should be used in conjunction with a healthy lifestyle. Results for each medication provide a narrative description of the Summary of Findings tables found in online Supporting Information: Supplementary Data. The list of included studies and references in the review for each research question is available in online Supporting Information: Appendix 2. All reported outcomes are presented as comparisons with placebo.",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0006",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:014"
-    },
-    {
-      "type": "chunk",
-      "score": 0.649,
-      "content": "Background: Obesity affects over 40% of US adults, with severe obesity on the rise. Despite recognition of obesity as a chronic disease, it remains underdiagnosed and undertreated. Access to evidence-based obesity treatment is limited, leading to increased obesity severity and related complications. Barriers to obesity treatment include socioeconomic disparities, limited clinician training, stigma, and restrictive or absent reimbursement policies. FDA-approved obesity medications offer significant health benefits, prompting the need for updated, evidence-based guidance. Results: The panel issued recommendations on FDA-approved obesity medications including orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, tirzepatide, and setmelanotide. Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0001",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:002"
-    },
-    {
-      "type": "chunk",
-      "score": 0.643,
       "content": "Figure 5 shows the number and proportion of patients who lost weight while taking tirzepatide or other drugs. Lingvay et al found that 62% of the individuals who used tirzepatide and 51% of the individuals who used semaglutide lost weight.[18] GLP-1 = glucagon-like peptide-1. RCT = randomized controlled trial. Inagaki et al found that 61% of the individuals who used tirzepatide and 10.7% of the individuals who used dulaglutide lost weight.[17] The present study showed that tirzepatide is more effective than other agents in reducing weight (OR: 4.45, CI: 0.55-35.74, P value = 0.16 ) ). I ² was 98% , which indicates high heterogeneity between the included studies. Figure 6 shows the number and proportion of individuals who lost weight while on liraglutide or other medications. Silver et al found that 22.7% of those who used liraglutide and 4.5% of those who used sitagliptin lost weight.[29",
       "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
       "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:009"
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.638,
-      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:010"
-    },
-    {
-      "type": "chunk",
-      "score": 0.624,
-      "content": "Bupropion-naltrexone is a centrally acting combination therapy that targets hypothalamic appetite pathways. Bupropion enhances proopiomelanocortin (POMC) activity, while naltrexone mitigates endogenous auto-regulatory mu-opioid receptor-mediated feedback inhibition, collectively improving appetite control. Approved as an obesity medication in 2014, it is administered orally as a fixed-dose combination tablet. In adults with overweight or obesity: • Body weight: Naltrexone plus bupropion may be associated with a small reduction in body weight (mean difference 3.27 kg lower; 95% CI 3.49-3.05 kg lower; low certainty; 4 studies, n = 9410 ^ ), corresponding to about a small increase in percentage weight loss (mean difference 5.42% points more weight loss; 95% CI 5.00-6.00 more; low certainty; 7 studies, n = 3655 ). • Weight loss 5% : Naltrexone plus bupropion may be associated with a large in",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0008",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:016"
-    },
-    {
-      "type": "chunk",
-      "score": 0.613,
-      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
-      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
-      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
-      "source_id": "6b096273-6ddd-406f-838d-753be2b99ff0:section:002"
-    },
-    {
-      "type": "chunk",
-      "score": 0.602,
+      "score": 0.665,
       "content": "Obesity medications vary widely in terms of clinical efficacy, safety, accessibility, and economic cost. Established agents such as phentermine, orlistat, and liraglutide offer options supported by long-term clinical use, favorable safety profiles, and moderate effects on weight reduction, though tolerability issues can limit adherence; however, the current pricing of liraglutide may not represent a low-cost alternative despite its generic availability. Combination products such as phentermine-topiramate provide more substantial weight reduction benefits at moderate cost, yet access remains inconsistent due to insurance nonor restricted coverage and regulatory constraints. Similarly, the combination of bupropion/naltrexone offers moderate efficacy with an oral route of administration, though gastrointestinal and neuropsychiatric side effects can limit tolerability and adherence. In contr",
       "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
       "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0026",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:033"
+      "source_id": "section:0033:d406e9f48519"
+    },
+    {
+      "type": "chunk",
+      "score": 0.659,
+      "content": "Bupropion-naltrexone is a centrally acting combination therapy that targets hypothalamic appetite pathways. Bupropion enhances proopiomelanocortin (POMC) activity, while naltrexone mitigates endogenous auto-regulatory mu-opioid receptor-mediated feedback inhibition, collectively improving appetite control. Approved as an obesity medication in 2014, it is administered orally as a fixed-dose combination tablet. In adults with overweight or obesity: • Body weight: Naltrexone plus bupropion may be associated with a small reduction in body weight (mean difference 3.27 kg lower; 95% CI 3.49-3.05 kg lower; low certainty; 4 studies, n = 9410 ^ ), corresponding to about a small increase in percentage weight loss (mean difference 5.42% points more weight loss; 95% CI 5.00-6.00 more; low certainty; 7 studies, n = 3655 ). • Weight loss 5% : Naltrexone plus bupropion may be associated with a large in",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0008",
+      "source_id": "section:0016:87b1ca5005b7"
     }
   ],
   "claim_ids": [

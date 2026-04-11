@@ -2,90 +2,90 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.677,
-      "content": "Patients’ beliefs about dapaglifozin were assessed by cardiovascular physicians using the Beliefs about Medicines Questionnaire-Specifc (BMQ-Specifc) before the study began and after the 1-year clinical period. Te BMQ-Specifc comprises two dimensions: beliefs about medication necessity and beliefs about medication concerns, refecting the patient’s perceived beneft-risk balance of treatment. Te questionnaire includes 10 items scored on a 5-point Likert scale, ranging from 1 (“Strongly Disagree”) to 5 (“Strongly Agree”). Each dimension is scored between 5 and 25 points. Te total score is calculated as the necessity score minus the concern score, ranging from - 20 to 20. A positive total score indicates that the patient perceives the necessity of medication as outweighing their concerns, with higher scores refecting stronger belief in the medication [14,15].",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0006",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:014"
-    },
-    {
-      "type": "table",
-      "score": 0.663,
-      "content": "Table 4 Dapaglifozin medication adherence comparison between groups Columns: Variant, Total, Control group (n = 669), Test group (n = 668), Statistic, P Variant=Medication adherence; Statistic=χ2= 13.94; P=<0.001 Variant=Poor adherence; Total=428 (32.01); Control group (n = 669)=246 (36.77); Test group (n = 668)=182 (27.25) Variant=Good adherence; Total=909 (67.99); Control group (n = 669)=423 (63.23); Test group (n = 668)=486 (72.75)",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0023",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+      "score": 0.754,
+      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "source_id": "section:0011:5f1f6260cdc3"
     },
     {
       "type": "chunk",
-      "score": 0.638,
-      "content": "Preventing SGLT2i discontinuation remains a critical clinical priority, given that side efects like genital infections contribute signifcantly to treatment cessation. Our fndings indicate that patient education emphasizing hygiene practices and the preventive role of external genital cleansing can efectively mitigate concerns regarding medication side efects, thereby improving adherence. Te signifcantly higher medication adherence observed in the test group underscores the value of addressing patient concerns through structured education protocols. An optimal patient education framework should comprehensively address dapaglifozin’s benefts, potential adverse efects, and the crucial role of hygiene in preventing genital fungal infections. By emphasizing these elements, healthcare providers can foster patient confdence in treatment regimens, ultimately enhancing adherence and clinical outc",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0015",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+      "score": 0.725,
+      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.622,
-      "content": "Recent investigations have further elucidated the association between SGLT2i and genital mycotic infections. Banerjee et al. [22] identifed baseline predictors for these infections in men with type 2 diabetes, while Yang et al. [23] established a broader epidemiological link through analysis of the FDA Adverse Event Reporting System. Kumar et al. [24] documented severe infections including Candida tropicalis fungemia, highlighting the necessity for vigilant fungal infection monitoring in SGLT2i users. In our cohort, the test group exhibited signifcantly reduced medication concerns and stronger necessity beliefs regarding dapaglifozin, ultimately translating to superior medication adherence compared to controls.",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0017",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+      "score": 0.721,
+      "content": "Background: Obesity is a complex condition marked by excessive body fat, linked to comorbidities such as type 2 diabetes and cardiovascular disease. Glucagon-like peptide-1 (GLP-1) receptor agonists, initially developed for diabetes, are increasingly used for weight management. Results: Twenty-one trials met the inclusion criteria ( n = 7024 in pairwise analyses). Across 16 placebo-controlled trials, a higher proportion of participants achieved weight loss with GLP-1-based agents than with placebo: 78.54% (3231/4114) versus 26.53% (772/2910); pooled odds ratio: 11.3795% confidence interval: 8.10-15.98), P < . 0001 ; I ² = 82% . In the network meta-analysis, tirzepatide and semaglutide ranked highest ( surface under the cumulative ranking curve 91.2% and 85.4% , respectively). Conclusion: GLP-1 receptor agonists significantly increase the likelihood of weight loss versus placebo, with tir",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0001",
+      "source_id": "section:0002:58c6d50d232e"
     },
     {
       "type": "chunk",
-      "score": 0.602,
-      "content": "Te baseline diference between the total scores of the medication belief-specifc scale between the two groups was not statistically signifcant Z = 0.54 , P = 0.558 ), and after the frst year of treatment the experimental group was higher than the control group (9.00 vs. 8.00), and the diference was statistically signifcant ( Z = - 9.83 , P < 0.001 ~ , ~ ), with the total scores of the control and experimental groups being higher than the baseline totals at Represents Fisher’s exact probability method the end of the frst year (8.00 vs. 7.00 and 9.00 vs. 7.00) and the diference was statistically signifcant Z = 3.29 P < 0.001 and Z = - 6.90 , P < 0.001 ). Te diferences in the medication belief necessity dimension scores at baseline, at 1 year of treatment, and at 1 year of treatment for both groups compared to baseline were not statistically signifcant ( P > 0.05 ) . Te diference in medicati",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0011",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:021"
+      "score": 0.696,
+      "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.597,
-      "content": "At the completion of 1 year of treatment, 486 patients with good adherence to medication in the test group, accounting for 72.75% , were higher than 423 patients with poor adherence to medication in the control group, accounting for 63.23% , and the difference was statistically significant ( ² = 13.94 , P < 0.001 ~ ). The effect size, calculated as Cohen’s d , was 0.2195% CI: 0.12-0.30), indicating a small-to-medium effect of the intervention on medication adherence. See Table 4 for details.",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0012",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:022"
+      "score": 0.684,
+      "content": "GLP-1 agonists, which were initially created to treat T2D, have shown potential as weight loss therapies. These medications, which imitate the effect of GLP-1 hormones, help manage blood sugar levels and decrease hunger, resulting in significant weight loss. GLP-1 agonists are becoming an essential option for obesity management, as evidence from randomized controlled trials (RCTs) grows.[39-41] Given the growing prevalence of obesity and its related complications, effective pharmaceutical therapies are important. Individual RCTs on Figure 6.The proportion of individuals who lost weight while on liraglutide or other medications Figure 6. The proportion of individuals who lost weight while on liraglutide or other medications. CI = confidence interval. GLP-1 agonists have shown encouraging weight loss results, but a meta-analysis provides a more comprehensive assessment of their efficacy by",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0006",
+      "source_id": "section:0010:98b271804410"
     },
     {
       "type": "chunk",
-      "score": 0.587,
-      "content": "Furthermore, dapaglifozin plays a pivotal role in renal protection, particularly crucial for HFrEF management. Te renal safety profle of dapaglifozin has been extensively validated, with multiple studies confrming its kidney-protective properties despite systemic physiological alterations. Recent research by Tezcan and Büyükterzi [11] examining Ramadan fasting’s efects on blood pressure and renal function in hypertensive patients underscores how metabolic factors infuence renal safety. Tese observations align with the nephroprotective efects observed in SGLT2i users, providing additional reassurance regarding long-term medication safety. When interpreting our results, several methodological considerations warrant attention. Te open-label design introduces potential performance bias, as participants were aware of their group assignment, which might have infuenced behavioral patterns, part",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0014",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:023"
+      "score": 0.656,
+      "content": "This systematic review and meta-analysis demonstrates that low dose liraglutide at 1.2mg leads to statistically significant reduction in weight -1.24kg , 2.46kg and -0.75kg compared to GLTs, OADs and placebo while reductions relative to GLTs was comparable across weight and glycemic endpoints. However, the weight-reduction effect of liraglutide 1.2mg was most evident in comparison with DPP-4 inhibitors, with a mean reduction of -5.10kg , reinforcing its role in addressing weight-related metabolic concerns in type 2 diabetes. While the numerical differences versus sulfonylureas (-2.27kg) and SGLT2 inhibitors (-0.19kg) did not reach statistical significance, the directionality of effect still favored liraglutide, suggesting a potential advantage in clinical practice, especially for obese patients. Additionally, when compared to other GLP-1RAs, Liraglutide 1.8mg showed a comparable reductio",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0009",
+      "source_id": "section:0022:256de3d5e38d"
     },
     {
       "type": "chunk",
-      "score": 0.569,
-      "content": "Medication adherence to dapaglifozin was evaluated at the end of the 1-year study period using the 8-Item Morisky Medication Adherence Scale (MMAS-8), administered by cardiovascular physicians in both groups. Te MMAS-8 includes eight items that assess various medication-taking behaviors, such as forgetting doses, carelessness, and discontinuing medication when feeling better or worse. Items 1-7 are dichotomous (yes/ no, scored as 0/1), and item 8 uses a 5-point Likert scale. Total scores range from 0 to 8, with scores below 6 indicating poor adherence and scores of 6 or above indicating good adherence [16,17].",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0007",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:015"
+      "score": 0.633,
+      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "source_id": "section:0010:98b271804410"
     },
     {
       "type": "chunk",
-      "score": 0.557,
-      "content": "Background While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifcally targeting male heart failure patients on dapaglifozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapaglifozin medication adherence in male heart failure patients. Methods and results A multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapaglifozin therapy. The test group performed simple external genital cleaning posturination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated si",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0001",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:004"
+      "score": 0.629,
+      "content": "Figure 5 shows the number and proportion of patients who lost weight while taking tirzepatide or other drugs. Lingvay et al found that 62% of the individuals who used tirzepatide and 51% of the individuals who used semaglutide lost weight.[18] GLP-1 = glucagon-like peptide-1. RCT = randomized controlled trial. Inagaki et al found that 61% of the individuals who used tirzepatide and 10.7% of the individuals who used dulaglutide lost weight.[17] The present study showed that tirzepatide is more effective than other agents in reducing weight (OR: 4.45, CI: 0.55-35.74, P value = 0.16 ) ). I ² was 98% , which indicates high heterogeneity between the included studies. Figure 6 shows the number and proportion of individuals who lost weight while on liraglutide or other medications. Silver et al found that 22.7% of those who used liraglutide and 4.5% of those who used sitagliptin lost weight.[29",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0004",
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.553,
-      "content": "Active self-initiated external genital cleaning post-urination signifcantly improves medication adherence to dapaglifozin among male heart failure patients. Tis simple intervention demonstrates efectiveness in reducing genital fungal infections, alleviating medication concerns, and strengthening medication beliefs. Given its feasibility, cost-efectiveness, and clinical efcacy, this practice warrants widespread implementation in clinical settings.",
-      "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-      "corpus_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:chunk:0019",
-      "source_id": "8600173d-3f5a-454b-8a18-1616e2f83a74:section:025"
+      "score": 0.628,
+      "content": "Among the comparator groups included in the study, OADs; SU (3 studies), DPP4i (3 studies), SGLT2i (1 study), GLTs included all the OADs along with insulin (3 studies), other GLP1-RAs (8 studies) and placebo (7 studies). Weight reduction, glycemic parameters, and gastrointestinal adverse drug reactions (GI ADRs) of liraglutide (1.2mg and 1.8mg) were compared within context of the endpoints and follow-up duration criteria. For the efficacy analyses, the line of significance was set at 0.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0001",
+      "source_id": "section:0014:0e38ac87c437"
+    },
+    {
+      "type": "chunk",
+      "score": 0.625,
+      "content": "Liraglutide 1.8mg consistently demonstrated significant reductions in both weight and HbA1c compared to various comparators, while Liraglutide 1.2mg also showed notable efficacy with significant weight and HbA1c reductions compared to GLTs with lower incidence of some adverse events. This meta-analysis addresses a critical gap in the existing literature by providing a dose-specific evaluation of liraglutide at 1.2mg and 1.8mg , offering clinically meaningful insights. The findings are particularly relevant for South Asian populations, who may benefit from lower-dose regimens due to distinct metabolic profiles and potentially greater responsiveness to GLP-1 receptor agonists. These results support the need for individualized liraglutide dosing strategies to effectively optimize both glycemic control and weight management across diverse patient populations.",
+      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
+      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0014",
+      "source_id": "section:0023:fe312dc53a6e"
     }
   ],
   "claim_ids": [
-    "8600173d-3f5a-454b-8a18-1616e2f83a74:claim:004"
+    "6b096273-6ddd-406f-838d-753be2b99ff0:claim:012"
   ],
   "cluster_id": "phase1b:cross:073",
   "source_papers": [
-    "8600173d-3f5a-454b-8a18-1616e2f83a74"
+    "6b096273-6ddd-406f-838d-753be2b99ff0"
   ]
 }

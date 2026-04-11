@@ -2,87 +2,87 @@
   "ann_top10": [
     {
       "type": "chunk",
-      "score": 0.756,
-      "content": "Discontinuation rates of semaglutide due to overall adverse events (AEs) and gastrointestinal-related AEs were 7.4% ( 95% CI 6.0-9.2; I 2:93.6% ) and 4.7% ( 95% CI: 3.7-5.9; I 2:89.6% ), respectively. Most common AEs observed throughout the trials were nausea ( 21.8% [ 95% CI: 16.9-27.7; I 2:97.6% ] ), diarrhea 13.5% [ 95% CI: 10.5-17.3; I 2:96.6% ] ]), constipation ( 9.8% [ 95% CI: 6.5-14.5; | ² : 97.0% ] ), and vomiting ( 9.4% [ 95% CI: 7.0-12.4; I 2:96.2% ] ). Such AEs were more noticeable in patients without T2DM, nausea ( 32.0% [ 95% CI: 20.9-45.6; I 2:98.9% ] _ i ), diarrhea ( 19.9% [ 95% CI: 13.5-28.4; I 2:98.5% ] ), constipation ( 19.6% [ 95% CI: 13.1-28.3; I 2:98.5% ] ]), and vomiting ( 14.1% [ 95% CI: 9.1-21.2; I2:98.5% ] ). Gallbladder-related AEs and hepatic AEs ranged between 1% and 2% in general and subgroups. Acute pancreatitis was infrequent, occurring in < 1% of all grou",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0008",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:016"
+      "score": 0.734,
+      "content": "Semaglutide is a GLP-1 receptor agonist that improves appetite control by binding peripheral and central (hypothalamic) receptors, independent of its incretin effect on pancreatic islet cells or its effects on gastrointestinal motility. It was FDA approved to treat obesity in 2021 and is administered subcutaneously once weekly. In adults with overweight or obesity: • Body weight (kg): Semaglutide probably results in a large reduction in body weight, by about 12.3 k g on average (mean difference 12.27 kg lower; 95% CI 12.77 to 12.62 lower; moderate certainty; 7 studies, n = 4051 ), • Body weight ( % ) : Semaglutide probably results in a large reduction in body weight, corresponding to an 8.6% to point greater loss in body weight (mean difference 8.61% points lower; 95% CI 8.84 to 8.37 lower; low certainty; 2 studies, n = 15,225 , ). • Weight loss 5% : Semaglutide probably results in a lar",
+      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
+      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0012",
+      "source_id": "section:0020:837754bcbe7e"
     },
     {
       "type": "chunk",
-      "score": 0.689,
-      "content": "Pooled Prevalence of Adverse Effects with Semaglutide Figure 3. Pooled prevalence of adverse effects with semaglutide Pooled prevalence of adverse events associated with semaglutide, stratified by dose (2.4 mg/week and 1 mg/week) and overall cohort. Gastrointestinal events, including nausea, diarrhea, constipation, and vomiting, represent the most common adverse effects. Less frequent events include gallbladder-related disorders, hepatic complications, allergic reactions, and acute pancreatitis. A higher adverse event burden is observed at the 2.4 mg/week dose. overlapping domains of metabolic, cardiovascular, neurocognitive, and addictive disorders, signaling a paradigm shift in how we approach chronic disease management. Together, this makes it more important to understand why some patients do not respond and how this can be addressed.",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0013",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+      "score": 0.713,
+      "content": "Figure 2 depicts the rate of weight reduction for the GLP-1 agonists and placebo groups. The weight reduction rate was 78.54% (3231/4114) in the GLP-1 agonist group and 26.53% (772/2910) in the placebo group. Weight loss rates were significantly higher in the GLP-1 agonist group compared with the placebo group (OR: 11.37, CI: 8.10-15.98, P value < . 0001 ). I ² was 82% , which indicates high heterogeneity between the included studies. Figure 3 depicts the number and proportion of patients who lost weight after taking semaglutide or other medications. According to the Lingvay et al study, 51% of those who used semaglutide and 62% of those who used tirzepatide lost weight.[18] Jensen et al found that 85.7% of those who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of those who used semaglutide and 39% of those who used empagliflozin ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0003",
+      "source_id": "section:0009:120d51e0e5e6"
     },
     {
       "type": "chunk",
-      "score": 0.585,
+      "score": 0.69,
+      "content": "The current analysis incorporated published clinical studies on GLP-1 agonists for weight loss from PubMed. The keywords “GLP-1 agonists” and “weight loss” yielded 2085 studies. The analysis removed studies that were not clinical trials or were submitted in languages other than English (1885 studies were GLP-1 = glucagon-like peptide-1. excluded). We further narrowed the search to include trials conducted during the last 5 years (104 trials were excluded). Following that, the remaining 96 studies were evaluated for eligibility, with 21 trials included in the analysis (Table 1 and Fig. 1).[17-37] Sixteen clinical trials evaluated the rates of weight reduction among participants who took drugs (GLP-1 agonists: semaglutide, tirzepatide, liraglutide, retatrutide, mazdutide, and cotadutide) compared with those who got a placebo (Table 2). Semaglutide trials (6 trials) revealed that 79.90% of ",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0002",
+      "source_id": "section:0009:120d51e0e5e6"
+    },
+    {
+      "type": "chunk",
+      "score": 0.685,
       "content": "Pooled prevalence of patients with type 2 diabetes who did not achieve HbA1c targets of 6.5% and 7% following semaglutide treatment. Results are stratified by study duration and sample size. High between-study heterogeneity highlights variability in glycemic response, with a substantial proportion of patients failing to reach guideline-recommended HbA1c thresholds despite therapy. medication, does not work when it is discontinued, as shown in the post hoc analysis of the STEP 1 trial, with two-thirds of the initial weight reduction regained after 1 year of discontinuation, with most cardiometabolic improvements reverting toward baseline.48 Thus, semaglutide cannot cure the disease of obesity but rather can maintain control of the disease as shown in STEP 5.15 AEs resulting in the 7.4% of patients who discontinued trial medication were predominantly gastrointestinal. Although the specific",
       "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
       "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0011",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+      "source_id": "section:0017:2a67c2195c2d"
     },
     {
       "type": "chunk",
-      "score": 0.562,
-      "content": "Gastro Intestinal adverse effects with Liraglutide are transient and consistent with those typically associated with other GLP-1RAs, during the initial days of treatment. Nausea and vomiting associated with Liraglutide are dose dependent. The adherence with GLP1RAs is low, possibly due to the adverse events and costs. Similarly, liraglutide is considered a more reasonable option over other GLP1RAs. Therefore, it is plausible that utilizing lower doses and lower cost biosimilars GLP1RAs. However, it is important to contextualize these AEs within the broader clinical benefits of Liraglutide. Despite the higher incidence of nausea and vomiting, the significant weight reduction and improvements in glycemic control offered by Liraglutide 1.8mg provide a favorable overall benefit-risk profile.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0012",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:022"
+      "score": 0.675,
+      "content": "The current meta-analysis of RCTs reveals that GLP-1 RAs are more effective at inducing weight loss than placebo. Among these, semaglutide and tirzepatide have shown higher efficacy, with more significant weight loss than other GLP-1 agonists. These findings highlight the potential of semaglutide and tirzepatide as prominent therapeutic choices for obesity management, promising better outcomes for patients looking for effective weight loss medications.",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0008",
+      "source_id": "section:0011:5f1f6260cdc3"
     },
     {
-      "type": "figure",
-      "score": 0.547,
-      "content": "Pooled Prevalence of Adverse Effects with Semaglutide Figure 3. Pooled prevalence of adverse effects with semaglutide Figure type: other",
+      "type": "chunk",
+      "score": 0.673,
+      "content": "Semaglutide has emerged as a leading therapy for metabolic disorders, with robust evidence supporting its role in treating obesity and type 2 diabetes while reducing cardiovascular and renal risks. However, limited data exist on the proportion of patients who have suboptimal therapeutic responses or discontinue treatment due to adverse events. We present an analysis including 33 randomized controlled trials (RCTs) comprising 21,023 participants. Across included trials of patients with and without type 2 diabetes, 33.4% and 65.1% of participants did not achieve 5% or 10% total body weight reduction, respectively. Stratified analyses demonstrated higher rates of suboptimal outcomes among individuals with type 2 diabetes mellitus (T2DM), with up to 79.8% not achieving 210% weight loss, compared to 30.1% among individuals without T2DM. While semaglutide is effective in many patients, a subst",
       "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0024",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0001",
+      "source_id": "section:0008:803e35ea25c6"
     },
     {
       "type": "chunk",
-      "score": 0.544,
-      "content": "One study analyzed the efficacy of semaglutide specifically in patients with chronic kidney disease and T2DM. The primary outcome was major kidney disease events, a composite of the onset of kidney failure, a sustained 50% or greater reduction in estimated glomular filtration rate (eGFR) from baseline, or death from kidney-related or cardiovascular causes. Overall, 18.7% of patients deteriorated to meet the primary outcome. 9.3% , 5.2% , and 4.9% met the criteria of a persistent 250% reduction from baseline in eGFR, a persistent e G F R < 15 m L/m i n/1.73 m ² , and initiation of kidney replacement therapy, respectively. 39",
-      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
-      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0007",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:015"
-    },
-    {
-      "type": "chunk",
-      "score": 0.534,
-      "content": "Liraglutide 1.2mg demonstrated significantly lower odds of nausea compared to other GLP-1RAs with an odds ratio of 0.66 ([95% CI: 0.44,0.97], p = 0.03 ) and with no observed heterogeneity ( I^2 = 0% ), (Figure 6A) Liraglutide 1.8mg exhibited numerically lower incidence of nausea relative to other GLP-1RAs, with an odds ratio of 1.37 ([95% CI: 0.87,2.16], p = 0.17 ) with substantial heterogeneity ( I^2 = 87% ). (Figure 6C) For vomiting, Liraglutide 1.2mg and 1.8mg demonstrated no significant differences compared to other GLP-1RAs (OR 0.71 [95% CI: 0.41,1.23], p = 0.23 and 1.13 [95% CI: 0.67,1.91], p = 0.64 ) respectively. (Figure 6B and D). The safety assessment of Liraglutide 1.2mg and 1.8mg with respect to the GI ADRs, against the comparators, are represented using a forest plot.",
-      "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-      "corpus_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:chunk:0007",
-      "source_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3:section:017"
-    },
-    {
-      "type": "chunk",
-      "score": 0.533,
+      "score": 0.671,
       "content": "loss, albeit patients reported improvements in functionality, and in the STEP-Heart Failure with Preserved Ejection Fraction (HFpEF) studies, patients also showed an increase in their 6-min walk test.49-51 Additionally, emerging real-world data have identified a potential link between semaglutide and non-arteritic anterior ischemic optic neuropathy (NAION), which was not previously reported in RCTs, most likely because NAION is extremely rare; even pooling all the RCTs together, the signal did not emerge.52 Despite these caveats, semaglutide has demonstrated substantial and clinically meaningful benefits across a broad spectrum of metabolic and systemic outcomes. Longitudinal pooled analyses indicate a significant reduction in major adverse cardiac events by approximately 20% , highlighting its value not only as a weight-loss agent but also as a cardiometabolic risk reducer. Latest studi",
       "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
       "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0012",
-      "source_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:section:017"
+      "source_id": "section:0017:2a67c2195c2d"
     },
     {
       "type": "chunk",
-      "score": 0.531,
-      "content": "In adults with overweight or obesity and established cardiovascular disease, treatment with semaglutide: • Major adverse cardiovascular events (MACE): Probably results in a small reduction in MACE (16 fewer patients per 1000;95% CI from 22 to 9 less; high certainty; 1 study, n = 17,591 _ . ). • Cardiovascular death: Probably results in a small reduction in cardiovascular death (4 fewer patients per 1000;95% CI from 9 to 0 less; low certainty; 1 study, n = 17,604 ) . • Composite heart failure outcome: Probably results in a small reduction in heart failure events (about 7 fewer patients per 1000;95% CI 12 fewer to 1 fewer; moderate cer-tainty; 1 study, n = 17,604 , . • All-cause mortality: Probably results in a small reduction in all-cause mortality (9 fewer patients per 1000;95% CI 15 fewer to 3 fewer; moderate certainty; 1 study, n = 17,604 _ . ). • Serious adverse events: Probably resul",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0023",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:030"
+      "score": 0.664,
+      "content": "While the Semaglutide Treatment Effect in People with Obesity (STEP) 1 and STEP 2 trials showed that individuals with T2DM treated with semaglutide 2.4 \\ m g appear to have reduced efficacy in weight reduction, the dosing in most of the T2DM studies is significantly lower at 1 mg weekly. However, there are also possible considerations that T2DM may have reduced sensitivity to semaglutide, given the evidence of GLP-1R desensitization in long-standing diabetes.44 Additionally, chronic hyperglycemia can lead to downregulation of GLP-1R expression, which weakens the protective effects of GLP-1 RAs.45 In non-cirrhosis MASH trials, the effectiveness of semaglutide in the resolution of steatohepatitis without worsening of fibrosis was observed to vary between 59% and 63% ; furthermore, reduction in liver fibrosis without worsening of steatohepatitis was evident between 37% and 43% of the patien",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0010",
+      "source_id": "section:0017:2a67c2195c2d"
     },
     {
       "type": "chunk",
-      "score": 0.516,
-      "content": "• Serious adverse events: GLP-1 treatment may result in little to no effect in serious adverse events (about 41 more per 1000;95% CI 25 fewer to 160 more; very low certainty; 3 studies, n = 442 ). • Health-related quality of life: GLP-1 treatment may lead to a small improvement in quality of life (mean difference 2.49 points higher; 95% CI 0.62 to 4.34 higher; low certainty; 2 studies, n = 339 ).",
-      "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-      "corpus_id": "047df938-9adf-4249-b4ff-f329659c4149:chunk:0021",
-      "source_id": "047df938-9adf-4249-b4ff-f329659c4149:section:028"
+      "score": 0.66,
+      "content": "Semaglutide and tirzepatide have demonstrated superior weight loss efficacy compared with other GLP-1 RAs. Both drugs beat previous GLP-1 RAs such as liraglutide and exenatide in terms of weight reduction results. Tirzepatide, a newer medication, is a dual agonist since it acts on both the GLP-1 and glucose-dependent insulinotropic polypeptide receptors. It has been demonstrated to be even more effective in weight loss than semaglutide. Jensen et al found that 85.7% of individuals who used semaglutide and 69% of those who used liraglutide lost weight.[21] Rodbard et al found that 39.9% of individuals who used semaglutide and 39% of those who used empagliflozin lost weight.[23] Rubino et al found that 70.9% of individuals who used semaglutide and 25.6% of those who used liraglutide lost weight.[24] Ji et al found that 55.2% of individuals who used semaglutide and 5.9% of those who took si",
+      "paper_id": "6b096273-6ddd-406f-838d-753be2b99ff0",
+      "corpus_id": "6b096273-6ddd-406f-838d-753be2b99ff0:chunk:0007",
+      "source_id": "section:0010:98b271804410"
+    },
+    {
+      "type": "chunk",
+      "score": 0.657,
+      "content": "An initial search from Medline and Embase and an independent search yielded management and its associated metabolic comorbidities in the past decade. Among the many GLP-1 RAs introduced, semaglutide produced by Novo Nordisk was the major game changer to the metabolic disease industry. Initially approved for the management of T2DM, semaglutide was later approved for chronic weight management in patients with obesity and obesity-related complications, with or without T2DM. Semaglutide has gained increasing popularity in recent decades for its efficacy in weight loss, glycemic control, and improvements in cardiovascular and hepatic parameters.4-7 Recent evidence shows that the number of prescriptions filled for semaglutide has increased substantially, with over 2.6 million prescriptions filled by the end of 2023, and this is expected to grow as rising studies have proven its efficacy in oth",
+      "paper_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e",
+      "corpus_id": "421d9bad-3da5-45d1-80d4-fe7358168e7e:chunk:0002",
+      "source_id": "section:0011:e288632150d7"
     }
   ],
   "claim_ids": [
-    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:015"
+    "421d9bad-3da5-45d1-80d4-fe7358168e7e:claim:016"
   ],
   "cluster_id": "phase1b:cross:049",
   "source_papers": [

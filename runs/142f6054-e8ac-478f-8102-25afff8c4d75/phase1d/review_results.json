@@ -1,1287 +1,2764 @@
 [
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:001",
+    "needs_recall": false,
     "quality_flags": [
-      "single_study",
-      "indirect_measure",
-      "validated_survey",
-      "statistically_significant"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:001",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:001"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:001",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:002",
+    "needs_recall": false,
     "quality_flags": [
-      "directionality_mismatch",
-      "rr_orientation_ambiguous"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:002",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:002"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:002",
+    "transformation_actions": []
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:003",
+    "needs_recall": false,
     "quality_flags": [
-      "certainty_mismatch",
-      "evidence_heterogeneity",
-      "no_meta_analysis"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:003",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:003"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:003",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:004",
+    "needs_recall": false,
     "quality_flags": [
-      "ocr_noise_in_source"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:004",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:004"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:004",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:005",
+    "needs_recall": false,
     "quality_flags": [
-      "inverse_scale"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:005",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:005"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:005",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:006",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:006",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:006"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:006",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:007",
+    "needs_recall": false,
     "quality_flags": [
-      "descriptive_summary_not_pooled_effect",
-      "heterogeneity_caution"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:007",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:007"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:007",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:008",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:008",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:008"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:008",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:009",
+    "needs_recall": false,
     "quality_flags": [
-      "evidence_very_uncertain",
-      "no_meta_analysis"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:009",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:009"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:009",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:010",
+    "needs_recall": false,
     "quality_flags": [
-      "single_source_claim",
-      "no_cross_paper_conflict",
-      "minor_typo_normalized"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:010",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:010"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:010",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:011",
+    "needs_recall": false,
     "quality_flags": [
-      "minor_paraphrase"
+      "supported_by_exact_quote",
+      "multi_finding_compound_claim",
+      "not_atomic_for_dedup",
+      "uncertainty_preserved"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:011",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:011"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:011",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "split_applied"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:012",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:012",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:012"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:012",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:013",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:013",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:013"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:013",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:014",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:014",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:014"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:014",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:015",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:015",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:015"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:015",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:016",
+    "needs_recall": false,
     "quality_flags": [
-      "certainty_not_included"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:016",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:016"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:016",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:017",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:017",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:017"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:017",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:018",
+    "needs_recall": false,
     "quality_flags": [
-      "paraphrase_supported",
-      "source_also_mentions_additional_limitation_low_income_countries"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:018",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:018"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:018",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:019",
+    "needs_recall": false,
     "quality_flags": [
-      "single-study finding",
-      "cautious/low-certainty wording preserved"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:019",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:019"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:019",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:020",
+    "needs_recall": false,
     "quality_flags": [
-      "very_low_certainty",
-      "single_study_evidence"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:020",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:020"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:020",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:021",
+    "needs_recall": false,
     "quality_flags": [
-      "direct_quote_support",
-      "generalizability_limitation"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:021",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:021"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:021",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:022",
+    "needs_recall": false,
     "quality_flags": [
-      "minor_paraphrase"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:022",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:022"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:022",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:023",
+    "needs_recall": false,
     "quality_flags": [
-      "setmelanotide-indication-specified",
-      "guideline-recommendation-not-trial-efficacy"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:023",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:023"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:023",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:024",
+    "needs_recall": false,
     "quality_flags": [
-      "gap_statement"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:024",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:024"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:024",
+    "transformation_actions": []
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:025",
+    "needs_recall": false,
     "quality_flags": [
-      "broad-aggregation",
-      "overgeneralized-safety",
-      "guideline-summary"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:025",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:025"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:025",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:026",
+    "needs_recall": false,
     "quality_flags": [
-      "source_ci_inconsistency_in_text"
+      "non_atomic_multiple_outcomes",
+      "population_scope_sensitive",
+      "member_claim_conflict_minor"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:026",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:026"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:026",
+    "transformation_actions": [
+      "atomic_rewrite_applied"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:027",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:027",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:027"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:027",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:028",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "not_atomic_combines_two_contexts",
+      "comparison_context_shift",
+      "wording_softened_should_track_source",
+      "ci_crosses_null_non_significant"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:028",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:028"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:028",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "split_applied"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:029",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:029",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:029"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:029",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:030",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:030",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:030"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:030",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:031",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:031",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:031"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:031",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:032",
+    "needs_recall": false,
     "quality_flags": [
-      "certainty_wording_missing",
-      "comparator_not_explicit"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:032",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:032"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:032",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:033",
+    "needs_recall": false,
     "quality_flags": [
-      "certainty_mismatch_cv_death",
-      "broad_population_generalization"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:033",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:033"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:033",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:034",
+    "needs_recall": false,
     "quality_flags": [
-      "very_low_certainty",
-      "limited_study_count"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:034",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:034"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:034",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:035",
+    "needs_recall": false,
     "quality_flags": [
-      "generalized_comparator"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:035",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:035"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:035",
+    "transformation_actions": []
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:036",
+    "needs_recall": false,
     "quality_flags": [
-      "overstated_scope",
-      "contradicted_by_source",
-      "mixed_risk_of_bias"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:036",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:036"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:036",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:037",
+    "needs_recall": false,
     "quality_flags": [
-      "directly_supported_by_quote",
-      "possible_contextual_caveat_in_related_source"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:037",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:037"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:037",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:038",
+    "needs_recall": false,
     "quality_flags": [
-      "OCR/encoding ambiguity in source threshold ('210%' likely means '10%')",
-      "minor paraphrase of second weight-loss target"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:038",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:038"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:038",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:039",
+    "needs_recall": false,
     "quality_flags": [
-      "high_heterogeneity",
-      "pooled_prevalence_not_comparative_effect"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:039",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:039"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:039",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:040",
+    "needs_recall": false,
     "quality_flags": [
-      "ocr_artifact_normalized",
-      "single_paper_source",
-      "no_significance_reported"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:040",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:040"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:040",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:041",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "significance_unsupported"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:041",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:041"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:041",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:042",
+    "needs_recall": false,
     "quality_flags": [
-      "single-source",
-      "no_significance_reported"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:042",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:042"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:042",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:043",
+    "needs_recall": false,
     "quality_flags": [
-      "high_heterogeneity",
-      "no_formal_significance_test",
-      "trend_only_comparison"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:043",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:043"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:043",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:044",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:044",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:044"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:044",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:045",
+    "needs_recall": false,
     "quality_flags": [
-      "strength_overstated",
-      "some_outcomes_modest",
-      "hepatic_support_less_quantified"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:045",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:045"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:045",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:046",
+    "needs_recall": false,
     "quality_flags": [
-      "no_significance_reported"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:046",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:046"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:046",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:047",
+    "needs_recall": false,
     "quality_flags": [
-      "mixed effect-size metrics",
-      "interpretive phrasing"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:047",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:047"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:047",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:048",
+    "needs_recall": false,
     "quality_flags": [
-      "pooled_estimate",
-      "high_heterogeneity_in_source",
-      "not_a_direct_comparator_analysis"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:048",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:048"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:048",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:049",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:049",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:049"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:049",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:050",
+    "needs_recall": false,
     "quality_flags": [
-      "dose_confounding",
-      "endpoint_variation",
-      "causality_overreach"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:050",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:050"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:050",
+    "transformation_actions": []
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:051",
+    "needs_recall": false,
     "quality_flags": [
-      "protocol/design claim",
-      "precision loss on intervention phases and durations",
-      "single-source support"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:051",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:051"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:051",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:052",
+    "needs_recall": false,
     "quality_flags": [
-      "secondary_source",
-      "combined_claim",
-      "not_primary_result"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:052",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:052"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:052",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:053",
+    "needs_recall": false,
     "quality_flags": [
-      "background_summary_not_primary_results",
-      "exact_figure_match"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:053",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:053"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:053",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:054",
+    "needs_recall": false,
     "quality_flags": [
-      "background/rationale statement",
-      "citation-backed claim within source text"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:054",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:054"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:054",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:055",
+    "needs_recall": false,
     "quality_flags": [
-      "protocol/design claim",
-      "no effect estimate reported"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:055",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:055"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:055",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:056",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "significance_unsupported"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:056",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:056"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:056",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:057",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:057",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:057"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:057",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:058",
+    "needs_recall": false,
     "quality_flags": [
-      "directly_supported",
-      "protocol_description",
-      "minor_paraphrase"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "protocol_design_not_result",
+      "future_or_ongoing_not_results",
+      "direction_unsupported",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:058",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:058"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:058",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:059",
+    "needs_recall": false,
     "quality_flags": [
-      "narrative_mechanistic_not_trial_result"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:059",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:059"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:059",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:060",
+    "needs_recall": false,
     "quality_flags": [
-      "rounded percentages"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:060",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:060"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:060",
+    "transformation_actions": []
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:061",
+    "needs_recall": false,
     "quality_flags": [
-      "outcome_misalignment",
-      "high_heterogeneity"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:061",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:061"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:061",
+    "transformation_actions": []
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:062",
+    "needs_recall": false,
     "quality_flags": [
-      "overgeneralization",
-      "source_scope_mismatch",
-      "comparative_claim_too_broad"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:062",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:062"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:062",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:063",
+    "needs_recall": false,
     "quality_flags": [
-      "comparator-dependent",
-      "mixed-evidence",
-      "dose-specific-evidence"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:063",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:063"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:063",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:064",
+    "needs_recall": false,
     "quality_flags": [
-      "high_heterogeneity"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:064",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:064"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:064",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:065",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:065",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:065"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:065",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:066",
+    "needs_recall": false,
     "quality_flags": [
-      "outcome_mismatch",
-      "high_heterogeneity",
-      "scope_narrowing_needed"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:066",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:066"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:066",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:067",
+    "needs_recall": false,
     "quality_flags": [
-      "study_context_is_a_review_figure"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:067",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:067"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:067",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:068",
+    "needs_recall": false,
     "quality_flags": [
-      "class_inaccuracy_tirzepatide",
-      "high_heterogeneity",
-      "comparative_conclusion_should_be_cautious"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:068",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:068"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:068",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:069",
+    "needs_recall": false,
     "quality_flags": [
-      "single_source",
-      "high_heterogeneity"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:069",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:069"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:069",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:070",
+    "needs_recall": false,
     "quality_flags": [
-      "source-backed",
-      "population-aligned",
-      "outcome-aligned",
-      "significance-supported"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:070",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:070"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:070",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:071",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "unsupported_extension",
+      "not_atomic",
+      "needs_wording_tightening"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:071",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:071"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:071",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "split_applied"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:072",
+    "needs_recall": false,
     "quality_flags": [
-      "overextension_beyond_quote",
-      "clinical_outcomes_not_directly_supported"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:072",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:072"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:072",
+    "transformation_actions": []
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:073",
+    "needs_recall": false,
     "quality_flags": [
-      "overstates necessity-belief effect",
-      "needs qualification for medication-belief subscale result"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:073",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:073"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:073",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:074",
+    "needs_recall": false,
     "quality_flags": [
-      "source_has_ocr_artifacts"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:074",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:074"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:074",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:075",
+    "needs_recall": false,
     "quality_flags": [
-      "single-study basis"
+      "quote_inconsistency_with_table",
+      "minor_source_transcription_error",
+      "standalone_claim_ready_after_revision"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "withhold_unresolved",
     "merged_claim_id": "merged:075",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:075"
+    "ready_for_release": false,
+    "phase1b_cluster_id": "phase1b:cross:075",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:076",
+    "needs_recall": false,
     "quality_flags": [
-      "single-study evidence only",
-      "minor spelling variant in source text ('dapaglifozin')"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:076",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:076"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:076",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:077",
+    "needs_recall": false,
     "quality_flags": [
-      "dimension_mismatch",
-      "group_direction_conflict",
-      "unsupported_specificity"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:077",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:077"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:077",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:078",
+    "needs_recall": false,
     "quality_flags": [
-      "internal_source_inconsistency",
-      "ocr_or_extraction_ambiguity",
-      "needs_hedging"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:078",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:078"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:078",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:079",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:079",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:079"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:079",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:080",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:080",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:080"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:080",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:081",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:081",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:081"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:081",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:082",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:082",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:082"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:082",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:083",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:083",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:083"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:083",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:084",
+    "needs_recall": false,
     "quality_flags": [
-      "exception_handling_ok",
-      "endpoint_claim_supported",
-      "population_scope_supported"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:084",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:084"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:084",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:085",
+    "needs_recall": false,
     "quality_flags": [
-      "no_effect_size_provided",
-      "significance_not_verifiable_from_excerpt"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:085",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:085"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:085",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:086",
+    "needs_recall": false,
     "quality_flags": [
-      "statistical_significance_not_verifiable_from_snippet"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:086",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:086"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:086",
+    "transformation_actions": []
   },
   {
-    "decision": "reject",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:087",
+    "needs_recall": false,
     "quality_flags": [
-      "unsupported_by_recalled_source",
-      "topic_mismatch",
-      "no_evidence_for_peritoneal_membrane_or_ultrafiltration"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "withhold_unresolved",
     "merged_claim_id": "merged:087",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:087"
+    "ready_for_release": false,
+    "phase1b_cluster_id": "phase1b:cross:087",
+    "transformation_actions": [
+      "invalid_output_rejected"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:088",
+    "needs_recall": false,
     "quality_flags": [
-      "supported_by_source_quote"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:088",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:088"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:088",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:089",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:089",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:089"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:089",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:090",
+    "needs_recall": false,
     "quality_flags": [
-      "single-study evidence",
-      "no statistical significance test reported in the cited sentence"
+      "supported_by_exact_quote",
+      "merged_limitation_with_primary_finding",
+      "standalone_claim"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:090",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:090"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:090",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:091",
+    "needs_recall": false,
     "quality_flags": [
-      "scope_ambiguity",
-      "placebo_sae_present"
+      "supported_by_exact_quote",
+      "prospective_design_claim",
+      "standalone",
+      "minor_paraphrase"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:091",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:091"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:091",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "reject",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:092",
+    "needs_recall": false,
     "quality_flags": [
-      "unsupported_by_recalled_source",
-      "source_mismatch",
-      "irrelevant_evidence"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:092",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:092"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:092",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:093",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:093",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:093"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:093",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:094",
+    "needs_recall": false,
     "quality_flags": [
-      "comparison_is_indirect_not_head_to_head"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:094",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:094"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:094",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:095",
+    "needs_recall": false,
     "quality_flags": [
-      "early_phase_study",
-      "healthy_subjects_only",
-      "single_dose_only",
-      "indirect_comparison",
-      "speculative_adherence_benefit"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:095",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:095"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:095",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:096",
+    "needs_recall": false,
     "quality_flags": [
-      "limited_generalizability",
-      "single_dose_setting"
+      "quote_supported",
+      "atomic",
+      "standalone",
+      "deduplicated_member_claims"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:096",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:096"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:096",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:097",
+    "needs_recall": false,
     "quality_flags": [
-      "retrieved_source_snippet_has_truncated_AUC_notation_but_meaning_is_clear"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:097",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:097"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:097",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:098",
+    "needs_recall": false,
     "quality_flags": [
-      "scope_narrowing_needed",
-      "potential_confusion_with_overall_study_completion"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "future_or_ongoing_not_results"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:098",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:098"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:098",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:099",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:099",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:099"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:099",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:100",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:100",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:100"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:100",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:101",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:101",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:101"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:101",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:102",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:102",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:102"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:102",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:103",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:103",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:103"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:103",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:104",
+    "needs_recall": false,
     "quality_flags": [
-      "single_source_support"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:104",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:104"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:104",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:105",
+    "needs_recall": false,
     "quality_flags": [
-      "source_internal_inconsistency"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:105",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:105"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:105",
+    "transformation_actions": []
   },
   {
-    "decision": "reject",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:106",
+    "needs_recall": false,
     "quality_flags": [
-      "unsupported_comparator",
-      "evidence_mismatch",
-      "unverified_exact_quote"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:106",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:106"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:106",
+    "transformation_actions": []
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:107",
+    "needs_recall": false,
     "quality_flags": [
-      "dose_mismatch",
-      "unsupported_by_quoted_evidence",
-      "comparison_supported_only_for_1.8_mg"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:107",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:107"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:107",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:108",
+    "needs_recall": false,
     "quality_flags": [
-      "heterogeneity_supported_by_validation_notes"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:108",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:108"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:108",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:109",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:109",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:109"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:109",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:110",
+    "needs_recall": false,
     "quality_flags": [
-      "mixed_significance",
-      "overgeneralization"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:110",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:110"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:110",
+    "transformation_actions": []
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:111",
+    "needs_recall": false,
     "quality_flags": [
-      "methods_reporting_claim",
-      "ocr_variants_present"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:111",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:111"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:111",
+    "transformation_actions": []
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:112",
+    "needs_recall": false,
     "quality_flags": [
-      "sign_convention",
-      "contextual_comparison"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:112",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:112"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:112",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:113",
+    "needs_recall": false,
     "quality_flags": [
-      "single_source_evidence"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:113",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:113"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:113",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:114",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:114",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:114"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:114",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:115",
+    "needs_recall": false,
     "quality_flags": [
-      "statistical-significance-mismatch",
-      "overgeneralization",
-      "qualitative-adverse-event-evidence"
+      "singleton_review",
+      "significance_unsupported"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:115",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:115"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:115",
+    "transformation_actions": []
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:116",
-    "quality_flags": [],
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:116",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:116"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:116",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:117",
+    "needs_recall": false,
     "quality_flags": [
-      "interpretive_language"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:117",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:117"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:117",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:118",
+    "needs_recall": false,
     "quality_flags": [
-      "post_hoc_subgroup_analysis",
-      "interaction_effect_not_main_effect",
-      "benefit_absent_in_high_insulin_resistance_group"
+      "supported_by_exact_quote",
+      "multi_fact_not_atomic",
+      "minor_wording_inconsistency"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:118",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:118"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:118",
+    "transformation_actions": [
+      "invalid_output_rejected",
+      "rewrite",
+      "split_applied"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:119",
+    "needs_recall": false,
     "quality_flags": [
-      "post_hoc_subgroup_analysis",
-      "outcome_limited_to_90_days"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:119",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:119"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:119",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:120",
+    "needs_recall": false,
     "quality_flags": [
-      "post hoc subgroup analysis",
-      "hypothesis-generating",
-      "benefit limited to low insulin resistance"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:120",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:120"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:120",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:121",
+    "needs_recall": false,
     "quality_flags": [
-      "overgeneralization",
-      "subgroup-specific effect",
-      "post_hoc_analysis",
-      "missing effect-modifier context"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:121",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:121"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:121",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "pass",
+    "verdict": "revise",
+    "decision": "revise",
     "review_id": "review:122",
+    "needs_recall": false,
     "quality_flags": [
-      "post_hoc_analysis"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:122",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:122"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:122",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:123",
+    "needs_recall": false,
     "quality_flags": [
-      "post_hoc_subgroup_analysis",
-      "measurement_specificity_needed",
-      "interpretation_should_be_cautious"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "withhold_unresolved",
     "merged_claim_id": "merged:123",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:123"
+    "ready_for_release": false,
+    "phase1b_cluster_id": "phase1b:cross:123",
+    "transformation_actions": [
+      "invalid_output_rejected"
+    ]
   },
   {
+    "verdict": "pass",
     "decision": "pass",
     "review_id": "review:124",
+    "needs_recall": false,
     "quality_flags": [
-      "single-post-hoc-study",
-      "time-limited-to-90-days"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:124",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:124"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:124",
+    "transformation_actions": []
   },
   {
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:125",
+    "needs_recall": false,
     "quality_flags": [
-      "post hoc / hypothesis-generating",
-      "eGDR is a surrogate measure rather than a direct biomarker",
-      "phrasing 'related biomarkers' is broader than source support"
+      "singleton_review"
     ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
     "merged_claim_id": "merged:125",
     "used_live_route": true,
-    "phase1b_cluster_id": "phase1b:cross:125"
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:125",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:126",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:126",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:126",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:127",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:127",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:127",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:128",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:128",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:128",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:129",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:129",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:129",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:130",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "significance_unsupported"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:130",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:130",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:131",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:131",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:131",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:132",
+    "needs_recall": false,
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "subgroup_effect",
+      "includes_significant_interaction",
+      "dedup_ready"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:132",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:132",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:133",
+    "needs_recall": false,
+    "quality_flags": [
+      "supported_by_exact_quote",
+      "population_context_supported",
+      "atomic",
+      "dedup_ready"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:133",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:133",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:134",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:134",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:134",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:135",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:135",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:135",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:136",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:136",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:136",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:137",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:137",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:137",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:138",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:138",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:138",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:139",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:139",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:139",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:140",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:140",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:140",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "pass",
+    "decision": "pass",
+    "review_id": "review:141",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:141",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:141",
+    "transformation_actions": []
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:142",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:142",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:142",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:143",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:143",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:143",
+    "transformation_actions": [
+      "rewrite"
+    ]
+  },
+  {
+    "verdict": "revise",
+    "decision": "revise",
+    "review_id": "review:144",
+    "needs_recall": false,
+    "quality_flags": [
+      "singleton_review",
+      "singleton_exact_quote_canonicalized"
+    ],
+    "reject_reason": "",
+    "review_passed": true,
+    "release_status": "ready",
+    "merged_claim_id": "merged:144",
+    "used_live_route": true,
+    "ready_for_release": true,
+    "phase1b_cluster_id": "phase1b:cross:144",
+    "transformation_actions": [
+      "rewrite"
+    ]
   }
 ]
