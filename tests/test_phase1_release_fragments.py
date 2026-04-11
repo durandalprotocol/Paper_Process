@@ -8,10 +8,12 @@ from paper_claim_graph.phase1.architecture_pipeline import (
     FINAL_GATE_DEDUP,
     FINAL_GATE_EVIDENCE,
     FINAL_GATE_PAPER_GENRE,
+    FINAL_GATE_SEMANTIC_OWNERSHIP,
     FINAL_GATE_REVIEW,
     FINAL_GATE_REVIEW_RELEASE,
     OWNERSHIP_CITED,
     OWNERSHIP_CURRENT,
+    PAPER_GENRE_PROTOCOL,
     PAPER_GENRE_GUIDELINE,
     PAPER_GENRE_META_ANALYSIS,
     PAPER_GENRE_SYSTEMATIC_REVIEW,
@@ -22,6 +24,7 @@ from paper_claim_graph.phase1.architecture_pipeline import (
     SOURCE_SCOPE_CITED,
     _classify_claim_identity,
     _complete_review_release,
+    _evaluate_final_release_checks,
     embed_texts,
     _is_atomic_release_candidate,
     _is_malformed_release_fragment,
@@ -150,6 +153,68 @@ class Phase1ReleaseFragmentTests(unittest.TestCase):
         )
         self.assertEqual(identity["source_scope"], SOURCE_SCOPE_CURRENT)
         self.assertEqual(identity["ownership_status"], OWNERSHIP_CURRENT)
+
+    def test_protocol_meta_analysis_background_routes_to_cited_context(self) -> None:
+        identity = _classify_claim_identity(
+            {
+                "claim_text": "Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47].",
+                "exact_quote": "Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]",
+                "section_type": "ABSTRACT",
+            },
+            {
+                "paper_id": "paper-protocol",
+                "paper_genre": PAPER_GENRE_PROTOCOL,
+                "current_study_aliases": ["this study", "this trial", "repair trial"],
+            },
+        )
+        self.assertEqual(identity["claim_role"], CLAIM_ROLE_CITED_BACKGROUND)
+        self.assertEqual(identity["source_scope"], SOURCE_SCOPE_CITED)
+        self.assertEqual(identity["ownership_status"], OWNERSHIP_CITED)
+
+    def test_semantic_ownership_gate_routes_mislabelled_protocol_claim_to_context(
+        self,
+    ) -> None:
+        projected_claim = {
+            "paper_id": "paper-protocol",
+            "claim_text": "Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47].",
+            "exact_quote": "Of note, a meta-analysis of 26 studies found no significant change in LVMi after kidney transplantation, possibly explaining the persistently high cardiovascular risk in kidney transplant recipients, although the evidence is limited by methodological limitations of the included studies [47]",
+            "section_type": "ABSTRACT",
+            "claim_role": "paper_method_design",
+            "source_scope": SOURCE_SCOPE_CURRENT,
+            "ownership_status": OWNERSHIP_CURRENT,
+            "paper_genre": PAPER_GENRE_PROTOCOL,
+            "claim_family_id": "paper-protocol:paper_method_design:detail",
+            "chunk_id": "chunk-12",
+        }
+        gate_rows, ready_for_final = _evaluate_final_release_checks(
+            projected_claim=projected_claim,
+            paper_profile={
+                "paper_id": "paper-protocol",
+                "paper_genre": PAPER_GENRE_PROTOCOL,
+                "allowed_final_claim_roles": [
+                    "paper_method_design",
+                    "paper_objective",
+                    "paper_hypothesis",
+                    "paper_statistical_plan",
+                ],
+                "current_study_aliases": ["this study", "this trial", "repair trial"],
+            },
+            review_verdict="pass",
+            review_passed=True,
+            review_ready_for_release=True,
+            review_release_status=REVIEW_RELEASE_READY,
+            needs_recall=False,
+            seen_final_claims=set(),
+        )
+        gate_lookup = {row["name"]: row for row in gate_rows}
+        self.assertFalse(ready_for_final)
+        self.assertFalse(gate_lookup[FINAL_GATE_SEMANTIC_OWNERSHIP]["passed"])
+        self.assertTrue(
+            _routes_to_context_layer(
+                projected_claim=projected_claim,
+                gate_rows=gate_rows,
+            )
+        )
 
     def test_release_contract_does_not_allow_ready_status_with_unresolved_flags(
         self,

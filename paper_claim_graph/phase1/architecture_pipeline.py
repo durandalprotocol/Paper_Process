@@ -138,6 +138,7 @@ GRANULARITY_ASSUMPTION = "assumption"
 FINAL_GATE_PAPER_GENRE = "paper_genre_gate"
 FINAL_GATE_CLAIM_ROLE = "claim_role_gate"
 FINAL_GATE_OWNERSHIP = "ownership_gate"
+FINAL_GATE_SEMANTIC_OWNERSHIP = "semantic_ownership_gate"
 FINAL_GATE_EVIDENCE = "evidence_linkage_gate"
 FINAL_GATE_ATOMICITY = "atomicity_gate"
 FINAL_GATE_REVIEW = "review_verdict_gate"
@@ -177,6 +178,10 @@ BACKGROUND_STUDY_PATTERNS = [
     for pattern in [
         r"\b(?:in|from|during) the [A-Z][A-Za-z0-9\-]{2,}\s+(?:trial|study|programme|program)\b",
         r"\b(?:replication studies?|prior studies?|previous studies?|landmark .* trial|diabetes prevention program|lookahead|diadem-i|standby)\b",
+        r"\bmeta[\s\-]analysis(?:\s+of\s+\d+\s+stud(?:y|ies))?\b",
+        r"\bsystematic review(?:\s+and\s+meta[\s\-]analysis)?\b",
+        r"\bincluded studies\b",
+        r"\bmethodological limitations? of the included studies\b",
         r"\bhas been shown to\b",
         r"\bhas been reported to\b",
         r"\bdemonstrated\b",
@@ -184,6 +189,7 @@ BACKGROUND_STUDY_PATTERNS = [
         r"\btranslated into health policy\b",
     ]
 ]
+CITATION_MARKER_PATTERN = re.compile(r"\[[0-9,;\-–\s]+\]")
 PROTOCOL_DESIGN_PATTERNS = [
     re.compile(pattern, re.IGNORECASE)
     for pattern in [
@@ -1377,6 +1383,11 @@ def _evaluate_final_release_checks(
             ),
         },
         {
+            "name": FINAL_GATE_SEMANTIC_OWNERSHIP,
+            "passed": True,
+            "detail": "no cited/background semantic conflict detected",
+        },
+        {
             "name": FINAL_GATE_EVIDENCE,
             "passed": bool(projected_claim.get("exact_quote"))
             and bool(
@@ -1408,6 +1419,21 @@ def _evaluate_final_release_checks(
             ),
         },
     ]
+    semantic_ownership = _assess_claim_semantic_ownership(
+        projected_claim, paper_profile
+    )
+    if (
+        str(projected_claim.get("source_scope") or "") == SOURCE_SCOPE_CURRENT
+        and str(projected_claim.get("ownership_status") or "") == OWNERSHIP_CURRENT
+        and bool(semantic_ownership.get("cited_background_signal"))
+        and not bool(semantic_ownership.get("current_alias_hit"))
+    ):
+        checks[3] = {
+            "name": FINAL_GATE_SEMANTIC_OWNERSHIP,
+            "passed": False,
+            "detail": "semantic cited/background conflict: "
+            + ", ".join(semantic_ownership.get("signal_reasons") or ["unknown_signal"]),
+        }
     dedupe_key = _dedupe_gate_key(projected_claim)
     dedupe_passed = dedupe_key not in seen_final_claims
     checks.append(
@@ -1444,11 +1470,14 @@ def _routes_to_context_layer(
             CLAIM_ROLE_SPECULATIVE,
         }
     )
-    if not semantic_context:
-        return False
     gate_lookup = {
         str(item.get("name") or ""): bool(item.get("passed")) for item in gate_rows
     }
+    semantic_context = semantic_context or not gate_lookup.get(
+        FINAL_GATE_SEMANTIC_OWNERSHIP, True
+    )
+    if not semantic_context:
+        return False
     required_non_context_gates = {
         FINAL_GATE_PAPER_GENRE,
         FINAL_GATE_EVIDENCE,
@@ -2183,16 +2212,13 @@ def _find_cited_study_alias(text: str, current_aliases: list[str]) -> str:
     return ""
 
 
-def _classify_claim_identity(
-    claim: dict[str, Any],
-    paper_profile: dict[str, Any],
+def _assess_claim_semantic_ownership(
+    claim: dict[str, Any], paper_profile: dict[str, Any]
 ) -> dict[str, Any]:
     claim_text = _normalize_text(claim.get("claim_text") or "")
     exact_quote = _normalize_text(claim.get("exact_quote") or "")
     text = " ".join(part for part in [claim_text, exact_quote] if part)
     lower = text.lower()
-    section_type = str(claim.get("section_type") or "OTHER").upper()
-    paper_genre = str(paper_profile.get("paper_genre") or PAPER_GENRE_UNKNOWN)
     current_aliases = [
         alias for alias in paper_profile.get("current_study_aliases", []) if alias
     ]
@@ -2201,10 +2227,69 @@ def _classify_claim_identity(
     background_surface_signal = any(
         pattern.search(text) for pattern in BACKGROUND_STUDY_PATTERNS
     )
+    citation_marker_signal = bool(CITATION_MARKER_PATTERN.search(text))
+    included_studies_signal = "included studies" in lower
+    external_study_summary_signal = any(
+        marker in lower
+        for marker in {
+            "meta-analysis",
+            "meta analysis",
+            "systematic review",
+            "studies found",
+            "study found",
+            "reported no significant change",
+            "evidence is limited",
+        }
+    )
+    cited_background_signal = (
+        bool(cited_alias)
+        or background_surface_signal
+        or (
+            not current_alias_hit
+            and citation_marker_signal
+            and (included_studies_signal or external_study_summary_signal)
+        )
+    )
+    signal_reasons: list[str] = []
+    if cited_alias:
+        signal_reasons.append(f"cited_alias={cited_alias}")
+    if background_surface_signal:
+        signal_reasons.append("background_pattern")
+    if citation_marker_signal:
+        signal_reasons.append("citation_marker")
+    if included_studies_signal:
+        signal_reasons.append("included_studies")
+    if external_study_summary_signal:
+        signal_reasons.append("external_study_summary")
+    return {
+        "text": text,
+        "lower": lower,
+        "current_alias_hit": current_alias_hit,
+        "cited_alias": cited_alias,
+        "background_surface_signal": background_surface_signal,
+        "citation_marker_signal": citation_marker_signal,
+        "included_studies_signal": included_studies_signal,
+        "external_study_summary_signal": external_study_summary_signal,
+        "cited_background_signal": cited_background_signal,
+        "signal_reasons": signal_reasons,
+    }
+
+
+def _classify_claim_identity(
+    claim: dict[str, Any],
+    paper_profile: dict[str, Any],
+) -> dict[str, Any]:
+    ownership_semantics = _assess_claim_semantic_ownership(claim, paper_profile)
+    text = str(ownership_semantics.get("text") or "")
+    lower = str(ownership_semantics.get("lower") or "")
+    section_type = str(claim.get("section_type") or "OTHER").upper()
+    paper_genre = str(paper_profile.get("paper_genre") or PAPER_GENRE_UNKNOWN)
+    current_alias_hit = bool(ownership_semantics.get("current_alias_hit"))
+    cited_alias = str(ownership_semantics.get("cited_alias") or "")
     guideline_signal = any(
         marker in lower for marker in ["guideline", "recommended in"]
     )
-    cited_signal = bool(cited_alias) or background_surface_signal
+    cited_signal = bool(ownership_semantics.get("cited_background_signal"))
     protocol_signal = any(pattern.search(text) for pattern in PROTOCOL_DESIGN_PATTERNS)
 
     if paper_genre == PAPER_GENRE_PROTOCOL:
