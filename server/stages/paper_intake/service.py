@@ -66,7 +66,7 @@ class PaperIntakeService:
                     else ContentFetchStatus.ABSTRACT_ONLY_READY.value
                 ),
                 parse_status=(
-                    ParseStatus.REUSED if seed.pdf_path else ParseStatus.NOT_APPLICABLE
+                    ParseStatus.PENDING if seed.pdf_path else ParseStatus.NOT_APPLICABLE
                 ),
                 extraction_status="pending",
                 score_snapshot={"query": query, "retrieval_rank": rank},

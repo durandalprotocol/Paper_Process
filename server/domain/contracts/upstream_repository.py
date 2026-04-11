@@ -27,9 +27,17 @@ class UpstreamAuthorityRepository(Protocol):
         self, record: PaperContentsContentAcquisitionRecord
     ) -> None: ...
 
+    def get_paper_contents_content_acquisition(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None: ...
+
     def upsert_plugin_prepared_assets_asset_normalization(
         self, record: PluginPreparedAssetsAssetNormalizationRecord
     ) -> None: ...
+
+    def get_plugin_prepared_assets_asset_normalization(
+        self, *, run_id: str, paper_id: str
+    ) -> dict[str, object] | None: ...
 
     def upsert_plugin_preprocess_jobs_asset_normalization(
         self, record: PluginPreprocessJobsAssetNormalizationRecord
@@ -38,6 +46,10 @@ class UpstreamAuthorityRepository(Protocol):
     def upsert_parse_input_manifests_asset_normalization(
         self, record: ParseInputManifestsAssetNormalizationRecord
     ) -> None: ...
+
+    def get_parse_input_manifests_asset_normalization(
+        self, *, run_id: str, paper_id: str
+    ) -> dict[str, object] | None: ...
 
     def upsert_paper_parses_mineru_structured_extraction(
         self, record: PaperParsesMineruStructuredExtractionRecord

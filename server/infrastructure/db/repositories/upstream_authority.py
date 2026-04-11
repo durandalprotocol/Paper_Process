@@ -44,10 +44,22 @@ class InMemoryUpstreamAuthorityRepository:
     ) -> None:
         self._paper_contents[record.paper_id] = record.to_dict()
 
+    def get_paper_contents_content_acquisition(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None:
+        payload = self._paper_contents.get(paper_id)
+        return dict(payload) if payload else None
+
     def upsert_plugin_prepared_assets_asset_normalization(
         self, record: PluginPreparedAssetsAssetNormalizationRecord
     ) -> None:
         self._prepared_assets[(record.run_id, record.paper_id)] = record.to_dict()
+
+    def get_plugin_prepared_assets_asset_normalization(
+        self, *, run_id: str, paper_id: str
+    ) -> dict[str, object] | None:
+        payload = self._prepared_assets.get((run_id, paper_id))
+        return dict(payload) if payload else None
 
     def upsert_plugin_preprocess_jobs_asset_normalization(
         self, record: PluginPreprocessJobsAssetNormalizationRecord
@@ -58,6 +70,12 @@ class InMemoryUpstreamAuthorityRepository:
         self, record: ParseInputManifestsAssetNormalizationRecord
     ) -> None:
         self._input_manifests[(record.run_id, record.paper_id)] = record.to_dict()
+
+    def get_parse_input_manifests_asset_normalization(
+        self, *, run_id: str, paper_id: str
+    ) -> dict[str, object] | None:
+        payload = self._input_manifests.get((run_id, paper_id))
+        return dict(payload) if payload else None
 
     def upsert_paper_parses_mineru_structured_extraction(
         self, record: PaperParsesMineruStructuredExtractionRecord
@@ -242,6 +260,21 @@ class PostgresUpstreamAuthorityRepository:
             )
             connection.commit()
 
+    def get_paper_contents_content_acquisition(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT row_to_json(t)
+                FROM paper_contents_content_acquisition AS t
+                WHERE paper_id = %s::uuid
+                """,
+                (paper_id,),
+            )
+            row = cursor.fetchone()
+        return dict(row[0]) if row and row[0] else None
+
     def upsert_plugin_prepared_assets_asset_normalization(
         self, record: PluginPreparedAssetsAssetNormalizationRecord
     ) -> None:
@@ -286,6 +319,21 @@ class PostgresUpstreamAuthorityRepository:
                 ),
             )
             connection.commit()
+
+    def get_plugin_prepared_assets_asset_normalization(
+        self, *, run_id: str, paper_id: str
+    ) -> dict[str, object] | None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT row_to_json(t)
+                FROM plugin_prepared_assets_asset_normalization AS t
+                WHERE run_id = %s::uuid AND paper_id = %s::uuid
+                """,
+                (run_id, paper_id),
+            )
+            row = cursor.fetchone()
+        return dict(row[0]) if row and row[0] else None
 
     def upsert_plugin_preprocess_jobs_asset_normalization(
         self, record: PluginPreprocessJobsAssetNormalizationRecord
@@ -357,6 +405,21 @@ class PostgresUpstreamAuthorityRepository:
                 ),
             )
             connection.commit()
+
+    def get_parse_input_manifests_asset_normalization(
+        self, *, run_id: str, paper_id: str
+    ) -> dict[str, object] | None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT row_to_json(t)
+                FROM parse_input_manifests_asset_normalization AS t
+                WHERE run_id = %s::uuid AND paper_id = %s::uuid
+                """,
+                (run_id, paper_id),
+            )
+            row = cursor.fetchone()
+        return dict(row[0]) if row and row[0] else None
 
     def upsert_paper_parses_mineru_structured_extraction(
         self, record: PaperParsesMineruStructuredExtractionRecord

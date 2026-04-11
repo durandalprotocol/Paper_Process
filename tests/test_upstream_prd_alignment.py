@@ -1,0 +1,173 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from server.domain.enums.upstream import ContentFetchStatus
+from server.domain.models.upstream import PaperContentsContentAcquisitionRecord
+from server.infrastructure.clients.mineru_client import MineruClientRouter
+from server.infrastructure.clients.mineru_client import LocalMineruBundleClient
+from server.infrastructure.db.repositories.upstream_authority import (
+    InMemoryUpstreamAuthorityRepository,
+)
+from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+from server.stages.paper_intake.service import PaperIntakeService
+from server.stages.paper_parse.service import PaperParseService
+from server.stages.plugin_preprocess.service import PluginPreprocessService
+
+
+class _StubSeed:
+    def __init__(self, *, paper_id: str, pdf_path: str | None) -> None:
+        self.paper_id = paper_id
+        self.pmid = "123"
+        self.pmcid = "PMC123"
+        self.doi = "10.1000/demo"
+        self.title = "Demo title"
+        self.abstract = "Demo abstract"
+        self.journal = "Demo journal"
+        self.publication_date = "2024-01-01"
+        self.source_id = "123"
+        self.source_basis = "full_text" if pdf_path else "abstract_only"
+        self.provider_payload_ref = {"seed": True}
+        self.pdf_path = pdf_path
+        self.oa_url = None
+        self.canonical_key = "pmid:123"
+        self.dedup_hash = "dedup"
+
+
+class _StubRetrievalClient:
+    def __init__(self, seed: _StubSeed) -> None:
+        self.seed = seed
+
+    def search(self, **_: object) -> list[_StubSeed]:
+        return [self.seed]
+
+
+class UpstreamPrdAlignmentTests(unittest.TestCase):
+    def test_paper_intake_marks_full_text_parse_as_pending(self) -> None:
+        repository = InMemoryUpstreamAuthorityRepository()
+        service = PaperIntakeService(
+            _StubRetrievalClient(
+                _StubSeed(paper_id="paper-a", pdf_path="paper-a/content/content.pdf")
+            )
+        )
+
+        service.run(run_id="run-1", query="demo", repository=repository)
+
+        snapshot = repository.snapshot()["run_paper_links_paper_retrieval"]
+        self.assertEqual(snapshot[0]["parse_status"], "pending")
+
+    def test_preprocess_rejects_incomplete_bundle_reuse_and_indexes_authority_requirements(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-a"
+            workspace = PaperAssetWorkspace(root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 demo")
+            parse_root = workspace.parse_root(paper_id)
+            parse_root.mkdir(parents=True, exist_ok=True)
+            (parse_root / "full.md").write_text("demo", encoding="utf-8")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository.upsert_paper_contents_content_acquisition(
+                PaperContentsContentAcquisitionRecord(
+                    id="content-1",
+                    paper_id=paper_id,
+                    source_basis="full_text",
+                    abstract_text="demo",
+                    oa_url=None,
+                    pdf_object_key=str(pdf_path.relative_to(root)),
+                    xml_object_key=None,
+                    fetch_status=ContentFetchStatus.FULL_TEXT_READY,
+                    provider="local",
+                    provider_payload_ref={},
+                )
+            )
+
+            service = PluginPreprocessService(workspace)
+            manifest = service.run(
+                run_id="run-1", paper_id=paper_id, repository=repository
+            )
+
+            prepared = repository.get_plugin_prepared_assets_asset_normalization(
+                run_id="run-1", paper_id=paper_id
+            )
+            self.assertIsNotNone(prepared)
+            assert prepared is not None
+            self.assertFalse(prepared["parse_reuse_candidate"])
+            self.assertEqual(prepared["reuse_decision"], "parse_required")
+            self.assertEqual(
+                prepared["degraded_flags"], {"parse_bundle_incomplete": True}
+            )
+            payload = manifest.manifest_payload
+            self.assertIn("parse_authority_required_patterns", payload)
+            self.assertEqual(
+                payload["parse_authority_required_directories"], ["images"]
+            )
+            self.assertFalse(payload["parse_reuse_candidate"])
+
+    def test_parse_reuse_normalizes_manifest_and_updates_status(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-a"
+            workspace = PaperAssetWorkspace(root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 demo")
+            parse_root = workspace.parse_root(paper_id)
+            (parse_root / "images").mkdir(parents=True, exist_ok=True)
+            (parse_root / "full.md").write_text("demo", encoding="utf-8")
+            (parse_root / "content_list_v2.json").write_text("[]", encoding="utf-8")
+            (parse_root / "layout.json").write_text("{}", encoding="utf-8")
+            (parse_root / "page_1_content_list.json").write_text("[]", encoding="utf-8")
+            (parse_root / "page_1_model.json").write_text("{}", encoding="utf-8")
+            (parse_root / "images" / "fig-1.png").write_bytes(b"png")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository._run_paper_links[("run-1", paper_id)] = {
+                "run_id": "run-1",
+                "paper_id": paper_id,
+                "parse_status": "pending",
+            }
+            repository._input_manifests[("run-1", paper_id)] = {
+                "run_id": "run-1",
+                "paper_id": paper_id,
+                "parse_reuse_candidate": True,
+                "manifest_payload": {
+                    "paper_id": paper_id,
+                    "source_basis": "full_text",
+                    "parse_eligible": True,
+                    "normalized_pdf_path": str(pdf_path.relative_to(root)),
+                },
+            }
+
+            service = PaperParseService(
+                MineruClientRouter(local_client=LocalMineruBundleClient(workspace)),
+                workspace,
+            )
+            bundle = service.run(
+                run_id="run-1",
+                paper_id=paper_id,
+                repository=repository,
+                parse_reuse_candidate=True,
+            )
+
+            self.assertTrue(bundle.parse_structured_ready)
+            self.assertEqual(
+                repository.snapshot()["run_paper_links_paper_retrieval"][0][
+                    "parse_status"
+                ],
+                "reused",
+            )
+            manifest = json.loads(
+                workspace.parse_manifest_path(paper_id).read_text(encoding="utf-8")
+            )
+            self.assertIn("structured_files", manifest)
+            self.assertEqual(manifest["structured_files"]["images_dir"], "images")
+
+
+if __name__ == "__main__":
+    unittest.main()

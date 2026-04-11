@@ -20,6 +20,7 @@ class ContentFetchStatus(StrEnum):
 
 
 class ParseStatus(StrEnum):
+    PENDING = "pending"
     READY = "ready"
     REUSED = "reused"
     NOT_APPLICABLE = "not_applicable"
