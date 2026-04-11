@@ -73,6 +73,40 @@ class Phase1ReleaseFragmentTests(unittest.TestCase):
         self.assertFalse(review["ready_for_release"])
         self.assertEqual(completion_log[0]["rejected_residue"], ["."])
 
+    def test_complete_review_release_rejects_malformed_split_residue(self) -> None:
+        with patch(
+            "paper_claim_graph.phase1.architecture_pipeline._deterministic_split_review_claim_texts",
+            return_value=[
+                "Systolic blood pressure improved after the intervention.",
+                ".",
+            ],
+        ):
+            review, release_claims, completion_log = _complete_review_release(
+                review_id="review:split",
+                review={
+                    "decision": "pass",
+                    "ready_for_release": False,
+                    "release_status": "withhold_split",
+                    "needs_recall": False,
+                    "final_claim_text": "placeholder split source",
+                    "quality_flags": [],
+                },
+                merged_claim={
+                    "claim_text": "placeholder split source",
+                    "exact_quote": "placeholder split source",
+                },
+                member_claims=[],
+            )
+        self.assertEqual(
+            [claim["claim_text"] for claim in release_claims],
+            ["Systolic blood pressure improved after the intervention."],
+        )
+        self.assertEqual(review["release_status"], REVIEW_RELEASE_READY)
+        self.assertIn(
+            "invalid_output_rejected", [row["action"] for row in completion_log]
+        )
+        self.assertEqual(completion_log[-1]["rejected_residue"], ["."])
+
     def test_valid_context_claim_still_routes_to_context_layer(self) -> None:
         projected_claim = {
             "claim_text": "Canadian diabetes guidelines recommend the Portfolio Diet as a cholesterol-lowering dietary pattern.",
@@ -97,6 +131,27 @@ class Phase1ReleaseFragmentTests(unittest.TestCase):
         self.assertTrue(
             _routes_to_context_layer(
                 projected_claim=projected_claim, gate_rows=gate_rows
+            )
+        )
+
+    def test_malformed_fragment_never_routes_to_context_layer(self) -> None:
+        gate_rows = [
+            {"name": FINAL_GATE_PAPER_GENRE, "passed": True},
+            {"name": FINAL_GATE_EVIDENCE, "passed": True},
+            {"name": FINAL_GATE_ATOMICITY, "passed": True},
+            {"name": FINAL_GATE_REVIEW, "passed": True},
+            {"name": FINAL_GATE_REVIEW_RELEASE, "passed": True},
+            {"name": FINAL_GATE_DEDUP, "passed": True},
+        ]
+        self.assertFalse(
+            _routes_to_context_layer(
+                projected_claim={
+                    "claim_text": "1 study, n=98) and physical functioning mean difference 6.10 points lower.",
+                    "claim_role": CLAIM_ROLE_CITED_BACKGROUND,
+                    "source_scope": SOURCE_SCOPE_CITED,
+                    "ownership_status": OWNERSHIP_CITED,
+                },
+                gate_rows=gate_rows,
             )
         )
 

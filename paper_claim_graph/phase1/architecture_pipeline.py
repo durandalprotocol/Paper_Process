@@ -991,13 +991,72 @@ def _review_support_aware_release_plan(
     return None
 
 
+def _malformed_release_fragment_reason(text: str) -> str | None:
+    normalized = _normalize_text(text)
+    if not normalized:
+        return "empty_after_normalization"
+    raw_text = str(text or "").strip()
+    lowered = normalized.lower()
+    if not re.search(r"[A-Za-z0-9]", normalized):
+        return "punctuation_only_fragment"
+    if STATISTICAL_FRAGMENT_START.match(raw_text):
+        return "statistical_fragment_start"
+    if CERTAINTY_ONLY_FRAGMENT.match(raw_text):
+        return "certainty_only_fragment"
+    if STUDY_COUNT_ONLY_FRAGMENT.match(raw_text):
+        return "study_count_only_fragment"
+    if STUDY_COUNT_LEADING_FRAGMENT.match(raw_text):
+        leading = re.sub(
+            r"^(?:\(?\s*)?\d+\s+stud(?:y|ies)\b(?:\s*,\s*n\s*=\s*[\d,\s]+)?\)?\s*",
+            "",
+            normalized,
+            flags=re.IGNORECASE,
+        ).lower()
+        if raw_text.count(")") > raw_text.count("("):
+            return "study_count_leading_unmatched_paren"
+        if leading.startswith(
+            (
+                "and ",
+                "or ",
+                "with ",
+                "where ",
+                "which ",
+                "physical functioning ",
+                "mean difference ",
+                "risk ratio ",
+                "odds ratio ",
+                "hazard ratio ",
+            )
+        ):
+            return "study_count_leading_residue"
+        if re.search(r"\bn\s*=", raw_text, flags=re.IGNORECASE):
+            return "study_count_leading_stat_residue"
+    if lowered.startswith(("and ", "or ", "with ", "where ", "which ", "than ")):
+        return "leading_connector_fragment"
+    if raw_text.count(")") > raw_text.count("(") and (
+        not re.match(r"^[A-Z]", normalized)
+        or lowered.startswith(
+            (
+                "and ",
+                "or ",
+                "with ",
+                "where ",
+                "which ",
+                "than ",
+            )
+        )
+    ):
+        return "unmatched_closing_paren_fragment"
+    return None
+
+
 def _is_atomic_release_candidate(text: str) -> bool:
     normalized = _normalize_text(text)
     if not normalized:
         return False
     lowered = normalized.lower()
     raw_text = str(text or "").strip()
-    if _is_malformed_release_fragment(raw_text):
+    if _malformed_release_fragment_reason(raw_text):
         return False
     if any(marker in lowered for marker in SPLIT_REVIEW_CLAUSE_MARKERS):
         return False
@@ -1015,60 +1074,7 @@ def _is_atomic_release_candidate(text: str) -> bool:
 
 
 def _is_malformed_release_fragment(text: str) -> bool:
-    normalized = _normalize_text(text)
-    if not normalized:
-        return True
-    raw_text = str(text or "").strip()
-    lowered = normalized.lower()
-    if not re.search(r"[A-Za-z0-9]", normalized):
-        return True
-    if STATISTICAL_FRAGMENT_START.match(raw_text):
-        return True
-    if CERTAINTY_ONLY_FRAGMENT.match(raw_text):
-        return True
-    if STUDY_COUNT_ONLY_FRAGMENT.match(raw_text):
-        return True
-    if STUDY_COUNT_LEADING_FRAGMENT.match(raw_text):
-        leading = re.sub(
-            r"^(?:\(?\s*)?\d+\s+stud(?:y|ies)\b(?:\s*,\s*n\s*=\s*[\d,\s]+)?\)?\s*",
-            "",
-            normalized,
-            flags=re.IGNORECASE,
-        ).lower()
-        if raw_text.count(")") > raw_text.count("("):
-            return True
-        if leading.startswith(
-            (
-                "and ",
-                "or ",
-                "with ",
-                "where ",
-                "which ",
-                "physical functioning ",
-                "mean difference ",
-                "risk ratio ",
-                "odds ratio ",
-                "hazard ratio ",
-            )
-        ):
-            return True
-        if re.search(r"\bn\s*=", raw_text, flags=re.IGNORECASE):
-            return True
-    if raw_text.count(")") > raw_text.count("(") and (
-        not re.match(r"^[A-Z]", normalized)
-        or lowered.startswith(
-            (
-                "and ",
-                "or ",
-                "with ",
-                "where ",
-                "which ",
-                "than ",
-            )
-        )
-    ):
-        return True
-    return False
+    return _malformed_release_fragment_reason(text) is not None
 
 
 def _complete_review_release(
@@ -3826,6 +3832,9 @@ def run_architecture_pipeline(
                     needs_recall=needs_recall,
                     seen_final_claims=seen_final_claims,
                 )
+                invalid_output_reason = _malformed_release_fragment_reason(child_text)
+                if invalid_output_reason:
+                    reviewed_claim["invalid_output_reason"] = invalid_output_reason
                 reviewed_claim["final_release_checks"] = gate_rows
                 final_release_checks[paper_id].append(
                     {
@@ -3839,6 +3848,7 @@ def run_architecture_pipeline(
                         "paper_genre": reviewed_claim.get("paper_genre"),
                         "claim_role": reviewed_claim.get("claim_role"),
                         "source_scope": reviewed_claim.get("source_scope"),
+                        "invalid_output_reason": invalid_output_reason,
                         "ready_for_final": ready_for_final,
                         "checks": gate_rows,
                     }
@@ -3935,7 +3945,7 @@ def run_architecture_pipeline(
                         )
                     if entity_seed and not projected_final_entities[paper_id]:
                         continue
-                elif _is_malformed_release_fragment(child_text):
+                elif invalid_output_reason:
                     continue
                 elif _routes_to_context_layer(
                     projected_claim=reviewed_claim,
