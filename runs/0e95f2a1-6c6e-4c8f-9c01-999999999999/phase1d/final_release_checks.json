@@ -29,7 +29,7 @@
         },
         {
           "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
+          "detail": "review_verdict=pass",
           "passed": true
         },
         {
@@ -84,7 +84,7 @@
         },
         {
           "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
+          "detail": "review_verdict=pass",
           "passed": true
         },
         {
@@ -119,61 +119,6 @@
         },
         {
           "name": "claim_role_gate",
-          "detail": "claim_role=paper_method_design",
-          "passed": true
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
-          "passed": true
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:003",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:002",
-      "claim_role": "paper_method_design",
-      "paper_genre": "protocol",
-      "source_scope": "current_paper",
-      "ready_for_final": true,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:003",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:003",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:003"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
           "detail": "claim_role=paper_statistical_plan",
           "passed": true
         },
@@ -194,6 +139,61 @@
         },
         {
           "name": "review_verdict_gate",
+          "detail": "review_verdict=pass",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:003",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "review_id": "review:003",
+      "claim_role": "paper_statistical_plan",
+      "paper_genre": "protocol",
+      "source_scope": "current_paper",
+      "ready_for_final": true,
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:003",
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:003",
+      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:003"
+    },
+    {
+      "checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": false
+        },
+        {
+          "name": "review_verdict_gate",
           "detail": "review_verdict=revise",
           "passed": true
         },
@@ -211,11 +211,11 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:004",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:003",
-      "claim_role": "paper_statistical_plan",
+      "review_id": "review:004",
+      "claim_role": "cited_background_finding",
       "paper_genre": "protocol",
-      "source_scope": "current_paper",
-      "ready_for_final": true,
+      "source_scope": "cited_paper",
+      "ready_for_final": false,
       "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:004",
       "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:004",
       "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:004"
@@ -245,11 +245,11 @@
         {
           "name": "atomicity_gate",
           "detail": "claim_text must be standalone atomic",
-          "passed": true
+          "passed": false
         },
         {
           "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
+          "detail": "review_verdict=pass",
           "passed": true
         },
         {
@@ -266,7 +266,7 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:005",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:004",
+      "review_id": "review:005",
       "claim_role": "cited_background_finding",
       "paper_genre": "protocol",
       "source_scope": "cited_paper",
@@ -304,7 +304,7 @@
         },
         {
           "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
+          "detail": "review_verdict=pass",
           "passed": true
         },
         {
@@ -321,7 +321,7 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:006",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:004",
+      "review_id": "review:006",
       "claim_role": "cited_background_finding",
       "paper_genre": "protocol",
       "source_scope": "cited_paper",
@@ -339,13 +339,13 @@
         },
         {
           "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
+          "detail": "claim_role=paper_method_design",
+          "passed": true
         },
         {
           "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
         },
         {
           "name": "evidence_linkage_gate",
@@ -355,7 +355,7 @@
         {
           "name": "atomicity_gate",
           "detail": "claim_text must be standalone atomic",
-          "passed": true
+          "passed": false
         },
         {
           "name": "review_verdict_gate",
@@ -376,14 +376,69 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:007",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:005",
-      "claim_role": "cited_background_finding",
+      "review_id": "review:007",
+      "claim_role": "paper_method_design",
       "paper_genre": "protocol",
-      "source_scope": "cited_paper",
+      "source_scope": "current_paper",
       "ready_for_final": false,
       "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:007",
       "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:007",
       "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:007"
+    },
+    {
+      "checks": [
+        {
+          "name": "paper_genre_gate",
+          "detail": "paper_genre=protocol",
+          "passed": true
+        },
+        {
+          "name": "claim_role_gate",
+          "detail": "claim_role=paper_method_design",
+          "passed": true
+        },
+        {
+          "name": "ownership_gate",
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
+        },
+        {
+          "name": "evidence_linkage_gate",
+          "detail": "requires exact_quote plus chunk_id or section_id",
+          "passed": true
+        },
+        {
+          "name": "atomicity_gate",
+          "detail": "claim_text must be standalone atomic",
+          "passed": true
+        },
+        {
+          "name": "review_verdict_gate",
+          "detail": "review_verdict=pass",
+          "passed": true
+        },
+        {
+          "name": "review_release_status_gate",
+          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
+          "passed": true
+        },
+        {
+          "name": "dedup_gate",
+          "detail": "duplicate paper/text/role/family combinations are withheld",
+          "passed": true
+        }
+      ],
+      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
+      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:008",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "review_id": "review:008",
+      "claim_role": "paper_method_design",
+      "paper_genre": "protocol",
+      "source_scope": "current_paper",
+      "ready_for_final": true,
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:008",
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:008",
+      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:008"
     },
     {
       "checks": [
@@ -414,62 +469,7 @@
         },
         {
           "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:008",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:006",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:008",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:008",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:008"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=paper_method_design",
-          "passed": true
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
-          "passed": true
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
+          "detail": "review_verdict=pass",
           "passed": true
         },
         {
@@ -486,11 +486,11 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:009",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:006",
-      "claim_role": "paper_method_design",
+      "review_id": "review:009",
+      "claim_role": "cited_background_finding",
       "paper_genre": "protocol",
-      "source_scope": "current_paper",
-      "ready_for_final": true,
+      "source_scope": "cited_paper",
+      "ready_for_final": false,
       "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:009",
       "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:009",
       "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:009"
@@ -504,13 +504,13 @@
         },
         {
           "name": "claim_role_gate",
-          "detail": "claim_role=paper_method_design",
-          "passed": true
+          "detail": "claim_role=cited_background_finding",
+          "passed": false
         },
         {
           "name": "ownership_gate",
-          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
-          "passed": true
+          "detail": "ownership=cited_background; source_scope=cited_paper",
+          "passed": false
         },
         {
           "name": "evidence_linkage_gate",
@@ -524,7 +524,7 @@
         },
         {
           "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
+          "detail": "review_verdict=pass",
           "passed": true
         },
         {
@@ -541,11 +541,11 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:010",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:006",
-      "claim_role": "paper_method_design",
+      "review_id": "review:010",
+      "claim_role": "cited_background_finding",
       "paper_genre": "protocol",
-      "source_scope": "current_paper",
-      "ready_for_final": true,
+      "source_scope": "cited_paper",
+      "ready_for_final": false,
       "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:010",
       "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:010",
       "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:010"
@@ -575,7 +575,7 @@
         {
           "name": "atomicity_gate",
           "detail": "claim_text must be standalone atomic",
-          "passed": true
+          "passed": false
         },
         {
           "name": "review_verdict_gate",
@@ -596,7 +596,7 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:011",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:007",
+      "review_id": "review:011",
       "claim_role": "cited_background_finding",
       "paper_genre": "protocol",
       "source_scope": "cited_paper",
@@ -614,13 +614,13 @@
         },
         {
           "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
+          "detail": "claim_role=paper_method_design",
+          "passed": true
         },
         {
           "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
+          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
+          "passed": true
         },
         {
           "name": "evidence_linkage_gate",
@@ -634,7 +634,7 @@
         },
         {
           "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
+          "detail": "review_verdict=pass",
           "passed": true
         },
         {
@@ -651,513 +651,18 @@
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
       "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:012",
       "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:007",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:012",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:012",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:012"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:013",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:007",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:013",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:013",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:013"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:014",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:007",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:014",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:014",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:014"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=paper_method_design",
-          "passed": true
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
-          "passed": true
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:015",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:008",
-      "claim_role": "paper_method_design",
-      "paper_genre": "protocol",
-      "source_scope": "current_paper",
-      "ready_for_final": true,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:015",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:015",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:015"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=paper_method_design",
-          "passed": true
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
-          "passed": true
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:016",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:009",
-      "claim_role": "paper_method_design",
-      "paper_genre": "protocol",
-      "source_scope": "current_paper",
-      "ready_for_final": true,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:016",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:016",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:016"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:017",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:010",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:017",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:017",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:017"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:018",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:010",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:018",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:018",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:018"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:019",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:011",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:019",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:019",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:019"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=cited_background_finding",
-          "passed": false
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=cited_background; source_scope=cited_paper",
-          "passed": false
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:020",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-      "review_id": "review:011",
-      "claim_role": "cited_background_finding",
-      "paper_genre": "protocol",
-      "source_scope": "cited_paper",
-      "ready_for_final": false,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:020",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:020",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:020"
-    },
-    {
-      "checks": [
-        {
-          "name": "paper_genre_gate",
-          "detail": "paper_genre=protocol",
-          "passed": true
-        },
-        {
-          "name": "claim_role_gate",
-          "detail": "claim_role=paper_method_design",
-          "passed": true
-        },
-        {
-          "name": "ownership_gate",
-          "detail": "ownership=owned_by_current_paper; source_scope=current_paper",
-          "passed": true
-        },
-        {
-          "name": "evidence_linkage_gate",
-          "detail": "requires exact_quote plus chunk_id or section_id",
-          "passed": true
-        },
-        {
-          "name": "atomicity_gate",
-          "detail": "claim_text must be standalone atomic",
-          "passed": true
-        },
-        {
-          "name": "review_verdict_gate",
-          "detail": "review_verdict=revise",
-          "passed": true
-        },
-        {
-          "name": "review_release_status_gate",
-          "detail": "review_release_status=ready; ready_for_release=True; needs_recall=False",
-          "passed": true
-        },
-        {
-          "name": "dedup_gate",
-          "detail": "duplicate paper/text/role/family combinations are withheld",
-          "passed": true
-        }
-      ],
-      "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
-      "claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:021",
-      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
       "review_id": "review:012",
       "claim_role": "paper_method_design",
       "paper_genre": "protocol",
       "source_scope": "current_paper",
       "ready_for_final": true,
-      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:021",
-      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:021",
-      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:021"
+      "reviewed_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:reviewed:012",
+      "normalized_claim_id": "43f27450-d478-44c8-a971-ab65e99e00b4:normalized:012",
+      "final_release_check_id": "43f27450-d478-44c8-a971-ab65e99e00b4:final-release-check:012"
     }
   ],
   "summary": {
-    "count": 21,
-    "ready_count": 9
+    "count": 12,
+    "ready_count": 5
   }
 }

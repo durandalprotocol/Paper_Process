@@ -5,7 +5,7 @@
     "merged_claim_count": 12,
     "multi_paper_merged_count": 0
   },
-  "generated_at": "2026-04-11T15:53:43Z",
+  "generated_at": "2026-04-11T16:04:35Z",
   "merged_claims": [
     {
       "score": 0.89,
@@ -105,8 +105,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:001"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:001.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:001 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:001.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:001 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:001; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -211,8 +211,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:002"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:002.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:002 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:002.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:002 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:002; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -317,8 +317,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:003"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:003.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:003 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:003.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:003 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:003; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -423,8 +423,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:004"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:004.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:004 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:004.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:004 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:004; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -529,8 +529,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:005"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:005.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:005 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:005.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:005 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:005; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -635,8 +635,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:006"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:006.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:006 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:006.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:006 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:006; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -741,8 +741,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:007"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:007.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:007 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:007.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:007 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:007; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -847,8 +847,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:008"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:008.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:008 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:008.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:008 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:008; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -953,8 +953,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:009"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:009.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:009 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:009.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:009 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:009; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -1059,8 +1059,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:010"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:010.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:010 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:010.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:010 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:010; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -1165,8 +1165,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:011"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:011.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:011 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:011.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:011 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:011; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -1271,8 +1271,8 @@
         "43f27450-d478-44c8-a971-ab65e99e00b4:claim:012"
       ],
       "validation_notes": [
-        "Deterministic merge synthesized 1 sentence(s) from 1 clustered raw claim(s) for phase1b:cross:012.",
-        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:012 remained provenance source; non_trivial_merge=false.",
+        "Authoritative singleton merge passthrough preserved raw claim surface for phase1b:cross:012.",
+        "Representative anchor 43f27450-d478-44c8-a971-ab65e99e00b4:claim:012 remained the exact authoritative source.",
         "Cluster spans 1 paper(s); recall bundle size=10.",
         "Live L2 merge_refinement executed for phase1b:cross:012; authoritative singleton surface preserved deterministic passthrough."
       ],
@@ -1286,6 +1286,6 @@
     "phase": "phase1",
     "artifact_name": "graph/phase1c",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-11T15:53:43Z"
+    "generated_at": "2026-04-11T16:04:35Z"
   }
 }

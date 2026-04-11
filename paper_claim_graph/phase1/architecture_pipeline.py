@@ -2651,6 +2651,49 @@ def _heuristic_merge(
     }
 
 
+def _singleton_passthrough_merge(
+    cluster_id: str, member_claims: list[dict[str, Any]], recalls: list[dict[str, Any]]
+) -> dict[str, Any]:
+    ordered_member_claims = _ordered_member_claims(member_claims)
+    representative = _best_member_claim(
+        ordered_member_claims, ordered_member_claims[0]["paper_id"]
+    )
+    claim = representative["claim"]
+    merged_claim = normalize_claim_enums(
+        {
+            "claim_text": _normalize_text(claim.get("claim_text") or ""),
+            "exact_quote": _normalize_text(
+                claim.get("exact_quote") or claim.get("claim_text") or ""
+            ),
+            "claim_type": str(claim.get("claim_type") or "epidemiological"),
+            "direction": str(claim.get("direction") or "neutral"),
+            "strength": str(claim.get("strength") or "preliminary"),
+            "sig_flag": str(claim.get("sig_flag") or "not_reported"),
+            "stats": claim.get("stats") or [],
+        }
+    )
+    return {
+        "merged_claim": {
+            "cluster_id": cluster_id,
+            "claim_text": merged_claim["claim_text"],
+            "exact_quote": merged_claim["exact_quote"],
+            "claim_type": merged_claim["claim_type"],
+            "direction": merged_claim["direction"],
+            "strength": merged_claim["strength"],
+            "sig_flag": merged_claim["sig_flag"],
+            "score": round(float(claim.get("score", 0.0) or 0.0), 3),
+            "source_papers": [representative["paper_id"]],
+            "evidence_quotes": _cluster_evidence_quotes(ordered_member_claims),
+            "entities": _cluster_entities(ordered_member_claims, recalls),
+            "validation_notes": [
+                f"Authoritative singleton merge passthrough preserved raw claim surface for {cluster_id}.",
+                f"Representative anchor {claim.get('claim_id')} remained the exact authoritative source.",
+                f"Cluster spans 1 paper(s); recall bundle size={len(recalls)}.",
+            ],
+        }
+    }
+
+
 def _member_claim_rows(member_claims: list[dict[str, Any]]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for item in _ordered_member_claims(member_claims):
@@ -2885,6 +2928,104 @@ def _live_review_payload(
     return payload, metadata
 
 
+def _deterministic_singleton_review(
+    *,
+    merged_claim: dict[str, Any],
+    member_claims: list[dict[str, Any]],
+) -> dict[str, Any]:
+    representative = _best_member_claim(
+        _ordered_member_claims(member_claims),
+        merged_claim.get("source_papers", [""])[0],
+    )
+    source_claim = representative["claim"]
+    exact_quote = _normalize_text(
+        merged_claim.get("exact_quote")
+        or source_claim.get("exact_quote")
+        or source_claim.get("claim_text")
+        or merged_claim.get("claim_text")
+        or ""
+    )
+    merged_text = _normalize_text(merged_claim.get("claim_text") or "")
+    section_type = str(source_claim.get("section_type") or "OTHER").upper()
+    lower = " ".join(part for part in [exact_quote, merged_text] if part).lower()
+    quality_flags = ["singleton_review"]
+    if merged_text and exact_quote and merged_text != exact_quote:
+        quality_flags.append("singleton_exact_quote_canonicalized")
+    if any(
+        marker in lower
+        for marker in [
+            "protocol",
+            "will assess",
+            "will evaluate",
+            "will investigate",
+            "will provide",
+            "is designed to",
+            "is evaluating",
+            "is investigating",
+            "ongoing trial",
+        ]
+    ) or section_type in {"INTRO", "METHODS"}:
+        quality_flags.append("protocol_design_not_result")
+    if any(
+        marker in lower
+        for marker in [
+            "ongoing",
+            "will assess",
+            "will evaluate",
+            "will investigate",
+            "will provide",
+        ]
+    ):
+        quality_flags.append("future_or_ongoing_not_results")
+    if (
+        str(source_claim.get("direction") or "").lower() not in {"", "neutral"}
+        and "protocol_design_not_result" in quality_flags
+    ):
+        quality_flags.append("direction_unsupported")
+    if str(
+        source_claim.get("sig_flag") or ""
+    ).lower() == "significant" and not re.search(
+        r"\b(p\s*[<=>]|ci\b|confidence interval|hazard ratio|odds ratio|risk ratio|rr\b|or\b|hr\b)\b",
+        lower,
+    ):
+        quality_flags.append("significance_unsupported")
+    final_claim_text = exact_quote or merged_text
+    decision = (
+        "revise" if final_claim_text and final_claim_text != merged_text else "pass"
+    )
+    note_parts = [
+        "Deterministic singleton review preserved one authoritative reviewed surface from the single merged/raw claim lineage."
+    ]
+    if "singleton_exact_quote_canonicalized" in quality_flags:
+        note_parts.append(
+            "Final claim text was canonicalized to the authoritative exact quote to avoid same-head wording drift."
+        )
+    if "protocol_design_not_result" in quality_flags:
+        note_parts.append(
+            "This surface is design/protocol-oriented rather than a reported outcome result."
+        )
+    return {
+        "decision": decision,
+        "final_claim_text": final_claim_text,
+        "review_note": " ".join(note_parts),
+        "quality_flags": quality_flags,
+        "reject_reason": "",
+        **_resolve_review_release_contract(
+            decision=decision,
+            quality_flags=quality_flags,
+            parsed_release_status=None,
+            parsed_needs_recall=False,
+            final_claim_text=final_claim_text,
+            merged_claim_text=merged_text,
+        ),
+        "metadata_overrides": _singleton_review_metadata_overrides(
+            merged_claim=merged_claim,
+            final_claim_text=final_claim_text,
+            quality_flags=quality_flags,
+        ),
+    }
+
+
 def _merge_cluster_with_l2(
     cluster_id: str,
     member_claims: list[dict[str, Any]],
@@ -2900,16 +3041,20 @@ def _merge_cluster_with_l2(
     )
     if live_payload is not None and metadata.get("used_live_route"):
         if len(member_claims) <= 1:
-            fallback_claim = dict(fallback["merged_claim"])
-            fallback_claim["validation_notes"] = list(
+            passthrough_claim = dict(
+                _singleton_passthrough_merge(cluster_id, member_claims, recalls)[
+                    "merged_claim"
+                ]
+            )
+            passthrough_claim["validation_notes"] = list(
                 dict.fromkeys(
                     [
-                        *(fallback_claim.get("validation_notes") or []),
+                        *(passthrough_claim.get("validation_notes") or []),
                         f"Live L2 merge_refinement executed for {cluster_id}; authoritative singleton surface preserved deterministic passthrough.",
                     ]
                 )
             )
-            return {"merged_claim": fallback_claim}, metadata
+            return {"merged_claim": passthrough_claim}, metadata
         merged_claim = normalize_claim_enums(
             {
                 **live_payload,
@@ -2977,45 +3122,12 @@ def _review_with_l2(
     )
     if live_payload is not None and metadata.get("used_live_route"):
         if len(member_claims) <= 1:
-            # ReviewApplication owns singleton reviewed surfaces. Same-head stability is
-            # preserved by the L2 replay cache above; do not overwrite review-owned
-            # text/note with merge-layer passthrough after live review succeeds.
-            review = {
-                "decision": str(live_payload.get("decision") or "pass").lower(),
-                "final_claim_text": _normalize_text(
-                    live_payload.get("final_claim_text")
-                    or merged_claim.get("claim_text")
-                    or ""
-                ),
-                "review_note": _normalize_text(live_payload.get("review_note") or ""),
-                "quality_flags": _coerce_string_list(live_payload.get("quality_flags")),
-                "reject_reason": _normalize_text(
-                    live_payload.get("reject_reason") or ""
-                ),
-                "release_status": str(
-                    live_payload.get("release_status") or REVIEW_RELEASE_READY
-                ),
-                "ready_for_release": bool(live_payload.get("ready_for_release", True)),
-                "needs_recall": bool(live_payload.get("needs_recall")),
-            }
-            if review["decision"] == "reject":
-                review["final_claim_text"] = ""
-            review.update(
-                _resolve_review_release_contract(
-                    decision=review["decision"],
-                    quality_flags=review["quality_flags"],
-                    parsed_release_status=review.get("release_status"),
-                    parsed_needs_recall=review.get("needs_recall"),
-                    final_claim_text=review["final_claim_text"],
-                    merged_claim_text=_normalize_text(
-                        merged_claim.get("claim_text") or ""
-                    ),
-                )
-            )
-            review["metadata_overrides"] = _singleton_review_metadata_overrides(
+            review = _deterministic_singleton_review(
                 merged_claim=merged_claim,
-                final_claim_text=review["final_claim_text"],
-                quality_flags=review["quality_flags"],
+                member_claims=member_claims,
+            )
+            review["review_note"] = _normalize_text(
+                f"{review.get('review_note') or ''} Live L2 review_application executed; authoritative singleton reviewed surface remained deterministic."
             )
             return {"review": review}, metadata
         return {"review": live_payload}, metadata

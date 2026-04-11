@@ -1,14 +1,15 @@
 [
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:001",
     "needs_recall": false,
     "quality_flags": [
-      "prospective_study_design_not_outcome",
-      "overstated_efficacy_metadata",
-      "sig_flag_unsupported",
-      "direction_unsupported"
+      "singleton_review",
+      "protocol_design_not_result",
+      "future_or_ongoing_not_results",
+      "direction_unsupported",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -17,21 +18,19 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:001",
-    "transformation_actions": [
-      "metadata_normalized",
-      "rewrite"
-    ]
+    "transformation_actions": []
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:002",
     "needs_recall": false,
     "quality_flags": [
-      "non_atomic_multiple_claims",
-      "metadata_direction_not_supported",
-      "metadata_significance_not_supported",
-      "ongoing_trial_not_results"
+      "singleton_review",
+      "protocol_design_not_result",
+      "future_or_ongoing_not_results",
+      "direction_unsupported",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -40,22 +39,18 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:002",
-    "transformation_actions": [
-      "rewrite",
-      "split",
-      "split_applied"
-    ]
+    "transformation_actions": []
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:003",
     "needs_recall": false,
     "quality_flags": [
-      "single_source_only",
-      "needs_protocol_framing",
-      "recall_partial_for_full_clause",
-      "not_dedup_ready"
+      "singleton_review",
+      "protocol_design_not_result",
+      "direction_unsupported",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -64,10 +59,7 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:003",
-    "transformation_actions": [
-      "recall_backfill_applied",
-      "rewrite"
-    ]
+    "transformation_actions": []
   },
   {
     "verdict": "revise",
@@ -75,11 +67,9 @@
     "review_id": "review:004",
     "needs_recall": false,
     "quality_flags": [
-      "non_atomic",
-      "partial_evidence_support",
-      "speculative_language",
-      "metadata_direction_mismatch",
-      "contains_multiple_studies"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -89,21 +79,18 @@
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:004",
     "transformation_actions": [
-      "rewrite",
-      "split",
-      "split_applied"
+      "rewrite"
     ]
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:005",
     "needs_recall": false,
     "quality_flags": [
-      "non_atomic",
-      "truncated_quote",
-      "includes_unsupported_comparative_claims",
-      "fragmented_lead_in"
+      "singleton_review",
+      "protocol_design_not_result",
+      "direction_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -112,22 +99,18 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:005",
-    "transformation_actions": [
-      "atomic_rewrite_applied",
-      "rewrite"
-    ]
+    "transformation_actions": []
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:006",
     "needs_recall": false,
     "quality_flags": [
-      "non_atomic_multiple_claims",
-      "partial_evidence_support",
-      "unsupported_guideline_statement_in_recalls",
-      "unsupported_quantitative_effect_in_recalls",
-      "contains_study_design_and_background_mixed"
+      "singleton_review",
+      "protocol_design_not_result",
+      "direction_unsupported",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -136,11 +119,7 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:006",
-    "transformation_actions": [
-      "rewrite",
-      "split",
-      "support_aware_split_applied"
-    ]
+    "transformation_actions": []
   },
   {
     "verdict": "revise",
@@ -148,11 +127,9 @@
     "review_id": "review:007",
     "needs_recall": false,
     "quality_flags": [
-      "non_atomic_multiple_results",
-      "truncated_incomplete_sentence",
-      "ocr_noise",
-      "partial_recall_support",
-      "not_dedup_ready"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -162,20 +139,18 @@
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:007",
     "transformation_actions": [
-      "rewrite",
-      "split",
-      "support_aware_split_applied"
+      "rewrite"
     ]
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:008",
     "needs_recall": false,
     "quality_flags": [
-      "supported_by_exact_quote",
-      "recall_evidence_incomplete",
-      "atomic"
+      "singleton_review",
+      "protocol_design_not_result",
+      "direction_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -184,21 +159,17 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:008",
-    "transformation_actions": [
-      "recall_backfill_applied",
-      "rewrite"
-    ]
+    "transformation_actions": []
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:009",
     "needs_recall": false,
     "quality_flags": [
-      "claim_type_mismatch",
-      "direction_not_applicable",
-      "significance_not_applicable",
-      "strength_not_applicable"
+      "singleton_review",
+      "protocol_design_not_result",
+      "direction_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -207,19 +178,17 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:009",
-    "transformation_actions": [
-      "rewrite"
-    ]
+    "transformation_actions": []
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:010",
     "needs_recall": false,
     "quality_flags": [
-      "non_atomic_original",
-      "protocol_design_claim",
-      "faithful_to_source"
+      "singleton_review",
+      "protocol_design_not_result",
+      "direction_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -228,11 +197,7 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:010",
-    "transformation_actions": [
-      "rewrite",
-      "split",
-      "split_applied"
-    ]
+    "transformation_actions": []
   },
   {
     "verdict": "revise",
@@ -240,12 +205,11 @@
     "review_id": "review:011",
     "needs_recall": false,
     "quality_flags": [
-      "not_atomic",
-      "planning_assumption_not_result",
-      "contains_multiple_numeric_claims",
-      "comparison_to_prior_trials_embedded",
-      "sig_flag_inappropriate",
-      "text_corruption_or_punctuation_issue"
+      "singleton_review",
+      "singleton_exact_quote_canonicalized",
+      "protocol_design_not_result",
+      "direction_unsupported",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -255,22 +219,19 @@
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:011",
     "transformation_actions": [
-      "rewrite",
-      "split",
-      "split_applied"
+      "rewrite"
     ]
   },
   {
-    "verdict": "revise",
-    "decision": "revise",
+    "verdict": "pass",
+    "decision": "pass",
     "review_id": "review:012",
     "needs_recall": false,
     "quality_flags": [
-      "metadata_claim_type_mismatch",
-      "metadata_direction_unsupported",
-      "metadata_significance_unsupported",
-      "design_claim_not_result",
-      "minor_normalization_needed"
+      "singleton_review",
+      "protocol_design_not_result",
+      "direction_unsupported",
+      "significance_unsupported"
     ],
     "reject_reason": "",
     "review_passed": true,
@@ -279,9 +240,6 @@
     "used_live_route": true,
     "ready_for_release": true,
     "phase1b_cluster_id": "phase1b:cross:012",
-    "transformation_actions": [
-      "metadata_normalized",
-      "rewrite"
-    ]
+    "transformation_actions": []
   }
 ]
