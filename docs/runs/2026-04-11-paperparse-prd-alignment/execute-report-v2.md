@@ -38,7 +38,7 @@
   - 若 DB authority 缺失，即使 parse service 返回 transient bundle，pipeline 也会 fail closed。
 
 ## 6. 本轮 commit hash 与回退点说明
-- 本轮实现 commit：待本轮 commit 后补充。
+- 本轮代码实现 commit：`e0152d7` (`Enforce DB-backed structured preprocess handoff`)。
 - 回退点：`85a9103`。
 
 ## 7. 本轮修复的根因与预期消除的下游症状
