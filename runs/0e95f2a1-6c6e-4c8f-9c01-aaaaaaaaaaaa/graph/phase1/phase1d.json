@@ -537,7 +537,7 @@
       "debug_primary_candidate_sentence_index": 1
     }
   ],
-  "generated_at": "2026-04-11T16:04:35Z",
+  "generated_at": "2026-04-11T16:41:22Z",
   "review_notes": [
     {
       "note": "Deterministic singleton review preserved one authoritative reviewed surface from the single merged/raw claim lineage. This surface is design/protocol-oriented rather than a reported outcome result. Live L2 review_application executed; authoritative singleton reviewed surface remained deterministic.",
@@ -4670,6 +4670,6 @@
     "phase": "phase1",
     "artifact_name": "graph/phase1d",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-11T16:04:35Z"
+    "generated_at": "2026-04-11T16:41:22Z"
   }
 }

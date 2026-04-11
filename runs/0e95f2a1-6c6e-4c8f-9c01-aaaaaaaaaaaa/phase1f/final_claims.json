@@ -524,14 +524,14 @@
       "debug_primary_candidate_sentence_index": 1
     }
   ],
-  "generated_at": "2026-04-11T16:04:35Z",
+  "generated_at": "2026-04-11T16:41:22Z",
   "authority": {
     "mode": "db_projection",
     "run_id": "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa",
     "phase": "phase1",
     "artifact_name": "graph/phase1d",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-11T16:04:35Z"
+    "generated_at": "2026-04-11T16:41:22Z"
   },
   "summary": {
     "claim_count": 5

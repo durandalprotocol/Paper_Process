@@ -6,7 +6,7 @@
     "entity_registry_count": 5,
     "normalized_claim_count": 12
   },
-  "generated_at": "2026-04-11T16:04:35Z",
+  "generated_at": "2026-04-11T16:41:22Z",
   "entity_registry": [
     {
       "run_id": "0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa",
@@ -512,6 +512,6 @@
     "phase": "phase1",
     "artifact_name": "graph/phase1n",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-11T16:04:35Z"
+    "generated_at": "2026-04-11T16:41:22Z"
   }
 }

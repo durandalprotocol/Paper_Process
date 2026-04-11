@@ -1,7 +1,7 @@
 {
   "run_id": "0e95f2a1-6c6e-4c8f-9c01-999999999999",
   "created_at": "2026-04-02T08:35:52Z",
-  "updated_at": "2026-04-11T16:04:34Z",
+  "updated_at": "2026-04-11T16:41:21Z",
   "workspace_root": "runs/0e95f2a1-6c6e-4c8f-9c01-999999999999",
   "input_root": "paper-assets",
   "paper_manifest_path": "runs/0e95f2a1-6c6e-4c8f-9c01-999999999999/paper-manifest.json",
@@ -245,7 +245,7 @@
       "papers_failed_gate": 0
     },
     "phase1": {
-      "duration_sec": 0.798,
+      "duration_sec": 0.811,
       "paper_count": 1,
       "papers_completed": 1,
       "papers_failed_gate": 0
@@ -267,15 +267,15 @@
     "paper_max": 1,
     "paper_avg": 0.999,
     "chunk_max": 12,
-    "chunk_avg": 5.002,
-    "llm_peak_inflight": 8
+    "chunk_avg": 5.444,
+    "llm_peak_inflight": 7
   },
   "llm_stats": {
     "attempted": 12,
     "success": 12,
     "failed": 0,
     "retried": 0,
-    "p95_latency_ms": 42
+    "p95_latency_ms": 35
   },
   "embedding_stats": {
     "attempted": 70,
