@@ -140,6 +140,10 @@ STUDY_COUNT_ONLY_FRAGMENT = re.compile(
     r"^(?:\(?\s*)?\d+\s+stud(?:y|ies)\b(?:\s*,\s*n\s*=\s*[\d,]+)?\)?[.!)]*$",
     re.IGNORECASE,
 )
+STUDY_COUNT_LEADING_FRAGMENT = re.compile(
+    r"^(?:\(?\s*)?\d+\s+stud(?:y|ies)\b(?:\s*,\s*n\s*=\s*[\d,\s]+)?\)?\s+.+$",
+    re.IGNORECASE,
+)
 CURRENT_STUDY_GENERIC_TOKENS = {
     "current study",
     "this study",
@@ -812,26 +816,13 @@ def _is_atomic_release_candidate(text: str) -> bool:
         return False
     lowered = normalized.lower()
     raw_text = str(text or "").strip()
+    if _is_malformed_release_fragment(raw_text):
+        return False
     if any(marker in lowered for marker in SPLIT_REVIEW_CLAUSE_MARKERS):
         return False
     if lowered.count(";") > 0:
         return False
     if len(_split_claim_sentences(normalized)) > 1:
-        return False
-    if STATISTICAL_FRAGMENT_START.match(raw_text):
-        return False
-    if CERTAINTY_ONLY_FRAGMENT.match(raw_text):
-        return False
-    if STUDY_COUNT_ONLY_FRAGMENT.match(raw_text):
-        return False
-    if raw_text.count(")") > raw_text.count("(") and any(
-        lowered.startswith(prefix)
-        for prefix in ("p=", "p <", "p>", "i²=", "i2=", "95% ci", "ci ")
-    ):
-        return False
-    if raw_text.count(")") > raw_text.count("(") and STUDY_COUNT_ONLY_FRAGMENT.match(
-        raw_text.rstrip(") ")
-    ):
         return False
     noisy_fragments = {
         "similarly,",
@@ -840,6 +831,63 @@ def _is_atomic_release_candidate(text: str) -> bool:
         "cognitive dissonance",
     }
     return not any(fragment in lowered for fragment in noisy_fragments)
+
+
+def _is_malformed_release_fragment(text: str) -> bool:
+    normalized = _normalize_text(text)
+    if not normalized:
+        return True
+    raw_text = str(text or "").strip()
+    lowered = normalized.lower()
+    if not re.search(r"[A-Za-z0-9]", normalized):
+        return True
+    if STATISTICAL_FRAGMENT_START.match(raw_text):
+        return True
+    if CERTAINTY_ONLY_FRAGMENT.match(raw_text):
+        return True
+    if STUDY_COUNT_ONLY_FRAGMENT.match(raw_text):
+        return True
+    if STUDY_COUNT_LEADING_FRAGMENT.match(raw_text):
+        leading = re.sub(
+            r"^(?:\(?\s*)?\d+\s+stud(?:y|ies)\b(?:\s*,\s*n\s*=\s*[\d,\s]+)?\)?\s*",
+            "",
+            normalized,
+            flags=re.IGNORECASE,
+        ).lower()
+        if raw_text.count(")") > raw_text.count("("):
+            return True
+        if leading.startswith(
+            (
+                "and ",
+                "or ",
+                "with ",
+                "where ",
+                "which ",
+                "physical functioning ",
+                "mean difference ",
+                "risk ratio ",
+                "odds ratio ",
+                "hazard ratio ",
+            )
+        ):
+            return True
+        if re.search(r"\bn\s*=", raw_text, flags=re.IGNORECASE):
+            return True
+    if raw_text.count(")") > raw_text.count("(") and (
+        not re.match(r"^[A-Z]", normalized)
+        or lowered.startswith(
+            (
+                "and ",
+                "or ",
+                "with ",
+                "where ",
+                "which ",
+                "than ",
+            )
+        )
+    ):
+        return True
+    return False
 
 
 def _complete_review_release(
@@ -856,6 +904,41 @@ def _complete_review_release(
     completion_actions: list[str] = []
     release_claims: list[dict[str, Any]] = []
     rejected_residue: list[str] = []
+
+    def _record_rejected_residue(items: list[str], note_prefix: str) -> None:
+        normalized_items = []
+        seen = set(rejected_residue)
+        for item in items:
+            normalized_item = _normalize_text(item)
+            if not normalized_item or normalized_item in seen:
+                continue
+            seen.add(normalized_item)
+            rejected_residue.append(normalized_item)
+            normalized_items.append(normalized_item)
+        if normalized_items:
+            resolved["review_note"] = _normalize_text(
+                f"{resolved.get('review_note') or ''} {note_prefix}: {' | '.join(normalized_items)}."
+            )
+
+    def _filter_release_claims(
+        claims: list[dict[str, Any]], note_prefix: str
+    ) -> list[dict[str, Any]]:
+        filtered_claims: list[dict[str, Any]] = []
+        rejected_claim_texts: list[str] = []
+        for claim in claims:
+            polished_claim_text = _polish_release_claim_text(
+                str(claim.get("claim_text") or "")
+            )
+            if not polished_claim_text:
+                continue
+            if _is_malformed_release_fragment(polished_claim_text):
+                rejected_claim_texts.append(polished_claim_text)
+                continue
+            filtered_claims.append({**claim, "claim_text": polished_claim_text})
+        _record_rejected_residue(rejected_claim_texts, note_prefix)
+        if rejected_claim_texts and "invalid_output_rejected" not in completion_actions:
+            completion_actions.append("invalid_output_rejected")
+        return filtered_claims
 
     def _build_release_claims(texts: list[str], action: str) -> list[dict[str, Any]]:
         claims = []
@@ -899,25 +982,15 @@ def _complete_review_release(
                 resolved["review_note"] = _normalize_text(
                     f"{resolved.get('review_note') or ''} {note_suffix}"
                 )
-            rejected_residue = [
+            support_rejected_residue = [
                 _normalize_text(item)
                 for item in (support_plan.get("rejected_residue") or [])
                 if _normalize_text(item)
             ]
-            if rejected_residue:
-                resolved["review_note"] = _normalize_text(
-                    f"{resolved.get('review_note') or ''} Rejected unsupported residue: {' | '.join(rejected_residue)}."
-                )
-            release_claims = [
-                {
-                    **item,
-                    "claim_text": _polish_release_claim_text(
-                        str(item.get("claim_text") or "")
-                    ),
-                }
-                for item in (support_plan.get("release_claims") or [])
-                if _normalize_text(item.get("claim_text") or "")
-            ]
+            _record_rejected_residue(
+                support_rejected_residue, "Rejected unsupported residue"
+            )
+            release_claims = list(support_plan.get("release_claims") or [])
             if release_claims:
                 completion_actions.append("support_aware_split_applied")
     if (
@@ -972,21 +1045,6 @@ def _complete_review_release(
     ):
         child_texts = _deterministic_split_review_claim_texts(final_claim_text)
         if len(child_texts) > 1:
-            accepted_child_texts: list[str] = []
-            rejected_split_residue: list[str] = []
-            for child_text in child_texts:
-                polished_child = _polish_release_claim_text(child_text)
-                if _is_atomic_release_candidate(polished_child):
-                    accepted_child_texts.append(polished_child)
-                elif polished_child:
-                    rejected_split_residue.append(polished_child)
-            rejected_residue.extend(rejected_split_residue)
-            if rejected_split_residue:
-                resolved["review_note"] = _normalize_text(
-                    f"{resolved.get('review_note') or ''} Rejected non-atomic split residue: {' | '.join(rejected_split_residue)}."
-                )
-            child_texts = accepted_child_texts
-        if len(child_texts) > 1:
             resolved.update(
                 {
                     "release_status": REVIEW_RELEASE_READY,
@@ -1014,6 +1072,18 @@ def _complete_review_release(
             release_claims = _build_release_claims(
                 [final_claim_text], "atomic_rewrite_applied"
             )
+
+    if release_claims:
+        release_claims = _filter_release_claims(
+            release_claims, "Rejected malformed release residue"
+        )
+    if rejected_residue and not release_claims:
+        resolved.update(
+            {
+                "release_status": REVIEW_RELEASE_WITHHOLD_UNRESOLVED,
+                "ready_for_release": False,
+            }
+        )
 
     completion_log = [
         {
@@ -1167,6 +1237,8 @@ def _routes_to_context_layer(
     projected_claim: dict[str, Any],
     gate_rows: list[dict[str, Any]],
 ) -> bool:
+    if _is_malformed_release_fragment(str(projected_claim.get("claim_text") or "")):
+        return False
     claim_role = str(projected_claim.get("claim_role") or "")
     source_scope = str(projected_claim.get("source_scope") or "")
     ownership_status = str(projected_claim.get("ownership_status") or "")
@@ -3190,7 +3262,7 @@ def run_architecture_pipeline(
         entity_seed = sorted(
             {str(item) for item in (merged.get("entities") or []) if str(item).strip()}
         )
-        if not release_claims:
+        if not release_claims and not _is_malformed_release_fragment(final_claim_text):
             release_claims = [
                 {
                     "claim_text": final_claim_text,
@@ -3200,6 +3272,8 @@ def run_architecture_pipeline(
                     "completion_action": "review_ready_passthrough",
                 }
             ]
+        if not release_claims:
+            continue
         for paper_id in merged_claim["source_papers"]:
             member = _best_member_claim(member_claims, paper_id)
             paper_profile = paper_profiles.get(
@@ -3320,6 +3394,8 @@ def run_architecture_pipeline(
                         )
                     if entity_seed and not projected_final_entities[paper_id]:
                         continue
+                elif _is_malformed_release_fragment(child_text):
+                    continue
                 elif _routes_to_context_layer(
                     projected_claim=projected_claim,
                     gate_rows=gate_rows,
