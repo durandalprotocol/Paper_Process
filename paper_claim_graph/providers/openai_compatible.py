@@ -11,7 +11,11 @@ from time import sleep
 from typing import Any
 
 import httpx
-from openai import OpenAI
+
+try:
+    from openai import OpenAI
+except ModuleNotFoundError:  # pragma: no cover - optional runtime dependency
+    OpenAI = None
 
 from paper_claim_graph.config import describe_provider_sdk
 
@@ -533,6 +537,10 @@ def call_chat_json(
     timeout: int = 90,
     retry_attempts: int = 3,
 ) -> tuple[Any, dict[str, Any]]:
+    if OpenAI is None:
+        raise ProviderCallError(
+            "openai package is not installed; openai-compatible live calls are unavailable."
+        )
     runtime = group_payload.get("runtime", {})
     if not group_payload.get("live_ready"):
         raise ProviderCallError(

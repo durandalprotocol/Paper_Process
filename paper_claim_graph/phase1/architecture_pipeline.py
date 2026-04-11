@@ -12,7 +12,11 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-from openai import OpenAI
+
+try:
+    from openai import OpenAI
+except ModuleNotFoundError:  # pragma: no cover - optional runtime dependency
+    OpenAI = None
 
 from paper_claim_graph.controlled_enums import (
     normalize_claim_enums,
@@ -379,6 +383,10 @@ def _embedding_route(config_groups: dict[str, dict[str, Any]] | None) -> dict[st
 def _embed_live_batch(
     group_payload: dict[str, Any], texts: list[str], timeout_sec: int
 ) -> list[list[float]]:
+    if OpenAI is None:
+        raise RuntimeError(
+            "openai package is not installed; embedding live route is unavailable."
+        )
     runtime = group_payload.get("runtime", {})
     client = OpenAI(
         api_key=str(runtime.get("api_key") or ""),

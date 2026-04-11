@@ -6,8 +6,13 @@ from time import sleep
 from typing import Any
 
 import httpx
-from google import genai
-from google.genai import types
+
+try:
+    from google import genai
+    from google.genai import types
+except ModuleNotFoundError:  # pragma: no cover - optional runtime dependency
+    genai = None
+    types = None
 
 from paper_claim_graph.providers.openai_compatible import (
     ProviderCallError,
@@ -70,6 +75,10 @@ def call_chat_json(
     timeout: int = 90,
     retry_attempts: int = 3,
 ) -> tuple[Any, dict[str, Any]]:
+    if genai is None or types is None:
+        raise ProviderCallError(
+            "google-genai package is not installed; gemini-native live calls are unavailable."
+        )
     runtime = group_payload.get("runtime", {})
     if not group_payload.get("live_ready"):
         raise ProviderCallError(
