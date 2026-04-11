@@ -998,18 +998,23 @@ def run_authoritative_snapshot(
     output_path: str | None = None,
     nearest_pair_limit: int = 5,
 ) -> dict[str, Any]:
-    run_dir = Path("runs") / run_id
-    manifest_path = run_dir / "run_manifest.json"
-    final_claims_path = run_dir / "phase1f" / "final_claims.json"
-    relations_path = run_dir / "phase2" / "cross_paper_relations.json"
-    clusters_path = run_dir / "phase3" / "claim_clusters.json"
-    final_output_path = run_dir / "reports" / "phase3" / "final-output.json"
-    manifest = _load_json(manifest_path)
-    final_claims = _load_json(final_claims_path)
-    relations = _load_json(relations_path)
-    clusters = _load_json(clusters_path)
-    final_output = _load_json(final_output_path)
-    claims = final_claims.get("items", []) or []
+    manifest = load_manifest(run_id)
+    with connect_database() as connection:
+        phase1_snapshot = Phase1Repository.load_authoritative_phase1_snapshot(
+            connection,
+            run_id=run_id,
+            paper_ids=[paper["paper_id"] for paper in manifest.get("papers", [])],
+        )
+        _graph, relations, _confidence = Phase2Repository.load_phase2_authority(
+            connection, run_id=run_id
+        )
+        phase3_clusters, _matrix, _controversy = Phase3Repository.load_phase3_authority(
+            connection, run_id=run_id
+        )
+        final_output = (
+            Phase3Repository.load_final_report(connection, run_id=run_id) or {}
+        )
+    claims = phase1_snapshot.get("final_claims", [])
     category_counts: dict[str, int] = {}
     lane_counts: dict[str, int] = {}
     for claim in claims:
@@ -1022,43 +1027,47 @@ def run_authoritative_snapshot(
         "snapshot_binding": {
             "run_manifest_updated_at": manifest.get("updated_at"),
             "phase2_generated_at": relations.get("generated_at"),
-            "phase3_generated_at": clusters.get("generated_at"),
+            "phase3_generated_at": phase3_clusters.get("generated_at"),
             "final_output_generated_at": final_output.get("generated_at"),
             "artifact_paths": {
-                "run_manifest": _as_posix(manifest_path),
-                "final_claims": _as_posix(final_claims_path),
-                "cross_paper_relations": _as_posix(relations_path),
-                "claim_clusters": _as_posix(clusters_path),
-                "final_output": _as_posix(final_output_path),
+                "run_manifest": str(manifest.get("workspace_root") or "")
+                + "/run_manifest.json",
+                "db_phase1_authority": "phase1.final_claims_semantic_deduplication",
+                "db_phase2_authority": "phase2.cross_paper_relations_cross_paper_relation_judgement",
+                "db_phase3_authority": "phase3.final_reports_final_report_assembly",
             },
         },
         "counts": {
             "final_claim_count": len(claims),
+            "context_claim_count": len(phase1_snapshot.get("context_claims", [])),
+            "final_release_check_count": len(
+                phase1_snapshot.get("final_release_checks", [])
+            ),
             "relation_authority_category_counts": category_counts,
             "relation_authority_lane_counts": lane_counts,
             "candidate_pair_count": relations.get("summary", {}).get(
                 "candidate_pair_count", 0
             ),
             "relation_count": relations.get("summary", {}).get("relation_count", 0),
-            "cluster_count": clusters.get("summary", {}).get("cluster_count", 0),
-            "linked_relation_count": clusters.get("summary", {}).get(
+            "cluster_count": phase3_clusters.get("summary", {}).get("cluster_count", 0),
+            "linked_relation_count": phase3_clusters.get("summary", {}).get(
                 "linked_relation_count", 0
             ),
-            "independent_relation_count": clusters.get("summary", {}).get(
+            "independent_relation_count": phase3_clusters.get("summary", {}).get(
                 "independent_relation_count", 0
             ),
-            "multi_paper_cluster_ratio": clusters.get("summary", {}).get(
+            "multi_paper_cluster_ratio": phase3_clusters.get("summary", {}).get(
                 "multi_paper_cluster_ratio", 0.0
             ),
-            "authoritative_synthesis_coverage_ratio": clusters.get(
+            "authoritative_synthesis_coverage_ratio": phase3_clusters.get(
                 "gate_summary", {}
             ).get("authoritative_synthesis_coverage_ratio", 0.0),
-            "authoritative_linked_claim_count": clusters.get("gate_summary", {}).get(
-                "authoritative_linked_claim_count", 0
-            ),
-            "authoritative_unlinked_claim_count": clusters.get("gate_summary", {}).get(
-                "authoritative_unlinked_claim_count", 0
-            ),
+            "authoritative_linked_claim_count": phase3_clusters.get(
+                "gate_summary", {}
+            ).get("authoritative_linked_claim_count", 0),
+            "authoritative_unlinked_claim_count": phase3_clusters.get(
+                "gate_summary", {}
+            ).get("authoritative_unlinked_claim_count", 0),
         },
         "paper_pair_blocked_reasons": {
             pair.get("paper_pair"): {
@@ -1171,7 +1180,7 @@ def run_db_foundation_status() -> dict[str, Any]:
         ],
         "snapshot_inversion": {
             "runtime_source_of_truth_target": "PostgreSQL only",
-            "current_run_manifest_role": "legacy manifest remains current runtime evidence until runner cutover; G1 re-labels it as future snapshot metadata only",
+            "current_run_manifest_role": "run manifest is a debug snapshot/resume projection only; authoritative phase transfer must use PostgreSQL object tables",
             "db_projection_helper": "paper_claim_graph.db.snapshot.build_run_snapshot_projection",
             "legacy_bridge_helper": "paper_claim_graph.db.snapshot.build_legacy_manifest_snapshot_metadata",
         },
@@ -2170,6 +2179,7 @@ def _export_phase3_prd_tree(
     *,
     manifest: dict[str, Any],
     dumped_phase3_artifacts: dict[str, dict[str, Any]],
+    final_report_text: str,
 ) -> list[str]:
     clusters = dumped_phase3_artifacts["clusters"]
     matrix = dumped_phase3_artifacts["matrix"]
@@ -2235,14 +2245,7 @@ def _export_phase3_prd_tree(
     )
     _write_text(
         final_report_path,
-        build_final_report_text(
-            manifest=manifest,
-            final_output=final_output,
-            clusters=clusters,
-            matrix=matrix,
-            report=report,
-            review_report=review_report,
-        ),
+        final_report_text,
     )
     return [
         _as_posix(claim_clusters_path),
@@ -2373,9 +2376,19 @@ def _persist_phase2_db_projection(
                 run_id=run_id,
                 phase="phase2",
                 artifact_name=artifact_name,
-                projection_source="phase2.artifacts",
+                projection_source=(
+                    "phase2.graph_nodes_graph_construction+phase2.graph_edges_graph_construction"
+                    if artifact_name == "graph"
+                    else (
+                        "phase2.cross_paper_relations_cross_paper_relation_judgement"
+                        if artifact_name == "relations"
+                        else "phase2.confidence_scores_confidence_propagation"
+                    )
+                ),
                 generated_at=generated_at,
-                upstream_snapshots={"phase1": "phase1.paper_extractions"},
+                upstream_snapshots={
+                    "phase1": "phase1.final_claims_semantic_deduplication"
+                },
             )
         return dumped_artifacts
 
@@ -2384,18 +2397,7 @@ def _load_phase2_from_db(
     run_id: str,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     with connect_database() as connection:
-        graph = Phase2Repository.load_artifact(
-            connection, run_id=run_id, artifact_name="graph"
-        )
-        relations = Phase2Repository.load_artifact(
-            connection, run_id=run_id, artifact_name="relations"
-        )
-        confidence = Phase2Repository.load_artifact(
-            connection, run_id=run_id, artifact_name="confidence"
-        )
-    if graph is None or relations is None or confidence is None:
-        raise RuntimeError(f"Phase2 DB authority missing for run_id={run_id}")
-    return graph, relations, confidence
+        return Phase2Repository.load_phase2_authority(connection, run_id=run_id)
 
 
 def _persist_phase3_db_projection(
@@ -2403,10 +2405,14 @@ def _persist_phase3_db_projection(
     run_id: str,
     generated_at: str,
     artifacts: dict[str, dict[str, Any]],
+    final_report_payload: dict[str, Any],
 ) -> dict[str, dict[str, Any]]:
     with connect_database() as connection:
         Phase3Repository.store_phase3_artifacts(
-            connection, run_id=run_id, artifacts=artifacts
+            connection,
+            run_id=run_id,
+            artifacts=artifacts,
+            final_report_payload=final_report_payload,
         )
         connection.commit()
         dumped_artifacts: dict[str, dict[str, Any]] = {}
@@ -2423,11 +2429,23 @@ def _persist_phase3_db_projection(
                 run_id=run_id,
                 phase="phase3",
                 artifact_name=artifact_name,
-                projection_source="phase3.artifacts",
+                projection_source=(
+                    "phase3.claim_clusters_claim_cluster_building"
+                    if artifact_name == "clusters"
+                    else (
+                        "phase3.comparison_matrix_comparison_matrix_building"
+                        if artifact_name == "matrix"
+                        else (
+                            "phase3.controversy_reports_controversy_report_writing"
+                            if artifact_name == "controversy-report"
+                            else "phase3.final_reports_final_report_assembly"
+                        )
+                    )
+                ),
                 generated_at=generated_at,
                 upstream_snapshots={
-                    "phase1": "phase1.paper_extractions",
-                    "phase2": "phase2.artifacts",
+                    "phase1": "phase1.final_claims_semantic_deduplication",
+                    "phase2": "phase2.cross_paper_relations_cross_paper_relation_judgement",
                 },
             )
         return dumped_artifacts
@@ -5518,6 +5536,27 @@ def run_phase3(
         report,
         review_report,
     )
+    final_report_text = build_final_report_text(
+        manifest=manifest,
+        final_output=final_output,
+        clusters=clusters,
+        matrix=matrix,
+        report=report,
+        review_report=review_report,
+    )
+    final_report_payload = {
+        "report_id": f"{run_id}:final-report",
+        "run_id": run_id,
+        "generated_at": generated_at,
+        "full_report": final_report_text,
+        "final_output": final_output,
+        "comparison_matrix": matrix,
+        "controversy_report": report,
+        "authoritative_surface": clusters.get("authoritative_surface", {}),
+        "cross_paper_contract": clusters.get("cross_paper_contract", {}),
+        "summary": final_output.get("summary", {}),
+        "degraded": bool(report.get("degraded")),
+    }
     reports_dir = run_dir / "reports" / "phase3"
     clusters_path = reports_dir / "clusters.json"
     matrix_path = reports_dir / "matrix.json"
@@ -5534,6 +5573,7 @@ def run_phase3(
             "review-report": review_report,
             "final-output": final_output,
         },
+        final_report_payload=final_report_payload,
     )
     _write_validated_json(
         clusters_path, dumped_phase3_artifacts["clusters"], "phase3-clusters"
@@ -5566,6 +5606,7 @@ def run_phase3(
             run_dir,
             manifest=manifest,
             dumped_phase3_artifacts=dumped_phase3_artifacts,
+            final_report_text=final_report_text,
         )
     )
     phase3_gate = _evaluate_phase3_gate(
