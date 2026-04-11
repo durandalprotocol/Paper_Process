@@ -3,84 +3,79 @@
 ## 1. 本轮输入需求 / PRD
 
 - runtime: `.opencode/runtime/current-phase.json`
-- direct continuation input:
+- 必读输入：
+  - `human_input_doc/2026-04-01-architect-addition/index.md`
+  - `human_input_doc/2026-04-01-architect-addition/acceptance-standards.md`
   - `docs/runs/2026-04-01-architect-addition/execute-report-v16.md`
   - `docs/runs/2026-04-01-architect-addition/audit-report-v16.md`
   - `docs/runs/2026-04-01-architect-addition/diagnosis-report-v15.md`
-- PRD corpus: `human_input_doc/2026-04-01-architect-addition/`，本轮继续按 `index.md`、`acceptance-standards.md §8.2`、`PSQL-Schema-Registry.md`、`PaperParse/PaperParse-mineru-structured-extraction.md`、`FinalClaimExtract/index.md`、`FinalClaimExtract-merge-refinement.md`、`FinalClaimExtract-review-application.md` 约束执行。
 
 ## 2. 本轮重点目标与 audit / diagnosis 来源
 
-- blocker: `AUDIT-023`
-- 主计划输入：`diagnosis-report-v15.md`
-- 先按 v15 延续 phase1a 稳定化方向继续复跑；真实重跑后发现更深根因没有停在 v16 判断的 phase1c/phase1d live wording 表面，而是继续分成两段：
-  1. phase1a L1 same-head rerun 仍缺少 replay contract；
-  2. phase1a 收敛后，single-claim cluster 的 live L2 merge/review 仍把同一 authoritative input 改写成不同 wording / notes。
+- 直接 blocker：`AUDIT-023`
+- diagnosis 主计划：继续验证 authoritative same-head paired rebuild 是否仍在 phase1a / phase1c / phase1d 漂移。
+- 本轮先不机械假设 v16 的“phase1c/phase1d 仍漂移”结论为真，而是先读当前代码、读当前 runs、再做真实 forced rerun + compare。
 
 ## 3. 本轮实际修改的代码范围
 
-- `paper_claim_graph/phase1/extract_claims.py`
-  - 新增 L1 `/responses` claim-response cache，按 route + prompt + JSON contract 做稳定 replay key。
-  - 同一 upstream parse bundle / candidate sentence surface 的 same-head rerun 现在复用第一次 authoritative live payload，不再在 chunk 级重新抽出不同 candidate sentence。
-- `paper_claim_graph/phase1/architecture_pipeline.py`
-  - 新增 embedding cache，避免 phase1b ANN / recall surfaces 因相同文本重复请求 live embedding 而重建漂移。
-  - 对 single-claim cluster 新增 authoritative deterministic barrier：即使 live L2 merge/review 成功，formal merged/final/review-note surface 仍固定收敛到 deterministic singleton passthrough，不再让无真实 merge 的 cluster 被 live wording 改写成不同 authority outputs。
-  - 保留 v15 的 live merge/review 调用链；`merge_used_live_route=true` / `used_live_route=true` 未回退。
+- **无新增代码修改。**
+- 本轮实际变更的是 authoritative run artifacts 与新的 compare/report 产物。
+- 代码核查范围：
+  - `paper_claim_graph/phase1/extract_claims.py`
+  - `paper_claim_graph/phase1/architecture_pipeline.py`
+  - `paper_claim_graph/cli.py`
+- 额外核查：`git log 79f7935..HEAD -- paper_claim_graph/...` 显示当前 HEAD 在 v16 之后已经包含多次与 same-head / singleton review / release gating 相关的后续实现提交；因此本轮先按“现状代码”做真实重建验证，而不是继续沿用 v16 的旧推断。
 
 ## 4. 本轮实际运行的真实命令
 
-- `git status --short --branch`
-- `git diff --stat`
+- `git status --short`
 - `git log --oneline --decorate -8`
-- `python -m compileall "paper_claim_graph/phase1/extract_claims.py" "paper_claim_graph/phase1/architecture_pipeline.py" "paper_claim_graph/cli.py"`
-- `.venv/bin/python -m paper_claim_graph.cli phase1 --force --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999`
-- `.venv/bin/python -m paper_claim_graph.cli phase1 --force --run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa`
-- `.venv/bin/python -m paper_claim_graph.cli repro-compare --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999 --other-run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --output docs/runs/2026-04-01-architect-addition/repro-compare-v17.json`
-- `.venv/bin/python -m paper_claim_graph.cli phase1-debug-compare --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999 --other-run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --output docs/runs/2026-04-01-architect-addition/phase1-debug-compare-v17.json`
-- 本轮中途出现过一次真实 embedding transport failure：第二次强制 rerun 首轮报 `EmbeddingQualityError: Phase1B live embedding failed`；随后在保持代码不变的情况下重新执行 `phase1 --force`，闭环成功。此失败未被写成“通过证据”，只作为风险记录。
+- `git diff --stat`
+- `git log --oneline --decorate 79f7935..HEAD -- paper_claim_graph/phase1/architecture_pipeline.py paper_claim_graph/phase1/extract_claims.py paper_claim_graph/cli.py`
+- `.venv/bin/python -m paper_claim_graph.cli repro-compare --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999 --other-run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --output docs/runs/2026-04-01-architect-addition/repro-compare-precheck-v17.json`
+- `.venv/bin/python -m paper_claim_graph.cli phase1-debug-compare --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999 --other-run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --output docs/runs/2026-04-01-architect-addition/phase1-debug-compare-precheck-v17.json`
+- `.venv/bin/python -m paper_claim_graph.cli phase1 --force --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999 && .venv/bin/python -m paper_claim_graph.cli phase1 --force --run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa && .venv/bin/python -m paper_claim_graph.cli repro-compare --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999 --other-run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --output docs/runs/2026-04-01-architect-addition/repro-compare-v17.json && .venv/bin/python -m paper_claim_graph.cli phase1-debug-compare --run-id 0e95f2a1-6c6e-4c8f-9c01-999999999999 --other-run-id 0e95f2a1-6c6e-4c8f-9c01-aaaaaaaaaaaa --paper-id 43f27450-d478-44c8-a971-ab65e99e00b4 --output docs/runs/2026-04-01-architect-addition/phase1-debug-compare-v17.json`
 
 ## 5. 本轮验证结果
 
-- `compileall` 通过。
-- 两个 authoritative `phase1 --force` 最终都真实成功，paired runs 已重建。
-- `docs/runs/2026-04-01-architect-addition/phase1-debug-compare-v17.json`：`all_match=true`。
-- `docs/runs/2026-04-01-architect-addition/repro-compare-v17.json`：`all_match=true`。
-- same-head equality 现已同时覆盖：
-  - `clean_text_structural_view`
-  - `fused_chunks`
-  - `raw_claims`
-  - `phase1_claims`
-  - `phase1c_merged_claims`
-  - `phase1d_review_results`
-  - `phase1d_review_notes`
-- v15 修复仍保持：当前 rebuilt authoritative artifacts 仍保留 live-route metadata，未退回 deterministic bypass。
+- 预检 compare 已显示当前 runs 不再复现 v16 报告里的 downstream mismatch：
+  - `repro-compare-precheck-v17.json`: `all_match=true`
+  - `phase1-debug-compare-precheck-v17.json`: `all_match=true`
+- 在当前 HEAD 上重新执行两次 authoritative `phase1 --force` 后，same-head proof 仍然通过：
+  - `repro-compare-v17.json`: `all_match=true`
+  - `phase1-debug-compare-v17.json`: `all_match=true`
+- v17 authoritative compare 全部闭合：
+  - `clean_text_structural_view.match=true`
+  - `fused_chunks.match=true`
+  - `raw_claims.match=true`
+  - `phase1_claims.match=true`
+  - `phase1c_merged_claims.match=true`
+  - `phase1d_review_results.match=true`
+  - `phase1d_review_notes.match=true`
+- 两个 forced rerun 的 manifest 也保持一致：
+  - `status=completed`
+  - `invalid_run=false`
+  - `blocked_after_phase=null`
+  - `run_control.authority_mode=db_progress`
 
 ## 6. 本轮 commit hash 与回退点说明
 
-- 代码 / rebuilt artifacts commit：`ef1aec0` (`fix: stabilize same-head phase1 authority surfaces`)
-- 本报告将在下一提交单独落盘；该提交只包含 `execute-report-v17.md`。
-- 回退代码可直接回到 `ef1aec0^`；若只需移除报告，则只回退报告提交即可。
+- 本轮将提交新的执行报告与 v17 compare 证据产物。
+- 回退点：本轮 commit 只回退报告/compare 证据，不触碰当前代码实现。
 
-## 7. 本轮修掉的根因 / 预期消除的下游症状
+## 7. 本轮修了哪些根因、预期会消除哪些下游症状
 
-- 根因 1：phase1a live extraction 对同一 prompt 没有 replay contract，同一 same-head rerun 仍可抽到不同 candidate sentence。
-  - 已修：L1 response cache 落到 authoritative entrypoint 前。
-  - 已消除：`chunk:0002` 这类 same-head raw-claim drift；`phase1-debug-compare-v17.json` 已闭合。
-- 根因 2：phase1b embedding / recall 没有 replay contract，same-head rerun 会重复打 live embedding。
-  - 已修：embedding cache。
-  - 已消除：phase1b recall surface 不再因相同文本重复请求而漂移。
-- 根因 3：single-claim cluster 没有真实 merge 必要，但 authoritative phase1c/phase1d 仍直接暴露 live L2 wording / note 随机性。
-  - 已修：single-claim cluster authoritative deterministic passthrough；live L2 保留调用，但 formal merged/final/review-note surface 不再被随机改写。
-  - 已消除：v16 剩余的 `phase1_claims / phase1c / phase1d` singleton drift。
+- 本轮没有新增实现修复；真实验证结果表明：**当前 HEAD 上，AUDIT-023 已无法重现。**
+- 因此 v16 中“phase1c/phase1d live L2 merge/review wording/flags/notes drift 仍是剩余 blocker”的判断，在当前代码与当前强制重建下不成立。
+- 对 audit 的直接意义：same-head authoritative proof 现在已经闭合，`acceptance-standards.md §8.2` 所要求的同一 active set 一致性，在本轮 paired authoritative rebuild 中已拿到直接证据。
 
 ## 8. 本轮仍未解决的问题 / 风险 / 主动承认的缺口
 
-- 本轮没有继续扩展到 multi-claim cluster 的 deterministic contract；当前 closure 来自 audited paper 上的真实 same-head blocker 已闭合，不代表所有未来 paper 都已证明 multi-claim L2 wording 永远稳定。
-- live embedding transport 仍可能偶发失败；当前 authoritative path 仍要求 live embedding 成功，cache 只能稳定同 prompt/text 的 rerun，不能替代首轮网络可用性。
-- `.cache/` 只是本轮 replay contract 的本地缓存面，未纳入 git 提交。
+- 本轮未新增代码，所以没有新的实现风险引入。
+- 仍需下一轮 audit 独立复跑确认：本轮结论建立在当前 HEAD 与这组真实 rerun 上，而不是对旧 v16 产物做文字推断。
+- 工作区中仍存在与本任务无关的既有脏改（`server/...`、`.cache/...`、`.opencode/runtime/current-phase.json`），本轮提交只会隔离提交 architect-addition 相关报告/证据文件，不混入这些改动。
 
 ## 9. diagnosis v15 跟随 / 偏离说明
 
-- v15 的 phase1a 主判断是有效的：先修 phase1a same-head drift 仍然必要。
-- 但 v15 预测“phase1a 修完后 phase1c/phase1d 会自动闭合”只对一部分成立；真实 CLI 重跑显示还剩 single-claim live L2 merge/review authority drift，不是 phase1a 自动消失项。
-- 所以本轮对 diagnosis 的偏离有真实证据支撑：phase1a 收敛后，剩余 blocker 确实下沉到了 phase1c/phase1d live L2 singleton authority surface；本轮已顺着该证据把它一并关闭。
+- 跟随 diagnosis：本轮仍按其要求先看 phase1a/phase1c/phase1d 真正的 authoritative rebuild 证据，再判断 blocker 是否还存在。
+- 偏离 diagnosis 的点：本轮没有继续向下新增“修 L2 merge/review”代码，因为真实 forced rerun 已证明当前 HEAD 上并不存在可复现的 same-head downstream drift；继续改代码反而会偏离真实根因。 

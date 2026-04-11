@@ -22,7 +22,7 @@
     "coverage_gap_count": 14,
     "cross_cluster_count": 12
   },
-  "generated_at": "2026-04-10T02:10:05Z",
+  "generated_at": "2026-04-11T15:19:57Z",
   "coverage_gaps": [
     {
       "score": 0.409,
@@ -1283,6 +1283,36 @@
       "cluster_id": "43f27450-d478-44c8-a971-ab65e99e00b4:intra:011"
     }
   ],
+  "paper_profiles": [
+    {
+      "title": "Rationale and design of a parallel randomised trial of a plant-based intensive lifestyle intervention for diabetes remis",
+      "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
+      "paper_genre": "protocol",
+      "typing_notes": [
+        "Title states 'Rationale and design' of a parallel randomised trial, which indicates a study protocol/design paper rather than trial results.",
+        "Abstract describes planned trial aims and design: 'The REPAIR trial will assess whether...' and headings include 'Materials and Methods' with prospective randomized 2-arm open-label trial details.",
+        "No outcome data or completed trial results are presented in the provided abstract."
+      ],
+      "used_live_route": true,
+      "typing_confidence": 0.8,
+      "current_study_aliases": [
+        "REPAIR",
+        "current study",
+        "our trial",
+        "repair trial",
+        "this study",
+        "this trial"
+      ],
+      "background_claim_policy": "route_to_context_layer",
+      "allowed_final_claim_roles": [
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan"
+      ],
+      "paper_primary_evidence_mode": "interventional_randomized_trial_protocol"
+    }
+  ],
   "cluster_recalls": [
     {
       "ann_top10": [
@@ -2395,6 +2425,6 @@
     "phase": "phase1",
     "artifact_name": "graph/phase1b",
     "projection_source": "phase1.graph_artifacts",
-    "generated_at": "2026-04-10T02:10:05Z"
+    "generated_at": "2026-04-11T15:19:57Z"
   }
 }

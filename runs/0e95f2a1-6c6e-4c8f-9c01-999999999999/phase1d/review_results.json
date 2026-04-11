@@ -1,5 +1,6 @@
 [
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:001",
     "needs_recall": false,
@@ -10,13 +11,19 @@
       "direction_unsupported"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:001",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:001"
+    "phase1b_cluster_id": "phase1b:cross:001",
+    "transformation_actions": [
+      "metadata_normalized",
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:002",
     "needs_recall": false,
@@ -27,13 +34,20 @@
       "ongoing_trial_not_results"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:002",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:002"
+    "phase1b_cluster_id": "phase1b:cross:002",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "split_applied"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:003",
     "needs_recall": false,
@@ -44,13 +58,19 @@
       "not_dedup_ready"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:003",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:003"
+    "phase1b_cluster_id": "phase1b:cross:003",
+    "transformation_actions": [
+      "recall_backfill_applied",
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:004",
     "needs_recall": false,
@@ -62,13 +82,20 @@
       "contains_multiple_studies"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:004",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:004"
+    "phase1b_cluster_id": "phase1b:cross:004",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "split_applied"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:005",
     "needs_recall": false,
@@ -79,13 +106,19 @@
       "fragmented_lead_in"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:005",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:005"
+    "phase1b_cluster_id": "phase1b:cross:005",
+    "transformation_actions": [
+      "atomic_rewrite_applied",
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:006",
     "needs_recall": false,
@@ -97,13 +130,20 @@
       "contains_study_design_and_background_mixed"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:006",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:006"
+    "phase1b_cluster_id": "phase1b:cross:006",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "support_aware_split_applied"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:007",
     "needs_recall": false,
@@ -115,13 +155,20 @@
       "not_dedup_ready"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:007",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:007"
+    "phase1b_cluster_id": "phase1b:cross:007",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "support_aware_split_applied"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:008",
     "needs_recall": false,
@@ -131,13 +178,19 @@
       "atomic"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:008",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:008"
+    "phase1b_cluster_id": "phase1b:cross:008",
+    "transformation_actions": [
+      "recall_backfill_applied",
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:009",
     "needs_recall": false,
@@ -148,13 +201,18 @@
       "strength_not_applicable"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:009",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:009"
+    "phase1b_cluster_id": "phase1b:cross:009",
+    "transformation_actions": [
+      "rewrite"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:010",
     "needs_recall": false,
@@ -164,13 +222,20 @@
       "faithful_to_source"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:010",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:010"
+    "phase1b_cluster_id": "phase1b:cross:010",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "split_applied"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:011",
     "needs_recall": false,
@@ -183,13 +248,20 @@
       "text_corruption_or_punctuation_issue"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:011",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:011"
+    "phase1b_cluster_id": "phase1b:cross:011",
+    "transformation_actions": [
+      "rewrite",
+      "split",
+      "split_applied"
+    ]
   },
   {
+    "verdict": "revise",
     "decision": "revise",
     "review_id": "review:012",
     "needs_recall": false,
@@ -201,10 +273,15 @@
       "minor_normalization_needed"
     ],
     "reject_reason": "",
+    "review_passed": true,
     "release_status": "ready",
     "merged_claim_id": "merged:012",
     "used_live_route": true,
     "ready_for_release": true,
-    "phase1b_cluster_id": "phase1b:cross:012"
+    "phase1b_cluster_id": "phase1b:cross:012",
+    "transformation_actions": [
+      "metadata_normalized",
+      "rewrite"
+    ]
   }
 ]

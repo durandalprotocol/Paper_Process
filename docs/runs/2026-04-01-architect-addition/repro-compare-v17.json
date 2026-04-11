@@ -30,10 +30,10 @@
       "first_mismatch": null
     },
     "phase1_claims": {
-      "left_count": 12,
-      "right_count": 12,
-      "left_sha256": "51045d1497f2ed0425564a1ba2e6596dccf4e65fa28b2845911ea6682deb9086",
-      "right_sha256": "51045d1497f2ed0425564a1ba2e6596dccf4e65fa28b2845911ea6682deb9086",
+      "left_count": 9,
+      "right_count": 9,
+      "left_sha256": "7c18e4aab7f191f283e5238060a97d58d16bc787a5258061911128b8c98b09f4",
+      "right_sha256": "7c18e4aab7f191f283e5238060a97d58d16bc787a5258061911128b8c98b09f4",
       "match": true,
       "first_mismatch": null
     },
@@ -48,16 +48,16 @@
     "phase1d_review_results": {
       "left_count": 12,
       "right_count": 12,
-      "left_sha256": "b850b5c5fa697c9628fc4193ae35ad085e75c48652f18474272d9c9e2d083bb2",
-      "right_sha256": "b850b5c5fa697c9628fc4193ae35ad085e75c48652f18474272d9c9e2d083bb2",
+      "left_sha256": "664b58545b5e1bf67c95123dc0762f0061c73023d7453d476d789e48d427005c",
+      "right_sha256": "664b58545b5e1bf67c95123dc0762f0061c73023d7453d476d789e48d427005c",
       "match": true,
       "first_mismatch": null
     },
     "phase1d_review_notes": {
       "left_count": 12,
       "right_count": 12,
-      "left_sha256": "77cef879e44fedb4086897241f20503a102ddd379f9f83768475be0187849bf1",
-      "right_sha256": "77cef879e44fedb4086897241f20503a102ddd379f9f83768475be0187849bf1",
+      "left_sha256": "c16e017d4c5287b04dd43b60a62d8e56a8b95ba1cd80794290ea289160428ceb",
+      "right_sha256": "c16e017d4c5287b04dd43b60a62d8e56a8b95ba1cd80794290ea289160428ceb",
       "match": true,
       "first_mismatch": null
     }
