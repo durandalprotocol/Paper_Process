@@ -24,9 +24,6 @@ from server.stages.paper_intake.service import PaperIntakeService
 from server.stages.paper_parse.service import PaperParseService
 from server.stages.plugin_preprocess.service import PluginPreprocessService
 from server.stages.structured_preprocess.consumer import StructuredPreprocessConsumer
-from server.stages.structured_preprocess.provider_gateway import (
-    build_structured_preprocess_provider_context,
-)
 
 
 @dataclass
@@ -116,14 +113,22 @@ class ArchitectAdditionPipeline:
                 ),
             }
             if parse_result.bundle:
+                from server.stages.structured_preprocess.provider_gateway import (
+                    build_structured_preprocess_provider_context,
+                )
+
                 structured_outputs = self.structured_consumer.run(
                     run_id=run_id,
-                    bundle=parse_result.bundle,
+                    paper_id=paper.paper_id,
+                    upstream_repository=self.repository,
                     repository=self.structured_repository,
                     provider_context=build_structured_preprocess_provider_context(),
                 )
                 processed_payload["structured_preprocess_preview"] = (
-                    self.structured_consumer.preview(parse_result.bundle)
+                    self.structured_consumer.preview(
+                        paper_id=paper.paper_id,
+                        upstream_repository=self.repository,
+                    )
                 )
                 processed_payload["structured_preprocess_row_counts"] = (
                     structured_outputs.count_summary()

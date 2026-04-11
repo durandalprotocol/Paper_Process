@@ -5,20 +5,52 @@ from pathlib import Path
 from typing import Any
 
 from paper_claim_graph.config import load_config
-from paper_claim_graph.providers.gemini_native import (
-    build_image_parts as build_gemini_image_parts,
-)
-from paper_claim_graph.providers.gemini_native import (
-    call_chat_json as call_gemini_chat_json,
-)
 from paper_claim_graph.providers.llm_router import build_llm_tier_route
 from paper_claim_graph.providers.ocr_router import resolve_ocr_route
-from paper_claim_graph.providers.openai_compatible import (
-    ProviderCallError,
-    build_image_parts as build_openai_image_parts,
-    call_chat_json as call_openai_chat_json,
-    sanitize_provider_detail,
-)
+
+
+class ProviderCallError(RuntimeError):
+    pass
+
+
+def _call_gemini_chat_json(*args, **kwargs):
+    from paper_claim_graph.providers.gemini_native import call_chat_json
+
+    return call_chat_json(*args, **kwargs)
+
+
+def _build_gemini_image_parts(*args, **kwargs):
+    from paper_claim_graph.providers.gemini_native import build_image_parts
+
+    return build_image_parts(*args, **kwargs)
+
+
+def _call_openai_chat_json(*args, **kwargs):
+    from paper_claim_graph.providers.openai_compatible import (
+        ProviderCallError as OpenAIProviderCallError,
+        call_chat_json,
+    )
+
+    try:
+        return call_chat_json(*args, **kwargs)
+    except OpenAIProviderCallError as exc:
+        raise ProviderCallError(str(exc)) from exc
+
+
+def _build_openai_image_parts(*args, **kwargs):
+    from paper_claim_graph.providers.openai_compatible import build_image_parts
+
+    return build_image_parts(*args, **kwargs)
+
+
+def _sanitize_provider_detail(value: str) -> str:
+    try:
+        from paper_claim_graph.providers.openai_compatible import (
+            sanitize_provider_detail,
+        )
+    except ModuleNotFoundError:
+        return value
+    return sanitize_provider_detail(value)
 
 
 def _degraded_l1_route(group_payload: dict[str, Any]) -> dict[str, Any]:
@@ -91,7 +123,7 @@ class StructuredPreprocessProviderContext:
             raise ProviderCallError(self.l1_route.get("reason") or "L1 route degraded.")
         timeout = max(1, int(timeout_sec or self.l1_timeout_sec))
         if self.l1_route.get("sdk_family") == "gemini-native":
-            return call_gemini_chat_json(
+            return _call_gemini_chat_json(
                 self.l1_group,
                 system_prompt=system_prompt,
                 user_content=user_content,
@@ -102,7 +134,7 @@ class StructuredPreprocessProviderContext:
                 timeout=timeout,
                 retry_attempts=retry_attempts,
             )
-        return call_openai_chat_json(
+        return _call_openai_chat_json(
             self.l1_group,
             system_prompt=system_prompt,
             user_content=user_content,
@@ -116,8 +148,8 @@ class StructuredPreprocessProviderContext:
 
     def build_ocr_user_content(self, prompt: str, image_path: str | Path) -> Any:
         if self.ocr_route.get("sdk_family") == "gemini-native":
-            return build_gemini_image_parts(prompt, image_path)
-        return build_openai_image_parts(prompt, image_path)
+            return _build_gemini_image_parts(prompt, image_path)
+        return _build_openai_image_parts(prompt, image_path)
 
     def call_ocr_json(
         self,
@@ -137,7 +169,7 @@ class StructuredPreprocessProviderContext:
         timeout = max(1, int(timeout_sec or self.visual_timeout_sec))
         user_content = self.build_ocr_user_content(prompt, image_path)
         if self.ocr_route.get("sdk_family") == "gemini-native":
-            return call_gemini_chat_json(
+            return _call_gemini_chat_json(
                 self.ocr_group,
                 system_prompt=system_prompt,
                 user_content=user_content,
@@ -148,7 +180,7 @@ class StructuredPreprocessProviderContext:
                 timeout=timeout,
                 retry_attempts=retry_attempts,
             )
-        return call_openai_chat_json(
+        return _call_openai_chat_json(
             self.ocr_group,
             system_prompt=system_prompt,
             user_content=user_content,
@@ -189,4 +221,4 @@ def build_structured_preprocess_provider_context(
 
 
 def sanitized_provider_error(exc: Exception) -> str:
-    return sanitize_provider_detail(str(exc)) or exc.__class__.__name__
+    return _sanitize_provider_detail(str(exc)) or exc.__class__.__name__

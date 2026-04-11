@@ -13,11 +13,66 @@ from server.domain.models.upstream import (
     PluginPreparedAssetsAssetNormalizationRecord,
     PluginPreprocessJobsAssetNormalizationRecord,
     RunPaperLinksPaperRetrievalRecord,
+    StructuredPreprocessAuthoritySource,
 )
 
 
 def _json_dump(payload: dict[str, Any]) -> str:
     return json.dumps(payload, ensure_ascii=False)
+
+
+def _resolve_structured_preprocess_authority_source(
+    *,
+    parse_row: dict[str, object] | None,
+    bundle_row: dict[str, object] | None,
+) -> StructuredPreprocessAuthoritySource | None:
+    if not isinstance(parse_row, dict) or not isinstance(bundle_row, dict):
+        return None
+    if not bool(parse_row.get("parse_structured_ready")):
+        return None
+    if not bool(bundle_row.get("parse_structured_ready")):
+        return None
+    parse_workspace_path = str(parse_row.get("workspace_path") or "")
+    bundle_workspace_path = str(bundle_row.get("workspace_path") or "")
+    if not parse_workspace_path or parse_workspace_path != bundle_workspace_path:
+        return None
+    parse_bundle_root = str(parse_row.get("bundle_root") or "")
+    bundle_root = str(bundle_row.get("bundle_root") or "")
+    if not bundle_root or parse_bundle_root != bundle_root:
+        return None
+    files = bundle_row.get("files")
+    structured_files = bundle_row.get("structured_files")
+    if not isinstance(files, list) or not isinstance(structured_files, dict):
+        return None
+    return StructuredPreprocessAuthoritySource(
+        paper_id=str(bundle_row.get("paper_id") or parse_row.get("paper_id") or ""),
+        parse_provider=str(
+            bundle_row.get("parse_provider")
+            or parse_row.get("parse_provider")
+            or "mineru"
+        ),
+        parse_task_id=str(
+            bundle_row.get("parse_task_id") or parse_row.get("parse_task_id") or ""
+        )
+        or None,
+        parse_batch_id=str(
+            bundle_row.get("parse_batch_id") or parse_row.get("parse_batch_id") or ""
+        )
+        or None,
+        parse_markdown_ready=bool(bundle_row.get("parse_markdown_ready")),
+        parse_structured_ready=True,
+        bundle_root=bundle_root,
+        result_zip_path=str(
+            bundle_row.get("result_zip_path") or parse_row.get("result_zip_path") or ""
+        )
+        or None,
+        workspace_path=bundle_workspace_path,
+        files=[str(item) for item in files],
+        structured_files=dict(structured_files),
+        image_count=int(bundle_row.get("image_count") or 0),
+        table_object_count=int(bundle_row.get("table_object_count") or 0),
+        block_object_count=int(bundle_row.get("block_object_count") or 0),
+    )
 
 
 class InMemoryUpstreamAuthorityRepository:
@@ -88,6 +143,18 @@ class InMemoryUpstreamAuthorityRepository:
     ) -> dict[str, object] | None:
         payload = self._parse_bundles.get(paper_id)
         return dict(payload) if payload else None
+
+    def resolve_structured_preprocess_authority_source(
+        self, *, paper_id: str
+    ) -> StructuredPreprocessAuthoritySource | None:
+        return _resolve_structured_preprocess_authority_source(
+            parse_row=self.get_paper_parses_mineru_structured_extraction(
+                paper_id=paper_id
+            ),
+            bundle_row=self.get_parse_bundles_mineru_structured_extraction(
+                paper_id=paper_id
+            ),
+        )
 
     def upsert_paper_parses_mineru_structured_extraction(
         self, record: PaperParsesMineruStructuredExtractionRecord
@@ -463,6 +530,18 @@ class PostgresUpstreamAuthorityRepository:
             )
             row = cursor.fetchone()
         return dict(row[0]) if row and row[0] else None
+
+    def resolve_structured_preprocess_authority_source(
+        self, *, paper_id: str
+    ) -> StructuredPreprocessAuthoritySource | None:
+        return _resolve_structured_preprocess_authority_source(
+            parse_row=self.get_paper_parses_mineru_structured_extraction(
+                paper_id=paper_id
+            ),
+            bundle_row=self.get_parse_bundles_mineru_structured_extraction(
+                paper_id=paper_id
+            ),
+        )
 
     def upsert_paper_parses_mineru_structured_extraction(
         self, record: PaperParsesMineruStructuredExtractionRecord

@@ -203,9 +203,19 @@ class PaperParseResult:
 @dataclass(slots=True)
 class StructuredPreprocessAuthoritySource:
     paper_id: str
-    content_path: str
-    markdown_path: str
-    layout_path: str
-    parse_manifest_path: str
-    images_dir: str
+    parse_provider: str
+    parse_task_id: str | None
+    parse_batch_id: str | None
+    parse_markdown_ready: bool
+    parse_structured_ready: bool
+    bundle_root: str
+    result_zip_path: str | None
+    workspace_path: str
+    files: list[str]
+    structured_files: dict[str, Any]
     image_count: int
+    table_object_count: int
+    block_object_count: int
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)

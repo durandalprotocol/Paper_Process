@@ -9,7 +9,9 @@ from server.core.settings import MineruSettings
 from server.domain.enums.upstream import ContentFetchStatus, ParseStatus
 from server.domain.models.upstream import (
     PaperContentsContentAcquisitionRecord,
+    PaperParseResult,
     PaperParsesMineruStructuredExtractionRecord,
+    ParseBundlesMineruStructuredExtractionRecord,
 )
 from server.infrastructure.clients.mineru_client import MineruClientRouter
 from server.infrastructure.clients.mineru_client import LocalMineruBundleClient
@@ -583,6 +585,209 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                 "run-1"
             )
             self.assertTrue(all(count == 0 for count in structured_counts.values()))
+
+    def test_pipeline_structured_preprocess_rereads_db_authority_not_transient_bundle(
+        self,
+    ) -> None:
+        class _MutatingParseService:
+            def __init__(self, inner: PaperParseService) -> None:
+                self._inner = inner
+                self.mineru_router = inner.mineru_router
+
+            def run(self, **kwargs):
+                result = self._inner.run(**kwargs)
+                assert result.bundle is not None
+                result.bundle.workspace_path = "/tmp/not-the-db-authority"
+                result.bundle.bundle_root = "/tmp/not-the-db-authority"
+                result.bundle.files = ["full.md"]
+                return result
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-db-handoff"
+            workspace = PaperAssetWorkspace(root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 demo")
+            parse_root = workspace.parse_root(paper_id)
+            (parse_root / "images").mkdir(parents=True, exist_ok=True)
+            (parse_root / "full.md").write_text("demo", encoding="utf-8")
+            (parse_root / "content_list_v2.json").write_text(
+                json.dumps(
+                    [
+                        [
+                            {
+                                "type": "paragraph",
+                                "content": {
+                                    "paragraph_content": [
+                                        {"content": "DB handoff paragraph"}
+                                    ]
+                                },
+                            }
+                        ]
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            (parse_root / "layout.json").write_text("{}", encoding="utf-8")
+            (parse_root / "page_1_content_list.json").write_text("[]", encoding="utf-8")
+            (parse_root / "page_1_model.json").write_text("{}", encoding="utf-8")
+            (parse_root / "images" / "fig-1.png").write_bytes(b"png")
+            (parse_root / "result.zip").write_bytes(_build_structured_zip_bytes())
+            manifest = _write_matching_parse_manifest(workspace, paper_id)
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository.upsert_paper_parses_mineru_structured_extraction(
+                PaperParsesMineruStructuredExtractionRecord(
+                    id="parse-db-handoff",
+                    paper_id=paper_id,
+                    parse_provider="mineru",
+                    parse_task_id=str(manifest["parse_task_id"]),
+                    parse_batch_id=str(manifest["parse_batch_id"]),
+                    parse_markdown_ready=bool(manifest["parse_markdown_ready"]),
+                    parse_structured_ready=bool(manifest["parse_structured_ready"]),
+                    bundle_root=str(manifest["bundle_root"]),
+                    result_zip_path=str(manifest["result_zip_path"]),
+                    workspace_path=str(manifest["workspace_path"]),
+                    files=list(manifest["files"]),
+                    structured_files=dict(manifest["structured_files"]),
+                )
+            )
+            repository.upsert_parse_bundles_mineru_structured_extraction(
+                ParseBundlesMineruStructuredExtractionRecord(
+                    paper_id=paper_id,
+                    parse_provider="mineru",
+                    parse_task_id=str(manifest["parse_task_id"]),
+                    parse_batch_id=str(manifest["parse_batch_id"]),
+                    parse_markdown_ready=bool(manifest["parse_markdown_ready"]),
+                    parse_structured_ready=bool(manifest["parse_structured_ready"]),
+                    bundle_root=str(manifest["bundle_root"]),
+                    result_zip_path=str(manifest["result_zip_path"]),
+                    workspace_path=str(manifest["workspace_path"]),
+                    files=list(manifest["files"]),
+                    structured_files=dict(manifest["structured_files"]),
+                    image_count=int(manifest["image_count"]),
+                    table_object_count=int(manifest["table_object_count"]),
+                    block_object_count=int(manifest["block_object_count"]),
+                )
+            )
+
+            pipeline = ArchitectAdditionPipeline(
+                repository=repository,
+                structured_repository=InMemoryStructuredPreprocessRepository(),
+                intake_service=PaperIntakeService(
+                    _StubRetrievalClient(
+                        _StubSeed(paper_id=paper_id, pdf_path=str(pdf_path))
+                    )
+                ),
+                preprocess_service=PluginPreprocessService(workspace),
+                parse_service=_MutatingParseService(
+                    PaperParseService(
+                        MineruClientRouter(
+                            local_client=LocalMineruBundleClient(workspace)
+                        ),
+                        workspace,
+                    )
+                ),
+                structured_consumer=StructuredPreprocessConsumer(),
+            )
+
+            result = pipeline.seed_upstream_authority(
+                run_id="run-1",
+                query="demo",
+                paper_ids=[paper_id],
+            )
+
+            processed = result["processed_papers"][0]
+            preview = processed["structured_preprocess_preview"]
+            self.assertEqual(
+                preview["workspace_path"], workspace.parse_root(paper_id).as_posix()
+            )
+            self.assertTrue(preview["ready_for_structured_preprocess"])
+            structured_counts = pipeline.structured_repository.count_rows_by_table(
+                "run-1"
+            )
+            self.assertGreater(
+                structured_counts["canonical_text_nodes_physical_splitting"], 0
+            )
+
+    def test_pipeline_fails_closed_when_db_authority_is_missing_even_if_parse_returns_bundle(
+        self,
+    ) -> None:
+        class _NonPersistingParseService:
+            def __init__(self, workspace: PaperAssetWorkspace) -> None:
+                self.mineru_router = type(
+                    "Router", (), {"summarize_settings": lambda self: {}}
+                )()
+                self._workspace = workspace
+
+            def run(self, **kwargs):
+                paper_id = kwargs["paper_id"]
+                parse_root = self._workspace.parse_root(paper_id)
+                return PaperParseResult(
+                    paper_id=paper_id,
+                    parse_status=ParseStatus.READY,
+                    disposition="bundle_ready",
+                    bundle=ParseBundlesMineruStructuredExtractionRecord(
+                        paper_id=paper_id,
+                        parse_provider="mineru",
+                        parse_task_id="task-missing-db",
+                        parse_batch_id="batch-missing-db",
+                        parse_markdown_ready=True,
+                        parse_structured_ready=True,
+                        bundle_root=parse_root.as_posix(),
+                        result_zip_path=(parse_root / "result.zip").as_posix(),
+                        workspace_path=parse_root.as_posix(),
+                        files=[
+                            "full.md",
+                            "content_list_v2.json",
+                            "layout.json",
+                            "page_1_content_list.json",
+                            "page_1_model.json",
+                        ],
+                        structured_files={
+                            "markdown": "full.md",
+                            "content_list_v2": "content_list_v2.json",
+                            "flat_content_lists": ["page_1_content_list.json"],
+                            "layout": "layout.json",
+                            "model_jsons": ["page_1_model.json"],
+                            "images_dir": "images",
+                        },
+                        image_count=0,
+                        table_object_count=1,
+                        block_object_count=1,
+                    ),
+                )
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-missing-db"
+            workspace = PaperAssetWorkspace(root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 demo")
+
+            pipeline = ArchitectAdditionPipeline(
+                repository=InMemoryUpstreamAuthorityRepository(),
+                structured_repository=InMemoryStructuredPreprocessRepository(),
+                intake_service=PaperIntakeService(
+                    _StubRetrievalClient(
+                        _StubSeed(paper_id=paper_id, pdf_path=str(pdf_path))
+                    )
+                ),
+                preprocess_service=PluginPreprocessService(workspace),
+                parse_service=_NonPersistingParseService(workspace),
+                structured_consumer=StructuredPreprocessConsumer(),
+            )
+
+            with self.assertRaisesRegex(
+                RuntimeError, f"missing_structured_preprocess_authority:{paper_id}"
+            ):
+                pipeline.seed_upstream_authority(
+                    run_id="run-1",
+                    query="demo",
+                    paper_ids=[paper_id],
+                )
 
     def test_parse_live_route_normalizes_manifest_and_updates_status(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
