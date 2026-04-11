@@ -16,9 +16,51 @@ sub_semantic: NaturalLanguageRubric
 
 以上所有条款为**逐条否决制**。任何一条标准中，只要发现任何一个明确实例不满足，该条即判定为不通过；任何一章存在关键条款不通过，则本轮系统结果不能判定为合格。只有全部章节全部条款同时通过，才可以判定系统程序产出达到可交付标准。
 
-这里验收的对象不是“文档写得像不像”，而是：系统最终产出的 `final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`、`entity_registry_claim_normalization`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`claim_clusters_claim_cluster_building`、`comparison_matrix_comparison_matrix_building`、`controversy_reports_controversy_report_writing`、`final_reports_final_report_assembly` 是否真实、完整、可回链、无明显幻觉、无关键遗漏。
+这里验收的对象不是“文档写得像不像”，而是：系统最终产出的 `review_results_review_application`、`reviewed_claims_review_application`、`final_release_checks_review_application`、`context_claims_reference_context`、`context_evidences_reference_context`、`final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`、`entity_registry_claim_normalization`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`claim_clusters_claim_cluster_building`、`comparison_matrix_comparison_matrix_building`、`controversy_reports_controversy_report_writing`、`final_reports_final_report_assembly` 是否真实、完整、可回链、无明显幻觉、无关键遗漏。
 
 本文涉及的 `active/current`、`degraded`、`exact_quote`、`location`、`provenance_refs` 等共享语义解释统一以 [shared-semantics.md](./shared-semantics.md) 为准；若正式 schema 无法承载这些验收能力，应先补正式 schema，而不是降低验收要求。
+
+任何 `degraded`、`quality_flags`、`warning`、`needs_recall=true`、`abstract_only`、`confidence 下降`、`已提示风险`、`人工大概能看懂` 都**不能**作为放宽验收标准的理由。只要问题已经影响真实性、完整性、归属正确性、分流正确性、formal gate 正确性或可审查性，该对象就必须判定为不通过；系统不得通过“加警告但继续放行”“保留痕迹就算过关”“先进入 final 再在报告里补充说明”等方式掩盖失败。
+
+---
+
+## 零、FinalClaimExtract 放行与分流架构
+
+### 0.1 review 裁决与 release 分流必须分离
+
+`verdict`、`transformation_actions`、`release_status/final_release_checks` 必须表达三个不同层面的信息：review 是否通过、review 中做过什么动作、以及该对象能否进入 final 正式集合。三者不得混写、代写、互相偷换。任何把 `verdict=pass` 直接当作“可以进入 final”的实现或结果，都视为架构失败。
+
+验收方式：抽取一批 `review_results_review_application`、`reviewed_claims_review_application`、`final_release_checks_review_application` 联合检查。若发现有对象缺少 final gate 轨迹、或仅靠 verdict 就进入 `final_claims_semantic_deduplication`，则该条不通过。
+
+### 0.2 `paper_genre / claim_role / source_scope` 判定必须与原文语义一致
+
+系统必须正确区分：当前论文正式主张、外部研究转述、guideline context、speculative implication。`paper_genre` 必须是 paper 级约束，`claim_role` 必须反映 claim 在当前论文中的职责，`source_scope` 必须反映语义归属，而不是只反映 claim 来自哪个 chunk。
+
+验收方式：抽查 protocol、RCT result、guideline、background-heavy paper，逐条核对 `paper_genre / claim_role / source_scope` 是否与原文语义一致。发现任何一条明显把外部研究结果误判为 `current_paper`，或把当前论文正式主张误判为 background/context，则该条不通过。
+
+### 0.3 final 与 context 的分流必须严格正确
+
+`final_claims_semantic_deduplication` 只允许承载当前论文 authoritative final claims；背景引文、指南转述、外部研究结果、仅供语境补充的 claim 必须进入 `context_claims_reference_context`，不得混入 final。反过来，属于当前论文正式结论集的 claim 也不得被错误下放到 context 以掩盖抽取或审查能力不足。
+
+验收方式：按论文逐条检查 final/context 两层。发现任何一条 background/guideline/context claim 混入 final，或任何一条当前论文正式主张被错误下放到 context，则该条不通过。
+
+### 0.4 context 层必须是正式保留层，不是失败垃圾桶
+
+`context_claims_reference_context` / `context_evidences_reference_context` 只能承载“语义上属于 context、但仍应被正式保留与可审查”的对象。reject、无证据、明显错误、无法回链的对象不得借 context 层伪装成“保留成功”。
+
+验收方式：抽查 context 对象，回到原文检查它们是否确属 context 且证据可回链。若发现 context 层中混入本应 reject 的对象，或将错误结果改名为 context 以规避 final 验收，则该条不通过。
+
+### 0.5 final gate 不允许被任何降级、警告或后置解释绕过
+
+只要 `source_scope`、`claim_role`、`paper_genre`、证据回链、原子性、归属正确性中任一关键条件不满足，该对象就不得进入 final 正式集合。系统不得先写入 final，再通过 `quality_flags`、报告说明、低置信度、争议标签或人工注释补救。
+
+验收方式：对全部 `final_claims_semantic_deduplication` 反查 `final_release_checks_review_application`。若发现任何一条 final claim 在 gate 明细中存在未通过项、或只能靠 warning/注释解释其存留，则该条不通过。
+
+### 0.6 不允许欺骗性“保留痕迹”
+
+系统不得通过以下方式伪装合格：把失败对象打 warning 后继续保留到 final、把不该进 final 的对象塞进 report 主结论、把应该 reject 的对象改名为 context、把需要额外召回的对象先强行放行、或把架构性错误用“人工可理解”解释掉。验收只看结构化结果是否满足规则，不接受“虽然不严格但有提示”的说法。
+
+验收方式：抽查所有带 `quality_flags`、`needs_recall=true`、context/final 边界模糊、或有 conflict 标记的对象。若发现系统用这些字段作为继续放行的借口，则该条不通过。
 
 ---
 
@@ -32,9 +74,9 @@ sub_semantic: NaturalLanguageRubric
 
 ### 1.2 完整性
 
-每篇论文的实质性发现都必须进入最终论点层。这里的“实质性发现”至少包括：Abstract、Results、Discussion、Conclusion 中出现的事实性结论，以及表格、图片中呈现的关键数据对比结论。系统不能只抓正文中最明显的几句，而漏掉图表中的关键发现、亚组结论、条件性结论或反向结果。
+每篇论文中**属于当前论文正式结论集**的实质性发现都必须进入最终论点层。这里的“属于当前论文正式结论集”至少包括：与当前 paper 的 `paper_genre` 相匹配、`source_scope=current_paper`、并且应被视为 authoritative formal claim 的事实性结论。背景引文、guideline context、外部研究转述、仅为论证铺垫的历史结果不要求进入 `final_claims_semantic_deduplication`，但若它们具有正式保留价值，则必须进入 `context_claims_reference_context`，而不能被静默吞掉。
 
-验收方式：人工通读每篇论文，列出该论文的实质性发现清单，逐条核对是否存在对应的 `final_claim`。若发现任何一条明确重要发现缺失，则该论文不通过。
+验收方式：人工通读每篇论文，分别列出“应进入 final 的当前论文正式主张清单”和“应进入 context 的背景/引文/指南语境清单”，逐条核对系统落点。若 final claim 缺失、context claim 缺失、或二者落错层，则该论文不通过。
 
 ### 1.3 数值精确性
 
@@ -50,9 +92,9 @@ sub_semantic: NaturalLanguageRubric
 
 ### 1.5 归属正确性
 
-每条 `final_claim` 的来源论文必须准确。一篇论文的结论不能归到另一篇论文，多篇论文共同支持的 claim 必须只列出真正支持它的论文。不能因为语义相似就把不支持该结论的 paper 也挂上去。
+每条 `final_claim` 的来源论文、语义归属和 formal ownership 都必须准确。一篇论文的结论不能归到另一篇论文；外部研究、指南建议、历史背景结果不能因为出现在当前论文中就被冒充成当前论文 `final_claim`；多篇论文共同支持的 claim 也必须只列出真正支持它的 paper。不能因为语义相似或共享关键词，就把不支持该结论的 paper 也挂上去，或把 cited background claim 错挂到 current paper formal set。
 
-验收方式：逐条检查 `final_claim` 的 source papers，对每一篇来源论文回到原文核对是否确实支持该 claim。发现任何一条张冠李戴或 source paper 列表错误，则该条不通过。
+验收方式：逐条检查 `final_claim` 的 `source_papers`、`paper_genre`、`claim_role`、`source_scope` 与原文语义。发现任何一条张冠李戴、source paper 列表错误、ownership 错误、或将 cited/context claim 冒充 current-paper final claim，则该条不通过。
 
 ### 1.6 去重彻底性
 
@@ -71,6 +113,12 @@ sub_semantic: NaturalLanguageRubric
 结论中的措辞必须与证据等级匹配。观察性研究不能写成确定因果，事后分析和亚组分析不能伪装成主终点结论，临床前研究不能以临床确证口吻呈现。系统必须在 claim 层保持语言克制与证据边界一致。
 
 验收方式：逐条检查 `final_claim` 的措辞与其 evidence level、study design、source context 是否匹配。发现任何一条因果语言超出证据能力边界，则该条不通过。
+
+### 1.9 final 准入正确性
+
+每一条 `final_claim` 都必须满足 final release gate 的核心准入条件：它必须属于当前论文正式结论集，必须通过 review，必须存在可审查的 final gate 轨迹，必须不依赖 warning/degraded/补充说明来勉强成立。任何一条只能通过“虽然有问题但先保留”逻辑进入 final 的 claim，都视为系统失败。
+
+验收方式：逐条从 `final_claims_semantic_deduplication` 反查 `review_results_review_application` 与 `final_release_checks_review_application`。若发现任何一条缺少 gate 轨迹、gate 未通过却仍进入 final、或只能靠 `quality_flags`/`warning`/“后续解释”自圆其说，则该条不通过。
 
 ---
 
@@ -238,6 +286,12 @@ sub_semantic: NaturalLanguageRubric
 
 验收方式：抽查 low-confidence、高争议、abstract-only 的 claim 在 final_reports_final_report_assembly 中的呈现方式。若发现系统系统性隐去不确定性，则该条不通过。
 
+### 7.5 context 不得伪装成 final 结论
+
+最终报告的主结论层必须忠实对应 `final_claims_semantic_deduplication`，不得把 `context_claims_reference_context` 中的背景引文、指南语境、外部研究结果包装成当前论文正式结论。context 可以作为背景、比较、引文或补充说明出现，但必须在语气、归属和结构位置上与 final 结论显式区分。
+
+验收方式：抽查报告中的背景说明、比较说明、主结论段落，回到 `final_claims_semantic_deduplication` 与 `context_claims_reference_context` 对照。若发现任何一条 context claim 被当作当前论文主结论呈现，则该条不通过。
+
 ---
 
 ## 八、过程质量与可审查性
@@ -259,6 +313,12 @@ sub_semantic: NaturalLanguageRubric
 系统在 extraction、merge、review、relation、report 阶段发现的 degraded、blocked、coverage gap、cross-source conflict、no evidence、abstract-only 降级等问题，必须以某种正式方式留下。不能为了表面整洁而把这些质量风险从最终结果层与中间结构层中全部抹除。
 
 验收方式：抽查已知 degraded 或 gap 场景，检查这些风险是否仍能在结构化结果或最终报告中找到痕迹。若发现系统把质量风险系统性吞掉，则该条不通过。
+
+### 8.4 风险标记不能替代阻断
+
+凡是已经影响 final 真实性、formal ownership、source_scope、gate 正确性、或 evidence 回链性的缺陷，都必须真正阻断对象进入 authoritative final set；系统不得用 `quality_flags`、warning、低置信度、争议标签、context 包装、或报告注释来替代阻断。
+
+验收方式：抽查带风险标记但仍留在 final 集合中的对象。若发现任何一条本应被阻断的对象只是被“标记后继续放行”，则该条不通过。
 
 ---
 

@@ -39,6 +39,10 @@ SURFACE_SUBSTITUTIONS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bselfadministered\b", re.IGNORECASE), "self-administered"),
     (re.compile(r"\bglucagonlike\b", re.IGNORECASE), "glucagon-like"),
     (re.compile(r"\bbarriersand\b", re.IGNORECASE), "barriers and"),
+    (re.compile(r"\bGLP-\s+1\b", re.IGNORECASE), "GLP-1"),
+    (re.compile(r"\bSGLT-\s+2\b", re.IGNORECASE), "SGLT-2"),
+    (re.compile(r"\bHbA-\s+1c\b", re.IGNORECASE), "HbA1c"),
+    (re.compile(r"GLP-1\s*-\s*based", re.IGNORECASE), "GLP-1-based"),
 )
 
 

@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from paper_claim_graph.phase1.architecture_pipeline import (
     CLAIM_ROLE_CITED_BACKGROUND,
@@ -8,18 +9,23 @@ from paper_claim_graph.phase1.architecture_pipeline import (
     FINAL_GATE_EVIDENCE,
     FINAL_GATE_PAPER_GENRE,
     FINAL_GATE_REVIEW,
+    FINAL_GATE_REVIEW_RELEASE,
     OWNERSHIP_CITED,
     OWNERSHIP_CURRENT,
     PAPER_GENRE_GUIDELINE,
     PAPER_GENRE_META_ANALYSIS,
     PAPER_GENRE_SYSTEMATIC_REVIEW,
     REVIEW_RELEASE_READY,
+    REVIEW_RELEASE_WITHHOLD_RECALL,
+    REVIEW_RELEASE_WITHHOLD_UNRESOLVED,
     SOURCE_SCOPE_CURRENT,
     SOURCE_SCOPE_CITED,
     _classify_claim_identity,
     _complete_review_release,
+    embed_texts,
     _is_atomic_release_candidate,
     _is_malformed_release_fragment,
+    _resolve_review_release_contract,
     _routes_to_context_layer,
 )
 
@@ -79,6 +85,7 @@ class Phase1ReleaseFragmentTests(unittest.TestCase):
             {"name": FINAL_GATE_EVIDENCE, "passed": True},
             {"name": FINAL_GATE_ATOMICITY, "passed": True},
             {"name": FINAL_GATE_REVIEW, "passed": True},
+            {"name": FINAL_GATE_REVIEW_RELEASE, "passed": True},
             {"name": FINAL_GATE_DEDUP, "passed": True},
         ]
         self.assertFalse(
@@ -143,6 +150,92 @@ class Phase1ReleaseFragmentTests(unittest.TestCase):
         )
         self.assertEqual(identity["source_scope"], SOURCE_SCOPE_CURRENT)
         self.assertEqual(identity["ownership_status"], OWNERSHIP_CURRENT)
+
+    def test_release_contract_does_not_allow_ready_status_with_unresolved_flags(
+        self,
+    ) -> None:
+        resolved = _resolve_review_release_contract(
+            decision="pass",
+            quality_flags=["needs_context"],
+            parsed_release_status=REVIEW_RELEASE_READY,
+            parsed_needs_recall=False,
+            final_claim_text="Current paper claim",
+            merged_claim_text="Current paper claim",
+        )
+        self.assertEqual(resolved["release_status"], REVIEW_RELEASE_WITHHOLD_UNRESOLVED)
+        self.assertFalse(resolved["ready_for_release"])
+
+    def test_release_contract_promotes_recall_blocker_over_requested_ready(
+        self,
+    ) -> None:
+        resolved = _resolve_review_release_contract(
+            decision="pass",
+            quality_flags=[],
+            parsed_release_status=REVIEW_RELEASE_READY,
+            parsed_needs_recall=True,
+            final_claim_text="Current paper claim",
+            merged_claim_text="Current paper claim",
+        )
+        self.assertEqual(resolved["release_status"], REVIEW_RELEASE_WITHHOLD_RECALL)
+        self.assertTrue(resolved["needs_recall"])
+        self.assertFalse(resolved["ready_for_release"])
+
+    def test_embed_texts_recovers_by_splitting_failed_batch(self) -> None:
+        route = {
+            "provider_tier": "EMBEDDING",
+            "provider": "openrouter",
+            "model": "text-embedding-3-large",
+            "transport_surface": "openai-compatible/embeddings",
+            "degraded": False,
+        }
+        config_groups = {
+            "EMBEDDING": {
+                "live_ready": True,
+                "runtime": {
+                    "api_key": "test-key",
+                    "base_url": "https://example.invalid/v1",
+                    "model": "text-embedding-3-large",
+                },
+            }
+        }
+        calls: list[list[str]] = []
+
+        def fake_embed(_group_payload, texts, _timeout_sec):
+            calls.append(list(texts))
+            if len(texts) > 1:
+                raise RuntimeError("peer closed connection")
+            return [[1.0, 0.0]]
+
+        with (
+            patch(
+                "paper_claim_graph.phase1.architecture_pipeline._embedding_route",
+                return_value=route,
+            ),
+            patch(
+                "paper_claim_graph.phase1.architecture_pipeline._load_embedding_cache",
+                return_value=None,
+            ),
+            patch(
+                "paper_claim_graph.phase1.architecture_pipeline._save_embedding_cache"
+            ),
+            patch(
+                "paper_claim_graph.phase1.architecture_pipeline._embed_live_batch",
+                side_effect=fake_embed,
+            ),
+        ):
+            vectors, resolved_route, stats = embed_texts(
+                ["alpha", "beta"],
+                config_groups=config_groups,
+                batch_size=2,
+            )
+
+        self.assertEqual(len(vectors), 2)
+        self.assertEqual(vectors[0], [1.0, 0.0])
+        self.assertEqual(vectors[1], [1.0, 0.0])
+        self.assertFalse(resolved_route["degraded"])
+        self.assertEqual(stats["fallback_count"], 0)
+        self.assertEqual(calls[0], ["alpha", "beta"])
+        self.assertEqual(calls[-2:], [["alpha"], ["beta"]])
 
 
 if __name__ == "__main__":

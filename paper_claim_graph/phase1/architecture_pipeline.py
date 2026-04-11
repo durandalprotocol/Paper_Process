@@ -86,6 +86,22 @@ REVIEW_RELEASE_RECALL_FLAGS = {
     "insufficient_recall_support",
     "needs_recall",
 }
+REVIEW_RELEASE_UNRESOLVED_FLAGS = {
+    "needs_context",
+    "missing_uncertainty_caveat",
+    "evidence_alignment_issue",
+    "wording_inflation",
+    "missing_study_context",
+    "truncated_source_context",
+    "overstated_certainty",
+    "partial_evidence_support",
+    "not_dedup_ready",
+    "not_dedup_ready_standalone",
+    "incomplete_context",
+    "omits_negative_or_null_findings",
+    "needs_uncertainty_qualification",
+    "comparator_needs_standardization",
+}
 PAPER_GENRE_PROTOCOL = "protocol"
 PAPER_GENRE_RCT_RESULT = "rct_result"
 PAPER_GENRE_OBSERVATIONAL = "observational"
@@ -121,6 +137,7 @@ FINAL_GATE_OWNERSHIP = "ownership_gate"
 FINAL_GATE_EVIDENCE = "evidence_linkage_gate"
 FINAL_GATE_ATOMICITY = "atomicity_gate"
 FINAL_GATE_REVIEW = "review_verdict_gate"
+FINAL_GATE_REVIEW_RELEASE = "review_release_status_gate"
 FINAL_GATE_DEDUP = "dedup_gate"
 SPLIT_REVIEW_CLAUSE_MARKERS = (
     "; separately,",
@@ -378,6 +395,40 @@ def _embed_live_batch(
     return [list(item.embedding) for item in response.data]
 
 
+def _embed_live_batch_resilient(
+    group_payload: dict[str, Any],
+    texts: list[str],
+    timeout_sec: int,
+    *,
+    max_retries: int = 2,
+) -> list[list[float]]:
+    if not texts:
+        return []
+    last_error: Exception | None = None
+    for _ in range(max_retries + 1):
+        try:
+            return _embed_live_batch(group_payload, texts, timeout_sec)
+        except Exception as exc:
+            last_error = exc
+    if len(texts) == 1:
+        assert last_error is not None
+        raise last_error
+    midpoint = max(1, len(texts) // 2)
+    left = _embed_live_batch_resilient(
+        group_payload,
+        texts[:midpoint],
+        timeout_sec,
+        max_retries=max_retries,
+    )
+    right = _embed_live_batch_resilient(
+        group_payload,
+        texts[midpoint:],
+        timeout_sec,
+        max_retries=max_retries,
+    )
+    return left + right
+
+
 def embed_texts(
     texts: list[str],
     *,
@@ -435,7 +486,11 @@ def embed_texts(
             stats["batched_calls"] += 1
             if len(batch) == 1:
                 stats["single_calls"] += 1
-            live_vectors = _embed_live_batch(group_payload, batch, timeout_sec)
+            live_vectors = _embed_live_batch_resilient(
+                group_payload,
+                batch,
+                timeout_sec,
+            )
             for position, cache_key, vector in zip(
                 batch_positions, batch_keys, live_vectors
             ):
@@ -1126,14 +1181,16 @@ def _resolve_review_release_contract(
         REVIEW_RELEASE_WITHHOLD_UNRESOLVED,
         REVIEW_RELEASE_REJECTED,
     }
-    if normalized_decision == "reject":
+    if normalized_decision == "reject" or requested_status == REVIEW_RELEASE_REJECTED:
         status = REVIEW_RELEASE_REJECTED
-    elif requested_status in allowed_statuses:
-        status = requested_status
     elif needs_recall or flags & REVIEW_RELEASE_RECALL_FLAGS:
         status = REVIEW_RELEASE_WITHHOLD_RECALL
     elif flags & REVIEW_RELEASE_SPLIT_FLAGS:
         status = REVIEW_RELEASE_WITHHOLD_SPLIT
+    elif flags & REVIEW_RELEASE_UNRESOLVED_FLAGS:
+        status = REVIEW_RELEASE_WITHHOLD_UNRESOLVED
+    elif requested_status in allowed_statuses:
+        status = requested_status
     elif normalized_decision == "revise" and _normalize_text(
         final_claim_text
     ) != _normalize_text(merged_claim_text):
@@ -1169,6 +1226,9 @@ def _evaluate_final_release_checks(
     paper_profile: dict[str, Any],
     review_verdict: str,
     review_passed: bool,
+    review_ready_for_release: bool,
+    review_release_status: str,
+    needs_recall: bool,
     seen_final_claims: set[tuple[str, str, str, str]],
 ) -> tuple[list[dict[str, Any]], bool]:
     allowed_roles = {
@@ -1215,6 +1275,17 @@ def _evaluate_final_release_checks(
             "name": FINAL_GATE_REVIEW,
             "passed": review_passed,
             "detail": f"review_verdict={review_verdict}",
+        },
+        {
+            "name": FINAL_GATE_REVIEW_RELEASE,
+            "passed": review_ready_for_release
+            and review_release_status == REVIEW_RELEASE_READY
+            and not needs_recall,
+            "detail": (
+                f"review_release_status={review_release_status}; "
+                f"ready_for_release={review_ready_for_release}; "
+                f"needs_recall={needs_recall}"
+            ),
         },
     ]
     dedupe_key = _dedupe_gate_key(projected_claim)
@@ -1263,6 +1334,7 @@ def _routes_to_context_layer(
         FINAL_GATE_EVIDENCE,
         FINAL_GATE_ATOMICITY,
         FINAL_GATE_REVIEW,
+        FINAL_GATE_REVIEW_RELEASE,
         FINAL_GATE_DEDUP,
     }
     return all(gate_lookup.get(name, False) for name in required_non_context_gates)
@@ -3337,6 +3409,9 @@ def run_architecture_pipeline(
                     paper_profile=paper_profile,
                     review_verdict=review_verdict,
                     review_passed=review_passed,
+                    review_ready_for_release=ready_for_release,
+                    review_release_status=release_status,
+                    needs_recall=needs_recall,
                     seen_final_claims=seen_final_claims,
                 )
                 projected_claim["final_release_checks"] = gate_rows

@@ -1702,9 +1702,7 @@ def _seed_upstream_authority_for_phase0(
     pipeline = ArchitectAdditionPipeline.build(
         paper_assets_root=Path(input_root), repository_mode="postgres"
     )
-    query = paper_id or (
-        paper_ids[0] if paper_ids else "structured-preprocess-bootstrap"
-    )
+    query = paper_id or (paper_ids[0] if paper_ids else "")
     return pipeline.seed_upstream_authority(
         run_id=run_id,
         query=query,
@@ -2928,10 +2926,10 @@ def _build_structured_phase0_payloads(
                 "section_id": row.primary_text_node_id,
                 "source_type": "section",
                 "chunk_type": row.chunk_type,
-                "text": row.chunk_text,
+                "text": normalize_text_surface(row.chunk_text),
                 "char_start": 0,
-                "char_end": len(row.chunk_text),
-                "word_count": len(row.chunk_text.split()),
+                "char_end": len(normalize_text_surface(row.chunk_text)),
+                "word_count": len(normalize_text_surface(row.chunk_text).split()),
                 "source_ref": {
                     "section_id": row.primary_text_node_id,
                     "merged_section_ids": list(
