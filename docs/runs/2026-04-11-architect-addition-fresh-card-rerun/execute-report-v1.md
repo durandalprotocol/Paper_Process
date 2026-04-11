@@ -64,7 +64,7 @@
   - run manifest 结果：`invalid_run=false`，`blocked_after_phase=null`，`gate_failures=[]`。
 
 ## 6. 本轮 commit hash 与回退点说明
-- 本轮 commit hash：待提交后回填。
+- 本轮 commit hash：`8339b619d831f5a8f1841bc66b4136f2851560d9`
 - 回退点说明：该 commit 包含 fresh run 启动修复、phase0 P0-G02 修复、phase1 final gate 修复、对应测试与 execute 报告；可整体回退本轮实现闭环。
 
 ## 7. 本轮修复的根因与预期消除的下游症状
@@ -80,4 +80,3 @@
   - `P2-G05-honest-sparse-no-candidates`
   - `P3-G01-no-semantic-links`
 - 这说明当前 5 篇 authoritative final claims 没有形成可比的 cross-paper semantic links；本轮没有继续人为放宽 gate，也没有伪造 relation。
-- 本报告写入时 commit hash 尚未回填，提交后需更新为真实 hash。
