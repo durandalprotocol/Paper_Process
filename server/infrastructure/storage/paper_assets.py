@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from io import BytesIO
+import hashlib
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -32,6 +33,12 @@ class PaperAssetWorkspace:
     def parse_manifest_path(self, paper_id: str) -> Path:
         return self.paper_root(paper_id) / "parse" / "parse-artifact-manifest.json"
 
+    def preprocess_root(self, paper_id: str) -> Path:
+        return self.paper_root(paper_id) / "preprocess" / "plugin-prepared"
+
+    def normalized_pdf_path(self, paper_id: str) -> Path:
+        return self.preprocess_root(paper_id) / "normalized" / "input.pdf"
+
     def load_content_payload(self, paper_id: str) -> dict[str, object]:
         return read_json(self.content_json_path(paper_id))
 
@@ -45,6 +52,17 @@ class PaperAssetWorkspace:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(payload)
         return path
+
+    def copy_pdf_to_normalized_path(self, paper_id: str, source_path: Path) -> Path:
+        destination = self.normalized_pdf_path(paper_id)
+        payload = source_path.read_bytes()
+        if destination.exists() and destination.read_bytes() == payload:
+            return destination
+        return self.write_bytes(destination, payload)
+
+    @staticmethod
+    def file_sha256(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
 
     def extract_zip_to_parse_root(self, paper_id: str, zip_bytes: bytes) -> list[str]:
         parse_root = self.parse_root(paper_id)

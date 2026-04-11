@@ -64,6 +64,14 @@ class InMemoryUpstreamAuthorityRepository:
     def upsert_plugin_preprocess_jobs_asset_normalization(
         self, record: PluginPreprocessJobsAssetNormalizationRecord
     ) -> None:
+        stale_keys = [
+            key
+            for key, payload in self._preprocess_jobs.items()
+            if payload.get("run_id") == record.run_id
+            and payload.get("paper_id") == record.paper_id
+        ]
+        for key in stale_keys:
+            self._preprocess_jobs.pop(key, None)
         self._preprocess_jobs[record.preprocess_job_id] = record.to_dict()
 
     def upsert_parse_input_manifests_asset_normalization(
@@ -75,6 +83,18 @@ class InMemoryUpstreamAuthorityRepository:
         self, *, run_id: str, paper_id: str
     ) -> dict[str, object] | None:
         payload = self._input_manifests.get((run_id, paper_id))
+        return dict(payload) if payload else None
+
+    def get_paper_parses_mineru_structured_extraction(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None:
+        payload = self._paper_parses.get(paper_id)
+        return dict(payload) if payload else None
+
+    def get_parse_bundles_mineru_structured_extraction(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None:
+        payload = self._parse_bundles.get(paper_id)
         return dict(payload) if payload else None
 
     def upsert_paper_parses_mineru_structured_extraction(
@@ -342,6 +362,15 @@ class PostgresUpstreamAuthorityRepository:
         with connect_database() as connection, connection.cursor() as cursor:
             cursor.execute(
                 """
+                SELECT preprocess_job_id
+                FROM plugin_preprocess_jobs_asset_normalization
+                WHERE run_id = %s::uuid AND paper_id = %s::uuid
+                """,
+                (payload["run_id"], payload["paper_id"]),
+            )
+            existing = cursor.fetchone()
+            cursor.execute(
+                """
                 INSERT INTO plugin_preprocess_jobs_asset_normalization (
                     preprocess_job_id, run_id, paper_id, inspection_status,
                     reuse_decision, degraded_flags, notes, completed_at
@@ -357,7 +386,7 @@ class PostgresUpstreamAuthorityRepository:
                     completed_at = EXCLUDED.completed_at
                 """,
                 (
-                    payload["preprocess_job_id"],
+                    existing[0] if existing else payload["preprocess_job_id"],
                     payload["run_id"],
                     payload["paper_id"],
                     payload["inspection_status"],
@@ -417,6 +446,36 @@ class PostgresUpstreamAuthorityRepository:
                 WHERE run_id = %s::uuid AND paper_id = %s::uuid
                 """,
                 (run_id, paper_id),
+            )
+            row = cursor.fetchone()
+        return dict(row[0]) if row and row[0] else None
+
+    def get_paper_parses_mineru_structured_extraction(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT row_to_json(t)
+                FROM paper_parses_mineru_structured_extraction AS t
+                WHERE paper_id = %s::uuid
+                """,
+                (paper_id,),
+            )
+            row = cursor.fetchone()
+        return dict(row[0]) if row and row[0] else None
+
+    def get_parse_bundles_mineru_structured_extraction(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT row_to_json(t)
+                FROM parse_bundles_mineru_structured_extraction AS t
+                WHERE paper_id = %s::uuid
+                """,
+                (paper_id,),
             )
             row = cursor.fetchone()
         return dict(row[0]) if row and row[0] else None

@@ -51,6 +51,14 @@ class UpstreamAuthorityRepository(Protocol):
         self, *, run_id: str, paper_id: str
     ) -> dict[str, object] | None: ...
 
+    def get_paper_parses_mineru_structured_extraction(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None: ...
+
+    def get_parse_bundles_mineru_structured_extraction(
+        self, *, paper_id: str
+    ) -> dict[str, object] | None: ...
+
     def upsert_paper_parses_mineru_structured_extraction(
         self, record: PaperParsesMineruStructuredExtractionRecord
     ) -> None: ...

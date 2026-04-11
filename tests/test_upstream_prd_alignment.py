@@ -4,7 +4,10 @@ import unittest
 from pathlib import Path
 
 from server.domain.enums.upstream import ContentFetchStatus
-from server.domain.models.upstream import PaperContentsContentAcquisitionRecord
+from server.domain.models.upstream import (
+    PaperContentsContentAcquisitionRecord,
+    PaperParsesMineruStructuredExtractionRecord,
+)
 from server.infrastructure.clients.mineru_client import MineruClientRouter
 from server.infrastructure.clients.mineru_client import LocalMineruBundleClient
 from server.infrastructure.db.repositories.upstream_authority import (
@@ -86,6 +89,18 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                     provider_payload_ref={},
                 )
             )
+            repository.upsert_paper_parses_mineru_structured_extraction(
+                PaperParsesMineruStructuredExtractionRecord(
+                    id="parse-1",
+                    paper_id=paper_id,
+                    parse_provider="mineru",
+                    parse_task_id="task-1",
+                    parse_batch_id="batch-1",
+                    parse_markdown_ready=True,
+                    parse_structured_ready=False,
+                    workspace_ref=str(parse_root),
+                )
+            )
 
             service = PluginPreprocessService(workspace)
             manifest = service.run(
@@ -108,6 +123,86 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                 payload["parse_authority_required_directories"], ["images"]
             )
             self.assertFalse(payload["parse_reuse_candidate"])
+            self.assertEqual(payload["inspection_status"], "rerun_required")
+            self.assertEqual(payload["reuse_decision"], "parse_required")
+            normalized_pdf = root / str(payload["normalized_pdf_path"])
+            self.assertTrue(normalized_pdf.exists())
+            self.assertEqual(normalized_pdf.read_bytes(), pdf_path.read_bytes())
+
+    def test_preprocess_blocks_when_formal_pdf_object_key_is_missing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-a"
+            workspace = PaperAssetWorkspace(root)
+            fallback_pdf_path = workspace.content_pdf_path(paper_id)
+            fallback_pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            fallback_pdf_path.write_bytes(b"%PDF-1.4 fallback")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository.upsert_paper_contents_content_acquisition(
+                PaperContentsContentAcquisitionRecord(
+                    id="content-1",
+                    paper_id=paper_id,
+                    source_basis="full_text",
+                    abstract_text="demo",
+                    oa_url=None,
+                    pdf_object_key="paper-a/content/missing.pdf",
+                    xml_object_key=None,
+                    fetch_status=ContentFetchStatus.FULL_TEXT_READY,
+                    provider="local",
+                    provider_payload_ref={},
+                )
+            )
+
+            manifest = PluginPreprocessService(workspace).run(
+                run_id="run-1", paper_id=paper_id, repository=repository
+            )
+
+            prepared = repository.get_plugin_prepared_assets_asset_normalization(
+                run_id="run-1", paper_id=paper_id
+            )
+            assert prepared is not None
+            self.assertEqual(prepared["reuse_decision"], "blocked_missing_pdf")
+            self.assertEqual(prepared["degraded_flags"], {"pdf_missing": True})
+            self.assertFalse(prepared["pdf_ready"])
+            self.assertIsNone(prepared["normalized_pdf_path"])
+            self.assertEqual(
+                manifest.manifest_payload["blocking_reason"],
+                "pdf_object_key_missing_or_unreadable",
+            )
+
+    def test_preprocess_job_is_replaced_per_run_and_paper(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paper_id = "paper-a"
+            workspace = PaperAssetWorkspace(root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 demo")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository.upsert_paper_contents_content_acquisition(
+                PaperContentsContentAcquisitionRecord(
+                    id="content-1",
+                    paper_id=paper_id,
+                    source_basis="full_text",
+                    abstract_text="demo",
+                    oa_url=None,
+                    pdf_object_key=str(pdf_path.relative_to(root)),
+                    xml_object_key=None,
+                    fetch_status=ContentFetchStatus.FULL_TEXT_READY,
+                    provider="local",
+                    provider_payload_ref={},
+                )
+            )
+
+            service = PluginPreprocessService(workspace)
+            service.run(run_id="run-1", paper_id=paper_id, repository=repository)
+            service.run(run_id="run-1", paper_id=paper_id, repository=repository)
+
+            jobs = repository.snapshot()["plugin_preprocess_jobs_asset_normalization"]
+            self.assertEqual(len(jobs), 1)
+            self.assertEqual(jobs[0]["inspection_status"], "rerun_required")
 
     def test_parse_reuse_normalizes_manifest_and_updates_status(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

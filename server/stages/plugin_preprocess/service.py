@@ -29,57 +29,94 @@ class PluginPreprocessService:
         )
         if not content_record:
             raise RuntimeError(f"missing_paper_contents:{paper_id}")
-        pdf_path = self.workspace.content_pdf_path(paper_id)
         configured_pdf_path = str(content_record.get("pdf_object_key") or "") or None
-        if configured_pdf_path:
-            configured_path = Path(configured_pdf_path)
-            pdf_path = (
-                configured_path
-                if configured_path.is_absolute()
-                else self.workspace.root / configured_path
+        source_basis = str(content_record.get("source_basis") or "")
+        fetch_status = str(content_record.get("fetch_status") or "")
+        configured_path = self._resolve_pdf_path(configured_pdf_path)
+        fallback_pdf_path = self.workspace.content_pdf_path(paper_id)
+        configured_pdf_exists = bool(configured_path and configured_path.exists())
+        fallback_pdf_exists = fallback_pdf_path.exists()
+        authoritative_pdf_missing = bool(
+            source_basis == "full_text"
+            and fetch_status == "full_text_ready"
+            and (not configured_pdf_path or not configured_pdf_exists)
+        )
+        source_pdf_path = configured_path if configured_pdf_exists else None
+        normalized_pdf_path: str | None = None
+        normalized_pdf_sha256: str | None = None
+        if source_pdf_path:
+            normalized_pdf = self.workspace.copy_pdf_to_normalized_path(
+                paper_id, source_pdf_path
             )
+            normalized_pdf_path = self._relative_or_absolute(normalized_pdf)
+            normalized_pdf_sha256 = self.workspace.file_sha256(normalized_pdf)
         parse_root = self.workspace.parse_root(paper_id)
+        historical_parse = repository.get_paper_parses_mineru_structured_extraction(
+            paper_id=paper_id
+        )
+        historical_bundle = repository.get_parse_bundles_mineru_structured_extraction(
+            paper_id=paper_id
+        )
         bundle_inspection = (
-            self.bundle_client.inspect_bundle(paper_id) if parse_root.exists() else None
+            self.bundle_client.inspect_bundle(paper_id)
+            if historical_parse or historical_bundle or parse_root.exists()
+            else None
         )
         bundle_complete = bool(
             bundle_inspection
             and bundle_inspection.parse_markdown_ready
             and bundle_inspection.parse_structured_ready
         )
-        pdf_ready = pdf_path.exists()
         parse_eligible = bool(
-            pdf_ready
-            and str(content_record.get("source_basis") or "") == "full_text"
-            and str(content_record.get("fetch_status") or "") == "full_text_ready"
+            source_basis == "full_text"
+            and fetch_status == "full_text_ready"
+            and not authoritative_pdf_missing
+            and normalized_pdf_path
         )
         reuse_decision = (
             "reuse_existing_bundle"
-            if parse_eligible and bundle_complete
+            if parse_eligible and historical_parse and bundle_complete
             else "parse_required"
             if parse_eligible
             else "blocked_missing_pdf"
         )
-        degraded_flags = (
-            {"parse_bundle_incomplete": True}
-            if parse_eligible and parse_root.exists() and not bundle_complete
-            else {}
+        inspection_status = (
+            "reuse_ready"
+            if reuse_decision == "reuse_existing_bundle"
+            else "rerun_required"
+            if reuse_decision == "parse_required"
+            else "blocked"
         )
+        degraded_flags: dict[str, bool] = {}
+        if authoritative_pdf_missing:
+            degraded_flags["pdf_missing"] = True
+        if historical_parse and not bundle_complete:
+            degraded_flags["parse_bundle_incomplete"] = True
+        if historical_bundle and not historical_parse:
+            degraded_flags["orphan_parse_bundle_record"] = True
         manifest_payload = {
             "paper_id": paper_id,
-            "source_basis": content_record.get("source_basis"),
-            "fetch_status": content_record.get("fetch_status"),
-            "normalized_pdf_path": (
-                str(pdf_path.relative_to(self.workspace.root))
-                if pdf_ready and pdf_path.is_relative_to(self.workspace.root)
-                else str(pdf_path)
-                if pdf_ready
-                else None
+            "source_basis": source_basis,
+            "fetch_status": fetch_status,
+            "pdf_object_key": configured_pdf_path,
+            "pdf_object_key_exists": configured_pdf_exists,
+            "content_pdf_fallback_path": self._relative_or_absolute(fallback_pdf_path),
+            "content_pdf_fallback_exists": fallback_pdf_exists,
+            "normalized_pdf_path": normalized_pdf_path,
+            "normalized_pdf_sha256": normalized_pdf_sha256,
+            "normalized_asset_root": self._relative_or_absolute(
+                self.workspace.preprocess_root(paper_id)
             ),
-            "normalized_asset_root": str(parse_root.parent),
             "target_parse_root": str(parse_root),
             "parse_eligible": parse_eligible,
-            "parse_reuse_candidate": parse_eligible and bundle_complete,
+            "parse_reuse_candidate": bool(
+                parse_eligible and historical_parse and bundle_complete
+            ),
+            "reuse_decision": reuse_decision,
+            "inspection_status": inspection_status,
+            "blocking_reason": "pdf_object_key_missing_or_unreadable"
+            if authoritative_pdf_missing
+            else None,
             "parse_authority_required_files": [
                 "full.md",
                 "content_list_v2.json",
@@ -90,12 +127,15 @@ class PluginPreprocessService:
                 "model_jsons": "*_model.json",
             },
             "parse_authority_required_directories": ["images"],
+            "historical_parse_record": historical_parse,
+            "historical_parse_bundle_record": historical_bundle,
             "existing_bundle_inspection": (
                 {
                     "parse_markdown_ready": bundle_inspection.parse_markdown_ready,
                     "parse_structured_ready": bundle_inspection.parse_structured_ready,
                     "structured_files": bundle_inspection.structured_files,
                     "files": bundle_inspection.files,
+                    "result_zip_path": bundle_inspection.result_zip_path,
                 }
                 if bundle_inspection
                 else None
@@ -105,15 +145,19 @@ class PluginPreprocessService:
             id=str(uuid4()),
             run_id=run_id,
             paper_id=paper_id,
-            normalized_pdf_path=manifest_payload["normalized_pdf_path"],
+            normalized_pdf_path=normalized_pdf_path,
             normalized_asset_root=manifest_payload["normalized_asset_root"],
-            pdf_ready=pdf_ready,
+            pdf_ready=bool(normalized_pdf_path),
             parse_reuse_candidate=bool(manifest_payload["parse_reuse_candidate"]),
             reuse_decision=reuse_decision,
             preprocess_flags={
-                "asset_root_exists": parse_root.parent.exists(),
-                "source_basis": content_record.get("source_basis"),
-                "fetch_status": content_record.get("fetch_status"),
+                "asset_root_exists": self.workspace.preprocess_root(paper_id).exists(),
+                "source_basis": source_basis,
+                "fetch_status": fetch_status,
+                "pdf_object_key_exists": configured_pdf_exists,
+                "fallback_pdf_exists": fallback_pdf_exists,
+                "historical_parse_record_present": bool(historical_parse),
+                "historical_parse_bundle_present": bool(historical_bundle),
                 "bundle_present": parse_root.exists(),
                 "bundle_complete": bundle_complete,
             },
@@ -125,10 +169,13 @@ class PluginPreprocessService:
             preprocess_job_id=str(uuid4()),
             run_id=run_id,
             paper_id=paper_id,
-            inspection_status="completed",
+            inspection_status=inspection_status,
             reuse_decision=prepared.reuse_decision,
             degraded_flags=prepared.degraded_flags,
-            notes="normalized parse input against DB-backed content and authority checks",
+            notes=(
+                "validated DB-backed pdf_object_key, normalized parser input PDF, "
+                "and checked MinerU parse authority completeness before reuse"
+            ),
             completed_at=prepared.updated_at,
         )
         repository.upsert_plugin_preprocess_jobs_asset_normalization(job)
@@ -143,3 +190,18 @@ class PluginPreprocessService:
         )
         repository.upsert_parse_input_manifests_asset_normalization(input_manifest)
         return input_manifest
+
+    def _resolve_pdf_path(self, configured_pdf_path: str | None) -> Path | None:
+        if not configured_pdf_path:
+            return None
+        configured_path = Path(configured_pdf_path)
+        return (
+            configured_path
+            if configured_path.is_absolute()
+            else self.workspace.root / configured_path
+        )
+
+    def _relative_or_absolute(self, path: Path) -> str:
+        if path.is_relative_to(self.workspace.root):
+            return str(path.relative_to(self.workspace.root))
+        return str(path)
