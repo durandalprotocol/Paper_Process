@@ -53,7 +53,7 @@
 - Parse extraction now normalizes nested MinerU zip layouts into `paper-assets/{paper_id}/parse/mineru/` instead of assuming the archive root is already the authority root.
 
 ## Commit / rollback
-- Commit hash: `bb959bc328348abbd53a5b49b429609ebb19959b`.
+- Implementation commit hash: `cef52bcbb453878cf2af3c4c79942d7193e79948` (`Align PaperParse formal MinerU authority manifest`).
 - Rollback point before this round: `f5d261c67818155afe695d8ce1b63ee7708843d1`.
 
 ## Remaining risks / gaps
