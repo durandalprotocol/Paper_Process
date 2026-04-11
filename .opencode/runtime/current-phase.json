@@ -1,0 +1,28 @@
+{
+  "workflow": "execute-audit",
+  "phase": "executing",
+  "task_topic": "upstream-prd-alignment",
+  "prd_paths": [
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/index.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/acceptance-standards.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/shared-semantics.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/object-lifecycle-table.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PSQL-Schema-Registry.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PaperIntake/index.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PaperIntake/PaperIntake-paper-retrieval.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PaperIntake/PaperIntake-content-acquisition.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PluginPreprocess/index.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PluginPreprocess/PluginPreprocess-asset-normalization.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PaperParse/index.md",
+    "/home/porter/codebase/paper/paper_process/human_input_doc/2026-04-01-architect-addition/PaperParse/PaperParse-mineru-structured-extraction.md"
+  ],
+  "execute_report_path": "/home/porter/codebase/paper/paper_process/docs/runs/2026-04-11-upstream-prd-alignment/execute-report-v1.md",
+  "audit_report_path": null,
+  "diagnosis_report_path": null,
+  "latest_blocking_issues": [],
+  "last_commit_hash": "e43718417f73b0f38edd0bce243b1b03ae3e1f23",
+  "allowed_next_agents": [
+    "python",
+    "python-execute"
+  ]
+}
