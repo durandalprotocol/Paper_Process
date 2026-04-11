@@ -1363,9 +1363,12 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     section_type = str(claim.get("section_type") or "OTHER").upper()
     claim_type = str(claim.get("claim_type") or "")
     claim_role = str(claim.get("claim_role") or "")
+    paper_genre = str(claim.get("paper_genre") or "")
+    granularity_level = str(claim.get("granularity_level") or "")
     source_scope = str(claim.get("source_scope") or SOURCE_SCOPE_CURRENT)
     score = float(claim.get("score", 0.0) or 0.0)
     semantics = extract_relation_semantics(claim)
+    surface_role = str(semantics.get("surface_role") or "outcome")
     normalized_drugs = semantics.get("normalized_drugs", [])
     outcome_anchors = semantics.get("outcome_anchors", [])
     topic_terms = semantics.get("topic_terms", [])
@@ -1432,6 +1435,24 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "automate messaging",
         }
     )
+    protocol_or_method_planning_claim = claim_role in {
+        CLAIM_ROLE_METHOD_DESIGN,
+        CLAIM_ROLE_OBJECTIVE,
+        CLAIM_ROLE_HYPOTHESIS,
+        CLAIM_ROLE_STAT_PLAN,
+    } or (
+        paper_genre == PAPER_GENRE_PROTOCOL
+        and (
+            surface_role == "method"
+            or granularity_level
+            in {
+                GRANULARITY_ASSUMPTION,
+                GRANULARITY_DETAIL,
+                GRANULARITY_OVERVIEW,
+                GRANULARITY_SCHEDULE,
+            }
+        )
+    )
     report_facing_surface = relation_facing_section or (
         summary_surface_section
         and observed_result_signal
@@ -1481,6 +1502,17 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "relation_authority_reason": "non_comparable_limitation_or_logistics_claim",
             "relation_authority_explanation": (
                 "This FinalClaim stays on the paper-local final/report surface, but it is limitation/logistics/meta content rather than a comparable cross-paper relation unit, so it is excluded from authoritative synthesis."
+            ),
+        }
+    if protocol_or_method_planning_claim:
+        return {
+            "relation_authority_included": False,
+            "relation_authority_lane": "excluded",
+            "relation_authority_phase2_reviewable": False,
+            "relation_authority_category": "safe_to_exclude_from_cross_paper",
+            "relation_authority_reason": "protocol_or_method_planning_claim",
+            "relation_authority_explanation": (
+                "This FinalClaim belongs to protocol/method/statistical-planning surface rather than report-facing cross-paper synthesis, so it is intentionally removed from the authoritative denominator."
             ),
         }
     if strong_authoritative_surface:

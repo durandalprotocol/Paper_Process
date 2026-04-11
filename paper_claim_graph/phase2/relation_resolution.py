@@ -141,6 +141,7 @@ DRUG_ALIASES = {
     "bupropion plus naltrexone": "bupropion/naltrexone",
     "dapaglifozin": "dapagliflozin",
     "dapagliflozin": "dapagliflozin",
+    "dulaglutide": "dulaglutide",
     "empagliflozine": "empagliflozin",
     "empagliflozin": "empagliflozin",
     "glp-1": "GLP-1 receptor agonists",
@@ -151,6 +152,8 @@ DRUG_ALIASES = {
     "glp-1 ra": "GLP-1 receptor agonists",
     "glp-1 receptor agonist": "GLP-1 receptor agonists",
     "glp-1 receptor agonists": "GLP-1 receptor agonists",
+    "liraglutide": "liraglutide",
+    "mazdutide": "mazdutide",
     "naltrexone": "naltrexone",
     "naltrexone plus bupropion": "bupropion/naltrexone",
     "obesity medications": "anti-obesity medications",
@@ -172,12 +175,15 @@ DRUG_TEXT_PATTERNS = {
         re.IGNORECASE,
     ),
     "dapagliflozin": re.compile(r"\bdapagliflozin\b", re.IGNORECASE),
+    "dulaglutide": re.compile(r"\bdulaglutide\b", re.IGNORECASE),
     "empagliflozin": re.compile(r"\bempagliflozin\b", re.IGNORECASE),
     "SGLT2 inhibitors": re.compile(r"\bsglt2(?:[\s\-]?inhibitors?)?\b", re.IGNORECASE),
     "GLP-1 receptor agonists": re.compile(
         r"\bglp[\s\-]?1(?:\s+receptor\s+agonists?|\s+ras?|\s+based\s+agents?)?\b",
         re.IGNORECASE,
     ),
+    "liraglutide": re.compile(r"\bliraglutide\b", re.IGNORECASE),
+    "mazdutide": re.compile(r"\bmazdutide\b", re.IGNORECASE),
     "naltrexone": re.compile(r"\bnaltrexone\b", re.IGNORECASE),
     "placebo": re.compile(r"\bplacebo\b", re.IGNORECASE),
     "semaglutide": re.compile(r"\bsemaglutide\b", re.IGNORECASE),
@@ -189,7 +195,10 @@ THERAPY_CLASS_EXPANSIONS = {
     "bupropion": ["anti-obesity medications"],
     "bupropion/naltrexone": ["anti-obesity medications"],
     "dapagliflozin": ["SGLT2 inhibitors"],
+    "dulaglutide": ["GLP-1 receptor agonists", "anti-obesity medications"],
     "empagliflozin": ["SGLT2 inhibitors"],
+    "liraglutide": ["GLP-1 receptor agonists", "anti-obesity medications"],
+    "mazdutide": ["anti-obesity medications"],
     "naltrexone": ["anti-obesity medications"],
     "semaglutide": ["GLP-1 receptor agonists", "anti-obesity medications"],
     "setmelanotide": ["anti-obesity medications"],
@@ -239,7 +248,7 @@ GENERIC_REVIEW_TOPICS = {
 OUTCOME_ANCHOR_PATTERNS = {
     "adherence": re.compile(r"\badherence\b", re.IGNORECASE),
     "adverse_events": re.compile(
-        r"adverse events?|tolerability|treatment-emergent adverse|teae|trae|discontinuation due to adverse",
+        r"adverse events?|tolerability|treatment-emergent adverse|teae|trae|discontinuation due to adverse|nausea|vomiting",
         re.IGNORECASE,
     ),
     "blood_pressure": re.compile(
@@ -279,7 +288,8 @@ OUTCOME_ANCHOR_PATTERNS = {
         r"\bhba1c\b|\bglycemic\b|\bglucose\b", re.IGNORECASE
     ),
     "weight_loss": re.compile(
-        r"weight loss|body weight|\bbmi\b|obesity", re.IGNORECASE
+        r"weight loss|weight reduction|reduce weight|reduced weight|lost weight|body weight|\bbmi\b|obesity",
+        re.IGNORECASE,
     ),
 }
 TOPIC_TERM_PATTERNS = {
@@ -364,6 +374,11 @@ RECOMMENDATION_CLAIM_PATTERNS = [
 METHOD_CLAIM_PATTERNS = [
     re.compile(pattern, re.IGNORECASE)
     for pattern in [
+        r"\bestimated sample size\b",
+        r"\bsample size\b",
+        r"\bprespecified secondary outcomes?\b",
+        r"\bprimary endpoint\b",
+        r"\bsecondary outcomes? include\b",
         r"\bmeta-analysis included\b",
         r"\bincluded randomized\b",
         r"\bdouble-blind\b",
@@ -371,7 +386,6 @@ METHOD_CLAIM_PATTERNS = [
         r"\bparallel-group\b",
         r"\bclinical trials?\b",
         r"\bevaluating the efficacy and safety\b",
-        r"\bversus placebo\b",
         r"\bstandard of care\b",
         r"\bdefined as\b",
         r"\bdraft guidance\b",
@@ -449,6 +463,7 @@ def _extract_relation_semantic_drugs(
     lower_text = text.lower()
     for drug_name in list(canonical_drugs):
         for therapy_class in THERAPY_CLASS_EXPANSIONS.get(drug_name, []):
+            therapy_classes.add(therapy_class)
             if therapy_class.lower() in lower_text:
                 therapy_classes.add(therapy_class)
 
@@ -456,12 +471,24 @@ def _extract_relation_semantic_drugs(
 
 
 def _relation_surface_text(claim: dict[str, Any]) -> str:
-    return str(claim.get("claim_text") or "")
+    return " ".join(
+        str(fragment)
+        for fragment in (claim.get("claim_text") or "", claim.get("exact_quote") or "")
+        if str(fragment).strip()
+    )
 
 
 def _claim_surface_role(claim: dict[str, Any], text: str) -> str:
     lowered = text.lower()
     claim_type = str(claim.get("claim_type") or "")
+    claim_role = str(claim.get("claim_role") or "")
+    if claim_role in {
+        "paper_method_design",
+        "paper_objective",
+        "paper_hypothesis",
+        "paper_statistical_plan",
+    }:
+        return "method"
     if claim_type in {"methodological", "limitation", "gap"}:
         return "method"
     if any(pattern.search(lowered) for pattern in METHOD_CLAIM_PATTERNS):
@@ -501,7 +528,7 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
         requested_theme_bucket
         if requested_theme_bucket
         and requested_theme_bucket not in GENERIC_THEME_BUCKETS
-        and requested_theme_bucket.replace("_", " ") in surface_text.lower()
+        and requested_theme_bucket.replace("_", " ") in normalized_text
         else _theme_bucket(claim, tokens, semantic_drugs, outcome_anchors, topic_terms)
     )
     return {
@@ -1048,6 +1075,12 @@ def explain_candidate_seed(
         same_theme or token_overlap >= 0.12 or sequence_score >= 0.3
     ):
         blocked_reason = ""
+    elif (
+        left_role == right_role == "outcome"
+        and same_theme
+        and (shared_drugs or sequence_score >= 0.4 or token_overlap >= 0.08)
+    ):
+        blocked_reason = ""
     elif shared_anchors and (
         same_theme or token_overlap >= 0.08 or sequence_score >= 0.15
     ):
@@ -1144,7 +1177,18 @@ def relation_supports_cluster_link(
     viable, detail = explain_relation_viability(left, right)
     if not viable:
         return False
-    return bool(detail["shared_drugs"] or detail["shared_anchors"])
+    return bool(
+        detail["shared_drugs"]
+        or detail["shared_anchors"]
+        or (
+            bool(detail.get("same_theme"))
+            and left.get("surface_role") == right.get("surface_role") == "outcome"
+            and (
+                float(detail.get("sequence_score") or 0.0) >= 0.4
+                or float(detail.get("topic_overlap") or 0.0) >= 0.1
+            )
+        )
+    )
 
 
 def score_claim_pair(left: dict[str, Any], right: dict[str, Any]) -> float:
