@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-from .relation_resolution import build_claim_record, normalize_drug_name
+from paper_claim_graph.relation_contract import build_claim_record, normalize_drug_name
 
 EVIDENCE_TYPE_WEIGHTS = {
     "statistical": 1.0,

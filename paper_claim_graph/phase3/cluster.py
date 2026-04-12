@@ -5,10 +5,10 @@ from statistics import mean
 from typing import Any
 
 from paper_claim_graph.phase2.relation_resolution import (
-    build_claim_record,
     explain_relation_viability,
     relation_supports_cluster_link,
 )
+from paper_claim_graph.relation_contract import build_claim_record
 
 REJECT_LABELS = {
     "research",

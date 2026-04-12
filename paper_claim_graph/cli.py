@@ -56,7 +56,6 @@ from paper_claim_graph.phase1.extract_evidence import extract_evidences
 from paper_claim_graph.phase2.build_graph import build_graph
 from paper_claim_graph.phase2.confidence import build_confidence
 from paper_claim_graph.phase2.relation_resolution import (
-    build_claim_record,
     explain_candidate_seed,
     explain_relation_viability,
     resolve_cross_paper_relations,
@@ -75,6 +74,7 @@ from paper_claim_graph.phase3.review_report import build_review_report
 from paper_claim_graph.providers.llm_router import resolve_llm_route
 from paper_claim_graph.providers.llm_router import build_llm_tier_route
 from paper_claim_graph.providers.ocr_router import resolve_ocr_route
+from paper_claim_graph.relation_contract import build_claim_record
 from paper_claim_graph.run_manifest import (
     create_manifest,
     ensure_run_workspace,

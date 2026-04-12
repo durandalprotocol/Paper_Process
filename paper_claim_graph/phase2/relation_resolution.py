@@ -16,6 +16,12 @@ from paper_claim_graph.providers.openai_compatible import (
     ProviderCallError,
     call_chat_json as call_openai_chat_json,
 )
+from paper_claim_graph.relation_contract import (
+    RELATION_AUTHORITY_LANE_DEFAULTS as SHARED_RELATION_AUTHORITY_LANE_DEFAULTS,
+    build_claim_record as shared_build_claim_record,
+    claim_has_population_profile_surface as shared_claim_has_population_profile_surface,
+    extract_relation_semantics as shared_extract_relation_semantics,
+)
 
 VALID_RELATIONS = {"AGREE", "CONTRADICT", "REFINE", "INDEPENDENT"}
 RELATION_AUTHORITY_LANE_DEFAULTS = {
@@ -1059,6 +1065,12 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         ),
         "eligible": claim_is_eligible_for_cross_paper(authoritative_claim, semantics),
     }
+
+
+RELATION_AUTHORITY_LANE_DEFAULTS = SHARED_RELATION_AUTHORITY_LANE_DEFAULTS
+claim_has_population_profile_surface = shared_claim_has_population_profile_surface
+extract_relation_semantics = shared_extract_relation_semantics
+build_claim_record = shared_build_claim_record
 
 
 def _jaccard(left: set[str], right: set[str]) -> float:

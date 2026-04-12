@@ -23,7 +23,7 @@ from paper_claim_graph.controlled_enums import (
     normalize_claim_type,
 )
 from paper_claim_graph.phase1.extract_entities import extract_entities
-from paper_claim_graph.phase2.relation_resolution import (
+from paper_claim_graph.relation_contract import (
     build_claim_record,
     claim_has_population_profile_surface,
     extract_relation_semantics,
