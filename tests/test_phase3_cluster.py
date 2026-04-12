@@ -1,6 +1,7 @@
 import unittest
 
 from paper_claim_graph.phase3.cluster import build_clusters
+from paper_claim_graph.phase3.final_output import build_final_output
 
 
 class Phase3ClusterTests(unittest.TestCase):
@@ -133,6 +134,26 @@ class Phase3ClusterTests(unittest.TestCase):
         )
         self.assertEqual(
             clusters["gate_summary"]["authoritative_linked_claim_ids"],
+            ["paper-a:final:014", "paper-b:final:003"],
+        )
+
+        final_output = build_final_output(
+            run_id="run-test",
+            generated_at="2026-04-12T00:00:00Z",
+            manifest=manifest,
+            claims_by_paper=claims_by_paper,
+            evidences_by_paper={"paper-a": {"items": []}, "paper-b": {"items": []}},
+            entities_by_paper={"paper-a": {"items": []}, "paper-b": {"items": []}},
+            relations=relations,
+            confidence=confidence,
+            clusters=clusters,
+            matrix={"rows": [], "summary": {"row_count": 0, "column_count": 2}},
+            report={"controversies": [], "degraded": False},
+            review_report={"summary": {"claims_without_evidence_count": 0}},
+        )
+        self.assertEqual(final_output["summary"]["claims_without_cluster_count"], 0)
+        self.assertEqual(
+            [item["claim_id"] for item in final_output["claims"]],
             ["paper-a:final:014", "paper-b:final:003"],
         )
 

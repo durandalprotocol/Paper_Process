@@ -4,6 +4,7 @@ from collections import defaultdict
 from typing import Any
 
 from paper_claim_graph.controlled_enums import normalize_entity_type
+from paper_claim_graph.relation_contract import build_claim_record
 
 
 def _normalize_entity_payload(entity: dict[str, Any]) -> dict[str, Any]:
@@ -77,7 +78,10 @@ def build_final_output(
     for paper in manifest["papers"]:
         paper_id = paper["paper_id"]
         for item in claims_by_paper[paper_id].get("items", []):
-            if str(item.get("claim_text") or "").strip():
+            record = build_claim_record(paper_id, item)
+            if str(item.get("claim_text") or "").strip() and record.get(
+                "relation_authority_included"
+            ):
                 authoritative_claim_ids.add(str(item.get("claim_id") or ""))
     evidence_ids_by_claim: defaultdict[str, list[str]] = defaultdict(list)
     entity_ids_by_claim: defaultdict[str, list[str]] = defaultdict(list)
