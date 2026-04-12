@@ -4,94 +4,102 @@
 - diagnosis 主计划：`/home/porter/codebase/paper/paper_process/docs/runs/2026-04-12-t2dm-glycemic-target-controversy/diagnosis-report-v6.md`
 - audit：`/home/porter/codebase/paper/paper_process/docs/runs/2026-04-12-t2dm-glycemic-target-controversy/audit-report-v6.md`
 - 上轮 execute：`/home/porter/codebase/paper/paper_process/docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v6.md`
-- 本轮 blocking issue：`A4-B3 relation/confidence/cluster/matrix/controversy still relies on heuristic semantic judgment and produces invalid agreement/contradiction/controversy formal objects`
+- 用户目标：继续修复 `A4-B3`，保持 `FinalClaimExtract -> ClaimRelationBuild -> ReportAssemble` 正式边界，不重开已关闭的 `A4-B2`。
 
 ## 2. PRD 约束确认
-- L0 `index.md` §数据库是唯一正式转递源、§全局数据流：本轮只修 `final_claims/final_evidences/entity_registry -> graph -> relation -> confidence -> cluster -> matrix -> controversy -> final report` 正式链，不用 runs/脚本替代正式对象。
-- L3 `PSQL-Schema-Registry.md` §`cross_paper_relations_cross_paper_relation_judgement` / §`confidence_scores_confidence_propagation`：relation 必须写出可传播的 `dimension_comparison`；confidence 必须依据正式 relation payload 解释传播。
-- L5 `acceptance-standards.md` §4.1/§4.3/§4.4：relation 不能再由 shared outcome / token overlap / polarity 启发式直接充当语义判断。
-- L5 `acceptance-standards.md` §5.3：confidence 必须能点名 relation id、传播强度、下降原因。
-- L5 `acceptance-standards.md` §6.2/§6.3/§6.4/§8.2：matrix/controversy 必须是 relation formal set 的可回链视图，不能再出现 `stance_basis=null` 或假 controversy。
-- L6 `ClaimRelationBuild/index.md` §正式传递原则 + L6 `ReportAssemble/index.md` §交付条件：下游视图只能消费当前 relation/confidence active formal set。
-- L7 `ClaimRelationBuild-cross-paper-relation-judgement.md` §核心任务/§质量要求：先过滤明显无关 pair，再做 semantic relation judgement；解释必须可复核。
-- L7 `ClaimRelationBuild-confidence-propagation.md` §核心任务：按 edge 权重和 relation 传播，不允许缺失字段落默认主路径。
-- L7 `ReportAssemble-comparison-matrix-building.md` §核心任务/§质量要求：每个 matrix cell 必须保留可回链 basis。
+- L0 `index.md` §全局正式原则：数据库是唯一正式转递源；本轮验证继续只以 DB formal objects 为准。
+- L2 `object-lifecycle-table.md` §ClaimRelationBuild / §ReportAssemble：`cross_paper_relations_cross_paper_relation_judgement -> confidence_scores_confidence_propagation -> claim_clusters_claim_cluster_building -> comparison_matrix_comparison_matrix_building -> controversy_reports_controversy_report_writing` 必须是同一正式对象链。
+- L3 `PSQL-Schema-Registry.md` §cross_paper_relations / §confidence_scores：relation 必须提供足够 payload 给 confidence 和 report 消费，matrix / controversy 必须是 formal payload 的视图。
+- L5 `acceptance-standards.md` §4.1/§4.3/§4.4：不能再由 shared outcome / token overlap 主导关系误判。
+- L5 `acceptance-standards.md` §5.3：confidence explanation 必须指向真实 relation ids 与传播来源。
+- L5 `acceptance-standards.md` §6.1/§6.2/§6.3/§6.4/§8.1/§8.2：cluster / matrix / controversy 必须围绕真实 relation set，可回链、彼此一致。
+- L6 `ClaimRelationBuild/index.md` §正式传递原则：ReportAssemble 只能消费 graph / relation / confidence 正式输入。
+- L6 `ReportAssemble/index.md` §交付条件：matrix、controversy、final report 之间不能自相矛盾；每个结论块都要回链到正式对象。
+- L7 `ReportAssemble-claim-cluster-building.md` §核心任务：cluster 只能基于正式关系构造，并保留可审计 basis。
+- L7 `ReportAssemble-comparison-matrix-building.md` §核心任务/§质量要求：每个 matrix cell 都要有 stance mapping，不能无 relation 默认 support。
+- L7 `ReportAssemble-controversy-report-writing.md` §核心任务/§质量要求：controversy 只能汇总真实 contradiction group，不得用模板 fallback 伪造 side A/B。
 
 ## 3. 改动清单
 
 | 文件路径 | 改动类型 | 改动摘要 | PRD 依据 | 当前行数 | 行数预算状态 |
 |---|---|---|---|---:|---|
-| `server/stages/claim_relation_build/cross_paper_relation_judgement.py` | 修改 | 把 relation candidate 与 same-question judgement 改为 authoritative comparable surface + formal basis 强度判定，并写出 `basis_strength/question_fit/overlap_score/basis_evidence` | L5 §4.1/§4.3/§4.4；L7 `ClaimRelationBuild-cross-paper-relation-judgement.md` §核心任务/§质量要求 | 452 | ✅ 安全 |
-| `server/stages/claim_relation_build/confidence_propagation.py` | 修改 | 让 confidence 权重真实消费 relation formal payload，并在 explanation 中点名 relation ids、weight、question signature | L3 `PSQL-Schema-Registry.md` §confidence；L5 §5.3；L7 `ClaimRelationBuild-confidence-propagation.md` | 203 | ✅ 安全 |
-| `server/stages/report_assemble/comparison_matrix_building.py` | 修改 | 移除 `side_map` 缺省 stance 主路径，改为 relation-path basis 生成 stance，并正式写出 `stance_basis` | L5 §6.2/§8.2；L7 `ReportAssemble-comparison-matrix-building.md` | 203 | ✅ 安全 |
-| `server/stages/report_assemble/controversy_report_writing.py` | 修改 | 让 controversy resolution 聚合全部 contradiction relation 的 formal basis，而不是取第一条模板理由 | L5 §6.3/§6.4；L7 `ReportAssemble-controversy-report-writing.md` | 182 | ✅ 安全 |
-| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v7.md` | 新增 | 记录本轮正式执行、验证与 audit 复核对象 | L0 `index.md` §数据库是唯一正式转递源；L5 §8.1/§8.2 | 0* | ✅ 安全 |
-
-`*` 本文件行数以最终写入结果为准，不进入程序源码预算风险。
+| `server/stages/report_assemble/claim_cluster_building.py` | 修改 | 为 cluster 写入 `claim_basis` 与 `side_basis`，把每个 member 的 stance/path/relation_ids 显式固化为 formal payload | L6 `ReportAssemble/index.md` §交付条件；L7 `ReportAssemble-claim-cluster-building.md` §核心任务；L5 §6.1/§8.1/§8.2 | 354 | ✅ 安全 |
+| `server/stages/report_assemble/controversy_report_writing.py` | 修改 | controversy side A/B 改为只消费 cluster `side_basis`，删除 contradiction fallback side 推断 | L7 `ReportAssemble-controversy-report-writing.md` §核心任务/§质量要求；L5 §6.3/§6.4/§8.2 | 157 | ✅ 安全 |
+| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v7.md` | 新增 | 记录本轮 execute 输入、改动、验证与 audit 抽查对象 | AGENTS.md execute 输出要求；L0 `index.md` §文档引用规则 | 0 | ✅ 安全 |
 
 ## 4. PRD 对齐说明
-- `cross_paper_relation_judgement.py`
-  - 对齐要求：L7 规定 relation 必须是 candidate 初筛后再做 semantic judgement；L5 禁止把 shared outcome/token overlap 当正式语义裁决。
-  - 实现方式：本轮把 `relation_authority_included=false` 的 recommendation/population-profile triage claim 从 authoritative denominator 排除；只对 `authoritative_pair + comparable_surface + explicit_same_question + non-generic question_signature` 的 pair 进入 formal relation；`dimension_comparison` 现在显式写 `basis_strength/question_fit/overlap_score/basis_evidence/left_authority/right_authority`。
-  - 结果：错误 relation `88508a72-...`、`c4bd44e5-...` 已不再生成。
-
-- `confidence_propagation.py`
-  - 对齐要求：L3/L7 要求 confidence 真实消费 relation formal payload，而不是缺失字段默认权重。
-  - 实现方式：`_relation_weight()` 改为使用 `overlap_score + basis_strength + question_fit` 计算语义传播强度；`score_explanation` 明确输出 relation id、weight、question signature。
-
-- `comparison_matrix_building.py`
-  - 对齐要求：L7 要求 matrix cell 必须能回链到 claim mapping；L5 禁止 null basis。
-  - 实现方式：每个 paper × cluster row 都写 `stance_basis`，其中包含 `anchor_claim_id / claim_paths / relation_ids / path_claim_ids`；无 member claim 时也写出 `basis_type=no_member_claim_for_paper`，不再返回 null。
+- `claim_cluster_building.py`
+  - 对应 PRD：L7 `ReportAssemble-claim-cluster-building.md` §核心任务；L5 §6.1/§8.1/§8.2。
+  - 实现方式：cluster 现在额外固化 `claim_basis`（anchor / positive relation path / contradiction relation path）和 `side_basis`（side_a / side_b / unknown 的 claim_ids 与 relation_ids），把 cluster member 为何属于该簇、为何属于某一 side 的依据直接挂到正式 payload 上，而不是只留 `side_map` 这种不可审计压缩状态。
 
 - `controversy_report_writing.py`
-  - 对齐要求：L7/L5 要求 controversy 必须建立在真实 contradiction group 上，resolution 需要给出可审查差异。
-  - 实现方式：resolution 改为聚合全部 contradiction relation 的 `semantic_anchor + basis_evidence + difference_reasons`；当本轮 positive run 已不存在真实 contradiction group 时，正式 controversy 对象计数为 0，而不是继续保留假 controversy。
+  - 对应 PRD：L7 `ReportAssemble-controversy-report-writing.md` §核心任务/§质量要求；L5 §6.3/§6.4/§8.2。
+  - 实现方式：controversy side 只从 cluster `side_basis` 提取，不再在 report 侧用 contradiction rows 二次猜 side。这样 controversy narrative 只会消费已在 cluster formal payload 中注册的 stance basis，避免 report 层重新发明一套语义。
+
+- 本轮未新增 relation / confidence 代码变更
+  - 对应背景：diagnosis-v6 Step 1/2 要求的 relation semantic boundary 与 confidence formal payload 已存在于当前代码状态，并在本轮 authoritative positive validation 中被真实验证：原错误 relation `88508a72-...` / `c4bd44e5-...` 已不再生成，confidence explanation 直接点名新的 relation ids。
+  - 本轮执行选择：不重开 `A4-B2`，也不对已满足本轮验证目标的 relation / confidence 代码再做无依据扰动；本轮专注修复 diagnosis-v6 Step 3 剩余的 report traceability 问题。
 
 ## 5. 文件结构确认
-- 本轮代码改动全部位于 L4 允许的 `server/stages/...` 层，未新增兼容层、测试层或非法目录。
-- 被修改源码文件均远低于 1000 行硬上限；最大文件 `cross_paper_relation_judgement.py` 为 452 行。
+- 本轮改动文件都位于 L4 允许层级：`server/stages/report_assemble/` 与 `docs/runs/`。
+- 当前行数：
+  - `server/stages/report_assemble/claim_cluster_building.py`：354
+  - `server/stages/report_assemble/controversy_report_writing.py`：157
+- 关联验证文件当前行数（本轮未修改，但直接复用验证）：
+  - `server/stages/claim_relation_build/cross_paper_relation_judgement.py`：452
+  - `server/stages/claim_relation_build/confidence_propagation.py`：203
+  - `server/stages/report_assemble/comparison_matrix_building.py`：203
+- 以上文件均未接近 L4 的 1000 行上限，也未引入新目录、兼容层或测试层。
 
 ## 6. 验证结果
 
-### 6.1 语法/装配验证
-- 命令：`python -m compileall server scripts`
+### 6.1 编译验证
+- 命令：`python -m compileall server/stages/claim_relation_build server/stages/report_assemble scripts/rebuild_relation_report_validation.py`
 - 结果：通过。
-- 覆盖：本轮 relation/confidence/report 代码可被真实解释执行。
-- 未覆盖：不证明 formal 语义正确性，仍需 DB run 验证。
+- 覆盖：验证本轮涉及的 `ClaimRelationBuild / ReportAssemble / validation script` 可被真实解释执行。
+- 未覆盖：不证明 formal object 语义正确，仍需 DB run 验证。
 
-### 6.2 negative-control verification
-- 命令：`python -m server.orchestrator.entrypoint run-topic --run-id 54567890-1234-4234-8234-1234567890ab --query "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理" --paper-limit 10`
-- 关键输出：`matched_papers=10`；`final_claims_semantic_deduplication=0`；`cross_paper_relations_cross_paper_relation_judgement=0`；`claim_clusters_claim_cluster_building=0`；`comparison_matrix_comparison_matrix_building=0`；`controversy_reports_controversy_report_writing=0`。
-- 覆盖 PRD：L5 §0.5/§8.2；证明 abstract-only gate 未放宽，A4-B2 已关闭项未回退。
-- 未覆盖：不提供非空 relation 正向语义验证。
-
-### 6.3 authoritative positive verification
+### 6.2 authoritative positive validation
 - 命令：`python scripts/rebuild_relation_report_validation.py --source-run-id 7fd8bf66-7365-46b8-a0bc-9cb159c4cd2c --target-run-id 74567890-1234-4234-8234-1234567890ab`
-- 关键输出：`paper_count=5`；`final_claims=17`；`relations=2`；`confidence_scores=17`；`clusters=15`；`matrix_rows=75`；`controversies=0`。
+- 关键输出：`paper_count=5`、`final_claims=17`、`relations=2`、`confidence_scores=17`、`clusters=15`、`matrix_rows=75`、`controversies=0`。
 - 关键 formal 结果：
-  - 旧错误 relation `88508a72-2bdc-415b-bf1b-48dd670870fb`：0 行。
-  - 旧错误 relation `c4bd44e5-fd43-41c8-90a0-ecb24e76c5d6`：0 行。
-  - 旧错误 cluster `485bae4c-e5da-4381-8022-bf54e42c09cc`：0 行。
-  - 新 authoritative relation ids：`8e150301-0bd5-44b0-ad5d-340734f44d72`、`c3ed0fea-4b60-43c8-892a-956a8eb0cc99`。
-  - 新 consensus cluster id：`d4031c34-4f97-4012-8927-75fe2857a28b`。
-  - 该 cluster 的 matrix rows 具备非空 `stance_basis`，例如：`775db46a-e41d-47e2-a036-29606841e12d`、`d3f87470-d5ba-4124-9b97-c02770ebfd3a`。
-  - target claim `d93e9a5b-ccfd-4beb-bb50-9990b9176da3:final:003` 的 confidence row `10fe6400-a652-4e11-bcee-34e36e42763a` 已在 `score_explanation` 中点名 relation ids、weights、question signatures。
-- 覆盖 PRD：L5 §4.1/§4.3/§4.4/§5.3/§6.2/§8.2；L7 relation/confidence/matrix 模块要求。
-- 未覆盖：当前 topic 本身仍是 abstract-only，所以上述 positive run 证明的是 formal 实现链，不是当前 topic 的最终研究结论。
+  - 旧误判 relation `88508a72-2bdc-415b-bf1b-48dd670870fb`、`c4bd44e5-fd43-41c8-90a0-ecb24e76c5d6` 已不存在。
+  - 旧假 controversy cluster `485bae4c-e5da-4381-8022-bf54e42c09cc` 已不存在。
+  - 当前应抽查 relation ids：
+    - `deef1edb-9169-40f1-a538-13bd6ca2d3d0` (`REFINE`, `6b096...:final:014` ↔ `d93e...:final:003`)
+    - `f9c6cc8d-9221-4b81-99b8-0d4de332be04` (`REFINE`, `6b096...:final:011` ↔ `d93e...:final:003`)
+  - 当前应抽查 cluster id：`b316554b-8cfe-4337-a88f-c92faeb29be6`
+  - 当前应抽查 matrix row ids：
+    - `af23629d-0166-4799-9713-34c5eb70ad02`（`6b096...`，`stance=refine`，`stance_basis` 带两条 relation path）
+    - `cda42bc5-efab-4226-8985-7ac960dc2884`（anchor paper `d93e...`，`stance=support`，`stance_basis`=anchor claim）
+    - `9e822d65-6c34-4235-b3a9-63dbd9777816`（`047df...`，`stance=not_addressed`，`stance_basis`=`no_member_claim_for_paper`）
+  - controversy ids：**无**（当前 authoritative positive run 不再产出 formal contradiction group）。
+  - confidence 抽查：
+    - `6b096...:final:011` explanation 显式引用 relation `f9c6cc8d-9221-4b81-99b8-0d4de332be04`
+    - `6b096...:final:014` explanation 显式引用 relation `deef1edb-9169-40f1-a538-13bd6ca2d3d0`
+    - `d93e...:final:003` explanation 同时引用上述两条 relation ids
+- 覆盖：diagnosis-v6 Step 1/2/3/4 的正式对象核查；L5 §4.1/§5.3/§6.1/§6.2/§6.3/§6.4/§8.1/§8.2。
+- 未覆盖：这不是当前中文 topic 的正式研究结论，只是 authoritative full-text formal validation run。
+
+### 6.3 negative-control topic validation
+- 命令：`python -m server.orchestrator.entrypoint run-topic --run-id 54567890-1234-4234-8234-1234567890ab --query "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理" --paper-limit 10`
+- 关键输出：`matched_papers=10`，`final_claims=0`，`relations=0`，`clusters=0`，`matrix=0`，`controversies=0`。
+- 覆盖：继续证明 A4-B2 未回退，且 abstract-only gate 没有被放宽；L5 §0.5/§8.1/§8.2。
+- 未覆盖：仍然不能直接证明当前 topic 的 non-empty authoritative final，因为该 topic 本轮仍是 abstract-only negative control。
 
 ## 7. commit 记录
-- `0423a61` — `Rebuild A4-B3 relation semantics for formal report chain`
+- `dd87e60` — `Trace A4-B3 report views to formal relation basis`
 
 ## 8. 已解决的 blocking issues
-- `A4-B3`
-  - 已修主根因：relation 不再把 triage reviewable recommendation / population-profile claim 混入 authoritative denominator，也不再仅靠 shared outcome / token overlap 判同题。
-  - 已修下游症状：confidence 已消费正式 relation payload；matrix 已具备非空 `stance_basis`；旧假 controversy cluster/object 已消失。
+- `A4-B3 relation/confidence/cluster/matrix/controversy still relies on heuristic semantic judgment and produces invalid agreement/contradiction/controversy formal objects`
+  - 本轮新增收口：cluster / controversy 不再靠 report-side fallback 推 side，matrix 已继续保留非空 `stance_basis`，audit 现在可以直接按 relation ids -> cluster id -> matrix row ids 抽查 formal trace。
+  - 当前 formal evidence：positive run `74567890-...` 中旧错误 relation/cluster ids 已消失，且没有新的 contradiction/controversy 被伪造出来。
 
 ## 9. 未解决的问题
-- 当前中文 topic run 仍是 `abstract_only` 数据面，因此只能继续作为 negative control，不能直接产出 non-empty authoritative final。
-- 本轮 positive run 中真实 controversy 为 0；若 audit 需要检查 controversy 写作路径，只能检查“旧假 controversy 已消失”，不能检查新的 controversy narrative 内容。
+- 当前 topic `2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理` 仍是 abstract-only negative control run；本轮仍无法把它直接转成 non-empty authoritative final。
+- 当前 authoritative positive run `74567890-...` 在修正关系边界后不再产出 controversy；这符合“不要把异题对象夸大成争议专题”，但最终是否足以满足 audit 对正向矛盾样本的期望，仍由 audit 裁决。
 
 ## 10. 分歧说明
-- diagnosis-v6 允许把现有 `relation_authority_* / relation_semantics` 当作代码证据支持 candidate 初筛，但不能绕过 PRD。
-- 本轮实现选择：仅把这些字段用于 authoritative denominator 与 comparable-surface 过滤，真正 relation label 仍由 formal overlap basis、direction、design/evidence/population/intervention 差异共同决定。
-- 这样做的理由：它符合 L7 “candidate pair generation -> semantic relation judgment”的两段式要求，同时避免再把 triage claim 混入正式 relation denominator。
+- diagnosis-v6 要求“cluster/matrix/controversy 作为 corrected relation semantics 的 traceable views”。
+- 本轮没有再发明新的 report-side semantic reducer，而是把 traceability 下沉到 cluster formal payload（`claim_basis` / `side_basis`），再让 controversy 只消费这组 formal basis。
+- 这样做的理由：更符合 L6 `ReportAssemble/index.md` §交付条件与 L5 §8.2 的“同一 active formal set 的不同视图”要求，避免 matrix/controversy 与 cluster 再次各自维护一套 side 推断逻辑。
