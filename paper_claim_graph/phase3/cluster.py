@@ -362,6 +362,8 @@ def _include_in_phase3(record: dict[str, Any], confidence_value: float) -> bool:
         return False
     if confidence_value < 0.0:
         return False
+    if not record.get("relation_authority_included"):
+        return False
     return True
 
 
@@ -558,9 +560,14 @@ def _collect_opposing_papers(
 def _representative_claim(
     claims: list[dict[str, Any]], confidence_lookup: dict[str, float]
 ) -> dict[str, Any]:
+    authoritative_claims = [
+        claim for claim in claims if claim.get("relation_authority_included")
+    ]
+    render_candidates = authoritative_claims or claims
     ordered = sorted(
-        claims,
+        render_candidates,
         key=lambda item: (
+            int(bool(item.get("relation_authority_included"))),
             confidence_lookup.get(item["claim_id"], 0.0),
             len(str(item.get("claim_text") or "")),
         ),
@@ -619,11 +626,8 @@ def build_clusters(
             record = build_claim_record(paper_id, claim)
             claim_records[claim["claim_id"]] = record
             claim_records_by_paper[paper_id].append(record)
-            if (
-                not _include_in_phase3(
-                    record, confidence_lookup.get(claim["claim_id"], 0.0)
-                )
-                and claim["claim_id"] not in relation_claim_ids
+            if not _include_in_phase3(
+                record, confidence_lookup.get(claim["claim_id"], 0.0)
             ):
                 continue
             eligible_count += 1
@@ -633,6 +637,9 @@ def build_clusters(
                 "theme_bucket": record["theme_bucket"],
                 "cluster_key": _cluster_key(record),
                 "phase3_type": _phase3_claim_type(claim),
+                "relation_authority_included": bool(
+                    record.get("relation_authority_included")
+                ),
             }
 
     adjacency: defaultdict[str, set[str]] = defaultdict(set)
