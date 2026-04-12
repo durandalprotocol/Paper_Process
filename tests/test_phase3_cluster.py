@@ -1,7 +1,9 @@
 import unittest
 
+from paper_claim_graph.cli import _evaluate_phase3_gate
 from paper_claim_graph.phase3.cluster import build_clusters
 from paper_claim_graph.phase3.final_output import build_final_output
+from paper_claim_graph.phase3.matrix import build_matrix
 
 
 class Phase3ClusterTests(unittest.TestCase):
@@ -156,6 +158,114 @@ class Phase3ClusterTests(unittest.TestCase):
             [item["claim_id"] for item in final_output["claims"]],
             ["paper-a:final:014", "paper-b:final:003"],
         )
+
+    def test_phase3_gate_accepts_refine_only_matrix_row(self) -> None:
+        manifest = {"papers": [{"paper_id": "paper-a"}, {"paper_id": "paper-b"}]}
+        clusters = {
+            "clusters": [
+                {
+                    "cluster_id": 1,
+                    "representative": "Liraglutide achieved greater weight loss across linked studies.",
+                    "paper_ids": ["paper-a", "paper-b"],
+                    "by_paper": [
+                        {
+                            "paper_id": "paper-a",
+                            "stance": "REFINE",
+                            "local_confidence": 0.91,
+                            "provenance": {
+                                "source_type": "text",
+                                "source_id": "section:a",
+                                "precise_location": "section=section:a, chars=1-10",
+                            },
+                            "evidences": [
+                                {
+                                    "provenance": {
+                                        "source_type": "text",
+                                        "source_id": "section:a",
+                                        "precise_location": "section=section:a, chars=1-10",
+                                    }
+                                }
+                            ],
+                        },
+                        {
+                            "paper_id": "paper-b",
+                            "stance": "REFINE",
+                            "local_confidence": 0.93,
+                            "provenance": {
+                                "source_type": "text",
+                                "source_id": "section:b",
+                                "precise_location": "section=section:b, chars=1-10",
+                            },
+                            "evidences": [
+                                {
+                                    "provenance": {
+                                        "source_type": "text",
+                                        "source_id": "section:b",
+                                        "precise_location": "section=section:b, chars=1-10",
+                                    }
+                                }
+                            ],
+                        },
+                    ],
+                    "cross_paper_stats": {
+                        "papers_agree": 0,
+                        "papers_contradict": 0,
+                        "papers_refine": 2,
+                        "papers_not_mentioned": 0,
+                    },
+                    "section_contract": {
+                        "supporting_papers": [
+                            {"paper_id": "paper-a"},
+                            {"paper_id": "paper-b"},
+                        ],
+                        "opposing_papers": [],
+                        "unrelated_or_absent_papers": [],
+                    },
+                }
+            ],
+            "summary": {
+                "relation_count": 1,
+                "linked_relation_count": 1,
+                "independent_only": False,
+                "multi_paper_cluster_ratio": 1.0,
+            },
+            "gate_summary": {
+                "authoritative_multi_paper_cluster_count": 1,
+                "authoritative_synthesis_coverage_ratio": 1.0,
+            },
+        }
+        matrix = build_matrix(
+            run_id="run-test",
+            generated_at="2026-04-12T00:00:00Z",
+            manifest=manifest,
+            clusters=clusters,
+        )
+
+        gate = _evaluate_phase3_gate(
+            manifest=manifest,
+            relations={
+                "items": [{"relation": "REFINE"}],
+                "summary": {"candidate_pair_count": 1},
+            },
+            clusters=clusters,
+            matrix=matrix,
+            report={"controversies": [], "degraded": False},
+            review_report={
+                "summary": {
+                    "claims_without_evidence_count": 0,
+                    "rejected_claim_count": 0,
+                }
+            },
+            final_output={
+                "summary": {
+                    "claims_without_cluster_count": 0,
+                    "closed_loop_passed": True,
+                    "claim_count": 2,
+                }
+            },
+        )
+
+        self.assertNotIn("P3-G04", gate["warnings"])
 
 
 if __name__ == "__main__":

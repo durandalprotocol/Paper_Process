@@ -3808,6 +3808,13 @@ def _evaluate_phase3_gate(
             "selected_target_claim_count": len(selected_target_claim_counts or {}),
         }
 
+    def _matrix_row_has_support(row_values: dict[str, Any]) -> bool:
+        for value in row_values.values():
+            stance = str(value.get("stance") or "").strip().upper()
+            if stance in {"✓", "AGREE", "~", "REFINE"}:
+                return True
+        return False
+
     failures: list[str] = []
     warnings: list[str] = []
     paper_count = len(manifest["papers"])
@@ -3901,7 +3908,7 @@ def _evaluate_phase3_gate(
         warnings.append("P3-G04")
     for row in matrix.get("rows", []):
         row_values = row.get("values", {})
-        if not any(value.get("stance") == "✓" for value in row_values.values()):
+        if not _matrix_row_has_support(row_values):
             warnings.append("P3-G04")
             break
     for controversy in report.get("controversies", []):
