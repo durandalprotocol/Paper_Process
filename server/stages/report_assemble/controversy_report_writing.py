@@ -29,6 +29,8 @@ def build_controversy_reports(
         )
     rows: list[dict[str, Any]] = []
     for cluster in clusters:
+        if cluster.get("cluster_type") != "controversy":
+            continue
         cluster_id = cluster["cluster_id"]
         member_claim_ids = set(members_by_cluster.get(cluster_id, []))
         contradiction_relations = [
@@ -40,116 +42,134 @@ def build_controversy_reports(
         ]
         if not contradiction_relations:
             continue
-        relation_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for relation in contradiction_relations:
-            relation_groups[_group_signature(relation)].append(relation)
+        side_map = dict(cluster.get("side_map") or {})
+        side_a, side_b = _build_side_payloads(
+            member_claim_ids=member_claim_ids,
+            side_map=side_map,
+            claim_by_id=claim_by_id,
+            evidences_by_claim=evidences_by_claim,
+            contradiction_relations=contradiction_relations,
+        )
         detail = detail_by_cluster.get(cluster_id, {})
-        for grouped_relations in relation_groups.values():
-            side_a, side_b = _build_sides(
-                grouped_relations, claim_by_id, evidences_by_claim
-            )
-            rows.append(
-                {
-                    "controversy_id": str(uuid4()),
-                    "run_id": run_id,
-                    "cluster_id": cluster_id,
-                    "side_a_summary": _side_summary(side_a),
-                    "side_b_summary": _side_summary(side_b),
-                    "current_resolution": _current_resolution(grouped_relations),
-                    "quality_flags": [],
-                    "relation_ids": [row["relation_id"] for row in grouped_relations],
-                    "final_claim_ids": sorted(
-                        side_a["claim_ids"] | side_b["claim_ids"]
-                    ),
-                    "paper_ids": sorted(side_a["paper_ids"] | side_b["paper_ids"]),
-                    "cluster_summary": detail.get("representative_claim"),
-                }
-            )
+        relation_ids = [row["relation_id"] for row in contradiction_relations]
+        rows.append(
+            {
+                "controversy_id": str(uuid4()),
+                "run_id": run_id,
+                "cluster_id": cluster_id,
+                "side_a_summary": _side_summary("side_a", side_a),
+                "side_b_summary": _side_summary("side_b", side_b),
+                "current_resolution": _current_resolution(contradiction_relations),
+                "quality_flags": list(cluster.get("quality_flags") or []),
+                "relation_ids": relation_ids,
+                "final_claim_ids": sorted(side_a["claim_ids"] | side_b["claim_ids"]),
+                "paper_ids": sorted(side_a["paper_ids"] | side_b["paper_ids"]),
+                "evidence_refs": sorted(
+                    side_a["evidence_refs"] | side_b["evidence_refs"]
+                ),
+                "cluster_summary": detail.get("representative_claim"),
+            }
+        )
     return {"controversy_reports_controversy_report_writing": rows}
 
 
-def _group_signature(relation: dict[str, Any]) -> str:
-    comparison = relation.get("dimension_comparison") or {}
-    contradiction_type = str(
-        relation.get("contradiction_type") or "general_contradiction"
-    )
-    focus = str(
-        comparison.get("left_focus") or comparison.get("left_family") or "unknown"
-    )
-    population = ",".join(comparison.get("shared_populations") or []) or "all"
-    return f"{contradiction_type}::{focus}::{population}"
-
-
-def _build_sides(
-    grouped_relations: list[dict[str, Any]],
+def _build_side_payloads(
+    *,
+    member_claim_ids: set[str],
+    side_map: dict[str, str],
     claim_by_id: dict[str, dict[str, Any]],
     evidences_by_claim: dict[str, list[str]],
-) -> tuple[dict[str, set[str] | str], dict[str, set[str] | str]]:
-    buckets: dict[str, dict[str, set[str] | str]] = {}
-    for relation in grouped_relations:
-        comparison = relation.get("dimension_comparison") or {}
-        for side, claim_id_key, mode_key, polarity_key in (
-            ("a", "claim_a_id", "left_mode", "left_polarity"),
-            ("b", "claim_b_id", "right_mode", "right_polarity"),
-        ):
-            claim_id = str(relation.get(claim_id_key) or "")
+    contradiction_relations: list[dict[str, Any]],
+) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    payloads = {
+        "side_a": {
+            "claim_ids": set(),
+            "paper_ids": set(),
+            "evidence_refs": set(),
+            "texts": set(),
+        },
+        "side_b": {
+            "claim_ids": set(),
+            "paper_ids": set(),
+            "evidence_refs": set(),
+            "texts": set(),
+        },
+    }
+    for claim_id in member_claim_ids:
+        side = side_map.get(claim_id, "side_a")
+        if side not in payloads:
+            side = "side_b"
+        claim = claim_by_id.get(claim_id)
+        if not claim:
+            continue
+        payloads[side]["claim_ids"].add(claim_id)
+        payloads[side]["paper_ids"].add(str(claim.get("paper_id") or ""))
+        payloads[side]["texts"].add(str(claim.get("claim_text") or ""))
+        for evidence_id in evidences_by_claim.get(claim_id, []):
+            payloads[side]["evidence_refs"].add(evidence_id)
+    if not payloads["side_b"]["claim_ids"] and contradiction_relations:
+        fallback_side_a = {
+            str(relation.get("claim_a_id") or "")
+            for relation in contradiction_relations
+        }
+        fallback_side_b = {
+            str(relation.get("claim_b_id") or "")
+            for relation in contradiction_relations
+        }
+        payloads["side_a"] = {
+            "claim_ids": set(),
+            "paper_ids": set(),
+            "evidence_refs": set(),
+            "texts": set(),
+        }
+        payloads["side_b"] = {
+            "claim_ids": set(),
+            "paper_ids": set(),
+            "evidence_refs": set(),
+            "texts": set(),
+        }
+        for claim_id in sorted(member_claim_ids):
+            if claim_id in fallback_side_b and claim_id not in fallback_side_a:
+                side = "side_b"
+            else:
+                side = "side_a"
             claim = claim_by_id.get(claim_id)
             if not claim:
                 continue
-            bucket_key = f"{comparison.get(mode_key) or 'mode'}::{comparison.get(polarity_key) or 'polarity'}"
-            bucket = buckets.setdefault(
-                bucket_key,
-                {
-                    "label": bucket_key,
-                    "claim_ids": set(),
-                    "paper_ids": set(),
-                    "evidence_refs": set(),
-                    "texts": set(),
-                },
-            )
-            bucket["claim_ids"].add(claim_id)
-            bucket["paper_ids"].add(str(claim.get("paper_id") or ""))
-            bucket["texts"].add(str(claim.get("claim_text") or ""))
+            payloads[side]["claim_ids"].add(claim_id)
+            payloads[side]["paper_ids"].add(str(claim.get("paper_id") or ""))
+            payloads[side]["texts"].add(str(claim.get("claim_text") or ""))
             for evidence_id in evidences_by_claim.get(claim_id, []):
-                bucket["evidence_refs"].add(evidence_id)
-    ranked_buckets = sorted(
-        buckets.values(),
-        key=lambda item: (len(item["paper_ids"]), len(item["claim_ids"])),
-        reverse=True,
-    )
-    if len(ranked_buckets) == 1:
-        ranked_buckets.append(
-            {
-                "label": "opposing_side::conditional",
-                "claim_ids": set(),
-                "paper_ids": set(),
-                "evidence_refs": set(),
-                "texts": set(),
-            }
-        )
-    return ranked_buckets[0], ranked_buckets[1]
+                payloads[side]["evidence_refs"].add(evidence_id)
+    return payloads["side_a"], payloads["side_b"]
 
 
-def _side_summary(side: dict[str, set[str] | str]) -> str:
+def _side_summary(label: str, side: dict[str, set[str]]) -> str:
     texts = sorted(side["texts"])
-    evidence_refs = sorted(side["evidence_refs"])
-    papers = sorted(side["paper_ids"])
-    label = str(side["label"])
-    claim_text = texts[0] if texts else "no representative claim"
-    refs_text = ", ".join(evidence_refs[:5]) or "none"
-    return f"{label}; papers={', '.join(papers) or 'none'}; representative={claim_text}; evidence refs={refs_text}"
-
-
-def _current_resolution(grouped_relations: list[dict[str, Any]]) -> str:
-    comparison = grouped_relations[0].get("dimension_comparison") or {}
-    focus = (
-        comparison.get("left_focus") or comparison.get("left_family") or "same focus"
-    )
-    contradiction_type = (
-        grouped_relations[0].get("contradiction_type") or "contradiction"
-    )
-    explanations = [str(row.get("explanation") or "") for row in grouped_relations[:2]]
+    representative = texts[0] if texts else "no representative claim"
     return (
-        f"Unresolved {contradiction_type} around {focus}. "
-        f"Core relation evidence: {' | '.join(explanations)}"
+        f"{label}; papers={', '.join(sorted(side['paper_ids'])) or 'none'}; "
+        f"claim_ids={', '.join(sorted(side['claim_ids'])) or 'none'}; "
+        f"representative={representative}; "
+        f"evidence refs={', '.join(sorted(side['evidence_refs'])[:5]) or 'none'}"
+    )
+
+
+def _current_resolution(contradiction_relations: list[dict[str, Any]]) -> str:
+    comparison = contradiction_relations[0].get("dimension_comparison") or {}
+    anchor = comparison.get("semantic_anchor") or "shared clinical question"
+    reasons: list[str] = []
+    for relation in contradiction_relations:
+        for reason in (relation.get("dimension_comparison") or {}).get(
+            "difference_reasons"
+        ) or []:
+            if reason not in reasons:
+                reasons.append(reason)
+    reason_text = (
+        ", ".join(reasons[:4])
+        or "no structured difference identified beyond opposing claim text"
+    )
+    return (
+        f"Unresolved contradiction around {anchor}. The competing sides remain formally supported by authoritative final claims. "
+        f"Most visible conditional differences are: {reason_text}."
     )

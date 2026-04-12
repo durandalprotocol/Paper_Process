@@ -52,6 +52,10 @@ def build_graph_outputs(
                 "properties": {
                     "paper_id": claim["paper_id"],
                     "claim_family_id": claim["claim_family_id"],
+                    "claim_role": claim.get("claim_role"),
+                    "direction": claim.get("direction"),
+                    "study_design": claim.get("study_design"),
+                    "evidence_level": claim.get("evidence_level"),
                 },
             }
         )
@@ -63,7 +67,10 @@ def build_graph_outputs(
                 "target_id": node_id,
                 "edge_type": "contains",
                 "weight": 1.0,
-                "properties": {"paper_id": claim["paper_id"]},
+                "properties": {
+                    "paper_id": claim["paper_id"],
+                    "final_claim_id": claim["final_claim_id"],
+                },
             }
         )
     for registry in entity_registry:
@@ -104,6 +111,9 @@ def build_graph_outputs(
                     "stance": evidence["stance"],
                     "paper_id": evidence["paper_id"],
                     "location": evidence.get("location"),
+                    "final_claim_id": evidence["final_claim_id"],
+                    "exact_quote_present": bool(evidence.get("exact_quote")),
+                    "provenance_available": bool(evidence.get("provenance_refs")),
                 },
             }
         )
@@ -123,7 +133,11 @@ def build_graph_outputs(
                         "target_id": entity_node_id,
                         "edge_type": "about_entity",
                         "weight": 0.7,
-                        "properties": {"paper_id": claim["paper_id"]},
+                        "properties": {
+                            "paper_id": claim["paper_id"],
+                            "final_claim_id": claim["final_claim_id"],
+                            "registry_id": registry_id,
+                        },
                     }
                 )
     return {

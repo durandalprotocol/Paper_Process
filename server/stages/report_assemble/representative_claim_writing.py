@@ -36,19 +36,26 @@ def build_cluster_details(
         )
         if not ranked_claims:
             continue
-        representative = ranked_claims[0]
+        anchor_claim_id = str(
+            cluster.get("anchor_claim_id") or ranked_claims[0]["final_claim_id"]
+        )
+        representative = next(
+            (row for row in ranked_claims if row["final_claim_id"] == anchor_claim_id),
+            ranked_claims[0],
+        )
+        side_map = dict(cluster.get("side_map") or {})
         supporting_papers = sorted(
             {
                 row["paper_id"]
                 for row in ranked_claims
-                if row["direction"] != "contradictory"
+                if side_map.get(row["final_claim_id"], "side_a") == "side_a"
             }
         )
         contradicting_papers = sorted(
             {
                 row["paper_id"]
                 for row in ranked_claims
-                if row["direction"] == "contradictory"
+                if side_map.get(row["final_claim_id"], "side_a") == "side_b"
             }
         )
         details.append(
@@ -70,10 +77,22 @@ def build_cluster_details(
                 "key_entities": representative["outcomes"]
                 + representative["drugs"]
                 + representative["populations"],
-                "quality_flags": [],
+                "quality_flags": list(cluster.get("quality_flags") or []),
             }
         )
+        best_claim_by_paper: dict[str, dict[str, Any]] = {}
         for claim in ranked_claims:
+            paper_id = claim["paper_id"]
+            current_best = best_claim_by_paper.get(paper_id)
+            if (
+                current_best is None
+                or confidence_by_claim[claim["final_claim_id"]]["global_confidence"]
+                > confidence_by_claim[current_best["final_claim_id"]][
+                    "global_confidence"
+                ]
+            ):
+                best_claim_by_paper[paper_id] = claim
+        for claim in best_claim_by_paper.values():
             paper_details.append(
                 {
                     "id": str(uuid4()),

@@ -14,82 +14,172 @@ def build_confidence_outputs(
     relations: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
     evidence_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    relation_summary: dict[str, dict[str, Any]] = defaultdict(
-        lambda: {"AGREE": 0, "REFINE": 0, "CONTRADICT": 0, "reasons": []}
-    )
+    support_edge_weight_by_claim: dict[str, float] = defaultdict(float)
+    support_edge_count_by_claim: dict[str, int] = defaultdict(int)
+    entity_edge_count_by_claim: dict[str, int] = defaultdict(int)
     for evidence in final_evidences:
         evidence_by_claim[str(evidence.get("final_claim_id") or "")].append(evidence)
-    _ = graph_edges
+    for edge in graph_edges:
+        properties = edge.get("properties") or {}
+        claim_id = str(properties.get("final_claim_id") or "")
+        if edge.get("edge_type") == "supports" and claim_id:
+            support_edge_weight_by_claim[claim_id] += float(edge.get("weight") or 0.0)
+            support_edge_count_by_claim[claim_id] += 1
+        if edge.get("edge_type") == "about_entity" and claim_id:
+            entity_edge_count_by_claim[claim_id] += 1
+    relation_neighbors: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    relation_summary: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"AGREE": 0, "REFINE": 0, "CONTRADICT": 0}
+    )
     for relation in relations:
         relation_type = str(relation.get("relation") or "")
-        reasons = list(
-            (relation.get("dimension_comparison") or {}).get("difference_reasons") or []
+        weight = _relation_weight(relation)
+        claim_a_id = str(relation.get("claim_a_id") or "")
+        claim_b_id = str(relation.get("claim_b_id") or "")
+        if not claim_a_id or not claim_b_id:
+            continue
+        relation_neighbors[claim_a_id].append(
+            {
+                "neighbor_id": claim_b_id,
+                "relation_id": relation.get("relation_id"),
+                "relation": relation_type,
+                "weight": weight,
+                "question_signature": (relation.get("dimension_comparison") or {}).get(
+                    "question_signature"
+                ),
+            }
         )
-        for key in ("claim_a_id", "claim_b_id"):
-            claim_id = str(relation.get(key) or "")
-            if relation_type in {"AGREE", "REFINE", "CONTRADICT"}:
-                relation_summary[claim_id][relation_type] += 1
-            for reason in reasons:
-                if reason not in relation_summary[claim_id]["reasons"]:
-                    relation_summary[claim_id]["reasons"].append(reason)
-    rows: list[dict[str, Any]] = []
+        relation_neighbors[claim_b_id].append(
+            {
+                "neighbor_id": claim_a_id,
+                "relation_id": relation.get("relation_id"),
+                "relation": relation_type,
+                "weight": weight,
+                "question_signature": (relation.get("dimension_comparison") or {}).get(
+                    "question_signature"
+                ),
+            }
+        )
+        if relation_type in relation_summary[claim_a_id]:
+            relation_summary[claim_a_id][relation_type] += 1
+            relation_summary[claim_b_id][relation_type] += 1
+    local_scores: dict[str, float] = {}
     for claim in final_claims:
         claim_id = claim["final_claim_id"]
         claim_evidences = evidence_by_claim.get(claim_id, [])
         evidence_weight = sum(_evidence_weight(item) for item in claim_evidences)
         evidence_count = len(claim_evidences)
-        local_score = min(0.95, 0.26 + evidence_weight / max(1.0, evidence_count))
-        agree_bonus = 0.07 * relation_summary[claim_id]["AGREE"]
-        refine_bonus = 0.045 * relation_summary[claim_id]["REFINE"]
-        contradiction_penalty = 0.12 * relation_summary[claim_id]["CONTRADICT"]
-        graph_support_count = evidence_count
-        graph_bonus = min(0.08, 0.02 * graph_support_count)
+        graph_support_weight = support_edge_weight_by_claim.get(claim_id, 0.0)
+        graph_support_count = support_edge_count_by_claim.get(claim_id, 0)
+        entity_links = entity_edge_count_by_claim.get(claim_id, 0)
         quality_penalty = (
-            0.12 if claim.get("evidence_level") == "abstract_only" else 0.02
+            0.16 if claim.get("evidence_level") == "abstract_only" else 0.03
         )
-        global_confidence = max(
+        local_score = max(
             0.05,
             min(
-                0.99,
-                local_score
-                + agree_bonus
-                + refine_bonus
-                + graph_bonus
-                - contradiction_penalty
+                0.92,
+                0.18
+                + min(0.36, evidence_weight / max(1.0, evidence_count + 0.5))
+                + min(0.22, graph_support_weight * 0.12)
+                + min(0.08, entity_links * 0.02)
                 - quality_penalty,
             ),
         )
-        reason_text = ", ".join(relation_summary[claim_id]["reasons"][:3]) or "none"
+        local_scores[claim_id] = round(local_score, 6)
+    scores = dict(local_scores)
+    max_delta = 0.0
+    for _ in range(3):
+        next_scores: dict[str, float] = {}
+        max_delta = 0.0
+        for claim in final_claims:
+            claim_id = claim["final_claim_id"]
+            positive_flow = 0.0
+            negative_flow = 0.0
+            for neighbor in relation_neighbors.get(claim_id, []):
+                neighbor_score = scores.get(
+                    neighbor["neighbor_id"], local_scores[claim_id]
+                )
+                propagated = float(neighbor["weight"]) * neighbor_score * 0.18
+                if neighbor["relation"] in {"AGREE", "REFINE"}:
+                    positive_flow += propagated
+                elif neighbor["relation"] == "CONTRADICT":
+                    negative_flow += propagated
+            next_score = max(
+                0.05,
+                min(
+                    0.99,
+                    0.72 * local_scores[claim_id]
+                    + 0.28 * scores[claim_id]
+                    + positive_flow
+                    - negative_flow,
+                ),
+            )
+            next_scores[claim_id] = round(next_score, 6)
+            max_delta = max(max_delta, abs(next_scores[claim_id] - scores[claim_id]))
+        scores = next_scores
+    rows: list[dict[str, Any]] = []
+    for claim in final_claims:
+        claim_id = claim["final_claim_id"]
+        claim_evidences = evidence_by_claim.get(claim_id, [])
+        positive_neighbors = [
+            item
+            for item in relation_neighbors.get(claim_id, [])
+            if item["relation"] in {"AGREE", "REFINE"}
+        ]
+        negative_neighbors = [
+            item
+            for item in relation_neighbors.get(claim_id, [])
+            if item["relation"] == "CONTRADICT"
+        ]
+        explanation_bits = [
+            f"local={round(local_scores[claim_id], 3)} from evidence_count={len(claim_evidences)}",
+            f"support_edges={support_edge_count_by_claim.get(claim_id, 0)} total_weight={round(support_edge_weight_by_claim.get(claim_id, 0.0), 3)}",
+            f"entity_links={entity_edge_count_by_claim.get(claim_id, 0)}",
+            f"positive_relation_flow={round(sum(float(item['weight']) for item in positive_neighbors), 3)} via {[item['relation_id'] for item in positive_neighbors[:3]]}",
+            f"negative_relation_flow={round(sum(float(item['weight']) for item in negative_neighbors), 3)} via {[item['relation_id'] for item in negative_neighbors[:3]]}",
+            f"stability_delta={round(max_delta, 4)}",
+        ]
         rows.append(
             {
                 "id": str(uuid4()),
                 "run_id": run_id,
                 "claim_id": claim_id,
                 "final_claim_id": claim_id,
-                "local_score": round(local_score, 3),
-                "global_confidence": round(global_confidence, 3),
-                "confidence_stable": True,
-                "strength_weight": round(evidence_weight, 3),
-                "evidence_level_coeff": 0.6
+                "local_score": round(local_scores[claim_id], 3),
+                "global_confidence": round(scores[claim_id], 3),
+                "confidence_stable": max_delta < 0.02,
+                "strength_weight": round(
+                    sum(_evidence_weight(item) for item in claim_evidences), 3
+                ),
+                "evidence_level_coeff": 0.72
                 if claim.get("evidence_level") != "abstract_only"
-                else 0.2,
-                "sig_flag_coeff": 0.68 if claim.get("sig_flag") == "reported" else 0.42,
-                "quality_penalty": round(quality_penalty, 3),
-                "supporting": evidence_count,
+                else 0.3,
+                "sig_flag_coeff": 0.7 if claim.get("sig_flag") == "reported" else 0.45,
+                "quality_penalty": 0.16
+                if claim.get("evidence_level") == "abstract_only"
+                else 0.03,
+                "supporting": support_edge_count_by_claim.get(claim_id, 0),
                 "contradicting": relation_summary[claim_id]["CONTRADICT"],
                 "cross_agree": relation_summary[claim_id]["AGREE"],
                 "cross_contradict": relation_summary[claim_id]["CONTRADICT"],
-                "score_explanation": (
-                    f"evidence_weight={round(evidence_weight, 3)} from {evidence_count} final evidences; "
-                    f"graph_support_edges={graph_support_count}; "
-                    f"cross-paper agree={relation_summary[claim_id]['AGREE']}, refine={relation_summary[claim_id]['REFINE']}, "
-                    f"contradict={relation_summary[claim_id]['CONTRADICT']}; "
-                    f"key conditional differences seen in neighbours: {reason_text}; "
-                    f"quality_penalty={round(quality_penalty, 3)}."
-                ),
+                "score_explanation": "; ".join(explanation_bits),
             }
         )
     return {"confidence_scores_confidence_propagation": rows}
+
+
+def _relation_weight(relation: dict[str, Any]) -> float:
+    relation_type = str(relation.get("relation") or "")
+    comparison = relation.get("dimension_comparison") or {}
+    overlap_score = float(comparison.get("overlap_score") or 0.3)
+    if relation_type == "AGREE":
+        return min(0.95, 0.35 + overlap_score)
+    if relation_type == "REFINE":
+        return min(0.8, 0.2 + overlap_score * 0.7)
+    if relation_type == "CONTRADICT":
+        return min(1.0, 0.4 + overlap_score)
+    return 0.0
 
 
 def _evidence_weight(evidence: dict[str, Any]) -> float:

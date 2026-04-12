@@ -16,32 +16,27 @@ def build_claim_clusters(
     claim_by_id = {row["final_claim_id"]: row for row in final_claims}
     positive_adjacency: dict[str, set[str]] = defaultdict(set)
     contradiction_pairs: set[tuple[str, str]] = set()
-    contradiction_topics: dict[tuple[str, str], str] = {}
+    contradiction_component_graph: dict[int, set[int]] = defaultdict(set)
+    relation_ids_by_pair: dict[tuple[str, str], list[str]] = defaultdict(list)
+    contradiction_signatures: dict[tuple[str, str], str] = {}
 
     for relation in relations:
         left = str(relation.get("claim_a_id") or "")
         right = str(relation.get("claim_b_id") or "")
         if not left or not right:
             continue
+        pair = tuple(sorted((left, right)))
+        relation_ids_by_pair[pair].append(str(relation.get("relation_id") or ""))
         relation_type = str(relation.get("relation") or "")
-        topic_key = str(
-            (relation.get("dimension_comparison") or {}).get("topic_key") or "topic"
-        )
         if relation_type in {"AGREE", "REFINE"}:
-            if topic_key == "topic" and claim_by_id[left].get(
-                "claim_family_id"
-            ) != claim_by_id[right].get("claim_family_id"):
-                continue
             positive_adjacency[left].add(right)
             positive_adjacency[right].add(left)
-            continue
-        if relation_type != "CONTRADICT":
-            continue
-        pair = tuple(sorted((left, right)))
-        contradiction_pairs.add(pair)
-        contradiction_topics[pair] = str(
-            (relation.get("dimension_comparison") or {}).get("topic_key") or "topic"
-        )
+        elif relation_type == "CONTRADICT":
+            contradiction_pairs.add(pair)
+            contradiction_signatures[pair] = str(
+                (relation.get("dimension_comparison") or {}).get("question_signature")
+                or "question"
+            )
 
     base_components = _collect_base_components(final_claims, positive_adjacency)
     component_index_by_claim: dict[str, int] = {}
@@ -49,16 +44,10 @@ def build_claim_clusters(
         for claim_id in component:
             component_index_by_claim[claim_id] = index
 
-    contradiction_component_graph: dict[int, set[int]] = defaultdict(set)
-    for pair, topic_key in contradiction_topics.items():
+    for pair in contradiction_pairs:
         left_component = component_index_by_claim.get(pair[0])
         right_component = component_index_by_claim.get(pair[1])
         if left_component is None or right_component is None:
-            continue
-        if left_component == right_component:
-            contradiction_component_graph[left_component].add(right_component)
-            continue
-        if topic_key == "topic":
             continue
         contradiction_component_graph[left_component].add(right_component)
         contradiction_component_graph[right_component].add(left_component)
@@ -81,18 +70,40 @@ def build_claim_clusters(
             }
         )
         combined_claims = [claim_by_id[claim_id] for claim_id in combined_claim_ids]
+        cluster_relation_ids = sorted(
+            {
+                relation_id
+                for left_index, left_id in enumerate(combined_claim_ids)
+                for right_id in combined_claim_ids[left_index + 1 :]
+                for relation_id in relation_ids_by_pair.get(
+                    tuple(sorted((left_id, right_id))), []
+                )
+            }
+        )
         aggregate_confidence = sum(
             confidence_by_claim.get(claim_id, {}).get("global_confidence", 0.0)
             for claim_id in combined_claim_ids
         ) / max(1, len(combined_claim_ids))
         quality_flags: list[str] = []
-        if len(combined_claim_ids) == 1:
+        if not cluster_relation_ids:
             quality_flags.append("cluster_degraded:no_cross_paper_relation")
-        if len(combined_claim_ids) >= 10:
-            quality_flags.append("cluster_warning:large_topic_group")
+        anchor_claim_id = max(
+            combined_claim_ids,
+            key=lambda claim_id: confidence_by_claim.get(claim_id, {}).get(
+                "global_confidence", 0.0
+            ),
+        )
+        side_map = _build_side_map(
+            claim_ids=combined_claim_ids,
+            anchor_claim_id=anchor_claim_id,
+            contradiction_pairs=contradiction_pairs,
+            positive_adjacency=positive_adjacency,
+        )
         cluster_id = str(uuid4())
         cluster_type = _cluster_type(
-            combined_claim_ids, contradiction_pairs, combined_claims
+            claim_ids=combined_claim_ids,
+            contradiction_pairs=contradiction_pairs,
+            claims=combined_claims,
         )
         clusters.append(
             {
@@ -104,6 +115,17 @@ def build_claim_clusters(
                 "paper_count": len({claim["paper_id"] for claim in combined_claims}),
                 "quality_flags": quality_flags,
                 "member_claim_ids": combined_claim_ids,
+                "relation_ids": cluster_relation_ids,
+                "anchor_claim_id": anchor_claim_id,
+                "side_map": side_map,
+                "question_signatures": sorted(
+                    {
+                        signature
+                        for pair, signature in contradiction_signatures.items()
+                        if pair[0] in combined_claim_ids
+                        and pair[1] in combined_claim_ids
+                    }
+                ),
             }
         )
         for claim_id in combined_claim_ids:
@@ -166,6 +188,7 @@ def _collect_component_indices(
 
 
 def _cluster_type(
+    *,
     claim_ids: list[str],
     contradiction_pairs: set[tuple[str, str]],
     claims: list[dict[str, Any]],
@@ -179,3 +202,36 @@ def _cluster_type(
         if len({claim["paper_id"] for claim in claims}) > 1
         else "single_paper"
     )
+
+
+def _build_side_map(
+    *,
+    claim_ids: list[str],
+    anchor_claim_id: str,
+    contradiction_pairs: set[tuple[str, str]],
+    positive_adjacency: dict[str, set[str]],
+) -> dict[str, str]:
+    side_map: dict[str, str] = {anchor_claim_id: "side_a"}
+    queue: deque[str] = deque([anchor_claim_id])
+    claim_id_set = set(claim_ids)
+    contradiction_adjacency: dict[str, set[str]] = defaultdict(set)
+    for left_id, right_id in contradiction_pairs:
+        if left_id in claim_id_set and right_id in claim_id_set:
+            contradiction_adjacency[left_id].add(right_id)
+            contradiction_adjacency[right_id].add(left_id)
+    while queue:
+        current = queue.popleft()
+        current_side = side_map[current]
+        for neighbor in positive_adjacency.get(current, set()):
+            if neighbor not in claim_id_set or neighbor in side_map:
+                continue
+            side_map[neighbor] = current_side
+            queue.append(neighbor)
+        for neighbor in contradiction_adjacency.get(current, set()):
+            if neighbor not in claim_id_set or neighbor in side_map:
+                continue
+            side_map[neighbor] = "side_b" if current_side == "side_a" else "side_a"
+            queue.append(neighbor)
+    for claim_id in claim_ids:
+        side_map.setdefault(claim_id, "side_a")
+    return side_map
