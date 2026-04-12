@@ -1,8 +1,10 @@
 import json
+import os
 import tempfile
 import unittest
 from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from server.core.settings import MineruSettings
@@ -392,6 +394,153 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
                     str(runtime_root)
                 )
             )
+
+    def test_pipeline_build_injects_runtime_root_for_formal_paper_assets_entrypoint(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo_root = Path(tmpdir)
+            paper_assets_root = repo_root / "paper-assets"
+            runtime_root = (
+                repo_root / ".cache" / "paper_claim_graph" / "paper-assets-runtime"
+            )
+            env = {
+                "ARCHITECT_ADDITION_PAPER_ASSETS_ROOT": str(paper_assets_root),
+                "ARCHITECT_ADDITION_PAPER_ASSETS_RUNTIME_ROOT": str(runtime_root),
+                "ARCHITECT_ADDITION_UPSTREAM_REPOSITORY_MODE": "memory",
+            }
+
+            with patch.dict(os.environ, env, clear=False):
+                pipeline = ArchitectAdditionPipeline.build(
+                    paper_assets_root=paper_assets_root,
+                    repository_mode="memory",
+                )
+
+            self.assertEqual(
+                pipeline.preprocess_service.workspace.runtime_root,
+                runtime_root,
+            )
+            self.assertEqual(
+                pipeline.parse_service.workspace.runtime_root,
+                runtime_root,
+            )
+            self.assertEqual(
+                pipeline.preprocess_service.workspace.normalized_pdf_path("paper-a"),
+                runtime_root
+                / "paper-a"
+                / "preprocess"
+                / "plugin-prepared"
+                / "normalized"
+                / "input.pdf",
+            )
+            self.assertEqual(
+                pipeline.parse_service.workspace.parse_manifest_path("paper-a"),
+                runtime_root / "paper-a" / "parse" / "parse-artifact-manifest.json",
+            )
+            self.assertFalse(
+                str(
+                    pipeline.preprocess_service.workspace.normalized_pdf_path("paper-a")
+                ).startswith(str(paper_assets_root / ".runtime"))
+            )
+            self.assertFalse(
+                str(
+                    pipeline.parse_service.workspace.parse_manifest_path("paper-a")
+                ).startswith(str(paper_assets_root / ".runtime"))
+            )
+
+    def test_pipeline_build_seed_path_writes_runtime_artifacts_outside_paper_assets_dot_runtime(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo_root = Path(tmpdir)
+            paper_assets_root = repo_root / "paper-assets"
+            runtime_root = (
+                repo_root / ".cache" / "paper_claim_graph" / "paper-assets-runtime"
+            )
+            paper_id = "paper-seed"
+            workspace = PaperAssetWorkspace(
+                paper_assets_root, runtime_root=runtime_root
+            )
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 seed")
+            workspace.content_json_path(paper_id).write_text(
+                json.dumps(
+                    {
+                        "title": "Seed paper",
+                        "abstract_text": "Seed abstract",
+                        "source_basis": "full_text",
+                        "pdf_object_key": f"paper-assets/{paper_id}/content/content.pdf",
+                        "provider_payload_ref": {},
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            parse_root = workspace.parse_root(paper_id)
+            (parse_root / "images").mkdir(parents=True, exist_ok=True)
+            (parse_root / "full.md").write_text("demo", encoding="utf-8")
+            (parse_root / "content_list_v2.json").write_text("[]", encoding="utf-8")
+            (parse_root / "layout.json").write_text("{}", encoding="utf-8")
+            (parse_root / "page_1_content_list.json").write_text("[]", encoding="utf-8")
+            (parse_root / "page_1_model.json").write_text("{}", encoding="utf-8")
+            (parse_root / "images" / "fig-1.png").write_bytes(b"png")
+            (parse_root / "result.zip").write_bytes(_build_structured_zip_bytes())
+
+            env = {
+                "ARCHITECT_ADDITION_PAPER_ASSETS_ROOT": str(paper_assets_root),
+                "ARCHITECT_ADDITION_PAPER_ASSETS_RUNTIME_ROOT": str(runtime_root),
+                "ARCHITECT_ADDITION_UPSTREAM_REPOSITORY_MODE": "memory",
+            }
+
+            with patch.dict(os.environ, env, clear=False):
+                pipeline = ArchitectAdditionPipeline.build(
+                    paper_assets_root=paper_assets_root,
+                    repository_mode="memory",
+                )
+                pipeline.repository.upsert_paper_parses_mineru_structured_extraction(
+                    PaperParsesMineruStructuredExtractionRecord(
+                        id="parse-1",
+                        paper_id=paper_id,
+                        parse_provider="mineru",
+                        parse_task_id="task-1",
+                        parse_batch_id="batch-1",
+                        parse_markdown_ready=True,
+                        parse_structured_ready=True,
+                        bundle_root=str(parse_root),
+                        result_zip_path=str(parse_root / "result.zip"),
+                        workspace_path=str(parse_root),
+                        files=workspace.list_bundle_files(paper_id),
+                        structured_files=LocalMineruBundleClient._structured_file_index(
+                            workspace.list_bundle_files(paper_id)
+                        ),
+                    )
+                )
+                result = pipeline.seed_upstream_authority(
+                    run_id="run-1",
+                    query=paper_id,
+                    paper_ids=[paper_id],
+                    prefer_paper_id=paper_id,
+                )
+
+            processed = result["processed_papers"][0]
+            self.assertEqual(processed["parse_status"], ParseStatus.REUSED.value)
+            manifest_row = (
+                pipeline.repository.get_parse_input_manifests_asset_normalization(
+                    run_id="run-1",
+                    paper_id=paper_id,
+                )
+            )
+            assert manifest_row is not None
+            manifest_payload = manifest_row["manifest_payload"]
+            self.assertTrue(
+                str(manifest_payload["normalized_pdf_path"]).startswith(".cache/")
+            )
+            self.assertTrue(
+                str(manifest_payload["normalized_asset_root"]).startswith(".cache/")
+            )
+            self.assertTrue(workspace.parse_manifest_path(paper_id).exists())
+            self.assertFalse((paper_assets_root / ".runtime" / paper_id).exists())
 
     def test_preprocess_job_uses_run_paper_business_key_in_memory(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

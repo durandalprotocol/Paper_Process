@@ -65,11 +65,16 @@ class PaperParseService:
         parse_eligible = bool(manifest_payload.get("parse_eligible"))
         if normalized_pdf_path:
             configured_path = Path(normalized_pdf_path)
-            pdf_path = (
-                configured_path
-                if configured_path.is_absolute()
-                else self.workspace.root / configured_path
-            )
+            if configured_path.is_absolute():
+                pdf_path = configured_path
+            else:
+                workspace_relative = self.workspace.root / configured_path
+                workspace_parent_relative = self.workspace.root.parent / configured_path
+                pdf_path = (
+                    workspace_relative
+                    if workspace_relative.exists()
+                    else workspace_parent_relative
+                )
         else:
             pdf_path = self.workspace.content_pdf_path(paper_id)
         if not parse_eligible or source_basis != "full_text" or not pdf_path.exists():

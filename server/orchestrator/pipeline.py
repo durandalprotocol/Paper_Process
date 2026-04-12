@@ -43,7 +43,14 @@ class ArchitectAdditionPipeline:
         repository_mode: str | None = None,
     ) -> "ArchitectAdditionPipeline":
         settings = load_settings()
-        workspace = PaperAssetWorkspace(paper_assets_root or settings.paper_assets_root)
+        resolved_paper_assets_root = paper_assets_root or settings.paper_assets_root
+        runtime_root = None
+        if resolved_paper_assets_root.resolve() == settings.paper_assets_root.resolve():
+            runtime_root = settings.paper_assets_runtime_root
+        workspace = PaperAssetWorkspace(
+            resolved_paper_assets_root,
+            runtime_root=runtime_root,
+        )
         database_ready = load_database_runtime_config(strict=False).configured
         resolved_repository_mode = (
             repository_mode or settings.upstream_repository_mode
