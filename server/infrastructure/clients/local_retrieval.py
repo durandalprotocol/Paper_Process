@@ -9,6 +9,7 @@ from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 @dataclass(frozen=True)
 class RetrievedPaperSeed:
     paper_id: str
+    source: str
     title: str
     abstract: str | None
     source_id: str | None
@@ -90,6 +91,7 @@ class LocalPaperAssetRetrievalClient:
             candidates.append(
                 RetrievedPaperSeed(
                     paper_id=paper_id,
+                    source="local_paper_assets",
                     title=title,
                     abstract=abstract,
                     source_id=str(payload.get("source_id") or payload.get("pmid") or "")

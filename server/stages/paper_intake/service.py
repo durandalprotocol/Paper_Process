@@ -12,12 +12,17 @@ from server.domain.models.upstream import (
     PapersPaperRetrievalRecord,
     RunPaperLinksPaperRetrievalRecord,
 )
-from server.infrastructure.clients.local_retrieval import LocalPaperAssetRetrievalClient
+from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 
 
 class PaperIntakeService:
-    def __init__(self, retrieval_client: LocalPaperAssetRetrievalClient) -> None:
+    def __init__(
+        self,
+        retrieval_client,
+        workspace: PaperAssetWorkspace | None = None,
+    ) -> None:
         self.retrieval_client = retrieval_client
+        self.workspace = workspace or PaperAssetWorkspace.from_settings()
 
     def run(
         self,
@@ -37,8 +42,18 @@ class PaperIntakeService:
         )
         records: list[PapersPaperRetrievalRecord] = []
         for rank, seed in enumerate(seeds, start=1):
+            existing_paper = None
+            if hasattr(repository, "find_paper_by_canonical_key"):
+                existing_paper = repository.find_paper_by_canonical_key(
+                    seed.canonical_key
+                )
+            paper_id = (
+                str(existing_paper.get("paper_id") or seed.paper_id)
+                if isinstance(existing_paper, dict)
+                else seed.paper_id
+            )
             paper = PapersPaperRetrievalRecord(
-                paper_id=seed.paper_id,
+                paper_id=paper_id,
                 pmid=seed.pmid,
                 pmcid=seed.pmcid,
                 doi=seed.doi,
@@ -55,7 +70,7 @@ class PaperIntakeService:
                 id=str(uuid4()),
                 run_id=run_id,
                 paper_id=paper.paper_id,
-                source="local_paper_assets",
+                source=seed.source,
                 source_id=seed.source_id,
                 retrieval_rank=rank,
                 selection_status=SelectionStatus.INCLUDED,
@@ -69,8 +84,16 @@ class PaperIntakeService:
                     ParseStatus.PENDING if seed.pdf_path else ParseStatus.NOT_APPLICABLE
                 ),
                 extraction_status="pending",
-                score_snapshot={"query": query, "retrieval_rank": rank},
-                asset_reuse_status="reused_existing_asset",
+                score_snapshot={
+                    "query": query,
+                    "retrieval_rank": rank,
+                    "provider_payload_ref": seed.provider_payload_ref,
+                },
+                asset_reuse_status=(
+                    "reused_existing_asset"
+                    if seed.source == "local_paper_assets"
+                    else "newly_retrieved_metadata"
+                ),
             )
             repository.upsert_run_paper_links_paper_retrieval(link)
             content = PaperContentsContentAcquisitionRecord(
@@ -86,9 +109,28 @@ class PaperIntakeService:
                     if seed.pdf_path
                     else ContentFetchStatus.ABSTRACT_ONLY_READY
                 ),
-                provider="local_paper_assets",
+                provider=seed.source,
                 provider_payload_ref=seed.provider_payload_ref,
             )
             repository.upsert_paper_contents_content_acquisition(content)
+            self.workspace.write_content_payload(
+                paper.paper_id,
+                {
+                    "paper_id": paper.paper_id,
+                    "source_id": seed.source_id,
+                    "source": seed.source,
+                    "pmid": seed.pmid,
+                    "pmcid": seed.pmcid,
+                    "doi": seed.doi,
+                    "title": seed.title,
+                    "abstract_text": seed.abstract,
+                    "journal": seed.journal,
+                    "publication_date": seed.publication_date,
+                    "source_basis": seed.source_basis,
+                    "oa_url": seed.oa_url,
+                    "pdf_object_key": seed.pdf_path,
+                    "provider_payload_ref": seed.provider_payload_ref,
+                },
+            )
             records.append(paper)
         return records

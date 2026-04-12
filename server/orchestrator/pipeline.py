@@ -4,13 +4,17 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from paper_claim_graph.db.connection import load_database_runtime_config
+from server.core.json_io import write_json
 from server.core.settings import load_settings
-from server.infrastructure.clients.local_retrieval import LocalPaperAssetRetrievalClient
+from server.infrastructure.clients.pubmed_client import PubMedPaperRetrievalClient
 from server.infrastructure.clients.mineru_client import (
     LocalMineruBundleClient,
     MineruClientRouter,
 )
 from server.infrastructure.db.models.upstream_authority import table_names
+from server.infrastructure.db.repositories.analysis_results import (
+    InMemoryAnalysisRepository,
+)
 from server.infrastructure.db.repositories.upstream_authority import (
     InMemoryUpstreamAuthorityRepository,
     PostgresUpstreamAuthorityRepository,
@@ -20,9 +24,12 @@ from server.infrastructure.db.repositories.structured_preprocess import (
     PostgresStructuredPreprocessRepository,
 )
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+from server.stages.claim_relation_build.service import ClaimRelationBuildService
+from server.stages.final_claim_extract.service import FinalClaimExtractService
 from server.stages.paper_intake.service import PaperIntakeService
 from server.stages.paper_parse.service import PaperParseService
 from server.stages.plugin_preprocess.service import PluginPreprocessService
+from server.stages.report_assemble.service import ReportAssembleService
 from server.stages.structured_preprocess.consumer import StructuredPreprocessConsumer
 
 
@@ -34,6 +41,11 @@ class ArchitectAdditionPipeline:
     preprocess_service: PluginPreprocessService
     parse_service: PaperParseService
     structured_consumer: StructuredPreprocessConsumer
+    final_claim_extract_service: FinalClaimExtractService
+    claim_relation_build_service: ClaimRelationBuildService
+    report_assemble_service: ReportAssembleService
+    analysis_repository: InMemoryAnalysisRepository
+    workspace: PaperAssetWorkspace
 
     @classmethod
     def build(
@@ -67,7 +79,8 @@ class ArchitectAdditionPipeline:
             repository=repository,
             structured_repository=structured_repository,
             intake_service=PaperIntakeService(
-                LocalPaperAssetRetrievalClient(workspace)
+                PubMedPaperRetrievalClient(),
+                workspace,
             ),
             preprocess_service=PluginPreprocessService(workspace),
             parse_service=PaperParseService(
@@ -75,6 +88,11 @@ class ArchitectAdditionPipeline:
                 workspace,
             ),
             structured_consumer=StructuredPreprocessConsumer(),
+            final_claim_extract_service=FinalClaimExtractService(),
+            claim_relation_build_service=ClaimRelationBuildService(),
+            report_assemble_service=ReportAssembleService(),
+            analysis_repository=InMemoryAnalysisRepository(),
+            workspace=workspace,
         )
 
     def seed_upstream_authority(
@@ -184,4 +202,98 @@ class ArchitectAdditionPipeline:
             ],
             "table_row_counts": {key: len(value) for key, value in snapshot.items()},
             "snapshot": snapshot,
+        }
+
+    def run_topic_research(
+        self,
+        *,
+        run_id: str,
+        query: str,
+        paper_limit: int = 10,
+    ) -> dict[str, object]:
+        upstream_result = self.seed_upstream_authority(
+            run_id=run_id,
+            query=query,
+            paper_limit=paper_limit,
+        )
+        upstream_snapshot = self.repository.snapshot()
+        structured_snapshot = self.structured_repository.snapshot()
+        current_paper_ids = {str(item) for item in upstream_result["paper_ids"]}
+        papers_by_id = {
+            str(row.get("paper_id") or ""): row
+            for row in upstream_snapshot.get("papers_paper_retrieval", [])
+            if str(row.get("paper_id") or "") in current_paper_ids
+        }
+        papers = [
+            papers_by_id[paper_id]
+            for paper_id in upstream_result["paper_ids"]
+            if paper_id in papers_by_id
+        ]
+        fused_chunks = [
+            row
+            for row in structured_snapshot.get("fused_chunks_chunk_fusion", [])
+            if row.get("run_id") == run_id
+        ]
+        final_claim_extract_outputs = self.final_claim_extract_service.run(
+            run_id=run_id,
+            papers=papers,
+            fused_chunks=fused_chunks,
+        )
+        claim_relation_outputs = self.claim_relation_build_service.run(
+            run_id=run_id,
+            papers=papers,
+            final_claim_extract_outputs=final_claim_extract_outputs,
+        )
+        report_outputs = self.report_assemble_service.run(
+            run_id=run_id,
+            papers=papers,
+            final_claim_extract_outputs=final_claim_extract_outputs,
+            claim_relation_outputs=claim_relation_outputs,
+        )
+        analysis_outputs = {
+            **final_claim_extract_outputs,
+            **claim_relation_outputs,
+            **report_outputs,
+        }
+        self.analysis_repository.replace_run_outputs(run_id, analysis_outputs)
+        analysis_snapshot = self.analysis_repository.snapshot()
+        debug_dir = load_settings().runs_root / run_id / "debug"
+        debug_dir.mkdir(parents=True, exist_ok=True)
+        upstream_snapshot_path = write_json(
+            debug_dir / "upstream-snapshot.json", upstream_snapshot
+        )
+        structured_snapshot_path = write_json(
+            debug_dir / "structured-snapshot.json", structured_snapshot
+        )
+        analysis_snapshot_path = write_json(
+            debug_dir / "analysis-snapshot.json", analysis_snapshot
+        )
+        final_report = report_outputs["final_reports_final_report_assembly"][0]
+        return {
+            "run_id": run_id,
+            "query": query,
+            "matched_papers": upstream_result["matched_papers"],
+            "paper_ids": upstream_result["paper_ids"],
+            "retrieved_papers": [
+                {
+                    "paper_id": row["paper_id"],
+                    "pmid": row.get("pmid"),
+                    "title": row.get("title"),
+                }
+                for row in papers
+            ],
+            "authority_tables": table_names(),
+            "structured_table_counts": self.structured_repository.count_rows_by_table(
+                run_id
+            ),
+            "analysis_table_counts": self.analysis_repository.count_rows_by_table(
+                run_id
+            ),
+            "final_report_output_path": final_report["output_path"],
+            "final_report_preview": str(final_report["full_report"]).splitlines()[:20],
+            "snapshot_paths": {
+                "upstream": str(upstream_snapshot_path),
+                "structured": str(structured_snapshot_path),
+                "analysis": str(analysis_snapshot_path),
+            },
         }

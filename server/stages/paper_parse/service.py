@@ -58,11 +58,17 @@ class PaperParseService:
         manifest_payload = parse_input.get("manifest_payload")
         if not isinstance(manifest_payload, dict):
             raise RuntimeError(f"invalid_parse_input_manifest:{paper_id}")
+        content_record = repository.get_paper_contents_content_acquisition(
+            paper_id=paper_id
+        )
+        if not isinstance(content_record, dict):
+            raise RuntimeError(f"missing_paper_contents:{paper_id}")
         normalized_pdf_path = (
             str(manifest_payload.get("normalized_pdf_path") or "") or None
         )
         source_basis = str(manifest_payload.get("source_basis") or "")
         parse_eligible = bool(manifest_payload.get("parse_eligible"))
+        parse_reuse_candidate = bool(parse_input.get("parse_reuse_candidate"))
         if normalized_pdf_path:
             configured_path = Path(normalized_pdf_path)
             if configured_path.is_absolute():
@@ -77,7 +83,95 @@ class PaperParseService:
                 )
         else:
             pdf_path = self.workspace.content_pdf_path(paper_id)
-        if not parse_eligible or source_basis != "full_text" or not pdf_path.exists():
+        plan = self.mineru_router.plan(
+            paper_id=paper_id,
+            reuse_candidate=parse_reuse_candidate,
+        )
+        if plan.route == "local_reuse":
+            inspection = self.mineru_router.local_client.inspect_bundle(paper_id)
+            self.workspace.write_parse_manifest(
+                paper_id, self._manifest_payload(inspection)
+            )
+            repository.update_run_paper_link_parse_status(
+                run_id=run_id,
+                paper_id=paper_id,
+                parse_status=ParseStatus.REUSED.value
+                if inspection.parse_structured_ready
+                else ParseStatus.DEGRADED.value,
+            )
+        elif source_basis == "abstract_only":
+            inspection_payload = self.workspace.materialize_abstract_stub_bundle(
+                paper_id,
+                title=str(
+                    content_record.get("title") or f"Abstract-only paper {paper_id}"
+                ),
+                abstract_text=str(content_record.get("abstract_text") or ""),
+                parse_provider="abstract_stub",
+            )
+            repository.update_run_paper_link_parse_status(
+                run_id=run_id,
+                paper_id=paper_id,
+                parse_status=ParseStatus.READY.value,
+            )
+            inspection = self.mineru_router.local_client.inspect_bundle(paper_id)
+            parse_record = PaperParsesMineruStructuredExtractionRecord(
+                id=str(uuid4()),
+                paper_id=paper_id,
+                parse_provider=str(
+                    inspection_payload.get("parse_provider") or "abstract_stub"
+                ),
+                parse_task_id=str(inspection_payload.get("parse_task_id") or "")
+                or None,
+                parse_batch_id=str(inspection_payload.get("parse_batch_id") or "")
+                or None,
+                parse_markdown_ready=True,
+                parse_structured_ready=True,
+                bundle_root=str(
+                    inspection_payload.get("bundle_root") or inspection.bundle_root
+                ),
+                result_zip_path=str(
+                    inspection_payload.get("result_zip_path")
+                    or inspection.result_zip_path
+                ),
+                workspace_path=str(
+                    inspection_payload.get("workspace_path")
+                    or inspection.workspace_path
+                ),
+                files=list(inspection_payload.get("files") or inspection.files),
+                structured_files=dict(
+                    inspection_payload.get("structured_files")
+                    or inspection.structured_files
+                ),
+            )
+            repository.upsert_paper_parses_mineru_structured_extraction(parse_record)
+            bundle = ParseBundlesMineruStructuredExtractionRecord(
+                paper_id=paper_id,
+                parse_provider=parse_record.parse_provider,
+                parse_task_id=parse_record.parse_task_id,
+                parse_batch_id=parse_record.parse_batch_id,
+                parse_markdown_ready=True,
+                parse_structured_ready=True,
+                bundle_root=parse_record.bundle_root,
+                result_zip_path=parse_record.result_zip_path,
+                workspace_path=parse_record.workspace_path,
+                files=parse_record.files,
+                structured_files=parse_record.structured_files,
+                image_count=int(inspection_payload.get("image_count") or 0),
+                table_object_count=int(
+                    inspection_payload.get("table_object_count") or 0
+                ),
+                block_object_count=int(
+                    inspection_payload.get("block_object_count") or 0
+                ),
+            )
+            repository.upsert_parse_bundles_mineru_structured_extraction(bundle)
+            return PaperParseResult(
+                paper_id=paper_id,
+                parse_status=ParseStatus.READY,
+                disposition="abstract_stub_ready",
+                bundle=bundle,
+            )
+        elif not parse_eligible or source_basis != "full_text" or not pdf_path.exists():
             parse_status = (
                 ParseStatus.NOT_APPLICABLE
                 if source_basis != "full_text"
@@ -93,23 +187,6 @@ class PaperParseService:
                 parse_status=parse_status,
                 disposition="skipped",
                 reason=parse_status.value,
-            )
-        plan = self.mineru_router.plan(
-            paper_id=paper_id,
-            reuse_candidate=parse_reuse_candidate
-            and bool(parse_input.get("parse_reuse_candidate")),
-        )
-        if plan.route == "local_reuse":
-            inspection = self.mineru_router.local_client.inspect_bundle(paper_id)
-            self.workspace.write_parse_manifest(
-                paper_id, self._manifest_payload(inspection)
-            )
-            repository.update_run_paper_link_parse_status(
-                run_id=run_id,
-                paper_id=paper_id,
-                parse_status=ParseStatus.REUSED.value
-                if inspection.parse_structured_ready
-                else ParseStatus.DEGRADED.value,
             )
         elif plan.route == "live_precise_upload":
             live_client = self.mineru_router.live_client

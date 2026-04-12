@@ -10,7 +10,10 @@ import httpx
 try:
     from google import genai
     from google.genai import types
-except ModuleNotFoundError:  # pragma: no cover - optional runtime dependency
+except (
+    ModuleNotFoundError,
+    ImportError,
+):  # pragma: no cover - optional runtime dependency
     genai = None
     types = None
 

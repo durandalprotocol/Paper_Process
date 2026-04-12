@@ -19,6 +19,11 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--run-id", required=True)
     demo.add_argument("--query", required=True)
     demo.add_argument("--prefer-paper-id")
+
+    topic = subparsers.add_parser("run-topic")
+    topic.add_argument("--run-id", required=True)
+    topic.add_argument("--query", required=True)
+    topic.add_argument("--paper-limit", type=int, default=10)
     return parser
 
 
@@ -50,11 +55,18 @@ def main() -> None:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return
     pipeline = ArchitectAdditionPipeline.build()
-    payload = pipeline.run_demo(
-        run_id=args.run_id,
-        query=args.query,
-        prefer_paper_id=args.prefer_paper_id,
-    )
+    if args.command == "demo-upstream":
+        payload = pipeline.run_demo(
+            run_id=args.run_id,
+            query=args.query,
+            prefer_paper_id=args.prefer_paper_id,
+        )
+    else:
+        payload = pipeline.run_topic_research(
+            run_id=args.run_id,
+            query=args.query,
+            paper_limit=args.paper_limit,
+        )
     print(json.dumps(payload, ensure_ascii=False, indent=2))
 
 

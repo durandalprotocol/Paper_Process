@@ -89,6 +89,14 @@ class InMemoryUpstreamAuthorityRepository:
     def upsert_papers_paper_retrieval(self, record: PapersPaperRetrievalRecord) -> None:
         self._papers[record.paper_id] = record.to_dict()
 
+    def find_paper_by_canonical_key(
+        self, canonical_key: str
+    ) -> dict[str, object] | None:
+        for payload in self._papers.values():
+            if payload.get("canonical_key") == canonical_key:
+                return dict(payload)
+        return None
+
     def upsert_run_paper_links_paper_retrieval(
         self, record: RunPaperLinksPaperRetrievalRecord
     ) -> None:
@@ -200,6 +208,21 @@ class InMemoryUpstreamAuthorityRepository:
 
 
 class PostgresUpstreamAuthorityRepository:
+    def find_paper_by_canonical_key(
+        self, canonical_key: str
+    ) -> dict[str, object] | None:
+        with connect_database() as connection, connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT row_to_json(t)
+                FROM papers_paper_retrieval AS t
+                WHERE canonical_key = %s
+                """,
+                (canonical_key,),
+            )
+            row = cursor.fetchone()
+        return dict(row[0]) if row and row[0] else None
+
     def upsert_papers_paper_retrieval(self, record: PapersPaperRetrievalRecord) -> None:
         payload = record.to_dict()
         with connect_database() as connection, connection.cursor() as cursor:

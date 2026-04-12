@@ -1,0 +1,171 @@
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from typing import Any
+from uuid import uuid4
+
+
+def build_semantic_deduplication_outputs(
+    *,
+    run_id: str,
+    reviewed_claims: list[dict[str, Any]],
+    reviewed_evidences: list[dict[str, Any]],
+    final_release_checks: list[dict[str, Any]],
+) -> dict[str, list[dict[str, Any]]]:
+    ready_ids = {
+        row["reviewed_claim_id"]
+        for row in final_release_checks
+        if bool(row.get("ready_for_final"))
+    }
+    evidences_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for evidence in reviewed_evidences:
+        evidences_by_claim[str(evidence.get("reviewed_claim_id") or "")].append(
+            evidence
+        )
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for claim in reviewed_claims:
+        if claim["reviewed_claim_id"] not in ready_ids:
+            continue
+        grouped[(claim["paper_id"], _signature(claim["claim_text"]))].append(claim)
+    dedup_candidates: list[dict[str, Any]] = []
+    dedup_actions: list[dict[str, Any]] = []
+    dedup_groups: list[dict[str, Any]] = []
+    dedup_group_members: list[dict[str, Any]] = []
+    dedup_decisions: list[dict[str, Any]] = []
+    dedup_removals: list[dict[str, Any]] = []
+    final_claims: list[dict[str, Any]] = []
+    final_evidences: list[dict[str, Any]] = []
+    group_index = 0
+    for _, claims in grouped.items():
+        group_index += 1
+        group_id = str(uuid4())
+        dedup_groups.append(
+            {"group_id": group_id, "run_id": run_id, "group_index": group_index}
+        )
+        keeper = claims[0]
+        for claim in claims:
+            dedup_group_members.append(
+                {"group_id": group_id, "reviewed_claim_id": claim["reviewed_claim_id"]}
+            )
+        if len(claims) > 1:
+            for duplicate in claims[1:]:
+                candidate_id = str(uuid4())
+                dedup_candidates.append(
+                    {
+                        "candidate_id": candidate_id,
+                        "run_id": run_id,
+                        "claim_a_id": keeper["reviewed_claim_id"],
+                        "claim_b_id": duplicate["reviewed_claim_id"],
+                        "similarity": 1.0,
+                        "candidate_reason": "same_paper_normalized_signature",
+                    }
+                )
+                dedup_actions.append(
+                    {
+                        "dedup_action_id": str(uuid4()),
+                        "run_id": run_id,
+                        "candidate_id": candidate_id,
+                        "action": "merge",
+                        "kept_final_claim_id": None,
+                        "removed_final_claim_id": duplicate["reviewed_claim_id"],
+                        "reasoning": "same signature within the same paper",
+                    }
+                )
+                dedup_decisions.append(
+                    {
+                        "group_id": group_id,
+                        "claim_a_id": keeper["reviewed_claim_id"],
+                        "claim_b_id": duplicate["reviewed_claim_id"],
+                        "relation": "duplicate",
+                        "reason": "same signature within same paper",
+                    }
+                )
+                dedup_removals.append(
+                    {
+                        "group_id": group_id,
+                        "removed_claim_id": duplicate["reviewed_claim_id"],
+                        "absorbed_by": keeper["reviewed_claim_id"],
+                        "removal_reason": "same signature within same paper",
+                    }
+                )
+        final_claim_id = str(uuid4())
+        final_claims.append(
+            {
+                "final_claim_id": final_claim_id,
+                "run_id": run_id,
+                "reviewed_claim_id": keeper["reviewed_claim_id"],
+                "claim_text": keeper["claim_text"],
+                "claim_type": keeper["claim_type"],
+                "claim_role": keeper["claim_role"],
+                "source_scope": keeper["source_scope"],
+                "claim_family_id": _claim_family_id(keeper["claim_text"]),
+                "granularity_level": "atomic",
+                "direction": keeper["direction"],
+                "strength": keeper["strength"],
+                "sig_flag": keeper["sig_flag"],
+                "evidence_level": keeper["evidence_level"],
+                "study_design": keeper["study_design"],
+                "paper_genre": keeper["paper_genre"],
+                "exact_quote": keeper["exact_quote"],
+                "drugs": keeper["drugs"],
+                "outcomes": keeper["outcomes"],
+                "populations": keeper["populations"],
+                "source_papers": keeper["source_papers"],
+                "conflict_notes": keeper["conflict_notes"],
+                "dedup_group_id": group_id,
+                "absorbed_claim_ids": [
+                    item["reviewed_claim_id"] for item in claims[1:]
+                ],
+                "normalized_claim_id": keeper["normalized_claim_id"],
+                "merged_claim_id": None,
+                "raw_claim_ids": [],
+                "quality_flags": keeper["quality_flags"],
+                "paper_id": keeper["paper_id"],
+            }
+        )
+        for evidence in evidences_by_claim.get(keeper["reviewed_claim_id"], []):
+            final_evidences.append(
+                {
+                    "final_evidence_id": str(uuid4()),
+                    "run_id": run_id,
+                    "final_claim_id": final_claim_id,
+                    "original_evidence_id": evidence["original_evidence_id"],
+                    "content": evidence["content"],
+                    "source_type": evidence["source_type"],
+                    "source_id": evidence["source_id"],
+                    "chunk_id": evidence["chunk_id"],
+                    "location": evidence["location"],
+                    "exact_quote": evidence["exact_quote"],
+                    "provenance_refs": evidence["provenance_refs"],
+                    "stance": evidence["stance"],
+                    "strength": evidence["strength"],
+                    "paper_id": evidence["paper_id"],
+                    "quality_flags": evidence["quality_flags"],
+                }
+            )
+    return {
+        "dedup_candidates_semantic_deduplication": dedup_candidates,
+        "dedup_actions_semantic_deduplication": dedup_actions,
+        "dedup_groups_semantic_deduplication": dedup_groups,
+        "dedup_group_members_semantic_deduplication": dedup_group_members,
+        "dedup_decisions_semantic_deduplication": dedup_decisions,
+        "dedup_removals_semantic_deduplication": dedup_removals,
+        "final_claims_semantic_deduplication": final_claims,
+        "final_evidences_semantic_deduplication": final_evidences,
+    }
+
+
+def _signature(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def _claim_family_id(claim_text: str) -> str:
+    lowered = claim_text.lower()
+    if "microvascular" in lowered:
+        return "microvascular-outcomes"
+    if "cardiovascular" in lowered or "macrovascular" in lowered:
+        return "cardiovascular-outcomes"
+    if any(token in lowered for token in ("individualized", "personalized", "target")):
+        return "glycemic-targets"
+    return "intensive-vs-standard-control"
