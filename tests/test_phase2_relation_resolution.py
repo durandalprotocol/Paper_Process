@@ -152,6 +152,76 @@ class Phase2RelationResolutionTests(unittest.TestCase):
             "recommendation_or_population_profile_surface",
         )
 
+    def test_mixed_population_context_result_claim_is_triaged_not_authoritative(
+        self,
+    ) -> None:
+        claim = {
+            "claim_text": "In the context of the ethnic minority phenotype of T2DM, Asian-Indian individuals have lean fat body mass and lower muscle mass. The use of 3mg liraglutide has been widely beneficial in Western populations and promoted weight reduction in these phenotypes.",
+            "exact_quote": "In the context of the ethnic minority phenotype of T2DM, Asian-Indian individuals have lean fat body mass and lower muscle mass. The use of 3mg liraglutide has been widely beneficial in Western populations and promoted weight reduction in these phenotypes.",
+            "claim_type": "efficacy",
+            "claim_role": "paper_primary_finding",
+            "paper_genre": "meta_analysis",
+            "granularity_level": "atomic",
+            "section_type": "RESULTS",
+            "source_scope": "current_paper",
+            "score": 0.71,
+            "canonical_drugs": ["liraglutide"],
+            "outcomes": ["weight_loss"],
+        }
+
+        metadata = _build_relation_authority_metadata(claim)
+
+        self.assertFalse(metadata["relation_authority_included"])
+        self.assertEqual(metadata["relation_authority_lane"], "triage_reviewable")
+        self.assertEqual(
+            metadata["relation_authority_reason"],
+            "recommendation_or_population_profile_surface",
+        )
+
+    def test_weight_loss_language_with_modifier_keeps_atomic_anchor(self) -> None:
+        claim = {
+            "claim_text": "In all cases, people who got the medicine lost much more weight than those who took the placebo.",
+            "exact_quote": "In all cases, people who got the medicine lost much more weight than those who took the placebo.",
+            "canonical_drugs": ["placebo"],
+            "claim_type": "comparison",
+            "claim_role": "paper_primary_finding",
+            "paper_genre": "meta_analysis",
+            "granularity_level": "atomic",
+            "section_type": "OTHER",
+            "source_scope": "current_paper",
+            "score": 0.71,
+        }
+
+        semantics = extract_relation_semantics(claim)
+        metadata = _build_relation_authority_metadata(claim)
+
+        self.assertIn("weight_loss", semantics["outcome_anchors"])
+        self.assertTrue(metadata["relation_authority_included"])
+        self.assertEqual(metadata["relation_authority_lane"], "authoritative_included")
+
+    def test_safety_surface_without_drug_still_gains_atomic_authoritative_lane(
+        self,
+    ) -> None:
+        claim = {
+            "claim_text": "No other subjects developed liver enzyme elevations during the study period.",
+            "exact_quote": "No other subjects developed liver enzyme elevations during the study period.",
+            "claim_type": "epidemiological",
+            "claim_role": "paper_primary_finding",
+            "paper_genre": "rct_result",
+            "granularity_level": "atomic",
+            "section_type": "CONCLUSION",
+            "source_scope": "current_paper",
+            "score": 0.63,
+        }
+
+        semantics = extract_relation_semantics(claim)
+        metadata = _build_relation_authority_metadata(claim)
+
+        self.assertIn("adverse_events", semantics["outcome_anchors"])
+        self.assertIn("safety_result", semantics["semantic_families"])
+        self.assertTrue(metadata["relation_authority_included"])
+        self.assertEqual(metadata["relation_authority_lane"], "authoritative_included")
+
     def test_metabolic_family_pair_can_seed_across_weight_and_glycemic_claims(
         self,
     ) -> None:
@@ -268,6 +338,50 @@ class Phase2RelationResolutionTests(unittest.TestCase):
             "live_independent_overridden_by_semantic_anchor",
             result["quality_flags"],
         )
+
+    def test_safety_family_pair_can_seed_across_distinct_papers(self) -> None:
+        left = build_claim_record(
+            "paper-a",
+            {
+                "claim_id": "paper-a:final:001",
+                "paper_id": "paper-a",
+                "claim_text": "Another subject was withdrawn due to an AE of ruptured ectopic pregnancy.",
+                "exact_quote": "Another subject was withdrawn due to an AE of ruptured ectopic pregnancy.",
+                "claim_type": "epidemiological",
+                "direction": "negative",
+                "section_type": "CONCLUSION",
+                "score": 0.79,
+                "relation_authority_lane": "authoritative_included",
+                "relation_authority_phase2_reviewable": True,
+                "relation_authority_included": True,
+                "relation_authority_category": "authoritative_included",
+            },
+        )
+        right = build_claim_record(
+            "paper-b",
+            {
+                "claim_id": "paper-b:final:001",
+                "paper_id": "paper-b",
+                "claim_text": "Nausea and vomiting associated with liraglutide are dose dependent.",
+                "exact_quote": "Nausea and vomiting associated with liraglutide are dose dependent.",
+                "canonical_drugs": ["liraglutide"],
+                "claim_type": "epidemiological",
+                "direction": "negative",
+                "section_type": "RESULTS",
+                "score": 0.95,
+                "relation_authority_lane": "authoritative_included",
+                "relation_authority_phase2_reviewable": True,
+                "relation_authority_included": True,
+                "relation_authority_category": "authoritative_included",
+            },
+        )
+
+        reviewable, detail = explain_candidate_seed(left, right)
+
+        self.assertTrue(reviewable, detail)
+        self.assertIn("adverse_events", detail["shared_anchors"])
+        self.assertIn("safety_result", left["semantic_families"])
+        self.assertIn("safety_result", right["semantic_families"])
 
 
 if __name__ == "__main__":

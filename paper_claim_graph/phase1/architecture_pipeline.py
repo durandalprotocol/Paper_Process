@@ -1528,7 +1528,8 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     normalized_drugs = semantics.get("normalized_drugs", [])
     outcome_anchors = semantics.get("outcome_anchors", [])
     topic_terms = semantics.get("topic_terms", [])
-    claim_text_only = str(claim.get("claim_text") or "").lower()
+    claim_text_raw = str(claim.get("claim_text") or "")
+    claim_text_only = claim_text_raw.lower()
     text = " ".join(
         str(item)
         for item in (claim.get("claim_text") or "", claim.get("exact_quote") or "")
@@ -1542,10 +1543,12 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     }
     summary_surface_section = section_type in {"METADATA", "OTHER"}
     has_relation_surface = bool(normalized_drugs or outcome_anchors)
+    stable_safety_surface = bool(set(outcome_anchors) & {"adverse_events", "bleeding"})
     has_stable_relation_surface = bool(
         (normalized_drugs and outcome_anchors)
         or (outcome_anchors and topic_terms)
         or (normalized_drugs and topic_terms)
+        or stable_safety_surface
     )
     observed_result_signal = any(
         fragment in text
@@ -1565,6 +1568,8 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "significant",
             "reported",
             "found",
+            "lost",
+            "weight reduction",
         }
     )
     protocol_or_background_signal = any(
@@ -1629,6 +1634,16 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             }
         )
     )
+    mixed_population_context_claim = population_profile_surface and (
+        descriptive_population_claim
+        or (
+            observed_result_signal
+            and (
+                len(re.findall(r"[.!?](?:\s|$)", claim_text_raw)) >= 2
+                or len(claim_text_raw.split()) >= 40
+            )
+        )
+    )
     report_facing_surface = relation_facing_section or (
         summary_surface_section
         and observed_result_signal
@@ -1691,7 +1706,7 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
                 "This FinalClaim belongs to protocol/method/statistical-planning surface rather than report-facing cross-paper synthesis, so it is intentionally removed from the authoritative denominator."
             ),
         }
-    if recommendation_surface or descriptive_population_claim:
+    if recommendation_surface or mixed_population_context_claim:
         return {
             "relation_authority_included": False,
             "relation_authority_lane": "triage_reviewable",

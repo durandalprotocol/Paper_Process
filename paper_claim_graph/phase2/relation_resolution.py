@@ -248,7 +248,7 @@ GENERIC_REVIEW_TOPICS = {
 OUTCOME_ANCHOR_PATTERNS = {
     "adherence": re.compile(r"\badherence\b", re.IGNORECASE),
     "adverse_events": re.compile(
-        r"adverse events?|tolerability|treatment-emergent adverse|teae|trae|discontinuation due to adverse|nausea|vomiting",
+        r"adverse events?|adverse effects?|tolerability|treatment-emergent adverse|\bteae\b|\btrae\b|\bae\b|discontinuation due to adverse|withdrawn due to|withdrew due to|liver enzyme elevations?|nausea|vomiting|ectopic pregnancy",
         re.IGNORECASE,
     ),
     "blood_pressure": re.compile(
@@ -288,7 +288,7 @@ OUTCOME_ANCHOR_PATTERNS = {
         r"\bhba1c\b|\bglycemic\b|\bglucose\b", re.IGNORECASE
     ),
     "weight_loss": re.compile(
-        r"weight loss|weight reduction|reduce weight|reduced weight|lost weight|body weight|\bbmi\b|obesity",
+        r"weight loss|weight reduction|reduce weight|reduced weight|lost(?:\s+\w+){0,3}\s+weight|body weight|\bbmi\b|obesity",
         re.IGNORECASE,
     ),
 }
