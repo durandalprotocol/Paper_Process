@@ -432,6 +432,74 @@ def _extract_topic_terms(text: str) -> set[str]:
     }
 
 
+def _infer_topic_terms(
+    *,
+    normalized_drugs: list[str],
+    outcome_anchors: list[str],
+    relation_semantics: dict[str, Any],
+    claim: dict[str, Any],
+) -> set[str]:
+    inferred: set[str] = {
+        str(item)
+        for item in relation_semantics.get("topic_terms", [])
+        if str(item).strip()
+    }
+    normalized_drug_set = {
+        str(item).lower() for item in normalized_drugs if str(item).strip()
+    }
+    text = _relation_surface_text(claim).lower()
+    if (
+        "anti-obesity medications" in normalized_drug_set
+        or "glp-1 receptor agonists" in normalized_drug_set
+        or "obesity" in text
+        or "weight loss" in text
+        or "weight reduction" in text
+        or "lost weight" in text
+        or "weight_loss" in outcome_anchors
+    ):
+        inferred.add("obesity")
+    if (
+        "sglt2 inhibitors" in normalized_drug_set
+        or "glp-1 receptor agonists" in normalized_drug_set
+        or "hba1c" in text
+        or "glycemic" in text
+        or "glucose" in text
+        or "glycemic_control" in outcome_anchors
+    ):
+        inferred.add("diabetes")
+    if (
+        "cardiac_structure" in outcome_anchors
+        or "cardiovascular_events" in outcome_anchors
+        or "heart failure" in text
+        or "lvmi" in text
+    ):
+        inferred.add("cardiovascular_disease")
+    return inferred
+
+
+def _choose_theme_bucket(
+    *,
+    requested_theme_bucket: str,
+    inferred_theme_bucket: str,
+    normalized_text: str,
+    outcome_anchors: list[str],
+    topic_terms: list[str],
+) -> str:
+    requested = requested_theme_bucket.strip()
+    if not requested:
+        return inferred_theme_bucket
+    if requested in GENERIC_THEME_BUCKETS:
+        return inferred_theme_bucket
+    if requested.replace("_", " ") not in normalized_text:
+        return inferred_theme_bucket
+    stable_surface_present = bool(outcome_anchors or topic_terms)
+    if stable_surface_present and requested not in THEME_BUCKETS:
+        return inferred_theme_bucket
+    if inferred_theme_bucket in THEME_BUCKETS and requested != inferred_theme_bucket:
+        return inferred_theme_bucket
+    return requested
+
+
 def _extract_relation_semantic_drugs(
     claim: dict[str, Any],
 ) -> tuple[list[str], list[str]]:
@@ -514,8 +582,15 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
             and str(item).strip().lower().replace("_", " ") in surface_text.lower()
         }
     )
+    inferred_topic_terms = _infer_topic_terms(
+        normalized_drugs=semantic_drugs,
+        outcome_anchors=outcome_anchors,
+        relation_semantics=relation_semantics,
+        claim=claim,
+    )
     topic_terms = sorted(
         set(_extract_topic_terms(surface_text))
+        | inferred_topic_terms
         | {
             str(item)
             for item in relation_semantics.get("topic_terms", [])
@@ -524,12 +599,15 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
         }
     )
     requested_theme_bucket = str(relation_semantics.get("theme_bucket") or "").strip()
-    theme_bucket = (
-        requested_theme_bucket
-        if requested_theme_bucket
-        and requested_theme_bucket not in GENERIC_THEME_BUCKETS
-        and requested_theme_bucket.replace("_", " ") in normalized_text
-        else _theme_bucket(claim, tokens, semantic_drugs, outcome_anchors, topic_terms)
+    inferred_theme_bucket = _theme_bucket(
+        claim, tokens, semantic_drugs, outcome_anchors, topic_terms
+    )
+    theme_bucket = _choose_theme_bucket(
+        requested_theme_bucket=requested_theme_bucket,
+        inferred_theme_bucket=inferred_theme_bucket,
+        normalized_text=normalized_text,
+        outcome_anchors=outcome_anchors,
+        topic_terms=topic_terms,
     )
     return {
         "canonical_drugs": canonical_drugs,
@@ -1727,7 +1805,28 @@ def _classify_candidate_pair(
             used_live = True
         except Exception:
             failed_live_calls += 1
-    quality_flags: list[str] = []
+    if (
+        relation == "INDEPENDENT"
+        and heuristic_relation in {"AGREE", "REFINE"}
+        and viability_passed
+        and (
+            viability_detail.get("shared_anchors")
+            or (
+                viability_detail.get("same_theme")
+                and (
+                    viability_detail.get("shared_topics")
+                    or float(viability_detail.get("token_overlap") or 0.0) >= 0.08
+                    or float(viability_detail.get("sequence_score") or 0.0) >= 0.25
+                )
+            )
+        )
+    ):
+        relation = heuristic_relation
+        explanation = heuristic_explanation
+        confidence = max(confidence, heuristic_confidence)
+        quality_flags = ["live_independent_overridden_by_semantic_anchor"]
+    else:
+        quality_flags = []
     if similarity > 0.85 and relation == "INDEPENDENT":
         quality_flags.append("suspicious_independent")
     item = {

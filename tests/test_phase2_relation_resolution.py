@@ -1,9 +1,11 @@
 import unittest
+from unittest.mock import patch
 
 from paper_claim_graph.phase1.architecture_pipeline import (
     _build_relation_authority_metadata,
 )
 from paper_claim_graph.phase2.relation_resolution import (
+    _classify_candidate_pair,
     build_claim_record,
     explain_candidate_seed,
     extract_relation_semantics,
@@ -56,8 +58,26 @@ class Phase2RelationResolutionTests(unittest.TestCase):
         self.assertIn("weight_loss", weight_semantics["outcome_anchors"])
         self.assertEqual(weight_semantics["theme_bucket"], "weight_loss_effect")
         self.assertIn("anti-obesity medications", weight_semantics["normalized_drugs"])
+        self.assertIn("obesity", weight_semantics["topic_terms"])
         self.assertIn("adverse_events", safety_semantics["outcome_anchors"])
         self.assertEqual(safety_semantics["theme_bucket"], "safety_signal")
+
+    def test_requested_theme_bucket_does_not_override_stable_outcome_theme(
+        self,
+    ) -> None:
+        claim = {
+            "claim_text": "In the Lingvay et al study, 62.04% of tirzepatide users and 50.98% of semaglutide users lost weight.",
+            "exact_quote": "Lingvay et al found that 62% of tirzepatide users and 51% of semaglutide users lost weight.",
+            "canonical_drugs": ["semaglutide", "tirzepatide"],
+            "claim_type": "epidemiological",
+            "relation_semantics": {"theme_bucket": "lingvay"},
+        }
+
+        semantics = extract_relation_semantics(claim)
+
+        self.assertIn("weight_loss", semantics["outcome_anchors"])
+        self.assertEqual(semantics["theme_bucket"], "weight_loss_effect")
+        self.assertIn("obesity", semantics["topic_terms"])
 
     def test_same_theme_outcome_pair_can_seed_and_link_without_exact_anchor_overlap(
         self,
@@ -104,6 +124,79 @@ class Phase2RelationResolutionTests(unittest.TestCase):
         self.assertTrue(
             relation_supports_cluster_link(left, right, "AGREE"),
             detail,
+        )
+
+    def test_live_independent_is_overridden_when_semantic_anchor_is_strong(
+        self,
+    ) -> None:
+        left = build_claim_record(
+            "paper-a",
+            {
+                "claim_id": "paper-a:final:001",
+                "paper_id": "paper-a",
+                "claim_text": "Anti-obesity medications may slightly increase serious adverse events.",
+                "exact_quote": "Anti-obesity medications may slightly increase serious adverse events.",
+                "canonical_drugs": ["anti-obesity medications"],
+                "claim_type": "safety",
+                "direction": "negative",
+                "section_type": "RESULTS",
+                "score": 0.95,
+                "relation_authority_lane": "authoritative_included",
+                "relation_authority_phase2_reviewable": True,
+                "relation_authority_included": True,
+                "relation_authority_category": "authoritative_included",
+            },
+        )
+        right = build_claim_record(
+            "paper-b",
+            {
+                "claim_id": "paper-b:final:001",
+                "paper_id": "paper-b",
+                "claim_text": "Nausea and vomiting associated with liraglutide are dose dependent.",
+                "exact_quote": "Nausea and vomiting associated with liraglutide are dose dependent.",
+                "canonical_drugs": ["liraglutide"],
+                "claim_type": "epidemiological",
+                "direction": "negative",
+                "section_type": "RESULTS",
+                "score": 0.95,
+                "relation_authority_lane": "triage_reviewable",
+                "relation_authority_phase2_reviewable": True,
+                "relation_authority_included": False,
+                "relation_authority_category": "needs_authoritative_triage",
+            },
+        )
+        similarity = 0.4
+
+        with (
+            patch(
+                "paper_claim_graph.phase2.relation_resolution.build_llm_tier_route",
+                return_value={"provider_tier": "L2"},
+            ),
+            patch(
+                "paper_claim_graph.phase2.relation_resolution._call_live_json",
+                return_value=(
+                    {
+                        "relation": "INDEPENDENT",
+                        "explanation": "Different enough.",
+                        "confidence": 0.9,
+                    },
+                    {},
+                ),
+            ),
+        ):
+            result = _classify_candidate_pair(
+                0,
+                left,
+                right,
+                similarity,
+                live_l2={"live_ready": True},
+                relation_timeout_sec=30,
+            )["item"]
+
+        self.assertEqual(result["relation"], "REFINE")
+        self.assertIn(
+            "live_independent_overridden_by_semantic_anchor",
+            result["quality_flags"],
         )
 
 
