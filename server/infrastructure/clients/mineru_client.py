@@ -103,9 +103,11 @@ class LocalMineruBundleClient:
 
     def inspect_bundle(self, paper_id: str) -> MineruBundleInspection:
         manifest_path = self.workspace.parse_manifest_path(paper_id)
+        runtime_manifest_exists = manifest_path.exists()
+        legacy_manifest_path = self.workspace.legacy_parse_manifest_path(paper_id)
         manifest = (
             self.workspace.load_parse_manifest(paper_id)
-            if manifest_path.exists()
+            if runtime_manifest_exists or legacy_manifest_path.exists()
             else {}
         )
         files = self.workspace.list_bundle_files(paper_id)
@@ -117,13 +119,6 @@ class LocalMineruBundleClient:
             if parse_root.joinpath("result.zip").exists()
             else None
         )
-        manifest_complete = self._manifest_matches_bundle(
-            manifest=manifest,
-            bundle_root=bundle_root,
-            result_zip_path=result_zip_path,
-            files=files,
-            structured_files=structured_files,
-        )
         actual_structured_ready = (
             parse_root.joinpath("content_list_v2.json").exists()
             and parse_root.joinpath("layout.json").exists()
@@ -132,6 +127,32 @@ class LocalMineruBundleClient:
             and parse_root.joinpath("images").exists()
             and result_zip_path is not None
         )
+        effective_manifest = manifest
+        manifest_complete = self._manifest_matches_bundle(
+            manifest=manifest,
+            bundle_root=bundle_root,
+            result_zip_path=result_zip_path,
+            files=files,
+            structured_files=structured_files,
+        )
+        if actual_structured_ready:
+            effective_manifest = self._build_manifest_payload(
+                manifest=manifest,
+                bundle_root=bundle_root,
+                result_zip_path=result_zip_path,
+                files=files,
+                structured_files=structured_files,
+                parse_root=parse_root,
+            )
+            manifest_complete = True
+            serialized_manifest = json.dumps(
+                effective_manifest, ensure_ascii=False, indent=2
+            )
+            if (
+                not runtime_manifest_exists
+                or manifest_path.read_text(encoding="utf-8") != serialized_manifest
+            ):
+                self.workspace.write_parse_manifest(paper_id, effective_manifest)
         return MineruBundleInspection(
             bundle_root=bundle_root,
             workspace_path=bundle_root,
@@ -143,10 +164,40 @@ class LocalMineruBundleClient:
             block_object_count=self._count_blocks(parse_root),
             parse_markdown_ready=bool(parse_root.joinpath("full.md").exists()),
             parse_structured_ready=actual_structured_ready and manifest_complete,
-            parse_batch_id=self._string_or_none(manifest.get("parse_batch_id")),
-            parse_task_id=self._string_or_none(manifest.get("parse_task_id")),
+            parse_batch_id=self._string_or_none(
+                effective_manifest.get("parse_batch_id")
+            ),
+            parse_task_id=self._string_or_none(effective_manifest.get("parse_task_id")),
             manifest_complete=manifest_complete,
         )
+
+    @classmethod
+    def _build_manifest_payload(
+        cls,
+        *,
+        manifest: dict[str, object],
+        bundle_root: str,
+        result_zip_path: str | None,
+        files: list[str],
+        structured_files: dict[str, object],
+        parse_root: Path,
+    ) -> dict[str, object]:
+        return {
+            "parse_provider": "mineru",
+            "parse_task_id": cls._string_or_none(manifest.get("parse_task_id")),
+            "parse_batch_id": cls._string_or_none(manifest.get("parse_batch_id")),
+            "parse_markdown_ready": bool(parse_root.joinpath("full.md").exists()),
+            "parse_structured_ready": True,
+            "bundle_root": bundle_root,
+            "result_zip_path": result_zip_path,
+            "workspace_path": bundle_root,
+            "files": files,
+            "structured_files": structured_files,
+            "image_count": sum(1 for item in files if item.startswith("images/")),
+            "table_object_count": cls._count_table_objects(parse_root),
+            "block_object_count": cls._count_blocks(parse_root),
+            "manifest_complete": True,
+        }
 
     @staticmethod
     def _structured_file_index(files: list[str]) -> dict[str, object]:

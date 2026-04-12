@@ -345,6 +345,54 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
             self.assertTrue(normalized_pdf.exists())
             self.assertEqual(normalized_pdf.read_bytes(), pdf_path.read_bytes())
 
+    def test_preprocess_uses_runtime_root_outside_tracked_paper_assets_tree(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            workspace_root = root / "paper-assets"
+            runtime_root = (
+                root / ".cache" / "paper_claim_graph" / "paper-assets-runtime"
+            )
+            paper_id = "paper-a"
+            workspace = PaperAssetWorkspace(workspace_root, runtime_root=runtime_root)
+            pdf_path = workspace.content_pdf_path(paper_id)
+            pdf_path.parent.mkdir(parents=True, exist_ok=True)
+            pdf_path.write_bytes(b"%PDF-1.4 demo")
+
+            repository = InMemoryUpstreamAuthorityRepository()
+            repository.upsert_paper_contents_content_acquisition(
+                PaperContentsContentAcquisitionRecord(
+                    id="content-1",
+                    paper_id=paper_id,
+                    source_basis="full_text",
+                    abstract_text="demo",
+                    oa_url=None,
+                    pdf_object_key=f"paper-assets/{paper_id}/content/content.pdf",
+                    xml_object_key=None,
+                    fetch_status=ContentFetchStatus.FULL_TEXT_READY,
+                    provider="local",
+                    provider_payload_ref={},
+                )
+            )
+
+            manifest = PluginPreprocessService(workspace).run(
+                run_id="run-1", paper_id=paper_id, repository=repository
+            )
+
+            normalized_pdf_path = str(manifest.manifest_payload["normalized_pdf_path"])
+            normalized_asset_root = str(
+                manifest.manifest_payload["normalized_asset_root"]
+            )
+            self.assertTrue(normalized_pdf_path.startswith(".cache/"))
+            self.assertTrue(normalized_asset_root.startswith(".cache/"))
+            self.assertTrue(workspace.normalized_pdf_path(paper_id).exists())
+            self.assertTrue(
+                str(workspace.normalized_pdf_path(paper_id)).startswith(
+                    str(runtime_root)
+                )
+            )
+
     def test_preprocess_job_uses_run_paper_business_key_in_memory(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
@@ -532,10 +580,11 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
 
             client = LocalMineruBundleClient(workspace)
             incomplete = client.inspect_bundle(paper_id)
-            self.assertFalse(incomplete.manifest_complete)
-            self.assertFalse(incomplete.parse_structured_ready)
+            self.assertTrue(incomplete.manifest_complete)
+            self.assertTrue(incomplete.parse_structured_ready)
             self.assertEqual(incomplete.table_object_count, 1)
             self.assertEqual(incomplete.block_object_count, 3)
+            self.assertTrue(workspace.parse_manifest_path(paper_id).exists())
 
             _write_matching_parse_manifest(workspace, paper_id)
             complete = client.inspect_bundle(paper_id)

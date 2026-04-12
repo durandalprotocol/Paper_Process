@@ -15,13 +15,24 @@ from server.core.settings import load_settings
 @dataclass(frozen=True)
 class PaperAssetWorkspace:
     root: Path
+    runtime_root: Path | None = None
 
     @classmethod
     def from_settings(cls) -> "PaperAssetWorkspace":
-        return cls(load_settings().paper_assets_root)
+        settings = load_settings()
+        return cls(
+            settings.paper_assets_root,
+            runtime_root=settings.paper_assets_runtime_root,
+        )
+
+    def runtime_assets_root(self) -> Path:
+        return self.runtime_root or self.root / ".runtime"
 
     def paper_root(self, paper_id: str) -> Path:
         return self.root / paper_id
+
+    def paper_runtime_root(self, paper_id: str) -> Path:
+        return self.runtime_assets_root() / paper_id
 
     def content_json_path(self, paper_id: str) -> Path:
         return self.paper_root(paper_id) / "content" / "content.json"
@@ -33,10 +44,15 @@ class PaperAssetWorkspace:
         return self.paper_root(paper_id) / "parse" / "mineru"
 
     def parse_manifest_path(self, paper_id: str) -> Path:
+        return (
+            self.paper_runtime_root(paper_id) / "parse" / "parse-artifact-manifest.json"
+        )
+
+    def legacy_parse_manifest_path(self, paper_id: str) -> Path:
         return self.paper_root(paper_id) / "parse" / "parse-artifact-manifest.json"
 
     def preprocess_root(self, paper_id: str) -> Path:
-        return self.paper_root(paper_id) / "preprocess" / "plugin-prepared"
+        return self.paper_runtime_root(paper_id) / "preprocess" / "plugin-prepared"
 
     def normalized_pdf_path(self, paper_id: str) -> Path:
         return self.preprocess_root(paper_id) / "normalized" / "input.pdf"
@@ -45,7 +61,10 @@ class PaperAssetWorkspace:
         return read_json(self.content_json_path(paper_id))
 
     def load_parse_manifest(self, paper_id: str) -> dict[str, object]:
-        return read_json(self.parse_manifest_path(paper_id))
+        runtime_path = self.parse_manifest_path(paper_id)
+        if runtime_path.exists():
+            return read_json(runtime_path)
+        return read_json(self.legacy_parse_manifest_path(paper_id))
 
     def write_parse_manifest(self, paper_id: str, payload: dict[str, object]) -> Path:
         return write_json(self.parse_manifest_path(paper_id), payload)

@@ -208,4 +208,7 @@ class PluginPreprocessService:
     def _relative_or_absolute(self, path: Path) -> str:
         if path.is_relative_to(self.workspace.root):
             return str(path.relative_to(self.workspace.root))
+        repo_like_root = self.workspace.root.parent
+        if path.is_relative_to(repo_like_root):
+            return str(path.relative_to(repo_like_root))
         return str(path)

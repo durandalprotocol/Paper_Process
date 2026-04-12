@@ -10,3 +10,4 @@ credentials/*.json
 tmp/
 tools/
 .cache/paper_claim_graph/
+paper-assets/.runtime/

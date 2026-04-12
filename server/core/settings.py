@@ -67,6 +67,7 @@ class MineruSettings:
 class ServerSettings:
     repo_root: Path
     paper_assets_root: Path
+    paper_assets_runtime_root: Path
     runs_root: Path
     upstream_repository_mode: str
     mineru: MineruSettings
@@ -81,6 +82,10 @@ def load_settings() -> ServerSettings:
         paper_assets_root=Path(
             os.environ.get("ARCHITECT_ADDITION_PAPER_ASSETS_ROOT")
             or repo_root / "paper-assets"
+        ),
+        paper_assets_runtime_root=Path(
+            os.environ.get("ARCHITECT_ADDITION_PAPER_ASSETS_RUNTIME_ROOT")
+            or repo_root / ".cache" / "paper_claim_graph" / "paper-assets-runtime"
         ),
         runs_root=Path(
             os.environ.get("ARCHITECT_ADDITION_RUNS_ROOT") or repo_root / "runs"

@@ -1728,6 +1728,11 @@ def _load_db_indexed_phase0_papers(
     paper_id: str | None,
     paper_ids: list[str] | None,
 ) -> list[dict[str, Any]]:
+    from server.infrastructure.clients.mineru_client import LocalMineruBundleClient
+    from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+
+    workspace = PaperAssetWorkspace.from_settings()
+    bundle_client = LocalMineruBundleClient(workspace)
     filters = ["links.run_id = %s::uuid"]
     params: list[Any] = [run_id]
     if paper_id:
@@ -1762,6 +1767,7 @@ def _load_db_indexed_phase0_papers(
     for paper_id_value, workspace_path, content_path, image_count in rows:
         parse_root = Path(str(workspace_path))
         paper_root = parse_root.parent.parent
+        bundle_client.inspect_bundle(str(paper_id_value))
         papers.append(
             {
                 "paper_id": str(paper_id_value),
@@ -1777,7 +1783,7 @@ def _load_db_indexed_phase0_papers(
                     "markdown_path": _as_posix(parse_root / "full.md"),
                     "layout_path": _as_posix(parse_root / "layout.json"),
                     "parse_manifest_path": _as_posix(
-                        paper_root / "parse" / "parse-artifact-manifest.json"
+                        workspace.parse_manifest_path(str(paper_id_value))
                     ),
                     "images_dir": _as_posix(parse_root / "images"),
                 },
@@ -4025,7 +4031,19 @@ def discover_papers(
     paper_id: str | None = None,
     paper_ids: list[str] | None = None,
 ) -> list[dict[str, Any]]:
+    from server.infrastructure.clients.mineru_client import LocalMineruBundleClient
+    from server.core.settings import load_settings
+    from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+
     root = Path(input_root)
+    settings = load_settings()
+    runtime_root = (
+        settings.paper_assets_runtime_root
+        if root.resolve() == settings.paper_assets_root.resolve()
+        else None
+    )
+    workspace = PaperAssetWorkspace(root, runtime_root=runtime_root)
+    bundle_client = LocalMineruBundleClient(workspace)
     candidate_dirs = sorted(
         [path for path in root.iterdir() if path.is_dir()], key=lambda item: item.name
     )
@@ -4039,10 +4057,13 @@ def discover_papers(
         content_path = paper_dir / "content" / "content.json"
         markdown_path = paper_dir / "parse" / "mineru" / "full.md"
         layout_path = paper_dir / "parse" / "mineru" / "layout.json"
-        parse_manifest_path = paper_dir / "parse" / "parse-artifact-manifest.json"
+        parse_manifest_path = workspace.parse_manifest_path(paper_dir.name)
         images_dir = paper_dir / "parse" / "mineru" / "images"
-        required = [content_path, markdown_path, layout_path, parse_manifest_path]
+        required = [content_path, markdown_path, layout_path]
         if not all(path.exists() for path in required):
+            continue
+        inspection = bundle_client.inspect_bundle(paper_dir.name)
+        if not inspection.parse_structured_ready or not parse_manifest_path.exists():
             continue
         papers.append(
             {
@@ -4248,6 +4269,7 @@ def run_phase0(
             from server.infrastructure.clients.mineru_client import (
                 LocalMineruBundleClient,
             )
+            from server.core.settings import load_settings
             from server.stages.paper_parse.service import PaperParseService
             from server.infrastructure.db.repositories.structured_preprocess import (
                 PostgresStructuredPreprocessRepository,
@@ -4260,7 +4282,14 @@ def run_phase0(
                 StructuredPreprocessConsumer,
             )
 
-            workspace = PaperAssetWorkspace(Path(input_root))
+            settings = load_settings()
+            workspace_root = Path(input_root)
+            runtime_root = (
+                settings.paper_assets_runtime_root
+                if workspace_root.resolve() == settings.paper_assets_root.resolve()
+                else None
+            )
+            workspace = PaperAssetWorkspace(workspace_root, runtime_root=runtime_root)
             inspection = LocalMineruBundleClient(workspace).inspect_bundle(
                 paper["paper_id"]
             )
