@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import defaultdict, deque
 from typing import Any
 from uuid import uuid4
 
@@ -33,17 +33,16 @@ def build_comparison_matrix(
         cluster_id = cluster["cluster_id"]
         member_claim_ids = members_by_cluster.get(cluster_id, [])
         anchor_claim_id = str(cluster.get("anchor_claim_id") or "")
-        side_map = dict(cluster.get("side_map") or {})
         for paper in papers:
             paper_claim_ids = [
                 claim_id
                 for claim_id in member_claim_ids
                 if claim_by_id.get(claim_id, {}).get("paper_id") == paper["paper_id"]
             ]
-            stance, quality_flags, relation_ids = _paper_cluster_stance(
+            stance, quality_flags, relation_ids, stance_basis = _paper_cluster_stance(
                 paper_claim_ids=paper_claim_ids,
                 anchor_claim_id=anchor_claim_id,
-                side_map=side_map,
+                cluster_claim_ids=member_claim_ids,
                 relation_by_pair=relation_by_pair,
             )
             local_confidence = max(
@@ -66,6 +65,7 @@ def build_comparison_matrix(
                     "final_claim_ids": paper_claim_ids,
                     "relation_ids": relation_ids,
                     "anchor_claim_id": anchor_claim_id,
+                    "stance_basis": stance_basis,
                 }
             )
     return {"comparison_matrix_comparison_matrix_building": rows}
@@ -75,46 +75,129 @@ def _paper_cluster_stance(
     *,
     paper_claim_ids: list[str],
     anchor_claim_id: str,
-    side_map: dict[str, str],
+    cluster_claim_ids: list[str],
     relation_by_pair: dict[tuple[str, str], dict[str, Any]],
-) -> tuple[str, list[str], list[str]]:
+) -> tuple[str, list[str], list[str], dict[str, Any]]:
     if not paper_claim_ids:
-        return "not_addressed", [], []
-    claim_stances: list[str] = []
-    relation_ids: list[str] = []
-    quality_flags: list[str] = []
-    for claim_id in paper_claim_ids:
-        if claim_id == anchor_claim_id:
-            claim_stances.append("support")
-            continue
-        pair = tuple(sorted((claim_id, anchor_claim_id)))
-        relation = relation_by_pair.get(pair)
-        if relation:
-            relation_ids.append(str(relation.get("relation_id") or ""))
-            relation_type = str(relation.get("relation") or "")
-            if relation_type == "CONTRADICT":
-                claim_stances.append("contradict")
-            elif relation_type == "REFINE":
-                claim_stances.append("refine")
-            else:
-                claim_stances.append("support")
-            continue
-        side = side_map.get(claim_id)
-        anchor_side = side_map.get(anchor_claim_id)
-        if side == "ambiguous":
-            claim_stances.append("mixed")
-            quality_flags.append("matrix_degraded:ambiguous_cluster_side")
-        elif side and anchor_side and side != anchor_side:
-            claim_stances.append("contradict")
-        else:
-            claim_stances.append("support")
-    unique_stances = set(claim_stances)
-    if "contradict" in unique_stances and (
-        "support" in unique_stances or "refine" in unique_stances
-    ):
-        return "mixed", sorted(set(quality_flags)), sorted(set(relation_ids))
-    if unique_stances == {"contradict"}:
-        return "contradict", sorted(set(quality_flags)), sorted(set(relation_ids))
-    if unique_stances == {"refine"}:
-        return "refine", sorted(set(quality_flags)), sorted(set(relation_ids))
-    return "support", sorted(set(quality_flags)), sorted(set(relation_ids))
+        return (
+            "not_addressed",
+            [],
+            [],
+            {
+                "basis_type": "no_member_claim_for_paper",
+                "anchor_claim_id": anchor_claim_id,
+                "final_claim_ids": [],
+                "relation_ids": [],
+            },
+        )
+    claim_paths = [
+        _claim_to_anchor_basis(
+            claim_id=claim_id,
+            anchor_claim_id=anchor_claim_id,
+            cluster_claim_ids=cluster_claim_ids,
+            relation_by_pair=relation_by_pair,
+        )
+        for claim_id in paper_claim_ids
+    ]
+    quality_flags = sorted(
+        {flag for basis in claim_paths for flag in basis.get("quality_flags", [])}
+    )
+    relation_ids = sorted(
+        {
+            relation_id
+            for basis in claim_paths
+            for relation_id in basis.get("relation_ids", [])
+        }
+    )
+    stances = {basis["stance"] for basis in claim_paths}
+    if "mixed" in stances or ("support" in stances and "contradict" in stances):
+        stance = "mixed"
+    elif stances == {"contradict"}:
+        stance = "contradict"
+    elif stances == {"refine"}:
+        stance = "refine"
+    else:
+        stance = "support"
+    stance_basis = {
+        "basis_type": "relation_path",
+        "anchor_claim_id": anchor_claim_id,
+        "claim_paths": claim_paths,
+        "final_claim_ids": paper_claim_ids,
+        "relation_ids": relation_ids,
+    }
+    return stance, quality_flags, relation_ids, stance_basis
+
+
+def _claim_to_anchor_basis(
+    *,
+    claim_id: str,
+    anchor_claim_id: str,
+    cluster_claim_ids: list[str],
+    relation_by_pair: dict[tuple[str, str], dict[str, Any]],
+) -> dict[str, Any]:
+    if claim_id == anchor_claim_id:
+        return {
+            "claim_id": claim_id,
+            "stance": "support",
+            "basis_type": "anchor_claim",
+            "path_claim_ids": [claim_id],
+            "relation_ids": [],
+            "quality_flags": [],
+        }
+    cluster_set = set(cluster_claim_ids)
+    adjacency: dict[str, list[tuple[str, dict[str, Any]]]] = defaultdict(list)
+    for pair, relation in relation_by_pair.items():
+        left_id, right_id = pair
+        if left_id in cluster_set and right_id in cluster_set:
+            adjacency[left_id].append((right_id, relation))
+            adjacency[right_id].append((left_id, relation))
+    queue: deque[tuple[str, list[str], list[dict[str, Any]]]] = deque(
+        [(claim_id, [claim_id], [])]
+    )
+    visited = {claim_id}
+    best_path: tuple[list[str], list[dict[str, Any]]] | None = None
+    while queue:
+        current, path_claim_ids, path_relations = queue.popleft()
+        if current == anchor_claim_id:
+            best_path = (path_claim_ids, path_relations)
+            break
+        for neighbor_id, relation in adjacency.get(current, []):
+            if neighbor_id in visited:
+                continue
+            visited.add(neighbor_id)
+            queue.append(
+                (
+                    neighbor_id,
+                    [*path_claim_ids, neighbor_id],
+                    [*path_relations, relation],
+                )
+            )
+    if best_path is None:
+        return {
+            "claim_id": claim_id,
+            "stance": "mixed",
+            "basis_type": "unresolved_cluster_member",
+            "path_claim_ids": [claim_id],
+            "relation_ids": [],
+            "quality_flags": ["matrix_degraded:no_relation_path_to_anchor"],
+        }
+    path_claim_ids, path_relations = best_path
+    contradiction_count = sum(
+        1 for relation in path_relations if relation.get("relation") == "CONTRADICT"
+    )
+    refine_seen = any(
+        relation.get("relation") == "REFINE" for relation in path_relations
+    )
+    stance = "contradict" if contradiction_count % 2 == 1 else "support"
+    if stance == "support" and refine_seen:
+        stance = "refine"
+    return {
+        "claim_id": claim_id,
+        "stance": stance,
+        "basis_type": "relation_path",
+        "path_claim_ids": path_claim_ids,
+        "relation_ids": [
+            str(relation.get("relation_id") or "") for relation in path_relations
+        ],
+        "quality_flags": [],
+    }

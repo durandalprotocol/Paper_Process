@@ -66,7 +66,7 @@ def build_cross_paper_relations(
                 "contradiction_type": _contradiction_type(relation, dimension),
                 "explanation": _explanation(left, right, relation, dimension),
                 "dimension_comparison": dimension,
-                "model_role": "semantic_rule_based_cross_paper_relation_judgement",
+                "model_role": "formal_semantic_cross_paper_relation_judgement",
             }
         )
     return {"cross_paper_relations_cross_paper_relation_judgement": rows}
@@ -103,75 +103,130 @@ def _dimension_comparison(
     right: dict[str, Any],
     entity_refs_by_claim: dict[str, set[str]],
 ) -> dict[str, Any]:
+    left_profile = _claim_profile(left, entity_refs_by_claim)
+    right_profile = _claim_profile(right, entity_refs_by_claim)
+
     shared_entities, left_only_entities, right_only_entities = _overlap(
-        entity_refs_by_claim.get(left["final_claim_id"], set()),
-        entity_refs_by_claim.get(right["final_claim_id"], set()),
+        left_profile["entity_refs"], right_profile["entity_refs"]
     )
     shared_outcomes, left_only_outcomes, right_only_outcomes = _overlap(
-        left.get("outcomes") or [], right.get("outcomes") or []
+        left_profile["outcome_anchors"], right_profile["outcome_anchors"]
     )
     shared_drugs, left_only_drugs, right_only_drugs = _overlap(
-        left.get("drugs") or [], right.get("drugs") or []
+        left_profile["normalized_drugs"], right_profile["normalized_drugs"]
+    )
+    shared_therapy_classes, left_only_therapy_classes, right_only_therapy_classes = (
+        _overlap(left_profile["therapy_classes"], right_profile["therapy_classes"])
     )
     shared_populations, left_only_populations, right_only_populations = _overlap(
-        left.get("populations") or [], right.get("populations") or []
+        left_profile["populations"], right_profile["populations"]
     )
-    left_terms = _claim_terms(left)
-    right_terms = _claim_terms(right)
-    shared_terms, _, _ = _overlap(left_terms, right_terms)
-    text_similarity = _jaccard(left_terms, right_terms)
-    left_position = _semantic_position(left)
-    right_position = _semantic_position(right)
-    same_family = left.get("claim_family_id") == right.get("claim_family_id")
-    semantic_anchor = _semantic_anchor(
-        left=left,
-        right=right,
+    shared_semantic_families, _, _ = _overlap(
+        left_profile["semantic_families"], right_profile["semantic_families"]
+    )
+    shared_theme_buckets, _, _ = _overlap(
+        left_profile["theme_buckets"], right_profile["theme_buckets"]
+    )
+    shared_surface_roles, _, _ = _overlap(
+        left_profile["surface_roles"], right_profile["surface_roles"]
+    )
+    shared_terms, _, _ = _overlap(left_profile["terms"], right_profile["terms"])
+    text_similarity = _jaccard(left_profile["terms"], right_profile["terms"])
+    same_study_design = left_profile["study_design"] == right_profile["study_design"]
+    same_evidence_level = (
+        left_profile["evidence_level"] == right_profile["evidence_level"]
+    )
+    direction_pair = sorted({left_profile["direction"], right_profile["direction"]})
+    authoritative_pair = (
+        left_profile["authority_included"] and right_profile["authority_included"]
+    )
+
+    basis_bits: list[str] = []
+    basis_strength = 0.0
+    if shared_outcomes:
+        basis_strength += 0.35
+        basis_bits.append(f"shared_outcomes={shared_outcomes[:3]}")
+    if shared_drugs:
+        basis_strength += 0.25
+        basis_bits.append(f"shared_drugs={shared_drugs[:3]}")
+    if shared_therapy_classes:
+        basis_strength += 0.2
+        basis_bits.append(f"shared_therapy_classes={shared_therapy_classes[:3]}")
+    if shared_semantic_families:
+        basis_strength += 0.15
+        basis_bits.append(f"shared_semantic_families={shared_semantic_families[:3]}")
+    if shared_populations:
+        basis_strength += 0.1
+        basis_bits.append(f"shared_populations={shared_populations[:3]}")
+    if shared_entities:
+        basis_strength += 0.1
+        basis_bits.append("shared_entities")
+    if shared_theme_buckets:
+        basis_strength += 0.1
+        basis_bits.append(f"theme_bucket={shared_theme_buckets[0]}")
+    basis_strength += min(0.15, text_similarity * 0.3)
+    basis_strength = round(min(basis_strength, 1.0), 3)
+
+    comparable_surface = bool(
+        shared_surface_roles and set(shared_surface_roles) == {"outcome"}
+    )
+    explicit_same_question = bool(
+        shared_outcomes
+        and (shared_drugs or shared_therapy_classes)
+        or shared_outcomes
+        and shared_semantic_families
+        and shared_theme_buckets
+        or shared_drugs
+        and shared_semantic_families
+    )
+    question_signature = _question_signature(
         shared_outcomes=shared_outcomes,
         shared_drugs=shared_drugs,
-        shared_entities=shared_entities,
-        shared_terms=shared_terms,
+        shared_therapy_classes=shared_therapy_classes,
+        shared_semantic_families=shared_semantic_families,
+        shared_theme_buckets=shared_theme_buckets,
     )
-    role_comparable = {
-        str(left.get("claim_role") or ""),
-        str(right.get("claim_role") or ""),
-    } <= {"primary_finding", "recommendation"}
     candidate_pair = bool(
-        role_comparable
-        and (
-            shared_outcomes
-            or shared_entities
-            or shared_populations
-            or (shared_drugs and text_similarity >= 0.12)
-            or (same_family and text_similarity >= 0.22)
-            or text_similarity >= 0.32
-        )
+        authoritative_pair
+        and comparable_surface
+        and basis_strength >= 0.55
+        and explicit_same_question
+        and question_signature != "generic-topic"
     )
-    same_question = bool(
-        semantic_anchor != "generic-topic"
-        or shared_outcomes
-        or shared_drugs
-        or shared_entities
-        or text_similarity >= 0.18
+    same_question = bool(candidate_pair and basis_strength >= 0.65)
+    overlap_score = round(
+        min(
+            1.0,
+            0.5 * basis_strength
+            + min(0.3, len(shared_outcomes) * 0.1)
+            + min(0.2, len(shared_drugs + shared_therapy_classes) * 0.08),
+        ),
+        3,
     )
+
     difference_reasons: list[str] = []
     if left_only_populations or right_only_populations:
         difference_reasons.append("population scope differs")
-    if str(left.get("study_design") or "") != str(right.get("study_design") or ""):
+    if left_only_drugs or right_only_drugs:
+        difference_reasons.append("intervention frame differs")
+    if not same_study_design:
         difference_reasons.append("study design differs")
-    if str(left.get("evidence_level") or "") != str(right.get("evidence_level") or ""):
+    if not same_evidence_level:
         difference_reasons.append("evidence level differs")
-    if left_position["target_strategy"] != right_position["target_strategy"]:
-        difference_reasons.append("target strategy differs")
-    if left_position["outcome_polarity"] != right_position["outcome_polarity"]:
-        difference_reasons.append("outcome polarity differs")
-    if str(left.get("claim_role") or "") != str(right.get("claim_role") or ""):
-        difference_reasons.append("claim role differs")
+    if left_profile["direction"] != right_profile["direction"]:
+        difference_reasons.append("claim direction differs")
+
     return {
-        "semantic_anchor": semantic_anchor,
-        "question_signature": semantic_anchor,
+        "authoritative_pair": authoritative_pair,
         "candidate_pair": candidate_pair,
         "same_question": same_question,
-        "text_similarity": round(text_similarity, 3),
+        "question_signature": question_signature,
+        "semantic_anchor": question_signature,
+        "comparable_surface": comparable_surface,
+        "basis_strength": basis_strength,
+        "question_fit": basis_strength,
+        "overlap_score": overlap_score,
+        "basis_evidence": basis_bits,
         "shared_entities": shared_entities,
         "left_only_entities": left_only_entities,
         "right_only_entities": right_only_entities,
@@ -181,113 +236,121 @@ def _dimension_comparison(
         "shared_drugs": shared_drugs,
         "left_only_drugs": left_only_drugs,
         "right_only_drugs": right_only_drugs,
+        "shared_therapy_classes": shared_therapy_classes,
+        "left_only_therapy_classes": left_only_therapy_classes,
+        "right_only_therapy_classes": right_only_therapy_classes,
         "shared_populations": shared_populations,
         "left_only_populations": left_only_populations,
         "right_only_populations": right_only_populations,
+        "shared_semantic_families": shared_semantic_families,
+        "shared_theme_buckets": shared_theme_buckets,
+        "shared_surface_roles": shared_surface_roles,
         "shared_terms": shared_terms[:12],
-        "same_family": same_family,
-        "role_comparable": role_comparable,
+        "text_similarity": round(text_similarity, 3),
+        "same_study_design": same_study_design,
+        "same_evidence_level": same_evidence_level,
         "left_claim_role": left.get("claim_role"),
         "right_claim_role": right.get("claim_role"),
-        "left_study_design": left.get("study_design"),
-        "right_study_design": right.get("study_design"),
-        "left_evidence_level": left.get("evidence_level"),
-        "right_evidence_level": right.get("evidence_level"),
-        "left_position": left_position,
-        "right_position": right_position,
-        "left_direction": str(left.get("direction") or "mixed"),
-        "right_direction": str(right.get("direction") or "mixed"),
+        "left_study_design": left_profile["study_design"],
+        "right_study_design": right_profile["study_design"],
+        "left_evidence_level": left_profile["evidence_level"],
+        "right_evidence_level": right_profile["evidence_level"],
+        "left_direction": left_profile["direction"],
+        "right_direction": right_profile["direction"],
+        "direction_pair": direction_pair,
         "difference_reasons": difference_reasons,
         "left_claim_excerpt": _excerpt(left),
         "right_claim_excerpt": _excerpt(right),
+        "left_authority": _authority_snapshot(left_profile),
+        "right_authority": _authority_snapshot(right_profile),
     }
 
 
-def _semantic_position(claim: dict[str, Any]) -> dict[str, str]:
-    lowered = str(claim.get("claim_text") or "").lower()
-    target_strategy = "mixed"
-    if any(
-        token in lowered
-        for token in (
-            "individualized",
-            "personalized",
-            "less stringent",
-            "avoid intensive",
-            "deintens",
-            "frail",
-            "older adult",
-        )
-    ):
-        target_strategy = "individualized"
-    elif any(
-        token in lowered
-        for token in (
-            "intensive",
-            "tight control",
-            "strict target",
-            "lower hba1c",
-            "aggressive control",
-        )
-    ):
-        target_strategy = "intensive"
-    outcome_polarity = "neutral"
-    direction = str(claim.get("direction") or "")
-    if any(
-        token in lowered
-        for token in (
-            "higher mortality",
-            "no benefit",
-            "did not reduce",
-            "harm",
-            "risk increased",
-            "severe hypoglycemia",
-        )
-    ):
-        outcome_polarity = "negative"
-    elif any(
-        token in lowered
-        for token in (
-            "reduced",
-            "improved",
-            "benefit",
-            "lower risk",
-            "recommended",
-            "recommend",
-            "should",
-        )
-    ):
-        outcome_polarity = "positive"
-    elif direction == "supportive":
-        outcome_polarity = "positive"
-    elif direction == "contradictory":
-        outcome_polarity = "negative"
+def _claim_profile(
+    claim: dict[str, Any], entity_refs_by_claim: dict[str, set[str]]
+) -> dict[str, Any]:
+    semantics = claim.get("relation_semantics") or {}
+    normalized_drugs = (
+        semantics.get("normalized_drugs")
+        or semantics.get("canonical_drugs")
+        or claim.get("canonical_drugs")
+        or claim.get("drugs")
+        or []
+    )
+    therapy_classes = (
+        semantics.get("therapy_classes") or claim.get("therapy_classes") or []
+    )
+    outcome_anchors = semantics.get("outcome_anchors") or claim.get("outcomes") or []
+    semantic_families = semantics.get("semantic_families") or []
+    theme_bucket = semantics.get("theme_bucket") or ""
+    surface_role = semantics.get("surface_role") or ""
+    study_design = str(claim.get("study_design") or claim.get("paper_genre") or "")
+    evidence_level = str(claim.get("evidence_level") or "")
+    claim_id = str(claim.get("final_claim_id") or "")
     return {
-        "target_strategy": target_strategy,
-        "outcome_polarity": outcome_polarity,
-        "direction": direction or "mixed",
+        "claim_id": claim_id,
+        "authority_included": bool(claim.get("relation_authority_included")),
+        "authority_category": str(claim.get("relation_authority_category") or ""),
+        "authority_lane": str(claim.get("relation_authority_lane") or ""),
+        "authority_reason": str(claim.get("relation_authority_reason") or ""),
+        "paper_id": str(claim.get("paper_id") or ""),
+        "study_design": study_design or "unknown",
+        "evidence_level": evidence_level or "unknown",
+        "direction": _direction_bucket(claim.get("direction")),
+        "entity_refs": entity_refs_by_claim.get(claim_id, set()),
+        "outcome_anchors": {str(item) for item in outcome_anchors if str(item).strip()},
+        "normalized_drugs": {
+            str(item) for item in normalized_drugs if str(item).strip()
+        },
+        "therapy_classes": {str(item) for item in therapy_classes if str(item).strip()},
+        "populations": {
+            str(item) for item in (claim.get("populations") or []) if str(item).strip()
+        },
+        "semantic_families": {
+            str(item) for item in semantic_families if str(item).strip()
+        },
+        "theme_buckets": {theme_bucket} if theme_bucket else set(),
+        "surface_roles": {surface_role} if surface_role else set(),
+        "terms": _claim_terms(claim),
     }
 
 
-def _semantic_anchor(
+def _direction_bucket(value: Any) -> str:
+    lowered = str(value or "").lower()
+    if lowered in {"positive", "supportive", "support", "supports"}:
+        return "supportive"
+    if lowered in {"negative", "contradictory", "contradict", "harm"}:
+        return "contradictory"
+    return "mixed"
+
+
+def _authority_snapshot(profile: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "authority_included": profile["authority_included"],
+        "authority_category": profile["authority_category"],
+        "authority_lane": profile["authority_lane"],
+        "authority_reason": profile["authority_reason"],
+    }
+
+
+def _question_signature(
     *,
-    left: dict[str, Any],
-    right: dict[str, Any],
     shared_outcomes: list[str],
     shared_drugs: list[str],
-    shared_entities: list[str],
-    shared_terms: list[str],
+    shared_therapy_classes: list[str],
+    shared_semantic_families: list[str],
+    shared_theme_buckets: list[str],
 ) -> str:
+    if shared_outcomes and shared_drugs:
+        return f"outcome:{shared_outcomes[0]}|drug:{shared_drugs[0]}"
+    if shared_outcomes and shared_therapy_classes:
+        return f"outcome:{shared_outcomes[0]}|class:{shared_therapy_classes[0]}"
+    if shared_outcomes and shared_semantic_families:
+        return f"outcome:{shared_outcomes[0]}|family:{shared_semantic_families[0]}"
     if shared_outcomes:
         return f"outcome:{shared_outcomes[0]}"
-    if shared_entities:
-        return f"entity:{shared_entities[0]}"
-    family = left.get("claim_family_id") or right.get("claim_family_id")
-    if family and shared_terms:
-        return f"family:{family}"
-    if shared_drugs:
-        return f"strategy:{shared_drugs[0]}"
-    if shared_terms:
-        return f"text:{shared_terms[0]}"
+    if shared_theme_buckets:
+        return f"theme:{shared_theme_buckets[0]}"
     return "generic-topic"
 
 
@@ -296,44 +359,35 @@ def _relation(dimension: dict[str, Any]) -> str:
         return "INDEPENDENT"
     if _is_contradiction(dimension):
         return "CONTRADICT"
-    if _is_agreement(dimension):
-        return "AGREE"
-    return "REFINE"
+    if _is_refinement(dimension):
+        return "REFINE"
+    return "AGREE"
 
 
 def _is_contradiction(dimension: dict[str, Any]) -> bool:
-    left_position = dimension["left_position"]
-    right_position = dimension["right_position"]
-    strategy_conflict = {
-        left_position["target_strategy"],
-        right_position["target_strategy"],
-    } == {"individualized", "intensive"}
-    polarity_conflict = {
-        left_position["outcome_polarity"],
-        right_position["outcome_polarity"],
-    } == {"positive", "negative"}
-    return bool(dimension["same_question"] and (strategy_conflict or polarity_conflict))
+    return set(dimension["direction_pair"]) == {"contradictory", "supportive"}
 
 
-def _is_agreement(dimension: dict[str, Any]) -> bool:
-    left_position = dimension["left_position"]
-    right_position = dimension["right_position"]
+def _is_refinement(dimension: dict[str, Any]) -> bool:
     return bool(
-        dimension["same_question"]
-        and left_position["target_strategy"] == right_position["target_strategy"]
-        and left_position["outcome_polarity"] == right_position["outcome_polarity"]
-        and not dimension["left_only_populations"]
-        and not dimension["right_only_populations"]
+        dimension["left_only_populations"]
+        or dimension["right_only_populations"]
+        or dimension["left_only_drugs"]
+        or dimension["right_only_drugs"]
+        or dimension["left_only_therapy_classes"]
+        or dimension["right_only_therapy_classes"]
+        or not dimension["same_study_design"]
+        or not dimension["same_evidence_level"]
     )
 
 
 def _contradiction_type(relation: str, dimension: dict[str, Any]) -> str | None:
     if relation != "CONTRADICT":
         return None
-    if "target strategy differs" in dimension["difference_reasons"]:
-        return "target_strategy_conflict"
     if "population scope differs" in dimension["difference_reasons"]:
         return "population_scope_conflict"
+    if "intervention frame differs" in dimension["difference_reasons"]:
+        return "intervention_frame_conflict"
     return "outcome_direction_conflict"
 
 
@@ -343,42 +397,23 @@ def _explanation(
     relation: str,
     dimension: dict[str, Any],
 ) -> str:
-    anchor = dimension["semantic_anchor"]
-    overlap = []
-    if dimension["shared_outcomes"]:
-        overlap.append(f"shared outcomes={', '.join(dimension['shared_outcomes'])}")
-    if dimension["shared_drugs"]:
-        overlap.append(f"shared strategies={', '.join(dimension['shared_drugs'])}")
-    if dimension["shared_populations"]:
-        overlap.append(
-            f"shared populations={', '.join(dimension['shared_populations'])}"
-        )
-    if not overlap:
-        overlap.append(f"anchor={anchor}")
+    basis_text = ", ".join(dimension["basis_evidence"]) or "no formal overlap basis"
     difference_text = (
         ", ".join(dimension["difference_reasons"]) or "no major structural difference"
     )
-    left_position = dimension["left_position"]
-    right_position = dimension["right_position"]
     if relation == "CONTRADICT":
-        return (
-            f"Both claims address {anchor} ({'; '.join(overlap)}), but they make incompatible statements. "
-            f"Claim A ({left.get('claim_role')}, {left.get('study_design')}, direction={dimension['left_direction']}): '{dimension['left_claim_excerpt']}'. "
-            f"Claim B ({right.get('claim_role')}, {right.get('study_design')}, direction={dimension['right_direction']}): '{dimension['right_claim_excerpt']}'. "
-            f"Structured differences: {difference_text}."
+        judgement = "make formally incompatible statements about the same question"
+    elif relation == "REFINE":
+        judgement = (
+            "stay on the same question, but one claim narrows or conditions the other"
         )
-    if relation == "AGREE":
-        return (
-            f"Both claims address {anchor} ({'; '.join(overlap)}) and stay semantically compatible. "
-            f"Claim A ({left.get('claim_role')}, {left.get('study_design')}): '{dimension['left_claim_excerpt']}'. "
-            f"Claim B ({right.get('claim_role')}, {right.get('study_design')}): '{dimension['right_claim_excerpt']}'. "
-            f"Residual differences: {difference_text}."
-        )
+    else:
+        judgement = "remain semantically aligned on the same question"
     return (
-        f"Both claims address {anchor} ({'; '.join(overlap)}), but one adds a narrower condition or evidence frame rather than directly opposing the other. "
-        f"Claim A ({left.get('claim_role')}, {left.get('study_design')}): '{dimension['left_claim_excerpt']}'. "
-        f"Claim B ({right.get('claim_role')}, {right.get('study_design')}): '{dimension['right_claim_excerpt']}'. "
-        f"Refinement signals: {difference_text}."
+        f"Relation {relation} because both authoritative claims share {basis_text} and therefore map to {dimension['question_signature']}. "
+        f"Claim A ({left.get('paper_id')}, {left.get('study_design')}, direction={dimension['left_direction']}): '{dimension['left_claim_excerpt']}'. "
+        f"Claim B ({right.get('paper_id')}, {right.get('study_design')}, direction={dimension['right_direction']}): '{dimension['right_claim_excerpt']}'. "
+        f"They {judgement}. Structured differences: {difference_text}."
     )
 
 
@@ -391,11 +426,15 @@ def _overlap(
 
 
 def _claim_terms(claim: dict[str, Any]) -> set[str]:
+    text = " ".join(
+        [
+            str(claim.get("claim_text") or ""),
+            str((claim.get("relation_semantics") or {}).get("normalized_text") or ""),
+        ]
+    )
     return {
         token
-        for token in re.findall(
-            r"[a-z0-9]+", str(claim.get("claim_text") or "").lower()
-        )
+        for token in re.findall(r"[a-z0-9]+", text.lower())
         if len(token) > 2 and token not in _STOPWORDS
     }
 

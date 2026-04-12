@@ -136,8 +136,12 @@ def build_confidence_outputs(
             f"local={round(local_scores[claim_id], 3)} from evidence_count={len(claim_evidences)}",
             f"support_edges={support_edge_count_by_claim.get(claim_id, 0)} total_weight={round(support_edge_weight_by_claim.get(claim_id, 0.0), 3)}",
             f"entity_links={entity_edge_count_by_claim.get(claim_id, 0)}",
-            f"positive_relation_flow={round(sum(float(item['weight']) for item in positive_neighbors), 3)} via {[item['relation_id'] for item in positive_neighbors[:3]]}",
-            f"negative_relation_flow={round(sum(float(item['weight']) for item in negative_neighbors), 3)} via {[item['relation_id'] for item in negative_neighbors[:3]]}",
+            "positive_relation_flow="
+            f"{round(sum(float(item['weight']) for item in positive_neighbors), 3)} via "
+            f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature']} for item in positive_neighbors[:3]]}",
+            "negative_relation_flow="
+            f"{round(sum(float(item['weight']) for item in negative_neighbors), 3)} via "
+            f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature']} for item in negative_neighbors[:3]]}",
             f"stability_delta={round(max_delta, 4)}",
         ]
         rows.append(
@@ -172,13 +176,18 @@ def build_confidence_outputs(
 def _relation_weight(relation: dict[str, Any]) -> float:
     relation_type = str(relation.get("relation") or "")
     comparison = relation.get("dimension_comparison") or {}
-    overlap_score = float(comparison.get("overlap_score") or 0.3)
+    overlap_score = float(comparison.get("overlap_score") or 0.0)
+    basis_strength = float(comparison.get("basis_strength") or 0.0)
+    question_fit = float(comparison.get("question_fit") or basis_strength)
+    semantic_weight = min(
+        1.0, (overlap_score * 0.4) + (basis_strength * 0.35) + (question_fit * 0.25)
+    )
     if relation_type == "AGREE":
-        return min(0.95, 0.35 + overlap_score)
+        return round(min(0.95, 0.2 + semantic_weight), 3)
     if relation_type == "REFINE":
-        return min(0.8, 0.2 + overlap_score * 0.7)
+        return round(min(0.8, 0.14 + semantic_weight * 0.72), 3)
     if relation_type == "CONTRADICT":
-        return min(1.0, 0.4 + overlap_score)
+        return round(min(1.0, 0.25 + semantic_weight), 3)
     return 0.0
 
 

@@ -156,20 +156,27 @@ def _side_summary(label: str, side: dict[str, set[str]]) -> str:
 
 
 def _current_resolution(contradiction_relations: list[dict[str, Any]]) -> str:
-    comparison = contradiction_relations[0].get("dimension_comparison") or {}
-    anchor = comparison.get("semantic_anchor") or "shared clinical question"
+    anchors: list[str] = []
     reasons: list[str] = []
+    basis_evidence: list[str] = []
     for relation in contradiction_relations:
-        for reason in (relation.get("dimension_comparison") or {}).get(
-            "difference_reasons"
-        ) or []:
+        comparison = relation.get("dimension_comparison") or {}
+        anchor = str(comparison.get("semantic_anchor") or "")
+        if anchor and anchor not in anchors:
+            anchors.append(anchor)
+        for reason in comparison.get("difference_reasons") or []:
             if reason not in reasons:
                 reasons.append(reason)
+        for item in comparison.get("basis_evidence") or []:
+            if item not in basis_evidence:
+                basis_evidence.append(item)
     reason_text = (
         ", ".join(reasons[:4])
         or "no structured difference identified beyond opposing claim text"
     )
+    basis_text = ", ".join(basis_evidence[:4]) or "shared authoritative question basis"
     return (
-        f"Unresolved contradiction around {anchor}. The competing sides remain formally supported by authoritative final claims. "
+        f"Unresolved contradiction around {', '.join(anchors) or 'shared clinical question'}. "
+        f"The competing sides remain inside the same formal question set because they share {basis_text}. "
         f"Most visible conditional differences are: {reason_text}."
     )
