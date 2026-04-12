@@ -93,6 +93,7 @@ def build_review_outputs(
             review_quality_flags.append("not_current_paper_scope")
         if not role_allowed:
             review_quality_flags.append(f"claim_role_blocked:{claim_role}")
+        preserve_as_context = source_scope != "current_paper" or not semantic_role_ready
         verdict = "pass" if not needs_recall else "revise"
         release_status = "ready_for_final" if ready_for_final else "context_only"
         reviewed_claim_id = str(uuid4())
@@ -237,7 +238,7 @@ def build_review_outputs(
                 "is_supplementary": False,
             }
             reviewed_evidences.append(reviewed_evidence)
-            if ready_for_final:
+            if ready_for_final or not preserve_as_context:
                 continue
             context_evidences.append(
                 {
@@ -256,7 +257,7 @@ def build_review_outputs(
                     "quality_flags": reviewed_evidence["quality_flags"],
                 }
             )
-        if not ready_for_final:
+        if not ready_for_final and preserve_as_context:
             context_claims.append(
                 {
                     "context_claim_id": reviewed_claim_id,
@@ -317,22 +318,6 @@ def _claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
         )
     ):
         return "method_design"
-    if any(
-        token in lowered
-        for token in (
-            "objective",
-            "aim",
-            "purpose",
-            "to guide clinicians",
-            "to provide clinicians",
-            "guidance statement to",
-        )
-    ):
-        return "objective"
-    if any(token in lowered for token in ("hypothesis", "hypothesized")):
-        return "hypothesis"
-    if any(token in lowered for token in ("statistical analysis", "power calculation")):
-        return "statistical_plan"
     if paper_genre == "guideline":
         if any(
             token in lowered
@@ -354,6 +339,22 @@ def _claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
         for token in ("should", "target", "goal", "individualized", "personalized")
     ):
         return "recommendation"
+    if any(
+        token in lowered
+        for token in (
+            "objective",
+            "aim",
+            "purpose",
+            "to guide clinicians",
+            "to provide clinicians",
+            "guidance statement to",
+        )
+    ):
+        return "objective"
+    if any(token in lowered for token in ("hypothesis", "hypothesized")):
+        return "hypothesis"
+    if any(token in lowered for token in ("statistical analysis", "power calculation")):
+        return "statistical_plan"
     if any(
         token in lowered
         for token in (
