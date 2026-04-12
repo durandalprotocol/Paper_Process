@@ -93,9 +93,14 @@ def build_review_outputs(
             review_quality_flags.append("not_current_paper_scope")
         if not role_allowed:
             review_quality_flags.append(f"claim_role_blocked:{claim_role}")
-        preserve_as_context = source_scope != "current_paper" or not semantic_role_ready
+        preserve_as_context = source_scope != "current_paper"
         verdict = "pass" if not needs_recall else "revise"
-        release_status = "ready_for_final" if ready_for_final else "context_only"
+        if ready_for_final:
+            release_status = "ready_for_final"
+        elif preserve_as_context:
+            release_status = "context_only"
+        else:
+            release_status = "blocked_not_ready_for_final"
         reviewed_claim_id = str(uuid4())
         review_id = str(uuid4())
         review_recalls.append(
@@ -384,20 +389,42 @@ def _source_scope(*, claim_text: str, claim_role: str, paper_genre: str) -> str:
     }:
         return "context_only"
     lowered = claim_text.lower()
-    if any(
-        token in lowered
-        for token in (
-            "previous studies",
-            "other studies",
-            "guideline",
-            "consensus",
-            "historically",
-        )
-    ):
+    if _references_external_ownership(lowered):
         return "context_only"
     if paper_genre == "guideline" and claim_role != "recommendation":
         return "context_only"
     return "current_paper"
+
+
+def _references_external_ownership(lowered_claim_text: str) -> bool:
+    if any(
+        token in lowered_claim_text
+        for token in (
+            "previous studies",
+            "earlier studies",
+            "other studies",
+            "prior trials",
+            "historically",
+            "according to",
+            "as reported by",
+            "x et al",
+            "et al.",
+        )
+    ):
+        return True
+    if any(
+        token in lowered_claim_text
+        for token in (
+            "guidelines recommend",
+            "the guideline recommends",
+            "consensus recommends",
+            "prior evidence suggests",
+            "meta-analysis showed",
+            "meta analysis showed",
+        )
+    ):
+        return True
+    return False
 
 
 def _claim_family_id(claim_text: str) -> str:
