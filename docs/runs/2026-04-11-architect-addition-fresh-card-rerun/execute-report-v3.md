@@ -68,7 +68,7 @@
 
 ## 6. 本轮 commit hash 与回退点说明
 - 代码提交：`c8357d3` (`Tighten atomic cross-paper claim shaping`)
-- 报告提交：`REPORT_COMMIT_HASH_PENDING`
+- 报告提交：`780a04c`（首个报告提交）
 - 回退边界：回退到 `c8357d3^` 可撤销本轮 phase1/phase2/test 修复；回退到本报告提交的前一个 commit 可撤销 execute 文档沉淀。
 
 ## 7. 本轮修复的根因、消除的下游症状
