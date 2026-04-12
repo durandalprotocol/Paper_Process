@@ -3,6 +3,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from paper_claim_graph.controlled_enums import ALLOWED_CLAIM_TYPES
+
 RELATION_AUTHORITY_LANE_DEFAULTS = {
     "authoritative_included": {
         "relation_authority_included": True,
@@ -713,6 +715,55 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def claim_is_eligible_for_cross_paper(
+    claim: dict[str, Any], semantics: dict[str, Any] | None = None
+) -> bool:
+    if claim.get("phase2_relation_contract_valid") is False:
+        return False
+    authority_lane = str(claim.get("relation_authority_lane") or "").strip()
+    if authority_lane not in RELATION_AUTHORITY_LANE_DEFAULTS:
+        return False
+    if authority_lane == "excluded":
+        return False
+    phase2_reviewable_raw = claim.get("relation_authority_phase2_reviewable")
+    if isinstance(phase2_reviewable_raw, bool):
+        phase2_reviewable = phase2_reviewable_raw
+    else:
+        phase2_reviewable = bool(
+            RELATION_AUTHORITY_LANE_DEFAULTS[authority_lane][
+                "relation_authority_phase2_reviewable"
+            ]
+        )
+    if not phase2_reviewable:
+        return False
+    section_type = str(claim.get("section_type") or "OTHER").upper()
+    semantics = semantics or extract_relation_semantics(claim)
+    section_is_relation_facing = section_type in {
+        "ABSTRACT",
+        "RESULTS",
+        "DISCUSSION",
+        "CONCLUSION",
+    }
+    if not section_is_relation_facing and not (
+        semantics.get("normalized_drugs") or semantics.get("outcome_anchors")
+    ):
+        return False
+    if claim.get("claim_type") not in ALLOWED_CLAIM_TYPES:
+        return False
+    if float(claim.get("score", 0.0) or 0.0) < 0.55 and claim.get("degraded"):
+        return False
+    drugs = semantics.get("normalized_drugs", [])
+    stats = claim.get("stats", [])
+    text = f"{claim.get('claim_text', '')} {claim.get('exact_quote', '')}"
+    return bool(
+        drugs
+        or semantics.get("outcome_anchors")
+        or stats
+        or "weight loss" in text.lower()
+        or "obesity" in text.lower()
+    )
+
+
 def _preserve_relation_authority_fields(claim: dict[str, Any]) -> dict[str, Any]:
     lane = str(claim.get("relation_authority_lane") or "").strip()
     category = str(claim.get("relation_authority_category") or "").strip()
@@ -966,6 +1017,9 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         ),
         "phase2_relation_surface_flags": dict(
             phase2_diagnostics.get("phase2_relation_surface_flags") or {}
+        ),
+        "eligible": claim_is_eligible_for_cross_paper(
+            {**claim, **authority_fields}, semantics
         ),
         "score": float(claim.get("score", 0.0) or 0.0),
         "direction": str(claim.get("direction") or ""),
