@@ -56,7 +56,7 @@
   - `run_manifest.json` phase3 gate：`passed=true`，仅 warning=`P3-G04`，不再触发 `P3-G01`。
 
 ## 6. 本轮 commit hash 与回退点说明
-- 本轮 commit hash：`dffc671`
+- 本轮实现提交 hash：`0f0e269`
 - 回退点说明：本轮提交仅包含 phase1 authoritative lane 修复、phase2 semantics / seeding 修复、对应测试、execute-report-v2；不包含 `.cache`、secrets 或 fresh rerun 大量运行产物。
 
 ## 7. 本轮修了哪些根因、预期会消除哪些下游症状
