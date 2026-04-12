@@ -42,13 +42,12 @@ def build_controversy_reports(
         ]
         if not contradiction_relations:
             continue
-        side_map = dict(cluster.get("side_map") or {})
+        side_basis = dict(cluster.get("side_basis") or {})
         side_a, side_b = _build_side_payloads(
             member_claim_ids=member_claim_ids,
-            side_map=side_map,
+            side_basis=side_basis,
             claim_by_id=claim_by_id,
             evidences_by_claim=evidences_by_claim,
-            contradiction_relations=contradiction_relations,
         )
         detail = detail_by_cluster.get(cluster_id, {})
         relation_ids = [row["relation_id"] for row in contradiction_relations]
@@ -67,6 +66,7 @@ def build_controversy_reports(
                 "evidence_refs": sorted(
                     side_a["evidence_refs"] | side_b["evidence_refs"]
                 ),
+                "side_basis": side_basis,
                 "cluster_summary": detail.get("representative_claim"),
             }
         )
@@ -76,10 +76,9 @@ def build_controversy_reports(
 def _build_side_payloads(
     *,
     member_claim_ids: set[str],
-    side_map: dict[str, str],
+    side_basis: dict[str, dict[str, Any]],
     claim_by_id: dict[str, dict[str, Any]],
     evidences_by_claim: dict[str, list[str]],
-    contradiction_relations: list[dict[str, Any]],
 ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
     payloads = {
         "side_a": {
@@ -95,8 +94,18 @@ def _build_side_payloads(
             "texts": set(),
         },
     }
+    side_lookup = {
+        claim_id: "side_a"
+        for claim_id in ((side_basis.get("side_a") or {}).get("claim_ids") or [])
+    }
+    side_lookup.update(
+        {
+            claim_id: "side_b"
+            for claim_id in ((side_basis.get("side_b") or {}).get("claim_ids") or [])
+        }
+    )
     for claim_id in member_claim_ids:
-        side = side_map.get(claim_id, "side_a")
+        side = side_lookup.get(claim_id, "side_a")
         if side not in payloads:
             side = "side_b"
         claim = claim_by_id.get(claim_id)
@@ -107,40 +116,6 @@ def _build_side_payloads(
         payloads[side]["texts"].add(str(claim.get("claim_text") or ""))
         for evidence_id in evidences_by_claim.get(claim_id, []):
             payloads[side]["evidence_refs"].add(evidence_id)
-    if not payloads["side_b"]["claim_ids"] and contradiction_relations:
-        fallback_side_a = {
-            str(relation.get("claim_a_id") or "")
-            for relation in contradiction_relations
-        }
-        fallback_side_b = {
-            str(relation.get("claim_b_id") or "")
-            for relation in contradiction_relations
-        }
-        payloads["side_a"] = {
-            "claim_ids": set(),
-            "paper_ids": set(),
-            "evidence_refs": set(),
-            "texts": set(),
-        }
-        payloads["side_b"] = {
-            "claim_ids": set(),
-            "paper_ids": set(),
-            "evidence_refs": set(),
-            "texts": set(),
-        }
-        for claim_id in sorted(member_claim_ids):
-            if claim_id in fallback_side_b and claim_id not in fallback_side_a:
-                side = "side_b"
-            else:
-                side = "side_a"
-            claim = claim_by_id.get(claim_id)
-            if not claim:
-                continue
-            payloads[side]["claim_ids"].add(claim_id)
-            payloads[side]["paper_ids"].add(str(claim.get("paper_id") or ""))
-            payloads[side]["texts"].add(str(claim.get("claim_text") or ""))
-            for evidence_id in evidences_by_claim.get(claim_id, []):
-                payloads[side]["evidence_refs"].add(evidence_id)
     return payloads["side_a"], payloads["side_b"]
 
 

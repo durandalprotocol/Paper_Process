@@ -18,6 +18,7 @@ def build_claim_clusters(
     contradiction_pairs: set[tuple[str, str]] = set()
     contradiction_component_graph: dict[int, set[int]] = defaultdict(set)
     relation_ids_by_pair: dict[tuple[str, str], list[str]] = defaultdict(list)
+    relation_types_by_pair: dict[tuple[str, str], list[str]] = defaultdict(list)
     contradiction_signatures: dict[tuple[str, str], str] = {}
 
     for relation in relations:
@@ -28,6 +29,7 @@ def build_claim_clusters(
         pair = tuple(sorted((left, right)))
         relation_ids_by_pair[pair].append(str(relation.get("relation_id") or ""))
         relation_type = str(relation.get("relation") or "")
+        relation_types_by_pair[pair].append(relation_type)
         if relation_type in {"AGREE", "REFINE"}:
             positive_adjacency[left].add(right)
             positive_adjacency[right].add(left)
@@ -99,6 +101,14 @@ def build_claim_clusters(
             contradiction_pairs=contradiction_pairs,
             positive_adjacency=positive_adjacency,
         )
+        claim_basis = _build_claim_basis(
+            claim_ids=combined_claim_ids,
+            anchor_claim_id=anchor_claim_id,
+            relation_ids_by_pair=relation_ids_by_pair,
+            relation_types_by_pair=relation_types_by_pair,
+            positive_adjacency=positive_adjacency,
+            contradiction_pairs=contradiction_pairs,
+        )
         cluster_id = str(uuid4())
         cluster_type = _cluster_type(
             claim_ids=combined_claim_ids,
@@ -118,6 +128,8 @@ def build_claim_clusters(
                 "relation_ids": cluster_relation_ids,
                 "anchor_claim_id": anchor_claim_id,
                 "side_map": side_map,
+                "claim_basis": claim_basis,
+                "side_basis": _build_side_basis(claim_basis),
                 "question_signatures": sorted(
                     {
                         signature
@@ -235,3 +247,108 @@ def _build_side_map(
     for claim_id in claim_ids:
         side_map.setdefault(claim_id, "side_a")
     return side_map
+
+
+def _build_claim_basis(
+    *,
+    claim_ids: list[str],
+    anchor_claim_id: str,
+    relation_ids_by_pair: dict[tuple[str, str], list[str]],
+    relation_types_by_pair: dict[tuple[str, str], list[str]],
+    positive_adjacency: dict[str, set[str]],
+    contradiction_pairs: set[tuple[str, str]],
+) -> dict[str, dict[str, Any]]:
+    claim_id_set = set(claim_ids)
+    basis: dict[str, dict[str, Any]] = {
+        anchor_claim_id: {
+            "basis_type": "anchor_claim",
+            "stance": "support",
+            "relation_ids": [],
+            "relation_types": [],
+            "path": [],
+        }
+    }
+    queue: deque[tuple[str, int]] = deque([(anchor_claim_id, 0)])
+    while queue:
+        current, contradiction_depth = queue.popleft()
+        current_basis = basis[current]
+        for neighbor in sorted(positive_adjacency.get(current, set())):
+            if neighbor not in claim_id_set or neighbor in basis:
+                continue
+            pair = tuple(sorted((current, neighbor)))
+            relation_ids = relation_ids_by_pair.get(pair, [])
+            relation_types = relation_types_by_pair.get(pair, [])
+            stance = "refine" if "REFINE" in relation_types else current_basis["stance"]
+            basis[neighbor] = {
+                "basis_type": "positive_relation_path",
+                "stance": stance,
+                "relation_ids": current_basis["relation_ids"] + relation_ids,
+                "relation_types": current_basis["relation_types"] + relation_types,
+                "path": current_basis["path"]
+                + [
+                    {
+                        "from": current,
+                        "to": neighbor,
+                        "relation_ids": relation_ids,
+                        "relation_types": relation_types,
+                    }
+                ],
+            }
+            queue.append((neighbor, contradiction_depth))
+        for left_id, right_id in sorted(contradiction_pairs):
+            if current not in {left_id, right_id}:
+                continue
+            neighbor = right_id if current == left_id else left_id
+            if neighbor not in claim_id_set or neighbor in basis:
+                continue
+            pair = tuple(sorted((current, neighbor)))
+            relation_ids = relation_ids_by_pair.get(pair, [])
+            relation_types = relation_types_by_pair.get(pair, [])
+            basis[neighbor] = {
+                "basis_type": "contradiction_relation_path",
+                "stance": "contradict" if contradiction_depth % 2 == 0 else "support",
+                "relation_ids": current_basis["relation_ids"] + relation_ids,
+                "relation_types": current_basis["relation_types"] + relation_types,
+                "path": current_basis["path"]
+                + [
+                    {
+                        "from": current,
+                        "to": neighbor,
+                        "relation_ids": relation_ids,
+                        "relation_types": relation_types,
+                    }
+                ],
+            }
+            queue.append((neighbor, contradiction_depth + 1))
+    for claim_id in claim_ids:
+        basis.setdefault(
+            claim_id,
+            {
+                "basis_type": "unresolved_cluster_member",
+                "stance": "unknown",
+                "relation_ids": [],
+                "relation_types": [],
+                "path": [],
+            },
+        )
+    return basis
+
+
+def _build_side_basis(
+    claim_basis: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    side_basis = {
+        "side_a": {"claim_ids": [], "relation_ids": []},
+        "side_b": {"claim_ids": [], "relation_ids": []},
+        "unknown": {"claim_ids": [], "relation_ids": []},
+    }
+    for claim_id, basis in claim_basis.items():
+        side_key = "side_b" if basis["stance"] == "contradict" else "side_a"
+        if basis["stance"] == "unknown":
+            side_key = "unknown"
+        side_basis[side_key]["claim_ids"].append(claim_id)
+        side_basis[side_key]["relation_ids"].extend(basis["relation_ids"])
+    for payload in side_basis.values():
+        payload["claim_ids"] = sorted(set(payload["claim_ids"]))
+        payload["relation_ids"] = sorted(set(payload["relation_ids"]))
+    return side_basis
