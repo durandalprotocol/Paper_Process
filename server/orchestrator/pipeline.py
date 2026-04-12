@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from paper_claim_graph.db.connection import load_database_runtime_config
+from server.core.db_runtime import load_database_runtime_config
 from server.core.json_io import write_json
 from server.core.settings import load_settings
 from server.infrastructure.clients.pubmed_client import PubMedPaperRetrievalClient
@@ -14,6 +14,7 @@ from server.infrastructure.clients.mineru_client import (
 from server.infrastructure.db.models.upstream_authority import table_names
 from server.infrastructure.db.repositories.analysis_results import (
     InMemoryAnalysisRepository,
+    PostgresAnalysisRepository,
 )
 from server.infrastructure.db.repositories.upstream_authority import (
     InMemoryUpstreamAuthorityRepository,
@@ -44,7 +45,7 @@ class ArchitectAdditionPipeline:
     final_claim_extract_service: FinalClaimExtractService
     claim_relation_build_service: ClaimRelationBuildService
     report_assemble_service: ReportAssembleService
-    analysis_repository: InMemoryAnalysisRepository
+    analysis_repository: InMemoryAnalysisRepository | PostgresAnalysisRepository
     workspace: PaperAssetWorkspace
 
     @classmethod
@@ -72,9 +73,13 @@ class ArchitectAdditionPipeline:
         ):
             repository: object = PostgresUpstreamAuthorityRepository()
             structured_repository: object = PostgresStructuredPreprocessRepository()
+            analysis_repository: (
+                InMemoryAnalysisRepository | PostgresAnalysisRepository
+            ) = PostgresAnalysisRepository()
         else:
             repository = InMemoryUpstreamAuthorityRepository()
             structured_repository = InMemoryStructuredPreprocessRepository()
+            analysis_repository = InMemoryAnalysisRepository()
         return cls(
             repository=repository,
             structured_repository=structured_repository,
@@ -91,7 +96,7 @@ class ArchitectAdditionPipeline:
             final_claim_extract_service=FinalClaimExtractService(),
             claim_relation_build_service=ClaimRelationBuildService(),
             report_assemble_service=ReportAssembleService(),
-            analysis_repository=InMemoryAnalysisRepository(),
+            analysis_repository=analysis_repository,
             workspace=workspace,
         )
 
@@ -255,6 +260,9 @@ class ArchitectAdditionPipeline:
             **claim_relation_outputs,
             **report_outputs,
         }
+        ensure_context = getattr(self.analysis_repository, "ensure_context", None)
+        if callable(ensure_context):
+            ensure_context(run_id, papers)
         self.analysis_repository.replace_run_outputs(run_id, analysis_outputs)
         analysis_snapshot = self.analysis_repository.snapshot()
         debug_dir = load_settings().runs_root / run_id / "debug"

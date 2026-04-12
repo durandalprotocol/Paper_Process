@@ -41,10 +41,7 @@ def build_controversy_reports(
                 "side_a_summary": f"supporting papers: {', '.join(supporting) if supporting else 'none'}",
                 "side_b_summary": f"contradicting papers: {', '.join(contradicting) if contradicting else 'none'}",
                 "current_resolution": resolution,
-                "quality_flags": [
-                    "abstract_only_source",
-                    "heuristic_controversy_summary",
-                ],
+                "quality_flags": [],
             }
         )
     return {"controversy_reports_controversy_report_writing": rows}

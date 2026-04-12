@@ -85,7 +85,7 @@ def load_settings() -> ServerSettings:
         ),
         paper_assets_runtime_root=Path(
             os.environ.get("ARCHITECT_ADDITION_PAPER_ASSETS_RUNTIME_ROOT")
-            or repo_root / ".cache" / "paper_claim_graph" / "paper-assets-runtime"
+            or repo_root / ".cache" / "architect-addition" / "paper-assets-runtime"
         ),
         runs_root=Path(
             os.environ.get("ARCHITECT_ADDITION_RUNS_ROOT") or repo_root / "runs"

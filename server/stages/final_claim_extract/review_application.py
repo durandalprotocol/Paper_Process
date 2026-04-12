@@ -43,12 +43,21 @@ def build_review_outputs(
         )
         candidate_evidences = evidence_by_raw_claim.get(raw_claim_id, [])
         needs_recall = not candidate_evidences
+        has_provenance = all(
+            item.get("provenance_refs") for item in candidate_evidences
+        )
         verdict = "pass" if not needs_recall else "revise"
         ready_for_final = bool(
             not needs_recall
+            and has_provenance
             and source_scope == "current_paper"
             and claim_role in {"primary_finding", "recommendation"}
         )
+        review_quality_flags: list[str] = []
+        if not candidate_evidences:
+            review_quality_flags.append("missing_evidence")
+        if candidate_evidences and not has_provenance:
+            review_quality_flags.append("missing_provenance")
         reviewed_claim_id = str(uuid4())
         review_id = str(uuid4())
         review_recalls.append(
@@ -70,12 +79,12 @@ def build_review_outputs(
                 "verdict": verdict,
                 "transformation_actions": [],
                 "reject_reason": None,
-                "reviewer_model": "heuristic_review_application",
+                "reviewer_model": "rule_based_review_application",
                 "needs_recall": needs_recall,
                 "release_status": "ready_for_final"
                 if ready_for_final
                 else "context_only",
-                "quality_flags": ["abstract_only_source"],
+                "quality_flags": review_quality_flags,
             }
         )
         review_notes.append(
@@ -85,7 +94,7 @@ def build_review_outputs(
                 "review_id": review_id,
                 "normalized_claim_id": normalized_claim_id,
                 "note_type": "review_summary",
-                "note_text": "heuristic review based on abstract evidence and paper profile",
+                "note_text": "rule-based review using evidence presence, provenance, claim role, and paper profile",
                 "evidence_refs": [item["evidence_id"] for item in candidate_evidences],
                 "suggested_fix": None,
             }
@@ -111,7 +120,7 @@ def build_review_outputs(
                 "source_papers": normalized["source_papers"],
                 "conflict_notes": normalized["conflict_notes"],
                 "entity_refs": links_by_claim.get(normalized_claim_id, []),
-                "quality_flags": ["abstract_only_source"],
+                "quality_flags": list(review_quality_flags),
                 "paper_genre": paper_genre,
                 "claim_role": claim_role,
                 "source_scope": source_scope,
@@ -132,6 +141,10 @@ def build_review_outputs(
                     {
                         "name": "source_scope_current_paper",
                         "passed": source_scope == "current_paper",
+                    },
+                    {
+                        "name": "provenance_available",
+                        "passed": has_provenance,
                     },
                     {
                         "name": "claim_role_allowed",
@@ -157,7 +170,7 @@ def build_review_outputs(
                 "evidence_type": evidence["evidence_type"],
                 "strength": evidence["strength"],
                 "paper_id": evidence["paper_id"],
-                "quality_flags": ["abstract_only_source"],
+                "quality_flags": list(review_quality_flags),
                 "is_supplementary": False,
             }
             reviewed_evidences.append(reviewed_evidence)
@@ -195,7 +208,7 @@ def build_review_outputs(
                     "exact_quote": normalized["exact_quote"],
                     "source_papers": normalized["source_papers"],
                     "linked_final_candidate_id": None,
-                    "quality_flags": ["abstract_only_source"],
+                    "quality_flags": list(review_quality_flags),
                 }
             )
     return {

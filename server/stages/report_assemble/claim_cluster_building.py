@@ -32,7 +32,7 @@ def build_claim_clusters(
                 "aggregate_confidence": round(aggregate_confidence, 3),
                 "claim_count": len(claims),
                 "paper_count": len({item["paper_id"] for item in claims}),
-                "quality_flags": ["abstract_only_source"],
+                "quality_flags": [],
                 "claim_family_id": family_id,
             }
         )

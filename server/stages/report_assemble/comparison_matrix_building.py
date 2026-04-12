@@ -59,9 +59,7 @@ def build_comparison_matrix(
                     "paper_id": paper["paper_id"],
                     "local_confidence": round(local_confidence, 3),
                     "stance": stance,
-                    "quality_flags": ["abstract_only_source"]
-                    if local_confidence
-                    else [],
+                    "quality_flags": [],
                 }
             )
     return {"comparison_matrix_comparison_matrix_building": rows}

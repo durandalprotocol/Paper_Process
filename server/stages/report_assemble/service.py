@@ -74,6 +74,7 @@ class ReportAssembleService:
             run_id=run_id,
             papers=papers,
             clusters=clusters["claim_clusters_claim_cluster_building"],
+            cluster_members=clusters["cluster_members"],
             cluster_details=details["cluster_details_representative_claim_writing"],
             matrix_rows=matrix["comparison_matrix_comparison_matrix_building"],
             controversies=controversies[
@@ -81,6 +82,12 @@ class ReportAssembleService:
             ],
             final_claims=final_claim_extract_outputs[
                 "final_claims_semantic_deduplication"
+            ],
+            final_evidences=final_claim_extract_outputs[
+                "final_evidences_semantic_deduplication"
+            ],
+            confidence_scores=claim_relation_outputs[
+                "confidence_scores_confidence_propagation"
             ],
         )
         return {**clusters, **details, **matrix, **controversies, **report}

@@ -441,6 +441,13 @@ def _deterministic_section_type(
     pending_metadata_heading: str | None,
     is_heading_like: bool,
 ) -> str:
+    if _looks_like_abstract_narrative(
+        cleaned_text,
+        authority_type=authority_type,
+        block_index=block_index,
+        current_section_family=current_section_family,
+    ):
+        return "ABSTRACT"
     section_type = _normalized_section_type(_section_type(cleaned_text))
     if _looks_like_metadata_block(
         cleaned_text,
@@ -522,6 +529,13 @@ def _looks_like_metadata_block(
     lowered = cleaned_text.lower()
     if not lowered:
         return True
+    if _looks_like_abstract_narrative(
+        cleaned_text,
+        authority_type="paragraph",
+        block_index=block_index,
+        current_section_family=None,
+    ):
+        return False
     if METADATA_NOTE_RE.search(cleaned_text):
         return True
     if any(pattern.search(cleaned_text) for pattern in METADATA_PATTERNS[:2]):
@@ -568,6 +582,42 @@ def _looks_like_metadata_block(
     if re.search(r"\bdoi\b", lowered):
         return True
     return False
+
+
+def _looks_like_abstract_narrative(
+    cleaned_text: str,
+    *,
+    authority_type: str,
+    block_index: int,
+    current_section_family: str | None,
+) -> bool:
+    if authority_type not in {"paragraph", "text", ""}:
+        return False
+    if block_index > 3:
+        return False
+    normalized = str(cleaned_text or "").strip()
+    if len(normalized) < 300:
+        return False
+    sentence_count = len(re.findall(r"[.!?](?:\s|$)", normalized))
+    if sentence_count < 4:
+        return False
+    if current_section_family not in {None, "TITLE", "ABSTRACT"}:
+        return False
+    lowered = normalized.lower()
+    semantic_signals = (
+        "we ",
+        "patients",
+        "participants",
+        "study",
+        "follow-up",
+        "target",
+        "outcome",
+        "random",
+        "intensive glycemic control",
+        "type 2 diabetes",
+        "hba1c",
+    )
+    return sum(token in lowered for token in semantic_signals) >= 3
 
 
 def _inherits_metadata_heading(

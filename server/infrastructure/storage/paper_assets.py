@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from io import BytesIO
 import hashlib
+import json
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -104,6 +105,9 @@ class PaperAssetWorkspace:
     def write_parse_manifest(self, paper_id: str, payload: dict[str, object]) -> Path:
         return write_json(self.parse_manifest_path(paper_id), payload)
 
+    def write_content_payload(self, paper_id: str, payload: dict[str, object]) -> Path:
+        return write_json(self.content_json_path(paper_id), payload)
+
     def reset_parse_root(self, paper_id: str) -> Path:
         parse_root = self.parse_root(paper_id)
         if parse_root.exists():
@@ -144,6 +148,126 @@ class PaperAssetWorkspace:
                         target.unlink()
                 shutil.move(str(child), str(target))
         return self.list_bundle_files(paper_id)
+
+    def materialize_abstract_stub_bundle(
+        self,
+        paper_id: str,
+        *,
+        title: str,
+        abstract_text: str,
+        parse_provider: str = "abstract_stub",
+        parse_task_id: str | None = None,
+        parse_batch_id: str | None = None,
+    ) -> dict[str, object]:
+        parse_root = self.reset_parse_root(paper_id)
+        normalized_title = title.strip() or f"Abstract-only paper {paper_id}"
+        normalized_abstract = abstract_text.strip()
+        markdown = (
+            f"# {normalized_title}\n\n## Abstract\n\n{normalized_abstract}\n"
+            if normalized_abstract
+            else f"# {normalized_title}\n"
+        )
+        title_nodes = [{"content": normalized_title}] if normalized_title else []
+        abstract_nodes = (
+            [{"content": normalized_abstract}] if normalized_abstract else []
+        )
+        content_list_v2 = [
+            [
+                {
+                    "type": "title",
+                    "bbox": [0, 0, 1000, 120],
+                    "content": {"title_content": title_nodes},
+                },
+                {
+                    "type": "paragraph",
+                    "bbox": [0, 140, 1000, 820],
+                    "content": {"paragraph_content": abstract_nodes},
+                },
+            ]
+        ]
+        flat_content_list = [
+            {
+                "page_idx": 0,
+                "type": "title",
+                "bbox": [0, 0, 1000, 120],
+                "text": normalized_title,
+            },
+            {
+                "page_idx": 0,
+                "type": "paragraph",
+                "bbox": [0, 140, 1000, 820],
+                "text": normalized_abstract,
+            },
+        ]
+        layout = {
+            "pdf_info": [
+                {
+                    "page_idx": 0,
+                    "width": 1000,
+                    "height": 1000,
+                    "para_blocks": [
+                        {"bbox": [0, 0, 1000, 120], "block_type": "title"},
+                        {
+                            "bbox": [0, 140, 1000, 820],
+                            "block_type": "paragraph",
+                        },
+                    ],
+                }
+            ]
+        }
+        model_payload: list[list[dict[str, object]]] = [[]]
+        images_dir = parse_root / "images"
+        images_dir.mkdir(parents=True, exist_ok=True)
+        (parse_root / "full.md").write_text(markdown, encoding="utf-8")
+        write_json(parse_root / "content_list_v2.json", content_list_v2)
+        write_json(parse_root / "page_1_content_list.json", flat_content_list)
+        write_json(parse_root / "layout.json", layout)
+        write_json(parse_root / "page_1_model.json", model_payload)
+        (parse_root / "result.zip").unlink(missing_ok=True)
+        with ZipFile(parse_root / "result.zip", "w") as archive:
+            archive.writestr("full.md", markdown)
+            archive.writestr(
+                "content_list_v2.json",
+                json.dumps(content_list_v2, ensure_ascii=False, indent=2),
+            )
+            archive.writestr(
+                "page_1_content_list.json",
+                json.dumps(flat_content_list, ensure_ascii=False, indent=2),
+            )
+            archive.writestr(
+                "layout.json",
+                json.dumps(layout, ensure_ascii=False, indent=2),
+            )
+            archive.writestr(
+                "page_1_model.json",
+                json.dumps(model_payload, ensure_ascii=False, indent=2),
+            )
+        manifest_payload = {
+            "parse_provider": parse_provider,
+            "parse_task_id": parse_task_id,
+            "parse_batch_id": parse_batch_id,
+            "parse_markdown_ready": True,
+            "parse_structured_ready": True,
+            "bundle_root": parse_root.as_posix(),
+            "result_zip_path": (parse_root / "result.zip").as_posix(),
+            "workspace_path": parse_root.as_posix(),
+            "files": self.list_bundle_files(paper_id),
+            "structured_files": {
+                "markdown": "full.md",
+                "content_list_v2": "content_list_v2.json",
+                "flat_content_lists": ["page_1_content_list.json"],
+                "layout": "layout.json",
+                "model_jsons": ["page_1_model.json"],
+                "images_dir": "images",
+            },
+            "image_count": 0,
+            "table_object_count": 0,
+            "block_object_count": 2,
+            "manifest_complete": True,
+            "stub_kind": "abstract_only",
+        }
+        write_json(self.legacy_parse_manifest_path(paper_id), manifest_payload)
+        return manifest_payload
 
     @classmethod
     def _resolve_mineru_authority_root(cls, extracted_root: Path) -> Path:

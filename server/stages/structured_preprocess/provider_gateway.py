@@ -1,12 +1,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 from typing import Any
-
-from paper_claim_graph.config import load_config
-from paper_claim_graph.providers.llm_router import build_llm_tier_route
-from paper_claim_graph.providers.ocr_router import resolve_ocr_route
 
 
 class ProviderCallError(RuntimeError):
@@ -14,43 +11,23 @@ class ProviderCallError(RuntimeError):
 
 
 def _call_gemini_chat_json(*args, **kwargs):
-    from paper_claim_graph.providers.gemini_native import call_chat_json
-
-    return call_chat_json(*args, **kwargs)
+    raise ProviderCallError("server runtime does not bundle gemini live calls")
 
 
 def _build_gemini_image_parts(*args, **kwargs):
-    from paper_claim_graph.providers.gemini_native import build_image_parts
-
-    return build_image_parts(*args, **kwargs)
+    raise ProviderCallError("server runtime does not bundle gemini live calls")
 
 
 def _call_openai_chat_json(*args, **kwargs):
-    from paper_claim_graph.providers.openai_compatible import (
-        ProviderCallError as OpenAIProviderCallError,
-        call_chat_json,
-    )
-
-    try:
-        return call_chat_json(*args, **kwargs)
-    except OpenAIProviderCallError as exc:
-        raise ProviderCallError(str(exc)) from exc
+    raise ProviderCallError("server runtime does not bundle openai live calls")
 
 
 def _build_openai_image_parts(*args, **kwargs):
-    from paper_claim_graph.providers.openai_compatible import build_image_parts
-
-    return build_image_parts(*args, **kwargs)
+    raise ProviderCallError("server runtime does not bundle openai live calls")
 
 
 def _sanitize_provider_detail(value: str) -> str:
-    try:
-        from paper_claim_graph.providers.openai_compatible import (
-            sanitize_provider_detail,
-        )
-    except ModuleNotFoundError:
-        return value
-    return sanitize_provider_detail(value)
+    return value
 
 
 def _degraded_l1_route(group_payload: dict[str, Any]) -> dict[str, Any]:
@@ -58,7 +35,7 @@ def _degraded_l1_route(group_payload: dict[str, Any]) -> dict[str, Any]:
     reason = (
         "L1 provider is configured but not live-ready."
         if configured
-        else "No live L1 provider configured via existing paper_claim_graph config."
+        else "No server-owned live L1 provider configured."
     )
     return {
         "provider_tier": "L1",
@@ -199,16 +176,35 @@ def build_structured_preprocess_provider_context(
     l1_timeout_sec: int | None = None,
     visual_timeout_sec: int | None = None,
 ) -> StructuredPreprocessProviderContext:
-    resolved_config = config or load_config()
+    resolved_config = config or {
+        "groups": {
+            "L1": {
+                "provider": str(
+                    os.environ.get("ARCHITECT_ADDITION_L1_PROVIDER")
+                    or "none-configured"
+                ),
+                "model": str(os.environ.get("ARCHITECT_ADDITION_L1_MODEL") or ""),
+                "live_ready": False,
+                "configured": False,
+                "config_source": "server_env",
+            },
+            "OCR": {
+                "provider": str(
+                    os.environ.get("ARCHITECT_ADDITION_OCR_PROVIDER")
+                    or "none-configured"
+                ),
+                "model": str(os.environ.get("ARCHITECT_ADDITION_OCR_MODEL") or ""),
+                "live_ready": False,
+                "configured": False,
+                "config_source": "server_env",
+            },
+        }
+    }
     config_groups = dict(resolved_config.get("groups") or {})
     l1_group = dict(config_groups.get("L1") or {})
-    l1_route = (
-        build_llm_tier_route("L1", l1_group)
-        if l1_group.get("live_ready")
-        else _degraded_l1_route(l1_group)
-    )
+    l1_route = _degraded_l1_route(l1_group)
     ocr_group = dict(config_groups.get("OCR") or {})
-    ocr_route = resolve_ocr_route(resolved_config)
+    ocr_route = _degraded_l1_route(ocr_group)
     return StructuredPreprocessProviderContext(
         config_groups=config_groups,
         l1_group=l1_group,

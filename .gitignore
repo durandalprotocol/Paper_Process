@@ -7,6 +7,7 @@ config/*.json
 credentials/*.json
 .env
 .opencode/
+.codex/
 tmp/
 tools/
 .cache/paper_claim_graph/

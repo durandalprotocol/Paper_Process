@@ -49,8 +49,10 @@ def build_wide_recall_outputs(
                     "sig_flag": "reported" if _has_number(sentence) else "not_reported",
                     "exact_quote": exact_quote,
                     "section_type": str(chunk.get("section_type") or "unknown"),
-                    "provider_tier": "heuristic",
-                    "quality_flags": ["abstract_only_source"],
+                    "provider_tier": "rule_based",
+                    "quality_flags": []
+                    if chunk.get("provenance_refs")
+                    else ["missing_provenance"],
                     "claim_order": sentence_index,
                 }
             )
@@ -71,7 +73,9 @@ def build_wide_recall_outputs(
                     "stats": _extract_stats(sentence),
                     "strength": "moderate" if _has_number(sentence) else "low",
                     "provenance_refs": list(chunk.get("provenance_refs") or []),
-                    "quality_flags": ["abstract_only_source"],
+                    "quality_flags": []
+                    if chunk.get("provenance_refs")
+                    else ["missing_provenance"],
                 }
             )
             mention_count = 0

@@ -67,17 +67,18 @@ class PluginPreprocessService:
             and bundle_inspection.parse_markdown_ready
             and bundle_inspection.parse_structured_ready
         )
-        parse_eligible = bool(
+        full_text_parse_eligible = bool(
             source_basis == "full_text"
             and fetch_status == "full_text_ready"
             and not authoritative_pdf_missing
             and normalized_pdf_path
         )
+        parse_eligible = bool(full_text_parse_eligible or bundle_complete)
         reuse_decision = (
             "reuse_existing_bundle"
-            if parse_eligible and historical_parse and bundle_complete
+            if bundle_complete
             else "parse_required"
-            if parse_eligible
+            if full_text_parse_eligible
             else "blocked_missing_pdf"
         )
         inspection_status = (
@@ -109,13 +110,11 @@ class PluginPreprocessService:
             ),
             "target_parse_root": str(parse_root),
             "parse_eligible": parse_eligible,
-            "parse_reuse_candidate": bool(
-                parse_eligible and historical_parse and bundle_complete
-            ),
+            "parse_reuse_candidate": bool(bundle_complete),
             "reuse_decision": reuse_decision,
             "inspection_status": inspection_status,
             "blocking_reason": "pdf_object_key_missing_or_unreadable"
-            if authoritative_pdf_missing
+            if authoritative_pdf_missing and not bundle_complete
             else None,
             "parse_authority_required_files": [
                 "full.md",

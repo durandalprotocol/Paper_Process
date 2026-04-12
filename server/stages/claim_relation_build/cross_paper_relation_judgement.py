@@ -38,7 +38,7 @@ def build_cross_paper_relations(
                     "left_family": left["claim_family_id"],
                     "right_family": right["claim_family_id"],
                 },
-                "model_role": "heuristic_cross_paper_relation",
+                "model_role": "rule_based_cross_paper_relation_judgement",
             }
         )
     return {"cross_paper_relations_cross_paper_relation_judgement": rows}

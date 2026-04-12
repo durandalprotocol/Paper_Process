@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from paper_claim_graph.db.connection import connect_database
+from server.core.db_runtime import connect_database
 from server.domain.models.structured_preprocess import StructuredPreprocessOutputSet
 from server.infrastructure.db.models.structured_preprocess import (
     StructuredTableSpec,

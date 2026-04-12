@@ -70,7 +70,7 @@ def build_cluster_details(
                 "key_entities": representative["outcomes"]
                 + representative["drugs"]
                 + representative["populations"],
-                "quality_flags": ["representative_fallback"],
+                "quality_flags": [],
             }
         )
         for claim in ranked_claims:

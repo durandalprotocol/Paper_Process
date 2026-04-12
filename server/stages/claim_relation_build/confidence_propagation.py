@@ -43,6 +43,7 @@ def build_confidence_outputs(
             {
                 "id": str(uuid4()),
                 "run_id": run_id,
+                "claim_id": claim_id,
                 "final_claim_id": claim_id,
                 "local_score": round(local_score, 3),
                 "global_confidence": round(global_confidence, 3),
