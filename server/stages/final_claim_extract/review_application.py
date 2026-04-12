@@ -39,8 +39,12 @@ def build_review_outputs(
         paper_primary_evidence_mode = str(
             profile.get("paper_primary_evidence_mode") or "abstract_only"
         )
-        claim_role = _claim_role(normalized["claim_text"], paper_genre)
-        source_scope = _source_scope(normalized["claim_text"], claim_role)
+        claim_role = _claim_role(normalized=normalized, paper_genre=paper_genre)
+        source_scope = _source_scope(
+            claim_text=normalized["claim_text"],
+            claim_role=claim_role,
+            paper_genre=paper_genre,
+        )
         candidate_evidences = evidence_by_raw_claim.get(raw_claim_id, [])
         needs_recall = not candidate_evidences
         has_provenance = bool(candidate_evidences) and all(
@@ -52,11 +56,13 @@ def build_review_outputs(
         evidence_level = str(normalized.get("evidence_level") or "abstract_only")
         provider_tier = str(normalized.get("provider_tier") or "rule_based")
         role_allowed = claim_role in set(allowed_final_claim_roles)
-        evidence_mode_ready = paper_primary_evidence_mode != "abstract_only" or (
-            evidence_level == "quoted_result" or paper_genre == "guideline"
-        )
-        claim_evidence_ready = evidence_level != "abstract_only"
+        evidence_mode_ready = paper_primary_evidence_mode != "abstract_only"
+        claim_evidence_ready = evidence_level in {
+            "quoted_result",
+            "structured_full_text",
+        }
         heuristic_only = provider_tier == "rule_based"
+        semantic_role_ready = claim_role in {"primary_finding", "recommendation"}
         ready_for_final = bool(
             not needs_recall
             and has_provenance
@@ -65,6 +71,8 @@ def build_review_outputs(
             and role_allowed
             and evidence_mode_ready
             and claim_evidence_ready
+            and semantic_role_ready
+            and not heuristic_only
         )
         review_quality_flags: list[str] = []
         if not candidate_evidences:
@@ -79,6 +87,8 @@ def build_review_outputs(
             review_quality_flags.append("claim_abstract_only")
         if heuristic_only:
             review_quality_flags.append("rule_based_candidate")
+        if not semantic_role_ready:
+            review_quality_flags.append(f"context_claim_role:{claim_role}")
         if source_scope != "current_paper":
             review_quality_flags.append("not_current_paper_scope")
         if not role_allowed:
@@ -191,12 +201,16 @@ def build_review_outputs(
                         "passed": claim_evidence_ready,
                     },
                     {
+                        "name": "claim_role_is_final_semantic_role",
+                        "passed": semantic_role_ready,
+                    },
+                    {
                         "name": "needs_recall_false",
                         "passed": not needs_recall,
                     },
                     {
-                        "name": "provider_tier_recorded",
-                        "passed": bool(provider_tier),
+                        "name": "provider_tier_not_rule_based",
+                        "passed": not heuristic_only,
                         "detail": provider_tier,
                     },
                 ],
@@ -272,10 +286,24 @@ def build_review_outputs(
     }
 
 
-def _claim_role(claim_text: str, paper_genre: str) -> str:
+def _claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
+    claim_text = str(normalized.get("claim_text") or "")
+    section_type = str(normalized.get("section_type") or "").lower()
     lowered = claim_text.lower()
-    if paper_genre == "guideline":
-        return "recommendation"
+    if any(
+        token in lowered
+        for token in (
+            "previous studies",
+            "earlier studies",
+            "other studies",
+            "historically",
+            "prior trials",
+            "prior evidence",
+        )
+    ):
+        return "cited_background"
+    if section_type in {"methods", "method", "materials", "protocol", "appendix"}:
+        return "method_design"
     if any(
         token in lowered
         for token in (
@@ -289,12 +317,38 @@ def _claim_role(claim_text: str, paper_genre: str) -> str:
         )
     ):
         return "method_design"
-    if any(token in lowered for token in ("objective", "aim", "purpose")):
+    if any(
+        token in lowered
+        for token in (
+            "objective",
+            "aim",
+            "purpose",
+            "to guide clinicians",
+            "to provide clinicians",
+            "guidance statement to",
+        )
+    ):
         return "objective"
     if any(token in lowered for token in ("hypothesis", "hypothesized")):
         return "hypothesis"
     if any(token in lowered for token in ("statistical analysis", "power calculation")):
         return "statistical_plan"
+    if paper_genre == "guideline":
+        if any(
+            token in lowered
+            for token in (
+                "should",
+                "recommended",
+                "recommend",
+                "less stringent",
+                "individualized",
+                "personalized",
+                "target of",
+                "goals should",
+            )
+        ):
+            return "recommendation"
+        return "guideline_context"
     if any(
         token in lowered
         for token in ("should", "target", "goal", "individualized", "personalized")
@@ -313,12 +367,15 @@ def _claim_role(claim_text: str, paper_genre: str) -> str:
         )
     ):
         return "cited_background"
+    if section_type in {"introduction", "background"}:
+        return "cited_background"
     return "primary_finding"
 
 
-def _source_scope(claim_text: str, claim_role: str) -> str:
+def _source_scope(*, claim_text: str, claim_role: str, paper_genre: str) -> str:
     if claim_role in {
         "cited_background",
+        "guideline_context",
         "method_design",
         "objective",
         "hypothesis",
@@ -336,6 +393,8 @@ def _source_scope(claim_text: str, claim_role: str) -> str:
             "historically",
         )
     ):
+        return "context_only"
+    if paper_genre == "guideline" and claim_role != "recommendation":
         return "context_only"
     return "current_paper"
 

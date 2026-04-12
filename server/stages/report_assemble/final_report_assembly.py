@@ -59,6 +59,12 @@ def build_final_report(
         "## Cluster summaries",
     ]
     section_rows: list[dict[str, Any]] = []
+    degraded = not final_claims or not clusters
+    degradation_reason = None
+    if not final_claims:
+        degradation_reason = "no_authoritative_final_claims_after_release_gate"
+    elif not clusters:
+        degradation_reason = "no_claim_clusters_generated"
     section_rows.append(
         {
             "section_id": str(uuid4()),
@@ -220,8 +226,8 @@ def build_final_report(
                     "row_count": len(matrix_rows),
                     "cluster_rank": cluster_rank,
                 },
-                "degraded": False,
-                "degradation_reason": None,
+                "degraded": degraded,
+                "degradation_reason": degradation_reason,
             }
         ],
     }

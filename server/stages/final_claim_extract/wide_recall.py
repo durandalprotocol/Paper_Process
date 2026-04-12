@@ -26,17 +26,24 @@ def build_wide_recall_outputs(
         chunk_id = str(chunk.get("chunk_id") or "")
         paper_id = str(chunk.get("paper_id") or "")
         chunk_text = str(chunk.get("chunk_text") or "").strip()
+        section_type = str(chunk.get("section_type") or "unknown")
+        has_provenance = bool(chunk.get("provenance_refs"))
         if not chunk_id or not paper_id or not chunk_text:
             continue
         for sentence_index, sentence in enumerate(
             _split_sentences(chunk_text), start=1
         ):
-            if not _looks_like_claim(sentence):
+            if not _looks_like_claim(sentence, section_type):
                 continue
             raw_claim_id = str(uuid4())
             claim_type = _claim_type(sentence)
             direction = _direction(sentence)
             exact_quote = sentence.strip()
+            provider_tier = _provider_tier(
+                sentence=sentence,
+                section_type=section_type,
+                has_provenance=has_provenance,
+            )
             raw_claims.append(
                 {
                     "raw_claim_id": raw_claim_id,
@@ -48,11 +55,9 @@ def build_wide_recall_outputs(
                     "direction": direction,
                     "sig_flag": "reported" if _has_number(sentence) else "not_reported",
                     "exact_quote": exact_quote,
-                    "section_type": str(chunk.get("section_type") or "unknown"),
-                    "provider_tier": "rule_based",
-                    "quality_flags": []
-                    if chunk.get("provenance_refs")
-                    else ["missing_provenance"],
+                    "section_type": section_type,
+                    "provider_tier": provider_tier,
+                    "quality_flags": [] if has_provenance else ["missing_provenance"],
                     "claim_order": sentence_index,
                 }
             )
@@ -73,9 +78,7 @@ def build_wide_recall_outputs(
                     "stats": _extract_stats(sentence),
                     "strength": "moderate" if _has_number(sentence) else "low",
                     "provenance_refs": list(chunk.get("provenance_refs") or []),
-                    "quality_flags": []
-                    if chunk.get("provenance_refs")
-                    else ["missing_provenance"],
+                    "quality_flags": [] if has_provenance else ["missing_provenance"],
                 }
             )
             mention_count = 0
@@ -117,15 +120,29 @@ def _split_sentences(text: str) -> list[str]:
     return [item.strip() for item in re.split(r"(?<=[.;!?])\s+", text) if item.strip()]
 
 
-def _looks_like_claim(sentence: str) -> bool:
+def _looks_like_claim(sentence: str, section_type: str) -> bool:
     lowered = sentence.lower()
+    section_lower = section_type.lower()
+    if _looks_like_metadata_or_method(sentence):
+        return False
+    if _looks_like_context_or_setup(sentence):
+        return False
+    if section_lower in {"methods", "method", "materials", "protocol", "appendix"}:
+        return False
+    if section_lower in {
+        "introduction",
+        "background",
+    } and not _has_recommendation_or_result_signal(lowered):
+        return False
     trigger_words = (
         "reduced",
         "increased",
         "lower",
         "higher",
-        "target",
-        "control",
+        "recommended",
+        "recommend",
+        "guidance",
+        "goal",
         "outcome",
         "associated",
         "risk",
@@ -134,8 +151,115 @@ def _looks_like_claim(sentence: str) -> bool:
         "individualized",
         "management",
         "frailty",
+        "recommended",
+        "should",
+        "less stringent",
+        "personalized",
     )
-    return len(sentence.split()) >= 6 and any(word in lowered for word in trigger_words)
+    if len(sentence.split()) < 6:
+        return False
+    if not any(word in lowered for word in trigger_words):
+        return False
+    return _has_number(sentence) or _has_recommendation_or_result_signal(lowered)
+
+
+def _looks_like_metadata_or_method(sentence: str) -> bool:
+    lowered = sentence.lower()
+    metadata_markers = (
+        "trial registration",
+        "current controlled trials number",
+        "clinicaltrials.gov",
+        "registered at",
+        "we searched",
+        "we systematically searched",
+        "we did a meta-analysis",
+        "methods and results",
+        "authors' conclusions",
+        "copyright",
+    )
+    objective_markers = (
+        "the objective of this",
+        "our objective was",
+        "the aim of this",
+        "the purpose of this",
+        "developed this guidance statement to",
+    )
+    return any(marker in lowered for marker in metadata_markers + objective_markers)
+
+
+def _looks_like_context_or_setup(sentence: str) -> bool:
+    lowered = sentence.lower()
+    setup_markers = (
+        "to guide clinicians",
+        "this guidance statement",
+        "this consensus statement",
+        "this review summarizes",
+        "this article reviews",
+        "the purpose of this guidance",
+        "the purpose of this statement",
+        "was developed to",
+        "was intended to",
+        "background",
+        "has been controversial",
+        "remains controversial",
+    )
+    if any(marker in lowered for marker in setup_markers):
+        return True
+    return bool(
+        re.match(
+            r"^(objective|aim|purpose|background)\b",
+            lowered,
+            flags=re.I,
+        )
+    )
+
+
+def _has_recommendation_or_result_signal(lowered: str) -> bool:
+    return any(
+        token in lowered
+        for token in (
+            "should",
+            "recommended",
+            "less stringent",
+            "reduced",
+            "increased",
+            "lower",
+            "higher",
+            "benefit",
+            "risk",
+        )
+    )
+
+
+def _provider_tier(*, sentence: str, section_type: str, has_provenance: bool) -> str:
+    lowered = sentence.lower()
+    if not has_provenance:
+        return "rule_based"
+    if _has_number(sentence) and _has_recommendation_or_result_signal(lowered):
+        return "quote_grounded"
+    if section_type.lower() in {
+        "results",
+        "discussion",
+        "conclusion",
+        "body",
+        "abstract",
+    } and (_has_number(sentence) or _has_recommendation_or_result_signal(lowered)):
+        return "quote_grounded"
+    if section_type.lower() in {"guideline", "recommendation", "practice_points"}:
+        return "quote_grounded"
+    if any(
+        token in lowered
+        for token in (
+            "should",
+            "is recommended",
+            "recommend",
+            "less stringent",
+            "individualized",
+            "personalized",
+        )
+    ):
+        return "quote_grounded"
+    return "rule_based"
 
 
 def _claim_type(sentence: str) -> str:

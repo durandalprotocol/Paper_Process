@@ -229,8 +229,18 @@ class ArchitectAdditionPipeline:
             for row in upstream_snapshot.get("papers_paper_retrieval", [])
             if str(row.get("paper_id") or "") in current_paper_ids
         }
+        contents_by_paper_id = {
+            str(row.get("paper_id") or ""): row
+            for row in upstream_snapshot.get("paper_contents_content_acquisition", [])
+            if str(row.get("paper_id") or "") in current_paper_ids
+        }
         papers = [
-            papers_by_id[paper_id]
+            {
+                **papers_by_id[paper_id],
+                "source_basis": contents_by_paper_id.get(paper_id, {}).get(
+                    "source_basis"
+                ),
+            }
             for paper_id in upstream_result["paper_ids"]
             if paper_id in papers_by_id
         ]

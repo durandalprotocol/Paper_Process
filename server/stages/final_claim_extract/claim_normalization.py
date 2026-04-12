@@ -26,9 +26,11 @@ def build_claim_normalization_outputs(
         raw_claims_by_paper[str(raw_claim.get("paper_id") or "")].append(raw_claim)
     for paper in papers:
         paper_id = str(paper.get("paper_id") or "")
-        paper_genre = _paper_genre(str(paper.get("title") or ""))
+        paper_claims = raw_claims_by_paper.get(paper_id, [])
+        paper_genre = _paper_genre(str(paper.get("title") or ""), paper_claims)
         paper_primary_evidence_mode = _paper_primary_evidence_mode(
-            raw_claims_by_paper.get(paper_id, [])
+            paper_claims,
+            str(paper.get("source_basis") or ""),
         )
         paper_profiles.append(
             {
@@ -42,7 +44,9 @@ def build_claim_normalization_outputs(
                 "typing_confidence": 0.7,
                 "typing_notes": {
                     "title": paper.get("title"),
+                    "source_basis": paper.get("source_basis"),
                     "paper_primary_evidence_mode": paper_primary_evidence_mode,
+                    "raw_claim_count": len(paper_claims),
                 },
             }
         )
@@ -136,7 +140,7 @@ def build_claim_normalization_outputs(
     }
 
 
-def _paper_genre(title: str) -> str:
+def _paper_genre(title: str, raw_claims: list[dict[str, Any]]) -> str:
     lowered = title.lower()
     if any(
         token in lowered
@@ -152,6 +156,14 @@ def _paper_genre(title: str) -> str:
         return "clinical_discussion"
     if "follow-up" in lowered:
         return "follow_up_study"
+    if any(
+        str(item.get("claim_type") or "") == "recommendation" for item in raw_claims
+    ) and any(
+        "should" in str(item.get("claim_text") or "").lower()
+        or "recommended" in str(item.get("claim_text") or "").lower()
+        for item in raw_claims
+    ):
+        return "guideline"
     if any(
         token in lowered
         for token in ("trial", "randomised", "randomized", "effects of", "outcomes")
@@ -169,13 +181,46 @@ def _study_design(claim_text: str) -> str:
     return "abstract_inference"
 
 
-def _paper_primary_evidence_mode(raw_claims: list[dict[str, Any]]) -> str:
+def _paper_primary_evidence_mode(
+    raw_claims: list[dict[str, Any]], source_basis: str
+) -> str:
+    if source_basis.strip().lower() == "abstract_only":
+        return "abstract_only"
+    chunk_ids = {str(item.get("chunk_id") or "") for item in raw_claims if item}
     section_types = {
         str(item.get("section_type") or "").lower() for item in raw_claims if item
     }
+    provider_tiers = {
+        str(item.get("provider_tier") or "").lower() for item in raw_claims if item
+    }
+    if any(
+        str(item.get("provider_tier") or "").lower() == "quote_grounded"
+        and str(item.get("section_type") or "").lower()
+        in {
+            "results",
+            "discussion",
+            "conclusion",
+            "body",
+            "guideline",
+            "recommendation",
+            "practice_points",
+        }
+        for item in raw_claims
+    ):
+        return "structured_full_text"
     if not section_types:
         return "abstract_only"
+    if len({item for item in chunk_ids if item}) <= 1:
+        return "abstract_only"
     if section_types <= {"abstract", "summary", "unknown"}:
+        return "abstract_only"
+    if provider_tiers == {"rule_based"} and section_types <= {
+        "abstract",
+        "summary",
+        "unknown",
+        "introduction",
+        "background",
+    }:
         return "abstract_only"
     return "structured_full_text"
 
@@ -190,8 +235,13 @@ def _allowed_final_claim_roles(paper_genre: str) -> list[str]:
 
 def _evidence_level(raw_claim: dict[str, Any]) -> str:
     section_type = str(raw_claim.get("section_type") or "").lower()
+    provider_tier = str(raw_claim.get("provider_tier") or "").lower()
+    if provider_tier != "quote_grounded":
+        return "abstract_only"
     if section_type in {"results", "discussion", "conclusion", "body"}:
         return "structured_full_text"
+    if section_type in {"guideline", "recommendation", "practice_points"}:
+        return "quoted_result"
     if raw_claim.get("sig_flag") == "reported":
         return "quoted_result"
     if section_type == "abstract":

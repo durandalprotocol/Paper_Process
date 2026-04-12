@@ -40,36 +40,116 @@ def build_controversy_reports(
         ]
         if not contradiction_relations:
             continue
+        relation_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for relation in contradiction_relations:
+            relation_groups[_group_signature(relation)].append(relation)
         detail = detail_by_cluster.get(cluster_id, {})
-        focus_relation = contradiction_relations[0]
-        left_claim = claim_by_id[focus_relation["claim_a_id"]]
-        right_claim = claim_by_id[focus_relation["claim_b_id"]]
-        side_a_papers = sorted({left_claim["paper_id"]})
-        side_b_papers = sorted({right_claim["paper_id"]})
-        rows.append(
+        for grouped_relations in relation_groups.values():
+            side_a, side_b = _build_sides(
+                grouped_relations, claim_by_id, evidences_by_claim
+            )
+            rows.append(
+                {
+                    "controversy_id": str(uuid4()),
+                    "run_id": run_id,
+                    "cluster_id": cluster_id,
+                    "side_a_summary": _side_summary(side_a),
+                    "side_b_summary": _side_summary(side_b),
+                    "current_resolution": _current_resolution(grouped_relations),
+                    "quality_flags": [],
+                    "relation_ids": [row["relation_id"] for row in grouped_relations],
+                    "final_claim_ids": sorted(
+                        side_a["claim_ids"] | side_b["claim_ids"]
+                    ),
+                    "paper_ids": sorted(side_a["paper_ids"] | side_b["paper_ids"]),
+                    "cluster_summary": detail.get("representative_claim"),
+                }
+            )
+    return {"controversy_reports_controversy_report_writing": rows}
+
+
+def _group_signature(relation: dict[str, Any]) -> str:
+    comparison = relation.get("dimension_comparison") or {}
+    contradiction_type = str(
+        relation.get("contradiction_type") or "general_contradiction"
+    )
+    focus = str(
+        comparison.get("left_focus") or comparison.get("left_family") or "unknown"
+    )
+    population = ",".join(comparison.get("shared_populations") or []) or "all"
+    return f"{contradiction_type}::{focus}::{population}"
+
+
+def _build_sides(
+    grouped_relations: list[dict[str, Any]],
+    claim_by_id: dict[str, dict[str, Any]],
+    evidences_by_claim: dict[str, list[str]],
+) -> tuple[dict[str, set[str] | str], dict[str, set[str] | str]]:
+    buckets: dict[str, dict[str, set[str] | str]] = {}
+    for relation in grouped_relations:
+        comparison = relation.get("dimension_comparison") or {}
+        for side, claim_id_key, mode_key, polarity_key in (
+            ("a", "claim_a_id", "left_mode", "left_polarity"),
+            ("b", "claim_b_id", "right_mode", "right_polarity"),
+        ):
+            claim_id = str(relation.get(claim_id_key) or "")
+            claim = claim_by_id.get(claim_id)
+            if not claim:
+                continue
+            bucket_key = f"{comparison.get(mode_key) or 'mode'}::{comparison.get(polarity_key) or 'polarity'}"
+            bucket = buckets.setdefault(
+                bucket_key,
+                {
+                    "label": bucket_key,
+                    "claim_ids": set(),
+                    "paper_ids": set(),
+                    "evidence_refs": set(),
+                    "texts": set(),
+                },
+            )
+            bucket["claim_ids"].add(claim_id)
+            bucket["paper_ids"].add(str(claim.get("paper_id") or ""))
+            bucket["texts"].add(str(claim.get("claim_text") or ""))
+            for evidence_id in evidences_by_claim.get(claim_id, []):
+                bucket["evidence_refs"].add(evidence_id)
+    ranked_buckets = sorted(
+        buckets.values(),
+        key=lambda item: (len(item["paper_ids"]), len(item["claim_ids"])),
+        reverse=True,
+    )
+    if len(ranked_buckets) == 1:
+        ranked_buckets.append(
             {
-                "controversy_id": str(uuid4()),
-                "run_id": run_id,
-                "cluster_id": cluster_id,
-                "side_a_summary": (
-                    f"{left_claim['paper_id']}: {left_claim['claim_text']} "
-                    f"(evidence refs: {', '.join(evidences_by_claim.get(left_claim['final_claim_id'], [])) or 'none'})"
-                ),
-                "side_b_summary": (
-                    f"{right_claim['paper_id']}: {right_claim['claim_text']} "
-                    f"(evidence refs: {', '.join(evidences_by_claim.get(right_claim['final_claim_id'], [])) or 'none'})"
-                ),
-                "current_resolution": (
-                    f"Current contradiction remains unresolved. Relation explanation: {focus_relation['explanation']}"
-                ),
-                "quality_flags": [],
-                "relation_ids": [row["relation_id"] for row in contradiction_relations],
-                "final_claim_ids": [
-                    row["claim_a_id"] for row in contradiction_relations
-                ]
-                + [row["claim_b_id"] for row in contradiction_relations],
-                "paper_ids": sorted(set(side_a_papers + side_b_papers)),
-                "cluster_summary": detail.get("representative_claim"),
+                "label": "opposing_side::conditional",
+                "claim_ids": set(),
+                "paper_ids": set(),
+                "evidence_refs": set(),
+                "texts": set(),
             }
         )
-    return {"controversy_reports_controversy_report_writing": rows}
+    return ranked_buckets[0], ranked_buckets[1]
+
+
+def _side_summary(side: dict[str, set[str] | str]) -> str:
+    texts = sorted(side["texts"])
+    evidence_refs = sorted(side["evidence_refs"])
+    papers = sorted(side["paper_ids"])
+    label = str(side["label"])
+    claim_text = texts[0] if texts else "no representative claim"
+    refs_text = ", ".join(evidence_refs[:5]) or "none"
+    return f"{label}; papers={', '.join(papers) or 'none'}; representative={claim_text}; evidence refs={refs_text}"
+
+
+def _current_resolution(grouped_relations: list[dict[str, Any]]) -> str:
+    comparison = grouped_relations[0].get("dimension_comparison") or {}
+    focus = (
+        comparison.get("left_focus") or comparison.get("left_family") or "same focus"
+    )
+    contradiction_type = (
+        grouped_relations[0].get("contradiction_type") or "contradiction"
+    )
+    explanations = [str(row.get("explanation") or "") for row in grouped_relations[:2]]
+    return (
+        f"Unresolved {contradiction_type} around {focus}. "
+        f"Core relation evidence: {' | '.join(explanations)}"
+    )
