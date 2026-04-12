@@ -59,6 +59,7 @@ class Phase2RelationResolutionTests(unittest.TestCase):
         self.assertEqual(weight_semantics["theme_bucket"], "weight_loss_effect")
         self.assertIn("anti-obesity medications", weight_semantics["normalized_drugs"])
         self.assertIn("obesity", weight_semantics["topic_terms"])
+        self.assertIn("metabolic_result", weight_semantics["semantic_families"])
         self.assertIn("adverse_events", safety_semantics["outcome_anchors"])
         self.assertEqual(safety_semantics["theme_bucket"], "safety_signal")
 
@@ -125,6 +126,75 @@ class Phase2RelationResolutionTests(unittest.TestCase):
             relation_supports_cluster_link(left, right, "AGREE"),
             detail,
         )
+
+    def test_population_profile_claim_stays_out_of_authoritative_denominator(
+        self,
+    ) -> None:
+        claim = {
+            "claim_text": "Asian-Indian and South Asian populations with type 2 diabetes are described as having a relatively lean body mass with greater abdominal adiposity and lower muscle mass than Western populations.",
+            "exact_quote": "In the context of the ethnic minority phenotype of T2DM, a unique challenge arises due to the prevalence of lean fat body mass with abdominal obesity or adiposity in this population.",
+            "claim_type": "comparison",
+            "claim_role": "paper_primary_finding",
+            "paper_genre": "meta_analysis",
+            "granularity_level": "atomic",
+            "section_type": "RESULTS",
+            "source_scope": "current_paper",
+            "score": 0.71,
+            "canonical_drugs": ["liraglutide"],
+        }
+
+        metadata = _build_relation_authority_metadata(claim)
+
+        self.assertFalse(metadata["relation_authority_included"])
+        self.assertEqual(metadata["relation_authority_lane"], "triage_reviewable")
+        self.assertEqual(
+            metadata["relation_authority_reason"],
+            "recommendation_or_population_profile_surface",
+        )
+
+    def test_metabolic_family_pair_can_seed_across_weight_and_glycemic_claims(
+        self,
+    ) -> None:
+        left_claim = {
+            "claim_id": "paper-a:final:013",
+            "paper_id": "paper-a",
+            "claim_text": "One pooled analysis reported lower odds of weight reduction for dulaglutide versus other drugs (OR 0.11, 95% CI 0.06-0.19, P<0.0001).",
+            "exact_quote": "The research revealed that dulaglutide is less effective in reducing weight than other drugs.",
+            "canonical_drugs": ["dulaglutide", "mazdutide", "tirzepatide"],
+            "claim_type": "comparison",
+            "direction": "negative",
+            "section_type": "RESULTS",
+            "score": 0.95,
+            "relation_authority_lane": "triage_reviewable",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_included": False,
+            "relation_authority_category": "needs_authoritative_triage",
+        }
+        right_claim = {
+            "claim_id": "paper-b:final:013",
+            "paper_id": "paper-b",
+            "claim_text": "This meta-analysis suggests that lower doses of liraglutide may improve glycemic control and reduce weight, with particular relevance for Asian populations.",
+            "exact_quote": "This meta-analysis suggests that clinicians may consider lower doses of liraglutide as pragmatic options to optimize both glycemic control and weight reduction.",
+            "canonical_drugs": ["liraglutide"],
+            "outcomes": ["glycemic_control"],
+            "claim_type": "epidemiological",
+            "direction": "negative",
+            "section_type": "RESULTS",
+            "score": 0.95,
+            "relation_authority_lane": "authoritative_included",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_included": True,
+            "relation_authority_category": "authoritative_included",
+        }
+
+        left = build_claim_record("paper-a", left_claim)
+        right = build_claim_record("paper-b", right_claim)
+
+        reviewable, detail = explain_candidate_seed(left, right)
+
+        self.assertTrue(reviewable, detail)
+        self.assertIn("metabolic_result", detail["shared_semantic_families"])
+        self.assertEqual(detail["blocked_reason"], "")
 
     def test_live_independent_is_overridden_when_semantic_anchor_is_strong(
         self,

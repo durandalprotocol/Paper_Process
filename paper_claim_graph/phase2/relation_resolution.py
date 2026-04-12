@@ -392,6 +392,19 @@ METHOD_CLAIM_PATTERNS = [
         r"\bresponder definitions?\b",
     ]
 ]
+POPULATION_PROFILE_PATTERNS = [
+    re.compile(pattern, re.IGNORECASE)
+    for pattern in [
+        r"\bpopulations? (?:with|are|were) described as\b",
+        r"\bbody mass\b",
+        r"\babdominal adiposity\b",
+        r"\blower muscle mass\b",
+        r"\blean fat\b",
+        r"\bphenotypes?\b",
+        r"\basian-indian\b",
+        r"\bsouth asian\b",
+    ]
+]
 
 
 def normalize_drug_name(name: str) -> str:
@@ -475,6 +488,49 @@ def _infer_topic_terms(
     ):
         inferred.add("cardiovascular_disease")
     return inferred
+
+
+def _outcome_aliases(values: list[Any]) -> set[str]:
+    aliases: set[str] = set()
+    for raw_value in values:
+        value = str(raw_value or "").strip().lower()
+        if not value:
+            continue
+        normalized = value.replace(" ", "_")
+        aliases.add(normalized)
+        if normalized in OUTCOME_THEME_MAP.values():
+            for anchor, theme in OUTCOME_THEME_MAP.items():
+                if theme == normalized:
+                    aliases.add(anchor)
+    return aliases
+
+
+def _infer_semantic_families(
+    *,
+    theme_bucket: str,
+    outcome_anchors: set[str],
+    topic_terms: set[str],
+    normalized_drugs: set[str],
+) -> set[str]:
+    families: set[str] = set()
+    if theme_bucket in {"weight_loss_effect", "glycemic_control", "agent_superiority"}:
+        families.add("metabolic_result")
+    if outcome_anchors & {"weight_loss", "glycemic_control"}:
+        families.add("metabolic_result")
+    if topic_terms & {"diabetes", "obesity"}:
+        families.add("metabolic_result")
+    if normalized_drugs & {"anti-obesity medications", "GLP-1 receptor agonists"}:
+        families.add("metabolic_result")
+    if theme_bucket == "safety_signal" or "adverse_events" in outcome_anchors:
+        families.add("safety_result")
+    if theme_bucket == "cardiac_structure" or "cardiac_structure" in outcome_anchors:
+        families.add("cardiac_result")
+    return families
+
+
+def claim_has_population_profile_surface(claim: dict[str, Any]) -> bool:
+    text = _relation_surface_text(claim).lower()
+    return any(pattern.search(text) for pattern in POPULATION_PROFILE_PATTERNS)
 
 
 def _choose_theme_bucket(
@@ -575,11 +631,11 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
     tokens = _tokenize(normalized_text)
     outcome_anchors = sorted(
         set(_extract_outcome_anchors(surface_text))
+        | _outcome_aliases(claim.get("outcomes", []))
         | {
             str(item)
             for item in relation_semantics.get("outcome_anchors", [])
             if str(item).strip()
-            and str(item).strip().lower().replace("_", " ") in surface_text.lower()
         }
     )
     inferred_topic_terms = _infer_topic_terms(
@@ -595,7 +651,6 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
             str(item)
             for item in relation_semantics.get("topic_terms", [])
             if str(item).strip()
-            and str(item).strip().lower().replace("_", " ") in surface_text.lower()
         }
     )
     requested_theme_bucket = str(relation_semantics.get("theme_bucket") or "").strip()
@@ -609,6 +664,14 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
         outcome_anchors=outcome_anchors,
         topic_terms=topic_terms,
     )
+    semantic_families = sorted(
+        _infer_semantic_families(
+            theme_bucket=theme_bucket,
+            outcome_anchors=set(outcome_anchors),
+            topic_terms=set(topic_terms),
+            normalized_drugs=set(semantic_drugs),
+        )
+    )
     return {
         "canonical_drugs": canonical_drugs,
         "therapy_classes": therapy_classes,
@@ -619,6 +682,7 @@ def extract_relation_semantics(claim: dict[str, Any]) -> dict[str, Any]:
         "token_set": sorted(tokens),
         "theme_bucket": theme_bucket,
         "surface_role": _claim_surface_role(claim, surface_text),
+        "semantic_families": semantic_families,
     }
 
 
@@ -950,6 +1014,7 @@ def build_claim_record(paper_id: str, claim: dict[str, Any]) -> dict[str, Any]:
         "token_set": tokens,
         "outcome_anchors": sorted(outcome_anchors),
         "topic_terms": sorted(topic_terms),
+        "semantic_families": list(semantics.get("semantic_families", [])),
         "normalized_text": normalized_text,
         "theme_bucket": theme_bucket,
         "surface_role": str(semantics.get("surface_role") or "outcome"),
@@ -1113,6 +1178,9 @@ def explain_candidate_seed(
         None, left["normalized_text"], right["normalized_text"]
     ).ratio()
     same_theme = left["theme_bucket"] == right["theme_bucket"]
+    shared_semantic_families = sorted(
+        set(left.get("semantic_families", [])) & set(right.get("semantic_families", []))
+    )
     left_role = str(left.get("surface_role") or "outcome")
     right_role = str(right.get("surface_role") or "outcome")
     specific_shared_topics = [
@@ -1155,6 +1223,17 @@ def explain_candidate_seed(
         blocked_reason = ""
     elif (
         left_role == right_role == "outcome"
+        and shared_semantic_families
+        and (
+            shared_drugs
+            or shared_topics
+            or token_overlap >= 0.08
+            or sequence_score >= 0.12
+        )
+    ):
+        blocked_reason = ""
+    elif (
+        left_role == right_role == "outcome"
         and same_theme
         and (shared_drugs or sequence_score >= 0.4 or token_overlap >= 0.08)
     ):
@@ -1181,6 +1260,7 @@ def explain_candidate_seed(
             "shared_topics": shared_topics,
             "specific_shared_topics": specific_shared_topics,
             "generic_shared_topics": generic_shared_topics,
+            "shared_semantic_families": shared_semantic_families,
             "token_overlap": round(token_overlap, 3),
             "sequence_score": round(sequence_score, 3),
             "same_theme": same_theme,
@@ -1236,6 +1316,7 @@ def _pair_audit_surface(
             "shared_topics": seed_detail.get("shared_topics", []),
             "specific_shared_topics": seed_detail.get("specific_shared_topics", []),
             "generic_shared_topics": seed_detail.get("generic_shared_topics", []),
+            "shared_semantic_families": seed_detail.get("shared_semantic_families", []),
             "same_theme": bool(seed_detail.get("same_theme")),
             "token_overlap": float(seed_detail.get("token_overlap") or 0.0),
             "sequence_score": float(seed_detail.get("sequence_score") or 0.0),
@@ -1645,23 +1726,38 @@ def _build_candidate_pairs(
                         )
                     )
                 continue
-            relaxed_candidate = bool(detail["shared_anchors"]) or (
-                bool(detail["shared_drugs"])
-                and (
-                    bool(detail["shared_topics"])
-                    or bool(detail.get("generic_shared_topics"))
-                    or (
-                        bool(detail["same_theme"])
-                        and float(detail["token_overlap"])
-                        >= DRUG_ONLY_MIN_TOKEN_OVERLAP
+            relaxed_candidate = (
+                bool(detail["shared_anchors"])
+                or (
+                    bool(detail["shared_drugs"])
+                    and (
+                        bool(detail["shared_topics"])
+                        or bool(detail.get("generic_shared_topics"))
+                        or (
+                            bool(detail["same_theme"])
+                            and float(detail["token_overlap"])
+                            >= DRUG_ONLY_MIN_TOKEN_OVERLAP
+                        )
+                        or float(detail["sequence_score"])
+                        >= DRUG_ONLY_MIN_SEQUENCE_SCORE
                     )
-                    or float(detail["sequence_score"]) >= DRUG_ONLY_MIN_SEQUENCE_SCORE
+                )
+                or (
+                    bool(detail.get("shared_semantic_families"))
+                    and (
+                        bool(detail["shared_drugs"])
+                        or bool(detail["shared_topics"])
+                        or float(detail["token_overlap"]) >= 0.08
+                        or float(detail["sequence_score"]) >= 0.12
+                    )
                 )
             )
             semantically_reviewable_shared_drug_pair = bool(
                 detail["shared_drugs"]
             ) and (
-                bool(detail["shared_topics"]) or float(detail["token_overlap"]) >= 0.06
+                bool(detail["shared_topics"])
+                or bool(detail.get("shared_semantic_families"))
+                or float(detail["token_overlap"]) >= 0.06
             )
             if similarity < MIN_CANDIDATE_SIMILARITY and not (
                 (relaxed_candidate and similarity >= 0.18)

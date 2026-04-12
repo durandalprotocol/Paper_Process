@@ -25,6 +25,7 @@ from paper_claim_graph.controlled_enums import (
 from paper_claim_graph.phase1.extract_entities import extract_entities
 from paper_claim_graph.phase2.relation_resolution import (
     build_claim_record,
+    claim_has_population_profile_surface,
     extract_relation_semantics,
 )
 from paper_claim_graph.providers.gemini_native import (
@@ -1527,6 +1528,7 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
     normalized_drugs = semantics.get("normalized_drugs", [])
     outcome_anchors = semantics.get("outcome_anchors", [])
     topic_terms = semantics.get("topic_terms", [])
+    claim_text_only = str(claim.get("claim_text") or "").lower()
     text = " ".join(
         str(item)
         for item in (claim.get("claim_text") or "", claim.get("exact_quote") or "")
@@ -1608,6 +1610,25 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             }
         )
     )
+    recommendation_surface = surface_role == "recommendation"
+    population_profile_surface = claim_has_population_profile_surface(claim)
+    descriptive_population_claim = (
+        population_profile_surface
+        and not bool(claim.get("stats"))
+        and not any(
+            fragment in claim_text_only
+            for fragment in {
+                "versus",
+                "compared with",
+                "compared to",
+                "associated with",
+                "significant",
+                "reduced",
+                "improved",
+                "greater weight loss",
+            }
+        )
+    )
     report_facing_surface = relation_facing_section or (
         summary_surface_section
         and observed_result_signal
@@ -1668,6 +1689,19 @@ def _build_relation_authority_metadata(claim: dict[str, Any]) -> dict[str, Any]:
             "relation_authority_reason": "protocol_or_method_planning_claim",
             "relation_authority_explanation": (
                 "This FinalClaim belongs to protocol/method/statistical-planning surface rather than report-facing cross-paper synthesis, so it is intentionally removed from the authoritative denominator."
+            ),
+        }
+    if recommendation_surface or descriptive_population_claim:
+        return {
+            "relation_authority_included": False,
+            "relation_authority_lane": "triage_reviewable",
+            "relation_authority_phase2_reviewable": True,
+            "relation_authority_category": "needs_authoritative_triage",
+            "relation_authority_reason": (
+                "recommendation_or_population_profile_surface"
+            ),
+            "relation_authority_explanation": (
+                "This FinalClaim stays report-facing, but it expresses recommendation/population-profile context rather than a stable cross-paper synthesis unit, so Phase2 may inspect it in triage mode without counting it in the authoritative denominator."
             ),
         }
     if strong_authoritative_surface:
