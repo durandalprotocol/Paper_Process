@@ -35,29 +35,56 @@ def build_review_outputs(
         raw_claim_id = normalized["raw_claim_id"]
         profile = profile_by_paper.get(normalized["paper_id"], {})
         paper_genre = str(profile.get("paper_genre") or "clinical_research")
-        claim_role = _claim_role(normalized["claim_text"], paper_genre)
-        source_scope = (
-            "current_paper"
-            if claim_role in {"primary_finding", "recommendation"}
-            else "context_only"
+        allowed_final_claim_roles = list(profile.get("allowed_final_claim_roles") or [])
+        paper_primary_evidence_mode = str(
+            profile.get("paper_primary_evidence_mode") or "abstract_only"
         )
+        claim_role = _claim_role(normalized["claim_text"], paper_genre)
+        source_scope = _source_scope(normalized["claim_text"], claim_role)
         candidate_evidences = evidence_by_raw_claim.get(raw_claim_id, [])
         needs_recall = not candidate_evidences
-        has_provenance = all(
+        has_provenance = bool(candidate_evidences) and all(
             item.get("provenance_refs") for item in candidate_evidences
         )
-        verdict = "pass" if not needs_recall else "revise"
+        has_exact_quote = bool(candidate_evidences) and all(
+            str(item.get("exact_quote") or "").strip() for item in candidate_evidences
+        )
+        evidence_level = str(normalized.get("evidence_level") or "abstract_only")
+        provider_tier = str(normalized.get("provider_tier") or "rule_based")
+        role_allowed = claim_role in set(allowed_final_claim_roles)
+        evidence_mode_ready = paper_primary_evidence_mode != "abstract_only" or (
+            evidence_level == "quoted_result" or paper_genre == "guideline"
+        )
+        claim_evidence_ready = evidence_level != "abstract_only"
+        heuristic_only = provider_tier == "rule_based"
         ready_for_final = bool(
             not needs_recall
             and has_provenance
+            and has_exact_quote
             and source_scope == "current_paper"
-            and claim_role in {"primary_finding", "recommendation"}
+            and role_allowed
+            and evidence_mode_ready
+            and claim_evidence_ready
         )
         review_quality_flags: list[str] = []
         if not candidate_evidences:
             review_quality_flags.append("missing_evidence")
         if candidate_evidences and not has_provenance:
             review_quality_flags.append("missing_provenance")
+        if candidate_evidences and not has_exact_quote:
+            review_quality_flags.append("missing_exact_quote")
+        if paper_primary_evidence_mode == "abstract_only":
+            review_quality_flags.append("paper_abstract_only")
+        if evidence_level == "abstract_only":
+            review_quality_flags.append("claim_abstract_only")
+        if heuristic_only:
+            review_quality_flags.append("rule_based_candidate")
+        if source_scope != "current_paper":
+            review_quality_flags.append("not_current_paper_scope")
+        if not role_allowed:
+            review_quality_flags.append(f"claim_role_blocked:{claim_role}")
+        verdict = "pass" if not needs_recall else "revise"
+        release_status = "ready_for_final" if ready_for_final else "context_only"
         reviewed_claim_id = str(uuid4())
         review_id = str(uuid4())
         review_recalls.append(
@@ -81,9 +108,7 @@ def build_review_outputs(
                 "reject_reason": None,
                 "reviewer_model": "rule_based_review_application",
                 "needs_recall": needs_recall,
-                "release_status": "ready_for_final"
-                if ready_for_final
-                else "context_only",
+                "release_status": release_status,
                 "quality_flags": review_quality_flags,
             }
         )
@@ -118,12 +143,15 @@ def build_review_outputs(
                 "outcomes": normalized["outcomes"],
                 "populations": normalized["populations"],
                 "source_papers": normalized["source_papers"],
+                "l1_raw_claim_ids": normalized.get("l1_raw_claim_ids") or [],
                 "conflict_notes": normalized["conflict_notes"],
                 "entity_refs": links_by_claim.get(normalized_claim_id, []),
                 "quality_flags": list(review_quality_flags),
                 "paper_genre": paper_genre,
                 "claim_role": claim_role,
                 "source_scope": source_scope,
+                "provider_tier": provider_tier,
+                "merged_claim_id": normalized.get("merged_claim_id"),
             }
         )
         final_checks.append(
@@ -147,8 +175,29 @@ def build_review_outputs(
                         "passed": has_provenance,
                     },
                     {
+                        "name": "exact_quote_available",
+                        "passed": has_exact_quote,
+                    },
+                    {
                         "name": "claim_role_allowed",
-                        "passed": claim_role in {"primary_finding", "recommendation"},
+                        "passed": role_allowed,
+                    },
+                    {
+                        "name": "paper_primary_evidence_mode_not_abstract_only",
+                        "passed": evidence_mode_ready,
+                    },
+                    {
+                        "name": "claim_evidence_level_not_abstract_only",
+                        "passed": claim_evidence_ready,
+                    },
+                    {
+                        "name": "needs_recall_false",
+                        "passed": not needs_recall,
+                    },
+                    {
+                        "name": "provider_tier_recorded",
+                        "passed": bool(provider_tier),
+                        "detail": provider_tier,
                     },
                 ],
             }
@@ -229,12 +278,66 @@ def _claim_role(claim_text: str, paper_genre: str) -> str:
         return "recommendation"
     if any(
         token in lowered
+        for token in (
+            "we searched",
+            "we did a meta-analysis",
+            "methods and results",
+            "trial registration",
+            "current controlled trials number",
+            "clinicaltrials.gov",
+            "registered",
+        )
+    ):
+        return "method_design"
+    if any(token in lowered for token in ("objective", "aim", "purpose")):
+        return "objective"
+    if any(token in lowered for token in ("hypothesis", "hypothesized")):
+        return "hypothesis"
+    if any(token in lowered for token in ("statistical analysis", "power calculation")):
+        return "statistical_plan"
+    if any(
+        token in lowered
         for token in ("should", "target", "goal", "individualized", "personalized")
     ):
         return "recommendation"
-    if any(token in lowered for token in ("background", "prior", "historical")):
+    if any(
+        token in lowered
+        for token in (
+            "background",
+            "prior",
+            "historical",
+            "previous studies",
+            "earlier studies",
+            "other studies",
+            "guidelines recommend",
+        )
+    ):
         return "cited_background"
     return "primary_finding"
+
+
+def _source_scope(claim_text: str, claim_role: str) -> str:
+    if claim_role in {
+        "cited_background",
+        "method_design",
+        "objective",
+        "hypothesis",
+        "statistical_plan",
+    }:
+        return "context_only"
+    lowered = claim_text.lower()
+    if any(
+        token in lowered
+        for token in (
+            "previous studies",
+            "other studies",
+            "guideline",
+            "consensus",
+            "historically",
+        )
+    ):
+        return "context_only"
+    return "current_paper"
 
 
 def _claim_family_id(claim_text: str) -> str:

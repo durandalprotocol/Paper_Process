@@ -29,6 +29,9 @@ class ReportAssembleService:
             final_claims=final_claim_extract_outputs[
                 "final_claims_semantic_deduplication"
             ],
+            relations=claim_relation_outputs[
+                "cross_paper_relations_cross_paper_relation_judgement"
+            ],
             confidence_scores=claim_relation_outputs[
                 "confidence_scores_confidence_propagation"
             ],
@@ -55,6 +58,9 @@ class ReportAssembleService:
             final_claims=final_claim_extract_outputs[
                 "final_claims_semantic_deduplication"
             ],
+            relations=claim_relation_outputs[
+                "cross_paper_relations_cross_paper_relation_judgement"
+            ],
             confidence_scores=claim_relation_outputs[
                 "confidence_scores_confidence_propagation"
             ],
@@ -63,11 +69,15 @@ class ReportAssembleService:
             run_id=run_id,
             clusters=clusters["claim_clusters_claim_cluster_building"],
             cluster_details=details["cluster_details_representative_claim_writing"],
+            cluster_members=clusters["cluster_members"],
             relations=claim_relation_outputs[
                 "cross_paper_relations_cross_paper_relation_judgement"
             ],
             final_claims=final_claim_extract_outputs[
                 "final_claims_semantic_deduplication"
+            ],
+            final_evidences=final_claim_extract_outputs[
+                "final_evidences_semantic_deduplication"
             ],
         )
         report = build_final_report(

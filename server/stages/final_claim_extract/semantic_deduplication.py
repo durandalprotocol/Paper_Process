@@ -118,10 +118,11 @@ def build_semantic_deduplication_outputs(
                     item["reviewed_claim_id"] for item in claims[1:]
                 ],
                 "normalized_claim_id": keeper["normalized_claim_id"],
-                "merged_claim_id": None,
-                "raw_claim_ids": [],
+                "merged_claim_id": keeper.get("merged_claim_id"),
+                "raw_claim_ids": keeper.get("l1_raw_claim_ids") or [],
                 "quality_flags": keeper["quality_flags"],
                 "paper_id": keeper["paper_id"],
+                "entity_refs": keeper.get("entity_refs") or [],
             }
         )
         for evidence in evidences_by_claim.get(keeper["reviewed_claim_id"], []):

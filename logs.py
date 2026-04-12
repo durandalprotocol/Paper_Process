@@ -116,7 +116,7 @@ def setup_loggers(
     flow_path = _log_dir / "flow.log"
     data_path = _log_dir / "data.log"
 
-    _flow_logger = logging.getLogger(f"paper_claim_graph.flow.{_log_id}")
+    _flow_logger = logging.getLogger(f"architect_addition.flow.{_log_id}")
     _flow_logger.setLevel(logging.INFO)
     _flow_logger.handlers.clear()
     _flow_logger.propagate = False
@@ -131,7 +131,7 @@ def setup_loggers(
     _flow_logger.addHandler(file_handler)
     _flow_logger.addHandler(stream_handler)
 
-    _data_logger = logging.getLogger(f"paper_claim_graph.data.{_log_id}")
+    _data_logger = logging.getLogger(f"architect_addition.data.{_log_id}")
     _data_logger.setLevel(logging.INFO)
     _data_logger.handlers.clear()
     _data_logger.propagate = False

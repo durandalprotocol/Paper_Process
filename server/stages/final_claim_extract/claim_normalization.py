@@ -19,26 +19,37 @@ def build_claim_normalization_outputs(
     entity_links: list[dict[str, Any]] = []
     registry_ids: dict[tuple[str, str], str] = {}
     mentions_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    raw_claims_by_paper: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for mention in mentions:
         mentions_by_claim[str(mention.get("raw_claim_id") or "")].append(mention)
+    for raw_claim in raw_claims:
+        raw_claims_by_paper[str(raw_claim.get("paper_id") or "")].append(raw_claim)
     for paper in papers:
         paper_id = str(paper.get("paper_id") or "")
+        paper_genre = _paper_genre(str(paper.get("title") or ""))
+        paper_primary_evidence_mode = _paper_primary_evidence_mode(
+            raw_claims_by_paper.get(paper_id, [])
+        )
         paper_profiles.append(
             {
                 "paper_profile_id": str(uuid4()),
                 "run_id": run_id,
                 "paper_id": paper_id,
-                "paper_genre": _paper_genre(str(paper.get("title") or "")),
-                "paper_primary_evidence_mode": "abstract_only",
-                "allowed_final_claim_roles": ["primary_finding", "recommendation"],
+                "paper_genre": paper_genre,
+                "paper_primary_evidence_mode": paper_primary_evidence_mode,
+                "allowed_final_claim_roles": _allowed_final_claim_roles(paper_genre),
                 "background_claim_policy": "retain_as_context",
                 "typing_confidence": 0.7,
-                "typing_notes": {"title": paper.get("title")},
+                "typing_notes": {
+                    "title": paper.get("title"),
+                    "paper_primary_evidence_mode": paper_primary_evidence_mode,
+                },
             }
         )
     for raw_claim in raw_claims:
         merged_claim_id = str(uuid4())
         normalized_claim_id = str(uuid4())
+        evidence_level = _evidence_level(raw_claim)
         merged_claims.append(
             {
                 "merged_claim_id": merged_claim_id,
@@ -47,7 +58,7 @@ def build_claim_normalization_outputs(
                 "merged_claim_text": raw_claim["claim_text"],
                 "claim_type": raw_claim["claim_type"],
                 "direction": raw_claim["direction"],
-                "evidence_level": "abstract_only",
+                "evidence_level": evidence_level,
                 "source_signature": f"{raw_claim['paper_id']}::{raw_claim['chunk_id']}::{raw_claim['claim_order']}",
                 "raw_claim_id": raw_claim["raw_claim_id"],
             }
@@ -65,7 +76,7 @@ def build_claim_normalization_outputs(
                 if raw_claim["sig_flag"] == "reported"
                 else "low",
                 "sig_flag": raw_claim["sig_flag"],
-                "evidence_level": "abstract_only",
+                "evidence_level": evidence_level,
                 "study_design": _study_design(raw_claim["claim_text"]),
                 "exact_quote": raw_claim["exact_quote"],
                 "drugs": [
@@ -92,6 +103,8 @@ def build_claim_normalization_outputs(
                 "normalization_uncertain": False,
                 "raw_claim_id": raw_claim["raw_claim_id"],
                 "paper_id": raw_claim["paper_id"],
+                "provider_tier": raw_claim.get("provider_tier"),
+                "section_type": raw_claim.get("section_type"),
             }
         )
         for mention in claim_mentions:
@@ -154,3 +167,33 @@ def _study_design(claim_text: str) -> str:
     if any(token in lowered for token in ("guidance", "consensus", "statement")):
         return "guideline"
     return "abstract_inference"
+
+
+def _paper_primary_evidence_mode(raw_claims: list[dict[str, Any]]) -> str:
+    section_types = {
+        str(item.get("section_type") or "").lower() for item in raw_claims if item
+    }
+    if not section_types:
+        return "abstract_only"
+    if section_types <= {"abstract", "summary", "unknown"}:
+        return "abstract_only"
+    return "structured_full_text"
+
+
+def _allowed_final_claim_roles(paper_genre: str) -> list[str]:
+    if paper_genre == "guideline":
+        return ["recommendation"]
+    if paper_genre == "clinical_discussion":
+        return ["primary_finding", "recommendation"]
+    return ["primary_finding"]
+
+
+def _evidence_level(raw_claim: dict[str, Any]) -> str:
+    section_type = str(raw_claim.get("section_type") or "").lower()
+    if section_type in {"results", "discussion", "conclusion", "body"}:
+        return "structured_full_text"
+    if raw_claim.get("sig_flag") == "reported":
+        return "quoted_result"
+    if section_type == "abstract":
+        return "abstract_only"
+    return "summary_only"

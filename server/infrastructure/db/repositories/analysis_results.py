@@ -48,6 +48,97 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+_RESERVED_ROW_KEYS = {"run_id", "created_at", "updated_at", "paper_id", "order_index"}
+_TEXT_ARRAY_COLUMNS = {
+    "drugs",
+    "outcomes",
+    "populations",
+    "source_papers",
+    "l1_raw_claim_ids",
+    "conflict_notes",
+    "split_siblings",
+    "allowed_final_claim_roles",
+    "entity_refs",
+    "absorbed_claim_ids",
+    "raw_claim_ids",
+    "final_claim_ids",
+    "final_evidence_ids",
+    "paper_ids",
+    "matrix_row_ids",
+    "representative_evidence_refs",
+    "supporting_papers",
+    "contradicting_papers",
+    "key_entities",
+}
+_JSONB_COLUMNS = {
+    "quality_flags",
+    "checks",
+    "stats",
+    "source_refs",
+    "provenance_refs",
+    "typing_notes",
+    "dimension_comparison",
+    "matrix_ref",
+    "refs",
+    "runtime_summary",
+    "config_summary",
+    "content_manifest",
+    "properties",
+    "evidence_refs",
+    "transformation_actions",
+    "score_snapshot",
+}
+
+
+def _infer_sql_type(column_name: str, value: Any) -> str:
+    if column_name in _JSONB_COLUMNS:
+        return "JSONB"
+    if column_name in _TEXT_ARRAY_COLUMNS:
+        return "TEXT[]"
+    if isinstance(value, bool):
+        return "BOOLEAN"
+    if isinstance(value, int) and not isinstance(value, bool):
+        return "INTEGER"
+    if isinstance(value, float):
+        return "DOUBLE PRECISION"
+    if isinstance(value, dict):
+        return "JSONB"
+    if isinstance(value, list):
+        if all(isinstance(item, str) for item in value):
+            return "TEXT[]"
+        return "JSONB"
+    return "TEXT"
+
+
+def _merge_sql_types(existing: str | None, incoming: str) -> str:
+    if existing is None or existing == incoming:
+        return incoming
+    scalar_pair = {existing, incoming}
+    if scalar_pair == {"INTEGER", "DOUBLE PRECISION"}:
+        return "DOUBLE PRECISION"
+    if "JSONB" in scalar_pair:
+        return "JSONB"
+    if scalar_pair == {"TEXT", "TEXT[]"}:
+        return "JSONB"
+    return "TEXT"
+
+
+def _normalize_column_value(value: Any, sql_type: str) -> Any:
+    if value is None:
+        return None
+    if sql_type == "JSONB":
+        return json.dumps(value, ensure_ascii=False)
+    if sql_type == "TEXT[]":
+        return [str(item) for item in value]
+    if sql_type == "BOOLEAN":
+        return bool(value)
+    if sql_type == "INTEGER":
+        return int(value)
+    if sql_type == "DOUBLE PRECISION":
+        return float(value)
+    return str(value)
+
+
 class PostgresAnalysisRepository:
     def __init__(self) -> None:
         self._specs = analysis_results_table_specs()
@@ -82,19 +173,27 @@ class PostgresAnalysisRepository:
                     )
                     """
                 )
-                self._reconcile_table_shape(cursor, spec)
+                self._reconcile_table_shape(cursor, spec, {})
             connection.commit()
 
-    def _reconcile_table_shape(self, cursor: Any, spec: AnalysisTableSpec) -> None:
+    def _reconcile_table_shape(
+        self,
+        cursor: Any,
+        spec: AnalysisTableSpec,
+        column_types: dict[str, str],
+    ) -> None:
         cursor.execute(
             """
-            SELECT column_name
+            SELECT column_name, data_type, udt_name
             FROM information_schema.columns
             WHERE table_schema = %s AND table_name = %s
             """,
             (spec.schema, spec.table_name),
         )
-        column_names = {str(row[0]) for row in cursor.fetchall()}
+        existing_columns = {
+            str(row[0]): (str(row[1]), str(row[2])) for row in cursor.fetchall()
+        }
+        column_names = set(existing_columns)
         expects_paper_id = spec.include_paper_id
         expects_order_index = spec.include_order_index
         if expects_paper_id and "paper_id" not in column_names:
@@ -115,6 +214,27 @@ class PostgresAnalysisRepository:
             )
         if (not expects_order_index) and "order_index" in column_names:
             cursor.execute(f"ALTER TABLE {spec.qualified_name} DROP COLUMN order_index")
+        for column_name, sql_type in column_types.items():
+            if column_name in _RESERVED_ROW_KEYS or column_name == spec.primary_key:
+                continue
+            if column_name not in column_names:
+                cursor.execute(
+                    f"ALTER TABLE {spec.qualified_name} ADD COLUMN {column_name} {sql_type} NULL"
+                )
+
+    def _column_types_for_rows(
+        self, spec: AnalysisTableSpec, rows: list[dict[str, Any]]
+    ) -> dict[str, str]:
+        column_types: dict[str, str] = {}
+        for row in rows:
+            for column_name, value in row.items():
+                if column_name in _RESERVED_ROW_KEYS or column_name == spec.primary_key:
+                    continue
+                inferred = _infer_sql_type(column_name, value)
+                column_types[column_name] = _merge_sql_types(
+                    column_types.get(column_name), inferred
+                )
+        return column_types
 
     def replace_run_outputs(
         self, run_id: str, outputs: dict[str, list[dict[str, Any]]]
@@ -131,6 +251,8 @@ class PostgresAnalysisRepository:
                 )
                 if not rows:
                     continue
+                column_types = self._column_types_for_rows(spec, rows)
+                self._reconcile_table_shape(cursor, spec, column_types)
 
                 seen_primary_keys: set[str] = set()
 
@@ -148,15 +270,21 @@ class PostgresAnalysisRepository:
                     return candidate
 
                 if spec.include_order_index:
-                    column_names = ["run_id"]
-                    placeholders = ["%s::uuid"]
-                    column_names.append(spec.primary_key)
-                    placeholders.append("%s")
+                    column_names = ["run_id", spec.primary_key]
+                    placeholders = ["%s::uuid", "%s"]
                     if spec.include_paper_id:
                         column_names.append("paper_id")
                         placeholders.append("%s")
                     column_names.append("order_index")
                     placeholders.append("%s")
+                    explicit_column_names = list(column_types)
+                    for column_name in explicit_column_names:
+                        column_names.append(column_name)
+                        placeholders.append(
+                            "%s::jsonb"
+                            if column_types[column_name] == "JSONB"
+                            else "%s"
+                        )
                     column_names.extend(["payload", "created_at", "updated_at"])
                     placeholders.extend(
                         ["%s::jsonb", "%s::timestamptz", "%s::timestamptz"]
@@ -172,9 +300,15 @@ class PostgresAnalysisRepository:
                         values = [run_id, resolve_primary_key(row, index)]
                         if spec.include_paper_id:
                             values.append(str(row.get("paper_id") or ""))
+                        values.append(int(row.get("order_index") or index))
+                        for column_name in explicit_column_names:
+                            values.append(
+                                _normalize_column_value(
+                                    row.get(column_name), column_types[column_name]
+                                )
+                            )
                         values.extend(
                             [
-                                index,
                                 json.dumps(row, ensure_ascii=False),
                                 created_at,
                                 updated_at,
@@ -183,16 +317,23 @@ class PostgresAnalysisRepository:
                         payload_rows.append(tuple(values))
                     cursor.executemany(insert_sql, payload_rows)
                     continue
-                insert_sql = (
-                    f"INSERT INTO {spec.qualified_name} (run_id, {spec.primary_key}"
-                )
-                value_sql = "VALUES (%s::uuid, %s"
+                column_names = ["run_id", spec.primary_key]
+                placeholders = ["%s::uuid", "%s"]
                 if spec.include_paper_id:
-                    insert_sql += ", paper_id"
-                    value_sql += ", %s"
-                insert_sql += ", payload, created_at, updated_at) "
-                value_sql += ", %s::jsonb, %s::timestamptz, %s::timestamptz)"
-                insert_sql += value_sql
+                    column_names.append("paper_id")
+                    placeholders.append("%s")
+                explicit_column_names = list(column_types)
+                for column_name in explicit_column_names:
+                    column_names.append(column_name)
+                    placeholders.append(
+                        "%s::jsonb" if column_types[column_name] == "JSONB" else "%s"
+                    )
+                column_names.extend(["payload", "created_at", "updated_at"])
+                placeholders.extend(["%s::jsonb", "%s::timestamptz", "%s::timestamptz"])
+                insert_sql = (
+                    f"INSERT INTO {spec.qualified_name} ({', '.join(column_names)}) "
+                    f"VALUES ({', '.join(placeholders)})"
+                )
                 payload_rows = []
                 for index, row in enumerate(rows, start=1):
                     created_at = str(row.get("created_at") or _utc_now())
@@ -200,6 +341,12 @@ class PostgresAnalysisRepository:
                     values: list[Any] = [run_id, resolve_primary_key(row, index)]
                     if spec.include_paper_id:
                         values.append(str(row.get("paper_id") or ""))
+                    for column_name in explicit_column_names:
+                        values.append(
+                            _normalize_column_value(
+                                row.get(column_name), column_types[column_name]
+                            )
+                        )
                     values.extend(
                         [json.dumps(row, ensure_ascii=False), created_at, updated_at]
                     )

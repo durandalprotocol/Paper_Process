@@ -99,15 +99,19 @@ def build_graph_outputs(
                 "source_id": evidence_node_id,
                 "target_id": claim_node_id,
                 "edge_type": "supports",
-                "weight": 1.0,
+                "weight": _evidence_edge_weight(evidence),
                 "properties": {
                     "stance": evidence["stance"],
                     "paper_id": evidence["paper_id"],
+                    "location": evidence.get("location"),
                 },
             }
         )
     for claim in final_claims:
-        for registry_id in links_by_claim.get(claim["normalized_claim_id"], []):
+        registry_ids = set(links_by_claim.get(claim["normalized_claim_id"], [])) | set(
+            claim.get("entity_refs") or []
+        )
+        for registry_id in registry_ids:
             entity_node_id = entity_nodes.get(registry_id)
             claim_node_id = claim_nodes.get(claim["final_claim_id"])
             if entity_node_id and claim_node_id:
@@ -126,3 +130,13 @@ def build_graph_outputs(
         "graph_nodes_graph_construction": nodes,
         "graph_edges_graph_construction": edges,
     }
+
+
+def _evidence_edge_weight(evidence: dict[str, Any]) -> float:
+    strength = str(evidence.get("strength") or "low")
+    weight = {"high": 1.0, "moderate": 0.8, "low": 0.6}.get(strength, 0.6)
+    if evidence.get("exact_quote"):
+        weight += 0.1
+    if evidence.get("provenance_refs"):
+        weight += 0.1
+    return round(min(weight, 1.2), 3)

@@ -37,12 +37,15 @@ class ClaimRelationBuildService:
         )
         relations = build_cross_paper_relations(
             run_id=run_id,
+            graph_nodes=graph["graph_nodes_graph_construction"],
+            graph_edges=graph["graph_edges_graph_construction"],
             final_claims=final_claim_extract_outputs[
                 "final_claims_semantic_deduplication"
             ],
         )
         confidence = build_confidence_outputs(
             run_id=run_id,
+            graph_edges=graph["graph_edges_graph_construction"],
             final_claims=final_claim_extract_outputs[
                 "final_claims_semantic_deduplication"
             ],
