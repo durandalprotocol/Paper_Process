@@ -30,6 +30,7 @@ from server.stages.paper_intake.service import PaperIntakeService
 from server.stages.paper_parse.service import PaperParseService
 from server.stages.plugin_preprocess.service import PluginPreprocessService
 from server.stages.structured_preprocess.consumer import StructuredPreprocessConsumer
+from paper_claim_graph.cli import run_runtime_legacy_cleanup
 
 
 class _StubSeed:
@@ -541,6 +542,44 @@ class UpstreamPrdAlignmentTests(unittest.TestCase):
             )
             self.assertTrue(workspace.parse_manifest_path(paper_id).exists())
             self.assertFalse((paper_assets_root / ".runtime" / paper_id).exists())
+
+    def test_runtime_legacy_cleanup_only_purges_legacy_runtime_when_external_runtime_root_is_active(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo_root = Path(tmpdir)
+            paper_assets_root = repo_root / "paper-assets"
+            runtime_root = (
+                repo_root / ".cache" / "paper_claim_graph" / "paper-assets-runtime"
+            )
+            legacy_manifest = (
+                paper_assets_root
+                / ".runtime"
+                / "paper-a"
+                / "parse"
+                / "parse-artifact-manifest.json"
+            )
+            legacy_manifest.parent.mkdir(parents=True, exist_ok=True)
+            legacy_manifest.write_text("{}", encoding="utf-8")
+            readme = paper_assets_root / ".runtime" / "README.md"
+            readme.write_text("legacy marker", encoding="utf-8")
+
+            env = {
+                "ARCHITECT_ADDITION_PAPER_ASSETS_ROOT": str(paper_assets_root),
+                "ARCHITECT_ADDITION_PAPER_ASSETS_RUNTIME_ROOT": str(runtime_root),
+            }
+
+            with patch.dict(os.environ, env, clear=False):
+                preview = run_runtime_legacy_cleanup(
+                    str(paper_assets_root), apply=False
+                )
+                result = run_runtime_legacy_cleanup(str(paper_assets_root), apply=True)
+
+            self.assertTrue(preview["cleanup_allowed"])
+            self.assertEqual(preview["legacy_entries_before"], [".runtime/paper-a"])
+            self.assertEqual(result["removed_entries"], [".runtime/paper-a"])
+            self.assertFalse((paper_assets_root / ".runtime" / "paper-a").exists())
+            self.assertTrue(readme.exists())
 
     def test_preprocess_job_uses_run_paper_business_key_in_memory(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

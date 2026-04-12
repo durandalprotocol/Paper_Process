@@ -28,11 +28,46 @@ class PaperAssetWorkspace:
     def runtime_assets_root(self) -> Path:
         return self.runtime_root or self.root / ".runtime"
 
+    def legacy_runtime_root(self) -> Path:
+        return self.root / ".runtime"
+
+    def using_legacy_runtime_root(self) -> bool:
+        return (
+            self.runtime_assets_root().resolve() == self.legacy_runtime_root().resolve()
+        )
+
     def paper_root(self, paper_id: str) -> Path:
         return self.root / paper_id
 
     def paper_runtime_root(self, paper_id: str) -> Path:
         return self.runtime_assets_root() / paper_id
+
+    def list_legacy_runtime_entries(self) -> list[str]:
+        legacy_root = self.legacy_runtime_root()
+        if not legacy_root.exists():
+            return []
+        return sorted(
+            str(path.relative_to(self.root)).replace("\\", "/")
+            for path in legacy_root.iterdir()
+            if path.name != "README.md"
+        )
+
+    def clear_legacy_runtime_entries(self) -> list[str]:
+        if self.using_legacy_runtime_root():
+            return []
+        legacy_root = self.legacy_runtime_root()
+        if not legacy_root.exists():
+            return []
+        removed_entries: list[str] = []
+        for child in sorted(legacy_root.iterdir(), key=lambda item: item.name):
+            if child.name == "README.md":
+                continue
+            removed_entries.append(str(child.relative_to(self.root)).replace("\\", "/"))
+            if child.is_dir():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+        return removed_entries
 
     def content_json_path(self, paper_id: str) -> Path:
         return self.paper_root(paper_id) / "content" / "content.json"

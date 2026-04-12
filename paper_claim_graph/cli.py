@@ -4087,6 +4087,43 @@ def discover_papers(
     return papers
 
 
+def run_runtime_legacy_cleanup(input_root: str, *, apply: bool) -> dict[str, Any]:
+    from server.core.settings import load_settings
+    from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+
+    root = Path(input_root)
+    settings = load_settings()
+    runtime_root = (
+        settings.paper_assets_runtime_root
+        if root.resolve() == settings.paper_assets_root.resolve()
+        else None
+    )
+    workspace = PaperAssetWorkspace(root, runtime_root=runtime_root)
+    legacy_entries = workspace.list_legacy_runtime_entries()
+    cleanup_allowed = not workspace.using_legacy_runtime_root()
+    removed_entries: list[str] = []
+    skipped_reason = None
+    if apply and cleanup_allowed:
+        removed_entries = workspace.clear_legacy_runtime_entries()
+    elif apply and not cleanup_allowed:
+        skipped_reason = "legacy_runtime_root_is_active"
+    payload = {
+        "input_root": _as_posix(root),
+        "active_runtime_root": _as_posix(workspace.runtime_assets_root()),
+        "legacy_runtime_root": _as_posix(workspace.legacy_runtime_root()),
+        "cleanup_allowed": cleanup_allowed,
+        "apply": apply,
+        "legacy_entries_before": legacy_entries,
+        "removed_entries": removed_entries,
+        "legacy_entries_after": workspace.list_legacy_runtime_entries()
+        if apply and cleanup_allowed
+        else legacy_entries,
+        "skipped_reason": skipped_reason,
+    }
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return payload
+
+
 def build_paper_manifest(
     run_id: str, input_root: str, papers: list[dict[str, Any]]
 ) -> dict[str, Any]:
@@ -5822,6 +5859,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser_run_status.add_argument("--run-id", required=True)
     parser_run_resume_plan = subparsers.add_parser("run-resume-plan")
     parser_run_resume_plan.add_argument("--run-id", required=True)
+    parser_runtime_legacy_cleanup = subparsers.add_parser("runtime-legacy-cleanup")
+    parser_runtime_legacy_cleanup.add_argument("--input-root", default="paper-assets")
+    parser_runtime_legacy_cleanup.add_argument("--apply", action="store_true")
 
     parser_phase0 = subparsers.add_parser("phase0")
     parser_phase0.add_argument("--input-root", default="paper-assets")
@@ -5943,6 +5983,8 @@ def main() -> int:
         run_status(args.run_id)
     elif args.command == "run-resume-plan":
         run_resume_plan(args.run_id)
+    elif args.command == "runtime-legacy-cleanup":
+        run_runtime_legacy_cleanup(args.input_root, apply=args.apply)
     elif args.command == "phase0":
         run_phase0(
             args.run_id,
