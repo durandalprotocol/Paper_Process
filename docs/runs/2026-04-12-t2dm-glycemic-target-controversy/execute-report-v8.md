@@ -106,7 +106,7 @@
 
 ## 7. commit 记录
 - `64bf800` — `Rebuild A4-B3 relation boundary on formal dimensions`
-- `待回填` — `Record A4-B3 execute v8 evidence`
+- `a4da3fc` — `Record A4-B3 execute v8 evidence`
 
 ## 8. 已解决的 blocking issues
 - `A4-B3`
