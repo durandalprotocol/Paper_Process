@@ -376,10 +376,123 @@ def _atomize_claim_text(claim_text: str) -> list[str]:
                 atomized.extend(parallel_fragments)
             else:
                 atomized.append(connector_fragment)
-    cleaned = [item.strip(" .;") for item in atomized if item.strip(" .;")]
+    cleaned = [
+        _normalize_claim_surface(item)
+        for item in atomized
+        if _normalize_claim_surface(item)
+    ]
     if len(cleaned) > 1 and not _atomic_fragments_are_publishable(cleaned):
         return [claim_text.strip()]
     return cleaned or [claim_text.strip()]
+
+
+def assess_claim_text_publishability(claim_text: str) -> dict[str, Any]:
+    cleaned = _normalize_claim_surface(claim_text)
+    predicate_present = _has_publishable_predicate(cleaned)
+    question_like = _is_question_like(cleaned)
+    continuation_noise = _has_continuation_noise(claim_text)
+    leading_residue = _has_leading_residue(cleaned)
+    trailing_residue = _has_trailing_residue(cleaned)
+    multiple_assertions = _has_multiple_assertions(cleaned)
+    publishable = bool(
+        cleaned
+        and len(cleaned.split()) >= 6
+        and predicate_present
+        and not question_like
+        and not continuation_noise
+        and not leading_residue
+        and not trailing_residue
+        and not multiple_assertions
+    )
+    return {
+        "cleaned_text": cleaned,
+        "publishable": publishable,
+        "predicate_present": predicate_present,
+        "question_like": question_like,
+        "continuation_noise": continuation_noise,
+        "leading_residue": leading_residue,
+        "trailing_residue": trailing_residue,
+        "multiple_assertions": multiple_assertions,
+        "word_count": len(cleaned.split()),
+    }
+
+
+def _normalize_claim_surface(claim_text: str) -> str:
+    cleaned = " ".join(str(claim_text or "").strip().split())
+    cleaned = re.sub(r"^(?:[.·…]+\s*)+", "", cleaned)
+    cleaned = re.sub(r"\s+(?:[.·…]\s*)+", " ... ", cleaned)
+    return cleaned.strip(" .;,:-—")
+
+
+def _is_question_like(claim_text: str) -> bool:
+    lowered = claim_text.lower()
+    if "?" in claim_text:
+        return True
+    return bool(
+        re.match(
+            r"^(?:thus|therefore|however|so|then)?\s*,?\s*(?:(?:is|are|was|were|do|does|did|can|could|should|would|will|may|might|must)\s+(?:the|there|this|that|these|those|we|you|they|he|she)|(?:how|why|what|whether|which|who|whom|whose))\b",
+            lowered,
+        )
+    )
+
+
+def _has_continuation_noise(claim_text: str) -> bool:
+    return bool(
+        re.search(
+            r"(?:continued\)|\bcontinued\b|\.\.\.|…|\bidentification of\b)",
+            claim_text,
+            flags=re.IGNORECASE,
+        )
+    )
+
+
+def _has_leading_residue(claim_text: str) -> bool:
+    lowered = claim_text.lower()
+    if re.match(r"^(?:and|or)\b", lowered):
+        return True
+    if re.match(r"^(?:also|additionally|furthermore)\b", lowered):
+        return True
+    return bool(
+        re.match(
+            r"^(?:thus|therefore|however|consequently|meanwhile)\b.*(?:\.\.\.|…)",
+            lowered,
+        )
+    )
+
+
+def _has_trailing_residue(claim_text: str) -> bool:
+    if not claim_text:
+        return True
+    return bool(
+        re.search(
+            r"\b(?:and|or|of|to|for|with|by|vs|versus|than|that|which|while|because|including|such as|compared with)$",
+            claim_text.lower(),
+        )
+    )
+
+
+def _has_publishable_predicate(claim_text: str) -> bool:
+    return bool(
+        re.search(
+            r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|recommend|recommended|suggest|suggests|show|shows|showed|demonstrate|demonstrates|demonstrated|found|finds|improve|improves|improved|reduce|reduces|reduced|increase|increases|increased|decrease|decreases|decreased|target|targets|focus|focused|avoid|avoided|achieve|achieves|achieved|associated|resulted|results|led)\b",
+            claim_text,
+            flags=re.IGNORECASE,
+        )
+    )
+
+
+def _has_multiple_assertions(claim_text: str) -> bool:
+    modal_chain = re.search(
+        r"\b(?:should|must|may|can|could|would|will)\b.*\b(?:and|or|but)\b.*\b(?:should|must|may|can|could|would|will)\b",
+        claim_text,
+        flags=re.IGNORECASE,
+    )
+    finite_chain = re.search(
+        r"\b(?:is|are|was|were|has|have|had|showed|demonstrated|found|improved|reduced|increased|decreased|resulted|led)\b.*\b(?:and|or|but|whereas|however)\b.*\b(?:is|are|was|were|has|have|had|showed|demonstrated|found|improved|reduced|increased|decreased|resulted|led)\b",
+        claim_text,
+        flags=re.IGNORECASE,
+    )
+    return bool(modal_chain or finite_chain)
 
 
 def _split_on_multi_assertion_connectors(claim_text: str) -> list[str]:
@@ -431,59 +544,21 @@ def _atomic_fragments_are_publishable(fragments: list[str]) -> bool:
 
 
 def _atomic_fragment_is_publishable(fragment: str) -> bool:
-    cleaned = fragment.strip(" .;")
-    if len(cleaned.split()) < 6:
-        return False
-    if re.match(r"^(?:and|or)\b", cleaned, flags=re.IGNORECASE):
-        return False
-    if re.match(
-        r"^(?:therefore|thus|however|consequently|in conclusion|to further reduce|also)\b\s+(?:is|are|was|were|should|must|may|can|could|would|will|has|have|had)\b",
-        cleaned,
-        flags=re.IGNORECASE,
-    ):
-        return False
-    if re.search(
-        r"\b(?:Continued\)|In summary, this prospective observational cohort study reveals)\b",
-        cleaned,
-        flags=re.IGNORECASE,
-    ):
-        return False
-    if not re.search(
-        r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|recommend|recommended|suggest|suggests|show|shows|improve|improves|reduce|reduces|increase|increases|decrease|decreases|target|targets|focus|focused|avoid|avoided|achieve|achieves|associated)\b",
-        cleaned,
-        flags=re.IGNORECASE,
-    ):
-        return False
-    return True
+    return assess_claim_text_publishability(fragment)["publishable"]
 
 
 def _parallel_fragments_are_publishable(fragments: list[str]) -> bool:
     if len(fragments) <= 1:
         return False
-    dangling_endings = {
-        "and",
-        "or",
-        "of",
-        "to",
-        "for",
-        "with",
-        "by",
-        "dietary",
-        "aggressive",
-    }
     malformed_pattern = re.compile(
         r"\b(?:management|control|cessation|use)\s+of\s+(?:management|control|cessation|use)\s+of\b",
         flags=re.IGNORECASE,
     )
     for fragment in fragments:
-        cleaned = fragment.strip(" .;")
-        if len(cleaned.split()) < 6:
+        detail = assess_claim_text_publishability(fragment)
+        if not detail["publishable"]:
             return False
-        first_word = cleaned.split()[0].lower()
-        last_word = cleaned.split()[-1].lower()
-        if first_word in {"and", "or"} or last_word in dangling_endings:
-            return False
-        if malformed_pattern.search(cleaned):
+        if malformed_pattern.search(detail["cleaned_text"]):
             return False
     return True
 

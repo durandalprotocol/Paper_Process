@@ -6,6 +6,7 @@ from uuid import uuid4
 
 from server.stages.final_claim_extract.claim_normalization import (
     _atomize_claim_text,
+    assess_claim_text_publishability,
     detect_parallel_claim_bundle,
     is_split_parent_claim,
 )
@@ -480,6 +481,7 @@ def _claim_family_id(claim_text: str) -> str:
 def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
     claim_text = str(normalized.get("claim_text") or "")
     candidate_fragments = _atomize_claim_text(claim_text)
+    publishability = assess_claim_text_publishability(claim_text)
     sentence_boundary_count = len(
         [
             item
@@ -493,17 +495,23 @@ def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
         or sentence_boundary_count > 2
         or citation_marker_count > 3
     )
-    is_atomic = len(candidate_fragments) <= 1 and not heuristic_non_atomic
+    is_atomic = (
+        len(candidate_fragments) <= 1
+        and not heuristic_non_atomic
+        and publishability["publishable"]
+    )
     split_from = normalized.get("split_from")
     split_siblings = list(normalized.get("split_siblings") or [])
     has_split_lineage = bool(split_from or split_siblings)
     bundle_detected = (
-        detect_parallel_claim_bundle(claim_text) or len(candidate_fragments) > 1
+        detect_parallel_claim_bundle(claim_text)
+        or len(candidate_fragments) > 1
+        or publishability["multiple_assertions"]
     )
     requires_split_lineage = bundle_detected
     return {
-        "is_atomic": is_atomic and (not bundle_detected or has_split_lineage),
-        "ready_for_final": is_atomic and (not bundle_detected or has_split_lineage),
+        "is_atomic": is_atomic,
+        "ready_for_final": is_atomic,
         "requires_split_lineage": requires_split_lineage,
         "has_split_lineage": has_split_lineage,
         "detail": {
@@ -513,6 +521,7 @@ def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
             "split_from": split_from,
             "split_siblings": split_siblings,
             "bundle_detected": bundle_detected,
+            "publishability": publishability,
         },
     }
 
