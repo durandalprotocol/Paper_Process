@@ -12,6 +12,18 @@ _ENTITY_PATTERNS: tuple[tuple[str, str], ...] = (
     (r"older adults|veterans|adults", "population"),
 )
 
+_CITATION_BOUNDARY_PATTERN = re.compile(
+    r"(?<=[.!?])(?:\[[^\]]+\]|\([^\)]+\))\s+(?=[A-Z])"
+)
+_NUMERIC_CITATION_BOUNDARY_PATTERN = re.compile(
+    r"(?<=[.!?])\s+\d+(?:[,-]\d+)*(?:,\d+)*\s+(?=[A-Z])"
+)
+_PLAIN_SENTENCE_BOUNDARY_PATTERN = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
+_LOWERCASE_SENTENCE_START_PATTERN = re.compile(
+    r"(?<=[.!?])\s+(?=(?:from|after|before|however|thus|therefore|the|patients|clinicians|current|more|several|it|for|in)\b)",
+    flags=re.I,
+)
+
 
 def build_wide_recall_outputs(
     *,
@@ -31,7 +43,7 @@ def build_wide_recall_outputs(
         if not chunk_id or not paper_id or not chunk_text:
             continue
         for sentence_index, sentence in enumerate(
-            _split_sentences(chunk_text), start=1
+            split_claim_candidates(chunk_text), start=1
         ):
             if not _looks_like_claim(sentence, section_type):
                 continue
@@ -117,7 +129,23 @@ def build_wide_recall_outputs(
 
 
 def _split_sentences(text: str) -> list[str]:
-    return [item.strip() for item in re.split(r"(?<=[.;!?])\s+", text) if item.strip()]
+    prepared = _CITATION_BOUNDARY_PATTERN.sub(
+        lambda match: match.group(0).rstrip() + "\n",
+        text,
+    )
+    prepared = _NUMERIC_CITATION_BOUNDARY_PATTERN.sub(
+        lambda match: match.group(0).rstrip() + "\n",
+        prepared,
+    )
+    prepared = _PLAIN_SENTENCE_BOUNDARY_PATTERN.sub("\n", prepared)
+    prepared = _LOWERCASE_SENTENCE_START_PATTERN.sub("\n", prepared)
+    return [item.strip() for item in prepared.splitlines() if item.strip()]
+
+
+def split_claim_candidates(text: str) -> list[str]:
+    return [
+        _normalize_sentence(item) for item in _split_sentences(text) if item.strip()
+    ]
 
 
 def _looks_like_claim(sentence: str, section_type: str) -> bool:
@@ -139,8 +167,17 @@ def _looks_like_claim(sentence: str, section_type: str) -> bool:
         "increased",
         "lower",
         "higher",
+        "difference",
+        "differences",
+        "equivalent",
+        "tolerated",
+        "adverse",
         "recommended",
         "recommend",
+        "suggest",
+        "showed",
+        "demonstrated",
+        "observed",
         "guidance",
         "goal",
         "outcome",

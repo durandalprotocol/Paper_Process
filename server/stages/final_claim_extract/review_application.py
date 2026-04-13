@@ -4,6 +4,8 @@ from collections import defaultdict
 from typing import Any
 from uuid import uuid4
 
+from server.stages.final_claim_extract.claim_normalization import _atomize_claim_text
+
 
 def build_review_outputs(
     *,
@@ -45,6 +47,7 @@ def build_review_outputs(
             claim_role=claim_role,
             paper_genre=paper_genre,
         )
+        atomicity = _atomicity_check(normalized)
         candidate_evidences = evidence_by_raw_claim.get(raw_claim_id, [])
         needs_recall = not candidate_evidences
         has_provenance = bool(candidate_evidences) and all(
@@ -73,6 +76,7 @@ def build_review_outputs(
             and claim_evidence_ready
             and semantic_role_ready
             and not heuristic_only
+            and atomicity["ready_for_final"]
         )
         review_quality_flags: list[str] = []
         if not candidate_evidences:
@@ -93,8 +97,12 @@ def build_review_outputs(
             review_quality_flags.append("not_current_paper_scope")
         if not role_allowed:
             review_quality_flags.append(f"claim_role_blocked:{claim_role}")
+        if not atomicity["is_atomic"]:
+            review_quality_flags.append("non_atomic_claim")
+        if atomicity["requires_split_lineage"] and not atomicity["has_split_lineage"]:
+            review_quality_flags.append("missing_split_lineage")
         preserve_as_context = source_scope != "current_paper"
-        verdict = "pass" if not needs_recall else "revise"
+        verdict = "pass" if not needs_recall and atomicity["is_atomic"] else "revise"
         if ready_for_final:
             release_status = "ready_for_final"
         elif preserve_as_context:
@@ -114,13 +122,14 @@ def build_review_outputs(
                 "content_snapshot": normalized["claim_text"],
             }
         )
+        transformation_actions = _transformation_actions(normalized)
         review_results.append(
             {
                 "review_id": review_id,
                 "run_id": run_id,
                 "normalized_claim_id": normalized_claim_id,
                 "verdict": verdict,
-                "transformation_actions": [],
+                "transformation_actions": transformation_actions,
                 "reject_reason": None,
                 "reviewer_model": "rule_based_review_application",
                 "needs_recall": needs_recall,
@@ -135,7 +144,7 @@ def build_review_outputs(
                 "review_id": review_id,
                 "normalized_claim_id": normalized_claim_id,
                 "note_type": "review_summary",
-                "note_text": "rule-based review using evidence presence, provenance, claim role, and paper profile",
+                "note_text": "rule-based review using evidence presence, provenance, claim role, paper profile, and atomicity gate",
                 "evidence_refs": [item["evidence_id"] for item in candidate_evidences],
                 "suggested_fix": None,
             }
@@ -219,21 +228,43 @@ def build_review_outputs(
                         "passed": not heuristic_only,
                         "detail": provider_tier,
                     },
+                    {
+                        "name": "claim_atomic",
+                        "passed": atomicity["is_atomic"],
+                        "detail": atomicity["detail"],
+                    },
+                    {
+                        "name": "split_lineage_present_when_needed",
+                        "passed": (
+                            not atomicity["requires_split_lineage"]
+                            or atomicity["has_split_lineage"]
+                        ),
+                    },
                 ],
             }
         )
         for evidence in candidate_evidences:
+            evidence_content = (
+                normalized["claim_text"]
+                if transformation_actions
+                else evidence["content"]
+            )
+            evidence_exact_quote = (
+                normalized["exact_quote"]
+                if transformation_actions
+                else evidence["exact_quote"]
+            )
             reviewed_evidence = {
                 "reviewed_evidence_id": str(uuid4()),
                 "run_id": run_id,
                 "reviewed_claim_id": reviewed_claim_id,
                 "original_evidence_id": evidence["evidence_id"],
-                "content": evidence["content"],
+                "content": evidence_content,
                 "source_type": evidence["source_type"],
                 "source_id": evidence["source_id"],
                 "chunk_id": evidence["chunk_id"],
                 "location": f"chunk:{evidence['chunk_id']}",
-                "exact_quote": evidence["exact_quote"],
+                "exact_quote": evidence_exact_quote,
                 "provenance_refs": evidence["provenance_refs"],
                 "stance": evidence["stance"],
                 "evidence_type": evidence["evidence_type"],
@@ -438,3 +469,52 @@ def _claim_family_id(claim_text: str) -> str:
     if any(token in lowered for token in ("individualized", "personalized", "target")):
         return "glycemic-targets"
     return "intensive-vs-standard-control"
+
+
+def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
+    claim_text = str(normalized.get("claim_text") or "")
+    candidate_fragments = _atomize_claim_text(claim_text)
+    sentence_boundary_count = len(
+        [
+            item
+            for item in claim_text.replace("?", ".").replace("!", ".").split(".")
+            if item.strip()
+        ]
+    )
+    citation_marker_count = claim_text.count("[") + claim_text.count(") ")
+    heuristic_non_atomic = (
+        (len(claim_text) > 320 and sentence_boundary_count > 1)
+        or sentence_boundary_count > 2
+        or citation_marker_count > 3
+    )
+    is_atomic = len(candidate_fragments) <= 1 and not heuristic_non_atomic
+    split_from = normalized.get("split_from")
+    split_siblings = list(normalized.get("split_siblings") or [])
+    has_split_lineage = bool(split_from or split_siblings)
+    return {
+        "is_atomic": is_atomic,
+        "ready_for_final": is_atomic,
+        "requires_split_lineage": has_split_lineage,
+        "has_split_lineage": has_split_lineage,
+        "detail": {
+            "candidate_fragments": candidate_fragments,
+            "sentence_boundary_count": sentence_boundary_count,
+            "citation_marker_count": citation_marker_count,
+            "split_from": split_from,
+            "split_siblings": split_siblings,
+        },
+    }
+
+
+def _transformation_actions(normalized: dict[str, Any]) -> list[dict[str, Any]]:
+    split_from = normalized.get("split_from")
+    split_siblings = list(normalized.get("split_siblings") or [])
+    if not split_from and not split_siblings:
+        return []
+    return [
+        {
+            "action": "split",
+            "split_from": split_from,
+            "split_siblings": split_siblings,
+        }
+    ]
