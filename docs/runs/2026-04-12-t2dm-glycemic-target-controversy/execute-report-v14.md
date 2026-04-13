@@ -25,7 +25,7 @@
 |---|---|---|---|---:|---|
 | `server/stages/final_claim_extract/claim_normalization.py` | 修改 | 新增 publishability 审查，只有可发布 atomic child 才作为 split leaf 落库；不稳拆分回退 parent 供 review 阻断 | L7 `FinalClaimExtract-claim-normalization.md` §数据流/§质量要求/§恢复语义细化；L5 §1.1/§1.7 | 704 | ✅ 安全 |
 | `server/stages/final_claim_extract/review_application.py` | 修改 | `claim_atomic` 改为只看 child 自身 publishability/atomicity，不再因 split lineage 存在而 passed=true | L7 `FinalClaimExtract-review-application.md` §核心任务 4/5/9/10、§release 判定原则；L1 §禁止混淆；L5 §0.5/§1.9/§8.4 | 548 | ✅ 安全 |
-| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v14.md` | 新增 | 记录本轮 A4-B7 修复、authoritative rerun 与全链 formal 对账结果 | AGENTS.md execute 输出要求 | 0 | ✅ 安全 |
+| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v14.md` | 新增 | 记录本轮 A4-B7 修复、authoritative rerun 与全链 formal 对账结果 | AGENTS.md execute 输出要求 | 86 | ✅ 安全 |
 
 ## 4. PRD 对齐说明
 - `claim_normalization.py`
@@ -41,7 +41,7 @@
 ## 5. 文件结构确认
 - `server/stages/final_claim_extract/claim_normalization.py`：704 行，符合 L4 单文件预算。
 - `server/stages/final_claim_extract/review_application.py`：548 行，符合 L4 单文件预算。
-- `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v14.md`：远低于预算。
+- `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v14.md`：86 行，远低于预算。
 
 ## 6. 验证结果
 
@@ -55,7 +55,7 @@
 
 ### 6.2 authoritative rerun
 - 命令：`python -m server.orchestrator.entrypoint run-topic --run-id 9ea099cc-e6d2-47ef-9d71-df4a8727434f --query "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理" --paper-limit 10`
-- 关键结果：正式链重建成功，run 输出 `final_claims=24 -> cross_paper_relations=10 -> claim_clusters=17 -> final_reports=1`，下游非空。
+- 关键结果：正式链重建成功，run 输出 `final_claims=24 -> cross_paper_relations=10 -> claim_clusters=18 -> final_reports=1`，下游非空。
 - 覆盖 PRD：L0/L2/L6 关于 authoritative 正式链重建与下游只消费 final set 的要求。
 - 未覆盖：不替代 audit 对剩余 final claim 语义质量的全量复核。
 
@@ -70,7 +70,7 @@
 - 未覆盖：未对 authoritative run 的其余 24 条 final claim 做全文人工语义验收，该部分仍留给 audit。
 
 ## 7. commit 记录
-- `待提交`：本轮将提交 `claim_normalization.py`、`review_application.py`、`execute-report-v14.md`。
+- `bac6c1c` — `Tighten atomic child gating for A4-B7`
 
 ## 8. 已解决的 blocking issues
 - `A4-B7`：**已解决（execute 侧）**。
