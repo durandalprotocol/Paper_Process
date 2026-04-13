@@ -54,6 +54,7 @@ class ArchitectAdditionPipeline:
         *,
         paper_assets_root: Path | None = None,
         repository_mode: str | None = None,
+        retrieval_client: object | None = None,
     ) -> "ArchitectAdditionPipeline":
         settings = load_settings()
         resolved_paper_assets_root = paper_assets_root or settings.paper_assets_root
@@ -84,7 +85,7 @@ class ArchitectAdditionPipeline:
             repository=repository,
             structured_repository=structured_repository,
             intake_service=PaperIntakeService(
-                PubMedPaperRetrievalClient(),
+                retrieval_client or PubMedPaperRetrievalClient(),
                 workspace,
             ),
             preprocess_service=PluginPreprocessService(workspace),
@@ -125,24 +126,38 @@ class ArchitectAdditionPipeline:
                 paper_id=paper.paper_id,
                 repository=self.repository,
             )
-            parse_result = self.parse_service.run(
-                run_id=run_id,
-                paper_id=paper.paper_id,
-                repository=self.repository,
-                parse_reuse_candidate=parse_input.parse_reuse_candidate,
-            )
+            try:
+                parse_result = self.parse_service.run(
+                    run_id=run_id,
+                    paper_id=paper.paper_id,
+                    repository=self.repository,
+                    parse_reuse_candidate=parse_input.parse_reuse_candidate,
+                )
+            except Exception as exc:  # noqa: BLE001
+                parse_result = None
+                parse_failure_reason = str(exc)
+            else:
+                parse_failure_reason = None
             processed_payload = {
                 "paper_id": paper.paper_id,
                 "parse_input_manifest_id": parse_input.input_manifest_id,
-                "parse_disposition": parse_result.disposition,
-                "parse_status": parse_result.parse_status.value,
-                "parse_bundle_present": parse_result.has_bundle,
-                "structured_preprocess_skipped": not parse_result.has_bundle,
+                "parse_disposition": (
+                    parse_result.disposition if parse_result else "parse_failed"
+                ),
+                "parse_status": (
+                    parse_result.parse_status.value if parse_result else "failed"
+                ),
+                "parse_bundle_present": bool(parse_result and parse_result.has_bundle),
+                "structured_preprocess_skipped": not bool(
+                    parse_result and parse_result.has_bundle
+                ),
                 "structured_preprocess_skip_reason": (
-                    parse_result.reason if not parse_result.has_bundle else None
+                    parse_result.reason
+                    if parse_result and not parse_result.has_bundle
+                    else parse_failure_reason
                 ),
             }
-            if parse_result.bundle:
+            if parse_result and parse_result.bundle:
                 from server.stages.structured_preprocess.provider_gateway import (
                     build_structured_preprocess_provider_context,
                 )
@@ -215,11 +230,13 @@ class ArchitectAdditionPipeline:
         run_id: str,
         query: str,
         paper_limit: int = 10,
+        paper_ids: list[str] | None = None,
     ) -> dict[str, object]:
         upstream_result = self.seed_upstream_authority(
             run_id=run_id,
             query=query,
             paper_limit=paper_limit,
+            paper_ids=paper_ids,
         )
         upstream_snapshot = self.repository.snapshot()
         structured_snapshot = self.structured_repository.snapshot()

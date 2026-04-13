@@ -247,8 +247,26 @@ def main() -> None:
         },
     )
     payload = {
+        "validation_scope": "targeted_relation_report_validation",
+        "full_acceptance_eligible": False,
+        "full_chain_authoritative_input": False,
         "source_run_id": args.source_run_id,
         "target_run_id": args.target_run_id,
+        "reused_authoritative_source_outputs": [
+            "final_claims_semantic_deduplication",
+            "final_evidences_semantic_deduplication",
+            "entity_registry_claim_normalization",
+            "entity_registry_claim_links_claim_normalization",
+        ],
+        "rerun_scope": [
+            "ClaimRelationBuild",
+            "ReportAssemble",
+        ],
+        "note": (
+            "This script reuses authoritative final objects from source_run_id and only "
+            "rebuilds ClaimRelationBuild -> ReportAssemble for targeted validation. "
+            "It must not be used as full acceptance evidence."
+        ),
         "paper_count": len(source_papers),
         "final_claims": len(
             final_claim_extract_outputs["final_claims_semantic_deduplication"]

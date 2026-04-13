@@ -2,17 +2,14 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from server.domain.enums.upstream import (
-    ContentFetchStatus,
-    ParseStatus,
-    SelectionStatus,
-)
+from server.domain.enums.upstream import ParseStatus, SelectionStatus
 from server.domain.models.upstream import (
     PaperContentsContentAcquisitionRecord,
     PapersPaperRetrievalRecord,
     RunPaperLinksPaperRetrievalRecord,
 )
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
+from server.stages.paper_intake.content_acquisition import ContentAcquisitionService
 
 
 class PaperIntakeService:
@@ -20,9 +17,13 @@ class PaperIntakeService:
         self,
         retrieval_client,
         workspace: PaperAssetWorkspace | None = None,
+        content_acquisition_service: ContentAcquisitionService | None = None,
     ) -> None:
         self.retrieval_client = retrieval_client
         self.workspace = workspace or PaperAssetWorkspace.from_settings()
+        self.content_acquisition_service = (
+            content_acquisition_service or ContentAcquisitionService(self.workspace)
+        )
 
     def run(
         self,
@@ -65,6 +66,17 @@ class PaperIntakeService:
                 dedup_hash=seed.dedup_hash,
                 metadata_status="retrieved",
             )
+            existing_content = None
+            if hasattr(repository, "get_paper_contents_content_acquisition"):
+                existing_content = repository.get_paper_contents_content_acquisition(
+                    paper_id=paper.paper_id
+                )
+            acquisition = self.content_acquisition_service.acquire(
+                paper=paper,
+                seed=seed,
+                existing_content=existing_content,
+            )
+            paper = acquisition.paper
             repository.upsert_papers_paper_retrieval(paper)
             link = RunPaperLinksPaperRetrievalRecord(
                 id=str(uuid4()),
@@ -74,44 +86,19 @@ class PaperIntakeService:
                 source_id=seed.source_id,
                 retrieval_rank=rank,
                 selection_status=SelectionStatus.INCLUDED,
-                source_basis=seed.source_basis,
-                content_status=(
-                    ContentFetchStatus.FULL_TEXT_READY.value
-                    if seed.pdf_path
-                    else ContentFetchStatus.ABSTRACT_ONLY_READY.value
-                ),
-                parse_status=(
-                    ParseStatus.PENDING if seed.pdf_path else ParseStatus.NOT_APPLICABLE
-                ),
+                source_basis=acquisition.content_record.source_basis,
+                content_status=acquisition.content_status,
+                parse_status=acquisition.parse_status,
                 extraction_status="pending",
                 score_snapshot={
                     "query": query,
                     "retrieval_rank": rank,
                     "provider_payload_ref": seed.provider_payload_ref,
                 },
-                asset_reuse_status=(
-                    "reused_existing_asset"
-                    if seed.source == "local_paper_assets"
-                    else "newly_retrieved_metadata"
-                ),
+                asset_reuse_status=acquisition.asset_reuse_status,
             )
             repository.upsert_run_paper_links_paper_retrieval(link)
-            content = PaperContentsContentAcquisitionRecord(
-                id=str(uuid4()),
-                paper_id=paper.paper_id,
-                source_basis=seed.source_basis,
-                abstract_text=seed.abstract,
-                oa_url=seed.oa_url,
-                pdf_object_key=seed.pdf_path,
-                xml_object_key=None,
-                fetch_status=(
-                    ContentFetchStatus.FULL_TEXT_READY
-                    if seed.pdf_path
-                    else ContentFetchStatus.ABSTRACT_ONLY_READY
-                ),
-                provider=seed.source,
-                provider_payload_ref=seed.provider_payload_ref,
-            )
+            content: PaperContentsContentAcquisitionRecord = acquisition.content_record
             repository.upsert_paper_contents_content_acquisition(content)
             self.workspace.write_content_payload(
                 paper.paper_id,
@@ -120,16 +107,18 @@ class PaperIntakeService:
                     "source_id": seed.source_id,
                     "source": seed.source,
                     "pmid": seed.pmid,
-                    "pmcid": seed.pmcid,
+                    "pmcid": paper.pmcid,
                     "doi": seed.doi,
                     "title": seed.title,
                     "abstract_text": seed.abstract,
                     "journal": seed.journal,
                     "publication_date": seed.publication_date,
-                    "source_basis": seed.source_basis,
-                    "oa_url": seed.oa_url,
-                    "pdf_object_key": seed.pdf_path,
-                    "provider_payload_ref": seed.provider_payload_ref,
+                    "source_basis": content.source_basis,
+                    "fetch_status": content.fetch_status.value,
+                    "oa_url": content.oa_url,
+                    "pdf_object_key": content.pdf_object_key,
+                    "provider": content.provider,
+                    "provider_payload_ref": content.provider_payload_ref,
                 },
             )
             records.append(paper)

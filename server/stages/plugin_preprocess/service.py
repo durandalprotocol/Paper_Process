@@ -57,10 +57,27 @@ class PluginPreprocessService:
         historical_bundle = repository.get_parse_bundles_mineru_structured_extraction(
             paper_id=paper_id
         )
+        existing_parse_manifest = {}
+        if (
+            parse_root.exists()
+            or self.workspace.legacy_parse_manifest_path(paper_id).exists()
+        ):
+            try:
+                existing_parse_manifest = self.workspace.load_parse_manifest(paper_id)
+            except FileNotFoundError:
+                existing_parse_manifest = {}
         bundle_inspection = (
             self.bundle_client.inspect_bundle(paper_id)
             if historical_parse or historical_bundle or parse_root.exists()
             else None
+        )
+        abstract_stub_bundle = self._is_abstract_stub_bundle(
+            manifest_payload=existing_parse_manifest,
+            parse_root=parse_root,
+            paper_id=paper_id,
+        )
+        full_text_authority = bool(
+            source_basis == "full_text" and fetch_status == "full_text_ready"
         )
         bundle_complete = bool(
             bundle_inspection
@@ -68,18 +85,22 @@ class PluginPreprocessService:
             and bundle_inspection.parse_structured_ready
         )
         full_text_parse_eligible = bool(
-            source_basis == "full_text"
-            and fetch_status == "full_text_ready"
+            full_text_authority
             and not authoritative_pdf_missing
             and normalized_pdf_path
         )
-        parse_eligible = bool(full_text_parse_eligible or bundle_complete)
+        parse_reuse_candidate = bool(
+            full_text_parse_eligible and bundle_complete and not abstract_stub_bundle
+        )
+        parse_eligible = bool(full_text_parse_eligible or parse_reuse_candidate)
         reuse_decision = (
             "reuse_existing_bundle"
-            if bundle_complete
+            if parse_reuse_candidate
             else "parse_required"
             if full_text_parse_eligible
             else "blocked_missing_pdf"
+            if full_text_authority
+            else "blocked_abstract_only"
         )
         inspection_status = (
             "reuse_ready"
@@ -95,6 +116,10 @@ class PluginPreprocessService:
             degraded_flags["parse_bundle_incomplete"] = True
         if historical_bundle and not historical_parse:
             degraded_flags["orphan_parse_bundle_record"] = True
+        if bundle_complete and not full_text_authority:
+            degraded_flags["bundle_present_but_not_authoritative_full_text"] = True
+        if abstract_stub_bundle and full_text_authority:
+            degraded_flags["abstract_stub_bundle_not_reusable_for_full_text"] = True
         manifest_payload = {
             "paper_id": paper_id,
             "source_basis": source_basis,
@@ -110,11 +135,13 @@ class PluginPreprocessService:
             ),
             "target_parse_root": str(parse_root),
             "parse_eligible": parse_eligible,
-            "parse_reuse_candidate": bool(bundle_complete),
+            "parse_reuse_candidate": parse_reuse_candidate,
             "reuse_decision": reuse_decision,
             "inspection_status": inspection_status,
             "blocking_reason": "pdf_object_key_missing_or_unreadable"
             if authoritative_pdf_missing and not bundle_complete
+            else "abstract_only_not_parse_eligible"
+            if not full_text_authority
             else None,
             "parse_authority_required_files": [
                 "full.md",
@@ -130,6 +157,8 @@ class PluginPreprocessService:
             "historical_parse_bundle_record": historical_bundle,
             "existing_bundle_inspection": (
                 {
+                    "parse_provider": existing_parse_manifest.get("parse_provider"),
+                    "stub_kind": existing_parse_manifest.get("stub_kind"),
                     "parse_markdown_ready": bundle_inspection.parse_markdown_ready,
                     "parse_structured_ready": bundle_inspection.parse_structured_ready,
                     "structured_files": bundle_inspection.structured_files,
@@ -159,6 +188,8 @@ class PluginPreprocessService:
                 "historical_parse_bundle_present": bool(historical_bundle),
                 "bundle_present": parse_root.exists(),
                 "bundle_complete": bundle_complete,
+                "full_text_authority": full_text_authority,
+                "abstract_stub_bundle": abstract_stub_bundle,
             },
             degraded_flags=degraded_flags,
             input_manifest=manifest_payload,
@@ -211,3 +242,25 @@ class PluginPreprocessService:
         if path.is_relative_to(repo_like_root):
             return str(path.relative_to(repo_like_root))
         return str(path)
+
+    @staticmethod
+    def _is_abstract_stub_bundle(
+        *,
+        manifest_payload: dict[str, object],
+        parse_root: Path,
+        paper_id: str,
+    ) -> bool:
+        parse_provider = (
+            str(manifest_payload.get("parse_provider") or "").strip().lower()
+        )
+        stub_kind = str(manifest_payload.get("stub_kind") or "").strip().lower()
+        if parse_provider == "abstract_stub" or stub_kind == "abstract_only":
+            return True
+        full_markdown_path = parse_root / "full.md"
+        if not full_markdown_path.exists():
+            return False
+        try:
+            first_line = full_markdown_path.read_text(encoding="utf-8").splitlines()[0]
+        except (UnicodeDecodeError, IndexError):
+            return False
+        return first_line.strip() == f"# Abstract-only paper {paper_id}"
