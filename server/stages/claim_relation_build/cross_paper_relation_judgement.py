@@ -6,6 +6,18 @@ from itertools import combinations
 from typing import Any
 from uuid import uuid4
 
+from server.stages.claim_relation_build.candidate_semantics import (
+    apply_semantic_judgement,
+    generalized_intervention_overlap,
+    infer_outcomes,
+)
+from server.stages.claim_relation_build.l2_semantic_judgement import (
+    judge_claim_pair_semantics,
+)
+from server.stages.claim_relation_build.provider_gateway import (
+    ClaimRelationBuildProviderContext,
+)
+
 
 _STOPWORDS = {
     "a",
@@ -59,6 +71,7 @@ def build_cross_paper_relations(
     graph_edges: list[dict[str, Any]],
     final_claims: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
+    provider_context: ClaimRelationBuildProviderContext,
 ) -> dict[str, list[dict[str, Any]]]:
     rows: list[dict[str, Any]] = []
     entity_refs_by_claim = _entity_refs_from_graph(graph_nodes, graph_edges)
@@ -67,15 +80,28 @@ def build_cross_paper_relations(
     for left, right in combinations(sorted_claims, 2):
         if left["paper_id"] == right["paper_id"]:
             continue
+        left_profile = _claim_profile(left, entity_refs_by_claim, evidence_by_claim)
+        right_profile = _claim_profile(right, entity_refs_by_claim, evidence_by_claim)
         dimension = _dimension_comparison(
             left,
             right,
-            entity_refs_by_claim=entity_refs_by_claim,
-            evidence_by_claim=evidence_by_claim,
+            left_profile=left_profile,
+            right_profile=right_profile,
         )
-        relation = _relation(dimension)
-        if relation == "INDEPENDENT":
+        if not dimension["candidate_pair"]:
             continue
+        semantic_judgement = judge_claim_pair_semantics(
+            provider_context=provider_context,
+            candidate_payload={
+                "left_claim": left,
+                "right_claim": right,
+                "left_profile": left_profile,
+                "right_profile": right_profile,
+                "dimension_comparison": dimension,
+            },
+        )
+        apply_semantic_judgement(dimension, semantic_judgement)
+        relation = semantic_judgement["relation"]
         claim_a_id, claim_b_id = sorted(
             [left["final_claim_id"], right["final_claim_id"]]
         )
@@ -86,10 +112,10 @@ def build_cross_paper_relations(
                 "claim_a_id": claim_a_id,
                 "claim_b_id": claim_b_id,
                 "relation": relation,
-                "contradiction_type": _contradiction_type(relation, dimension),
+                "contradiction_type": semantic_judgement["contradiction_type"],
                 "explanation": _explanation(left, right, relation, dimension),
                 "dimension_comparison": dimension,
-                "model_role": "formal_semantic_cross_paper_relation_judgement",
+                "model_role": semantic_judgement["model_role"],
             }
         )
     return {"cross_paper_relations_cross_paper_relation_judgement": rows}
@@ -136,11 +162,9 @@ def _dimension_comparison(
     left: dict[str, Any],
     right: dict[str, Any],
     *,
-    entity_refs_by_claim: dict[str, set[str]],
-    evidence_by_claim: dict[str, list[dict[str, Any]]],
+    left_profile: dict[str, Any],
+    right_profile: dict[str, Any],
 ) -> dict[str, Any]:
-    left_profile = _claim_profile(left, entity_refs_by_claim, evidence_by_claim)
-    right_profile = _claim_profile(right, entity_refs_by_claim, evidence_by_claim)
     triage_hints = _candidate_triage(left_profile, right_profile)
     scope = _scope_comparison(left_profile, right_profile)
     focus = _focus_comparison(left_profile, right_profile)
@@ -150,7 +174,7 @@ def _dimension_comparison(
     population = _population_comparison(left_profile, right_profile)
     study_design = _study_design_comparison(left_profile, right_profile)
     evidence_level = _evidence_level_comparison(left_profile, right_profile)
-    same_question, boundary_reasons, hard_stops = _same_question_judgement(
+    candidate_same_question, boundary_reasons, hard_stops = _same_question_judgement(
         triage_hints=triage_hints,
         scope=scope,
         focus=focus,
@@ -180,7 +204,7 @@ def _dimension_comparison(
     )
     return {
         "candidate_pair": triage_hints["candidate_pair"],
-        "same_question": same_question,
+        "same_question": candidate_same_question,
         "question_signature": question_signature,
         "difference_reasons": difference_reasons,
         "left_direction": left_profile["direction"],
@@ -200,7 +224,9 @@ def _dimension_comparison(
         "right_support_refs": right_profile["support_refs"],
         "triage_hints": triage_hints,
         "formal_boundary": {
-            "status": "same_question" if same_question else "different_question",
+            "status": "candidate_same_question"
+            if candidate_same_question
+            else "candidate_boundary_mismatch",
             "reasons": boundary_reasons,
             "hard_stops": hard_stops,
             "scope": scope,
@@ -212,6 +238,14 @@ def _dimension_comparison(
             "study_design": study_design,
             "evidence_level": evidence_level,
             "refinement_axes": refinement_axes,
+        },
+        "semantic_judgement": {
+            "question_status": "pending",
+            "relation": "pending",
+            "judgement_reasons": [],
+            "uncertainty_flags": [],
+            "provider_route": {},
+            "decision_source": "pending",
         },
     }
 
@@ -237,7 +271,12 @@ def _claim_profile(
         | {item for item in drugs if item in _COMPARATOR_TERMS}
     )
     interventions = sorted({item for item in drugs if item not in _COMPARATOR_TERMS})
-    outcomes = _normalize_terms(claim.get("outcomes") or [])
+    outcomes = sorted(
+        {
+            *_normalize_terms(claim.get("outcomes") or []),
+            *infer_outcomes(combined_text),
+        }
+    )
     populations = _normalize_terms(claim.get("populations") or [])
     return {
         "claim_id": claim_id,
@@ -379,6 +418,10 @@ def _intervention_comparison(
         status = "class_generalization"
     elif shared_classes:
         status = "same_class_different_drug"
+    elif generalized_intervention_overlap(
+        left_profile["interventions"], right_profile["interventions"]
+    ):
+        status = "class_generalization"
     elif not left_profile["interventions"] and not right_profile["interventions"]:
         status = "underspecified_intervention"
     elif not left_profile["interventions"] or not right_profile["interventions"]:
@@ -667,7 +710,12 @@ def _explanation(
     dimension: dict[str, Any],
 ) -> str:
     formal_boundary = dimension.get("formal_boundary") or {}
+    semantic_judgement = dimension.get("semantic_judgement") or {}
     reasons = ", ".join(formal_boundary.get("reasons") or []) or "same formal question"
+    semantic_reasons = (
+        ", ".join(semantic_judgement.get("judgement_reasons") or [])
+        or "no additional semantic reasoning"
+    )
     refinement_axes = ", ".join(formal_boundary.get("refinement_axes") or []) or "none"
     if relation == "CONTRADICT":
         judgement = "make incompatible directional claims inside the same formal question boundary"
@@ -676,8 +724,9 @@ def _explanation(
     else:
         judgement = "stay aligned on the same formal question with no material boundary difference"
     return (
-        f"Relation {relation} because the pair was re-judged against formal dimensions rather than overlap scores. "
+        f"Relation {relation} because the pair followed candidate pair generation into L2 semantic relation judgment. "
         f"Question signature={dimension['question_signature']}. Boundary decision: {reasons}. "
+        f"Semantic judgement: {semantic_reasons}. "
         f"Claim A ({left.get('paper_id')}, {left.get('study_design')}, direction={dimension['left_direction']}): '{dimension['left_claim_excerpt']}'. "
         f"Claim B ({right.get('paper_id')}, {right.get('study_design')}, direction={dimension['right_direction']}): '{dimension['right_claim_excerpt']}'. "
         f"They {judgement}. Refinement axes: {refinement_axes}."

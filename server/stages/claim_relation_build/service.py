@@ -9,6 +9,9 @@ from server.stages.claim_relation_build.cross_paper_relation_judgement import (
     build_cross_paper_relations,
 )
 from server.stages.claim_relation_build.graph_construction import build_graph_outputs
+from server.stages.claim_relation_build.provider_gateway import (
+    build_claim_relation_provider_context,
+)
 
 
 class ClaimRelationBuildService:
@@ -19,6 +22,7 @@ class ClaimRelationBuildService:
         papers: list[dict[str, Any]],
         final_claim_extract_outputs: dict[str, list[dict[str, Any]]],
     ) -> dict[str, list[dict[str, Any]]]:
+        provider_context = build_claim_relation_provider_context()
         graph = build_graph_outputs(
             run_id=run_id,
             papers=papers,
@@ -45,6 +49,7 @@ class ClaimRelationBuildService:
             final_evidences=final_claim_extract_outputs[
                 "final_evidences_semantic_deduplication"
             ],
+            provider_context=provider_context,
         )
         confidence = build_confidence_outputs(
             run_id=run_id,
