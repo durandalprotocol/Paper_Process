@@ -26,7 +26,7 @@
 | `server/stages/claim_relation_build/service.py` | 修改 | relation builder 追加正式 `final_evidences_semantic_deduplication` 输入，不再只靠 claim/graph 表面字段做 relation explanation | L0 `index.md` §全局数据流；L6 `ClaimRelationBuild/index.md` §正式传递原则 | 60 | ✅ 安全 |
 | `server/stages/claim_relation_build/confidence_propagation.py` | 修改 | 删除 `_relation_weight()` 对 heuristic overlap 权重的依赖，改为只消费 relation `formal_boundary` 维度状态，并把这些 formal dimensions 写入 explanation | L3 `PSQL-Schema-Registry.md` §confidence_scores；L7 `ClaimRelationBuild-confidence-propagation.md` §核心任务/§质量要求；L5 §5.3/§8.2 | 263 | ✅ 安全 |
 | `server/stages/report_assemble/controversy_report_writing.py` | 修改 | 争议 resolution 文案改为引用 corrected relation `question_signature / difference_reasons / refinement_axes`，不再消费 heuristic `semantic_anchor / basis_evidence` | L7 `ReportAssemble-controversy-report-writing.md` §核心任务/§质量要求；L6 `ReportAssemble/index.md` §交付条件 | 160 | ✅ 安全 |
-| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v8.md` | 新增 | 记录本轮 execute 输入、改动、验证、formal ids 与 blocker 收敛状态 | AGENTS.md execute 输出要求；L0 `index.md` §文档引用规则 | 0 | ✅ 安全 |
+| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v8.md` | 新增 | 记录本轮 execute 输入、改动、验证、formal ids 与 blocker 收敛状态 | AGENTS.md execute 输出要求；L0 `index.md` §文档引用规则 | 122 | ✅ 安全 |
 
 ## 4. PRD 对齐说明
 - `cross_paper_relation_judgement.py`
@@ -57,7 +57,7 @@
   - `server/stages/claim_relation_build/service.py`：60
   - `server/stages/claim_relation_build/confidence_propagation.py`：263
   - `server/stages/report_assemble/controversy_report_writing.py`：160
-  - `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v8.md`：待提交后回填
+  - `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v8.md`：122
 - 上述 `.py` 文件均 <1000 行；最大文件 717 行，仍低于 L4 预算上限，且未引入跨层职责漂移。
 
 ## 6. 验证结果
@@ -105,7 +105,8 @@
 - 未覆盖：不提供 non-empty positive semantics，只是 negative-control 保持正确。
 
 ## 7. commit 记录
-- 待提交后回填
+- `64bf800` — `Rebuild A4-B3 relation boundary on formal dimensions`
+- `待回填` — `Record A4-B3 execute v8 evidence`
 
 ## 8. 已解决的 blocking issues
 - `A4-B3`
