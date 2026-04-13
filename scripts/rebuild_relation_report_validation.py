@@ -8,12 +8,11 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from server.core.json_io import write_json
+from server.core.settings import load_settings
 from server.core.db_runtime import connect_database
 from server.infrastructure.db.models.analysis_results import (
     analysis_results_table_specs,
-)
-from server.infrastructure.db.repositories.analysis_results import (
-    PostgresAnalysisRepository,
 )
 from server.stages.claim_relation_build.service import ClaimRelationBuildService
 from server.stages.report_assemble.service import ReportAssembleService
@@ -236,20 +235,43 @@ def main() -> None:
         final_claim_extract_outputs=final_claim_extract_outputs,
         claim_relation_outputs=claim_relation_outputs,
     )
-    analysis_repository = PostgresAnalysisRepository()
-    analysis_repository.ensure_context(args.target_run_id, source_papers)
-    analysis_repository.replace_run_outputs(
-        args.target_run_id,
+    debug_dir = load_settings().runs_root / args.target_run_id / "debug"
+    debug_dir.mkdir(parents=True, exist_ok=True)
+    validation_summary_path = write_json(
+        debug_dir / "targeted-relation-report-validation.json",
         {
-            **final_claim_extract_outputs,
-            **claim_relation_outputs,
-            **report_outputs,
+            "validation_scope": "targeted_relation_report_validation",
+            "full_acceptance_eligible": False,
+            "full_chain_authoritative_input": False,
+            "persists_authoritative_analysis_tables": False,
+            "source_run_id": args.source_run_id,
+            "target_run_id": args.target_run_id,
+            "reused_authoritative_source_outputs": [
+                "final_claims_semantic_deduplication",
+                "final_evidences_semantic_deduplication",
+                "entity_registry_claim_normalization",
+                "entity_registry_claim_links_claim_normalization",
+            ],
+            "rerun_scope": [
+                "ClaimRelationBuild",
+                "ReportAssemble",
+            ],
+            "note": (
+                "This script reuses authoritative final objects from source_run_id in memory and "
+                "only rebuilds ClaimRelationBuild -> ReportAssemble for targeted validation. "
+                "It does not persist authoritative analysis tables for target_run_id and must not "
+                "be used as full acceptance evidence."
+            ),
+            "render_only_final_report_path": report_outputs[
+                "final_reports_final_report_assembly"
+            ][0]["output_path"],
         },
     )
     payload = {
         "validation_scope": "targeted_relation_report_validation",
         "full_acceptance_eligible": False,
         "full_chain_authoritative_input": False,
+        "persists_authoritative_analysis_tables": False,
         "source_run_id": args.source_run_id,
         "target_run_id": args.target_run_id,
         "reused_authoritative_source_outputs": [
@@ -263,9 +285,10 @@ def main() -> None:
             "ReportAssemble",
         ],
         "note": (
-            "This script reuses authoritative final objects from source_run_id and only "
+            "This script reuses authoritative final objects from source_run_id in memory and only "
             "rebuilds ClaimRelationBuild -> ReportAssemble for targeted validation. "
-            "It must not be used as full acceptance evidence."
+            "It does not persist authoritative analysis tables for target_run_id and must not be "
+            "used as full acceptance evidence."
         ),
         "paper_count": len(source_papers),
         "final_claims": len(
@@ -289,6 +312,7 @@ def main() -> None:
         "final_report_path": report_outputs["final_reports_final_report_assembly"][0][
             "output_path"
         ],
+        "validation_summary_path": str(validation_summary_path),
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
 

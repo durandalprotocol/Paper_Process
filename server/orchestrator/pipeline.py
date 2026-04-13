@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -304,9 +305,31 @@ class ArchitectAdditionPipeline:
             debug_dir / "analysis-snapshot.json", analysis_snapshot
         )
         final_report = report_outputs["final_reports_final_report_assembly"][0]
+        run_links = [
+            row
+            for row in upstream_snapshot.get("run_paper_links_paper_retrieval", [])
+            if str(row.get("run_id") or "") == run_id
+            and str(row.get("paper_id") or "") in current_paper_ids
+        ]
+        content_rows = {
+            str(row.get("paper_id") or ""): row
+            for row in upstream_snapshot.get("paper_contents_content_acquisition", [])
+            if str(row.get("paper_id") or "") in current_paper_ids
+        }
+        content_status_counts = Counter(
+            str(row.get("content_status") or "unknown") for row in run_links
+        )
+        source_basis_counts = Counter(
+            str(row.get("source_basis") or "unknown") for row in run_links
+        )
+        parse_status_counts = Counter(
+            str(row.get("parse_status") or "unknown") for row in run_links
+        )
         return {
             "run_id": run_id,
             "query": query,
+            "validation_scope": "full_chain_authoritative_run",
+            "full_chain_authoritative_input": True,
             "matched_papers": upstream_result["matched_papers"],
             "paper_ids": upstream_result["paper_ids"],
             "retrieved_papers": [
@@ -317,6 +340,31 @@ class ArchitectAdditionPipeline:
                 }
                 for row in papers
             ],
+            "upstream_authoritative_input_summary": {
+                "source_basis_counts": dict(source_basis_counts),
+                "content_status_counts": dict(content_status_counts),
+                "parse_status_counts": dict(parse_status_counts),
+                "paper_level": [
+                    {
+                        "paper_id": row["paper_id"],
+                        "pmid": papers_by_id.get(row["paper_id"], {}).get("pmid"),
+                        "title": papers_by_id.get(row["paper_id"], {}).get("title"),
+                        "source_basis": row.get("source_basis"),
+                        "content_status": row.get("content_status"),
+                        "parse_status": row.get("parse_status"),
+                        "provider": content_rows.get(row["paper_id"], {}).get(
+                            "provider"
+                        ),
+                        "pdf_object_key_present": bool(
+                            content_rows.get(row["paper_id"], {}).get("pdf_object_key")
+                        ),
+                    }
+                    for row in sorted(
+                        run_links,
+                        key=lambda item: int(item.get("retrieval_rank") or 0),
+                    )
+                ],
+            },
             "authority_tables": table_names(),
             "structured_table_counts": self.structured_repository.count_rows_by_table(
                 run_id
