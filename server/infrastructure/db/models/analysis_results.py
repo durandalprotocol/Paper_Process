@@ -20,6 +20,27 @@ class AnalysisTableSpec:
 def analysis_results_table_specs() -> tuple[AnalysisTableSpec, ...]:
     return (
         AnalysisTableSpec(
+            "paper_profiles_document_typing",
+            "phase1",
+            "paper_profiles_document_typing",
+            "paper_profile_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "merged_claims_merge_refinement",
+            "phase1",
+            "merged_claims_merge_refinement",
+            "merged_claim_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "normalized_claims_claim_normalization",
+            "phase1",
+            "normalized_claims_claim_normalization",
+            "normalized_claim_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
             "review_recalls_review_application",
             "phase1",
             "review_recalls_review_application",

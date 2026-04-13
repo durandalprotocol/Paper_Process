@@ -8,6 +8,36 @@ from uuid import uuid4
 from server.stages.final_claim_extract.wide_recall import split_claim_candidates
 
 
+_SPLIT_PARENT_NOTE_PREFIX = "atomization_parent_for:"
+_ATOMIZED_FROM_PARENT_NOTE_PREFIX = "atomized_from_parent:"
+
+
+def is_split_parent_claim(row: dict[str, Any]) -> bool:
+    for note in row.get("validation_notes") or []:
+        if str(note).startswith(_SPLIT_PARENT_NOTE_PREFIX):
+            return True
+    return False
+
+
+def detect_parallel_claim_bundle(claim_text: str) -> bool:
+    text = " ".join(str(claim_text or "").strip().split())
+    if len(text.split()) < 12:
+        return False
+    if len(_split_parallel_claim_bundle(text)) > 1:
+        return True
+    comma_count = text.count(",")
+    conjunction_count = len(re.findall(r"\b(?:and|or)\b", text, flags=re.IGNORECASE))
+    if comma_count < 2 or conjunction_count < 1:
+        return False
+    return bool(
+        re.search(
+            r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|focus on|include|recommend|recommended|emphasize|prioritize|provide|providing|promote|maintain|avoid|reduce|improve|management of|control of|cessation of|use of)\b",
+            text,
+            flags=re.IGNORECASE,
+        )
+    )
+
+
 def build_claim_normalization_outputs(
     *,
     run_id: str,
@@ -79,6 +109,8 @@ def build_claim_normalization_outputs(
         )
         normalized_claims.extend(normalized_rows)
         for normalized_row in normalized_rows:
+            if is_split_parent_claim(normalized_row):
+                continue
             for mention in _select_mentions_for_fragment(
                 claim_mentions=claim_mentions,
                 claim_text=normalized_row["claim_text"],
@@ -231,11 +263,46 @@ def _build_normalized_claim_rows(
     evidence_level: str,
 ) -> list[dict[str, Any]]:
     atomized_claim_texts = _atomize_claim_text(str(raw_claim["claim_text"]))
-    split_root = str(uuid4()) if len(atomized_claim_texts) > 1 else None
-    normalized_claim_ids = [str(uuid4()) for _ in atomized_claim_texts]
+    parent_normalized_claim_id = str(uuid4()) if len(atomized_claim_texts) > 1 else None
+    child_normalized_claim_ids = [str(uuid4()) for _ in atomized_claim_texts]
     rows: list[dict[str, Any]] = []
+    if parent_normalized_claim_id:
+        rows.append(
+            {
+                "normalized_claim_id": parent_normalized_claim_id,
+                "run_id": run_id,
+                "merged_claim_id": merged_claim_id,
+                "claim_text": str(raw_claim["claim_text"]),
+                "claim_type": raw_claim["claim_type"],
+                "direction": raw_claim["direction"],
+                "strength": "moderate"
+                if raw_claim["sig_flag"] == "reported"
+                else "low",
+                "sig_flag": raw_claim["sig_flag"],
+                "evidence_level": evidence_level,
+                "study_design": _study_design(str(raw_claim["claim_text"])),
+                "exact_quote": str(raw_claim["claim_text"]),
+                "drugs": [],
+                "outcomes": [],
+                "populations": [],
+                "source_papers": [raw_claim["paper_id"]],
+                "l1_raw_claim_ids": [raw_claim["raw_claim_id"]],
+                "conflict_notes": [],
+                "validation_notes": [
+                    f"atomized_from_raw_claim:{raw_claim['raw_claim_id']}",
+                    f"{_SPLIT_PARENT_NOTE_PREFIX}{','.join(child_normalized_claim_ids)}",
+                ],
+                "split_from": None,
+                "split_siblings": child_normalized_claim_ids,
+                "normalization_uncertain": False,
+                "raw_claim_id": raw_claim["raw_claim_id"],
+                "paper_id": raw_claim["paper_id"],
+                "provider_tier": raw_claim.get("provider_tier"),
+                "section_type": raw_claim.get("section_type"),
+            }
+        )
     for normalized_claim_id, claim_text in zip(
-        normalized_claim_ids, atomized_claim_texts
+        child_normalized_claim_ids, atomized_claim_texts
     ):
         fragment_mentions = _select_mentions_for_fragment(
             claim_mentions=claim_mentions,
@@ -276,13 +343,18 @@ def _build_normalized_claim_rows(
                 "l1_raw_claim_ids": [raw_claim["raw_claim_id"]],
                 "conflict_notes": [],
                 "validation_notes": (
-                    [f"atomized_from_raw_claim:{raw_claim['raw_claim_id']}"]
-                    if split_root
+                    [
+                        f"atomized_from_raw_claim:{raw_claim['raw_claim_id']}",
+                        f"{_ATOMIZED_FROM_PARENT_NOTE_PREFIX}{parent_normalized_claim_id}",
+                    ]
+                    if parent_normalized_claim_id
                     else []
                 ),
-                "split_from": split_root,
+                "split_from": parent_normalized_claim_id,
                 "split_siblings": [
-                    item for item in normalized_claim_ids if item != normalized_claim_id
+                    item
+                    for item in child_normalized_claim_ids
+                    if item != normalized_claim_id
                 ],
                 "normalization_uncertain": False,
                 "raw_claim_id": raw_claim["raw_claim_id"],
@@ -298,8 +370,15 @@ def _atomize_claim_text(claim_text: str) -> list[str]:
     fragments = split_claim_candidates(claim_text)
     atomized: list[str] = []
     for fragment in fragments:
-        atomized.extend(_split_on_multi_assertion_connectors(fragment))
+        for connector_fragment in _split_on_multi_assertion_connectors(fragment):
+            parallel_fragments = _split_parallel_claim_bundle(connector_fragment)
+            if _parallel_fragments_are_publishable(parallel_fragments):
+                atomized.extend(parallel_fragments)
+            else:
+                atomized.append(connector_fragment)
     cleaned = [item.strip(" .;") for item in atomized if item.strip(" .;")]
+    if len(cleaned) > 1 and not _atomic_fragments_are_publishable(cleaned):
+        return [claim_text.strip()]
     return cleaned or [claim_text.strip()]
 
 
@@ -318,6 +397,206 @@ def _split_on_multi_assertion_connectors(claim_text: str) -> list[str]:
     if any(len(item.split()) < 6 for item in parts):
         return [text]
     return parts
+
+
+def _split_parallel_claim_bundle(claim_text: str) -> list[str]:
+    text = " ".join(claim_text.strip().split())
+    if len(text.split()) < 12:
+        return []
+    comma_count = text.count(",")
+    conjunction_count = len(re.findall(r"\b(?:and|or)\b", text, flags=re.IGNORECASE))
+    if comma_count == 0 and conjunction_count < 2:
+        return []
+    prefix_match = re.match(
+        r"^(?P<prefix>.+?\b(?:focus on|focus|include|includes|including|recommend|recommended|emphasize|emphasizes|prioritize|prioritizes|provide|providing|promote|promoting|maintain|maintaining|avoid|avoiding|reduce|reducing|improve|improving|management of|control of|cessation of|use of)\b)\s+(?P<items>.+)$",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if prefix_match:
+        prefix = prefix_match.group("prefix").strip()
+        raw_items = _parse_parallel_items(prefix_match.group("items"))
+        expanded_items = _expand_parallel_items(raw_items)
+        if len(expanded_items) > 1 and not _looks_like_recommendation_metadata_bundle(
+            prefix=prefix,
+            items=expanded_items,
+        ):
+            return [f"{prefix} {item}".strip(" .;") for item in expanded_items]
+    return []
+
+
+def _atomic_fragments_are_publishable(fragments: list[str]) -> bool:
+    if len(fragments) <= 1:
+        return False
+    return all(_atomic_fragment_is_publishable(fragment) for fragment in fragments)
+
+
+def _atomic_fragment_is_publishable(fragment: str) -> bool:
+    cleaned = fragment.strip(" .;")
+    if len(cleaned.split()) < 6:
+        return False
+    if re.match(r"^(?:and|or)\b", cleaned, flags=re.IGNORECASE):
+        return False
+    if re.match(
+        r"^(?:therefore|thus|however|consequently|in conclusion|to further reduce|also)\b\s+(?:is|are|was|were|should|must|may|can|could|would|will|has|have|had)\b",
+        cleaned,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if re.search(
+        r"\b(?:Continued\)|In summary, this prospective observational cohort study reveals)\b",
+        cleaned,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    if not re.search(
+        r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|recommend|recommended|suggest|suggests|show|shows|improve|improves|reduce|reduces|increase|increases|decrease|decreases|target|targets|focus|focused|avoid|avoided|achieve|achieves|associated)\b",
+        cleaned,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    return True
+
+
+def _parallel_fragments_are_publishable(fragments: list[str]) -> bool:
+    if len(fragments) <= 1:
+        return False
+    dangling_endings = {
+        "and",
+        "or",
+        "of",
+        "to",
+        "for",
+        "with",
+        "by",
+        "dietary",
+        "aggressive",
+    }
+    malformed_pattern = re.compile(
+        r"\b(?:management|control|cessation|use)\s+of\s+(?:management|control|cessation|use)\s+of\b",
+        flags=re.IGNORECASE,
+    )
+    for fragment in fragments:
+        cleaned = fragment.strip(" .;")
+        if len(cleaned.split()) < 6:
+            return False
+        first_word = cleaned.split()[0].lower()
+        last_word = cleaned.split()[-1].lower()
+        if first_word in {"and", "or"} or last_word in dangling_endings:
+            return False
+        if malformed_pattern.search(cleaned):
+            return False
+    return True
+
+
+def _looks_like_recommendation_metadata_bundle(
+    *, prefix: str, items: list[str]
+) -> bool:
+    metadata_pattern = re.compile(
+        r"\b(?:guideline|recommendation|level of evidence|class\s+[ivx]+|ada|acc/a?ha|aace|acp|grade\s+[a-e]|[a-e]-level)\b",
+        flags=re.IGNORECASE,
+    )
+    if metadata_pattern.search(prefix):
+        return True
+    return sum(1 for item in items if metadata_pattern.search(item)) >= 1
+
+
+def _parse_parallel_items(items_text: str) -> list[str]:
+    text = items_text.strip(" .;")
+    if not text:
+        return []
+    text = re.sub(r"\s+(?:and|or)\s+", ", ", text, count=1, flags=re.IGNORECASE)
+    items = []
+    for item in text.split(","):
+        cleaned = re.sub(r"^(?:and|or)\s+", "", item.strip(" .;"), flags=re.IGNORECASE)
+        if cleaned:
+            items.append(cleaned)
+    return items if len(items) > 1 else []
+
+
+def _expand_parallel_items(items: list[str]) -> list[str]:
+    expanded: list[str] = []
+    inherited_prefix = ""
+    for item in items:
+        current = item.strip(" .;")
+        if not current:
+            continue
+        inferred_prefix = _shared_item_prefix(current)
+        if inferred_prefix:
+            inherited_prefix = inferred_prefix
+        elif inherited_prefix and not _looks_like_self_contained_item(current):
+            current = f"{inherited_prefix} {current}".strip()
+        expanded.extend(_split_compound_item(current, inherited_prefix))
+    unique_items: list[str] = []
+    seen: set[str] = set()
+    for item in expanded:
+        normalized = item.strip(" .;")
+        if not normalized:
+            continue
+        key = normalized.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique_items.append(normalized)
+    return unique_items
+
+
+def _shared_item_prefix(item: str) -> str:
+    match = re.search(
+        r"(?P<prefix>(?:aggressive\s+)?(?:management|control|cessation|use|monitoring|reduction)\s+of)\s+.+$",
+        item,
+        flags=re.IGNORECASE,
+    )
+    if match:
+        return match.group("prefix").strip()
+    return ""
+
+
+def _looks_like_self_contained_item(item: str) -> bool:
+    lowered = item.lower()
+    return bool(
+        re.search(
+            r"\b(?:focus|include|recommend|emphasize|prioritize|provide|promote|maintain|avoid|reduce|improve|management of|control of|cessation of|use of|providing|should|must|may|can|could|would|will|is|are|was|were|has|have|had)\b",
+            lowered,
+        )
+    )
+
+
+def _split_compound_item(item: str, inherited_prefix: str) -> list[str]:
+    text = item.strip(" .;")
+    if not text:
+        return []
+    head_match = re.match(
+        r"^(?P<left>.+?)\s+and\s+(?P<right>.+?)\s+(?P<head>counseling|control|management|therapy|monitoring|screening)$",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if head_match:
+        return [
+            f"{head_match.group('left')} {head_match.group('head')}",
+            f"{head_match.group('right')} {head_match.group('head')}",
+        ]
+    if inherited_prefix and inherited_prefix.lower().endswith(" of"):
+        pieces = [
+            part.strip() for part in re.split(r"\s+(?:and|or)\s+", text) if part.strip()
+        ]
+        if len(pieces) > 1 and all(" " not in part for part in pieces):
+            return [f"{inherited_prefix} {part}" for part in pieces]
+    verb_prefix_match = re.match(
+        r"^(?P<prefix>.+?\b(?:provide|providing|use|using|recommend|recommended|include|including)\b)\s+(?P<items>.+)$",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if verb_prefix_match:
+        pieces = [
+            part.strip()
+            for part in re.split(r"\s+(?:and|or)\s+", verb_prefix_match.group("items"))
+            if part.strip()
+        ]
+        if len(pieces) > 1:
+            return [
+                f"{verb_prefix_match.group('prefix').strip()} {part}" for part in pieces
+            ]
+    return [text]
 
 
 def _select_mentions_for_fragment(

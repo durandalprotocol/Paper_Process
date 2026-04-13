@@ -4,7 +4,11 @@ from collections import defaultdict
 from typing import Any
 from uuid import uuid4
 
-from server.stages.final_claim_extract.claim_normalization import _atomize_claim_text
+from server.stages.final_claim_extract.claim_normalization import (
+    _atomize_claim_text,
+    detect_parallel_claim_bundle,
+    is_split_parent_claim,
+)
 
 
 def build_review_outputs(
@@ -33,6 +37,8 @@ def build_review_outputs(
     context_claims: list[dict[str, Any]] = []
     context_evidences: list[dict[str, Any]] = []
     for normalized in normalized_claims:
+        if is_split_parent_claim(normalized):
+            continue
         normalized_claim_id = normalized["normalized_claim_id"]
         raw_claim_id = normalized["raw_claim_id"]
         profile = profile_by_paper.get(normalized["paper_id"], {})
@@ -491,10 +497,14 @@ def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
     split_from = normalized.get("split_from")
     split_siblings = list(normalized.get("split_siblings") or [])
     has_split_lineage = bool(split_from or split_siblings)
+    bundle_detected = (
+        detect_parallel_claim_bundle(claim_text) or len(candidate_fragments) > 1
+    )
+    requires_split_lineage = bundle_detected
     return {
-        "is_atomic": is_atomic,
-        "ready_for_final": is_atomic,
-        "requires_split_lineage": has_split_lineage,
+        "is_atomic": is_atomic and (not bundle_detected or has_split_lineage),
+        "ready_for_final": is_atomic and (not bundle_detected or has_split_lineage),
+        "requires_split_lineage": requires_split_lineage,
         "has_split_lineage": has_split_lineage,
         "detail": {
             "candidate_fragments": candidate_fragments,
@@ -502,6 +512,7 @@ def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
             "citation_marker_count": citation_marker_count,
             "split_from": split_from,
             "split_siblings": split_siblings,
+            "bundle_detected": bundle_detected,
         },
     }
 
@@ -511,10 +522,18 @@ def _transformation_actions(normalized: dict[str, Any]) -> list[dict[str, Any]]:
     split_siblings = list(normalized.get("split_siblings") or [])
     if not split_from and not split_siblings:
         return []
+    child_claim_ids = [split_from] if split_from else []
+    child_claim_ids.extend(
+        [normalized.get("normalized_claim_id")]
+        if normalized.get("normalized_claim_id")
+        else []
+    )
+    child_claim_ids.extend(split_siblings)
     return [
         {
             "action": "split",
             "split_from": split_from,
             "split_siblings": split_siblings,
+            "child_claim_ids": [item for item in child_claim_ids if item != split_from],
         }
     ]
