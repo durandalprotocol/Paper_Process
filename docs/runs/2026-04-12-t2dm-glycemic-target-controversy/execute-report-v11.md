@@ -75,7 +75,7 @@
 - 覆盖 PRD：L7 `PluginPreprocess-asset-normalization.md` §失败处理与恢复；L7 `PaperParse-mineru-structured-extraction.md` §核心任务 1。
 
 ## 7. commit 记录
-- 待本轮提交。
+- `7056933` — `Restore authoritative topic acceptance run`
 
 ## 8. 已解决的 blocking issues
 - `A4-B4`
