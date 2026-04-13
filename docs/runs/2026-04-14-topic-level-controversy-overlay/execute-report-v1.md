@@ -25,7 +25,7 @@
 | `server/stages/report_assemble/topic_tension_writing.py` | 新增 | 把 derived topic groups 渲染成 final report 的 additive section 与 refs | L4 §总体约束 2；L7 `ReportAssemble-final-report-assembly.md` §核心任务 5/6 | 81 | ✅ 安全 |
 | `server/stages/report_assemble/service.py` | 修改 | 在 formal controversy build 之后、final report 之前接入 derived topic group build | L6 `ReportAssemble/index.md` §阶段职责/§正式传递原则 | 119 | ✅ 安全 |
 | `server/stages/report_assemble/final_report_assembly.py` | 修改 | executive summary 增加 `topic tension groups: N`；final report 增加 `## Topic-level tensions` derived overlay section | L7 `ReportAssemble-final-report-assembly.md` §核心任务 1/4/5；L5 §7.1/§8.1 | 251 | ✅ 安全 |
-| `docs/runs/2026-04-14-topic-level-controversy-overlay/execute-report-v1.md` | 新增 | 记录本轮 PRD 对齐、验证、commit 与风险 | AGENTS.md execute 输出要求 | 待回填 | ✅ 安全 |
+| `docs/runs/2026-04-14-topic-level-controversy-overlay/execute-report-v1.md` | 新增 | 记录本轮 PRD 对齐、验证、commit 与风险 | AGENTS.md execute 输出要求 | 113 | ✅ 安全 |
 
 ## 4. PRD 对齐说明
 - `cross_paper_relation_judgement.py`
@@ -94,7 +94,7 @@
 - 未覆盖：不证明 relation label 本体准确性，audit 仍需按 L5 §4.1 逐对抽查。
 
 ## 8. commit 记录
-- 待回填：`COMMIT_HASH_PENDING` — `COMMIT_MESSAGE_PENDING`
+- `6f1f179` — `Add derived topic-level tension overlay`
 
 ## 9. 已解决的 blocking issues
 - 无上轮 carried-forward blocker。
