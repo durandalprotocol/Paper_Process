@@ -5,6 +5,9 @@ from typing import Any
 from uuid import uuid4
 
 from server.core.settings import load_settings
+from server.stages.report_assemble.topic_tension_writing import (
+    build_topic_tension_sections,
+)
 
 
 def build_final_report(
@@ -19,6 +22,7 @@ def build_final_report(
     final_claims: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
+    topic_groups: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
     report_id = str(uuid4())
     settings = load_settings()
@@ -46,15 +50,20 @@ def build_final_report(
             start=1,
         )
     }
-    lines = [
-        f"# Final report for {run_id}",
-        "",
-        "## Executive summary",
+    executive_summary_lines = [
         f"- papers: {len(papers)}",
         f"- final claims: {len(final_claims)}",
         f"- final evidences: {len(final_evidences)}",
         f"- controversy clusters: {len(controversies)}",
+        f"- topic tension groups: {len(topic_groups)}",
         "- note: every listed claim section carries claim/evidence/paper refs for audit back-linking.",
+        "- note: topic-level tensions are derived overlay only and never rewrite formal controversy clusters.",
+    ]
+    lines = [
+        f"# Final report for {run_id}",
+        "",
+        "## Executive summary",
+        *executive_summary_lines,
         "",
         "## Cluster summaries",
     ]
@@ -72,7 +81,7 @@ def build_final_report(
             "section_type": "executive_summary",
             "section_order": 1,
             "title": "Executive summary",
-            "body": "\n".join(lines[3:8]),
+            "body": "\n".join(executive_summary_lines),
             "refs": {
                 "paper_ids": sorted(paper_by_id),
                 "final_claim_ids": [row["final_claim_id"] for row in final_claims],
@@ -80,6 +89,7 @@ def build_final_report(
                     row["final_evidence_id"] for row in final_evidences
                 ],
                 "cluster_ids": [row["cluster_id"] for row in clusters],
+                "topic_group_count": len(topic_groups),
             },
         }
     )
@@ -210,6 +220,13 @@ def build_final_report(
                     },
                 }
             )
+    topic_lines, topic_sections = build_topic_tension_sections(
+        report_id=report_id,
+        start_order=700,
+        topic_groups=topic_groups,
+    )
+    lines.extend([*topic_lines, ""])
+    section_rows.extend(topic_sections)
     full_report = "\n".join(lines).strip() + "\n"
     output_path = report_dir / "final_report.txt"
     output_path.write_text(full_report, encoding="utf-8")
@@ -219,12 +236,13 @@ def build_final_report(
             {
                 "report_id": report_id,
                 "run_id": run_id,
-                "executive_summary": "\n".join(lines[3:8]),
+                "executive_summary": "\n".join(executive_summary_lines),
                 "full_report": full_report,
                 "output_path": str(output_path),
                 "matrix_ref": {
                     "row_count": len(matrix_rows),
                     "cluster_rank": cluster_rank,
+                    "topic_overlay": {"group_count": len(topic_groups)},
                 },
                 "degraded": degraded,
                 "degradation_reason": degradation_reason,

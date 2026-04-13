@@ -13,6 +13,9 @@ from server.stages.report_assemble.final_report_assembly import build_final_repo
 from server.stages.report_assemble.representative_claim_writing import (
     build_cluster_details,
 )
+from server.stages.report_assemble.topic_group_building import (
+    build_topic_tension_groups,
+)
 
 
 class ReportAssembleService:
@@ -80,6 +83,18 @@ class ReportAssembleService:
                 "final_evidences_semantic_deduplication"
             ],
         )
+        topic_groups = build_topic_tension_groups(
+            run_id=run_id,
+            clusters=clusters["claim_clusters_claim_cluster_building"],
+            cluster_members=clusters["cluster_members"],
+            cluster_details=details["cluster_details_representative_claim_writing"],
+            relations=claim_relation_outputs[
+                "cross_paper_relations_cross_paper_relation_judgement"
+            ],
+            final_claims=final_claim_extract_outputs[
+                "final_claims_semantic_deduplication"
+            ],
+        )
         report = build_final_report(
             run_id=run_id,
             papers=papers,
@@ -99,5 +114,6 @@ class ReportAssembleService:
             confidence_scores=claim_relation_outputs[
                 "confidence_scores_confidence_propagation"
             ],
+            topic_groups=topic_groups,
         )
         return {**clusters, **details, **matrix, **controversies, **report}
