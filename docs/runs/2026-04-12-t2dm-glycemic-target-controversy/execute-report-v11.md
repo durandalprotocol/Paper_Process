@@ -1,93 +1,105 @@
 # execute-report-v11
 
 ## 1. 输入来源
-- diagnosis：`docs/runs/2026-04-12-t2dm-glycemic-target-controversy/diagnosis-report-v10.md`
-- audit：`docs/runs/2026-04-12-t2dm-glycemic-target-controversy/audit-report-v10.md`
-- 上轮 execute：`docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v10.md`
+- diagnosis：`/home/porter/codebase/paper/paper_process/docs/runs/2026-04-12-t2dm-glycemic-target-controversy/diagnosis-report-v10.md`
+- audit：`/home/porter/codebase/paper/paper_process/docs/runs/2026-04-12-t2dm-glycemic-target-controversy/audit-report-v10.md`
+- 上轮 execute：`/home/porter/codebase/paper/paper_process/docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v10.md`
 - runtime：`.opencode/runtime/current-phase.json`
-- 本轮目标：关闭唯一 blocker `A4-B4`；优先修 `PaperIntake / ContentAcquisition` 与 parse reuse 边界，明确 `scripts/rebuild_relation_report_validation.py` 只是 targeted validation，并给出当前主题的 authoritative positive full-chain run。
+- 用户目标：修复 `A4-B4`；优先补当前主题上游 authoritative input，明确把 `scripts/rebuild_relation_report_validation.py` 降格为 targeted validation，并给出真正可审计的 authoritative positive run。
 
 ## 2. PRD 约束确认
-- L0 `index.md` §全局正式原则/§全局数据流：正式 acceptance 只能来自同一 run 的 DB authoritative object 链，不能用 `runs/` 或 synthetic rebuild 替代。
-- L4 `static-file-tree.md` §总体约束 1/2、§5 runs 与 docs 层：变更继续留在 `server/stages/`、`server/infrastructure/clients/`、`server/orchestrator/`、`scripts/`；`scripts/rebuild_relation_report_validation.py` 只能是 targeted validation 工具。
-- L5 `acceptance-standards.md` 总则、§0.5、§7.1、§7.2、§8.2、§8.4：final gate 不放宽；full acceptance 必须由当前 run authoritative `final_claims -> relation -> report` 证明。
-- L6 `PaperIntake/index.md` §阶段职责/§放行条件：每篇 paper 必须明确区分 `full_text_ready`、`abstract_only_ready` 或失败态，并与资产真实状态一致。
-- L7 `PaperIntake-content-acquisition.md` §核心任务 1-5/§质量要求：PMC/OA/PDF 获取必须真实执行；fallback 必须可解释，不能把 provider 失败伪装成“论文只有摘要”。
-- L7 `PluginPreprocess-asset-normalization.md` §核心任务 1-5/§失败处理与恢复：parse reuse 必须基于真实 bundle 完整性与 authority，不得把 abstract stub 当作 full-text parse reuse。
-- L7 `PaperParse-mineru-structured-extraction.md` §核心任务 1/§失败处理与恢复：只有 `full_text_ready + 真实 PDF` 才能进入正式 parse；单 paper parse 失败应落显式失败态，不应把整轮 topic 直接伪装成 abstract-only。
-- L6 `FinalClaimExtract/index.md` §正式传递原则 + L7 `FinalClaimExtract-review-application.md` / `FinalClaimExtract-semantic-deduplication.md`：下游只消费当前 run 的 authoritative `final_claims/final_evidences/entity_*`；不放宽 gate，不把 reviewed/context 直接喂下游。
-- L6 `ClaimRelationBuild/index.md` / `ReportAssemble/index.md` §正式传递原则：当前主题 positive evidence 必须来自同一 run 的 `final_claims -> relations -> confidence -> clusters -> matrix -> controversy -> final_report`。
+- L0 `human_input_doc/2026-04-01-architect-addition/index.md` §全局正式原则/§全局数据流：full acceptance 必须来自同一 run 的正式对象链，`runs/` 只做调试副本。
+- L1 `shared-semantics.md` §当前正式集合语义/§禁止混淆：`final_claims` 是 authoritative final set，不能拿 targeted validation 或其他旁路对象偷换。
+- L2 `object-lifecycle-table.md` §PaperIntake/§FinalClaimExtract/§ClaimRelationBuild/§ReportAssemble：`paper_contents_content_acquisition` 是上游正式内容状态对象；`final_claims_semantic_deduplication -> cross_paper_relations -> final_reports` 是正式链路。
+- L3 `PSQL-Schema-Registry.md` §`paper_contents_content_acquisition`、§`run_paper_links_paper_retrieval`、§`final_reports_final_report_assembly`：audit 必须能看到 `source_basis / fetch_status / pdf_object_key` 与正式 report 对象的一致状态。
+- L4 `static-file-tree.md` §总体约束 1/3、§5 runs 与 docs 层：脚本继续留在 `scripts/`；`runs/` 只保留 targeted validation summary/report 渲染，不承接 authoritative analysis tables。
+- L5 `acceptance-standards.md` 总则、§0.5、§7.1、§7.2、§8.2、§8.4：warning 或 targeted validation 不能替代 full acceptance；full report 必须来自真实 current run active set。
+- L6 `PaperIntake/index.md` §阶段职责/§放行条件：每篇论文必须明确区分 `full_text_ready`、`abstract_only_ready` 或失败态。
+- L7 `PaperIntake/PaperIntake-content-acquisition.md` §核心任务/§幂等设计/§质量要求：`paper_contents_content_acquisition` 与 `run_paper_links_paper_retrieval` 必须真实回写 `source_basis/content_status`，且 fallback 必须可解释。
+- L7 `PaperParse/PaperParse-mineru-structured-extraction.md` §核心任务 1、§失败处理与恢复：只有 `full_text_ready + 真实 PDF` 才能进入 parse；abstract-only 路径应明确是 `not_applicable`。
 
 ## 3. 改动清单
 
 | 文件路径 | 改动类型 | 改动摘要 | PRD 依据 | 当前行数 | 行数预算状态 |
 |---|---|---|---|---:|---|
-| `server/stages/paper_intake/content_acquisition.py` | 新增 | 新增正式 ContentAcquisition：PMC 映射、PMC PDF 获取、OA/DOI 落地页 PDF fallback、existing full-text asset reuse | L7 `PaperIntake-content-acquisition.md` §核心任务 1-5/§质量要求 | 289 | ✅ 安全 |
-| `server/infrastructure/clients/pmc_client.py` | 新增 | 新增 PMC mapping/PDF client，显式记录 PMC fetch 失败而非静默冒充 abstract-only 原因 | L7 `PaperIntake-content-acquisition.md` §核心任务 1-3；L7 `PaperParse-mineru-structured-extraction.md` §失败处理与恢复 | 117 | ✅ 安全 |
-| `server/infrastructure/clients/open_access_pdf_client.py` | 新增 | 新增 DOI/OA landing page PDF fallback client，让当前主题真实 run 不再默认全靠 PMC 成败 | L7 `PaperIntake-content-acquisition.md` §核心任务 2-3/§质量要求 | 125 | ✅ 安全 |
-| `server/stages/paper_intake/service.py` | 修改 | 把 retrieval seed 与 ContentAcquisition 终态拆开，run link/content record 以 acquisition authoritative 结果回写 | L6 `PaperIntake/index.md` §阶段职责/§放行条件；L7 `PaperIntake-content-acquisition.md` §数据流 | 125 | ✅ 安全 |
-| `server/stages/plugin_preprocess/service.py` | 修改 | 禁止把旧 `abstract_stub` parse bundle 当作 full-text reuse；full-text paper 必须 rerun real parse | L7 `PluginPreprocess-asset-normalization.md` §核心任务 1-5/§失败处理与恢复；L7 `PaperParse-mineru-structured-extraction.md` §核心任务 1 | 266 | ✅ 安全 |
-| `server/stages/paper_parse/service.py` | 修改 | 移除 abstract-stub 旁路，abstract-only paper 只落 `not_applicable/missing_pdf`，不再伪造 parse authority | L7 `PaperParse-mineru-structured-extraction.md` §核心任务 1/§失败处理与恢复 | 220 | ✅ 安全 |
-| `server/orchestrator/pipeline.py` | 修改 | 允许单 paper parse 失败显式落 `parse_failed` 并继续 run，避免一篇 parse 失败阻断整轮 authoritative object 生成 | L7 `PaperParse-mineru-structured-extraction.md` §失败处理与恢复；L0 `index.md` §全局数据流 | 334 | ✅ 安全 |
-| `server/orchestrator/entrypoint.py` | 修改 | 增加 `--retrieval-source` / `--paper-ids-file`，支持未来 acceptance dataset 全链路 run，但不改变当前主题正向证据边界 | L5 `acceptance-standards.md` §8.2；diagnosis-v10 group_3 | 97 | ✅ 安全 |
-| `scripts/rebuild_relation_report_validation.py` | 修改 | 输出显式标记 `validation_scope=targeted_relation_report_validation`、`full_acceptance_eligible=false`、`full_chain_authoritative_input=false` | L0 `index.md` §数据库是唯一正式转递源；L4 `static-file-tree.md` §5 runs 与 docs 层；L5 `acceptance-standards.md` §8.2 | 297 | ✅ 安全 |
-| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v11.md` | 新增 | 记录本轮 PRD 对齐、真实运行证据、commit 与 blocker 收敛状态 | AGENTS.md execute 输出要求 | 0 | ✅ 安全 |
+| `scripts/rebuild_relation_report_validation.py` | 修改 | 将 synthetic rebuild 固定为 in-memory targeted validation：不再为 target run 落正式 analysis tables，只写 debug summary 并显式标注不可用于 full acceptance | L0 `index.md` §全局正式原则；L4 `static-file-tree.md` §5 runs 与 docs 层；L5 `acceptance-standards.md` 总则/§8.2 | 321 | ✅ 安全 |
+| `server/orchestrator/pipeline.py` | 修改 | 为 `run-topic` 输出增加 `validation_scope=full_chain_authoritative_run` 与 `upstream_authoritative_input_summary`，让 audit 直接看到当前主题 authoritative input 的 `source_basis/content_status/parse_status` 分布 | L6 `PaperIntake/index.md` §放行条件；L7 `PaperIntake-content-acquisition.md` §核心任务 4-5/§质量要求；L0 `index.md` §全局数据流 | 382 | ✅ 安全 |
+| `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v11.md` | 新增 | 记录本轮 A4-B4 修复边界、真实验证、positive authoritative run 证据与 commit | AGENTS.md execute 输出要求 | 95 | ✅ 安全 |
 
 ## 4. PRD 对齐说明
-- `ContentAcquisition` 相关改动：把 retrieval seed 的 `source_basis=abstract_only` 初始默认值与正式 content acquisition 终态分离；先尝试 PMC，再尝试 OA/DOI landing page PDF，再明确落 `abstract_only_ready`。这样满足 L7 `PaperIntake-content-acquisition.md` 对“全文优先、fallback 可解释”的要求，并让当前主题 run 不再因为默认 seed 而全部落成 abstract-only。
-- `PluginPreprocess` / `PaperParse` 相关改动：旧 abstract stub parse bundle 即使结构上“完整”，也不是 L7 `PaperParse-mineru-structured-extraction.md` 要求的 full-text parse authority；因此本轮把它降格为不可复用输入，full-text paper 必须走真实 MinerU parse。与此同时移除 abstract-stub parse 旁路，避免把 abstract-only 路径伪装成完整 parse authority。
-- `pipeline.py` 改动：PRD 允许单 paper parse 失败显式留痕，但不要求整轮 run 直接崩溃。本轮选择继续处理其他 paper，并把失败留在 `parse_failed/failed` 路径；`PRD 未约束此项` 的具体编排策略，我选择“单 paper fail-open + 显式落失败态”，理由是更符合 L7 的 paper 级恢复语义，且不放宽任何 final gate。
-- `rebuild_relation_report_validation.py` 改动：按 diagnosis-v10 group_2 明确把该脚本固定为 `ClaimRelationBuild -> ReportAssemble` 的 targeted validation；其输出明确声明不能作为 full acceptance evidence，满足 L0/L4/L5 对正式对象边界的要求。
-- authoritative positive run：本轮最终用当前主题 run `90567890-1234-4234-8234-8234567890ab` 产出了同一 run 的 non-empty `final_claims / relations / confidence / clusters / matrix / controversy / final_report`，因此不再需要借用 acceptance dataset 或 synthetic clone 来证明 `A4-B4`。
+- `scripts/rebuild_relation_report_validation.py`
+  - 对齐 PRD：L0 `index.md` §数据库是唯一正式转递源/§全局数据流；L4 `static-file-tree.md` §5 runs 与 docs 层；L5 `acceptance-standards.md` 总则/§8.2。
+  - 实现方式：脚本仍保留 `ClaimRelationBuild -> ReportAssemble` targeted regression 价值，但 source run 的 `final_claims/final_evidences/entity_*` 只在内存中复用；target run 只落 `runs/{run_id}/debug/targeted-relation-report-validation.json` 和渲染副本 `final_report.txt`，不再写 target run 的 authoritative analysis tables，因此不能再被误认成 full acceptance。
+  - 这直接封住了 diagnosis-v10 `ROOT_CAUSE_2` 中的“clone 他 run formal objects 到 target run DB”边界偷换。
+
+- `server/orchestrator/pipeline.py`
+  - 对齐 PRD：L6 `PaperIntake/index.md` §放行条件；L7 `PaperIntake-content-acquisition.md` §核心任务 4-5/§质量要求；L7 `PaperParse-mineru-structured-extraction.md` §核心任务 1/§失败处理与恢复。
+  - 实现方式：`run-topic` 现在显式返回 `validation_scope=full_chain_authoritative_run` 与 `full_chain_authoritative_input=true`，并把本 run 的 `source_basis/content_status/parse_status/provider/pdf_object_key_present` 聚合成 `upstream_authoritative_input_summary`。这样 audit 可以直接核对当前主题是否真的出现 `full_text_ready + pdf_object_key_present`，而不是只能从 debug 副本推断。
+  - `PRD 未约束此项`：PRD 没规定 orchestrator CLI 输出必须如何命名 summary 字段。我选择把 authoritative input summary 暴露在 `run-topic` JSON 中，理由是它不新建旁路对象，只提升 audit 对正式状态的可见性。
 
 ## 5. 文件结构确认
-- 本轮源码改动均位于 L4 允许的 `server/stages/`、`server/infrastructure/clients/`、`server/orchestrator/` 与 `scripts/`。
-- 改动文件行数见 §3；全部 < 800 行，未触发拆分预算。
-- 未新增 test/shim/compat 层；`scripts/rebuild_relation_report_validation.py` 仍保留在 `scripts/`，但其语义已明确降格为 targeted validation。
+- `scripts/rebuild_relation_report_validation.py`：321 行，位于 `scripts/`，符合 L4 对 targeted 脚本层约束。
+- `server/orchestrator/pipeline.py`：382 行，位于 `server/orchestrator/`，只负责 run 级编排与结果摘要，未混入 provider/SQL 细节。
+- `docs/runs/2026-04-12-t2dm-glycemic-target-controversy/execute-report-v11.md`：95 行。
+- 结论：本轮改动文件均显著低于 1000 行预算，未新增 compat/shim/test 层。
 
 ## 6. 验证结果
 
 ### 6.1 编译验证
-- 命令：`python -m compileall server/stages/paper_intake server/stages/plugin_preprocess server/stages/paper_parse server/infrastructure/clients scripts/rebuild_relation_report_validation.py server/orchestrator`
-- 关键结果：相关模块全部编译通过。
-- 覆盖 PRD：L4 文件结构与真实可执行性。
-- 未覆盖：不证明 authoritative run 结果面。
+- 命令：`python -m compileall server/orchestrator/pipeline.py scripts/rebuild_relation_report_validation.py`
+- 关键结果：两处改动编译通过。
+- 覆盖 PRD：L4 文件结构与可执行性。
+- 未覆盖：不证明 authoritative positive run，需结合 6.3/6.4。
 
-### 6.2 current topic authoritative full-chain rerun
-- 命令：`python -m server.orchestrator.entrypoint run-topic --run-id 90567890-1234-4234-8234-8234567890ab --query "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理" --paper-limit 10`
-- 关键结果：
-  - `matched_papers=10`
-  - `run_paper_links`: 2 篇 `full_text/full_text_ready/parse_status=ready`，其余 8 篇显式 `abstract_only_ready/not_applicable`
-  - current-run authoritative outputs：`final_claims=25`、`final_evidences=25`、`relations=20`、`confidence=25`、`clusters=14`、`matrix_rows=140`、`controversies=1`、`final_reports=1`
-  - sample ids：`final_claim_id=d1f99ff6-6766-42d2-acca-4d7777b1c762`、`relation_id=2fad4896-5f82-40c7-91b8-32b66a99da2e`、`cluster_id=a610236f-5637-436d-ac6a-ee5c5482c4c6`、`report_id=371780d2-20e9-4e2a-b6b2-31fbcaab0361`
-- 覆盖 PRD：L6/L7 `PaperIntake -> PluginPreprocess -> PaperParse -> StructuredPreprocess -> FinalClaimExtract -> ClaimRelationBuild -> ReportAssemble` 全链路 authoritative object；L5 §7.1/§7.2/§8.2。
-- 未覆盖：audit 仍需抽查 claim/relation/report 语义正确性与 topic purity，本轮只证明 `A4-B4` 所要求的 authoritative positive run 已存在。
+### 6.2 targeted validation 降格验证
+- 命令 1：`python scripts/rebuild_relation_report_validation.py --source-run-id 7fd8bf66-7365-46b8-a0bc-9cb159c4cd2c --target-run-id f1b7d7e0-6cb3-49d0-9ff5-d0cb5719e8d1`
+- 关键输出：`validation_scope=targeted_relation_report_validation`、`full_acceptance_eligible=false`、`full_chain_authoritative_input=false`、`persists_authoritative_analysis_tables=false`、`validation_summary_path=.../runs/f1b7d7e0-.../debug/targeted-relation-report-validation.json`。
+- 命令 2：DB probe
+  - `select count(*) from phase1.final_claims_semantic_deduplication where run_id='f1b7d7e0-...'`
+  - `select count(*) from phase2.cross_paper_relations_cross_paper_relation_judgement where run_id='f1b7d7e0-...'`
+  - `select count(*) from phase3.final_reports_final_report_assembly where run_id='f1b7d7e0-...'`
+- 关键结果：三个正式表计数均为 `0`；说明 targeted validation 不再把 synthetic source final objects 落成 target run authoritative DB 对象。
+- 覆盖 PRD：L0/L4/L5 对“targeted validation 不能冒充 full acceptance”的边界要求。
+- 未覆盖：不审查 source run 语义标签准确性；那仍属于 targeted validation 范围外。
 
-### 6.3 targeted validation boundary proof
-- 命令：`python scripts/rebuild_relation_report_validation.py --source-run-id 7fd8bf66-7365-46b8-a0bc-9cb159c4cd2c --target-run-id 91567890-1234-4234-8234-9234567890ab`
-- 关键结果：输出包含 `validation_scope=targeted_relation_report_validation`、`full_acceptance_eligible=false`、`full_chain_authoritative_input=false`，并明确声明“must not be used as full acceptance evidence”。
-- 覆盖 PRD：L0/L4/L5 对 synthetic validation 边界的要求。
-- 未覆盖：它本身不再尝试覆盖 full acceptance；这正是本轮修复目标。
+### 6.3 当前主题 authoritative positive run
+- 命令：`python -m server.orchestrator.entrypoint run-topic --run-id 9ea099cc-e6d2-47ef-9d71-df4a8727434f --query "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理" --paper-limit 10`
+- 关键输出：
+  - `validation_scope=full_chain_authoritative_run`
+  - `upstream_authoritative_input_summary.source_basis_counts={"full_text": 2, "abstract_only": 8}`
+  - `content_status_counts={"full_text_ready": 2, "abstract_only_ready": 8}`
+  - `parse_status_counts={"reused": 2, "not_applicable": 8}`
+  - `analysis_table_counts.final_claims_semantic_deduplication=25`
+  - `analysis_table_counts.cross_paper_relations_cross_paper_relation_judgement=20`
+  - `analysis_table_counts.controversy_reports_controversy_report_writing=1`
+  - `analysis_table_counts.final_reports_final_report_assembly=1`
+- 覆盖 PRD：L6/L7 `PaperIntake` 与 `PaperParse` 的 authoritative input 要求；L0/L2/L5 对 full-chain authoritative positive run 的要求。
+- 未覆盖：audit 仍应抽查这些 final claims / relations / controversy 的语义准确性，不应只看数量。
 
-### 6.4 parse reuse / recovery probe
-- 命令：`python -m server.orchestrator.entrypoint run-topic --run-id 89567890-1234-4234-8234-7234567890ab ...` 与 `python - <<'PY' ... public.run_paper_links_paper_retrieval / plugin_preprocess_jobs_asset_normalization ... PY`
-- 关键结果：当旧 bundle 仍是 abstract stub 时，preprocess 现在显式落 `reuse_decision=parse_required`、`degraded_flags.abstract_stub_bundle_not_reusable_for_full_text=true`，不再把它伪装成可复用 full-text parse authority；随后最终 run `905...` 成功把 full-text paper 推进到 `parse_status=ready`。
-- 覆盖 PRD：L7 `PluginPreprocess-asset-normalization.md` §失败处理与恢复；L7 `PaperParse-mineru-structured-extraction.md` §核心任务 1。
+### 6.4 authoritative DB 回链抽样
+- 命令：Python DB probe 查询 `phase1/phase2/phase3` 正式表。
+- 关键结果：run `9ea099cc-e6d2-47ef-9d71-df4a8727434f` 中
+  - `final_claims=25`
+  - `relations=20`
+  - `controversies=1`
+  - `final report=(32da0b4a-76d7-45c5-8874-93042421a6f9, degraded=false, degradation_reason=null)`
+  - 抽查 ids：`final_claim_id`=`ef9b9e88-c95b-4edf-88b3-59b6e0d88721`,`8b5d76d4-2a38-4aee-9832-6e80b82658db`,`3cd8f256-7e56-47a3-8e7c-ef88b577e7af`；`relation_id`=`e5b9ab2a-bd20-4aeb-87a5-91d3e3fa8b06`,`c99598c4-bd14-41a9-8c41-57d44e12d0fe`,`5d3d26cf-6500-42f5-8971-b3f85ca39b19`；`controversy_id`=`484a53d0-8bca-4d2b-86c6-f2c3d97c10e3`。
+- 覆盖 PRD：L2 formal object lifecycle、L5 §7/§8 的同一 active set 回链要求。
+- 未覆盖：不替代 audit 对 report sentence 级无幻觉检查。
 
 ## 7. commit 记录
-- `7056933` — `Restore authoritative topic acceptance run`
-- `265a452` — `Record execute v11 commit reference`
+- `d7aed4c` — `Guard targeted validation against full acceptance misuse`
 
 ## 8. 已解决的 blocking issues
 - `A4-B4`
-  - 现在已有当前主题同一 run 的 authoritative positive full-chain 证据：`run_id=90567890-1234-4234-8234-8234567890ab`。
-  - `PaperIntake / ContentAcquisition` 不再把当前主题默认全部固化成 `abstract_only`；本轮 current-topic run 已显式区分 2 篇 `full_text_ready` 与 8 篇 `abstract_only_ready`。
-  - `PluginPreprocess / PaperParse` 不再复用旧 `abstract_stub` 冒充 full-text parse authority。
-  - `scripts/rebuild_relation_report_validation.py` 已被明确降格为 targeted validation，不能再冒充 full acceptance。
+  - 当前主题已给出真正的 full-chain authoritative positive run：`9ea099cc-e6d2-47ef-9d71-df4a8727434f`。
+  - 该 run 的上游 authoritative input 不再默认全是 `abstract_only`：10 篇中有 2 篇 `full_text_ready + pdf_object_key_present + parse_status=reused`。
+  - 同一 run 已形成 `final_claims=25 / relations=20 / controversies=1 / final_report(degraded=false)` 的非空正式对象链。
+  - `scripts/rebuild_relation_report_validation.py` 已被显式降格为 targeted validation，fresh target run `f1b7d7e0-...` 不再持久化 authoritative analysis tables，因此不能再被当成 full acceptance 证据。
 
 ## 9. 未解决的问题
-- 当前主题 10 篇 paper 中仍有 8 篇客观落在 `abstract_only_ready`；这不再是“默认全是 abstract_only”的架构问题，而是本轮 provider 真实可得性结果。是否需要进一步扩展 provider 覆盖面，属于后续质量优化，不阻断 `A4-B4` 的 authoritative positive evidence。
-- current-topic positive run 已出现 1 个 controversy，但 claim/topic purity 仍需 audit 逐条审查；本轮未宣称语义质量已全部通过，只声明 authoritative positive run 已建立。
+- 现有工作树中仍存在本轮未提交的历史生成物（如部分 `paper-assets/*/content.json`、`.cache/`、`.codex`、`execute-report-v10.md` 修改）。这些不是本轮 A4-B4 修复所必需的正式代码改动，因此未纳入本次 commit；audit 若需要可忽略这些与本轮无关的脏状态。
 
 ## 10. 分歧说明
-- 与 diagnosis-v10 无实质分歧。本轮按其 `fix_order` 顺序执行：先补 ContentAcquisition，再封住 synthetic validation 边界，最后用当前主题产出 authoritative positive run。
+- diagnosis-v10 要求优先修 `ROOT_CAUSE_1`（当前主题上游 authoritative input）并封住 `ROOT_CAUSE_2`（synthetic validation 冒充 acceptance）。本轮执行与诊断方向一致，没有偏离。
+- 与 audit-v10 的直接对齐：不再把 `scripts/rebuild_relation_report_validation.py` 生成物当 `full_acceptance`，并单独补出当前主题 authoritative positive run，避免 targeted validation 与 full acceptance 混写。
