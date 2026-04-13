@@ -42,6 +42,9 @@ class ClaimRelationBuildService:
             final_claims=final_claim_extract_outputs[
                 "final_claims_semantic_deduplication"
             ],
+            final_evidences=final_claim_extract_outputs[
+                "final_evidences_semantic_deduplication"
+            ],
         )
         confidence = build_confidence_outputs(
             run_id=run_id,

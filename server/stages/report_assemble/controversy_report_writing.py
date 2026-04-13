@@ -133,25 +133,28 @@ def _side_summary(label: str, side: dict[str, set[str]]) -> str:
 def _current_resolution(contradiction_relations: list[dict[str, Any]]) -> str:
     anchors: list[str] = []
     reasons: list[str] = []
-    basis_evidence: list[str] = []
+    refinement_axes: list[str] = []
     for relation in contradiction_relations:
         comparison = relation.get("dimension_comparison") or {}
-        anchor = str(comparison.get("semantic_anchor") or "")
+        formal_boundary = comparison.get("formal_boundary") or {}
+        anchor = str(comparison.get("question_signature") or "")
         if anchor and anchor not in anchors:
             anchors.append(anchor)
         for reason in comparison.get("difference_reasons") or []:
             if reason not in reasons:
                 reasons.append(reason)
-        for item in comparison.get("basis_evidence") or []:
-            if item not in basis_evidence:
-                basis_evidence.append(item)
+        for item in formal_boundary.get("refinement_axes") or []:
+            if item not in refinement_axes:
+                refinement_axes.append(item)
     reason_text = (
         ", ".join(reasons[:4])
         or "no structured difference identified beyond opposing claim text"
     )
-    basis_text = ", ".join(basis_evidence[:4]) or "shared authoritative question basis"
+    refinement_text = (
+        ", ".join(refinement_axes[:4]) or "no extra refinement axis recorded"
+    )
     return (
         f"Unresolved contradiction around {', '.join(anchors) or 'shared clinical question'}. "
-        f"The competing sides remain inside the same formal question set because they share {basis_text}. "
-        f"Most visible conditional differences are: {reason_text}."
+        f"The competing sides remain inside the same formal question set after relation-layer boundary review. "
+        f"Most visible conditional differences are: {reason_text}. Additional refinement axes: {refinement_text}."
     )

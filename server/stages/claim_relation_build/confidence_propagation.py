@@ -47,6 +47,10 @@ def build_confidence_outputs(
                 "question_signature": (relation.get("dimension_comparison") or {}).get(
                     "question_signature"
                 ),
+                "formal_boundary": (relation.get("dimension_comparison") or {}).get(
+                    "formal_boundary"
+                )
+                or {},
             }
         )
         relation_neighbors[claim_b_id].append(
@@ -58,6 +62,10 @@ def build_confidence_outputs(
                 "question_signature": (relation.get("dimension_comparison") or {}).get(
                     "question_signature"
                 ),
+                "formal_boundary": (relation.get("dimension_comparison") or {}).get(
+                    "formal_boundary"
+                )
+                or {},
             }
         )
         if relation_type in relation_summary[claim_a_id]:
@@ -138,10 +146,10 @@ def build_confidence_outputs(
             f"entity_links={entity_edge_count_by_claim.get(claim_id, 0)}",
             "positive_relation_flow="
             f"{round(sum(float(item['weight']) for item in positive_neighbors), 3)} via "
-            f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature']} for item in positive_neighbors[:3]]}",
+            f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature'], 'dimensions': _weight_explanation(item['formal_boundary'])} for item in positive_neighbors[:3]]}",
             "negative_relation_flow="
             f"{round(sum(float(item['weight']) for item in negative_neighbors), 3)} via "
-            f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature']} for item in negative_neighbors[:3]]}",
+            f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature'], 'dimensions': _weight_explanation(item['formal_boundary'])} for item in negative_neighbors[:3]]}",
             f"stability_delta={round(max_delta, 4)}",
         ]
         rows.append(
@@ -175,13 +183,49 @@ def build_confidence_outputs(
 
 def _relation_weight(relation: dict[str, Any]) -> float:
     relation_type = str(relation.get("relation") or "")
-    comparison = relation.get("dimension_comparison") or {}
-    overlap_score = float(comparison.get("overlap_score") or 0.0)
-    basis_strength = float(comparison.get("basis_strength") or 0.0)
-    question_fit = float(comparison.get("question_fit") or basis_strength)
-    semantic_weight = min(
-        1.0, (overlap_score * 0.4) + (basis_strength * 0.35) + (question_fit * 0.25)
+    formal_boundary = (relation.get("dimension_comparison") or {}).get(
+        "formal_boundary"
+    ) or {}
+    if formal_boundary.get("status") != "same_question":
+        return 0.0
+    semantic_weight = 0.35
+    semantic_weight += _dimension_bonus(
+        (formal_boundary.get("outcome") or {}).get("status"),
+        {
+            "same_outcome": 0.2,
+            "entity_aligned_without_formal_outcome": 0.08,
+        },
     )
+    semantic_weight += _dimension_bonus(
+        (formal_boundary.get("intervention") or {}).get("status"),
+        {
+            "same_intervention": 0.2,
+            "class_generalization": 0.12,
+        },
+    )
+    semantic_weight += _dimension_bonus(
+        (formal_boundary.get("comparator") or {}).get("status"),
+        {
+            "same_comparator": 0.1,
+            "comparator_unspecified": 0.04,
+        },
+    )
+    semantic_weight += _dimension_bonus(
+        (formal_boundary.get("population") or {}).get("status"),
+        {
+            "same_population": 0.06,
+            "population_unspecified": 0.03,
+        },
+    )
+    semantic_weight += _dimension_bonus(
+        (formal_boundary.get("study_design") or {}).get("status"),
+        {"same_study_design": 0.05},
+    )
+    semantic_weight += _dimension_bonus(
+        (formal_boundary.get("focus") or {}).get("status"),
+        {"compatible": 0.04},
+    )
+    semantic_weight = min(1.0, semantic_weight)
     if relation_type == "AGREE":
         return round(min(0.95, 0.2 + semantic_weight), 3)
     if relation_type == "REFINE":
@@ -189,6 +233,22 @@ def _relation_weight(relation: dict[str, Any]) -> float:
     if relation_type == "CONTRADICT":
         return round(min(1.0, 0.25 + semantic_weight), 3)
     return 0.0
+
+
+def _dimension_bonus(status: Any, mapping: dict[str, float]) -> float:
+    return float(mapping.get(str(status or ""), 0.0))
+
+
+def _weight_explanation(formal_boundary: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "boundary_status": formal_boundary.get("status"),
+        "intervention": (formal_boundary.get("intervention") or {}).get("status"),
+        "outcome": (formal_boundary.get("outcome") or {}).get("status"),
+        "comparator": (formal_boundary.get("comparator") or {}).get("status"),
+        "population": (formal_boundary.get("population") or {}).get("status"),
+        "study_design": (formal_boundary.get("study_design") or {}).get("status"),
+        "refinement_axes": (formal_boundary.get("refinement_axes") or [])[:4],
+    }
 
 
 def _evidence_weight(evidence: dict[str, Any]) -> float:
