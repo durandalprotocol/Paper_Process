@@ -5,7 +5,6 @@ from typing import Any
 from uuid import uuid4
 
 from server.stages.final_claim_extract.claim_normalization import (
-    _atomize_claim_text,
     assess_claim_text_publishability,
     detect_parallel_claim_bundle,
     is_split_parent_claim,
@@ -480,7 +479,6 @@ def _claim_family_id(claim_text: str) -> str:
 
 def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
     claim_text = str(normalized.get("claim_text") or "")
-    candidate_fragments = _atomize_claim_text(claim_text)
     publishability = assess_claim_text_publishability(claim_text)
     sentence_boundary_count = len(
         [
@@ -495,18 +493,15 @@ def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
         or sentence_boundary_count > 2
         or citation_marker_count > 3
     )
-    is_atomic = (
-        len(candidate_fragments) <= 1
-        and not heuristic_non_atomic
-        and publishability["publishable"]
-    )
     split_from = normalized.get("split_from")
     split_siblings = list(normalized.get("split_siblings") or [])
     has_split_lineage = bool(split_from or split_siblings)
+    candidate_fragments = [publishability["cleaned_text"] or claim_text.strip()]
+    is_atomic = not heuristic_non_atomic and publishability["publishable"]
     bundle_detected = (
-        detect_parallel_claim_bundle(claim_text)
-        or len(candidate_fragments) > 1
+        (not has_split_lineage and detect_parallel_claim_bundle(claim_text))
         or publishability["multiple_assertions"]
+        or heuristic_non_atomic
     )
     requires_split_lineage = bundle_detected
     return {

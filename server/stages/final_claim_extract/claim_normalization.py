@@ -579,7 +579,26 @@ def _parse_parallel_items(items_text: str) -> list[str]:
     text = items_text.strip(" .;")
     if not text:
         return []
-    text = re.sub(r"\s+(?:and|or)\s+", ", ", text, count=1, flags=re.IGNORECASE)
+    if "," in text:
+        text = re.sub(
+            r",\s*(?:and|or)\s+",
+            ", ",
+            text,
+            flags=re.IGNORECASE,
+        )
+    else:
+        conjunction_count = len(
+            re.findall(r"\b(?:and|or)\b", text, flags=re.IGNORECASE)
+        )
+        if conjunction_count != 1:
+            return []
+        text = re.sub(
+            r"\s+(?:and|or)\s+",
+            ", ",
+            text,
+            count=1,
+            flags=re.IGNORECASE,
+        )
     items = []
     for item in text.split(","):
         cleaned = re.sub(r"^(?:and|or)\s+", "", item.strip(" .;"), flags=re.IGNORECASE)
@@ -640,37 +659,12 @@ def _split_compound_item(item: str, inherited_prefix: str) -> list[str]:
     text = item.strip(" .;")
     if not text:
         return []
-    head_match = re.match(
-        r"^(?P<left>.+?)\s+and\s+(?P<right>.+?)\s+(?P<head>counseling|control|management|therapy|monitoring|screening)$",
-        text,
-        flags=re.IGNORECASE,
-    )
-    if head_match:
-        return [
-            f"{head_match.group('left')} {head_match.group('head')}",
-            f"{head_match.group('right')} {head_match.group('head')}",
-        ]
     if inherited_prefix and inherited_prefix.lower().endswith(" of"):
         pieces = [
             part.strip() for part in re.split(r"\s+(?:and|or)\s+", text) if part.strip()
         ]
         if len(pieces) > 1 and all(" " not in part for part in pieces):
             return [f"{inherited_prefix} {part}" for part in pieces]
-    verb_prefix_match = re.match(
-        r"^(?P<prefix>.+?\b(?:provide|providing|use|using|recommend|recommended|include|including)\b)\s+(?P<items>.+)$",
-        text,
-        flags=re.IGNORECASE,
-    )
-    if verb_prefix_match:
-        pieces = [
-            part.strip()
-            for part in re.split(r"\s+(?:and|or)\s+", verb_prefix_match.group("items"))
-            if part.strip()
-        ]
-        if len(pieces) > 1:
-            return [
-                f"{verb_prefix_match.group('prefix').strip()} {part}" for part in pieces
-            ]
     return [text]
 
 
