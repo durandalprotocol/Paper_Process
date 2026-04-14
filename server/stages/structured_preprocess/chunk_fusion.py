@@ -8,10 +8,18 @@ from uuid import NAMESPACE_URL, uuid5
 from server.domain.models.structured_preprocess import (
     BlockIndexPhysicalSplittingRecord,
     CanonicalTextNodesPhysicalSplittingRecord,
-    CleanImagesImageUnderstandingRecord,
-    CleanTablesTableStructuringRecord,
     CleanTextsTextCleaningRecord,
     FusedChunksChunkFusionRecord,
+)
+from server.stages.structured_preprocess.chunk_fusion_support import (
+    build_label_lookup,
+    build_provenance_refs,
+    looks_like_visual_caption,
+    merge_provenance_refs,
+    merge_ref_ids,
+    resolve_slot_refs,
+    stable_image_support_note,
+    stable_table_support_note,
 )
 from server.stages.structured_preprocess.text_normalization import (
     normalize_text_surface,
@@ -154,14 +162,14 @@ def _run_chunk_fusion_internal(
         for item in clean_images
         if _is_completed_row(item)
     }
-    table_refs_by_label = _build_label_lookup(
+    table_refs_by_label = build_label_lookup(
         {
             bundle_id: item.caption or item.summary
             for bundle_id, item in table_by_bundle.items()
         },
         token="table",
     )
-    image_refs_by_label = _build_label_lookup(
+    image_refs_by_label = build_label_lookup(
         {
             bundle_id: item.description or item.text_rendering
             for bundle_id, item in image_by_bundle.items()
@@ -196,32 +204,32 @@ def _run_chunk_fusion_internal(
         linked_refs = refs_by_block.get(
             raw_text.canonical_text_node_id, {"table": [], "image": []}
         )
-        slot_table_refs = _resolve_slot_refs(
+        slot_table_refs = resolve_slot_refs(
             text=text,
             slots=clean_text.table_slots,
             token="table",
             label_lookup=table_refs_by_label,
         )
-        slot_image_refs = _resolve_slot_refs(
+        slot_image_refs = resolve_slot_refs(
             text=text,
             slots=clean_text.figure_slots,
             token="figure",
             label_lookup=image_refs_by_label,
         )
-        table_refs = _merge_ref_ids(
+        table_refs = merge_ref_ids(
             slot_table_refs
             or (
                 linked_refs["table"]
-                if _looks_like_visual_caption(text, token="table")
+                if looks_like_visual_caption(text, token="table")
                 else []
             ),
             valid_refs=set(table_by_bundle),
         )
-        image_refs = _merge_ref_ids(
+        image_refs = merge_ref_ids(
             slot_image_refs
             or (
                 linked_refs["image"]
-                if _looks_like_visual_caption(text, token="figure")
+                if looks_like_visual_caption(text, token="figure")
                 else []
             ),
             valid_refs=set(image_by_bundle),
@@ -240,10 +248,10 @@ def _run_chunk_fusion_internal(
         ]
         appended_parts: list[str] = []
         table_summaries = [
-            _stable_table_support_note(table_by_bundle[item]) for item in table_refs
+            stable_table_support_note(table_by_bundle[item]) for item in table_refs
         ]
         image_summaries = [
-            _stable_image_support_note(image_by_bundle[item]) for item in image_refs
+            stable_image_support_note(image_by_bundle[item]) for item in image_refs
         ]
         if table_summaries and ("table" in text.lower() or len(text) < 500):
             appended_parts.append(
@@ -448,7 +456,7 @@ def _build_chunk_record(
         source_text_node_ids=source_block_ids,
         source_table_bundle_ids=source_table_ids,
         source_image_bundle_ids=source_image_ids,
-        provenance_refs=_build_provenance_refs(units),
+        provenance_refs=build_provenance_refs(units),
         payload={
             "primary_text_node_id": primary.block_id,
             "source_block_ids": source_block_ids,
@@ -614,7 +622,7 @@ def _combine_chunk_records(
         source_text_node_ids=source_block_ids,
         source_table_bundle_ids=source_table_ids,
         source_image_bundle_ids=source_image_ids,
-        provenance_refs=_merge_provenance_refs(
+        provenance_refs=merge_provenance_refs(
             left.provenance_refs, right.provenance_refs
         ),
         payload={
@@ -733,153 +741,9 @@ def _debug_chunk_payload(
     }
 
 
-def _build_provenance_refs(units: list[_Unit]) -> list[dict[str, object]]:
-    refs: list[dict[str, object]] = []
-    seen: set[str] = set()
-    for unit in units:
-        signature = f"text:{unit.block_id}"
-        if signature not in seen:
-            seen.add(signature)
-            refs.append({"source_type": "canonical_text_node", "ref_id": unit.block_id})
-        for table_id in unit.table_refs:
-            signature = f"table:{table_id}"
-            if signature not in seen:
-                seen.add(signature)
-                refs.append(
-                    {"source_type": "canonical_table_bundle", "ref_id": table_id}
-                )
-        for image_id in unit.image_refs:
-            signature = f"image:{image_id}"
-            if signature not in seen:
-                seen.add(signature)
-                refs.append(
-                    {"source_type": "canonical_image_bundle", "ref_id": image_id}
-                )
-    return refs
-
-
 def _is_completed_row(item: object) -> bool:
     payload = getattr(item, "payload", {}) or {}
     return str(payload.get("processing_status") or "completed") == "completed"
-
-
-def _merge_provenance_refs(
-    left: list[dict[str, object]], right: list[dict[str, object]]
-) -> list[dict[str, object]]:
-    rows: list[dict[str, object]] = []
-    seen: set[str] = set()
-    for item in [*left, *right]:
-        signature = f"{item.get('source_type')}::{item.get('ref_id')}"
-        if signature in seen:
-            continue
-        seen.add(signature)
-        rows.append(dict(item))
-    return rows
-
-
-def _compact_support_note(text: str | None) -> str:
-    normalized = normalize_text_surface(text)
-    if not normalized:
-        return ""
-    sentence = SENTENCE_SPLIT_RE.split(normalized, maxsplit=1)[0].strip()
-    if sentence and len(sentence) <= 180:
-        return sentence
-    return normalized[:177].rstrip() + "..."
-
-
-def _stable_table_support_note(item: CleanTablesTableStructuringRecord) -> str:
-    caption = normalize_text_surface(item.caption or "")
-    if caption:
-        return _compact_support_note(caption)
-    structured = item.structured_data or {}
-    headers = structured.get("headers") or []
-    rows = structured.get("rows") or []
-    fallback = _compact_support_note(
-        "\n".join(
-            part
-            for part in [
-                "Headers: " + " | ".join(str(cell) for cell in headers[:6])
-                if headers
-                else "",
-                "Row: " + " | ".join(str(cell) for cell in rows[0][:6])
-                if rows and isinstance(rows[0], list)
-                else "",
-            ]
-            if part
-        )
-    )
-    return fallback or _compact_support_note(item.text_rendering)
-
-
-def _stable_image_support_note(item: CleanImagesImageUnderstandingRecord) -> str:
-    structured = item.structured_data or {}
-    caption = normalize_text_surface(structured.get("caption") or "")
-    if caption:
-        return _compact_support_note(caption)
-    footnote = normalize_text_surface(structured.get("footnote") or "")
-    if footnote:
-        return _compact_support_note(footnote)
-    figure_type = normalize_text_surface(item.figure_type or "general")
-    return _compact_support_note(f"Figure type: {figure_type}")
-
-
-def _merge_ref_ids(*groups: list[str], valid_refs: set[str]) -> list[str]:
-    merged: list[str] = []
-    seen: set[str] = set()
-    for group in groups:
-        for ref_id in group:
-            if ref_id in valid_refs and ref_id not in seen:
-                seen.add(ref_id)
-                merged.append(ref_id)
-    return merged
-
-
-def _build_label_lookup(
-    text_by_ref: dict[str, str], *, token: str
-) -> dict[str, list[str]]:
-    lookup: dict[str, list[str]] = {}
-    for ref_id, text in text_by_ref.items():
-        for label in _extract_reference_numbers(text, token=token):
-            lookup.setdefault(label, []).append(ref_id)
-    return lookup
-
-
-def _resolve_slot_refs(
-    *,
-    text: str,
-    slots: list[dict[str, object]],
-    token: str,
-    label_lookup: dict[str, list[str]],
-) -> list[str]:
-    resolved: list[str] = []
-    seen: set[str] = set()
-    labels = _extract_reference_numbers(text, token=token)
-    for slot in slots:
-        ref_id = str(slot.get("ref_id") or "").strip()
-        if ref_id and ref_id not in seen:
-            seen.add(ref_id)
-            resolved.append(ref_id)
-    for label in labels:
-        for ref_id in label_lookup.get(label, []):
-            if ref_id not in seen:
-                seen.add(ref_id)
-                resolved.append(ref_id)
-    return resolved
-
-
-def _extract_reference_numbers(text: str | None, *, token: str) -> list[str]:
-    normalized = normalize_text_surface(text)
-    if not normalized:
-        return []
-    pattern = re.compile(rf"\b{re.escape(token)}\s+(\d+)\b", re.IGNORECASE)
-    return list(dict.fromkeys(match.group(1) for match in pattern.finditer(normalized)))
-
-
-def _looks_like_visual_caption(text: str | None, *, token: str) -> bool:
-    normalized = normalize_text_surface(text)
-    if not normalized:
-        return False
-    return bool(re.match(rf"^{re.escape(token)}\s+\d+\b", normalized, re.IGNORECASE))
 
 
 def _block_index_sort_key(
