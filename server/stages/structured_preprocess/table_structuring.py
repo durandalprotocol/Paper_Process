@@ -55,7 +55,7 @@ def run_table_structuring(
     for canonical_table_bundle in canonical_table_bundles:
         modeled_table = modeled.get(
             canonical_table_bundle.canonical_table_bundle_id
-        ) or _fallback_table_payload(canonical_table_bundle)
+        ) or _base_table_payload(canonical_table_bundle)
         rows.append(
             CleanTablesTableStructuringRecord(
                 clean_table_id=_stable_uuid(
@@ -101,6 +101,7 @@ def _structure_single_table(
     canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
+    base_payload = _base_table_payload(canonical_table_bundle)
     if provider_context is None:
         return _failed_table_payload(
             canonical_table_bundle,
@@ -113,13 +114,13 @@ def _structure_single_table(
                 "You are the StructuredPreprocess TableStructuring module. "
                 "Return JSON only. Preserve table numbers exactly and produce concise scientific summaries."
             ),
-            user_content=_table_prompt(canonical_table_bundle, fallback),
+            user_content=_table_prompt(canonical_table_bundle, base_payload),
             expected_json_keys=("headers", "rows", "summary"),
             max_tokens=1100,
             retry_attempts=1,
         )
         normalized = _normalize_table_model_payload(
-            payload, canonical_table_bundle, _base_table_payload(canonical_table_bundle)
+            payload, canonical_table_bundle, base_payload
         )
         normalized["provider_route"] = provider_context.l1_route_summary()
         normalized["provider_tier"] = provider_context.l1_route_summary().get(

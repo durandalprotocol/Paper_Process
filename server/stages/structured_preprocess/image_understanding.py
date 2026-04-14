@@ -49,7 +49,7 @@ def run_image_understanding(
     for canonical_image_bundle in canonical_image_bundles:
         modeled_image = modeled.get(
             canonical_image_bundle.canonical_image_bundle_id
-        ) or _fallback_image_payload(canonical_image_bundle)
+        ) or _base_image_payload(canonical_image_bundle)
         rows.append(
             CleanImagesImageUnderstandingRecord(
                 clean_image_id=_stable_uuid(
@@ -98,6 +98,7 @@ def _understand_single_image(
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
     path = Path(str(canonical_image_bundle.image_path or ""))
+    base_payload = _base_image_payload(canonical_image_bundle)
     if provider_context is None:
         return _failed_image_payload(
             canonical_image_bundle,
@@ -107,7 +108,7 @@ def _understand_single_image(
 
     ocr_text = ""
     ocr_flags: list[str] = []
-    ocr_hint = fallback["figure_type"]
+    ocr_hint = str(base_payload.get("figure_type") or "general")
     if path.exists():
         try:
             ocr_payload, _meta = provider_context.call_ocr_json(
@@ -163,7 +164,7 @@ def _understand_single_image(
         normalized = _normalize_image_model_payload(
             payload,
             canonical_image_bundle,
-            _base_image_payload(canonical_image_bundle),
+            base_payload,
             ocr_text,
             ocr_hint,
         )
