@@ -368,23 +368,34 @@ def _build_normalized_claim_rows(
 
 
 def _atomize_claim_text(claim_text: str) -> list[str]:
-    fragments = split_claim_candidates(claim_text)
+    fallback_parent = _normalize_claim_surface(claim_text) or claim_text.strip()
+    sentence_fragments = split_claim_candidates(claim_text)
     atomized: list[str] = []
-    for fragment in fragments:
-        for connector_fragment in _split_on_multi_assertion_connectors(fragment):
+    split_attempted = len(sentence_fragments) > 1
+    for fragment in sentence_fragments:
+        connector_fragments = _split_on_multi_assertion_connectors(fragment)
+        split_attempted = split_attempted or len(connector_fragments) > 1
+        for connector_fragment in connector_fragments:
             parallel_fragments = _split_parallel_claim_bundle(connector_fragment)
-            if _parallel_fragments_are_publishable(parallel_fragments):
+            if parallel_fragments:
+                split_attempted = True
+                if not _parallel_fragments_are_publishable(parallel_fragments):
+                    return [fallback_parent]
                 atomized.extend(parallel_fragments)
-            else:
-                atomized.append(connector_fragment)
+                continue
+            atomized.append(connector_fragment)
     cleaned = [
-        _normalize_claim_surface(item)
+        normalized
         for item in atomized
-        if _normalize_claim_surface(item)
+        if (normalized := _normalize_claim_surface(item))
     ]
-    if len(cleaned) > 1 and not _atomic_fragments_are_publishable(cleaned):
-        return [claim_text.strip()]
-    return cleaned or [claim_text.strip()]
+    if not split_attempted:
+        return cleaned or [fallback_parent]
+    if len(cleaned) <= 1:
+        return [fallback_parent]
+    if not _atomic_fragments_are_publishable(cleaned):
+        return [fallback_parent]
+    return cleaned
 
 
 def assess_claim_text_publishability(claim_text: str) -> dict[str, Any]:
@@ -394,6 +405,7 @@ def assess_claim_text_publishability(claim_text: str) -> dict[str, Any]:
     continuation_noise = _has_continuation_noise(claim_text)
     leading_residue = _has_leading_residue(cleaned)
     trailing_residue = _has_trailing_residue(cleaned)
+    malformed_action_chain = _has_malformed_action_chain(cleaned)
     multiple_assertions = _has_multiple_assertions(cleaned)
     publishable = bool(
         cleaned
@@ -403,6 +415,7 @@ def assess_claim_text_publishability(claim_text: str) -> dict[str, Any]:
         and not continuation_noise
         and not leading_residue
         and not trailing_residue
+        and not malformed_action_chain
         and not multiple_assertions
     )
     return {
@@ -413,6 +426,7 @@ def assess_claim_text_publishability(claim_text: str) -> dict[str, Any]:
         "continuation_noise": continuation_noise,
         "leading_residue": leading_residue,
         "trailing_residue": trailing_residue,
+        "malformed_action_chain": malformed_action_chain,
         "multiple_assertions": multiple_assertions,
         "word_count": len(cleaned.split()),
     }
@@ -453,6 +467,13 @@ def _has_leading_residue(claim_text: str) -> bool:
         return True
     if re.match(r"^(?:also|additionally|furthermore)\b", lowered):
         return True
+    if re.match(r"^as it is agreed that\b", lowered):
+        return True
+    if re.match(
+        r"^to\s+(?:further\s+)?(?:reduce|improve|increase|decrease|achieve|focus|avoid|lower|maintain)\b",
+        lowered,
+    ):
+        return True
     return bool(
         re.match(
             r"^(?:thus|therefore|however|consequently|meanwhile)\b.*(?:\.\.\.|…)",
@@ -463,6 +484,11 @@ def _has_leading_residue(claim_text: str) -> bool:
 
 def _has_trailing_residue(claim_text: str) -> bool:
     if not claim_text:
+        return True
+    if re.search(
+        r"\b(?:with\s+the\s+use\s+of|use\s+of)\s+strateg(?:y|ies)$",
+        claim_text.lower(),
+    ):
         return True
     return bool(
         re.search(
@@ -475,9 +501,19 @@ def _has_trailing_residue(claim_text: str) -> bool:
 def _has_publishable_predicate(claim_text: str) -> bool:
     return bool(
         re.search(
-            r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|recommend|recommended|suggest|suggests|show|shows|showed|demonstrate|demonstrates|demonstrated|found|finds|improve|improves|improved|reduce|reduces|reduced|increase|increases|increased|decrease|decreases|decreased|target|targets|focus|focused|avoid|avoided|achieve|achieves|achieved|associated|resulted|results|led)\b",
+            r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|recommended|suggested|suggests|showed|shows|demonstrated|demonstrates|found|finds|improves|improved|reduces|reduced|increases|increased|decreases|decreased|targets|focused|avoided|achieves|achieved|associated|resulted|results|led)\b|(?<!to\s)\b(?:recommend|suggest|show|demonstrate|find|improve|reduce|increase|decrease|target|focus|avoid|achieve|result|lead)\b",
             claim_text,
             flags=re.IGNORECASE,
+        )
+    )
+
+
+def _has_malformed_action_chain(claim_text: str) -> bool:
+    lowered = claim_text.lower()
+    return bool(
+        re.search(
+            r"\b(?:reduce|improve|increase|decrease|lower|maintain|achieve)\s+(?:using|with\b|most\s+of\b|the\s+[a-z0-9-]+\s+study\b)",
+            lowered,
         )
     )
 

@@ -502,12 +502,12 @@ def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
     split_siblings = list(normalized.get("split_siblings") or [])
     has_split_lineage = bool(split_from or split_siblings)
     candidate_fragments = [publishability["cleaned_text"] or claim_text.strip()]
-    is_atomic = not heuristic_non_atomic and publishability["publishable"]
     bundle_detected = (
-        (not has_split_lineage and detect_parallel_claim_bundle(claim_text))
+        detect_parallel_claim_bundle(claim_text)
         or publishability["multiple_assertions"]
         or heuristic_non_atomic
     )
+    is_atomic = publishability["publishable"] and not bundle_detected
     requires_split_lineage = bundle_detected
     return {
         "is_atomic": is_atomic,
