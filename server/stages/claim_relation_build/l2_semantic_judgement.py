@@ -16,14 +16,12 @@ def judge_claim_pair_semantics(
     candidate_payload: dict[str, Any],
 ) -> dict[str, Any]:
     route_summary = provider_context.l2_route_summary()
-    fallback = _fallback_semantic_judgement(candidate_payload)
-    if route_summary.get("degraded"):
-        return _fallback_with_trace(
-            fallback,
+    if not route_summary.get("available"):
+        return _cannot_judge_result(
             route_summary=route_summary,
-            decision_source="structured_fallback_route_degraded",
             reason=route_summary.get("reason")
-            or "L2 route degraded before provider call.",
+            or "L2 route unavailable before provider call.",
+            decision_source="cannot_judge_provider_unavailable",
         )
     try:
         provider_payload, provider_meta = provider_context.call_l2_json(
@@ -50,166 +48,39 @@ def judge_claim_pair_semantics(
         KeyError,
         json.JSONDecodeError,
     ) as exc:
-        return _fallback_with_trace(
-            fallback,
+        return _cannot_judge_result(
             route_summary={
                 **route_summary,
-                "degraded": True,
-                "mode": "structured-fallback",
+                "available": False,
+                "status": "provider_failed",
+                "mode": "provider_failed",
                 "reason": sanitized_provider_error(exc),
                 "attempted_live_route": route_summary,
             },
-            decision_source="structured_fallback_after_provider_error",
+            decision_source="cannot_judge_after_provider_error",
             reason=sanitized_provider_error(exc),
         )
 
 
-def _fallback_semantic_judgement(candidate_payload: dict[str, Any]) -> dict[str, Any]:
-    dimension = candidate_payload["dimension_comparison"]
-    left_profile = candidate_payload["left_profile"]
-    right_profile = candidate_payload["right_profile"]
-    formal_boundary = dimension.get("formal_boundary") or {}
-    focus = formal_boundary.get("focus") or {}
-    intervention = formal_boundary.get("intervention") or {}
-    comparator = formal_boundary.get("comparator") or {}
-    outcome = formal_boundary.get("outcome") or {}
-    population = formal_boundary.get("population") or {}
-    study_design = formal_boundary.get("study_design") or {}
-    scope = formal_boundary.get("scope") or {}
-    reasons: list[str] = []
-    uncertainty_flags: list[str] = []
-
-    if not dimension.get("candidate_pair"):
-        reasons.append(
-            "candidate generation found no stable cross-paper comparison anchor"
-        )
-        return _independent_result(reasons, uncertainty_flags)
-
-    if scope.get("status") != "compatible":
-        reasons.extend(scope.get("notes") or ["scope mismatch"])
-        return _independent_result(reasons, uncertainty_flags)
-
-    outcome_comparable = outcome.get("status") in {
-        "same_outcome",
-        "entity_aligned_without_formal_outcome",
-    }
-    intervention_comparable = intervention.get("status") in {
-        "same_intervention",
-        "class_generalization",
-        "same_class_different_drug",
-        "underspecified_intervention",
-    }
-    focus_bridge = _focus_bridge_allowed(
-        str(left_profile.get("focus") or ""),
-        str(right_profile.get("focus") or ""),
-    )
-    comparator_compatible = comparator.get("status") != "different_comparator"
-
-    if not outcome_comparable:
-        reasons.extend(outcome.get("notes") or ["outcome boundary not aligned"])
-        return _independent_result(reasons, uncertainty_flags)
-
-    if not intervention_comparable:
-        reasons.extend(
-            intervention.get("notes") or ["intervention boundary not aligned"]
-        )
-        return _independent_result(reasons, uncertainty_flags)
-
-    if focus.get("status") != "compatible" and not focus_bridge:
-        reasons.extend(focus.get("notes") or ["claim focus differs"])
-        return _independent_result(reasons, uncertainty_flags)
-
-    if not comparator_compatible:
-        reasons.extend(comparator.get("notes") or ["comparator frame differs"])
-        return _independent_result(reasons, uncertainty_flags)
-
-    if outcome.get("status") == "entity_aligned_without_formal_outcome":
-        uncertainty_flags.append("outcome_inferred_from_semantic_context")
-        reasons.append("semantic judge accepted entity-aligned outcome frame")
-    if focus_bridge:
-        reasons.append(
-            "semantic judge bridged recommendation/result phrasing into one clinical question"
-        )
-    if intervention.get("status") == "same_class_different_drug":
-        reasons.append(
-            "semantic judge accepted same therapeutic class with different named drugs as comparable"
-        )
-    if intervention.get("status") == "class_generalization":
-        reasons.append(
-            "semantic judge accepted class-level versus member-drug framing inside one question"
-        )
-
-    direction_pair = set(dimension.get("direction_pair") or [])
-    refinement_axes = list(formal_boundary.get("refinement_axes") or [])
-    if focus_bridge:
-        refinement_axes.append(
-            "evidence statement and recommendation statement describe the same question at different abstraction levels"
-        )
-    if population.get("status") == "different_population":
-        refinement_axes.extend(population.get("notes") or [])
-    if study_design.get("status") == "different_study_design":
-        refinement_axes.extend(study_design.get("notes") or [])
-
-    if direction_pair == {"supportive", "contradictory"}:
-        reasons.append(
-            "paired claims point in incompatible directions within the accepted question boundary"
-        )
-        return {
-            "same_question": True,
-            "relation": "CONTRADICT",
-            "contradiction_type": _contradiction_type(refinement_axes),
-            "judgement_reasons": sorted(set(reasons)),
-            "uncertainty_flags": sorted(set(uncertainty_flags)),
-            "refinement_axes": sorted(set(refinement_axes)),
-        }
-
-    if refinement_axes or intervention.get("status") != "same_intervention":
-        reasons.append(
-            "paired claims stay on one question but differ on conditioning details"
-        )
-        return {
-            "same_question": True,
-            "relation": "REFINE",
-            "contradiction_type": None,
-            "judgement_reasons": sorted(set(reasons)),
-            "uncertainty_flags": sorted(set(uncertainty_flags)),
-            "refinement_axes": sorted(set(refinement_axes)),
-        }
-
-    reasons.append(
-        "paired claims stay on the same question with aligned direction and boundary conditions"
-    )
-    return {
-        "same_question": True,
-        "relation": "AGREE",
-        "contradiction_type": None,
-        "judgement_reasons": sorted(set(reasons)),
-        "uncertainty_flags": sorted(set(uncertainty_flags)),
-        "refinement_axes": sorted(set(refinement_axes)),
-    }
-
-
-def _fallback_with_trace(
-    fallback: dict[str, Any],
+def _cannot_judge_result(
     *,
     route_summary: dict[str, Any],
-    decision_source: str,
     reason: str,
+    decision_source: str,
 ) -> dict[str, Any]:
-    result = dict(fallback)
-    result["provider_route"] = route_summary
-    result["decision_source"] = decision_source
-    result["model_role"] = "L2_structured_semantic_relation_judgement"
-    result["uncertainty_flags"] = sorted(
-        {
-            *(result.get("uncertainty_flags") or []),
-            "semantic_judgement_degraded",
-        }
-    )
-    result["judgement_reasons"] = sorted(
-        {*(result.get("judgement_reasons") or []), f"fallback_reason: {reason}"}
-    )
-    return result
+    return {
+        "judgement_status": "cannot_judge",
+        "same_question": False,
+        "relation": None,
+        "contradiction_type": None,
+        "judgement_reasons": [f"cannot_judge: {reason}"],
+        "uncertainty_flags": ["cannot_judge", "provider_unavailable"],
+        "refinement_axes": [],
+        "provider_route": route_summary,
+        "decision_source": decision_source,
+        "model_role": "L2_structured_semantic_relation_judgement",
+        "failure_reason": reason,
+    }
 
 
 def _normalize_provider_payload(
@@ -225,6 +96,7 @@ def _normalize_provider_payload(
     if relation != "CONTRADICT":
         contradiction_type = None
     normalized = {
+        "judgement_status": "completed",
         "same_question": same_question,
         "relation": relation,
         "contradiction_type": contradiction_type,
@@ -246,6 +118,7 @@ def _normalize_provider_payload(
         "provider_route": route_summary,
         "decision_source": "provider_l2_semantic_judgement",
         "model_role": str(route_summary.get("model_role") or "L2"),
+        "failure_reason": "",
     }
     if relation == "CONTRADICT" and not normalized["contradiction_type"]:
         normalized["contradiction_type"] = "outcome_direction_conflict"
@@ -328,28 +201,3 @@ def _user_prompt(candidate_payload: dict[str, Any]) -> str:
         },
     }
     return json.dumps(prompt_payload, ensure_ascii=False)
-
-
-def _independent_result(
-    reasons: list[str], uncertainty_flags: list[str]
-) -> dict[str, Any]:
-    return {
-        "same_question": False,
-        "relation": "INDEPENDENT",
-        "contradiction_type": None,
-        "judgement_reasons": sorted(set(reasons)),
-        "uncertainty_flags": sorted(set(uncertainty_flags)),
-        "refinement_axes": [],
-    }
-
-
-def _focus_bridge_allowed(left_focus: str, right_focus: str) -> bool:
-    return {left_focus, right_focus} <= {"recommendation", "result"}
-
-
-def _contradiction_type(refinement_axes: list[str]) -> str:
-    if any("population" in axis for axis in refinement_axes):
-        return "population_scope_conflict"
-    if any("comparator" in axis or "intervention" in axis for axis in refinement_axes):
-        return "intervention_frame_conflict"
-    return "outcome_direction_conflict"

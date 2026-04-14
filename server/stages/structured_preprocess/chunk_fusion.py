@@ -136,12 +136,24 @@ def _run_chunk_fusion_internal(
     clean_tables: list[CleanTablesTableStructuringRecord],
     clean_images: list[CleanImagesImageUnderstandingRecord],
 ) -> tuple[list[FusedChunksChunkFusionRecord], dict[str, object]]:
-    text_by_node = {item.canonical_text_node_id: item for item in clean_texts}
+    text_by_node = {
+        item.canonical_text_node_id: item
+        for item in clean_texts
+        if _is_completed_row(item)
+    }
     raw_text_by_node = {
         item.canonical_text_node_id: item for item in canonical_text_nodes
     }
-    table_by_bundle = {item.canonical_table_bundle_id: item for item in clean_tables}
-    image_by_bundle = {item.canonical_image_bundle_id: item for item in clean_images}
+    table_by_bundle = {
+        item.canonical_table_bundle_id: item
+        for item in clean_tables
+        if _is_completed_row(item)
+    }
+    image_by_bundle = {
+        item.canonical_image_bundle_id: item
+        for item in clean_images
+        if _is_completed_row(item)
+    }
     table_refs_by_label = _build_label_lookup(
         {
             bundle_id: item.caption or item.summary
@@ -214,6 +226,18 @@ def _run_chunk_fusion_internal(
             ),
             valid_refs=set(image_by_bundle),
         )
+        gap_flags = [
+            *[
+                f"missing_table_structuring:{ref_id}"
+                for ref_id in linked_refs["table"]
+                if ref_id not in table_by_bundle
+            ],
+            *[
+                f"missing_image_understanding:{ref_id}"
+                for ref_id in linked_refs["image"]
+                if ref_id not in image_by_bundle
+            ],
+        ]
         appended_parts: list[str] = []
         table_summaries = [
             _stable_table_support_note(table_by_bundle[item]) for item in table_refs
@@ -251,7 +275,10 @@ def _run_chunk_fusion_internal(
                 image_refs=image_refs,
                 char_start=raw_text.char_start,
                 char_end=raw_text.char_end,
-                quality_flags=list(clean_text.payload.get("quality_flags") or []),
+                quality_flags=[
+                    *(clean_text.payload.get("quality_flags") or []),
+                    *gap_flags,
+                ],
                 heading=heading,
                 is_heading_only=_is_heading_only(text),
             )
@@ -729,6 +756,11 @@ def _build_provenance_refs(units: list[_Unit]) -> list[dict[str, object]]:
                     {"source_type": "canonical_image_bundle", "ref_id": image_id}
                 )
     return refs
+
+
+def _is_completed_row(item: object) -> bool:
+    payload = getattr(item, "payload", {}) or {}
+    return str(payload.get("processing_status") or "completed") == "completed"
 
 
 def _merge_provenance_refs(

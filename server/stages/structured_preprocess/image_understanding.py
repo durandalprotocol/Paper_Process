@@ -78,11 +78,14 @@ def run_image_understanding(
                     "provider_route": dict(modeled_image.get("provider_route") or {}),
                     "ocr_route": dict(modeled_image.get("ocr_route") or {}),
                     "provider_tier": modeled_image.get("provider_tier", "OCR+L1"),
+                    "processing_status": modeled_image.get(
+                        "processing_status", "failed"
+                    ),
                     "extraction_method": modeled_image.get(
-                        "extraction_method", "caption-only-fallback"
+                        "extraction_method", "image_understanding_failed"
                     ),
                     "model_backed": bool(modeled_image.get("model_backed")),
-                    "fallback_reason": modeled_image.get("fallback_reason", ""),
+                    "failure_reason": modeled_image.get("failure_reason", ""),
                 },
             )
         )
@@ -94,11 +97,13 @@ def _understand_single_image(
     canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
-    fallback = _fallback_image_payload(canonical_image_bundle)
     path = Path(str(canonical_image_bundle.image_path or ""))
     if provider_context is None:
-        fallback["fallback_reason"] = "no_provider_context"
-        return fallback
+        return _failed_image_payload(
+            canonical_image_bundle,
+            reason="provider_context_missing",
+            quality_flags=["image_understanding_failed"],
+        )
 
     ocr_text = ""
     ocr_flags: list[str] = []
@@ -124,9 +129,23 @@ def _understand_single_image(
                 ocr_flags = _normalize_string_list(ocr_payload.get("quality_flags"))
         except Exception as exc:  # pragma: no cover - network dependent
             ocr_flags.append("ocr_live_call_failed")
-            fallback["fallback_reason"] = sanitized_provider_error(exc)
+            return _failed_image_payload(
+                canonical_image_bundle,
+                reason=sanitized_provider_error(exc),
+                quality_flags=[*ocr_flags, "ocr_failed"],
+                ocr_text=ocr_text,
+                ocr_hint=ocr_hint,
+                provider_route=provider_context.l1_route_summary(),
+                ocr_route=provider_context.ocr_route_summary(),
+            )
     else:
-        ocr_flags.append("image_missing")
+        return _failed_image_payload(
+            canonical_image_bundle,
+            reason="image_missing",
+            quality_flags=["image_missing", "ocr_failed"],
+            provider_route=provider_context.l1_route_summary(),
+            ocr_route=provider_context.ocr_route_summary(),
+        )
 
     try:
         payload, _meta = provider_context.call_l1_json(
@@ -142,7 +161,11 @@ def _understand_single_image(
             retry_attempts=1,
         )
         normalized = _normalize_image_model_payload(
-            payload, canonical_image_bundle, fallback, ocr_text, ocr_hint
+            payload,
+            canonical_image_bundle,
+            _base_image_payload(canonical_image_bundle),
+            ocr_text,
+            ocr_hint,
         )
         normalized["quality_flags"] = list(
             dict.fromkeys([*normalized["quality_flags"], *ocr_flags])
@@ -150,23 +173,24 @@ def _understand_single_image(
         normalized["provider_route"] = provider_context.l1_route_summary()
         normalized["ocr_route"] = provider_context.ocr_route_summary()
         normalized["provider_tier"] = "OCR+L1"
+        normalized["processing_status"] = "completed"
         normalized["extraction_method"] = "ocr-plus-l1-image-understanding"
         normalized["model_backed"] = True
+        normalized["failure_reason"] = ""
         return normalized
     except Exception as exc:  # pragma: no cover - network dependent
-        fallback["quality_flags"] = [
-            *fallback.get("quality_flags", []),
-            *ocr_flags,
-            "l1_image_understanding_failed",
-        ]
-        fallback["structured_data"]["ocr_text"] = ocr_text
-        fallback["structured_data"]["ocr_hint"] = ocr_hint
-        if not fallback.get("fallback_reason"):
-            fallback["fallback_reason"] = sanitized_provider_error(exc)
-        return fallback
+        return _failed_image_payload(
+            canonical_image_bundle,
+            reason=sanitized_provider_error(exc),
+            quality_flags=[*ocr_flags, "image_understanding_failed"],
+            ocr_text=ocr_text,
+            ocr_hint=ocr_hint,
+            provider_route=provider_context.l1_route_summary(),
+            ocr_route=provider_context.ocr_route_summary(),
+        )
 
 
-def _fallback_image_payload(
+def _base_image_payload(
     canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
 ) -> dict[str, Any]:
     path = Path(str(canonical_image_bundle.image_path or ""))
@@ -196,19 +220,50 @@ def _fallback_image_payload(
         },
         "key_datapoints": key_datapoints,
         "text_rendering": text_rendering,
-        "extraction_confidence": 0.95 if path.exists() and caption else 0.5,
+        "extraction_confidence": 0.95 if path.exists() and caption else 0.0,
         "quality_flags": quality_flags,
-        "provider_route": {
-            "provider_tier": "L1",
-            "mode": "heuristic-fallback",
-            "degraded": True,
-        },
-        "ocr_route": {"provider_tier": "OCR", "mode": "layout-only", "degraded": True},
+        "provider_route": {},
+        "ocr_route": {},
         "provider_tier": "OCR+L1",
-        "extraction_method": "caption-only-fallback",
+        "processing_status": "completed",
+        "extraction_method": "ocr-plus-l1-image-understanding",
         "model_backed": False,
-        "fallback_reason": "",
+        "failure_reason": "",
     }
+
+
+def _failed_image_payload(
+    canonical_image_bundle: CanonicalImageBundlesPhysicalSplittingRecord,
+    *,
+    reason: str,
+    quality_flags: list[str],
+    ocr_text: str = "",
+    ocr_hint: str = "general",
+    provider_route: dict[str, Any] | None = None,
+    ocr_route: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    base = _base_image_payload(canonical_image_bundle)
+    base.update(
+        {
+            "has_data": False,
+            "description": "",
+            "text_rendering": "",
+            "extraction_confidence": 0.0,
+            "quality_flags": list(dict.fromkeys(quality_flags)),
+            "provider_route": dict(provider_route or {}),
+            "ocr_route": dict(ocr_route or {}),
+            "processing_status": "failed",
+            "extraction_method": "image_understanding_failed",
+            "failure_reason": reason,
+            "structured_data": {
+                **dict(base.get("structured_data") or {}),
+                "ocr_text": ocr_text,
+                "ocr_hint": ocr_hint,
+            },
+            "key_datapoints": [],
+        }
+    )
+    return base
 
 
 def _ocr_prompt(

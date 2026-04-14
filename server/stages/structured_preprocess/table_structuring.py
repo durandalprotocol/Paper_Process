@@ -82,11 +82,14 @@ def run_table_structuring(
                     "quality_flags": list(modeled_table.get("quality_flags") or []),
                     "provider_route": dict(modeled_table.get("provider_route") or {}),
                     "provider_tier": modeled_table.get("provider_tier", "L1"),
+                    "processing_status": modeled_table.get(
+                        "processing_status", "failed"
+                    ),
                     "extraction_method": modeled_table.get(
-                        "extraction_method", "heuristic-table-structuring"
+                        "extraction_method", "table_structuring_failed"
                     ),
                     "model_backed": bool(modeled_table.get("model_backed")),
-                    "fallback_reason": modeled_table.get("fallback_reason", ""),
+                    "failure_reason": modeled_table.get("failure_reason", ""),
                 },
             )
         )
@@ -98,10 +101,12 @@ def _structure_single_table(
     canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
-    fallback = _fallback_table_payload(canonical_table_bundle)
     if provider_context is None:
-        fallback["fallback_reason"] = "no_provider_context"
-        return fallback
+        return _failed_table_payload(
+            canonical_table_bundle,
+            reason="provider_context_missing",
+            quality_flags=["table_structuring_failed"],
+        )
     try:
         payload, _meta = provider_context.call_l1_json(
             system_prompt=(
@@ -114,26 +119,27 @@ def _structure_single_table(
             retry_attempts=1,
         )
         normalized = _normalize_table_model_payload(
-            payload, canonical_table_bundle, fallback
+            payload, canonical_table_bundle, _base_table_payload(canonical_table_bundle)
         )
         normalized["provider_route"] = provider_context.l1_route_summary()
         normalized["provider_tier"] = provider_context.l1_route_summary().get(
             "provider_tier", "L1"
         )
+        normalized["processing_status"] = "completed"
         normalized["extraction_method"] = "l1-table-structuring"
         normalized["model_backed"] = True
-        normalized["fallback_reason"] = ""
+        normalized["failure_reason"] = ""
         return normalized
     except Exception as exc:  # pragma: no cover - network dependent
-        fallback["quality_flags"] = [
-            *fallback.get("quality_flags", []),
-            "l1_table_structuring_failed",
-        ]
-        fallback["fallback_reason"] = sanitized_provider_error(exc)
-        return fallback
+        return _failed_table_payload(
+            canonical_table_bundle,
+            reason=sanitized_provider_error(exc),
+            quality_flags=["table_structuring_failed"],
+            provider_route=provider_context.l1_route_summary(),
+        )
 
 
-def _fallback_table_payload(
+def _base_table_payload(
     canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
 ) -> dict[str, Any]:
     parsed_rows = []
@@ -168,16 +174,47 @@ def _fallback_table_payload(
         "key_datapoints": extract_datapoints(text_rendering),
         "text_rendering": text_rendering,
         "quality_flags": quality_flags,
-        "provider_route": {
-            "provider_tier": "L1",
-            "mode": "heuristic-fallback",
-            "degraded": True,
-        },
+        "provider_route": {},
         "provider_tier": "L1",
-        "extraction_method": "heuristic-table-structuring",
+        "processing_status": "completed",
+        "extraction_method": "l1-table-structuring",
         "model_backed": False,
-        "fallback_reason": "",
+        "failure_reason": "",
     }
+
+
+def _failed_table_payload(
+    canonical_table_bundle: CanonicalTableBundlesPhysicalSplittingRecord,
+    *,
+    reason: str,
+    quality_flags: list[str],
+    provider_route: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    base = _base_table_payload(canonical_table_bundle)
+    base.update(
+        {
+            "summary": "",
+            "structured_data": {
+                **dict(base.get("structured_data") or {}),
+                "failed_preview": {
+                    "headers": list(
+                        (base.get("structured_data") or {}).get("headers") or []
+                    ),
+                    "rows": list((base.get("structured_data") or {}).get("rows") or []),
+                },
+            },
+            "key_datapoints": [],
+            "text_rendering": "",
+            "quality_flags": list(
+                dict.fromkeys([*quality_flags, "table_structuring_failed"])
+            ),
+            "provider_route": dict(provider_route or {}),
+            "processing_status": "failed",
+            "extraction_method": "table_structuring_failed",
+            "failure_reason": reason,
+        }
+    )
+    return base
 
 
 def _table_prompt(

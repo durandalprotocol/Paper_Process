@@ -30,7 +30,7 @@ def _sanitize_provider_detail(value: str) -> str:
     return value
 
 
-def _degraded_l1_route(group_payload: dict[str, Any]) -> dict[str, Any]:
+def _unavailable_l1_route(group_payload: dict[str, Any]) -> dict[str, Any]:
     configured = bool(group_payload.get("configured"))
     reason = (
         "L1 provider is configured but not live-ready."
@@ -43,8 +43,9 @@ def _degraded_l1_route(group_payload: dict[str, Any]) -> dict[str, Any]:
         "model": group_payload.get("model") or "",
         "model_role": "L1",
         "configured": configured,
-        "degraded": True,
-        "mode": "heuristic-fallback",
+        "available": False,
+        "status": "provider_unavailable",
+        "mode": "provider_unavailable",
         "sdk_family": "none",
         "sdk_reason": "No live L1 route selected.",
         "request_mode": "none",
@@ -61,7 +62,8 @@ def _route_summary(route: dict[str, Any]) -> dict[str, Any]:
         "provider": route.get("provider"),
         "model": route.get("model"),
         "mode": route.get("mode"),
-        "degraded": bool(route.get("degraded")),
+        "available": bool(route.get("available")),
+        "status": route.get("status", "provider_unavailable"),
         "sdk_family": route.get("sdk_family", "none"),
         "request_mode": route.get("request_mode", "none"),
         "request_path": route.get("request_path", ""),
@@ -96,8 +98,10 @@ class StructuredPreprocessProviderContext:
         timeout_sec: int | None = None,
         retry_attempts: int = 1,
     ) -> tuple[Any, dict[str, Any]]:
-        if self.l1_route.get("degraded"):
-            raise ProviderCallError(self.l1_route.get("reason") or "L1 route degraded.")
+        if not self.l1_route.get("available"):
+            raise ProviderCallError(
+                self.l1_route.get("reason") or "L1 route unavailable."
+            )
         timeout = max(1, int(timeout_sec or self.l1_timeout_sec))
         if self.l1_route.get("sdk_family") == "gemini-native":
             return _call_gemini_chat_json(
@@ -139,9 +143,9 @@ class StructuredPreprocessProviderContext:
         timeout_sec: int | None = None,
         retry_attempts: int = 1,
     ) -> tuple[Any, dict[str, Any]]:
-        if self.ocr_route.get("degraded"):
+        if not self.ocr_route.get("available"):
             raise ProviderCallError(
-                self.ocr_route.get("reason") or "OCR route degraded."
+                self.ocr_route.get("reason") or "OCR route unavailable."
             )
         timeout = max(1, int(timeout_sec or self.visual_timeout_sec))
         user_content = self.build_ocr_user_content(prompt, image_path)
@@ -202,9 +206,9 @@ def build_structured_preprocess_provider_context(
     }
     config_groups = dict(resolved_config.get("groups") or {})
     l1_group = dict(config_groups.get("L1") or {})
-    l1_route = _degraded_l1_route(l1_group)
+    l1_route = _unavailable_l1_route(l1_group)
     ocr_group = dict(config_groups.get("OCR") or {})
-    ocr_route = _degraded_l1_route(ocr_group)
+    ocr_route = _unavailable_l1_route(ocr_group)
     return StructuredPreprocessProviderContext(
         config_groups=config_groups,
         l1_group=l1_group,

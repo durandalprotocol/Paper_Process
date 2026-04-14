@@ -7,6 +7,34 @@ def apply_semantic_judgement(
     dimension: dict[str, Any], semantic_judgement: dict[str, Any]
 ) -> None:
     formal_boundary = dimension.get("formal_boundary") or {}
+    judgement_status = str(semantic_judgement.get("judgement_status") or "completed")
+    if judgement_status != "completed":
+        reason = str(semantic_judgement.get("failure_reason") or "cannot_judge")
+        formal_boundary["status"] = "cannot_judge"
+        formal_boundary["reasons"] = sorted(
+            {
+                *(formal_boundary.get("reasons") or []),
+                *(semantic_judgement.get("judgement_reasons") or []),
+            }
+        )
+        dimension["formal_boundary"] = formal_boundary
+        dimension["same_question"] = False
+        dimension["difference_reasons"] = sorted(
+            {
+                *(dimension.get("difference_reasons") or []),
+                *(semantic_judgement.get("judgement_reasons") or []),
+            }
+        )
+        dimension["semantic_judgement"] = {
+            "question_status": "cannot_judge",
+            "relation": None,
+            "judgement_reasons": semantic_judgement.get("judgement_reasons") or [],
+            "uncertainty_flags": semantic_judgement.get("uncertainty_flags") or [],
+            "provider_route": semantic_judgement.get("provider_route") or {},
+            "decision_source": semantic_judgement.get("decision_source") or "unknown",
+            "failure_reason": reason,
+        }
+        return
     final_same_question = bool(semantic_judgement.get("same_question"))
     formal_boundary["status"] = (
         "same_question" if final_same_question else "different_question"
@@ -40,6 +68,7 @@ def apply_semantic_judgement(
         "uncertainty_flags": semantic_judgement.get("uncertainty_flags") or [],
         "provider_route": semantic_judgement.get("provider_route") or {},
         "decision_source": semantic_judgement.get("decision_source") or "unknown",
+        "failure_reason": "",
     }
 
 

@@ -68,7 +68,8 @@ def _live_l2_route(group_payload: dict[str, Any]) -> dict[str, Any]:
         "model": group_payload.get("model") or "",
         "model_role": "L2",
         "configured": True,
-        "degraded": False,
+        "available": True,
+        "status": "ready",
         "mode": "live-l2-json",
         "sdk_family": group_payload.get("sdk_family") or "openai-compatible",
         "request_mode": request_mode,
@@ -78,7 +79,7 @@ def _live_l2_route(group_payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _degraded_l2_route(group_payload: dict[str, Any]) -> dict[str, Any]:
+def _unavailable_l2_route(group_payload: dict[str, Any]) -> dict[str, Any]:
     configured = bool(group_payload.get("configured"))
     reason = (
         "L2 provider is configured but not live-ready."
@@ -91,8 +92,9 @@ def _degraded_l2_route(group_payload: dict[str, Any]) -> dict[str, Any]:
         "model": group_payload.get("model") or "",
         "model_role": "L2",
         "configured": configured,
-        "degraded": True,
-        "mode": "structured-fallback",
+        "available": False,
+        "status": "provider_unavailable",
+        "mode": "provider_unavailable",
         "sdk_family": "none",
         "request_mode": "none",
         "request_path": "",
@@ -107,7 +109,8 @@ def _route_summary(route: dict[str, Any]) -> dict[str, Any]:
         "provider": route.get("provider"),
         "model": route.get("model"),
         "mode": route.get("mode"),
-        "degraded": bool(route.get("degraded")),
+        "available": bool(route.get("available")),
+        "status": route.get("status", "provider_unavailable"),
         "sdk_family": route.get("sdk_family", "none"),
         "request_mode": route.get("request_mode", "none"),
         "request_path": route.get("request_path", ""),
@@ -137,8 +140,10 @@ class ClaimRelationBuildProviderContext:
         retry_attempts: int = 1,
     ) -> tuple[Any, dict[str, Any]]:
         route_summary = self.l2_route_summary()
-        if self.l2_route.get("degraded"):
-            raise ProviderCallError(self.l2_route.get("reason") or "L2 route degraded.")
+        if not self.l2_route.get("available"):
+            raise ProviderCallError(
+                self.l2_route.get("reason") or "L2 route unavailable."
+            )
         if self.l2_route.get("sdk_family") != "openai-compatible":
             raise ProviderCallError(
                 f"Unsupported L2 sdk_family={self.l2_route.get('sdk_family') or 'unknown'}"
@@ -238,7 +243,7 @@ def build_claim_relation_provider_context(
     l2_route = (
         _live_l2_route(l2_group)
         if l2_group.get("live_ready")
-        else _degraded_l2_route(l2_group)
+        else _unavailable_l2_route(l2_group)
     )
     return ClaimRelationBuildProviderContext(
         config_groups=config_groups,

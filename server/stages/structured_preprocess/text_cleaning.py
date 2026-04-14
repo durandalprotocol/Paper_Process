@@ -89,6 +89,10 @@ ALLOWED_CONTENT_NATURES = {
 DEFAULT_TEXT_CLEANING_WORKERS = 16
 
 
+def _processing_state(payload: dict[str, Any]) -> str:
+    return str(payload.get("processing_status") or "failed")
+
+
 def run_text_cleaning(
     *,
     run_id: str,
@@ -141,43 +145,63 @@ def run_text_cleaning(
     pending_metadata_heading: str | None = None
     for block in ordered_blocks:
         live_output = live_outputs.get(block.canonical_text_node_id) or {}
-        cleaned = _normalize_text(block.raw_text)
+        processing_status = _processing_state(live_output)
+        cleaned = (
+            _normalize_text(str(live_output.get("cleaned_text") or ""))
+            if processing_status == "completed"
+            else ""
+        )
         authority_type = str(block.payload.get("authority_type") or "").lower()
         is_heading_like = _is_heading_like(cleaned, authority_type=authority_type)
-        section_type = _deterministic_section_type(
-            cleaned,
-            authority_type=authority_type,
-            block_index=block.node_order,
-            current_section_family=current_section_family,
-            pending_metadata_heading=pending_metadata_heading,
-            is_heading_like=is_heading_like,
-        )
-        priority = _deterministic_priority(cleaned, section_type)
-        if _is_heading_only(cleaned):
+        if processing_status == "completed":
+            section_type = _deterministic_section_type(
+                cleaned,
+                authority_type=authority_type,
+                block_index=block.node_order,
+                current_section_family=current_section_family,
+                pending_metadata_heading=pending_metadata_heading,
+                is_heading_like=is_heading_like,
+            )
+            priority = _deterministic_priority(cleaned, section_type)
+            if _is_heading_only(cleaned):
+                priority = 0
+            analytical_value = _normalized_analytical_value(
+                live_output.get("analytical_value"), cleaned, section_type, priority
+            )
+            content_nature = _normalized_content_nature(
+                live_output.get("content_nature"), cleaned, section_type, priority
+            )
+        else:
+            section_type = "OTHER"
             priority = 0
-        analytical_value = _normalized_analytical_value(
-            live_output.get("analytical_value"), cleaned, section_type, priority
-        )
-        content_nature = _normalized_content_nature(
-            live_output.get("content_nature"), cleaned, section_type, priority
-        )
+            analytical_value = "none"
+            content_nature = "metadata"
         linked_refs = refs_by_block.get(
             block.canonical_text_node_id, {"table": [], "image": []}
         )
-        table_slots = _normalized_slots(
-            live_output.get("table_slots"), cleaned, "table", linked_refs["table"]
+        table_slots = (
+            _normalized_slots(
+                live_output.get("table_slots"), cleaned, "table", linked_refs["table"]
+            )
+            if processing_status == "completed"
+            else []
         )
-        figure_slots = _normalized_slots(
-            live_output.get("figure_slots"), cleaned, "figure", linked_refs["image"]
+        figure_slots = (
+            _normalized_slots(
+                live_output.get("figure_slots"), cleaned, "figure", linked_refs["image"]
+            )
+            if processing_status == "completed"
+            else []
         )
         quality_flags = _normalized_quality_flags(live_output.get("quality_flags"))
-        if not cleaned:
+        if processing_status != "completed":
             quality_flags.append("cleaning_failed")
         route_summary = (
             provider_context.l1_route_summary()
             if provider_context
-            else _fallback_route()
+            else _missing_provider_route()
         )
+        failure_reason = str(live_output.get("failure_reason") or "")
         rows.append(
             CleanTextsTextCleaningRecord(
                 clean_text_id=_stable_uuid(
@@ -202,14 +226,18 @@ def run_text_cleaning(
                     "raw_heading": _raw_heading(cleaned, authority_type=authority_type),
                     "provider_route": route_summary,
                     "provider_tier": route_summary.get("provider_tier", "L1"),
+                    "processing_status": processing_status,
                     "extraction_method": live_output.get(
-                        "extraction_method", "heuristic-text-cleaning"
+                        "extraction_method",
+                        "l1-text-cleaning"
+                        if processing_status == "completed"
+                        else "text_cleaning_failed",
                     ),
                     "model_backed": bool(live_output.get("model_backed")),
                     "model_cleaned_text": str(live_output.get("cleaned_text") or "")[
                         :4500
                     ],
-                    "fallback_reason": live_output.get("fallback_reason", ""),
+                    "failure_reason": failure_reason,
                 },
             )
         )
@@ -230,26 +258,11 @@ def _prepare_block_semantics(
     provider_context: StructuredPreprocessProviderContext | None,
 ) -> dict[str, Any]:
     cleaned = _normalize_text(block.raw_text)
-    fallback = {
-        "cleaned_text": cleaned,
-        "section_type": _section_type(cleaned),
-        "priority": _priority_for(_section_type(cleaned)),
-        "analytical_value": _analytical_value(
-            cleaned, _section_type(cleaned), _priority_for(_section_type(cleaned))
-        ),
-        "content_nature": _content_nature(
-            cleaned, _section_type(cleaned), _priority_for(_section_type(cleaned))
-        ),
-        "table_slots": _slots(cleaned, "table", linked_refs.get("table") or []),
-        "figure_slots": _slots(cleaned, "figure", linked_refs.get("image") or []),
-        "quality_flags": [],
-        "extraction_method": "heuristic-text-cleaning",
-        "model_backed": False,
-        "fallback_reason": "",
-    }
     if provider_context is None:
-        fallback["fallback_reason"] = "no_provider_context"
-        return fallback
+        return _failed_text_output(
+            reason="provider_context_missing",
+            route_summary=_missing_provider_route(),
+        )
     try:
         payload, _meta = provider_context.call_l1_json(
             system_prompt=(
@@ -269,17 +282,45 @@ def _prepare_block_semantics(
             retry_attempts=1,
         )
         normalized = _normalize_text_model_payload(payload, cleaned, linked_refs)
+        normalized["processing_status"] = "completed"
         normalized["extraction_method"] = "l1-text-cleaning"
         normalized["model_backed"] = True
-        normalized["fallback_reason"] = ""
+        normalized["failure_reason"] = ""
         return normalized
     except Exception as exc:  # pragma: no cover - network dependent
-        fallback["quality_flags"] = [
-            *fallback["quality_flags"],
-            "l1_cleaning_failed",
-        ]
-        fallback["fallback_reason"] = sanitized_provider_error(exc)
-        return fallback
+        failure_reason = sanitized_provider_error(exc)
+        return _failed_text_output(
+            reason=failure_reason,
+            route_summary=(
+                provider_context.l1_route_summary()
+                if provider_context
+                else _missing_provider_route()
+            ),
+            extra_flags=["l1_cleaning_failed"],
+        )
+
+
+def _failed_text_output(
+    *,
+    reason: str,
+    route_summary: dict[str, Any],
+    extra_flags: list[str] | None = None,
+) -> dict[str, Any]:
+    return {
+        "processing_status": "failed",
+        "cleaned_text": "",
+        "section_type": "OTHER",
+        "priority": 0,
+        "analytical_value": "none",
+        "content_nature": "metadata",
+        "table_slots": [],
+        "figure_slots": [],
+        "quality_flags": [*(extra_flags or []), "cleaning_failed"],
+        "provider_route": route_summary,
+        "extraction_method": "text_cleaning_failed",
+        "model_backed": False,
+        "failure_reason": reason,
+    }
 
 
 def _text_cleaning_prompt(
@@ -489,11 +530,12 @@ def _deterministic_priority(cleaned_text: str, section_type: str) -> int:
     return _priority_for(section_type)
 
 
-def _fallback_route() -> dict[str, Any]:
+def _missing_provider_route() -> dict[str, Any]:
     return {
         "provider_tier": "L1",
-        "mode": "heuristic-fallback",
-        "degraded": True,
+        "mode": "provider_unavailable",
+        "available": False,
+        "status": "provider_unavailable",
         "sdk_family": "none",
         "request_mode": "none",
         "request_path": "",
