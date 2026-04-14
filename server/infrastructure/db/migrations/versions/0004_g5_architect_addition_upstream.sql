@@ -59,7 +59,7 @@ CREATE TABLE IF NOT EXISTS plugin_prepared_assets_asset_normalization (
     parse_reuse_candidate BOOLEAN NOT NULL,
     reuse_decision TEXT NOT NULL,
     preprocess_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
-    degraded_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
+    issue_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
     input_manifest JSONB NOT NULL DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -72,9 +72,10 @@ CREATE TABLE IF NOT EXISTS plugin_preprocess_jobs_asset_normalization (
     paper_id UUID NOT NULL REFERENCES papers_paper_retrieval(paper_id) ON DELETE CASCADE,
     inspection_status TEXT NOT NULL,
     reuse_decision TEXT NOT NULL,
-    degraded_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
+    issue_flags JSONB NOT NULL DEFAULT '{}'::jsonb,
     notes TEXT,
-    completed_at TIMESTAMPTZ NOT NULL
+    completed_at TIMESTAMPTZ NOT NULL,
+    UNIQUE(run_id, paper_id)
 );
 
 CREATE TABLE IF NOT EXISTS parse_input_manifests_asset_normalization (

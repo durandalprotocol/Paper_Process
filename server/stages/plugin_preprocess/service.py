@@ -109,17 +109,17 @@ class PluginPreprocessService:
             if reuse_decision == "parse_required"
             else "blocked"
         )
-        degraded_flags: dict[str, bool] = {}
+        issue_flags: dict[str, bool] = {}
         if authoritative_pdf_missing:
-            degraded_flags["pdf_missing"] = True
+            issue_flags["pdf_missing"] = True
         if historical_parse and not bundle_complete:
-            degraded_flags["parse_bundle_incomplete"] = True
+            issue_flags["parse_bundle_incomplete"] = True
         if historical_bundle and not historical_parse:
-            degraded_flags["orphan_parse_bundle_record"] = True
+            issue_flags["orphan_parse_bundle_record"] = True
         if bundle_complete and not full_text_authority:
-            degraded_flags["bundle_present_but_not_authoritative_full_text"] = True
+            issue_flags["bundle_present_but_not_authoritative_full_text"] = True
         if abstract_stub_bundle and full_text_authority:
-            degraded_flags["abstract_stub_bundle_not_reusable_for_full_text"] = True
+            issue_flags["abstract_stub_bundle_not_reusable_for_full_text"] = True
         manifest_payload = {
             "paper_id": paper_id,
             "source_basis": source_basis,
@@ -191,7 +191,7 @@ class PluginPreprocessService:
                 "full_text_authority": full_text_authority,
                 "abstract_stub_bundle": abstract_stub_bundle,
             },
-            degraded_flags=degraded_flags,
+            issue_flags=issue_flags,
             input_manifest=manifest_payload,
         )
         repository.upsert_plugin_prepared_assets_asset_normalization(prepared)
@@ -201,7 +201,7 @@ class PluginPreprocessService:
             paper_id=paper_id,
             inspection_status=inspection_status,
             reuse_decision=prepared.reuse_decision,
-            degraded_flags=prepared.degraded_flags,
+            issue_flags=prepared.issue_flags,
             notes=(
                 "validated DB-backed pdf_object_key, normalized parser input PDF, "
                 "and checked MinerU parse authority completeness before reuse"

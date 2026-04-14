@@ -92,7 +92,7 @@ class PluginPreparedAssetsAssetNormalizationRecord:
     parse_reuse_candidate: bool
     reuse_decision: str
     preprocess_flags: dict[str, Any]
-    degraded_flags: dict[str, Any]
+    issue_flags: dict[str, Any]
     input_manifest: dict[str, Any]
     created_at: str = field(default_factory=utc_now)
     updated_at: str = field(default_factory=utc_now)
@@ -108,7 +108,7 @@ class PluginPreprocessJobsAssetNormalizationRecord:
     paper_id: str
     inspection_status: str
     reuse_decision: str
-    degraded_flags: dict[str, Any]
+    issue_flags: dict[str, Any]
     notes: str | None
     completed_at: str
 

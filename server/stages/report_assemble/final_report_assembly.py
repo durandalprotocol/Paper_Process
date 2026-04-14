@@ -68,12 +68,17 @@ def build_final_report(
         "## Cluster summaries",
     ]
     section_rows: list[dict[str, Any]] = []
-    degraded = not final_claims or not clusters
-    degradation_reason = None
+    report_status = "completed"
+    failure_reason = None
     if not final_claims:
-        degradation_reason = "no_authoritative_final_claims_after_release_gate"
+        report_status = "failed"
+        failure_reason = "no_authoritative_final_claims_after_release_gate"
     elif not clusters:
-        degradation_reason = "no_claim_clusters_generated"
+        report_status = "blocked"
+        failure_reason = "no_claim_clusters_generated"
+    elif not matrix_rows:
+        report_status = "blocked"
+        failure_reason = "comparison_matrix_missing"
     section_rows.append(
         {
             "section_id": str(uuid4()),
@@ -227,6 +232,15 @@ def build_final_report(
     )
     lines.extend([*topic_lines, ""])
     section_rows.extend(topic_sections)
+    if report_status != "completed":
+        lines.extend(
+            [
+                "## Report assembly status",
+                f"report_status: {report_status}",
+                f"failure_reason: {failure_reason}",
+                "",
+            ]
+        )
     full_report = "\n".join(lines).strip() + "\n"
     output_path = report_dir / "final_report.txt"
     output_path.write_text(full_report, encoding="utf-8")
@@ -244,8 +258,8 @@ def build_final_report(
                     "cluster_rank": cluster_rank,
                     "topic_overlay": {"group_count": len(topic_groups)},
                 },
-                "degraded": degraded,
-                "degradation_reason": degradation_reason,
+                "report_status": report_status,
+                "failure_reason": failure_reason,
             }
         ],
     }

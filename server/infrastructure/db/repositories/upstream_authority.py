@@ -387,7 +387,7 @@ class PostgresUpstreamAuthorityRepository:
                 INSERT INTO plugin_prepared_assets_asset_normalization (
                     id, run_id, paper_id, normalized_pdf_path, normalized_asset_root,
                     pdf_ready, parse_reuse_candidate, reuse_decision, preprocess_flags,
-                    degraded_flags, input_manifest, created_at, updated_at
+                    issue_flags, input_manifest, created_at, updated_at
                 ) VALUES (
                     %s::uuid, %s::uuid, %s::uuid, %s, %s,
                     %s, %s, %s, %s::jsonb,
@@ -400,7 +400,7 @@ class PostgresUpstreamAuthorityRepository:
                     parse_reuse_candidate = EXCLUDED.parse_reuse_candidate,
                     reuse_decision = EXCLUDED.reuse_decision,
                     preprocess_flags = EXCLUDED.preprocess_flags,
-                    degraded_flags = EXCLUDED.degraded_flags,
+                    issue_flags = EXCLUDED.issue_flags,
                     input_manifest = EXCLUDED.input_manifest,
                     updated_at = EXCLUDED.updated_at
                 """,
@@ -414,7 +414,7 @@ class PostgresUpstreamAuthorityRepository:
                     payload["parse_reuse_candidate"],
                     payload["reuse_decision"],
                     _json_dump(payload["preprocess_flags"]),
-                    _json_dump(payload["degraded_flags"]),
+                    _json_dump(payload["issue_flags"]),
                     _json_dump(payload["input_manifest"]),
                     payload["created_at"],
                     payload["updated_at"],
@@ -446,7 +446,7 @@ class PostgresUpstreamAuthorityRepository:
                 """
                 INSERT INTO plugin_preprocess_jobs_asset_normalization (
                     preprocess_job_id, run_id, paper_id, inspection_status,
-                    reuse_decision, degraded_flags, notes, completed_at
+                    reuse_decision, issue_flags, notes, completed_at
                 ) VALUES (
                     %s::uuid, %s::uuid, %s::uuid, %s,
                     %s, %s::jsonb, %s, %s::timestamptz
@@ -455,7 +455,7 @@ class PostgresUpstreamAuthorityRepository:
                     preprocess_job_id = EXCLUDED.preprocess_job_id,
                     inspection_status = EXCLUDED.inspection_status,
                     reuse_decision = EXCLUDED.reuse_decision,
-                    degraded_flags = EXCLUDED.degraded_flags,
+                    issue_flags = EXCLUDED.issue_flags,
                     notes = EXCLUDED.notes,
                     completed_at = EXCLUDED.completed_at
                 """,
@@ -465,7 +465,7 @@ class PostgresUpstreamAuthorityRepository:
                     payload["paper_id"],
                     payload["inspection_status"],
                     payload["reuse_decision"],
-                    _json_dump(payload["degraded_flags"]),
+                    _json_dump(payload["issue_flags"]),
                     payload["notes"],
                     payload["completed_at"],
                 ),

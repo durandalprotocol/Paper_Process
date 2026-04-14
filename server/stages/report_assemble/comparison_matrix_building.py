@@ -15,6 +15,18 @@ def build_comparison_matrix(
     relations: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
+    if not clusters:
+        return {
+            "comparison_matrix_comparison_matrix_building": [],
+            "comparison_matrix_build_blockers": [
+                {
+                    "blocker_id": str(uuid4()),
+                    "run_id": run_id,
+                    "blocker_status": "matrix_build_blocked",
+                    "failure_reason": "claim_clusters_missing",
+                }
+            ],
+        }
     claim_by_id = {row["final_claim_id"]: row for row in final_claims}
     confidence_by_claim = {row["final_claim_id"]: row for row in confidence_scores}
     relation_by_pair = {
@@ -45,6 +57,20 @@ def build_comparison_matrix(
                 cluster_claim_ids=member_claim_ids,
                 relation_by_pair=relation_by_pair,
             )
+            if quality_flags:
+                return {
+                    "comparison_matrix_comparison_matrix_building": [],
+                    "comparison_matrix_build_blockers": [
+                        {
+                            "blocker_id": str(uuid4()),
+                            "run_id": run_id,
+                            "blocker_status": "matrix_build_blocked",
+                            "failure_reason": quality_flags[0],
+                            "cluster_id": cluster_id,
+                            "paper_id": paper["paper_id"],
+                        }
+                    ],
+                }
             local_confidence = max(
                 (
                     confidence_by_claim[item]["global_confidence"]
@@ -61,14 +87,17 @@ def build_comparison_matrix(
                     "paper_id": paper["paper_id"],
                     "local_confidence": round(local_confidence, 3),
                     "stance": stance,
-                    "quality_flags": quality_flags,
+                    "quality_flags": [],
                     "final_claim_ids": paper_claim_ids,
                     "relation_ids": relation_ids,
                     "anchor_claim_id": anchor_claim_id,
                     "stance_basis": stance_basis,
                 }
             )
-    return {"comparison_matrix_comparison_matrix_building": rows}
+    return {
+        "comparison_matrix_comparison_matrix_building": rows,
+        "comparison_matrix_build_blockers": [],
+    }
 
 
 def _paper_cluster_stance(
@@ -175,11 +204,11 @@ def _claim_to_anchor_basis(
     if best_path is None:
         return {
             "claim_id": claim_id,
-            "stance": "mixed",
+            "stance": "blocked",
             "basis_type": "unresolved_cluster_member",
             "path_claim_ids": [claim_id],
             "relation_ids": [],
-            "quality_flags": ["matrix_degraded:no_relation_path_to_anchor"],
+            "quality_flags": ["matrix_build_blocked:no_relation_path_to_anchor"],
         }
     path_claim_ids, path_relations = best_path
     contradiction_count = sum(

@@ -12,6 +12,21 @@ def build_claim_clusters(
     relations: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
+    distinct_papers = {row["paper_id"] for row in final_claims}
+    if len(distinct_papers) > 1 and not relations:
+        return {
+            "claim_clusters_claim_cluster_building": [],
+            "cluster_members": [],
+            "claim_cluster_build_blockers": [
+                {
+                    "blocker_id": str(uuid4()),
+                    "run_id": run_id,
+                    "blocker_status": "cluster_build_blocked",
+                    "failure_reason": "no_cross_paper_relations_available_for_clustering",
+                    "paper_ids": sorted(distinct_papers),
+                }
+            ],
+        }
     confidence_by_claim = {row["final_claim_id"]: row for row in confidence_scores}
     claim_by_id = {row["final_claim_id"]: row for row in final_claims}
     positive_adjacency: dict[str, set[str]] = defaultdict(set)
@@ -86,9 +101,25 @@ def build_claim_clusters(
             confidence_by_claim.get(claim_id, {}).get("global_confidence", 0.0)
             for claim_id in combined_claim_ids
         ) / max(1, len(combined_claim_ids))
-        quality_flags: list[str] = []
-        if not cluster_relation_ids:
-            quality_flags.append("cluster_degraded:no_cross_paper_relation")
+        if (
+            len({claim["paper_id"] for claim in combined_claims}) > 1
+            and not cluster_relation_ids
+        ):
+            return {
+                "claim_clusters_claim_cluster_building": [],
+                "cluster_members": [],
+                "claim_cluster_build_blockers": [
+                    {
+                        "blocker_id": str(uuid4()),
+                        "run_id": run_id,
+                        "blocker_status": "cluster_build_blocked",
+                        "failure_reason": "cross_paper_relation_component_missing_relation_ids",
+                        "paper_ids": sorted(
+                            {claim["paper_id"] for claim in combined_claims}
+                        ),
+                    }
+                ],
+            }
         anchor_claim_id = max(
             combined_claim_ids,
             key=lambda claim_id: confidence_by_claim.get(claim_id, {}).get(
@@ -123,7 +154,7 @@ def build_claim_clusters(
                 "aggregate_confidence": round(aggregate_confidence, 3),
                 "claim_count": len(combined_claim_ids),
                 "paper_count": len({claim["paper_id"] for claim in combined_claims}),
-                "quality_flags": quality_flags,
+                "quality_flags": [],
                 "member_claim_ids": combined_claim_ids,
                 "relation_ids": cluster_relation_ids,
                 "anchor_claim_id": anchor_claim_id,
@@ -154,6 +185,7 @@ def build_claim_clusters(
     return {
         "claim_clusters_claim_cluster_building": clusters,
         "cluster_members": members,
+        "claim_cluster_build_blockers": [],
     }
 
 
