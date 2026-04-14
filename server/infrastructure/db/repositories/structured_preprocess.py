@@ -119,6 +119,18 @@ class InMemoryStructuredPreprocessRepository:
             run_id, paper_id, outputs.cross_source_flags
         )
 
+    def prune_run_to_paper_ids(self, run_id: str, paper_ids: list[str]) -> None:
+        allowed_paper_ids = {str(paper_id) for paper_id in paper_ids}
+        for table in self._tables.values():
+            stale_keys = [
+                key
+                for key, value in table.items()
+                if value["run_id"] == run_id
+                and value["paper_id"] not in allowed_paper_ids
+            ]
+            for key in stale_keys:
+                table.pop(key, None)
+
     def count_rows_by_table(self, run_id: str) -> dict[str, int]:
         return {
             table_name: sum(1 for row in rows.values() if row["run_id"] == run_id)
@@ -132,6 +144,22 @@ class InMemoryStructuredPreprocessRepository:
 
 
 class PostgresStructuredPreprocessRepository:
+    def prune_run_to_paper_ids(self, run_id: str, paper_ids: list[str]) -> None:
+        allowed_paper_ids = [str(paper_id) for paper_id in paper_ids if str(paper_id)]
+        with connect_database() as connection, connection.cursor() as cursor:
+            for spec in structured_preprocess_table_specs():
+                if allowed_paper_ids:
+                    cursor.execute(
+                        f"DELETE FROM {spec.name} WHERE run_id = %s::uuid AND NOT (paper_id = ANY(%s::uuid[]))",
+                        (run_id, allowed_paper_ids),
+                    )
+                else:
+                    cursor.execute(
+                        f"DELETE FROM {spec.name} WHERE run_id = %s::uuid",
+                        (run_id,),
+                    )
+            connection.commit()
+
     def replace_paper_outputs(
         self, run_id: str, paper_id: str, outputs: StructuredPreprocessOutputSet
     ) -> None:

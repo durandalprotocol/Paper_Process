@@ -43,6 +43,30 @@ _COMPARATOR_TERMS = {
     "oad",
     "oads",
 }
+_TOPIC_TAG_PATTERNS = {
+    "glycemic_target_policy": (
+        "hba1c",
+        "glycemic target",
+        "glycemic targets",
+        "glycemic control",
+        "blood-glucose-control",
+        "blood glucose control",
+        "glucose control",
+        "treatment goals",
+        "recommended goals",
+    ),
+    "individualized_target_policy": (
+        "individualized",
+        "individualised",
+        "individualized medicine",
+        "individual treatment goals",
+    ),
+    "blood_pressure_target_policy": (
+        "blood pressure",
+        "bp control",
+        "bp targets",
+    ),
+}
 ALLOWED_RELATION_ROLES = {
     "primary_finding",
     "recommendation",
@@ -116,6 +140,7 @@ def claim_profile(
         }
     )
     populations = normalize_terms(claim.get("populations") or [])
+    topic_tags = infer_topic_tags(combined_text)
     return {
         "claim_id": claim_id,
         "paper_id": str(claim.get("paper_id") or ""),
@@ -136,6 +161,8 @@ def claim_profile(
         "populations": populations,
         "terms": claim_terms(combined_text),
         "focus": claim_focus(claim, combined_text, outcomes),
+        "topic_tags": topic_tags,
+        "policy_position": infer_policy_position(combined_text, topic_tags),
         "support_refs": [
             {
                 "final_evidence_id": str(row.get("final_evidence_id") or ""),
@@ -171,6 +198,86 @@ def claim_focus(claim: dict[str, Any], combined_text: str, outcomes: list[str]) 
     if outcomes:
         return "result"
     return "general_statement"
+
+
+def infer_topic_tags(text: str) -> list[str]:
+    lowered = text.lower()
+    tags: set[str] = set()
+    for tag, patterns in _TOPIC_TAG_PATTERNS.items():
+        if any(pattern in lowered for pattern in patterns):
+            tags.add(tag)
+    management_action_present = any(
+        token in lowered
+        for token in {
+            "target",
+            "targets",
+            "goal",
+            "goals",
+            "recommend",
+            "recommended",
+            "optimize",
+            "optimizing",
+            "intensive",
+            "aggressive",
+        }
+    )
+    diabetes_control_context = any(
+        token in lowered
+        for token in {
+            "glycemic",
+            "glucose",
+            "hba1c",
+            "diabetes",
+        }
+    )
+    if management_action_present and diabetes_control_context:
+        tags.add("glycemic_target_policy")
+    return sorted(tags)
+
+
+def infer_policy_position(text: str, topic_tags: list[str]) -> str:
+    lowered = text.lower()
+    if "glycemic_target_policy" not in topic_tags:
+        return "neutral"
+    if any(
+        token in lowered
+        for token in {
+            "rather than changing",
+            "current glycemic target",
+            "current goals",
+            "individualized",
+            "individualised",
+            "best interests",
+            "consult with their healthcare team",
+        }
+    ):
+        return "individualized_or_current_goal"
+    if any(
+        token in lowered
+        for token in {
+            "caution should be exercised",
+            "careful decrease",
+            "carefully decrease",
+            "severe-stage",
+            "severe stage",
+        }
+    ):
+        return "cautious_tightening"
+    if any(
+        token in lowered
+        for token in {
+            "should not be afraid",
+            "optimize glycemic control",
+            "target hba1c",
+            "target hba1c level",
+            "intensive blood-glucose-control",
+            "glucose-control strategy",
+            "as low as possible",
+            "well below those that are currently recommended",
+        }
+    ):
+        return "tighter_control"
+    return "neutral"
 
 
 def normalize_terms(values: list[Any]) -> list[str]:

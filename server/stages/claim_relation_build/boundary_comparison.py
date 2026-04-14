@@ -118,12 +118,16 @@ def candidate_triage(
     shared_entities, _, _ = overlap(
         left_profile["entity_refs"], right_profile["entity_refs"]
     )
+    shared_topic_tags, _, _ = overlap(
+        left_profile.get("topic_tags", []), right_profile.get("topic_tags", [])
+    )
     token_overlap = sorted((left_profile["terms"] & right_profile["terms"]))[:12]
     candidate_pair = bool(
         shared_outcomes
         or shared_interventions
         or (shared_classes and token_overlap)
         or shared_entities
+        or shared_topic_tags
     )
     return {
         "candidate_pair": candidate_pair,
@@ -131,6 +135,7 @@ def candidate_triage(
         "shared_interventions": shared_interventions,
         "shared_therapy_classes": shared_classes,
         "shared_entities": shared_entities,
+        "shared_topic_tags": shared_topic_tags,
         "token_overlap": token_overlap,
     }
 

@@ -102,6 +102,18 @@ class InMemoryUpstreamAuthorityRepository:
     ) -> None:
         self._run_paper_links[(record.run_id, record.paper_id)] = record.to_dict()
 
+    def prune_run_paper_links_paper_retrieval(
+        self, *, run_id: str, paper_ids: list[str]
+    ) -> None:
+        allowed_paper_ids = {str(paper_id) for paper_id in paper_ids}
+        stale_keys = [
+            key
+            for key in self._run_paper_links
+            if key[0] == run_id and key[1] not in allowed_paper_ids
+        ]
+        for key in stale_keys:
+            self._run_paper_links.pop(key, None)
+
     def upsert_paper_contents_content_acquisition(
         self, record: PaperContentsContentAcquisitionRecord
     ) -> None:
@@ -316,6 +328,27 @@ class PostgresUpstreamAuthorityRepository:
                     payload["updated_at"],
                 ),
             )
+            connection.commit()
+
+    def prune_run_paper_links_paper_retrieval(
+        self, *, run_id: str, paper_ids: list[str]
+    ) -> None:
+        allowed_paper_ids = [str(paper_id) for paper_id in paper_ids if str(paper_id)]
+        with connect_database() as connection, connection.cursor() as cursor:
+            if allowed_paper_ids:
+                cursor.execute(
+                    """
+                    DELETE FROM run_paper_links_paper_retrieval
+                    WHERE run_id = %s::uuid
+                      AND NOT (paper_id = ANY(%s::uuid[]))
+                    """,
+                    (run_id, allowed_paper_ids),
+                )
+            else:
+                cursor.execute(
+                    "DELETE FROM run_paper_links_paper_retrieval WHERE run_id = %s::uuid",
+                    (run_id,),
+                )
             connection.commit()
 
     def upsert_paper_contents_content_acquisition(

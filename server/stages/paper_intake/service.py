@@ -42,6 +42,7 @@ class PaperIntakeService:
             paper_ids=paper_ids,
         )
         records: list[PapersPaperRetrievalRecord] = []
+        current_paper_ids: list[str] = []
         for rank, seed in enumerate(seeds, start=1):
             existing_paper = None
             if hasattr(repository, "find_paper_by_canonical_key"):
@@ -122,4 +123,10 @@ class PaperIntakeService:
                 },
             )
             records.append(paper)
+            current_paper_ids.append(paper.paper_id)
+        if hasattr(repository, "prune_run_paper_links_paper_retrieval"):
+            repository.prune_run_paper_links_paper_retrieval(
+                run_id=run_id,
+                paper_ids=current_paper_ids,
+            )
         return records

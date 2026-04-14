@@ -32,6 +32,9 @@ def build_final_report(
             str(evidence.get("final_claim_id") or ""), []
         ).append(evidence)
     confidence_by_claim = {row["final_claim_id"]: row for row in confidence_scores}
+    unstable_confidences = [
+        row for row in confidence_scores if not bool(row.get("confidence_stable", True))
+    ]
     members_by_cluster: dict[str, list[str]] = {}
     for row in cluster_members:
         members_by_cluster.setdefault(str(row.get("cluster_id") or ""), []).append(
@@ -46,22 +49,6 @@ def build_final_report(
             start=1,
         )
     }
-    executive_summary_lines = [
-        f"- papers: {len(papers)}",
-        f"- final claims: {len(final_claims)}",
-        f"- final evidences: {len(final_evidences)}",
-        f"- controversy clusters: {len(controversies)}",
-        "- note: every listed claim section carries claim/evidence/paper refs for audit back-linking.",
-    ]
-    lines = [
-        f"# Final report for {run_id}",
-        "",
-        "## Executive summary",
-        *executive_summary_lines,
-        "",
-        "## Cluster summaries",
-    ]
-    section_rows: list[dict[str, Any]] = []
     report_status = "completed"
     failure_reason = None
     if not final_claims:
@@ -73,6 +60,29 @@ def build_final_report(
     elif not matrix_rows:
         report_status = "blocked"
         failure_reason = "comparison_matrix_missing"
+    elif unstable_confidences:
+        report_status = "blocked"
+        failure_reason = "confidence_propagation_unstable"
+    executive_summary_lines = [
+        f"- papers: {len(papers)}",
+        f"- final claims: {len(final_claims)}",
+        f"- final evidences: {len(final_evidences)}",
+        f"- controversy clusters: {len(controversies)}",
+        f"- report_status: {report_status}",
+        (
+            f"- uncertainty: {len(unstable_confidences)}/{len(confidence_scores)} "
+            "claims remain confidence_stable=false and must be reviewed as unresolved."
+        ),
+        "- note: every listed claim section carries claim/evidence/paper refs for audit back-linking.",
+    ]
+    lines = [
+        f"# Final report for {run_id}",
+        "",
+        "## Executive summary",
+        *executive_summary_lines,
+        "",
+    ]
+    section_rows: list[dict[str, Any]] = []
     section_rows.append(
         {
             "section_id": str(uuid4()),
@@ -91,6 +101,49 @@ def build_final_report(
             },
         }
     )
+    if unstable_confidences:
+        uncertainty_lines = [
+            "The following authoritative final claims remain unstable after confidence propagation; treat this final report as blocked rather than completed.",
+        ]
+        uncertainty_claim_ids: list[str] = []
+        uncertainty_paper_ids: list[str] = []
+        for row in unstable_confidences:
+            claim = claim_by_id.get(str(row.get("final_claim_id") or ""), {})
+            paper_id = str(claim.get("paper_id") or "")
+            paper = paper_by_id.get(paper_id, {})
+            claim_text = str(claim.get("claim_text") or row.get("final_claim_id") or "")
+            uncertainty_lines.append(
+                "- "
+                f"{paper.get('title', paper_id or 'unknown paper')}: "
+                f"{claim_text} "
+                f"(global_confidence={row.get('global_confidence', 'n/a')}, "
+                f"score_explanation={row.get('score_explanation') or 'n/a'})"
+            )
+            uncertainty_claim_ids.append(str(row.get("final_claim_id") or ""))
+            if paper_id:
+                uncertainty_paper_ids.append(paper_id)
+        lines.extend(
+            [
+                "## Uncertainty and blocking conditions",
+                *uncertainty_lines,
+                "",
+            ]
+        )
+        section_rows.append(
+            {
+                "section_id": str(uuid4()),
+                "report_id": report_id,
+                "section_type": "uncertainty",
+                "section_order": 2,
+                "title": "Uncertainty and blocking conditions",
+                "body": "\n".join(uncertainty_lines),
+                "refs": {
+                    "final_claim_ids": uncertainty_claim_ids,
+                    "paper_ids": sorted(set(uncertainty_paper_ids)),
+                },
+            }
+        )
+    lines.append("## Cluster summaries")
     detail_by_cluster = {row["cluster_id"]: row for row in cluster_details}
     matrix_by_cluster = {}
     for row in matrix_rows:

@@ -44,12 +44,18 @@ def build_cross_paper_relations(
     for left, right in combinations(sorted_claims, 2):
         if left["paper_id"] == right["paper_id"]:
             continue
-        if not _candidate_pair_passes_vector_gate(left, right, vector_by_raw_claim):
-            continue
         left_profile = claim_profile(left, entity_refs_by_claim, evidence_rows_by_claim)
         right_profile = claim_profile(
             right, entity_refs_by_claim, evidence_rows_by_claim
         )
+        if not _candidate_pair_passes_vector_gate(
+            left,
+            right,
+            vector_by_raw_claim,
+            left_profile=left_profile,
+            right_profile=right_profile,
+        ):
+            continue
         dimension = dimension_comparison(
             left,
             right,
@@ -130,7 +136,15 @@ def _candidate_pair_passes_vector_gate(
     left: dict[str, Any],
     right: dict[str, Any],
     vector_by_raw_claim: dict[str, list[float]],
+    *,
+    left_profile: dict[str, Any],
+    right_profile: dict[str, Any],
 ) -> bool:
+    shared_topic_tags = set(left_profile.get("topic_tags") or []) & set(
+        right_profile.get("topic_tags") or []
+    )
+    if shared_topic_tags:
+        return True
     left_vectors = [
         vector_by_raw_claim[raw_claim_id]
         for raw_claim_id in (left.get("raw_claim_ids") or [])

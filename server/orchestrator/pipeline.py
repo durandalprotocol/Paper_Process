@@ -239,9 +239,14 @@ class ArchitectAdditionPipeline:
             paper_limit=paper_limit,
             paper_ids=paper_ids,
         )
+        current_paper_ids = {str(item) for item in upstream_result["paper_ids"]}
+        prune_structured_outputs = getattr(
+            self.structured_repository, "prune_run_to_paper_ids", None
+        )
+        if callable(prune_structured_outputs):
+            prune_structured_outputs(run_id, sorted(current_paper_ids))
         upstream_snapshot = self.repository.snapshot()
         structured_snapshot = self.structured_repository.snapshot()
-        current_paper_ids = {str(item) for item in upstream_result["paper_ids"]}
         papers_by_id = {
             str(row.get("paper_id") or ""): row
             for row in upstream_snapshot.get("papers_paper_retrieval", [])
@@ -266,6 +271,7 @@ class ArchitectAdditionPipeline:
             row
             for row in structured_snapshot.get("fused_chunks_chunk_fusion", [])
             if row.get("run_id") == run_id
+            and str(row.get("paper_id") or "") in current_paper_ids
         ]
         final_claim_extract_outputs = self.final_claim_extract_service.run(
             run_id=run_id,
@@ -285,6 +291,7 @@ class ArchitectAdditionPipeline:
                     "cross_source_flags_cross_source_validation", []
                 )
                 if row.get("run_id") == run_id
+                and str(row.get("paper_id") or "") in current_paper_ids
             ],
         )
         report_outputs = self.report_assemble_service.run(
