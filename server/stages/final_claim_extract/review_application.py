@@ -65,7 +65,7 @@ def build_review_outputs(
         evidence_level = str(normalized.get("evidence_level") or "abstract_only")
         provider_tier = str(normalized.get("provider_tier") or "rule_based")
         role_allowed = claim_role in set(allowed_final_claim_roles)
-        evidence_mode_ready = paper_primary_evidence_mode != "abstract_only"
+        evidence_mode_ready = paper_primary_evidence_mode == "structured_full_text"
         claim_evidence_ready = evidence_level in {
             "quoted_result",
             "structured_full_text",
@@ -93,6 +93,10 @@ def build_review_outputs(
             review_quality_flags.append("missing_exact_quote")
         if paper_primary_evidence_mode == "abstract_only":
             review_quality_flags.append("paper_abstract_only")
+        elif not evidence_mode_ready:
+            review_quality_flags.append(
+                f"paper_evidence_mode_blocked:{paper_primary_evidence_mode}"
+            )
         if evidence_level == "abstract_only":
             review_quality_flags.append("claim_abstract_only")
         if heuristic_only:
@@ -214,8 +218,9 @@ def build_review_outputs(
                         "passed": role_allowed,
                     },
                     {
-                        "name": "paper_primary_evidence_mode_not_abstract_only",
+                        "name": "paper_primary_evidence_mode_ready_for_final",
                         "passed": evidence_mode_ready,
+                        "detail": paper_primary_evidence_mode,
                     },
                     {
                         "name": "claim_evidence_level_not_abstract_only",

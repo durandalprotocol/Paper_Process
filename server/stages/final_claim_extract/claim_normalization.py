@@ -189,7 +189,8 @@ def _study_design(claim_text: str) -> str:
 def _paper_primary_evidence_mode(
     raw_claims: list[dict[str, Any]], source_basis: str
 ) -> str:
-    if source_basis.strip().lower() == "abstract_only":
+    normalized_source_basis = source_basis.strip().lower()
+    if normalized_source_basis == "abstract_only":
         return "abstract_only"
     chunk_ids = {str(item.get("chunk_id") or "") for item in raw_claims if item}
     section_types = {
@@ -214,7 +215,7 @@ def _paper_primary_evidence_mode(
     ):
         return "structured_full_text"
     if not section_types:
-        return "abstract_only"
+        return "full_text_blocked"
     if len({item for item in chunk_ids if item}) <= 1:
         return "abstract_only"
     if section_types <= {"abstract", "summary", "unknown"}:

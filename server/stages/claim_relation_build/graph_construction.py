@@ -14,6 +14,11 @@ def build_graph_outputs(
     entity_registry: list[dict[str, Any]],
     entity_links: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
+    if not final_claims and not final_evidences and not entity_registry:
+        return {
+            "graph_nodes_graph_construction": [],
+            "graph_edges_graph_construction": [],
+        }
     nodes: list[dict[str, Any]] = []
     edges: list[dict[str, Any]] = []
     paper_nodes: dict[str, str] = {}
