@@ -5,6 +5,12 @@ from typing import Any
 from server.stages.final_claim_extract.claim_normalization import (
     build_claim_normalization_outputs,
 )
+from server.stages.final_claim_extract.embedding_cluster_recall import (
+    build_embedding_cluster_recall_outputs,
+)
+from server.stages.final_claim_extract.merge_refinement import (
+    build_merge_refinement_outputs,
+)
 from server.stages.final_claim_extract.review_application import (
     build_review_outputs,
 )
@@ -25,10 +31,36 @@ class FinalClaimExtractService:
         wide_recall = build_wide_recall_outputs(
             run_id=run_id, fused_chunks=fused_chunks
         )
+        embedding_cluster_recall = build_embedding_cluster_recall_outputs(
+            run_id=run_id,
+            raw_claims=wide_recall["raw_claims_wide_recall"],
+            fused_chunks=fused_chunks,
+            evidence_candidates=wide_recall["evidence_candidates_wide_recall"],
+        )
+        merge_refinement = build_merge_refinement_outputs(
+            run_id=run_id,
+            raw_claims=wide_recall["raw_claims_wide_recall"],
+            evidence_candidates=wide_recall["evidence_candidates_wide_recall"],
+            intra_clusters=embedding_cluster_recall[
+                "intra_clusters_embedding_cluster_recall"
+            ],
+            intra_cluster_members=embedding_cluster_recall[
+                "intra_cluster_members_embedding_cluster_recall"
+            ],
+            cross_clusters=embedding_cluster_recall[
+                "cross_clusters_embedding_cluster_recall"
+            ],
+            cross_cluster_members=embedding_cluster_recall[
+                "cross_cluster_members_embedding_cluster_recall"
+            ],
+            cluster_recalls=embedding_cluster_recall[
+                "cluster_recalls_embedding_cluster_recall"
+            ],
+        )
         normalization = build_claim_normalization_outputs(
             run_id=run_id,
             papers=papers,
-            raw_claims=wide_recall["raw_claims_wide_recall"],
+            merged_claims=merge_refinement["merged_claims_merge_refinement"],
             mentions=wide_recall["entity_mentions_wide_recall"],
         )
         review = build_review_outputs(
@@ -46,4 +78,11 @@ class FinalClaimExtractService:
             reviewed_evidences=review["reviewed_evidences_review_application"],
             final_release_checks=review["final_release_checks_review_application"],
         )
-        return {**wide_recall, **normalization, **review, **dedup}
+        return {
+            **wide_recall,
+            **embedding_cluster_recall,
+            **merge_refinement,
+            **normalization,
+            **review,
+            **dedup,
+        }

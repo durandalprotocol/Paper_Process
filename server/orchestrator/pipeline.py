@@ -276,6 +276,16 @@ class ArchitectAdditionPipeline:
             run_id=run_id,
             papers=papers,
             final_claim_extract_outputs=final_claim_extract_outputs,
+            coverage_gaps=final_claim_extract_outputs[
+                "coverage_gaps_embedding_cluster_recall"
+            ],
+            cross_source_flags=[
+                row
+                for row in structured_snapshot.get(
+                    "cross_source_flags_cross_source_validation", []
+                )
+                if row.get("run_id") == run_id
+            ],
         )
         report_outputs = self.report_assemble_service.run(
             run_id=run_id,

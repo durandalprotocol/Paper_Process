@@ -42,24 +42,25 @@ def build_claim_normalization_outputs(
     *,
     run_id: str,
     papers: list[dict[str, Any]],
-    raw_claims: list[dict[str, Any]],
+    merged_claims: list[dict[str, Any]],
     mentions: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
     paper_profiles: list[dict[str, Any]] = []
-    merged_claims: list[dict[str, Any]] = []
     normalized_claims: list[dict[str, Any]] = []
     entity_registry: list[dict[str, Any]] = []
     entity_links: list[dict[str, Any]] = []
     registry_ids: dict[tuple[str, str], str] = {}
     mentions_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    raw_claims_by_paper: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    merged_claims_by_paper: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for mention in mentions:
         mentions_by_claim[str(mention.get("raw_claim_id") or "")].append(mention)
-    for raw_claim in raw_claims:
-        raw_claims_by_paper[str(raw_claim.get("paper_id") or "")].append(raw_claim)
+    for merged_claim in merged_claims:
+        merged_claims_by_paper[str(merged_claim.get("paper_id") or "")].append(
+            merged_claim
+        )
     for paper in papers:
         paper_id = str(paper.get("paper_id") or "")
-        paper_claims = raw_claims_by_paper.get(paper_id, [])
+        paper_claims = merged_claims_by_paper.get(paper_id, [])
         paper_genre = _paper_genre(str(paper.get("title") or ""), paper_claims)
         paper_primary_evidence_mode = _paper_primary_evidence_mode(
             paper_claims,
@@ -83,29 +84,21 @@ def build_claim_normalization_outputs(
                 },
             }
         )
-    for raw_claim in raw_claims:
-        merged_claim_id = str(uuid4())
-        evidence_level = _evidence_level(raw_claim)
-        merged_claims.append(
-            {
-                "merged_claim_id": merged_claim_id,
-                "run_id": run_id,
-                "paper_id": raw_claim["paper_id"],
-                "merged_claim_text": raw_claim["claim_text"],
-                "claim_type": raw_claim["claim_type"],
-                "direction": raw_claim["direction"],
-                "evidence_level": evidence_level,
-                "source_signature": f"{raw_claim['paper_id']}::{raw_claim['chunk_id']}::{raw_claim['claim_order']}",
-                "raw_claim_id": raw_claim["raw_claim_id"],
-            }
-        )
-        claim_mentions = mentions_by_claim.get(raw_claim["raw_claim_id"], [])
+    for merged_claim in merged_claims:
+        source_raw_claim_ids = [
+            str(raw_claim_id)
+            for raw_claim_id in (merged_claim.get("source_raw_claim_ids") or [])
+            if str(raw_claim_id)
+        ]
+        claim_mentions = [
+            mention
+            for raw_claim_id in source_raw_claim_ids
+            for mention in mentions_by_claim.get(raw_claim_id, [])
+        ]
         normalized_rows = _build_normalized_claim_rows(
             run_id=run_id,
-            merged_claim_id=merged_claim_id,
-            raw_claim=raw_claim,
+            merged_claim=merged_claim,
             claim_mentions=claim_mentions,
-            evidence_level=evidence_level,
         )
         normalized_claims.extend(normalized_rows)
         for normalized_row in normalized_rows:
@@ -138,7 +131,6 @@ def build_claim_normalization_outputs(
                 )
     return {
         "paper_profiles_document_typing": paper_profiles,
-        "merged_claims_merge_refinement": merged_claims,
         "normalized_claims_claim_normalization": normalized_claims,
         "entity_registry_claim_normalization": entity_registry,
         "entity_registry_claim_links_claim_normalization": entity_links,
@@ -164,8 +156,10 @@ def _paper_genre(title: str, raw_claims: list[dict[str, Any]]) -> str:
     if any(
         str(item.get("claim_type") or "") == "recommendation" for item in raw_claims
     ) and any(
-        "should" in str(item.get("claim_text") or "").lower()
-        or "recommended" in str(item.get("claim_text") or "").lower()
+        "should"
+        in str(item.get("claim_text") or item.get("merged_claim_text") or "").lower()
+        or "recommended"
+        in str(item.get("claim_text") or item.get("merged_claim_text") or "").lower()
         for item in raw_claims
     ):
         return "guideline"
@@ -192,7 +186,9 @@ def _paper_primary_evidence_mode(
     normalized_source_basis = source_basis.strip().lower()
     if normalized_source_basis == "abstract_only":
         return "abstract_only"
-    chunk_ids = {str(item.get("chunk_id") or "") for item in raw_claims if item}
+    source_signatures = {
+        str(item.get("source_signature") or "") for item in raw_claims if item
+    }
     section_types = {
         str(item.get("section_type") or "").lower() for item in raw_claims if item
     }
@@ -216,7 +212,7 @@ def _paper_primary_evidence_mode(
         return "structured_full_text"
     if not section_types:
         return "full_text_blocked"
-    if len({item for item in chunk_ids if item}) <= 1:
+    if len({item for item in source_signatures if item}) <= 1:
         return "abstract_only"
     if section_types <= {"abstract", "summary", "unknown"}:
         return "abstract_only"
@@ -258,12 +254,18 @@ def _evidence_level(raw_claim: dict[str, Any]) -> str:
 def _build_normalized_claim_rows(
     *,
     run_id: str,
-    merged_claim_id: str,
-    raw_claim: dict[str, Any],
+    merged_claim: dict[str, Any],
     claim_mentions: list[dict[str, Any]],
-    evidence_level: str,
 ) -> list[dict[str, Any]]:
-    atomized_claim_texts = _atomize_claim_text(str(raw_claim["claim_text"]))
+    merged_claim_id = str(merged_claim["merged_claim_id"])
+    merged_claim_text = str(merged_claim.get("merged_claim_text") or "")
+    source_raw_claim_ids = [
+        str(raw_claim_id)
+        for raw_claim_id in (merged_claim.get("source_raw_claim_ids") or [])
+        if str(raw_claim_id)
+    ]
+    evidence_level = str(merged_claim.get("evidence_level") or "abstract_only")
+    atomized_claim_texts = _atomize_claim_text(merged_claim_text)
     parent_normalized_claim_id = str(uuid4()) if len(atomized_claim_texts) > 1 else None
     child_normalized_claim_ids = [str(uuid4()) for _ in atomized_claim_texts]
     rows: list[dict[str, Any]] = []
@@ -273,33 +275,37 @@ def _build_normalized_claim_rows(
                 "normalized_claim_id": parent_normalized_claim_id,
                 "run_id": run_id,
                 "merged_claim_id": merged_claim_id,
-                "claim_text": str(raw_claim["claim_text"]),
-                "claim_type": raw_claim["claim_type"],
-                "direction": raw_claim["direction"],
+                "claim_text": merged_claim_text,
+                "claim_type": merged_claim["claim_type"],
+                "direction": merged_claim["direction"],
                 "strength": "moderate"
-                if raw_claim["sig_flag"] == "reported"
+                if merged_claim.get("sig_flag") == "reported"
                 else "low",
-                "sig_flag": raw_claim["sig_flag"],
+                "sig_flag": merged_claim.get("sig_flag") or "not_reported",
                 "evidence_level": evidence_level,
-                "study_design": _study_design(str(raw_claim["claim_text"])),
-                "exact_quote": str(raw_claim["claim_text"]),
+                "study_design": _study_design(merged_claim_text),
+                "exact_quote": str(
+                    merged_claim.get("exact_quote") or merged_claim_text
+                ),
                 "drugs": [],
                 "outcomes": [],
                 "populations": [],
-                "source_papers": [raw_claim["paper_id"]],
-                "l1_raw_claim_ids": [raw_claim["raw_claim_id"]],
+                "source_papers": [merged_claim["paper_id"]],
+                "l1_raw_claim_ids": source_raw_claim_ids,
                 "conflict_notes": [],
                 "validation_notes": [
-                    f"atomized_from_raw_claim:{raw_claim['raw_claim_id']}",
+                    f"atomized_from_merged_claim:{merged_claim_id}",
                     f"{_SPLIT_PARENT_NOTE_PREFIX}{','.join(child_normalized_claim_ids)}",
                 ],
                 "split_from": None,
                 "split_siblings": child_normalized_claim_ids,
                 "normalization_uncertain": False,
-                "raw_claim_id": raw_claim["raw_claim_id"],
-                "paper_id": raw_claim["paper_id"],
-                "provider_tier": raw_claim.get("provider_tier"),
-                "section_type": raw_claim.get("section_type"),
+                "raw_claim_id": source_raw_claim_ids[0]
+                if source_raw_claim_ids
+                else None,
+                "paper_id": merged_claim["paper_id"],
+                "provider_tier": merged_claim.get("provider_tier"),
+                "section_type": merged_claim.get("section_type"),
             }
         )
     for normalized_claim_id, claim_text in zip(
@@ -316,15 +322,15 @@ def _build_normalized_claim_rows(
                 "run_id": run_id,
                 "merged_claim_id": merged_claim_id,
                 "claim_text": claim_text,
-                "claim_type": raw_claim["claim_type"],
-                "direction": raw_claim["direction"],
+                "claim_type": merged_claim["claim_type"],
+                "direction": merged_claim["direction"],
                 "strength": "moderate"
-                if raw_claim["sig_flag"] == "reported"
+                if merged_claim.get("sig_flag") == "reported"
                 else "low",
-                "sig_flag": raw_claim["sig_flag"],
+                "sig_flag": merged_claim.get("sig_flag") or "not_reported",
                 "evidence_level": evidence_level,
                 "study_design": _study_design(claim_text),
-                "exact_quote": claim_text,
+                "exact_quote": str(merged_claim.get("exact_quote") or claim_text),
                 "drugs": _unique_values(
                     item["canonical_name"]
                     for item in fragment_mentions
@@ -340,12 +346,12 @@ def _build_normalized_claim_rows(
                     for item in fragment_mentions
                     if item["entity_type"] == "population"
                 ),
-                "source_papers": [raw_claim["paper_id"]],
-                "l1_raw_claim_ids": [raw_claim["raw_claim_id"]],
+                "source_papers": [merged_claim["paper_id"]],
+                "l1_raw_claim_ids": source_raw_claim_ids,
                 "conflict_notes": [],
                 "validation_notes": (
                     [
-                        f"atomized_from_raw_claim:{raw_claim['raw_claim_id']}",
+                        f"atomized_from_merged_claim:{merged_claim_id}",
                         f"{_ATOMIZED_FROM_PARENT_NOTE_PREFIX}{parent_normalized_claim_id}",
                     ]
                     if parent_normalized_claim_id
@@ -358,10 +364,12 @@ def _build_normalized_claim_rows(
                     if item != normalized_claim_id
                 ],
                 "normalization_uncertain": False,
-                "raw_claim_id": raw_claim["raw_claim_id"],
-                "paper_id": raw_claim["paper_id"],
-                "provider_tier": raw_claim.get("provider_tier"),
-                "section_type": raw_claim.get("section_type"),
+                "raw_claim_id": source_raw_claim_ids[0]
+                if source_raw_claim_ids
+                else None,
+                "paper_id": merged_claim["paper_id"],
+                "provider_tier": merged_claim.get("provider_tier"),
+                "section_type": merged_claim.get("section_type"),
             }
         )
     return rows

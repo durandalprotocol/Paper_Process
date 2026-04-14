@@ -20,6 +20,34 @@ class AnalysisTableSpec:
 def analysis_results_table_specs() -> tuple[AnalysisTableSpec, ...]:
     return (
         AnalysisTableSpec(
+            "raw_claims_wide_recall",
+            "phase1",
+            "raw_claims_wide_recall",
+            "raw_claim_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "evidence_candidates_wide_recall",
+            "phase1",
+            "evidence_candidates_wide_recall",
+            "evidence_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "entity_mentions_wide_recall",
+            "phase1",
+            "entity_mentions_wide_recall",
+            "mention_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "claim_statistics_wide_recall",
+            "phase1",
+            "claim_statistics_wide_recall",
+            "stat_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
             "paper_profiles_document_typing",
             "phase1",
             "paper_profiles_document_typing",
@@ -27,11 +55,79 @@ def analysis_results_table_specs() -> tuple[AnalysisTableSpec, ...]:
             include_paper_id=True,
         ),
         AnalysisTableSpec(
+            "claim_vectors_embedding_cluster_recall",
+            "phase1",
+            "claim_vectors_embedding_cluster_recall",
+            "id",
+        ),
+        AnalysisTableSpec(
+            "intra_clusters_embedding_cluster_recall",
+            "phase1",
+            "intra_clusters_embedding_cluster_recall",
+            "intra_cluster_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "intra_cluster_members_embedding_cluster_recall",
+            "phase1",
+            "intra_cluster_members_embedding_cluster_recall",
+            "raw_claim_id",
+        ),
+        AnalysisTableSpec(
+            "cross_clusters_embedding_cluster_recall",
+            "phase1",
+            "cross_clusters_embedding_cluster_recall",
+            "cross_cluster_id",
+        ),
+        AnalysisTableSpec(
+            "cross_cluster_members_embedding_cluster_recall",
+            "phase1",
+            "cross_cluster_members_embedding_cluster_recall",
+            "raw_claim_id",
+        ),
+        AnalysisTableSpec(
+            "intra_arbitration_log_embedding_cluster_recall",
+            "phase1",
+            "intra_arbitration_log_embedding_cluster_recall",
+            "log_id",
+        ),
+        AnalysisTableSpec(
+            "cross_arbitration_log_embedding_cluster_recall",
+            "phase1",
+            "cross_arbitration_log_embedding_cluster_recall",
+            "log_id",
+        ),
+        AnalysisTableSpec(
+            "cluster_recalls_embedding_cluster_recall",
+            "phase1",
+            "cluster_recalls_embedding_cluster_recall",
+            "recall_id",
+        ),
+        AnalysisTableSpec(
+            "coverage_gaps_embedding_cluster_recall",
+            "phase1",
+            "coverage_gaps_embedding_cluster_recall",
+            "gap_id",
+            include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "supplement_extractions_embedding_cluster_recall",
+            "phase1",
+            "supplement_extractions_embedding_cluster_recall",
+            "supplement_id",
+        ),
+        AnalysisTableSpec(
             "merged_claims_merge_refinement",
             "phase1",
             "merged_claims_merge_refinement",
             "merged_claim_id",
             include_paper_id=True,
+        ),
+        AnalysisTableSpec(
+            "merged_claim_sources_merge_refinement",
+            "phase1",
+            "merged_claim_sources_merge_refinement",
+            "source_id",
         ),
         AnalysisTableSpec(
             "normalized_claims_claim_normalization",
@@ -177,6 +273,12 @@ def analysis_results_table_specs() -> tuple[AnalysisTableSpec, ...]:
             "phase2",
             "confidence_scores_confidence_propagation",
             "claim_id",
+        ),
+        AnalysisTableSpec(
+            "feedback_tasks_feedback_orchestration",
+            "phase2",
+            "feedback_tasks_feedback_orchestration",
+            "feedback_task_id",
         ),
         AnalysisTableSpec(
             "claim_clusters_claim_cluster_building",
