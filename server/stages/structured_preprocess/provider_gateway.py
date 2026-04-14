@@ -1,29 +1,282 @@
 from __future__ import annotations
 
+import base64
 from dataclasses import dataclass
+import json
+import mimetypes
 import os
 from pathlib import Path
 from typing import Any
+from urllib import error, request
 
 
 class ProviderCallError(RuntimeError):
     pass
 
 
-def _call_gemini_chat_json(*args, **kwargs):
-    raise ProviderCallError("server runtime does not bundle gemini live calls")
+def _repo_root() -> Path:
+    return Path(__file__).resolve().parents[3]
 
 
-def _build_gemini_image_parts(*args, **kwargs):
-    raise ProviderCallError("server runtime does not bundle gemini live calls")
+def _load_repo_credentials_payload() -> dict[str, object]:
+    credentials_path = _repo_root() / "credentials" / "credentials.json"
+    if not credentials_path.exists():
+        return {}
+    payload = json.loads(credentials_path.read_text(encoding="utf-8"))
+    return payload if isinstance(payload, dict) else {}
 
 
-def _call_openai_chat_json(*args, **kwargs):
-    raise ProviderCallError("server runtime does not bundle openai live calls")
+def _read_case_insensitive_group(
+    payload: dict[str, object], group_name: str
+) -> dict[str, str]:
+    lowered = group_name.lower()
+    for key, value in payload.items():
+        if str(key).lower() == lowered and isinstance(value, dict):
+            return {
+                str(inner_key).lower(): str(inner_value).strip()
+                for inner_key, inner_value in value.items()
+                if inner_value is not None
+            }
+    return {}
 
 
-def _build_openai_image_parts(*args, **kwargs):
-    raise ProviderCallError("server runtime does not bundle openai live calls")
+def _default_request_mode(group_payload: dict[str, Any]) -> str:
+    explicit = str(group_payload.get("request_mode") or "").strip().lower()
+    if explicit:
+        return explicit
+    return "chat.completions"
+
+
+def _request_path_for_mode(mode: str) -> str:
+    normalized = mode.strip().lower()
+    if normalized == "responses":
+        return "/responses"
+    return "/chat/completions"
+
+
+def _join_url(base_url: str, path: str) -> str:
+    return f"{base_url.rstrip('/')}{path}"
+
+
+def _gemini_generate_path(model: str) -> str:
+    return f"/v1beta/models/{model}:generateContent"
+
+
+def _infer_sdk_family(group_payload: dict[str, Any], *, default: str) -> str:
+    explicit = str(group_payload.get("sdk_family") or "").strip().lower()
+    if explicit:
+        return explicit
+    provider = str(group_payload.get("provider") or "").strip().lower()
+    model = str(group_payload.get("model") or "").strip().lower()
+    base_url = str(group_payload.get("base_url") or "").strip().lower()
+    if (
+        provider in {"foxcode", "gemini"}
+        or model.startswith("gemini")
+        or "/gemini" in base_url
+    ):
+        return "gemini-native"
+    return default
+
+
+def _call_gemini_chat_json(
+    group: dict[str, Any],
+    *,
+    system_prompt: str,
+    user_content: str | list[dict[str, Any]],
+    expected_json_keys: tuple[str, ...],
+    json_mode: bool,
+    temperature: float,
+    max_tokens: int,
+    timeout: int,
+    retry_attempts: int,
+) -> tuple[Any, dict[str, Any]]:
+    base_url = str(group.get("base_url") or "").strip()
+    api_key = str(group.get("api_key") or "").strip()
+    model = str(group.get("model") or "").strip()
+    if not (base_url and api_key and model):
+        raise ProviderCallError("Gemini live route missing base_url/model/api_key.")
+    contents = _normalize_gemini_contents(system_prompt, user_content)
+    payload: dict[str, Any] = {
+        "contents": contents,
+        "generationConfig": {
+            "temperature": temperature,
+            "maxOutputTokens": max_tokens,
+        },
+    }
+    if json_mode:
+        payload["generationConfig"]["responseMimeType"] = "application/json"
+    last_error: Exception | None = None
+    for _attempt in range(max(1, int(retry_attempts or 1))):
+        try:
+            raw = _post_json(
+                _join_url(base_url, _gemini_generate_path(model)),
+                payload,
+                api_key=api_key,
+                timeout=timeout,
+            )
+            text = _extract_gemini_text(raw)
+            parsed = _extract_json_object(text)
+            missing = [key for key in expected_json_keys if key not in parsed]
+            if missing:
+                raise ProviderCallError(
+                    f"Gemini response missing expected JSON keys: {', '.join(missing)}"
+                )
+            return parsed, {"request_mode": "generateContent"}
+        except Exception as exc:
+            last_error = exc
+    if last_error is None:
+        raise ProviderCallError("Gemini provider call failed without error detail.")
+    raise ProviderCallError(sanitized_provider_error(last_error)) from last_error
+
+
+def _normalize_gemini_contents(
+    system_prompt: str,
+    user_content: str | list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    user_parts: list[dict[str, Any]] = [{"text": system_prompt}]
+    if isinstance(user_content, str):
+        user_parts.append({"text": user_content})
+    else:
+        user_parts.extend(user_content)
+    return [{"role": "user", "parts": user_parts}]
+
+
+def _build_gemini_image_parts(
+    prompt: str, image_path: str | Path
+) -> list[dict[str, Any]]:
+    path = Path(image_path)
+    if not path.exists():
+        raise ProviderCallError(f"OCR image path does not exist: {path}")
+    mime_type = mimetypes.guess_type(path.name)[0] or "image/png"
+    encoded = base64.b64encode(path.read_bytes()).decode("utf-8")
+    return [
+        {"text": prompt},
+        {"inline_data": {"mime_type": mime_type, "data": encoded}},
+    ]
+
+
+def _call_openai_chat_json(
+    group: dict[str, Any],
+    *,
+    system_prompt: str,
+    user_content: str | list[dict[str, Any]],
+    expected_json_keys: tuple[str, ...],
+    json_mode: bool,
+    temperature: float,
+    max_tokens: int,
+    timeout: int,
+    retry_attempts: int,
+) -> tuple[Any, dict[str, Any]]:
+    base_url = str(group.get("base_url") or "").strip()
+    api_key = str(group.get("api_key") or "").strip()
+    model = str(group.get("model") or "").strip()
+    if not (base_url and api_key and model):
+        raise ProviderCallError(
+            "OpenAI-compatible live route missing base_url/model/api_key."
+        )
+    mode = _default_request_mode(group)
+    payload: dict[str, Any]
+    if mode == "responses":
+        payload = {
+            "model": model,
+            "input": [
+                {
+                    "role": "system",
+                    "content": [{"type": "input_text", "text": system_prompt}],
+                },
+                {
+                    "role": "user",
+                    "content": _to_openai_response_content(user_content),
+                },
+            ],
+            "max_output_tokens": max_tokens,
+        }
+        if json_mode:
+            payload["text"] = {"format": {"type": "json_object"}}
+    else:
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": _to_openai_chat_content(user_content)},
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "stream": True,
+        }
+        if json_mode:
+            payload["response_format"] = {"type": "json_object"}
+    last_error: Exception | None = None
+    for _attempt in range(max(1, int(retry_attempts or 1))):
+        try:
+            raw = _post_json(
+                _join_url(base_url, _request_path_for_mode(mode)),
+                payload,
+                api_key=api_key,
+                timeout=timeout,
+            )
+            text = (
+                _extract_streamed_chat_text(raw)
+                if mode == "chat.completions" and isinstance(raw, list)
+                else _extract_response_text(raw)
+            )
+            parsed = _extract_json_object(text)
+            missing = [key for key in expected_json_keys if key not in parsed]
+            if missing:
+                raise ProviderCallError(
+                    f"OpenAI-compatible response missing expected JSON keys: {', '.join(missing)}"
+                )
+            return parsed, {"request_mode": mode}
+        except Exception as exc:
+            last_error = exc
+    if last_error is None:
+        raise ProviderCallError(
+            "OpenAI-compatible provider call failed without error detail."
+        )
+    raise ProviderCallError(sanitized_provider_error(last_error)) from last_error
+
+
+def _to_openai_chat_content(user_content: str | list[dict[str, Any]]) -> Any:
+    if isinstance(user_content, str):
+        return user_content
+    parts: list[dict[str, Any]] = []
+    for item in user_content:
+        if "text" in item:
+            parts.append({"type": "text", "text": str(item.get("text") or "")})
+        elif "image_url" in item:
+            parts.append(
+                {"type": "image_url", "image_url": dict(item.get("image_url") or {})}
+            )
+    return parts
+
+
+def _to_openai_response_content(
+    user_content: str | list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    if isinstance(user_content, str):
+        return [{"type": "input_text", "text": user_content}]
+    parts: list[dict[str, Any]] = []
+    for item in user_content:
+        if "text" in item:
+            parts.append({"type": "input_text", "text": str(item.get("text") or "")})
+        elif "image_url" in item:
+            image_url = dict(item.get("image_url") or {})
+            parts.append({"type": "input_image", "image_url": image_url.get("url", "")})
+    return parts
+
+
+def _build_openai_image_parts(
+    prompt: str, image_path: str | Path
+) -> list[dict[str, Any]]:
+    path = Path(image_path)
+    if not path.exists():
+        raise ProviderCallError(f"OCR image path does not exist: {path}")
+    mime_type = mimetypes.guess_type(path.name)[0] or "image/png"
+    encoded = base64.b64encode(path.read_bytes()).decode("utf-8")
+    return [
+        {"text": prompt},
+        {"image_url": {"url": f"data:{mime_type};base64,{encoded}"}},
+    ]
 
 
 def _sanitize_provider_detail(value: str) -> str:
@@ -53,6 +306,42 @@ def _unavailable_l1_route(group_payload: dict[str, Any]) -> dict[str, Any]:
         "transport_surface": "none/none",
         "config_source": group_payload.get("config_source", "none"),
         "reason": reason,
+    }
+
+
+def _live_route(group_payload: dict[str, Any], *, provider_tier: str) -> dict[str, Any]:
+    sdk_family = _infer_sdk_family(
+        group_payload,
+        default="openai-compatible" if provider_tier == "L1" else "gemini-native",
+    )
+    request_mode = (
+        "generateContent"
+        if sdk_family == "gemini-native"
+        else _default_request_mode(group_payload)
+    )
+    request_path = (
+        _gemini_generate_path(str(group_payload.get("model") or ""))
+        if sdk_family == "gemini-native"
+        else _request_path_for_mode(request_mode)
+    )
+    return {
+        "provider_tier": provider_tier,
+        "provider": group_payload.get("provider") or "openai-compatible",
+        "model": group_payload.get("model") or "",
+        "model_role": provider_tier,
+        "configured": True,
+        "available": True,
+        "status": "ready",
+        "mode": f"live-{provider_tier.lower()}-json",
+        "sdk_family": sdk_family,
+        "sdk_reason": "Live route selected from server env or repo credentials.",
+        "request_mode": request_mode,
+        "request_path": request_path,
+        "transport_surface": f"{sdk_family}/{request_mode}",
+        "config_source": group_payload.get(
+            "config_source", "server_env_or_repo_credentials"
+        ),
+        "reason": "",
     }
 
 
@@ -180,35 +469,110 @@ def build_structured_preprocess_provider_context(
     l1_timeout_sec: int | None = None,
     visual_timeout_sec: int | None = None,
 ) -> StructuredPreprocessProviderContext:
+    credentials_payload = _load_repo_credentials_payload()
+    l1_credential_group = _read_case_insensitive_group(credentials_payload, "L1")
+    ocr_credential_group = _read_case_insensitive_group(credentials_payload, "OCR")
     resolved_config = config or {
         "groups": {
             "L1": {
                 "provider": str(
                     os.environ.get("ARCHITECT_ADDITION_L1_PROVIDER")
+                    or l1_credential_group.get("provider")
                     or "none-configured"
                 ),
-                "model": str(os.environ.get("ARCHITECT_ADDITION_L1_MODEL") or ""),
-                "live_ready": False,
-                "configured": False,
-                "config_source": "server_env",
+                "model": str(
+                    os.environ.get("ARCHITECT_ADDITION_L1_MODEL")
+                    or l1_credential_group.get("model")
+                    or ""
+                ),
+                "base_url": str(
+                    os.environ.get("ARCHITECT_ADDITION_L1_BASE_URL")
+                    or l1_credential_group.get("base_url")
+                    or ""
+                ),
+                "api_key": str(
+                    os.environ.get("ARCHITECT_ADDITION_L1_API_KEY")
+                    or l1_credential_group.get("api_key")
+                    or ""
+                ),
+                "request_mode": str(
+                    os.environ.get("ARCHITECT_ADDITION_L1_REQUEST_MODE")
+                    or l1_credential_group.get("request_mode")
+                    or ""
+                ),
+                "sdk_family": str(
+                    os.environ.get("ARCHITECT_ADDITION_L1_SDK_FAMILY")
+                    or l1_credential_group.get("sdk_family")
+                    or ""
+                ),
+                "live_ready": True,
+                "configured": True,
+                "config_source": "server_env_or_repo_credentials",
             },
             "OCR": {
                 "provider": str(
                     os.environ.get("ARCHITECT_ADDITION_OCR_PROVIDER")
+                    or ocr_credential_group.get("provider")
                     or "none-configured"
                 ),
-                "model": str(os.environ.get("ARCHITECT_ADDITION_OCR_MODEL") or ""),
-                "live_ready": False,
-                "configured": False,
-                "config_source": "server_env",
+                "model": str(
+                    os.environ.get("ARCHITECT_ADDITION_OCR_MODEL")
+                    or ocr_credential_group.get("model")
+                    or ""
+                ),
+                "base_url": str(
+                    os.environ.get("ARCHITECT_ADDITION_OCR_BASE_URL")
+                    or ocr_credential_group.get("base_url")
+                    or ""
+                ),
+                "api_key": str(
+                    os.environ.get("ARCHITECT_ADDITION_OCR_API_KEY")
+                    or ocr_credential_group.get("api_key")
+                    or ""
+                ),
+                "request_mode": str(
+                    os.environ.get("ARCHITECT_ADDITION_OCR_REQUEST_MODE")
+                    or ocr_credential_group.get("request_mode")
+                    or ""
+                ),
+                "sdk_family": str(
+                    os.environ.get("ARCHITECT_ADDITION_OCR_SDK_FAMILY")
+                    or ocr_credential_group.get("sdk_family")
+                    or ""
+                ),
+                "live_ready": True,
+                "configured": True,
+                "config_source": "server_env_or_repo_credentials",
             },
         }
     }
     config_groups = dict(resolved_config.get("groups") or {})
     l1_group = dict(config_groups.get("L1") or {})
-    l1_route = _unavailable_l1_route(l1_group)
+    l1_group["configured"] = bool(
+        str(l1_group.get("provider") or "").strip()
+        and str(l1_group.get("model") or "").strip()
+        and str(l1_group.get("base_url") or "").strip()
+        and str(l1_group.get("api_key") or "").strip()
+    )
+    l1_group["live_ready"] = bool(l1_group.get("configured"))
+    l1_route = (
+        _live_route(l1_group, provider_tier="L1")
+        if l1_group.get("live_ready")
+        else _unavailable_l1_route(l1_group)
+    )
     ocr_group = dict(config_groups.get("OCR") or {})
-    ocr_route = _unavailable_l1_route(ocr_group)
+    ocr_group["configured"] = bool(
+        str(ocr_group.get("provider") or "").strip()
+        and str(ocr_group.get("model") or "").strip()
+        and str(ocr_group.get("base_url") or "").strip()
+        and str(ocr_group.get("api_key") or "").strip()
+    )
+    ocr_group["live_ready"] = bool(ocr_group.get("configured"))
+    ocr_route = (
+        _live_route(ocr_group, provider_tier="OCR")
+        if ocr_group.get("live_ready")
+        else _unavailable_l1_route(ocr_group)
+    )
     return StructuredPreprocessProviderContext(
         config_groups=config_groups,
         l1_group=l1_group,
@@ -222,3 +586,144 @@ def build_structured_preprocess_provider_context(
 
 def sanitized_provider_error(exc: Exception) -> str:
     return _sanitize_provider_detail(str(exc)) or exc.__class__.__name__
+
+
+def _post_json(url: str, payload: dict[str, Any], *, api_key: str, timeout: int) -> Any:
+    body = json.dumps(payload).encode("utf-8")
+    req = request.Request(
+        url,
+        data=body,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "architect-addition-server/1.0",
+        },
+        method="POST",
+    )
+    try:
+        with request.urlopen(req, timeout=timeout) as response:
+            content_type = response.headers.get("Content-Type", "")
+            if payload.get("stream") and "text/event-stream" in content_type:
+                return _read_sse_events(response)
+            raw = response.read().decode("utf-8")
+    except error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise ProviderCallError(
+            f"HTTP {exc.code} from provider: {_sanitize_provider_detail(detail)}"
+        ) from exc
+    except error.URLError as exc:
+        raise ProviderCallError(f"Provider unreachable: {exc.reason}") from exc
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ProviderCallError("Provider returned non-JSON HTTP payload.") from exc
+
+
+def _extract_gemini_text(payload: Any) -> str:
+    if not isinstance(payload, dict):
+        raise ProviderCallError("Gemini provider returned non-object payload.")
+    candidates = payload.get("candidates")
+    if not isinstance(candidates, list) or not candidates:
+        raise ProviderCallError("Gemini provider returned no candidates.")
+    parts = (
+        ((candidates[0] or {}).get("content") or {}).get("parts")
+        if isinstance(candidates[0], dict)
+        else None
+    )
+    if not isinstance(parts, list):
+        raise ProviderCallError("Gemini candidate content missing parts.")
+    texts = [str(item.get("text") or "") for item in parts if isinstance(item, dict)]
+    text = "\n".join(part for part in texts if part.strip()).strip()
+    if not text:
+        raise ProviderCallError("Gemini provider returned empty text.")
+    return text
+
+
+def _extract_response_text(payload: Any) -> str:
+    if not isinstance(payload, dict):
+        raise ProviderCallError("Provider returned non-object payload.")
+    output_text = payload.get("output_text")
+    if isinstance(output_text, str) and output_text.strip():
+        return output_text
+    choices = payload.get("choices")
+    if isinstance(choices, list) and choices:
+        message = dict(choices[0].get("message") or {})
+        content = message.get("content")
+        if isinstance(content, str) and content.strip():
+            return content
+        if isinstance(content, list):
+            texts: list[str] = []
+            for item in content:
+                if isinstance(item, dict):
+                    text = item.get("text") or item.get("content")
+                    if isinstance(text, str) and text.strip():
+                        texts.append(text)
+            if texts:
+                return "\n".join(texts)
+    raise ProviderCallError("Unable to extract text from provider payload.")
+
+
+def _read_sse_events(response: Any) -> list[dict[str, Any]]:
+    events: list[dict[str, Any]] = []
+    for raw_line in response:
+        line = raw_line.decode("utf-8", errors="replace").strip()
+        if not line or not line.startswith("data:"):
+            continue
+        data = line[5:].strip()
+        if data == "[DONE]":
+            break
+        try:
+            events.append(json.loads(data))
+        except json.JSONDecodeError as exc:
+            raise ProviderCallError("Provider streamed invalid JSON event.") from exc
+    if not events:
+        raise ProviderCallError("Provider returned empty streamed response.")
+    return events
+
+
+def _extract_streamed_chat_text(events: Any) -> str:
+    if not isinstance(events, list):
+        raise ProviderCallError("Streamed provider payload must be a list of events.")
+    parts: list[str] = []
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        choices = event.get("choices")
+        if not isinstance(choices, list):
+            continue
+        for choice in choices:
+            if not isinstance(choice, dict):
+                continue
+            delta = choice.get("delta") or {}
+            content = delta.get("content")
+            if isinstance(content, str) and content:
+                parts.append(content)
+    text = "".join(parts).strip()
+    if not text:
+        raise ProviderCallError("Provider streamed no assistant content.")
+    return text
+
+
+def _extract_json_object(text: str) -> dict[str, Any]:
+    stripped = text.strip()
+    if stripped.startswith("```"):
+        lines = [line for line in stripped.splitlines() if not line.startswith("```")]
+        stripped = "\n".join(lines).strip()
+    try:
+        parsed = json.loads(stripped)
+    except json.JSONDecodeError:
+        start = stripped.find("{")
+        end = stripped.rfind("}")
+        if start < 0 or end < start:
+            raise ProviderCallError("Provider text did not contain JSON object.")
+        try:
+            parsed = json.loads(stripped[start : end + 1])
+        except json.JSONDecodeError as exc:
+            raise ProviderCallError(
+                "Provider text contained invalid JSON object."
+            ) from exc
+    if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
+        parsed = parsed[0]
+    if not isinstance(parsed, dict):
+        raise ProviderCallError("Provider JSON payload must be an object.")
+    return parsed
