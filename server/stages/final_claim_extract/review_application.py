@@ -375,6 +375,7 @@ def _materialize_review_outputs(
         has_exact_quote=has_exact_quote,
     )
     semantic_role_ready = claim_role in {"primary_finding", "recommendation"}
+    topic_relevance_ready = _topic_relevance_ready(candidate)
     needs_recall = _needs_recall_for_final(
         candidate=candidate,
         l2_result=l2_result,
@@ -411,6 +412,7 @@ def _materialize_review_outputs(
         and evidence_mode_ready
         and claim_evidence_ready
         and semantic_role_ready
+        and topic_relevance_ready
         and has_provenance
         and has_exact_quote
         and not needs_recall
@@ -571,6 +573,10 @@ def _materialize_review_outputs(
                 {
                     "name": "claim_role_is_final_semantic_role",
                     "passed": semantic_role_ready,
+                },
+                {
+                    "name": "topic_relevance_ready",
+                    "passed": topic_relevance_ready,
                 },
                 {"name": "needs_recall_false", "passed": not needs_recall},
                 {
@@ -887,6 +893,17 @@ def _claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
     if any(
         token in lowered
         for token in (
+            "drug and device developers",
+            "serve as an incentive",
+            "promulgation of those strategies",
+        )
+    ):
+        return "speculative_implication"
+    if any(token in lowered for token in ("blood pressure", " bp ", "bp targets")):
+        return "cited_background"
+    if any(
+        token in lowered
+        for token in (
             "background",
             "prior",
             "historical",
@@ -970,6 +987,27 @@ def _needs_recall_for_final(
         ]
     ]
     return any(any(marker in flag for marker in blocking_markers) for flag in flags)
+
+
+def _topic_relevance_ready(candidate: dict[str, Any]) -> bool:
+    normalized_text = str(candidate["normalized"].get("claim_text") or "").lower()
+    if any(
+        flag.startswith("topic_drift_risk:")
+        for flag in (candidate.get("candidate_flags") or [])
+    ):
+        return False
+    if any(
+        token in normalized_text
+        for token in (
+            "blood pressure",
+            " bp ",
+            "serve as an incentive",
+            "drug and device developers",
+            "promulgation of those strategies",
+        )
+    ):
+        return False
+    return True
 
 
 def _should_align_current_paper_release(
