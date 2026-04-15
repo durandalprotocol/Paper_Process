@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from itertools import combinations
 from typing import Any
 from uuid import uuid4
@@ -22,6 +23,9 @@ from server.stages.claim_relation_build.provider_gateway import (
 )
 
 
+_L2_PAIR_CONCURRENCY = 64
+
+
 def build_cross_paper_relations(
     *,
     run_id: str,
@@ -32,8 +36,6 @@ def build_cross_paper_relations(
     claim_vectors: list[dict[str, Any]],
     provider_context: ClaimRelationBuildProviderContext,
 ) -> dict[str, list[dict[str, Any]]]:
-    rows: list[dict[str, Any]] = []
-    failures: list[dict[str, Any]] = []
     entity_refs_by_claim = entity_refs_from_graph(graph_nodes, graph_edges)
     evidence_rows_by_claim = evidence_by_claim(final_evidences)
     vector_by_raw_claim = {
@@ -41,6 +43,7 @@ def build_cross_paper_relations(
         for row in claim_vectors
     }
     sorted_claims = sorted(final_claims, key=lambda item: item["final_claim_id"])
+    candidate_payloads: list[dict[str, Any]] = []
     for left, right in combinations(sorted_claims, 2):
         if left["paper_id"] == right["paper_id"]:
             continue
@@ -64,71 +67,115 @@ def build_cross_paper_relations(
         )
         if not dimension["candidate_pair"]:
             continue
-        semantic_judgement = judge_claim_pair_semantics(
-            provider_context=provider_context,
-            candidate_payload={
-                "left_claim": left,
-                "right_claim": right,
+        candidate_payloads.append(
+            {
+                "left": left,
+                "right": right,
                 "left_profile": left_profile,
                 "right_profile": right_profile,
-                "dimension_comparison": dimension,
-            },
-        )
-        apply_semantic_judgement(dimension, semantic_judgement)
-        if semantic_judgement.get("judgement_status") != "completed":
-            failures.append(
-                {
-                    "failure_id": str(uuid4()),
-                    "run_id": run_id,
-                    "claim_a_id": left["final_claim_id"],
-                    "claim_b_id": right["final_claim_id"],
-                    "failure_status": "cannot_judge",
-                    "failure_reason": semantic_judgement.get("failure_reason")
-                    or "cannot_judge",
-                    "provider_route": semantic_judgement.get("provider_route") or {},
-                    "dimension_comparison": dimension,
-                    "model_role": semantic_judgement.get("model_role")
-                    or "L2_structured_semantic_relation_judgement",
-                }
-            )
-            continue
-        relation = str(semantic_judgement.get("relation") or "")
-        if not relation:
-            failures.append(
-                {
-                    "failure_id": str(uuid4()),
-                    "run_id": run_id,
-                    "claim_a_id": left["final_claim_id"],
-                    "claim_b_id": right["final_claim_id"],
-                    "failure_status": "cannot_judge",
-                    "failure_reason": "empty_relation_after_semantic_judgement",
-                    "provider_route": semantic_judgement.get("provider_route") or {},
-                    "dimension_comparison": dimension,
-                    "model_role": semantic_judgement.get("model_role") or "L2",
-                }
-            )
-            continue
-        claim_a_id, claim_b_id = sorted(
-            [left["final_claim_id"], right["final_claim_id"]]
-        )
-        rows.append(
-            {
-                "relation_id": str(uuid4()),
-                "run_id": run_id,
-                "claim_a_id": claim_a_id,
-                "claim_b_id": claim_b_id,
-                "relation": relation,
-                "contradiction_type": semantic_judgement["contradiction_type"],
-                "explanation": build_relation_explanation(
-                    left, right, relation, dimension
-                ),
-                "dimension_comparison": dimension,
-                "model_role": semantic_judgement["model_role"],
+                "dimension": dimension,
             }
         )
+    rows: list[dict[str, Any]] = []
+    failures: list[dict[str, Any]] = []
+    if not candidate_payloads:
+        return {
+            "cross_paper_relations_cross_paper_relation_judgement": rows,
+            "cross_paper_relation_judgement_failures": failures,
+        }
+    max_workers = min(_L2_PAIR_CONCURRENCY, len(candidate_payloads))
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        future_map = {
+            executor.submit(
+                _judge_candidate_pair,
+                provider_context=provider_context,
+                payload=payload,
+            ): payload
+            for payload in candidate_payloads
+        }
+        for future in as_completed(future_map):
+            result = future.result()
+            row = result.get("row")
+            if row is not None:
+                rows.append(row)
+                continue
+            failure = result.get("failure")
+            if failure is not None:
+                failures.append(failure)
+    rows.sort(key=lambda item: (item["claim_a_id"], item["claim_b_id"]))
+    failures.sort(key=lambda item: (item["claim_a_id"], item["claim_b_id"]))
     return {
         "cross_paper_relations_cross_paper_relation_judgement": rows,
         "cross_paper_relation_judgement_failures": failures,
+    }
+
+
+def _judge_candidate_pair(
+    *,
+    provider_context: ClaimRelationBuildProviderContext,
+    payload: dict[str, Any],
+) -> dict[str, dict[str, Any] | None]:
+    left = payload["left"]
+    right = payload["right"]
+    dimension = payload["dimension"]
+    semantic_judgement = judge_claim_pair_semantics(
+        provider_context=provider_context,
+        candidate_payload={
+            "left_claim": left,
+            "right_claim": right,
+            "left_profile": payload["left_profile"],
+            "right_profile": payload["right_profile"],
+            "dimension_comparison": dimension,
+        },
+    )
+    apply_semantic_judgement(dimension, semantic_judgement)
+    if semantic_judgement.get("judgement_status") != "completed":
+        return {
+            "row": None,
+            "failure": {
+                "failure_id": str(uuid4()),
+                "run_id": left["run_id"],
+                "claim_a_id": left["final_claim_id"],
+                "claim_b_id": right["final_claim_id"],
+                "failure_status": "cannot_judge",
+                "failure_reason": semantic_judgement.get("failure_reason")
+                or "cannot_judge",
+                "provider_route": semantic_judgement.get("provider_route") or {},
+                "dimension_comparison": dimension,
+                "model_role": semantic_judgement.get("model_role")
+                or "L2_structured_semantic_relation_judgement",
+            },
+        }
+    relation = str(semantic_judgement.get("relation") or "")
+    if not relation:
+        return {
+            "row": None,
+            "failure": {
+                "failure_id": str(uuid4()),
+                "run_id": left["run_id"],
+                "claim_a_id": left["final_claim_id"],
+                "claim_b_id": right["final_claim_id"],
+                "failure_status": "cannot_judge",
+                "failure_reason": "empty_relation_after_semantic_judgement",
+                "provider_route": semantic_judgement.get("provider_route") or {},
+                "dimension_comparison": dimension,
+                "model_role": semantic_judgement.get("model_role") or "L2",
+            },
+        }
+    claim_a_id, claim_b_id = sorted([left["final_claim_id"], right["final_claim_id"]])
+    return {
+        "row": {
+            "relation_id": str(uuid4()),
+            "run_id": left["run_id"],
+            "claim_a_id": claim_a_id,
+            "claim_b_id": claim_b_id,
+            "relation": relation,
+            "contradiction_type": semantic_judgement["contradiction_type"],
+            "explanation": build_relation_explanation(left, right, relation, dimension),
+            "dimension_comparison": dimension,
+            "model_role": semantic_judgement["model_role"],
+        },
+        "failure": None,
     }
 
 
