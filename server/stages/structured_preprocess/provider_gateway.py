@@ -54,6 +54,18 @@ def _request_path_for_mode(mode: str) -> str:
     return "/chat/completions"
 
 
+def _request_mode_attempts(preferred_mode: str | None) -> list[str]:
+    preferred = str(preferred_mode or "").strip().lower() or "chat.completions"
+    ordered: list[str] = []
+    for mode in (preferred, "responses", "chat.completions"):
+        normalized = mode.strip().lower()
+        if normalized not in {"responses", "chat.completions"}:
+            continue
+        if normalized not in ordered:
+            ordered.append(normalized)
+    return ordered or ["chat.completions"]
+
+
 def _join_url(base_url: str, path: str) -> str:
     return f"{base_url.rstrip('/')}{path}"
 
@@ -166,6 +178,7 @@ def _call_openai_chat_json(
     max_tokens: int,
     timeout: int,
     retry_attempts: int,
+    request_mode: str | None = None,
 ) -> tuple[Any, dict[str, Any]]:
     base_url = str(group.get("base_url") or "").strip()
     api_key = str(group.get("api_key") or "").strip()
@@ -174,66 +187,76 @@ def _call_openai_chat_json(
         raise ProviderCallError(
             "OpenAI-compatible live route missing base_url/model/api_key."
         )
-    mode = _default_request_mode(group)
-    payload: dict[str, Any]
-    if mode == "responses":
-        payload = {
-            "model": model,
-            "input": [
-                {
-                    "role": "system",
-                    "content": [{"type": "input_text", "text": system_prompt}],
-                },
-                {
-                    "role": "user",
-                    "content": _to_openai_response_content(user_content),
-                },
-            ],
-            "max_output_tokens": max_tokens,
-        }
-        if json_mode:
-            payload["text"] = {"format": {"type": "json_object"}}
-    else:
-        payload = {
-            "model": model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": _to_openai_chat_content(user_content)},
-            ],
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "stream": True,
-        }
-        if json_mode:
-            payload["response_format"] = {"type": "json_object"}
+    attempted_modes = _request_mode_attempts(request_mode or _default_request_mode(group))
     last_error: Exception | None = None
-    for _attempt in range(max(1, int(retry_attempts or 1))):
-        try:
-            raw = _post_json(
-                _join_url(base_url, _request_path_for_mode(mode)),
-                payload,
-                api_key=api_key,
-                timeout=timeout,
-            )
-            text = (
-                _extract_streamed_chat_text(raw)
-                if mode == "chat.completions" and isinstance(raw, list)
-                else _extract_response_text(raw)
-            )
-            parsed = _extract_json_object(text)
-            missing = [key for key in expected_json_keys if key not in parsed]
-            if missing:
-                raise ProviderCallError(
-                    f"OpenAI-compatible response missing expected JSON keys: {', '.join(missing)}"
+    mode_failures: list[str] = []
+    for mode in attempted_modes:
+        payload: dict[str, Any]
+        if mode == "responses":
+            payload = {
+                "model": model,
+                "input": [
+                    {
+                        "role": "system",
+                        "content": [{"type": "input_text", "text": system_prompt}],
+                    },
+                    {
+                        "role": "user",
+                        "content": _to_openai_response_content(user_content),
+                    },
+                ],
+                "max_output_tokens": max_tokens,
+            }
+            if json_mode:
+                payload["text"] = {"format": {"type": "json_object"}}
+        else:
+            payload = {
+                "model": model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": _to_openai_chat_content(user_content)},
+                ],
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+                "stream": True,
+            }
+            if json_mode:
+                payload["response_format"] = {"type": "json_object"}
+        for _attempt in range(max(1, int(retry_attempts or 1))):
+            try:
+                raw = _post_json(
+                    _join_url(base_url, _request_path_for_mode(mode)),
+                    payload,
+                    api_key=api_key,
+                    timeout=timeout,
                 )
-            return parsed, {"request_mode": mode}
-        except Exception as exc:
-            last_error = exc
+                text = (
+                    _extract_streamed_chat_text(raw)
+                    if mode == "chat.completions" and isinstance(raw, list)
+                    else _extract_response_text(raw)
+                )
+                parsed = _extract_json_object(text)
+                missing = [key for key in expected_json_keys if key not in parsed]
+                if missing:
+                    raise ProviderCallError(
+                        f"OpenAI-compatible response missing expected JSON keys: {', '.join(missing)}"
+                    )
+                return parsed, {
+                    "request_mode": mode,
+                    "attempted_request_modes": attempted_modes,
+                }
+            except Exception as exc:
+                last_error = exc
+        if last_error is not None:
+            mode_failures.append(f"{mode}: {sanitized_provider_error(last_error)}")
     if last_error is None:
         raise ProviderCallError(
             "OpenAI-compatible provider call failed without error detail."
         )
-    raise ProviderCallError(sanitized_provider_error(last_error)) from last_error
+    raise ProviderCallError(
+        "OpenAI-compatible provider call failed across request modes: "
+        + " | ".join(mode_failures)
+    ) from last_error
 
 
 def _to_openai_chat_content(user_content: str | list[dict[str, Any]]) -> Any:
@@ -346,7 +369,7 @@ def _live_route(group_payload: dict[str, Any], *, provider_tier: str) -> dict[st
 
 
 def _route_summary(route: dict[str, Any]) -> dict[str, Any]:
-    return {
+    summary = {
         "provider_tier": route.get("provider_tier"),
         "provider": route.get("provider"),
         "model": route.get("model"),
@@ -359,6 +382,10 @@ def _route_summary(route: dict[str, Any]) -> dict[str, Any]:
         "config_source": route.get("config_source", "none"),
         "reason": route.get("reason", ""),
     }
+    attempted_modes = route.get("attempted_request_modes")
+    if isinstance(attempted_modes, list) and attempted_modes:
+        summary["attempted_request_modes"] = list(attempted_modes)
+    return summary
 
 
 def _mark_route_unavailable(route: dict[str, Any], *, reason: str) -> dict[str, Any]:
@@ -388,7 +415,7 @@ def _probe_l1_route(group: dict[str, Any], route: dict[str, Any]) -> dict[str, A
                 retry_attempts=1,
             )
         else:
-            _call_openai_chat_json(
+            _payload, meta = _call_openai_chat_json(
                 group,
                 system_prompt="Return JSON only.",
                 user_content='Return {"probe":"ok"} as JSON.',
@@ -398,12 +425,32 @@ def _probe_l1_route(group: dict[str, Any], route: dict[str, Any]) -> dict[str, A
                 max_tokens=32,
                 timeout=20,
                 retry_attempts=1,
+                request_mode=str(route.get("request_mode") or ""),
             )
+            attempted_modes = meta.get("attempted_request_modes")
+            if isinstance(attempted_modes, list) and attempted_modes:
+                route["attempted_request_modes"] = list(attempted_modes)
+            resolved_mode = str(meta.get("request_mode") or route.get("request_mode") or "")
+            if resolved_mode:
+                route["request_mode"] = resolved_mode
+                route["request_path"] = _request_path_for_mode(resolved_mode)
+                route["transport_surface"] = (
+                    f"{route.get('sdk_family', 'openai-compatible')}/{resolved_mode}"
+                )
     except Exception as exc:
-        return _mark_route_unavailable(
+        unavailable_route = _mark_route_unavailable(
             route,
             reason=f"live_probe_failed: {sanitized_provider_error(exc)}",
         )
+        attempted_modes = _request_mode_attempts(str(route.get("request_mode") or ""))
+        unavailable_route["attempted_request_modes"] = attempted_modes
+        if len(attempted_modes) > 1:
+            unavailable_route["request_mode"] = "multi_fallback_exhausted"
+            unavailable_route["request_path"] = ""
+            unavailable_route["transport_surface"] = (
+                f"{route.get('sdk_family', 'openai-compatible')}/multi_fallback_exhausted"
+            )
+        return unavailable_route
     return route
 
 
@@ -450,7 +497,7 @@ class StructuredPreprocessProviderContext:
                 timeout=timeout,
                 retry_attempts=retry_attempts,
             )
-        return _call_openai_chat_json(
+        payload, meta = _call_openai_chat_json(
             self.l1_group,
             system_prompt=system_prompt,
             user_content=user_content,
@@ -460,7 +507,19 @@ class StructuredPreprocessProviderContext:
             max_tokens=max_tokens,
             timeout=timeout,
             retry_attempts=retry_attempts,
+            request_mode=str(self.l1_route.get("request_mode") or ""),
         )
+        resolved_mode = str(meta.get("request_mode") or "")
+        if resolved_mode:
+            self.l1_route["request_mode"] = resolved_mode
+            self.l1_route["request_path"] = _request_path_for_mode(resolved_mode)
+            self.l1_route["transport_surface"] = (
+                f"{self.l1_route.get('sdk_family', 'openai-compatible')}/{resolved_mode}"
+            )
+        attempted_modes = meta.get("attempted_request_modes")
+        if isinstance(attempted_modes, list) and attempted_modes:
+            self.l1_route["attempted_request_modes"] = list(attempted_modes)
+        return payload, meta
 
     def build_ocr_user_content(self, prompt: str, image_path: str | Path) -> Any:
         if self.ocr_route.get("sdk_family") == "gemini-native":
@@ -496,7 +555,7 @@ class StructuredPreprocessProviderContext:
                 timeout=timeout,
                 retry_attempts=retry_attempts,
             )
-        return _call_openai_chat_json(
+        payload, meta = _call_openai_chat_json(
             self.ocr_group,
             system_prompt=system_prompt,
             user_content=user_content,
@@ -506,7 +565,19 @@ class StructuredPreprocessProviderContext:
             max_tokens=max_tokens,
             timeout=timeout,
             retry_attempts=retry_attempts,
+            request_mode=str(self.ocr_route.get("request_mode") or ""),
         )
+        resolved_mode = str(meta.get("request_mode") or "")
+        if resolved_mode:
+            self.ocr_route["request_mode"] = resolved_mode
+            self.ocr_route["request_path"] = _request_path_for_mode(resolved_mode)
+            self.ocr_route["transport_surface"] = (
+                f"{self.ocr_route.get('sdk_family', 'openai-compatible')}/{resolved_mode}"
+            )
+        attempted_modes = meta.get("attempted_request_modes")
+        if isinstance(attempted_modes, list) and attempted_modes:
+            self.ocr_route["attempted_request_modes"] = list(attempted_modes)
+        return payload, meta
 
 
 def build_structured_preprocess_provider_context(
