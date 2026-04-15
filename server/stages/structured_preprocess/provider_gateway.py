@@ -187,7 +187,9 @@ def _call_openai_chat_json(
         raise ProviderCallError(
             "OpenAI-compatible live route missing base_url/model/api_key."
         )
-    attempted_modes = _request_mode_attempts(request_mode or _default_request_mode(group))
+    attempted_modes = _request_mode_attempts(
+        request_mode or _default_request_mode(group)
+    )
     last_error: Exception | None = None
     mode_failures: list[str] = []
     for mode in attempted_modes:
@@ -430,7 +432,9 @@ def _probe_l1_route(group: dict[str, Any], route: dict[str, Any]) -> dict[str, A
             attempted_modes = meta.get("attempted_request_modes")
             if isinstance(attempted_modes, list) and attempted_modes:
                 route["attempted_request_modes"] = list(attempted_modes)
-            resolved_mode = str(meta.get("request_mode") or route.get("request_mode") or "")
+            resolved_mode = str(
+                meta.get("request_mode") or route.get("request_mode") or ""
+            )
             if resolved_mode:
                 route["request_mode"] = resolved_mode
                 route["request_path"] = _request_path_for_mode(resolved_mode)
@@ -585,6 +589,7 @@ def build_structured_preprocess_provider_context(
     *,
     l1_timeout_sec: int | None = None,
     visual_timeout_sec: int | None = None,
+    probe_l1_route: bool = False,
 ) -> StructuredPreprocessProviderContext:
     credentials_payload = _load_repo_credentials_payload()
     l1_credential_group = _read_case_insensitive_group(credentials_payload, "L1")
@@ -677,7 +682,8 @@ def build_structured_preprocess_provider_context(
         if l1_group.get("live_ready")
         else _unavailable_l1_route(l1_group)
     )
-    l1_route = _probe_l1_route(l1_group, l1_route)
+    if probe_l1_route:
+        l1_route = _probe_l1_route(l1_group, l1_route)
     ocr_group = dict(config_groups.get("OCR") or {})
     ocr_group["configured"] = bool(
         str(ocr_group.get("provider") or "").strip()
@@ -773,12 +779,86 @@ def _extract_response_text(payload: Any) -> str:
             texts: list[str] = []
             for item in content:
                 if isinstance(item, dict):
-                    text = item.get("text") or item.get("content")
-                    if isinstance(text, str) and text.strip():
-                        texts.append(text)
+                    block_text = _extract_text_from_response_content_block(item)
+                    if block_text:
+                        texts.append(block_text)
             if texts:
                 return "\n".join(texts)
-    raise ProviderCallError("Unable to extract text from provider payload.")
+    output = payload.get("output")
+    if isinstance(output, list) and output:
+        texts = _extract_texts_from_response_output(output)
+        if texts:
+            return "\n".join(texts)
+    raise ProviderCallError(
+        "Unable to extract text from provider payload. "
+        + _summarize_response_payload_shape(payload)
+    )
+
+
+def _extract_texts_from_response_output(output: list[Any]) -> list[str]:
+    texts: list[str] = []
+    for item in output:
+        if not isinstance(item, dict):
+            continue
+        direct_text = item.get("text")
+        if isinstance(direct_text, str) and direct_text.strip():
+            texts.append(direct_text)
+        content = item.get("content")
+        if isinstance(content, list):
+            for block in content:
+                if not isinstance(block, dict):
+                    continue
+                block_text = _extract_text_from_response_content_block(block)
+                if block_text:
+                    texts.append(block_text)
+    return texts
+
+
+def _extract_text_from_response_content_block(block: dict[str, Any]) -> str:
+    for key in ("text", "content"):
+        value = block.get(key)
+        if isinstance(value, str) and value.strip():
+            return value
+        if isinstance(value, dict):
+            nested_text = value.get("text")
+            if isinstance(nested_text, str) and nested_text.strip():
+                return nested_text
+    return ""
+
+
+def _summarize_response_payload_shape(payload: dict[str, Any]) -> str:
+    status = str(payload.get("status") or "")
+    output = payload.get("output")
+    choices = payload.get("choices")
+    output_len = len(output) if isinstance(output, list) else 0
+    choices_len = len(choices) if isinstance(choices, list) else 0
+    output_types: list[str] = []
+    content_types: list[str] = []
+    if isinstance(output, list):
+        for item in output[:5]:
+            if not isinstance(item, dict):
+                continue
+            item_type = str(item.get("type") or "")
+            if item_type:
+                output_types.append(item_type)
+            content = item.get("content")
+            if isinstance(content, list):
+                for block in content[:5]:
+                    if not isinstance(block, dict):
+                        continue
+                    block_type = str(block.get("type") or "")
+                    if block_type:
+                        content_types.append(block_type)
+    parts = [
+        f"status={status or 'unknown'}",
+        f"output_len={output_len}",
+        f"choices_len={choices_len}",
+    ]
+    if output_types:
+        parts.append(f"output_types={sorted(set(output_types))}")
+    if content_types:
+        parts.append(f"content_types={sorted(set(content_types))}")
+    return "payload_shape(" + ", ".join(parts) + ")"
 
 
 def _read_sse_events(response: Any) -> list[dict[str, Any]]:

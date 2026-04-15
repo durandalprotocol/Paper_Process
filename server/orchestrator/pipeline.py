@@ -184,7 +184,9 @@ class ArchitectAdditionPipeline:
             build_structured_preprocess_provider_context,
         )
 
-        provider_context = build_structured_preprocess_provider_context()
+        provider_context = build_structured_preprocess_provider_context(
+            probe_l1_route=False
+        )
         papers = self.intake_service.run(
             run_id=run_id,
             query=query,
