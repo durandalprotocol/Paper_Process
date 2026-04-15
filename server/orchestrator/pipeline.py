@@ -46,6 +46,18 @@ from server.stages.structured_preprocess.consumer import (
 )
 
 
+_PHASE1_OUTPUT_NAMES = tuple(
+    spec.output_name
+    for spec in analysis_results_table_specs()
+    if spec.schema == "phase1"
+)
+_PHASE2_OUTPUT_NAMES = tuple(
+    spec.output_name
+    for spec in analysis_results_table_specs()
+    if spec.schema == "phase2"
+)
+
+
 def _empty_analysis_outputs() -> dict[str, list[dict[str, object]]]:
     return {spec.output_name: [] for spec in analysis_results_table_specs()}
 
@@ -537,6 +549,18 @@ class ArchitectAdditionPipeline:
             papers=papers,
             fused_chunks=fused_chunks,
         )
+        ensure_context = getattr(self.analysis_repository, "ensure_context", None)
+        if callable(ensure_context):
+            ensure_context(run_id, papers)
+        self.analysis_repository.replace_run_outputs(
+            run_id, final_claim_extract_outputs
+        )
+        fetch_run_outputs = getattr(self.analysis_repository, "fetch_run_outputs", None)
+        if callable(fetch_run_outputs):
+            final_claim_extract_outputs = fetch_run_outputs(
+                run_id,
+                output_names=_PHASE1_OUTPUT_NAMES,
+            )
         claim_relation_outputs = self.claim_relation_build_service.run(
             run_id=run_id,
             papers=papers,
@@ -553,6 +577,12 @@ class ArchitectAdditionPipeline:
                 and str(row.get("paper_id") or "") in current_paper_ids
             ],
         )
+        self.analysis_repository.replace_run_outputs(run_id, claim_relation_outputs)
+        if callable(fetch_run_outputs):
+            claim_relation_outputs = fetch_run_outputs(
+                run_id,
+                output_names=_PHASE2_OUTPUT_NAMES,
+            )
         report_outputs = self.report_assemble_service.run(
             run_id=run_id,
             papers=papers,
@@ -564,9 +594,6 @@ class ArchitectAdditionPipeline:
             **claim_relation_outputs,
             **report_outputs,
         }
-        ensure_context = getattr(self.analysis_repository, "ensure_context", None)
-        if callable(ensure_context):
-            ensure_context(run_id, papers)
         self.analysis_repository.replace_run_outputs(run_id, analysis_outputs)
         analysis_snapshot = self.analysis_repository.snapshot()
         upstream_snapshot_path = write_json(

@@ -40,6 +40,24 @@ class InMemoryAnalysisRepository:
                 )
         return counts
 
+    def fetch_run_outputs(
+        self,
+        run_id: str,
+        *,
+        output_names: tuple[str, ...] | list[str] | None = None,
+    ) -> dict[str, list[dict[str, Any]]]:
+        names = tuple(output_names or self._tables)
+        outputs: dict[str, list[dict[str, Any]]] = {}
+        for output_name in names:
+            rows = self._tables.get(output_name, [])
+            if rows and all("run_id" not in row for row in rows):
+                outputs[output_name] = deepcopy(rows)
+                continue
+            outputs[output_name] = [
+                deepcopy(row) for row in rows if row.get("run_id") == run_id
+            ]
+        return outputs
+
     def snapshot(self) -> dict[str, list[dict[str, Any]]]:
         return deepcopy(self._tables)
 
@@ -489,6 +507,32 @@ class PostgresAnalysisRepository:
                 )
                 counts[spec.output_name] = int(cursor.fetchone()[0])
         return counts
+
+    def fetch_run_outputs(
+        self,
+        run_id: str,
+        *,
+        output_names: tuple[str, ...] | list[str] | None = None,
+    ) -> dict[str, list[dict[str, Any]]]:
+        names = tuple(output_names or self._spec_by_output)
+        outputs: dict[str, list[dict[str, Any]]] = {}
+        with connect_database() as connection, connection.cursor() as cursor:
+            for output_name in names:
+                spec = self._spec_by_output.get(output_name)
+                if spec is None:
+                    outputs[output_name] = []
+                    continue
+                order_clause = (
+                    " ORDER BY order_index" if spec.include_order_index else ""
+                )
+                cursor.execute(
+                    f"SELECT payload FROM {spec.qualified_name} WHERE run_id = %s::uuid{order_clause}",
+                    (run_id,),
+                )
+                outputs[output_name] = [
+                    dict(row[0]) for row in cursor.fetchall() if row and row[0]
+                ]
+        return outputs
 
     def snapshot(self) -> dict[str, list[dict[str, Any]]]:
         snapshot: dict[str, list[dict[str, Any]]] = {}
