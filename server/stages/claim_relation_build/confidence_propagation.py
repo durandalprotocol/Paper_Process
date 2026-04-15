@@ -5,6 +5,10 @@ from typing import Any
 from uuid import uuid4
 
 
+STABILITY_THRESHOLD = 0.02
+MAX_PROPAGATION_ROUNDS = 12
+
+
 def build_confidence_outputs(
     *,
     run_id: str,
@@ -96,10 +100,12 @@ def build_confidence_outputs(
         )
         local_scores[claim_id] = round(local_score, 6)
     scores = dict(local_scores)
-    max_delta = 0.0
-    for _ in range(3):
+    claim_deltas: dict[str, float] = {claim_id: 0.0 for claim_id in local_scores}
+    rounds_executed = 0
+    converged = False
+    while rounds_executed < MAX_PROPAGATION_ROUNDS:
         next_scores: dict[str, float] = {}
-        max_delta = 0.0
+        round_deltas: dict[str, float] = {}
         for claim in final_claims:
             claim_id = claim["final_claim_id"]
             positive_flow = 0.0
@@ -124,8 +130,13 @@ def build_confidence_outputs(
                 ),
             )
             next_scores[claim_id] = round(next_score, 6)
-            max_delta = max(max_delta, abs(next_scores[claim_id] - scores[claim_id]))
+            round_deltas[claim_id] = abs(next_scores[claim_id] - scores[claim_id])
         scores = next_scores
+        claim_deltas = round_deltas
+        rounds_executed += 1
+        if all(delta < STABILITY_THRESHOLD for delta in round_deltas.values()):
+            converged = True
+            break
     rows: list[dict[str, Any]] = []
     for claim in final_claims:
         claim_id = claim["final_claim_id"]
@@ -150,7 +161,9 @@ def build_confidence_outputs(
             "negative_relation_flow="
             f"{round(sum(float(item['weight']) for item in negative_neighbors), 3)} via "
             f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature'], 'dimensions': _weight_explanation(item['formal_boundary'])} for item in negative_neighbors[:3]]}",
-            f"stability_delta={round(max_delta, 4)}",
+            f"propagation_rounds={rounds_executed}/{MAX_PROPAGATION_ROUNDS}",
+            f"stability_delta={round(claim_deltas.get(claim_id, 0.0), 4)}",
+            f"propagation_converged={converged}",
         ]
         rows.append(
             {
@@ -160,7 +173,8 @@ def build_confidence_outputs(
                 "final_claim_id": claim_id,
                 "local_score": round(local_scores[claim_id], 3),
                 "global_confidence": round(scores[claim_id], 3),
-                "confidence_stable": max_delta < 0.02,
+                "confidence_stable": claim_deltas.get(claim_id, 0.0)
+                < STABILITY_THRESHOLD,
                 "strength_weight": round(
                     sum(_evidence_weight(item) for item in claim_evidences), 3
                 ),
