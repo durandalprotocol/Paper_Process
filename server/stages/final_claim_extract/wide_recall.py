@@ -308,6 +308,8 @@ def _looks_like_external_background(sentence: str) -> bool:
 
 def _looks_like_fragment(sentence: str) -> bool:
     lowered = sentence.lower().strip(" .;")
+    if "in summary," in lowered and not lowered.startswith("in summary,"):
+        return True
     if re.match(r"^compared to the standard group, the use of\b", lowered):
         return True
     if re.match(r"^compared with the standard group, the use of\b", lowered):

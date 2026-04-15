@@ -500,6 +500,12 @@ def assess_claim_text_publishability(claim_text: str) -> dict[str, Any]:
 def _normalize_claim_surface(claim_text: str) -> str:
     cleaned = " ".join(str(claim_text or "").strip().split())
     cleaned = re.sub(r"^(?:[.·…]+\s*)+", "", cleaned)
+    cleaned = re.sub(
+        r"^(?:conclusions?|summary|statement\s+\d+\s*:?)\s+",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
     cleaned = re.sub(r"\s+(?:[.·…]\s*)+", " ... ", cleaned)
     return cleaned.strip(" .;,:-—")
 

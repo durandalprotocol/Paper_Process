@@ -62,13 +62,7 @@ def build_merge_refinement_outputs(
             and not detect_parallel_claim_bundle(str(row.get("claim_text") or ""))
         ]
         anchor_pool = publishable_claims or member_claims
-        anchor_claim = max(
-            anchor_pool,
-            key=lambda row: (
-                _provider_priority(str(row.get("provider_tier") or "")),
-                len(str(row.get("claim_text") or "")),
-            ),
-        )
+        anchor_claim = max(anchor_pool, key=_anchor_priority)
         merged_claim_id = str(uuid4())
         related_cross_clusters = sorted(
             {
@@ -153,6 +147,33 @@ def build_merge_refinement_outputs(
 
 def _provider_priority(provider_tier: str) -> int:
     return {"quote_grounded": 2, "rule_based": 1}.get(provider_tier, 0)
+
+
+def _section_priority(section_type: str) -> int:
+    normalized = section_type.strip().lower()
+    return {
+        "conclusion": 5,
+        "results": 4,
+        "discussion": 3,
+        "body": 3,
+        "other": 2,
+        "abstract": 2,
+        "intro": 1,
+        "introduction": 1,
+    }.get(normalized, 0)
+
+
+def _anchor_priority(row: dict[str, Any]) -> tuple[int, int, int, int]:
+    claim_text = str(row.get("claim_text") or "")
+    publishability = assess_claim_text_publishability(claim_text)
+    bundle_penalty = 0 if not detect_parallel_claim_bundle(claim_text) else -1
+    cleaned_length = len(publishability["cleaned_text"] or claim_text)
+    return (
+        1 if publishability["publishable"] else 0,
+        bundle_penalty,
+        _section_priority(str(row.get("section_type") or "")),
+        _provider_priority(str(row.get("provider_tier") or "")) * 1000 + cleaned_length,
+    )
 
 
 def _evidence_level(member_claims: list[dict[str, Any]]) -> str:

@@ -351,15 +351,19 @@ def _materialize_review_outputs(
         str(item.get("exact_quote") or "").strip() for item in candidate_evidences
     )
     role_allowed = claim_role in set(candidate["allowed_final_claim_roles"])
-    evidence_mode_ready = (
-        candidate["paper_primary_evidence_mode"] == "structured_full_text"
-    )
+    evidence_mode_ready = candidate["paper_primary_evidence_mode"] != "full_text_blocked"
     claim_evidence_ready = str(normalized.get("evidence_level") or "") in {
         "quoted_result",
         "structured_full_text",
     }
     semantic_role_ready = claim_role in {"primary_finding", "recommendation"}
     needs_recall = bool(l2_result.get("needs_recall")) or not has_evidence
+    cluster_recalls_consumed = candidate.get("recall_rows") is not None
+    coverage_gaps_consumed = candidate.get("coverage_gaps") is not None
+    support_context_consumed = (
+        candidate.get("clean_tables") is not None
+        and candidate.get("clean_images") is not None
+    )
     gate_quality_flags = list(candidate["candidate_flags"])
     gate_quality_flags.extend(
         str(item) for item in (l2_result.get("quality_flags") or [])
@@ -376,6 +380,7 @@ def _materialize_review_outputs(
         and source_scope == "current_paper"
         and role_allowed
         and evidence_mode_ready
+        and claim_evidence_ready
         and semantic_role_ready
         and has_provenance
         and has_exact_quote
@@ -550,11 +555,13 @@ def _materialize_review_outputs(
                 },
                 {
                     "name": "cluster_recalls_consumed",
-                    "passed": bool(candidate["recall_rows"]),
+                    "passed": cluster_recalls_consumed,
+                    "detail": len(candidate["recall_rows"]),
                 },
                 {
                     "name": "coverage_gaps_consumed",
-                    "passed": bool(candidate["coverage_gaps"]),
+                    "passed": coverage_gaps_consumed,
+                    "detail": len(candidate["coverage_gaps"]),
                 },
                 {
                     "name": "cross_source_flags_consumed",
@@ -566,9 +573,11 @@ def _materialize_review_outputs(
                 },
                 {
                     "name": "clean_tables_or_images_available",
-                    "passed": bool(
-                        candidate["clean_tables"] or candidate["clean_images"]
-                    ),
+                    "passed": support_context_consumed,
+                    "detail": {
+                        "clean_tables": len(candidate["clean_tables"]),
+                        "clean_images": len(candidate["clean_images"]),
+                    },
                 },
             ],
         }

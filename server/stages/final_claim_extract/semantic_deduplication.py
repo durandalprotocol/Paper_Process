@@ -19,6 +19,7 @@ def build_semantic_deduplication_outputs(
         if bool(row.get("ready_for_final"))
         and str(row.get("source_scope") or "") == "current_paper"
         and str(row.get("claim_role") or "") in {"primary_finding", "recommendation"}
+        and _mandatory_final_gate_passed(row)
     }
     evidences_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for evidence in reviewed_evidences:
@@ -172,3 +173,25 @@ def _claim_family_id(claim_text: str) -> str:
     if any(token in lowered for token in ("individualized", "personalized", "target")):
         return "glycemic-targets"
     return "intensive-vs-standard-control"
+
+
+def _mandatory_final_gate_passed(final_release_check: dict[str, Any]) -> bool:
+    required_checks = {
+        "l2_review_completed",
+        "has_evidence",
+        "provenance_available",
+        "exact_quote_available",
+        "source_scope_current_paper",
+        "claim_role_allowed",
+        "paper_primary_evidence_mode_ready_for_final",
+        "claim_evidence_level_not_abstract_only",
+        "claim_role_is_final_semantic_role",
+        "needs_recall_false",
+        "claim_atomic",
+        "split_lineage_present_when_needed",
+    }
+    check_status = {
+        str(item.get("name") or ""): bool(item.get("passed"))
+        for item in final_release_check.get("checks") or []
+    }
+    return all(check_status.get(name, False) for name in required_checks)
