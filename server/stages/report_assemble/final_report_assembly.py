@@ -19,6 +19,8 @@ def build_final_report(
     final_claims: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
+    report_status_override: str | None = None,
+    failure_reason_override: str | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     report_id = str(uuid4())
     settings = load_settings()
@@ -63,18 +65,25 @@ def build_final_report(
     elif unstable_confidences:
         report_status = "blocked"
         failure_reason = "confidence_propagation_unstable"
+    if report_status_override:
+        report_status = report_status_override
+    if failure_reason_override:
+        failure_reason = failure_reason_override
     executive_summary_lines = [
         f"- papers: {len(papers)}",
         f"- final claims: {len(final_claims)}",
         f"- final evidences: {len(final_evidences)}",
         f"- controversy clusters: {len(controversies)}",
         f"- report_status: {report_status}",
-        (
-            f"- uncertainty: {len(unstable_confidences)}/{len(confidence_scores)} "
-            "claims remain confidence_stable=false and must be reviewed as unresolved."
-        ),
         "- note: every listed claim section carries claim/evidence/paper refs for audit back-linking.",
     ]
+    if failure_reason:
+        executive_summary_lines.append(f"- failure_reason: {failure_reason}")
+    if unstable_confidences:
+        executive_summary_lines.append(
+            f"- uncertainty: {len(unstable_confidences)}/{len(confidence_scores)} "
+            "claims remain confidence_stable=false and must be reviewed as unresolved."
+        )
     lines = [
         f"# Final report for {run_id}",
         "",

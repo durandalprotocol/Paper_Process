@@ -361,6 +361,52 @@ def _route_summary(route: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _mark_route_unavailable(route: dict[str, Any], *, reason: str) -> dict[str, Any]:
+    updated = dict(route)
+    updated["available"] = False
+    updated["status"] = "provider_unavailable"
+    updated["mode"] = "provider_unavailable"
+    updated["reason"] = reason
+    return updated
+
+
+def _probe_l1_route(group: dict[str, Any], route: dict[str, Any]) -> dict[str, Any]:
+    if not route.get("available"):
+        return route
+    try:
+        sdk_family = str(route.get("sdk_family") or "")
+        if sdk_family == "gemini-native":
+            _call_gemini_chat_json(
+                group,
+                system_prompt="Return JSON only.",
+                user_content='Return {"probe":"ok"} as JSON.',
+                expected_json_keys=("probe",),
+                json_mode=True,
+                temperature=0.0,
+                max_tokens=32,
+                timeout=20,
+                retry_attempts=1,
+            )
+        else:
+            _call_openai_chat_json(
+                group,
+                system_prompt="Return JSON only.",
+                user_content='Return {"probe":"ok"} as JSON.',
+                expected_json_keys=("probe",),
+                json_mode=True,
+                temperature=0.0,
+                max_tokens=32,
+                timeout=20,
+                retry_attempts=1,
+            )
+    except Exception as exc:
+        return _mark_route_unavailable(
+            route,
+            reason=f"live_probe_failed: {sanitized_provider_error(exc)}",
+        )
+    return route
+
+
 @dataclass(slots=True)
 class StructuredPreprocessProviderContext:
     config_groups: dict[str, dict[str, Any]]
@@ -560,6 +606,7 @@ def build_structured_preprocess_provider_context(
         if l1_group.get("live_ready")
         else _unavailable_l1_route(l1_group)
     )
+    l1_route = _probe_l1_route(l1_group, l1_route)
     ocr_group = dict(config_groups.get("OCR") or {})
     ocr_group["configured"] = bool(
         str(ocr_group.get("provider") or "").strip()

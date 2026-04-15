@@ -57,6 +57,19 @@ class StructuredPreprocessConsumer:
         repository,
         provider_context: StructuredPreprocessProviderContext | None = None,
     ) -> StructuredPreprocessOutputSet:
+        route_summary = (
+            provider_context.l1_route_summary()
+            if provider_context
+            else _missing_route_summary()
+        )
+        if not route_summary.get("available"):
+            raise StructuredPreprocessBlockedError(
+                failure_reason=str(
+                    route_summary.get("reason")
+                    or "structured_preprocess_provider_unavailable"
+                ),
+                route_summary=route_summary,
+            )
         source = self._resolve_authority_source(
             paper_id=paper_id, upstream_repository=upstream_repository
         )
@@ -77,6 +90,12 @@ class StructuredPreprocessConsumer:
             block_index=block_index,
             provider_context=provider_context,
         )
+        blocker_reason = _provider_failure_reason(clean_texts)
+        if blocker_reason:
+            raise StructuredPreprocessBlockedError(
+                failure_reason=blocker_reason,
+                route_summary=route_summary,
+            )
         clean_tables = run_table_structuring(
             run_id=run_id,
             paper_id=paper_id,
@@ -120,3 +139,79 @@ class StructuredPreprocessConsumer:
         )
         repository.replace_paper_outputs(run_id, paper_id, outputs)
         return outputs
+
+
+class StructuredPreprocessBlockedError(RuntimeError):
+    def __init__(
+        self, *, failure_reason: str, route_summary: dict[str, object]
+    ) -> None:
+        super().__init__(failure_reason)
+        self.failure_reason = failure_reason
+        self.route_summary = dict(route_summary)
+
+
+def empty_structured_preprocess_outputs() -> StructuredPreprocessOutputSet:
+    return StructuredPreprocessOutputSet(
+        canonical_text_nodes=[],
+        canonical_table_bundles=[],
+        canonical_image_bundles=[],
+        block_index=[],
+        clean_texts=[],
+        clean_tables=[],
+        clean_images=[],
+        fused_chunks=[],
+        cross_source_flags=[],
+    )
+
+
+def _missing_route_summary() -> dict[str, object]:
+    return {
+        "provider_tier": "L1",
+        "provider": "none-configured",
+        "model": "",
+        "mode": "provider_unavailable",
+        "available": False,
+        "status": "provider_unavailable",
+        "sdk_family": "none",
+        "request_mode": "none",
+        "request_path": "",
+        "config_source": "none",
+        "reason": "provider_context_missing",
+    }
+
+
+def _provider_failure_reason(clean_texts: list) -> str | None:
+    if not clean_texts:
+        return None
+    completed = [
+        row
+        for row in clean_texts
+        if str((row.payload or {}).get("processing_status") or "") == "completed"
+    ]
+    if completed:
+        return None
+    reasons: list[str] = []
+    for row in clean_texts:
+        payload = row.payload or {}
+        reason = str(payload.get("failure_reason") or "").strip()
+        if not reason:
+            continue
+        lowered = reason.lower()
+        if (
+            any(
+                token in lowered
+                for token in (
+                    "model_not_found",
+                    "provider_unavailable",
+                    "provider unreachable",
+                    "live_probe_failed",
+                    "http 5",
+                    "provider",
+                )
+            )
+            and reason not in reasons
+        ):
+            reasons.append(reason)
+    if not reasons:
+        return None
+    return f"structured_preprocess_provider_failure: {' | '.join(reasons[:3])}"

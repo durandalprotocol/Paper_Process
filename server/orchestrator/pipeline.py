@@ -13,6 +13,9 @@ from server.infrastructure.clients.mineru_client import (
     MineruClientRouter,
 )
 from server.infrastructure.db.models.upstream_authority import table_names
+from server.infrastructure.db.models.analysis_results import (
+    analysis_results_table_specs,
+)
 from server.infrastructure.db.repositories.analysis_results import (
     InMemoryAnalysisRepository,
     PostgresAnalysisRepository,
@@ -32,7 +35,38 @@ from server.stages.paper_intake.service import PaperIntakeService
 from server.stages.paper_parse.service import PaperParseService
 from server.stages.plugin_preprocess.service import PluginPreprocessService
 from server.stages.report_assemble.service import ReportAssembleService
-from server.stages.structured_preprocess.consumer import StructuredPreprocessConsumer
+from server.stages.report_assemble.final_report_assembly import build_final_report
+from server.stages.structured_preprocess.consumer import (
+    StructuredPreprocessBlockedError,
+    StructuredPreprocessConsumer,
+    empty_structured_preprocess_outputs,
+)
+
+
+def _empty_analysis_outputs() -> dict[str, list[dict[str, object]]]:
+    return {spec.output_name: [] for spec in analysis_results_table_specs()}
+
+
+def _structured_blocked_report_outputs(
+    *,
+    run_id: str,
+    papers: list[dict[str, object]],
+    failure_reason: str,
+) -> dict[str, list[dict[str, object]]]:
+    return build_final_report(
+        run_id=run_id,
+        papers=papers,
+        clusters=[],
+        cluster_members=[],
+        cluster_details=[],
+        matrix_rows=[],
+        controversies=[],
+        final_claims=[],
+        final_evidences=[],
+        confidence_scores=[],
+        report_status_override="blocked",
+        failure_reason_override=failure_reason,
+    )
 
 
 @dataclass
@@ -112,6 +146,11 @@ class ArchitectAdditionPipeline:
         paper_ids: list[str] | None = None,
     ) -> dict[str, object]:
         resolved_limit = paper_limit or max(1, len(paper_ids or [])) or 1
+        from server.stages.structured_preprocess.provider_gateway import (
+            build_structured_preprocess_provider_context,
+        )
+
+        provider_context = build_structured_preprocess_provider_context()
         papers = self.intake_service.run(
             run_id=run_id,
             query=query,
@@ -121,6 +160,7 @@ class ArchitectAdditionPipeline:
             limit=resolved_limit,
         )
         processed_papers: list[dict[str, object]] = []
+        structured_preprocess_blockers: list[dict[str, object]] = []
         for paper in papers:
             parse_input = self.preprocess_service.run(
                 run_id=run_id,
@@ -159,35 +199,66 @@ class ArchitectAdditionPipeline:
                 ),
             }
             if parse_result and parse_result.bundle:
-                from server.stages.structured_preprocess.provider_gateway import (
-                    build_structured_preprocess_provider_context,
-                )
-
-                structured_outputs = self.structured_consumer.run(
-                    run_id=run_id,
-                    paper_id=paper.paper_id,
-                    upstream_repository=self.repository,
-                    repository=self.structured_repository,
-                    provider_context=build_structured_preprocess_provider_context(),
-                )
-                processed_payload["structured_preprocess_preview"] = (
-                    self.structured_consumer.preview(
+                try:
+                    structured_outputs = self.structured_consumer.run(
+                        run_id=run_id,
                         paper_id=paper.paper_id,
                         upstream_repository=self.repository,
+                        repository=self.structured_repository,
+                        provider_context=provider_context,
                     )
-                )
-                processed_payload["structured_preprocess_row_counts"] = (
-                    structured_outputs.count_summary()
-                )
+                except StructuredPreprocessBlockedError as exc:
+                    self.structured_repository.replace_paper_outputs(
+                        run_id,
+                        paper.paper_id,
+                        empty_structured_preprocess_outputs(),
+                    )
+                    blocker = {
+                        "paper_id": paper.paper_id,
+                        "failure_reason": exc.failure_reason,
+                        "provider_route": exc.route_summary,
+                    }
+                    structured_preprocess_blockers.append(blocker)
+                    processed_payload["structured_preprocess_preview"] = None
+                    processed_payload["structured_preprocess_row_counts"] = {}
+                    processed_payload["structured_preprocess_blocked"] = True
+                    processed_payload["structured_preprocess_failure_reason"] = (
+                        exc.failure_reason
+                    )
+                    processed_payload["structured_preprocess_provider_route"] = (
+                        exc.route_summary
+                    )
+                else:
+                    processed_payload["structured_preprocess_preview"] = (
+                        self.structured_consumer.preview(
+                            paper_id=paper.paper_id,
+                            upstream_repository=self.repository,
+                        )
+                    )
+                    processed_payload["structured_preprocess_row_counts"] = (
+                        structured_outputs.count_summary()
+                    )
+                    processed_payload["structured_preprocess_blocked"] = False
+                    processed_payload["structured_preprocess_failure_reason"] = ""
+                    processed_payload["structured_preprocess_provider_route"] = (
+                        provider_context.l1_route_summary()
+                    )
             else:
                 processed_payload["structured_preprocess_preview"] = None
                 processed_payload["structured_preprocess_row_counts"] = {}
+                processed_payload["structured_preprocess_blocked"] = False
+                processed_payload["structured_preprocess_failure_reason"] = ""
+                processed_payload["structured_preprocess_provider_route"] = (
+                    provider_context.l1_route_summary()
+                )
             processed_papers.append(processed_payload)
         return {
             "run_id": run_id,
             "matched_papers": len(processed_papers),
             "paper_ids": [item["paper_id"] for item in processed_papers],
             "processed_papers": processed_papers,
+            "structured_preprocess_blockers": structured_preprocess_blockers,
+            "structured_preprocess_provider_route": provider_context.l1_route_summary(),
             "authority_tables": table_names(),
         }
 
@@ -240,6 +311,15 @@ class ArchitectAdditionPipeline:
             paper_ids=paper_ids,
         )
         current_paper_ids = {str(item) for item in upstream_result["paper_ids"]}
+        debug_dir = load_settings().runs_root / run_id / "debug"
+        debug_dir.mkdir(parents=True, exist_ok=True)
+        authoritative_paper_ids_path = write_json(
+            debug_dir / "authoritative-paper-ids.json",
+            {
+                "run_id": run_id,
+                "paper_ids": upstream_result["paper_ids"],
+            },
+        )
         prune_structured_outputs = getattr(
             self.structured_repository, "prune_run_to_paper_ids", None
         )
@@ -267,6 +347,76 @@ class ArchitectAdditionPipeline:
             for paper_id in upstream_result["paper_ids"]
             if paper_id in papers_by_id
         ]
+        structured_blockers = list(
+            upstream_result.get("structured_preprocess_blockers") or []
+        )
+        if structured_blockers:
+            structured_snapshot = self.structured_repository.snapshot()
+            report_failure_reason = str(
+                structured_blockers[0].get("failure_reason")
+                or "structured_preprocess_provider_failure"
+            )
+            report_outputs = _structured_blocked_report_outputs(
+                run_id=run_id,
+                papers=papers,
+                failure_reason=report_failure_reason,
+            )
+            analysis_outputs = _empty_analysis_outputs()
+            analysis_outputs.update(report_outputs)
+            self.analysis_repository.replace_run_outputs(run_id, analysis_outputs)
+            analysis_snapshot = self.analysis_repository.snapshot()
+            upstream_snapshot_path = write_json(
+                debug_dir / "upstream-snapshot.json", upstream_snapshot
+            )
+            structured_snapshot_path = write_json(
+                debug_dir / "structured-snapshot.json", structured_snapshot
+            )
+            analysis_snapshot_path = write_json(
+                debug_dir / "analysis-snapshot.json", analysis_snapshot
+            )
+            structured_blockers_path = write_json(
+                debug_dir / "structured-blockers.json",
+                {"run_id": run_id, "blockers": structured_blockers},
+            )
+            final_report = report_outputs["final_reports_final_report_assembly"][0]
+            return {
+                "run_id": run_id,
+                "query": query,
+                "validation_scope": "full_chain_authoritative_run",
+                "full_chain_authoritative_input": True,
+                "matched_papers": upstream_result["matched_papers"],
+                "paper_ids": upstream_result["paper_ids"],
+                "retrieved_papers": [
+                    {
+                        "paper_id": row["paper_id"],
+                        "pmid": row.get("pmid"),
+                        "title": row.get("title"),
+                    }
+                    for row in papers
+                ],
+                "authority_tables": table_names(),
+                "structured_preprocess_provider_route": upstream_result.get(
+                    "structured_preprocess_provider_route"
+                ),
+                "structured_preprocess_blockers": structured_blockers,
+                "structured_table_counts": self.structured_repository.count_rows_by_table(
+                    run_id
+                ),
+                "analysis_table_counts": self.analysis_repository.count_rows_by_table(
+                    run_id
+                ),
+                "final_report_output_path": final_report["output_path"],
+                "final_report_preview": str(final_report["full_report"]).splitlines()[
+                    :20
+                ],
+                "snapshot_paths": {
+                    "authoritative_paper_ids": str(authoritative_paper_ids_path),
+                    "structured_blockers": str(structured_blockers_path),
+                    "upstream": str(upstream_snapshot_path),
+                    "structured": str(structured_snapshot_path),
+                    "analysis": str(analysis_snapshot_path),
+                },
+            }
         fused_chunks = [
             row
             for row in structured_snapshot.get("fused_chunks_chunk_fusion", [])
@@ -310,8 +460,6 @@ class ArchitectAdditionPipeline:
             ensure_context(run_id, papers)
         self.analysis_repository.replace_run_outputs(run_id, analysis_outputs)
         analysis_snapshot = self.analysis_repository.snapshot()
-        debug_dir = load_settings().runs_root / run_id / "debug"
-        debug_dir.mkdir(parents=True, exist_ok=True)
         upstream_snapshot_path = write_json(
             debug_dir / "upstream-snapshot.json", upstream_snapshot
         )
@@ -392,6 +540,7 @@ class ArchitectAdditionPipeline:
             "final_report_output_path": final_report["output_path"],
             "final_report_preview": str(final_report["full_report"]).splitlines()[:20],
             "snapshot_paths": {
+                "authoritative_paper_ids": str(authoritative_paper_ids_path),
                 "upstream": str(upstream_snapshot_path),
                 "structured": str(structured_snapshot_path),
                 "analysis": str(analysis_snapshot_path),
