@@ -127,7 +127,7 @@ what_not_to_do 对账：
 | group_2 | 最终报告 cluster summary 的 representative 句必须仍可回链到 cluster/member claim/evidence | ✅ 通过 | authoritative snapshot 示例 cluster `8c67c80f-...`：rewrite 后 representative 仍带 `representative_evidence_refs=['5baf097c-24ca-4b2b-b90b-810be56c3b69']`；失败 cluster 则显式暴露失败而不伪装事实 claim | - |
 
 ## 10. commit 记录
-- `TBD` `docs: record A22 execute validation and residual B3 risk`
+- `c809ed6` `docs: record A22 execute validation and residual B3 risk`
 
 ## 11. 已解决的 blocking issues
 - `A22-B1`：已解决；official authoritative run `0d6165cf...` 真实产出 `robustness_checks=3`，且 analysis registry 已注册该正式对象。
