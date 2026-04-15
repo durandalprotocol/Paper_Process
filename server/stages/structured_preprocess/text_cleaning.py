@@ -87,6 +87,8 @@ ALLOWED_CONTENT_NATURES = {
     "mixed",
 }
 DEFAULT_TEXT_CLEANING_WORKERS = 16
+ABSTRACT_STUB_RETRY_ATTEMPTS = 3
+ABSTRACT_STUB_PAPER_RECOVERY_ROUNDS = 2
 
 
 def _processing_state(payload: dict[str, Any]) -> str:
@@ -100,6 +102,8 @@ def run_text_cleaning(
     canonical_text_nodes: list[CanonicalTextNodesPhysicalSplittingRecord],
     block_index: list[BlockIndexPhysicalSplittingRecord],
     provider_context: StructuredPreprocessProviderContext | None = None,
+    parse_provider: str = "",
+    block_object_count: int = 0,
 ) -> list[CleanTextsTextCleaningRecord]:
     refs_by_block: dict[str, dict[str, list[str]]] = {}
     for index_row in block_index:
@@ -122,6 +126,10 @@ def run_text_cleaning(
         )[ref_bucket].append(index_row.ref_id)
 
     ordered_blocks = sorted(canonical_text_nodes, key=lambda item: item.node_order)
+    abstract_stub_paper = _is_abstract_stub_paper(
+        parse_provider=parse_provider,
+        block_object_count=block_object_count,
+    )
     live_outputs: dict[str, dict[str, Any]] = {}
     if ordered_blocks:
         max_workers = min(len(ordered_blocks), DEFAULT_TEXT_CLEANING_WORKERS)
@@ -134,11 +142,46 @@ def run_text_cleaning(
                         block.canonical_text_node_id, {"table": [], "image": []}
                     ),
                     provider_context=provider_context,
+                    retry_attempts=_retry_attempts_for_block(
+                        block, abstract_stub_paper=abstract_stub_paper
+                    ),
                 ): block.canonical_text_node_id
                 for block in ordered_blocks
             }
             for future, block_id in future_map.items():
                 live_outputs[block_id] = future.result()
+
+    if abstract_stub_paper and not _has_chunkable_success(ordered_blocks, live_outputs):
+        for recovery_round in range(1, ABSTRACT_STUB_PAPER_RECOVERY_ROUNDS + 1):
+            failed_chunkable_blocks = [
+                block
+                for block in ordered_blocks
+                if _is_chunkable_block(block)
+                and _processing_state(
+                    live_outputs.get(block.canonical_text_node_id) or {}
+                )
+                != "completed"
+            ]
+            if not failed_chunkable_blocks:
+                break
+            for block in failed_chunkable_blocks:
+                live_outputs[block.canonical_text_node_id] = _prepare_block_semantics(
+                    block=block,
+                    linked_refs=refs_by_block.get(
+                        block.canonical_text_node_id, {"table": [], "image": []}
+                    ),
+                    provider_context=provider_context,
+                    retry_attempts=ABSTRACT_STUB_RETRY_ATTEMPTS,
+                )
+            if _has_chunkable_success(ordered_blocks, live_outputs):
+                break
+            if recovery_round == ABSTRACT_STUB_PAPER_RECOVERY_ROUNDS:
+                _mark_paper_local_recovery_exhausted(
+                    ordered_blocks=ordered_blocks,
+                    live_outputs=live_outputs,
+                    retry_attempts=ABSTRACT_STUB_RETRY_ATTEMPTS,
+                    recovery_rounds=ABSTRACT_STUB_PAPER_RECOVERY_ROUNDS,
+                )
 
     rows: list[CleanTextsTextCleaningRecord] = []
     current_section_family: str | None = None
@@ -256,6 +299,7 @@ def _prepare_block_semantics(
     block: CanonicalTextNodesPhysicalSplittingRecord,
     linked_refs: dict[str, list[str]],
     provider_context: StructuredPreprocessProviderContext | None,
+    retry_attempts: int,
 ) -> dict[str, Any]:
     cleaned = _normalize_text(block.raw_text)
     if provider_context is None:
@@ -279,7 +323,7 @@ def _prepare_block_semantics(
                 "content_nature",
             ),
             max_tokens=700,
-            retry_attempts=1,
+            retry_attempts=retry_attempts,
         )
         normalized = _normalize_text_model_payload(payload, cleaned, linked_refs)
         normalized["processing_status"] = "completed"
@@ -290,7 +334,10 @@ def _prepare_block_semantics(
     except Exception as exc:  # pragma: no cover - network dependent
         failure_reason = sanitized_provider_error(exc)
         return _failed_text_output(
-            reason=failure_reason,
+            reason=(
+                f"retry_budget_exhausted(retry_attempts={retry_attempts}): "
+                f"{failure_reason}"
+            ),
             route_summary=(
                 provider_context.l1_route_summary()
                 if provider_context
@@ -321,6 +368,70 @@ def _failed_text_output(
         "model_backed": False,
         "failure_reason": reason,
     }
+
+
+def _is_abstract_stub_paper(*, parse_provider: str, block_object_count: int) -> bool:
+    return (
+        str(parse_provider or "").strip().lower() == "abstract_stub"
+        and int(block_object_count or 0) <= 2
+    )
+
+
+def _retry_attempts_for_block(
+    block: CanonicalTextNodesPhysicalSplittingRecord, *, abstract_stub_paper: bool
+) -> int:
+    if not abstract_stub_paper:
+        return 1
+    if _is_chunkable_block(block):
+        return ABSTRACT_STUB_RETRY_ATTEMPTS
+    return 2
+
+
+def _is_chunkable_block(block: CanonicalTextNodesPhysicalSplittingRecord) -> bool:
+    authority_type = str(block.payload.get("authority_type") or "").strip().lower()
+    return authority_type in {"paragraph", "text", ""} and bool(
+        _normalize_text(block.raw_text)
+    )
+
+
+def _has_chunkable_success(
+    ordered_blocks: list[CanonicalTextNodesPhysicalSplittingRecord],
+    live_outputs: dict[str, dict[str, Any]],
+) -> bool:
+    for block in ordered_blocks:
+        if not _is_chunkable_block(block):
+            continue
+        payload = live_outputs.get(block.canonical_text_node_id) or {}
+        if _processing_state(payload) != "completed":
+            continue
+        if _normalize_text(str(payload.get("cleaned_text") or "")):
+            return True
+    return False
+
+
+def _mark_paper_local_recovery_exhausted(
+    *,
+    ordered_blocks: list[CanonicalTextNodesPhysicalSplittingRecord],
+    live_outputs: dict[str, dict[str, Any]],
+    retry_attempts: int,
+    recovery_rounds: int,
+) -> None:
+    prefix = (
+        "paper_local_recovery_exhausted"
+        f"(retry_attempts={retry_attempts}, recovery_rounds={recovery_rounds})"
+    )
+    for block in ordered_blocks:
+        if not _is_chunkable_block(block):
+            continue
+        payload = live_outputs.get(block.canonical_text_node_id) or {}
+        if _processing_state(payload) == "completed":
+            continue
+        failure_reason = str(payload.get("failure_reason") or "").strip()
+        if prefix in failure_reason:
+            continue
+        payload["failure_reason"] = (
+            f"{prefix}: {failure_reason}" if failure_reason else prefix
+        )
 
 
 def _text_cleaning_prompt(

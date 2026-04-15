@@ -89,13 +89,9 @@ class StructuredPreprocessConsumer:
             canonical_text_nodes=canonical_text_nodes,
             block_index=block_index,
             provider_context=provider_context,
+            parse_provider=source.parse_provider,
+            block_object_count=source.block_object_count,
         )
-        blocker_reason = _provider_failure_reason(clean_texts)
-        if blocker_reason:
-            raise StructuredPreprocessBlockedError(
-                failure_reason=blocker_reason,
-                route_summary=route_summary,
-            )
         clean_tables = run_table_structuring(
             run_id=run_id,
             paper_id=paper_id,
@@ -117,6 +113,12 @@ class StructuredPreprocessConsumer:
             clean_tables=clean_tables,
             clean_images=clean_images,
         )
+        blocker_reason = _paper_failure_reason(clean_texts, fused_chunks)
+        if blocker_reason:
+            raise StructuredPreprocessBlockedError(
+                failure_reason=blocker_reason,
+                route_summary=route_summary,
+            )
         cross_source_flags = run_cross_source_validation(
             run_id=run_id,
             paper_id=paper_id,
@@ -180,16 +182,16 @@ def _missing_route_summary() -> dict[str, object]:
     }
 
 
-def _provider_failure_reason(clean_texts: list) -> str | None:
+def _paper_failure_reason(clean_texts: list, fused_chunks: list) -> str | None:
     if not clean_texts:
+        return None
+    if fused_chunks:
         return None
     completed = [
         row
         for row in clean_texts
         if str((row.payload or {}).get("processing_status") or "") == "completed"
     ]
-    if completed:
-        return None
     reasons: list[str] = []
     for row in clean_texts:
         payload = row.payload or {}
@@ -212,6 +214,11 @@ def _provider_failure_reason(clean_texts: list) -> str | None:
             and reason not in reasons
         ):
             reasons.append(reason)
-    if not reasons:
-        return None
-    return f"structured_preprocess_provider_failure: {' | '.join(reasons[:3])}"
+    if reasons:
+        return f"structured_preprocess_provider_failure: {' | '.join(reasons[:3])}"
+    if completed:
+        return (
+            "structured_preprocess_incomplete: "
+            "fused_chunks_chunk_fusion_missing_for_completed_clean_texts"
+        )
+    return "structured_preprocess_incomplete: no_completed_clean_texts_or_fused_chunks"
