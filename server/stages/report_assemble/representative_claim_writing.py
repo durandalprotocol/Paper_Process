@@ -209,10 +209,42 @@ def _generate_representative_claim(
         if selected_claim is None or not representative_claim:
             raise ValueError("representative provider returned missing selected claim")
         if not _is_scientific_claim(representative_claim):
+            fallback = _fallback_representative_from_authoritative_claims(
+                ranked_claims=ranked_claims,
+                anchor_claim=selected_claim,
+                entity_by_registry_id=entity_by_registry_id,
+            )
+            if fallback[0]:
+                return (
+                    fallback[0],
+                    fallback[1],
+                    _dedupe_flags(
+                        [
+                            *fallback[2],
+                            "representative_provider_fallback:non_scientific",
+                        ]
+                    ),
+                )
             raise ValueError("representative provider returned non-scientific claim")
         if not _claim_text_matches_entity_contract(
             selected_claim, representative_claim, entity_by_registry_id
         ):
+            fallback = _fallback_representative_from_authoritative_claims(
+                ranked_claims=ranked_claims,
+                anchor_claim=selected_claim,
+                entity_by_registry_id=entity_by_registry_id,
+            )
+            if fallback[0]:
+                return (
+                    fallback[0],
+                    fallback[1],
+                    _dedupe_flags(
+                        [
+                            *fallback[2],
+                            "representative_provider_fallback:entity_contract",
+                        ]
+                    ),
+                )
             raise ValueError("representative provider violated entity contract")
         flags = [
             str(item).strip()
@@ -232,6 +264,23 @@ def _generate_representative_claim(
         json.JSONDecodeError,
     ) as exc:
         detail = sanitized_provider_error(exc)
+        fallback = _fallback_representative_from_authoritative_claims(
+            ranked_claims=ranked_claims,
+            anchor_claim=anchor_claim,
+            entity_by_registry_id=entity_by_registry_id,
+        )
+        if fallback[0]:
+            return (
+                fallback[0],
+                fallback[1],
+                _dedupe_flags(
+                    [
+                        *fallback[2],
+                        "representative_provider_fallback:authoritative_claim",
+                        f"representative_provider_error:{detail}",
+                    ]
+                ),
+            )
         return (
             None,
             None,
@@ -294,6 +343,25 @@ def _representative_user_prompt(
         },
         ensure_ascii=False,
     )
+
+
+def _fallback_representative_from_authoritative_claims(
+    *,
+    ranked_claims: list[dict[str, Any]],
+    anchor_claim: dict[str, Any],
+    entity_by_registry_id: dict[str, dict[str, Any]],
+) -> tuple[str | None, str | None, list[str]]:
+    for claim in [anchor_claim, *ranked_claims]:
+        candidate_text, candidate_flags = _representative_candidate_text(
+            claim=claim,
+            entity_by_registry_id=entity_by_registry_id,
+        )
+        if candidate_text:
+            flags = list(candidate_flags)
+            if claim["final_claim_id"] != anchor_claim["final_claim_id"]:
+                flags.append("representative_anchor_replaced")
+            return candidate_text, claim["final_claim_id"], _dedupe_flags(flags)
+    return None, None, ["representative_generation_failed"]
 
 
 def _representative_candidate_text(
@@ -396,6 +464,13 @@ def _is_scientific_claim(text: str) -> bool:
         "raised",
         "was associated",
         "were associated",
+        "is associated",
+        "persisted",
+        "occurred",
+        "suggest",
+        "would be",
+        "should be",
+        "is a reasonable goal",
         "showed",
         "demonstrated",
         "resulted",
@@ -427,7 +502,7 @@ def _normalize_text(value: Any) -> str:
 def _clean_candidate_surface(text: str) -> str:
     cleaned = text
     cleaned = re.sub(
-        r"^(?:in this context, it is important to emphasize that|in summary,|however,|notably,|therefore,|thus,)\s+",
+        r"^(?:abstract:|in this context, it is important to emphasize that|in summary,|however,|notably,|therefore,|thus,)\s+",
         "",
         cleaned,
         flags=re.IGNORECASE,
