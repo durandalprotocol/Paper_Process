@@ -1,9 +1,16 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import json
 import re
 from typing import Any
 from uuid import uuid4
+
+from server.stages.claim_relation_build.provider_gateway import (
+    ClaimRelationBuildProviderContext,
+    ProviderCallError,
+    sanitized_provider_error,
+)
 
 
 FAILED_REPRESENTATIVE_TEXT = (
@@ -33,6 +40,7 @@ def build_cluster_details(
     final_evidences: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
     entity_registry: list[dict[str, Any]],
+    provider_context: ClaimRelationBuildProviderContext,
 ) -> dict[str, list[dict[str, Any]]]:
     claim_by_id = {row["final_claim_id"]: row for row in final_claims}
     confidence_by_claim = {row["final_claim_id"]: row for row in confidence_scores}
@@ -67,9 +75,13 @@ def build_cluster_details(
             ranked_claims[0],
         )
         representative_claim, representative_source_claim_id, representative_flags = (
-            _select_representative_claim(
+            _generate_representative_claim(
+                provider_context=provider_context,
+                cluster=cluster,
                 ranked_claims=ranked_claims,
                 anchor_claim=anchor_claim,
+                evidence_by_claim=evidence_by_claim,
+                confidence_by_claim=confidence_by_claim,
                 entity_by_registry_id=entity_by_registry_id,
             )
         )
@@ -148,23 +160,140 @@ def build_cluster_details(
     }
 
 
-def _select_representative_claim(
+def _generate_representative_claim(
     *,
+    provider_context: ClaimRelationBuildProviderContext,
+    cluster: dict[str, Any],
     ranked_claims: list[dict[str, Any]],
     anchor_claim: dict[str, Any],
+    evidence_by_claim: dict[str, list[dict[str, Any]]],
+    confidence_by_claim: dict[str, dict[str, Any]],
     entity_by_registry_id: dict[str, dict[str, Any]],
 ) -> tuple[str | None, str | None, list[str]]:
-    for claim in [anchor_claim, *ranked_claims]:
-        candidate_text, candidate_flags = _representative_candidate_text(
-            claim=claim,
-            entity_by_registry_id=entity_by_registry_id,
+    route_summary = provider_context.l2_route_summary()
+    if not route_summary.get("available"):
+        return None, None, ["representative_generation_failed", "provider_unavailable"]
+    try:
+        payload, provider_meta = provider_context.call_l2_json(
+            system_prompt=_representative_system_prompt(),
+            user_content=_representative_user_prompt(
+                cluster=cluster,
+                anchor_claim=anchor_claim,
+                ranked_claims=ranked_claims,
+                evidence_by_claim=evidence_by_claim,
+                confidence_by_claim=confidence_by_claim,
+            ),
+            expected_json_keys=(
+                "selected_final_claim_id",
+                "representative_claim",
+                "judgement_reasons",
+                "quality_flags",
+            ),
+            max_tokens=700,
+            retry_attempts=3,
         )
-        if candidate_text:
-            flags = list(candidate_flags)
-            if claim["final_claim_id"] != anchor_claim["final_claim_id"]:
-                flags.append("representative_anchor_replaced")
-            return candidate_text, claim["final_claim_id"], _dedupe_flags(flags)
-    return None, None, ["representative_generation_failed"]
+        selected_final_claim_id = str(
+            payload.get("selected_final_claim_id") or ""
+        ).strip()
+        representative_claim = _clean_candidate_surface(
+            _normalize_text(payload.get("representative_claim"))
+        )
+        selected_claim = next(
+            (
+                claim
+                for claim in ranked_claims
+                if claim["final_claim_id"] == selected_final_claim_id
+            ),
+            None,
+        )
+        if selected_claim is None or not representative_claim:
+            raise ValueError("representative provider returned missing selected claim")
+        if not _is_scientific_claim(representative_claim):
+            raise ValueError("representative provider returned non-scientific claim")
+        if not _claim_text_matches_entity_contract(
+            selected_claim, representative_claim, entity_by_registry_id
+        ):
+            raise ValueError("representative provider violated entity contract")
+        flags = [
+            str(item).strip()
+            for item in (payload.get("quality_flags") or [])
+            if str(item).strip()
+        ]
+        if selected_final_claim_id != anchor_claim["final_claim_id"]:
+            flags.append("representative_anchor_replaced")
+        route = provider_meta.get("route") or route_summary
+        flags.append(f"representative_provider:{route.get('provider') or 'unknown'}")
+        return representative_claim, selected_final_claim_id, _dedupe_flags(flags)
+    except (
+        ProviderCallError,
+        ValueError,
+        TypeError,
+        KeyError,
+        json.JSONDecodeError,
+    ) as exc:
+        detail = sanitized_provider_error(exc)
+        return (
+            None,
+            None,
+            [
+                "representative_generation_failed",
+                f"representative_provider_error:{detail}",
+            ],
+        )
+
+
+def _representative_system_prompt() -> str:
+    return (
+        "You are the formal L2 representative claim writer for medical claim clusters. "
+        "Return exactly one JSON object and no markdown. "
+        "Select one provided final claim as the scientific anchor and rewrite it into one concise representative scientific claim that preserves the original meaning and uncertainty. "
+        "Do not invent facts, do not merge incompatible claims, and do not output headings or placeholder text. "
+        "Required keys: selected_final_claim_id, representative_claim, judgement_reasons, quality_flags."
+    )
+
+
+def _representative_user_prompt(
+    *,
+    cluster: dict[str, Any],
+    anchor_claim: dict[str, Any],
+    ranked_claims: list[dict[str, Any]],
+    evidence_by_claim: dict[str, list[dict[str, Any]]],
+    confidence_by_claim: dict[str, dict[str, Any]],
+) -> str:
+    return json.dumps(
+        {
+            "task": "write_cluster_representative_claim",
+            "cluster": {
+                "cluster_id": cluster.get("cluster_id"),
+                "cluster_type": cluster.get("cluster_type"),
+                "question_signatures": cluster.get("question_signatures") or [],
+                "anchor_claim_id": anchor_claim.get("final_claim_id"),
+            },
+            "claims": [
+                {
+                    "final_claim_id": claim.get("final_claim_id"),
+                    "paper_id": claim.get("paper_id"),
+                    "claim_text": claim.get("claim_text"),
+                    "claim_role": claim.get("claim_role"),
+                    "source_scope": claim.get("source_scope"),
+                    "evidence_level": claim.get("evidence_level"),
+                    "study_design": claim.get("study_design"),
+                    "direction": claim.get("direction"),
+                    "global_confidence": confidence_by_claim.get(
+                        claim.get("final_claim_id"), {}
+                    ).get("global_confidence"),
+                    "evidence_quotes": [
+                        str(item.get("exact_quote") or item.get("content") or "")[:240]
+                        for item in evidence_by_claim.get(
+                            claim.get("final_claim_id"), []
+                        )[:2]
+                    ],
+                }
+                for claim in ranked_claims[:5]
+            ],
+        },
+        ensure_ascii=False,
+    )
 
 
 def _representative_candidate_text(

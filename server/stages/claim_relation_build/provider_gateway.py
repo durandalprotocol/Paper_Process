@@ -345,7 +345,7 @@ def _call_openai_compatible_json(
             "temperature": 0.0,
             "max_tokens": max_tokens,
             "response_format": {"type": "json_object"},
-            "stream": True,
+            "stream": False,
         }
     raw = _post_json(url, payload, api_key=api_key, timeout=timeout)
     text = (

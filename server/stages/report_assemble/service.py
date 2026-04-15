@@ -2,6 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from server.stages.claim_relation_build.provider_gateway import (
+    build_claim_relation_provider_context,
+)
 from server.stages.report_assemble.claim_cluster_building import build_claim_clusters
 from server.stages.report_assemble.comparison_matrix_building import (
     build_comparison_matrix,
@@ -24,6 +27,7 @@ class ReportAssembleService:
         final_claim_extract_outputs: dict[str, list[dict[str, Any]]],
         claim_relation_outputs: dict[str, list[dict[str, Any]]],
     ) -> dict[str, list[dict[str, Any]]]:
+        provider_context = build_claim_relation_provider_context()
         clusters = build_claim_clusters(
             run_id=run_id,
             final_claims=final_claim_extract_outputs[
@@ -52,6 +56,7 @@ class ReportAssembleService:
             entity_registry=final_claim_extract_outputs[
                 "entity_registry_claim_normalization"
             ],
+            provider_context=provider_context,
         )
         matrix = build_comparison_matrix(
             run_id=run_id,
