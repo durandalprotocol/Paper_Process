@@ -26,6 +26,7 @@ class ClaimRelationBuildService:
         final_claim_extract_outputs: dict[str, list[dict[str, Any]]],
         coverage_gaps: list[dict[str, Any]],
         cross_source_flags: list[dict[str, Any]],
+        authoritative_relations: list[dict[str, Any]] | None = None,
     ) -> dict[str, list[dict[str, Any]]]:
         provider_context = build_claim_relation_provider_context()
         graph = build_graph_outputs(
@@ -44,21 +45,29 @@ class ClaimRelationBuildService:
                 "entity_registry_claim_links_claim_normalization"
             ],
         )
-        relations = build_cross_paper_relations(
-            run_id=run_id,
-            graph_nodes=graph["graph_nodes_graph_construction"],
-            graph_edges=graph["graph_edges_graph_construction"],
-            final_claims=final_claim_extract_outputs[
-                "final_claims_semantic_deduplication"
-            ],
-            final_evidences=final_claim_extract_outputs[
-                "final_evidences_semantic_deduplication"
-            ],
-            claim_vectors=final_claim_extract_outputs[
-                "claim_vectors_embedding_cluster_recall"
-            ],
-            provider_context=provider_context,
-        )
+        if authoritative_relations is None:
+            relations = build_cross_paper_relations(
+                run_id=run_id,
+                graph_nodes=graph["graph_nodes_graph_construction"],
+                graph_edges=graph["graph_edges_graph_construction"],
+                final_claims=final_claim_extract_outputs[
+                    "final_claims_semantic_deduplication"
+                ],
+                final_evidences=final_claim_extract_outputs[
+                    "final_evidences_semantic_deduplication"
+                ],
+                claim_vectors=final_claim_extract_outputs[
+                    "claim_vectors_embedding_cluster_recall"
+                ],
+                provider_context=provider_context,
+            )
+        else:
+            relations = {
+                "cross_paper_relations_cross_paper_relation_judgement": [
+                    dict(row) for row in authoritative_relations
+                ],
+                "cross_paper_relation_judgement_failures": [],
+            }
         confidence = build_confidence_outputs(
             run_id=run_id,
             graph_edges=graph["graph_edges_graph_construction"],

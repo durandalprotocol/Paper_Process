@@ -13,6 +13,7 @@ from server.core.json_io import write_json
 from server.core.settings import load_settings
 from server.infrastructure.clients.local_retrieval import LocalPaperAssetRetrievalClient
 from server.infrastructure.db.models.analysis_results import (
+    AnalysisTableSpec,
     analysis_results_table_specs,
 )
 from server.orchestrator.pipeline import ArchitectAdditionPipeline
@@ -22,11 +23,17 @@ _SPEC_BY_OUTPUT = {spec.output_name: spec for spec in analysis_results_table_spe
 _FORMAL_ANALYSIS_OUTPUTS = (
     "cross_paper_relations_cross_paper_relation_judgement",
     "confidence_scores_confidence_propagation",
+    "robustness_checks",
     "claim_clusters_claim_cluster_building",
     "comparison_matrix_comparison_matrix_building",
     "controversy_reports_controversy_report_writing",
     "final_reports_final_report_assembly",
     "report_sections_final_report_assembly",
+)
+_PHASE1_OUTPUT_NAMES = tuple(
+    spec.output_name
+    for spec in analysis_results_table_specs()
+    if spec.schema == "phase1"
 )
 
 
@@ -42,6 +49,33 @@ def _fetch_source_run_paper_ids(source_run_id: str) -> list[str]:
             (source_run_id,),
         )
         return [str(row[0]) for row in cur.fetchall() if str(row[0]).strip()]
+
+
+def _fetch_source_run_papers(source_run_id: str) -> list[dict[str, Any]]:
+    with connect_database() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            select row_to_json(t)
+            from (
+                select
+                    links.paper_id::text as paper_id,
+                    papers.pmid,
+                    papers.title,
+                    papers.journal,
+                    papers.publication_date,
+                    contents.source_basis
+                from public.run_paper_links_paper_retrieval as links
+                join public.papers_paper_retrieval as papers
+                  on papers.paper_id = links.paper_id
+                left join public.paper_contents_content_acquisition as contents
+                  on contents.paper_id = links.paper_id
+                where links.run_id = %s::uuid
+                order by links.retrieval_rank asc, links.paper_id asc
+            ) as t
+            """,
+            (source_run_id,),
+        )
+        return [dict(row[0]) for row in cur.fetchall() if row and row[0]]
 
 
 def _fetch_formal_counts(run_id: str) -> dict[str, int]:
@@ -69,6 +103,137 @@ def _fetch_single_payload(output_name: str, run_id: str) -> dict[str, Any] | Non
     if row is None:
         return None
     return dict(row[0])
+
+
+def _fetch_output_rows(spec: AnalysisTableSpec, run_id: str) -> list[dict[str, Any]]:
+    order_clause = " ORDER BY order_index" if spec.include_order_index else ""
+    with connect_database() as conn, conn.cursor() as cur:
+        cur.execute(
+            f"SELECT payload FROM {spec.qualified_name} WHERE run_id = %s::uuid{order_clause}",
+            (run_id,),
+        )
+        return [dict(row[0]) for row in cur.fetchall() if row and row[0]]
+
+
+def _fetch_run_outputs(
+    run_id: str,
+    *,
+    output_names: tuple[str, ...] | list[str] | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    names = output_names or tuple(_SPEC_BY_OUTPUT)
+    return {
+        output_name: _fetch_output_rows(_SPEC_BY_OUTPUT[output_name], run_id)
+        for output_name in names
+    }
+
+
+def _clone_rows_with_run_id(
+    rows: list[dict[str, Any]], target_run_id: str
+) -> list[dict[str, Any]]:
+    cloned: list[dict[str, Any]] = []
+    for row in rows:
+        payload = dict(row)
+        payload["run_id"] = target_run_id
+        cloned.append(payload)
+    return cloned
+
+
+def _clone_outputs_with_run_id(
+    outputs: dict[str, list[dict[str, Any]]],
+    target_run_id: str,
+) -> dict[str, list[dict[str, Any]]]:
+    return {
+        output_name: _clone_rows_with_run_id(rows, target_run_id)
+        for output_name, rows in outputs.items()
+    }
+
+
+def _bounded_authoritative_rerun(
+    *,
+    source_run_id: str,
+    target_run_id: str,
+    query: str,
+) -> dict[str, Any]:
+    source_papers = _fetch_source_run_papers(source_run_id)
+    if not source_papers:
+        raise SystemExit("source run has no authoritative paper rows")
+    source_phase1_outputs = _fetch_run_outputs(
+        source_run_id,
+        output_names=_PHASE1_OUTPUT_NAMES,
+    )
+    source_relations = _fetch_output_rows(
+        _SPEC_BY_OUTPUT["cross_paper_relations_cross_paper_relation_judgement"],
+        source_run_id,
+    )
+    required_outputs = (
+        "final_claims_semantic_deduplication",
+        "final_evidences_semantic_deduplication",
+        "entity_registry_claim_normalization",
+        "entity_registry_claim_links_claim_normalization",
+    )
+    missing_required = [
+        output_name
+        for output_name in required_outputs
+        if not source_phase1_outputs.get(output_name)
+    ]
+    if missing_required:
+        raise SystemExit(
+            "source run missing authoritative formal inputs: "
+            + ", ".join(missing_required)
+        )
+    if not source_relations:
+        raise SystemExit(
+            "source run missing authoritative cross_paper_relations_cross_paper_relation_judgement"
+        )
+
+    pipeline = ArchitectAdditionPipeline.build(
+        repository_mode="postgres",
+        retrieval_client=LocalPaperAssetRetrievalClient(),
+    )
+    if type(pipeline.analysis_repository).__name__ != "PostgresAnalysisRepository":
+        raise SystemExit("authoritative acceptance requires PostgresAnalysisRepository")
+    if type(pipeline.repository).__name__ != "PostgresUpstreamAuthorityRepository":
+        raise SystemExit(
+            "authoritative acceptance requires PostgresUpstreamAuthorityRepository"
+        )
+
+    target_phase1_outputs = _clone_outputs_with_run_id(
+        source_phase1_outputs,
+        target_run_id,
+    )
+    target_relations = _clone_rows_with_run_id(source_relations, target_run_id)
+    claim_relation_outputs = pipeline.claim_relation_build_service.run(
+        run_id=target_run_id,
+        papers=source_papers,
+        final_claim_extract_outputs=target_phase1_outputs,
+        coverage_gaps=target_phase1_outputs["coverage_gaps_embedding_cluster_recall"],
+        cross_source_flags=[],
+        authoritative_relations=target_relations,
+    )
+    report_outputs = pipeline.report_assemble_service.run(
+        run_id=target_run_id,
+        papers=source_papers,
+        final_claim_extract_outputs=target_phase1_outputs,
+        claim_relation_outputs=claim_relation_outputs,
+    )
+    analysis_outputs = {
+        **target_phase1_outputs,
+        **claim_relation_outputs,
+        **report_outputs,
+    }
+    ensure_context = getattr(pipeline.analysis_repository, "ensure_context", None)
+    if callable(ensure_context):
+        ensure_context(target_run_id, source_papers)
+    pipeline.analysis_repository.replace_run_outputs(target_run_id, analysis_outputs)
+    return {
+        "papers": source_papers,
+        "source_phase1_outputs": source_phase1_outputs,
+        "analysis_outputs": analysis_outputs,
+        "source_relation_count": len(source_relations),
+        "analysis_table_counts": pipeline.analysis_repository.count_rows_by_table(
+            target_run_id
+        ),
+    }
 
 
 def _read_report_markers(report_path: str) -> dict[str, Any]:
@@ -107,23 +272,27 @@ def main() -> None:
     if not source_paper_ids:
         raise SystemExit("source run has no authoritative paper ids")
 
-    pipeline = ArchitectAdditionPipeline.build(
-        repository_mode="postgres",
-        retrieval_client=LocalPaperAssetRetrievalClient(),
-    )
-    if type(pipeline.analysis_repository).__name__ != "PostgresAnalysisRepository":
-        raise SystemExit("authoritative acceptance requires PostgresAnalysisRepository")
-    if type(pipeline.repository).__name__ != "PostgresUpstreamAuthorityRepository":
-        raise SystemExit(
-            "authoritative acceptance requires PostgresUpstreamAuthorityRepository"
-        )
-
-    pipeline_payload = pipeline.run_topic_research(
-        run_id=args.target_run_id,
+    bounded_payload = _bounded_authoritative_rerun(
+        source_run_id=args.source_run_id,
+        target_run_id=args.target_run_id,
         query=args.query,
-        paper_limit=len(source_paper_ids),
-        paper_ids=source_paper_ids,
     )
+
+    target_snapshot = _fetch_run_outputs(args.target_run_id)
+    upstream_snapshot = {
+        "validation_scope": "authoritative_stage_boundary_rerun",
+        "source_run_id": args.source_run_id,
+        "target_run_id": args.target_run_id,
+        "stage_boundary": "reuse authoritative formal inputs through cross_paper_relations_cross_paper_relation_judgement, rerun confidence/report outputs",
+        "papers": bounded_payload["papers"],
+        "authoritative_inputs": _clone_outputs_with_run_id(
+            bounded_payload["source_phase1_outputs"],
+            args.target_run_id,
+        ),
+        "cross_paper_relations_cross_paper_relation_judgement": target_snapshot[
+            "cross_paper_relations_cross_paper_relation_judgement"
+        ],
+    }
 
     formal_counts = _fetch_formal_counts(args.target_run_id)
     final_report_row = _fetch_single_payload(
@@ -131,39 +300,55 @@ def main() -> None:
     )
     report_path = str(
         (final_report_row or {}).get("output_path")
-        or pipeline_payload.get("final_report_output_path")
+        or (
+            report_outputs[0].get("output_path")
+            if (
+                report_outputs := target_snapshot["final_reports_final_report_assembly"]
+            )
+            else ""
+        )
         or ""
     )
     report_markers = _read_report_markers(report_path)
 
+    debug_dir = load_settings().runs_root / args.target_run_id / "debug"
+    debug_dir.mkdir(parents=True, exist_ok=True)
+    upstream_snapshot_path = write_json(
+        debug_dir / "upstream-snapshot.json", upstream_snapshot
+    )
+    analysis_snapshot_path = write_json(
+        debug_dir / "analysis-snapshot.json", target_snapshot
+    )
+
     summary_payload = {
-        "validation_scope": "full_acceptance_authoritative_rerun",
-        "full_acceptance_eligible": True,
-        "full_chain_authoritative_input": bool(
-            pipeline_payload.get("full_chain_authoritative_input")
-        ),
+        "validation_scope": "authoritative_stage_boundary_rerun",
+        "full_acceptance_eligible": False,
+        "full_chain_authoritative_input": False,
         "persists_authoritative_analysis_tables": True,
         "source_run_id": args.source_run_id,
         "target_run_id": args.target_run_id,
         "query": args.query,
         "source_paper_ids": source_paper_ids,
         "paper_count": len(source_paper_ids),
-        "pipeline_analysis_table_counts": pipeline_payload.get("analysis_table_counts")
-        or {},
+        "pipeline_analysis_table_counts": bounded_payload["analysis_table_counts"],
         "formal_analysis_table_counts": formal_counts,
+        "source_cross_paper_relation_count": bounded_payload["source_relation_count"],
         "final_report_path": report_path,
         "final_report_row_present": final_report_row is not None,
         "final_report_degraded": (final_report_row or {}).get("degraded"),
         "topic_overlay_report_markers": report_markers,
         "note": (
-            "This path executes the authoritative pipeline with Postgres repositories, "
-            "persists target-run formal analysis tables, and only treats runs/debug output "
-            "as a derived audit aid."
+            "This path reuses authoritative formal DB objects from the source run through "
+            "cross_paper_relations_cross_paper_relation_judgement, reruns confidence/report "
+            "assembly for the target run, persists target-run formal analysis tables, and "
+            "treats runs/debug output only as a derived audit aid."
         ),
+        "snapshot_paths": {
+            "upstream": str(upstream_snapshot_path),
+            "analysis": str(analysis_snapshot_path),
+        },
     }
 
-    debug_dir = load_settings().runs_root / args.target_run_id / "debug"
-    debug_dir.mkdir(parents=True, exist_ok=True)
     summary_path = write_json(
         debug_dir / "authoritative-topic-acceptance-summary.json",
         summary_payload,
