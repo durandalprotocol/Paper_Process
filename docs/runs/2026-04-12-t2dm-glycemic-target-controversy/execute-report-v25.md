@@ -134,7 +134,7 @@ what_not_to_do 对账：
 | group_3 | 修复后 target run 仍要产生非空 `confidence_scores_confidence_propagation` 与 `robustness_checks`。 | ✅ 通过 | bounded summary：`confidence_scores_confidence_propagation=60`、`robustness_checks=3` | - |
 
 ## 10. commit 记录
-- 待本轮代码与报告一并提交；见本报告最终版本后的 git commit。
+- `d4c8858` `fix A24 acceptance and report contracts`
 
 ## 11. 已解决的 blocking issues
 - `A24-B2`：已解决。RepresentativeClaimWriting 不再把 fragment final claim rewrite 成错误 representative；正式 report 改为公开 `representative_generation_failed`。
