@@ -79,57 +79,63 @@ what_not_to_do 对账：
    - 结果：通过。
    - 覆盖：确认 3 个目标模块可被真实解释器加载。
    - 未覆盖：不等于业务链路正确性。
-2. `python scripts/run_authoritative_topic_acceptance.py --source-run-id 0d6165cf-d8c2-4340-871c-f623b8d387f2 --target-run-id 5fdcff6d-a94e-43e6-8317-6842c6f6bf4b --query "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理"`
-   - 结果：1800000ms 超时；仅留下 `retrieval-context.json / authoritative-paper-ids.json`，未完成全链 authoritative rerun。
-   - 覆盖：真实尝试了官方 authoritative rerun。
-   - 未覆盖：无法据此把 diagnosis 要求的“official rerun”验收项判为已完成。
-3. `python` 过滤 `runs/0d6165cf.../debug/{analysis-snapshot,upstream-snapshot}.json` 后，直接调用 `build_confidence_outputs -> build_claim_clusters -> build_cluster_details -> build_comparison_matrix -> build_controversy_reports -> build_final_report`，生成 replay run `226d7517-6b7a-4919-a84c-1c1c257edae5`
-   - 关键结果：`confidence_rows=56`、`robustness_checks=3`、`evidence_count=1 & confidence>=0.99 = 0`、`cross_contradict>0 & confidence>=0.99 = 0`、`confidence_max=0.69`、`clusters=26`、`matrix=260`、`controversies=1`、`report_status=completed`。
-   - 覆盖：真实触发了 `ClaimRelationBuild -> ReportAssemble` 目标链路，验证 B1/B2/B3 的直接修复面与下游消费面。
-   - 未覆盖：这不是 full authoritative rerun；没有重跑 `PaperIntake -> StructuredPreprocess -> FinalClaimExtract`。
-4. `python` 读取 `runs/226d7517-6b7a-4919-a84c-1c1c257edae5/reports/final_report.txt`
-   - 关键结果：cluster summary 中不再出现 audit-v22 点名的 3 个垃圾 representative；有 14 个 cluster 显式输出 `Representative claim unavailable: representative_generation_failed`。
-   - 覆盖：验证 representative gate / 重写 / failure record 已被 final report 消费。
-   - 未覆盖：未证明 full authoritative rerun 在所有上游实时输入上也完全一致。
-5. `python` 读取 `analysis_results_table_specs()`
+2. `python -m server.orchestrator.entrypoint run-topic --run-id 0d6165cf-d8c2-4340-871c-f623b8d387f2 --query "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理" --paper-limit 10`
+   - 结果：通过；官方 authoritative rerun 真实完成。
+   - 关键输出：`final_claims=60`、`final_evidences=60`、`relations=220`、`confidence=60`、`robustness_checks=3`、`clusters=26`、`matrix=260`、`controversy=1`、`report_status=completed`。
+   - 覆盖：真实重跑 `PaperIntake -> ... -> ClaimRelationBuild -> ReportAssemble` 全链 authoritative run，覆盖 diagnosis-v22 的 official rerun 要求。
+   - 未覆盖：audit 仍可独立复跑并抽检 claim/relation 语义质量。
+3. `python` 读取 `runs/0d6165cf-d8c2-4340-871c-f623b8d387f2/debug/analysis-snapshot.json` 并按 `run_id` 过滤
+   - 关键结果：`confidence_rows=60`、`robustness_rows=3`、`evidence_count=1 & global_confidence=0.99 = 0`、`cross_contradict>0 & global_confidence=0.99 = 0`、`max_confidence=0.69`。
+   - 覆盖：直接验证 A22-B1/A22-B2 的核心 acceptance 条件。
+   - 未覆盖：不代替 audit 对 ranking 合理性的人工抽检。
+4. `python` 读取同一 `analysis-snapshot.json` 中 `cluster_details_representative_claim_writing`
+   - 关键结果：26 个 cluster detail 中，`representative_generation_failed=14`、`representative_claim_rewritten=4`；`Compared to the standard group, the use of 9]` / `Compared to the standard group, the use of weight gain` / `The results of the BP-lowering arm are discussed further below` 均不再出现在 `representative_claim` 字段。
+   - 覆盖：验证 representative gate / rewrite / failed semantics 已真实落到正式对象。
+   - 未覆盖：不等于 upstream `final_claims_semantic_deduplication.claim_text` 已整体清洁。
+5. `python` 读取 `runs/0d6165cf-d8c2-4340-871c-f623b8d387f2/reports/final_report.txt`
+   - 关键结果：cluster summary 中不再出现 audit-v22 点名的 3 个垃圾 representative；报告里出现 14 条 `Representative claim unavailable: representative_generation_failed`；但 claim inventory 仍残留 `The results of the BP-lowering arm are discussed further below`。
+   - 覆盖：验证 representative 修复已被 final report 的 cluster summary 消费，并暴露了 residual upstream final-claim-text 风险。
+   - 未覆盖：不能据此声称 A22-B3 在最终报告层完全收敛。
+6. `python` 读取 `analysis_results_table_specs()`
    - 关键结果：`('phase2', 'robustness_checks', 'id')`。
    - 覆盖：确认 `robustness_checks` 已进入正式 analysis registry。
 
 ## 8. 链路回归结论
 - group_1（A22-B1/A22-B2）
-  - `FinalClaimExtract(final_claims/final_evidences)`：✅ 复用 official run `0d6165cf...` 的 authoritative final 输入，filtered replay 得到 `56 final_claims / 56 final_evidences`。
-  - `ClaimRelationBuild/CrossPaperRelationJudgement`：✅ 复用同一 official relation 输入，`199` 条 relation 被重新消费。
-  - `ClaimRelationBuild/ConfidencePropagation`：✅ replay 真实产出 `56 confidence + 3 robustness_checks`；`evidence_count=1 & confidence>=0.99 = 0`；`cross_contradict>0 & confidence>=0.99 = 0`。
-  - `ReportAssemble/ClaimClusterBuilding`：✅ 下游真实重建 `26 clusters / 260 matrix / 1 controversy`，未出现 cluster blocker。
-  - 收敛判定：⚠️ **目标链路 replay 已收敛，但 full authoritative rerun 未完成（超时），因此只能认定“代码实现 + 下游 replay 收敛”，不能声称 official rerun 已完成。**
+  - `FinalClaimExtract(final_claims/final_evidences)`：✅ official authoritative run `0d6165cf...` 真实产出 `60 final_claims / 60 final_evidences`。
+  - `ClaimRelationBuild/CrossPaperRelationJudgement`：✅ 同轮 authoritative run 真实产出 `220 cross_paper_relations_cross_paper_relation_judgement`。
+  - `ClaimRelationBuild/ConfidencePropagation`：✅ authoritative run 真实产出 `60 confidence + 3 robustness_checks`；`evidence_count=1 & confidence=0.99 = 0`；`cross_contradict>0 & confidence=0.99 = 0`。
+  - `analysis snapshot registry`：✅ `analysis_results_table_specs()` 已注册 `robustness_checks`，且 authoritative snapshot 中可直接看到 `robustness_checks=3`。
+  - `ReportAssemble/ClaimClusterBuilding`：✅ 下游 authoritative 消费仍稳定：`26 clusters / 260 matrix / 1 controversy / report_status=completed`。
+  - 收敛判定：✅ **A22-B1 / A22-B2 已在 official authoritative run 收敛。**
 - group_2（A22-B3）
-  - `ClaimClusterBuilding`：✅ 复用 group_1 replay 生成的 `26 clusters`。
-  - `RepresentativeClaimWriting`：✅ 14 个 cluster 触发 `representative_generation_failed`；其余 cluster 直接用合格 claim 或 exact-quote sentence 重写。
-  - `FinalReportAssembly`：✅ replay report 的 cluster summary 已不再出现 `Compared to the standard group, the use of 9]` / `Compared to the standard group, the use of weight gain` / `The results of the BP-lowering arm are discussed further below`。
-  - 收敛判定：⚠️ **targeted replay 收敛；official rerun 仍待完成。**
+  - `ClaimClusterBuilding`：✅ authoritative run 真实生成 `26 clusters`。
+  - `RepresentativeClaimWriting`：✅ authoritative run 中 `14` 个 cluster 触发 `representative_generation_failed`，`4` 个 cluster 触发 `representative_claim_rewritten`；3 个 audit-v22 点名垃圾文本均已从 `representative_claim` 字段消失。
+  - `FinalReportAssembly`：⚠️ cluster summary 已不再暴露 3 个垃圾 representative，但 `final_report.txt` 的 claim inventory 仍包含 `The results of the BP-lowering arm are discussed further below`，说明 upstream final-claim text 风险仍会在报告其他 section 暴露。
+  - 收敛判定：⚠️ **representative layer 已收敛，但 A22-B3 在最终报告全文层未完全收敛。**
 
 ## 9. acceptance_checklist 对账
 
 | group | check 原文 | 验证状态 | 验证证据 | 未通过原因 |
 |---|---|---|---|---|
-| group_1 | official rerun 必须产出非空 `robustness_checks` 正式对象，并能在 `analysis-snapshot.json` 中直接看到 | ❌ 未通过 | 代码和 targeted replay 已得到 `robustness_checks=3`；但 official rerun 命令超时，未形成新的 authoritative `analysis-snapshot.json` | official authoritative rerun 未完成 |
-| group_1 | `evidence_count=1` 的 claim 不得再批量饱和到 `global_confidence=0.99`；至少 audit 当前点名的 26 条子集必须消失 | ✅ 通过（targeted replay） | replay 摘要：`evidence_count=1 & confidence>=0.99 = 0` | - |
-| group_1 | 带 `cross_contradict>0` 的 claim 不得继续出现 `global_confidence=0.99` 的无解释饱和 | ✅ 通过（targeted replay） | replay 摘要：`cross_contradict>0 & confidence>=0.99 = 0` | - |
-| group_1 | cluster aggregate/anchor 不再被 0.99 饱和 confidence 系统性污染 | ✅ 通过（targeted replay） | replay 结果 `confidence_max=0.69`，下游仍稳定生成 `26 clusters / 260 matrix / 1 controversy` | - |
-| group_2 | official rerun 的 `cluster_details_representative_claim_writing.representative_claim` 不得再出现 audit-v22 点名的 3 个垃圾 representative | ✅ 通过（targeted replay） | replay cluster details 与 cluster summary 均无 3 个垃圾 representative | - |
-| group_2 | 若某 cluster 仍无法生成高质量 representative，必须存在 `representative_generation_failed` 或等价正式失败记录，而不是 raw garbage | ✅ 通过（targeted replay） | replay 中 `representative_generation_failed=14`，final report 出现 14 条 `Representative claim unavailable: representative_generation_failed` | - |
-| group_2 | 最终报告 cluster summary 的 representative 句必须仍可回链到 cluster/member claim/evidence | ✅ 通过（targeted replay） | 合格 representative 直接来自 member claim 或 exact-quote sentence；失败 cluster 则显式暴露失败，不再伪装成事实 claim | - |
+| group_1 | official rerun 必须产出非空 `robustness_checks` 正式对象，并能在 `analysis-snapshot.json` 中直接看到 | ✅ 通过 | authoritative run `0d6165cf...`：`analysis-snapshot.json` 过滤 `run_id` 后 `robustness_checks=3` | - |
+| group_1 | `evidence_count=1` 的 claim 不得再批量饱和到 `global_confidence=0.99`；至少 audit 当前点名的 26 条子集必须消失 | ✅ 通过 | authoritative snapshot：`evidence_count=1 & global_confidence=0.99 = 0` | - |
+| group_1 | 带 `cross_contradict>0` 的 claim 不得继续出现 `global_confidence=0.99` 的无解释饱和 | ✅ 通过 | authoritative snapshot：`cross_contradict>0 & global_confidence=0.99 = 0` | - |
+| group_1 | cluster aggregate/anchor 不再被 0.99 饱和 confidence 系统性污染 | ✅ 通过 | authoritative run：`max_confidence=0.69`，下游仍稳定生成 `26 clusters / 260 matrix / 1 controversy` | - |
+| group_2 | official rerun 的 `cluster_details_representative_claim_writing.representative_claim` 不得再出现 audit-v22 点名的 3 个垃圾 representative | ✅ 通过 | authoritative `cluster_details_representative_claim_writing` 过滤 `run_id` 后，3 个垃圾文本均不再出现于 `representative_claim` | - |
+| group_2 | 若某 cluster 仍无法生成高质量 representative，必须存在 `representative_generation_failed` 或等价正式失败记录，而不是 raw garbage | ✅ 通过 | authoritative snapshot：`representative_generation_failed=14`，对应 `final_report.txt` 出现 14 条 failure notice | - |
+| group_2 | 最终报告 cluster summary 的 representative 句必须仍可回链到 cluster/member claim/evidence | ✅ 通过 | authoritative snapshot 示例 cluster `8c67c80f-...`：rewrite 后 representative 仍带 `representative_evidence_refs=['5baf097c-24ca-4b2b-b90b-810be56c3b69']`；失败 cluster 则显式暴露失败而不伪装事实 claim | - |
 
 ## 10. commit 记录
-- `TBD` `fix confidence robustness audit and representative quality gates for A22 blockers`
+- `TBD` `docs: record A22 execute validation and residual B3 risk`
 
 ## 11. 已解决的 blocking issues
-- `A22-B1`：代码层已解决；targeted replay 已真实产出 `robustness_checks=3`，且 analysis registry 已注册该正式对象。
-- `A22-B2`：代码层已解决；targeted replay 中 `evidence_count=1 & confidence>=0.99 = 0`，`cross_contradict>0 & confidence>=0.99 = 0`。
-- `A22-B3`：targeted replay 已解决；cluster summary 不再输出 audit-v22 点名的 3 个垃圾 representative，失败 cluster 改为显式 `representative_generation_failed`。
+- `A22-B1`：已解决；official authoritative run `0d6165cf...` 真实产出 `robustness_checks=3`，且 analysis registry 已注册该正式对象。
+- `A22-B2`：已解决；official authoritative run 中 `evidence_count=1 & confidence>=0.99 = 0`，`cross_contradict>0 & confidence>=0.99 = 0`。
+- `A22-B3`：⚠️ 已部分解决；representative layer 已修复，但最终报告全文仍因 upstream dirty final claim text 残留 1 处 `The results of the BP-lowering arm are discussed further below`。
 
 ## 12. 未解决的问题
-- `official authoritative rerun` 仍未完成：`scripts/run_authoritative_topic_acceptance.py` 在 1800000ms 内超时，因此 diagnosis 要求中带 “official rerun” 的验收项仍有缺口。
+- `A22-B3` 仍未完全收敛：official `final_report.txt` 虽已移除 3 个垃圾 representative 的 cluster summary 暴露，但 claim inventory 仍包含 `The results of the BP-lowering arm are discussed further below`。这不是 `RepresentativeClaimWriting` 本层继续复制垃圾 representative，而是 upstream `final_claims_semantic_deduplication.claim_text` 污染仍在 `FinalReportAssembly` 其他 section 暴露。
 - 工作树中存在与本轮无关的已修改资产（多份 `paper-assets/*/parse/mineru/result.zip`、`.cache/`、`.codex`）；本轮不会纳入 commit。
 
 ## 13. 分歧说明
