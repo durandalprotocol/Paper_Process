@@ -12,6 +12,13 @@ from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 from server.stages.paper_intake.content_acquisition import ContentAcquisitionService
 
 
+class PaperIntakeBlockedError(RuntimeError):
+    def __init__(self, *, retrieval_source: str, failure_reason: str) -> None:
+        super().__init__(failure_reason)
+        self.retrieval_source = retrieval_source
+        self.failure_reason = failure_reason
+
+
 class PaperIntakeService:
     def __init__(
         self,
@@ -35,12 +42,21 @@ class PaperIntakeService:
         paper_ids: list[str] | None = None,
         limit: int = 1,
     ) -> list[PapersPaperRetrievalRecord]:
-        seeds = self.retrieval_client.search(
-            query=query,
-            limit=limit,
-            prefer_paper_id=prefer_paper_id,
-            paper_ids=paper_ids,
-        )
+        try:
+            seeds = self.retrieval_client.search(
+                query=query,
+                limit=limit,
+                prefer_paper_id=prefer_paper_id,
+                paper_ids=paper_ids,
+            )
+        except Exception as exc:  # noqa: BLE001
+            raise PaperIntakeBlockedError(
+                retrieval_source=self.retrieval_source_name(),
+                failure_reason=(
+                    "paper_retrieval_blocked: "
+                    f"retrieval_source={self.retrieval_source_name()} reason={exc}"
+                ),
+            ) from exc
         records: list[PapersPaperRetrievalRecord] = []
         current_paper_ids: list[str] = []
         for rank, seed in enumerate(seeds, start=1):
@@ -130,3 +146,6 @@ class PaperIntakeService:
                 paper_ids=current_paper_ids,
             )
         return records
+
+    def retrieval_source_name(self) -> str:
+        return str(getattr(self.retrieval_client, "source_name", "pubmed") or "pubmed")

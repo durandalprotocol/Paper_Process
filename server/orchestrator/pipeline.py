@@ -31,7 +31,10 @@ from server.infrastructure.db.repositories.structured_preprocess import (
 from server.infrastructure.storage.paper_assets import PaperAssetWorkspace
 from server.stages.claim_relation_build.service import ClaimRelationBuildService
 from server.stages.final_claim_extract.service import FinalClaimExtractService
-from server.stages.paper_intake.service import PaperIntakeService
+from server.stages.paper_intake.service import (
+    PaperIntakeBlockedError,
+    PaperIntakeService,
+)
 from server.stages.paper_parse.service import PaperParseService
 from server.stages.plugin_preprocess.service import PluginPreprocessService
 from server.stages.report_assemble.service import ReportAssembleService
@@ -56,6 +59,27 @@ def _structured_blocked_report_outputs(
     return build_final_report(
         run_id=run_id,
         papers=papers,
+        clusters=[],
+        cluster_members=[],
+        cluster_details=[],
+        matrix_rows=[],
+        controversies=[],
+        final_claims=[],
+        final_evidences=[],
+        confidence_scores=[],
+        report_status_override="blocked",
+        failure_reason_override=failure_reason,
+    )
+
+
+def _paper_retrieval_blocked_report_outputs(
+    *,
+    run_id: str,
+    failure_reason: str,
+) -> dict[str, list[dict[str, object]]]:
+    return build_final_report(
+        run_id=run_id,
+        papers=[],
         clusters=[],
         cluster_members=[],
         cluster_details=[],
@@ -303,20 +327,103 @@ class ArchitectAdditionPipeline:
         query: str,
         paper_limit: int = 10,
         paper_ids: list[str] | None = None,
+        retrieval_source: str = "pubmed",
     ) -> dict[str, object]:
-        upstream_result = self.seed_upstream_authority(
-            run_id=run_id,
-            query=query,
-            paper_limit=paper_limit,
-            paper_ids=paper_ids,
-        )
-        current_paper_ids = {str(item) for item in upstream_result["paper_ids"]}
         debug_dir = load_settings().runs_root / run_id / "debug"
         debug_dir.mkdir(parents=True, exist_ok=True)
+        retrieval_context_path = write_json(
+            debug_dir / "retrieval-context.json",
+            {
+                "run_id": run_id,
+                "query": query,
+                "paper_limit": paper_limit,
+                "paper_ids": paper_ids or [],
+                "retrieval_source": retrieval_source,
+            },
+        )
+        try:
+            upstream_result = self.seed_upstream_authority(
+                run_id=run_id,
+                query=query,
+                paper_limit=paper_limit,
+                paper_ids=paper_ids,
+            )
+        except PaperIntakeBlockedError as exc:
+            upstream_snapshot = self.repository.snapshot()
+            structured_snapshot = self.structured_repository.snapshot()
+            report_outputs = _paper_retrieval_blocked_report_outputs(
+                run_id=run_id,
+                failure_reason=exc.failure_reason,
+            )
+            analysis_outputs = _empty_analysis_outputs()
+            analysis_outputs.update(report_outputs)
+            self.analysis_repository.replace_run_outputs(run_id, analysis_outputs)
+            analysis_snapshot = self.analysis_repository.snapshot()
+            paper_retrieval_blocker_path = write_json(
+                debug_dir / "paper-retrieval-blocker.json",
+                {
+                    "run_id": run_id,
+                    "query": query,
+                    "paper_limit": paper_limit,
+                    "paper_ids": paper_ids or [],
+                    "retrieval_source": exc.retrieval_source,
+                    "failure_reason": exc.failure_reason,
+                },
+            )
+            upstream_snapshot_path = write_json(
+                debug_dir / "upstream-snapshot.json", upstream_snapshot
+            )
+            structured_snapshot_path = write_json(
+                debug_dir / "structured-snapshot.json", structured_snapshot
+            )
+            analysis_snapshot_path = write_json(
+                debug_dir / "analysis-snapshot.json", analysis_snapshot
+            )
+            final_report = report_outputs["final_reports_final_report_assembly"][0]
+            return {
+                "run_id": run_id,
+                "query": query,
+                "retrieval_source": exc.retrieval_source,
+                "validation_scope": "full_chain_authoritative_run",
+                "full_chain_authoritative_input": True,
+                "matched_papers": 0,
+                "paper_ids": [],
+                "retrieved_papers": [],
+                "authority_tables": table_names(),
+                "paper_retrieval_blocked": True,
+                "paper_retrieval_blocker": {
+                    "run_id": run_id,
+                    "retrieval_source": exc.retrieval_source,
+                    "failure_reason": exc.failure_reason,
+                },
+                "structured_preprocess_provider_route": None,
+                "structured_preprocess_blockers": [],
+                "structured_table_counts": self.structured_repository.count_rows_by_table(
+                    run_id
+                ),
+                "analysis_table_counts": self.analysis_repository.count_rows_by_table(
+                    run_id
+                ),
+                "report_status": final_report["report_status"],
+                "failure_reason": final_report["failure_reason"],
+                "final_report_output_path": final_report["output_path"],
+                "final_report_preview": str(final_report["full_report"]).splitlines()[
+                    :20
+                ],
+                "snapshot_paths": {
+                    "retrieval_context": str(retrieval_context_path),
+                    "paper_retrieval_blocker": str(paper_retrieval_blocker_path),
+                    "upstream": str(upstream_snapshot_path),
+                    "structured": str(structured_snapshot_path),
+                    "analysis": str(analysis_snapshot_path),
+                },
+            }
+        current_paper_ids = {str(item) for item in upstream_result["paper_ids"]}
         authoritative_paper_ids_path = write_json(
             debug_dir / "authoritative-paper-ids.json",
             {
                 "run_id": run_id,
+                "retrieval_source": retrieval_source,
                 "paper_ids": upstream_result["paper_ids"],
             },
         )
@@ -382,6 +489,7 @@ class ArchitectAdditionPipeline:
             return {
                 "run_id": run_id,
                 "query": query,
+                "retrieval_source": retrieval_source,
                 "validation_scope": "full_chain_authoritative_run",
                 "full_chain_authoritative_input": True,
                 "matched_papers": upstream_result["matched_papers"],
@@ -405,11 +513,14 @@ class ArchitectAdditionPipeline:
                 "analysis_table_counts": self.analysis_repository.count_rows_by_table(
                     run_id
                 ),
+                "report_status": final_report["report_status"],
+                "failure_reason": final_report["failure_reason"],
                 "final_report_output_path": final_report["output_path"],
                 "final_report_preview": str(final_report["full_report"]).splitlines()[
                     :20
                 ],
                 "snapshot_paths": {
+                    "retrieval_context": str(retrieval_context_path),
                     "authoritative_paper_ids": str(authoritative_paper_ids_path),
                     "structured_blockers": str(structured_blockers_path),
                     "upstream": str(upstream_snapshot_path),
@@ -493,6 +604,7 @@ class ArchitectAdditionPipeline:
         return {
             "run_id": run_id,
             "query": query,
+            "retrieval_source": retrieval_source,
             "validation_scope": "full_chain_authoritative_run",
             "full_chain_authoritative_input": True,
             "matched_papers": upstream_result["matched_papers"],
@@ -537,9 +649,12 @@ class ArchitectAdditionPipeline:
             "analysis_table_counts": self.analysis_repository.count_rows_by_table(
                 run_id
             ),
+            "report_status": final_report["report_status"],
+            "failure_reason": final_report["failure_reason"],
             "final_report_output_path": final_report["output_path"],
             "final_report_preview": str(final_report["full_report"]).splitlines()[:20],
             "snapshot_paths": {
+                "retrieval_context": str(retrieval_context_path),
                 "authoritative_paper_ids": str(authoritative_paper_ids_path),
                 "upstream": str(upstream_snapshot_path),
                 "structured": str(structured_snapshot_path),

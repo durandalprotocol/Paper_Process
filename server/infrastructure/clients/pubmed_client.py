@@ -24,7 +24,13 @@ class PubMedArticle:
     pmcid: str | None
 
 
+class PubMedRetrievalError(RuntimeError):
+    pass
+
+
 class PubMedPaperRetrievalClient:
+    source_name = "pubmed"
+
     def __init__(self, *, tool_name: str = "paper_process") -> None:
         self.tool_name = tool_name
 
@@ -136,8 +142,18 @@ class PubMedPaperRetrievalClient:
                 "tool": self.tool_name,
             },
         )
-        with urllib.request.urlopen(url, timeout=30) as response:
-            xml_text = response.read().decode("utf-8", errors="ignore")
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                xml_text = response.read().decode("utf-8", errors="ignore")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            raise PubMedRetrievalError(
+                f"pubmed_fetch_failed:endpoint=efetch.fcgi status={exc.code} detail={detail}"
+            ) from exc
+        except urllib.error.URLError as exc:
+            raise PubMedRetrievalError(
+                f"pubmed_fetch_failed:endpoint=efetch.fcgi reason={exc.reason}"
+            ) from exc
         blocks = re.findall(
             r"<PubmedArticle>(.*?)</PubmedArticle>", xml_text, flags=re.S
         )
@@ -159,8 +175,24 @@ class PubMedPaperRetrievalClient:
 
     def _get_json(self, endpoint: str, params: dict[str, str]) -> dict[str, Any]:
         url = self._build_url(endpoint, params)
-        with urllib.request.urlopen(url, timeout=30) as response:
-            return json.loads(response.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                payload = response.read().decode("utf-8")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            raise PubMedRetrievalError(
+                f"pubmed_fetch_failed:endpoint={endpoint} status={exc.code} detail={detail}"
+            ) from exc
+        except urllib.error.URLError as exc:
+            raise PubMedRetrievalError(
+                f"pubmed_fetch_failed:endpoint={endpoint} reason={exc.reason}"
+            ) from exc
+        try:
+            return json.loads(payload)
+        except json.JSONDecodeError as exc:
+            raise PubMedRetrievalError(
+                f"pubmed_fetch_failed:endpoint={endpoint} reason=invalid_json_payload"
+            ) from exc
 
     @staticmethod
     def _build_url(endpoint: str, params: dict[str, str]) -> str:

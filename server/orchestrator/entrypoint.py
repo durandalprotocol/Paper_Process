@@ -89,6 +89,7 @@ def main() -> None:
             query=args.query,
             paper_limit=args.paper_limit,
             paper_ids=paper_ids,
+            retrieval_source=args.retrieval_source,
         )
     print(json.dumps(payload, ensure_ascii=False, indent=2))
 

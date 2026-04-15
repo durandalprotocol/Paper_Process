@@ -50,6 +50,8 @@ class RetrievedPaperSeed:
 
 
 class LocalPaperAssetRetrievalClient:
+    source_name = "local_paper_assets"
+
     def __init__(self, workspace: PaperAssetWorkspace | None = None) -> None:
         self.workspace = workspace or PaperAssetWorkspace.from_settings()
 
