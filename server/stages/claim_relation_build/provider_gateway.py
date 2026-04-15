@@ -194,10 +194,6 @@ class ClaimRelationBuildProviderContext:
             )
         timeout = max(1, int(timeout_sec or self.l2_timeout_sec))
         modes = [str(self.l2_route.get("request_mode") or "chat.completions")]
-        if modes[0] == "responses":
-            modes.append("chat.completions")
-        else:
-            modes.append("responses")
         last_error: Exception | None = None
         for mode in modes:
             for _attempt in range(max(1, int(retry_attempts or 1))):
@@ -345,7 +341,7 @@ def _call_openai_compatible_json(
             "temperature": 0.0,
             "max_tokens": max_tokens,
             "response_format": {"type": "json_object"},
-            "stream": False,
+            "stream": True,
         }
     raw = _post_json(url, payload, api_key=api_key, timeout=timeout)
     text = (

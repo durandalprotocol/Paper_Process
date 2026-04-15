@@ -17,7 +17,7 @@ from server.stages.final_claim_extract.claim_normalization import (
 from server.stages.final_claim_extract.l2_review_judgement import review_claim_with_l2
 
 
-_REVIEW_L2_CONCURRENCY = 8
+_REVIEW_L2_CONCURRENCY = 2
 
 
 def build_review_outputs(
