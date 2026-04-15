@@ -37,6 +37,20 @@ _PHASE1_OUTPUT_NAMES = tuple(
 )
 
 
+def _build_pipeline() -> ArchitectAdditionPipeline:
+    pipeline = ArchitectAdditionPipeline.build(
+        repository_mode="postgres",
+        retrieval_client=LocalPaperAssetRetrievalClient(),
+    )
+    if type(pipeline.analysis_repository).__name__ != "PostgresAnalysisRepository":
+        raise SystemExit("authoritative acceptance requires PostgresAnalysisRepository")
+    if type(pipeline.repository).__name__ != "PostgresUpstreamAuthorityRepository":
+        raise SystemExit(
+            "authoritative acceptance requires PostgresUpstreamAuthorityRepository"
+        )
+    return pipeline
+
+
 def _fetch_source_run_paper_ids(source_run_id: str) -> list[str]:
     with connect_database() as conn, conn.cursor() as cur:
         cur.execute(
@@ -186,16 +200,7 @@ def _bounded_authoritative_rerun(
             "source run missing authoritative cross_paper_relations_cross_paper_relation_judgement"
         )
 
-    pipeline = ArchitectAdditionPipeline.build(
-        repository_mode="postgres",
-        retrieval_client=LocalPaperAssetRetrievalClient(),
-    )
-    if type(pipeline.analysis_repository).__name__ != "PostgresAnalysisRepository":
-        raise SystemExit("authoritative acceptance requires PostgresAnalysisRepository")
-    if type(pipeline.repository).__name__ != "PostgresUpstreamAuthorityRepository":
-        raise SystemExit(
-            "authoritative acceptance requires PostgresUpstreamAuthorityRepository"
-        )
+    pipeline = _build_pipeline()
 
     target_phase1_outputs = _clone_outputs_with_run_id(
         source_phase1_outputs,
@@ -236,6 +241,25 @@ def _bounded_authoritative_rerun(
     }
 
 
+def _full_chain_authoritative_run(
+    *,
+    source_run_id: str,
+    target_run_id: str,
+    query: str,
+) -> dict[str, Any]:
+    source_paper_ids = _fetch_source_run_paper_ids(source_run_id)
+    if not source_paper_ids:
+        raise SystemExit("source run has no authoritative paper ids")
+    pipeline = _build_pipeline()
+    return pipeline.run_topic_research(
+        run_id=target_run_id,
+        query=query,
+        paper_limit=len(source_paper_ids),
+        paper_ids=source_paper_ids,
+        retrieval_source="local_paper_assets",
+    )
+
+
 def _read_report_markers(report_path: str) -> dict[str, Any]:
     path = Path(report_path)
     if not path.exists():
@@ -266,34 +290,62 @@ def main() -> None:
     parser.add_argument("--source-run-id", required=True)
     parser.add_argument("--target-run-id", required=True)
     parser.add_argument("--query", required=True)
+    parser.add_argument(
+        "--mode",
+        choices=("full_acceptance", "bounded_targeted_rerun"),
+        default="full_acceptance",
+    )
     args = parser.parse_args()
 
     source_paper_ids = _fetch_source_run_paper_ids(args.source_run_id)
     if not source_paper_ids:
         raise SystemExit("source run has no authoritative paper ids")
 
-    bounded_payload = _bounded_authoritative_rerun(
-        source_run_id=args.source_run_id,
-        target_run_id=args.target_run_id,
-        query=args.query,
-    )
+    if args.mode == "full_acceptance":
+        run_payload = _full_chain_authoritative_run(
+            source_run_id=args.source_run_id,
+            target_run_id=args.target_run_id,
+            query=args.query,
+        )
+        validation_scope = "full_chain_authoritative_run"
+        full_chain_authoritative_input = True
+        upstream_snapshot = {
+            "validation_scope": validation_scope,
+            "source_run_id": args.source_run_id,
+            "target_run_id": args.target_run_id,
+            "stage_boundary": "same target run executes authoritative full chain from PaperIntake through ReportAssemble",
+            "source_paper_ids": source_paper_ids,
+            "retrieved_papers": run_payload.get("retrieved_papers") or [],
+            "upstream_authoritative_input_summary": run_payload.get(
+                "upstream_authoritative_input_summary"
+            )
+            or {},
+        }
+    else:
+        run_payload = _bounded_authoritative_rerun(
+            source_run_id=args.source_run_id,
+            target_run_id=args.target_run_id,
+            query=args.query,
+        )
+        validation_scope = "authoritative_stage_boundary_rerun"
+        full_chain_authoritative_input = False
+        target_snapshot = _fetch_run_outputs(args.target_run_id)
+        upstream_snapshot = {
+            "validation_scope": validation_scope,
+            "source_run_id": args.source_run_id,
+            "target_run_id": args.target_run_id,
+            "stage_boundary": "reuse authoritative formal inputs through cross_paper_relations_cross_paper_relation_judgement, rerun confidence/report outputs",
+            "papers": run_payload["papers"],
+            "authoritative_inputs": _clone_outputs_with_run_id(
+                run_payload["source_phase1_outputs"],
+                args.target_run_id,
+            ),
+            "cross_paper_relations_cross_paper_relation_judgement": target_snapshot[
+                "cross_paper_relations_cross_paper_relation_judgement"
+            ],
+        }
 
     target_snapshot = _fetch_run_outputs(args.target_run_id)
-    upstream_snapshot = {
-        "validation_scope": "authoritative_stage_boundary_rerun",
-        "source_run_id": args.source_run_id,
-        "target_run_id": args.target_run_id,
-        "stage_boundary": "reuse authoritative formal inputs through cross_paper_relations_cross_paper_relation_judgement, rerun confidence/report outputs",
-        "papers": bounded_payload["papers"],
-        "authoritative_inputs": _clone_outputs_with_run_id(
-            bounded_payload["source_phase1_outputs"],
-            args.target_run_id,
-        ),
-        "cross_paper_relations_cross_paper_relation_judgement": target_snapshot[
-            "cross_paper_relations_cross_paper_relation_judgement"
-        ],
-    }
-
     formal_counts = _fetch_formal_counts(args.target_run_id)
     final_report_row = _fetch_single_payload(
         "final_reports_final_report_assembly", args.target_run_id
@@ -321,27 +373,35 @@ def main() -> None:
     )
 
     summary_payload = {
-        "validation_scope": "authoritative_stage_boundary_rerun",
-        "full_acceptance_eligible": False,
-        "full_chain_authoritative_input": False,
+        "validation_scope": validation_scope,
+        "full_acceptance_eligible": validation_scope == "full_chain_authoritative_run",
+        "full_chain_authoritative_input": full_chain_authoritative_input,
         "persists_authoritative_analysis_tables": True,
+        "mode": args.mode,
         "source_run_id": args.source_run_id,
         "target_run_id": args.target_run_id,
         "query": args.query,
         "source_paper_ids": source_paper_ids,
         "paper_count": len(source_paper_ids),
-        "pipeline_analysis_table_counts": bounded_payload["analysis_table_counts"],
+        "pipeline_analysis_table_counts": run_payload["analysis_table_counts"],
         "formal_analysis_table_counts": formal_counts,
-        "source_cross_paper_relation_count": bounded_payload["source_relation_count"],
+        "source_cross_paper_relation_count": (
+            run_payload.get("source_relation_count")
+            if isinstance(run_payload, dict)
+            else None
+        ),
         "final_report_path": report_path,
         "final_report_row_present": final_report_row is not None,
         "final_report_degraded": (final_report_row or {}).get("degraded"),
         "topic_overlay_report_markers": report_markers,
         "note": (
-            "This path reuses authoritative formal DB objects from the source run through "
-            "cross_paper_relations_cross_paper_relation_judgement, reruns confidence/report "
-            "assembly for the target run, persists target-run formal analysis tables, and "
-            "treats runs/debug output only as a derived audit aid."
+            "This path runs the same target run through the authoritative full chain and "
+            "treats runs/debug output only as derived audit evidence."
+            if validation_scope == "full_chain_authoritative_run"
+            else "This bounded targeted path reuses authoritative formal DB objects from "
+            "the source run through cross_paper_relations_cross_paper_relation_judgement, "
+            "reruns confidence/report assembly for the target run, persists target-run "
+            "formal analysis tables, and is not full_acceptance."
         ),
         "snapshot_paths": {
             "upstream": str(upstream_snapshot_path),

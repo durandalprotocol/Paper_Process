@@ -49,6 +49,9 @@ class ReportAssembleService:
             confidence_scores=claim_relation_outputs[
                 "confidence_scores_confidence_propagation"
             ],
+            entity_registry=final_claim_extract_outputs[
+                "entity_registry_claim_normalization"
+            ],
         )
         matrix = build_comparison_matrix(
             run_id=run_id,

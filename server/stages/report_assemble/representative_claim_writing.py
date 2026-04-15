@@ -32,9 +32,13 @@ def build_cluster_details(
     final_claims: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
+    entity_registry: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
     claim_by_id = {row["final_claim_id"]: row for row in final_claims}
     confidence_by_claim = {row["final_claim_id"]: row for row in confidence_scores}
+    entity_by_registry_id = {
+        str(row.get("registry_id") or ""): row for row in entity_registry
+    }
     evidence_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
     members_by_cluster: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for evidence in final_evidences:
@@ -65,8 +69,8 @@ def build_cluster_details(
         representative_claim, representative_source_claim_id, representative_flags = (
             _select_representative_claim(
                 ranked_claims=ranked_claims,
-                evidence_by_claim=evidence_by_claim,
                 anchor_claim=anchor_claim,
+                entity_by_registry_id=entity_by_registry_id,
             )
         )
         representative_claim = representative_claim or FAILED_REPRESENTATIVE_TEXT
@@ -105,9 +109,9 @@ def build_cluster_details(
                     row["final_evidence_id"]
                     for row in evidence_by_claim.get(representative_claim_id, [])
                 ],
-                "key_entities": _list_field(representative_claim_row, "outcomes")
-                + _list_field(representative_claim_row, "drugs")
-                + _list_field(representative_claim_row, "populations"),
+                "key_entities": _cluster_key_entities(
+                    representative_claim_row, entity_by_registry_id
+                ),
                 "quality_flags": list(cluster.get("quality_flags") or [])
                 + representative_flags,
             }
@@ -147,13 +151,13 @@ def build_cluster_details(
 def _select_representative_claim(
     *,
     ranked_claims: list[dict[str, Any]],
-    evidence_by_claim: dict[str, list[dict[str, Any]]],
     anchor_claim: dict[str, Any],
+    entity_by_registry_id: dict[str, dict[str, Any]],
 ) -> tuple[str | None, str | None, list[str]]:
     for claim in [anchor_claim, *ranked_claims]:
         candidate_text, candidate_flags = _representative_candidate_text(
             claim=claim,
-            evidence_by_claim=evidence_by_claim,
+            entity_by_registry_id=entity_by_registry_id,
         )
         if candidate_text:
             flags = list(candidate_flags)
@@ -164,37 +168,79 @@ def _select_representative_claim(
 
 
 def _representative_candidate_text(
-    *, claim: dict[str, Any], evidence_by_claim: dict[str, list[dict[str, Any]]]
+    *,
+    claim: dict[str, Any],
+    entity_by_registry_id: dict[str, dict[str, Any]],
 ) -> tuple[str | None, list[str]]:
     flags: list[str] = []
     claim_text = _normalize_text(claim.get("claim_text"))
-    if _is_scientific_claim(claim_text):
+    if _is_scientific_claim(claim_text) and _claim_text_matches_entity_contract(
+        claim, claim_text, entity_by_registry_id
+    ):
         return claim_text, flags
-    if claim_text:
-        flags.append("representative_claim_rewritten")
-    rewritten_from_quote = _rewrite_from_exact_quote(claim, evidence_by_claim)
-    if rewritten_from_quote:
-        return rewritten_from_quote, flags
-    return None, flags
+    return None, [*flags, "representative_generation_failed"]
 
 
-def _rewrite_from_exact_quote(
-    claim: dict[str, Any], evidence_by_claim: dict[str, list[dict[str, Any]]]
-) -> str | None:
-    quote_candidates: list[str] = []
-    exact_quote = _normalize_text(claim.get("exact_quote"))
-    if exact_quote:
-        quote_candidates.append(exact_quote)
-    for evidence in evidence_by_claim.get(claim["final_claim_id"], []):
-        for key in ("exact_quote", "content"):
-            text = _normalize_text(evidence.get(key))
-            if text:
-                quote_candidates.append(text)
-    for quote in quote_candidates:
-        for sentence in _split_sentences(_strip_citation_artifacts(quote)):
-            if _is_scientific_claim(sentence):
-                return sentence
-    return None
+def _claim_text_matches_entity_contract(
+    claim: dict[str, Any],
+    candidate_text: str,
+    entity_by_registry_id: dict[str, dict[str, Any]],
+) -> bool:
+    return _matches_claim_entity_contract(
+        claim,
+        _strip_citation_artifacts(candidate_text),
+        entity_by_registry_id,
+    )
+
+
+def _matches_claim_entity_contract(
+    claim: dict[str, Any],
+    candidate_text: str,
+    entity_by_registry_id: dict[str, dict[str, Any]],
+) -> bool:
+    expected_entities = {
+        _normalize_text(entity_by_registry_id[registry_id].get("canonical_name"))
+        for registry_id in claim.get("entity_refs") or []
+        if registry_id in entity_by_registry_id
+        and _normalize_text(entity_by_registry_id[registry_id].get("canonical_name"))
+    }
+    if not expected_entities:
+        return True
+    lowered_candidate = candidate_text.lower()
+    mentioned_entities = {
+        entity_name
+        for entity_name in expected_entities
+        if entity_name.lower() in lowered_candidate
+    }
+    all_registry_entities = {
+        _normalize_text(row.get("canonical_name"))
+        for row in entity_by_registry_id.values()
+        if _normalize_text(row.get("canonical_name"))
+    }
+    unexpected_entities = {
+        entity_name
+        for entity_name in all_registry_entities - expected_entities
+        if entity_name.lower() in lowered_candidate
+    }
+    return bool(mentioned_entities) and not unexpected_entities
+
+
+def _cluster_key_entities(
+    claim: dict[str, Any], entity_by_registry_id: dict[str, dict[str, Any]]
+) -> list[str]:
+    resolved = [
+        _normalize_text(entity_by_registry_id[registry_id].get("canonical_name"))
+        for registry_id in claim.get("entity_refs") or []
+        if registry_id in entity_by_registry_id
+        and _normalize_text(entity_by_registry_id[registry_id].get("canonical_name"))
+    ]
+    if resolved:
+        return list(dict.fromkeys(resolved))
+    return (
+        _list_field(claim, "outcomes")
+        + _list_field(claim, "drugs")
+        + _list_field(claim, "populations")
+    )
 
 
 def _is_scientific_claim(text: str) -> bool:
@@ -237,14 +283,6 @@ def _is_scientific_claim(text: str) -> bool:
     ):
         return False
     return True
-
-
-def _split_sentences(text: str) -> list[str]:
-    return [
-        sentence.strip()
-        for sentence in re.split(r"(?<=[.!?])\s+", text)
-        if sentence.strip()
-    ]
 
 
 def _strip_citation_artifacts(text: str) -> str:

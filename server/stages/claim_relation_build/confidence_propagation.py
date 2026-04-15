@@ -17,11 +17,23 @@ ROBUSTNESS_PERTURBATION_PCT = 0.05
 def build_confidence_outputs(
     *,
     run_id: str,
+    graph_nodes: list[dict[str, Any]],
     graph_edges: list[dict[str, Any]],
     final_claims: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
     relations: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
+    node_by_id = {str(node.get("node_id") or ""): node for node in graph_nodes}
+    claim_node_by_claim_id = {
+        str(node.get("ref_id") or ""): node
+        for node in graph_nodes
+        if str(node.get("node_type") or "") == "final_claim"
+    }
+    paper_node_ids = {
+        str(node.get("ref_id") or "")
+        for node in graph_nodes
+        if str(node.get("node_type") or "") == "paper"
+    }
     evidence_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
     evidence_weight_by_claim: dict[str, float] = defaultdict(float)
     support_edge_weight_by_claim: dict[str, float] = defaultdict(float)
@@ -32,12 +44,24 @@ def build_confidence_outputs(
         evidence_by_claim[claim_id].append(evidence)
         evidence_weight_by_claim[claim_id] += _evidence_weight(evidence)
     for edge in graph_edges:
+        source_node = node_by_id.get(str(edge.get("source_id") or ""), {})
+        target_node = node_by_id.get(str(edge.get("target_id") or ""), {})
         properties = edge.get("properties") or {}
         claim_id = str(properties.get("final_claim_id") or "")
-        if edge.get("edge_type") == "supports" and claim_id:
+        if (
+            edge.get("edge_type") == "supports"
+            and claim_id
+            and str(source_node.get("node_type") or "") == "final_evidence"
+            and str(target_node.get("node_type") or "") == "final_claim"
+        ):
             support_edge_weight_by_claim[claim_id] += float(edge.get("weight") or 0.0)
             support_edge_count_by_claim[claim_id] += 1
-        if edge.get("edge_type") == "about_entity" and claim_id:
+        if (
+            edge.get("edge_type") == "about_entity"
+            and claim_id
+            and str(source_node.get("node_type") or "") == "final_claim"
+            and str(target_node.get("node_type") or "") == "entity"
+        ):
             entity_edge_count_by_claim[claim_id] += 1
     relation_neighbors: dict[str, list[dict[str, Any]]] = defaultdict(list)
     relation_summary: dict[str, dict[str, int]] = defaultdict(
@@ -98,6 +122,13 @@ def build_confidence_outputs(
             evidence_count=evidence_count,
             evidence_weight=evidence_weight,
         )
+        claim_node = claim_node_by_claim_id.get(claim_id, {})
+        claim_node_properties = claim_node.get("properties") or {}
+        paper_id = str(
+            claim.get("paper_id") or claim_node_properties.get("paper_id") or ""
+        )
+        graph_contract_ready = bool(claim_node) and paper_id in paper_node_ids
+        graph_contract_bonus = 0.03 if graph_contract_ready else -0.04
         graph_support_weight = support_edge_weight_by_claim.get(claim_id, 0.0)
         entity_links = entity_edge_count_by_claim.get(claim_id, 0)
         quality_penalty = (
@@ -111,6 +142,7 @@ def build_confidence_outputs(
                 + min(0.36, evidence_weight / max(1.0, evidence_count + 0.5))
                 + min(0.22, graph_support_weight * 0.12)
                 + min(0.08, entity_links * 0.02)
+                + graph_contract_bonus
                 - quality_penalty,
             ),
         )
@@ -238,6 +270,15 @@ def build_confidence_outputs(
             fallback_score=local_scores[claim_id],
         )
         evidence_factor = evidence_factor_by_claim.get(claim_id, 0.35)
+        claim_node = claim_node_by_claim_id.get(claim_id, {})
+        claim_node_properties = claim_node.get("properties") or {}
+        graph_contract_ready = (
+            bool(claim_node)
+            and str(
+                claim_node_properties.get("paper_id") or claim.get("paper_id") or ""
+            )
+            in paper_node_ids
+        )
         relation_reach = _relation_reach(
             positive_count=len(positive_neighbors),
             negative_count=len(negative_neighbors),
@@ -264,6 +305,9 @@ def build_confidence_outputs(
             f"local={round(local_scores[claim_id], 3)} from evidence_count={len(claim_evidences)} evidence_weight={round(evidence_weight, 3)} relation_evidence_factor={round(evidence_factor, 3)}",
             f"support_edges={support_edge_count_by_claim.get(claim_id, 0)} total_weight={round(support_edge_weight_by_claim.get(claim_id, 0.0), 3)}",
             f"entity_links={entity_edge_count_by_claim.get(claim_id, 0)}",
+            "graph_nodes="
+            f"claim_node_present={bool(claim_node)} paper_node_present={graph_contract_ready} "
+            f"claim_role={claim_node_properties.get('claim_role')} study_design={claim_node_properties.get('study_design')}",
             "positive_relation_flow="
             f"raw_weight={round(sum(float(item['weight']) for item in positive_neighbors), 3)} normalized_signal={round(positive_signal, 3)} normalized_weight={round(positive_weight_sum, 3)} via "
             f"{[{'relation_id': item['relation_id'], 'weight': item['weight'], 'question_signature': item['question_signature'], 'dimensions': _weight_explanation(item['formal_boundary'])} for item in positive_neighbors[:3]]}",
