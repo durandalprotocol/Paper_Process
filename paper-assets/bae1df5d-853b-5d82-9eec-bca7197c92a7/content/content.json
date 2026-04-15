@@ -1,0 +1,47 @@
+{
+  "paper_id": "bae1df5d-853b-5d82-9eec-bca7197c92a7",
+  "source_id": "37574399",
+  "source": "pubmed",
+  "pmid": "37574399",
+  "pmcid": null,
+  "doi": "10.1016/j.pcd.2022.09.013",
+  "title": "Point-of-care hemoglobin A1c margin of error alters resident management of Type 2 diabetes when near glycemic target.",
+  "abstract_text": "Point-of-care (POC) HbA1c is frequently used as a surrogate for serum HbA1c. We aimed to determine if resident management of type 2 diabetes changed after accounting for the +&#xa0;0.5% margin of error associated with POC HbA1c devices. Residents were surveyed in an outpatient clinic regarding two of their patients with type 2 diabetes for which they had obtained a POC HbA1c. For one patient, the resident was asked if management would change if the POC HbA1c were 0.5% higher (called the positive case), and for another if management would change if POC HbA1c were 0.5% lower (negative case). Twelve of 58 (21%) cases had a change in management. Of the 27 cases where POC HbA1c was near the glycemic target (defined as POC HbA1c &#x2265;6.0% and &lt;8.0%), 11 (41%) resulted in a change in management while one (3%) of the 31 cases outside that interval had a change in management. POC HbA1c testing is well-suited for patients with poorly controlled type 2 diabetes while serum HbA1c testing may be more appropriate when near a patient's personalized HbA1c target since small changes in HbA1c can lead to differences in medical management.",
+  "journal": "Primary care diabetes",
+  "publication_date": "2023 Oct",
+  "source_basis": "abstract_only",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "37574399",
+    "pmcid": null,
+    "doi": "10.1016/j.pcd.2022.09.013"
+  }
+}

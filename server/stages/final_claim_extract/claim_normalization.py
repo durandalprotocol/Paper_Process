@@ -25,13 +25,15 @@ def detect_parallel_claim_bundle(claim_text: str) -> bool:
         return False
     if len(_split_parallel_claim_bundle(text)) > 1:
         return True
+    if "such as" in text.lower():
+        return False
     comma_count = text.count(",")
     conjunction_count = len(re.findall(r"\b(?:and|or)\b", text, flags=re.IGNORECASE))
     if comma_count < 2 or conjunction_count < 1:
         return False
     return bool(
         re.search(
-            r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|focus on|include|recommend|recommended|emphasize|prioritize|provide|providing|promote|maintain|avoid|reduce|improve|management of|control of|cessation of|use of)\b",
+            r"\b(?:should|must|recommend|recommended|focus on|include|emphasize|prioritize|provide|providing|promote|maintain|avoid|management of|control of|cessation of|use of)\b",
             text,
             flags=re.IGNORECASE,
         )
@@ -61,7 +63,11 @@ def build_claim_normalization_outputs(
     for paper in papers:
         paper_id = str(paper.get("paper_id") or "")
         paper_claims = merged_claims_by_paper.get(paper_id, [])
-        paper_genre = _paper_genre(str(paper.get("title") or ""), paper_claims)
+        paper_genre = _paper_genre(
+            title=str(paper.get("title") or ""),
+            raw_claims=paper_claims,
+            source_basis=str(paper.get("source_basis") or ""),
+        )
         paper_primary_evidence_mode = _paper_primary_evidence_mode(
             paper_claims,
             str(paper.get("source_basis") or ""),
@@ -137,7 +143,9 @@ def build_claim_normalization_outputs(
     }
 
 
-def _paper_genre(title: str, raw_claims: list[dict[str, Any]]) -> str:
+def _paper_genre(
+    *, title: str, raw_claims: list[dict[str, Any]], source_basis: str
+) -> str:
     lowered = title.lower()
     if any(
         token in lowered
@@ -154,21 +162,55 @@ def _paper_genre(title: str, raw_claims: list[dict[str, Any]]) -> str:
     if "follow-up" in lowered:
         return "follow_up_study"
     if any(
-        str(item.get("claim_type") or "") == "recommendation" for item in raw_claims
-    ) and any(
-        "should"
-        in str(item.get("claim_text") or item.get("merged_claim_text") or "").lower()
-        or "recommended"
-        in str(item.get("claim_text") or item.get("merged_claim_text") or "").lower()
-        for item in raw_claims
-    ):
-        return "guideline"
-    if any(
         token in lowered
         for token in ("trial", "randomised", "randomized", "effects of", "outcomes")
     ):
         return "rct_result"
+    if any(
+        token in lowered
+        for token in (
+            "study",
+            "cohort",
+            "observational",
+            "prospective",
+            "retrospective",
+            "meta-analysis",
+            "meta analysis",
+        )
+    ):
+        return "clinical_research"
+    if source_basis.strip().lower() == "full_text" and any(
+        _raw_claim_has_authoritative_result_signal(item) for item in raw_claims
+    ):
+        return "clinical_research"
     return "clinical_research"
+
+
+def _raw_claim_has_authoritative_result_signal(raw_claim: dict[str, Any]) -> bool:
+    section_type = str(raw_claim.get("section_type") or "").strip().lower()
+    provider_tier = str(raw_claim.get("provider_tier") or "").strip().lower()
+    evidence_level = str(raw_claim.get("evidence_level") or "").strip().lower()
+    claim_type = str(raw_claim.get("claim_type") or "").strip().lower()
+    claim_text = str(
+        raw_claim.get("claim_text") or raw_claim.get("merged_claim_text") or ""
+    ).lower()
+    if section_type in {"results", "discussion", "conclusion", "body", "other"} and (
+        provider_tier == "quote_grounded"
+        or evidence_level in {"structured_full_text", "quoted_result"}
+    ):
+        return True
+    return claim_type == "finding" and any(
+        token in claim_text
+        for token in (
+            "hazard ratio",
+            "odds ratio",
+            "relative risk",
+            "confidence interval",
+            "p=",
+            "p <",
+            "p<",
+        )
+    )
 
 
 def _study_design(claim_text: str) -> str:
@@ -186,45 +228,33 @@ def _paper_primary_evidence_mode(
     normalized_source_basis = source_basis.strip().lower()
     if normalized_source_basis == "abstract_only":
         return "abstract_only"
-    source_signatures = {
-        str(item.get("source_signature") or "") for item in raw_claims if item
-    }
+    if not raw_claims:
+        return "full_text_blocked"
     section_types = {
         str(item.get("section_type") or "").lower() for item in raw_claims if item
     }
     provider_tiers = {
         str(item.get("provider_tier") or "").lower() for item in raw_claims if item
     }
-    if any(
-        str(item.get("provider_tier") or "").lower() == "quote_grounded"
-        and str(item.get("section_type") or "").lower()
-        in {
-            "results",
-            "discussion",
-            "conclusion",
-            "body",
-            "guideline",
-            "recommendation",
-            "practice_points",
-        }
-        for item in raw_claims
-    ):
+    evidence_levels = {
+        str(item.get("evidence_level") or "").lower() for item in raw_claims if item
+    }
+    if any(_raw_claim_has_authoritative_result_signal(item) for item in raw_claims):
         return "structured_full_text"
-    if not section_types:
+    if evidence_levels & {"structured_full_text", "quoted_result"}:
+        return "structured_full_text"
+    if section_types & {
+        "results",
+        "discussion",
+        "conclusion",
+        "body",
+        "methods",
+        "other",
+    } and provider_tiers != {"rule_based"}:
+        return "structured_full_text"
+    if section_types <= {"abstract", "summary", "unknown", ""}:
         return "full_text_blocked"
-    if len({item for item in source_signatures if item}) <= 1:
-        return "abstract_only"
-    if section_types <= {"abstract", "summary", "unknown"}:
-        return "abstract_only"
-    if provider_tiers == {"rule_based"} and section_types <= {
-        "abstract",
-        "summary",
-        "unknown",
-        "introduction",
-        "background",
-    }:
-        return "abstract_only"
-    return "structured_full_text"
+    return "full_text_blocked"
 
 
 def _allowed_final_claim_roles(paper_genre: str) -> list[str]:
@@ -509,7 +539,7 @@ def _has_trailing_residue(claim_text: str) -> bool:
 def _has_publishable_predicate(claim_text: str) -> bool:
     return bool(
         re.search(
-            r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|recommended|suggested|suggests|showed|shows|demonstrated|demonstrates|found|finds|improves|improved|reduces|reduced|increases|increased|decreases|decreased|targets|focused|avoided|achieves|achieved|associated|resulted|results|led)\b|(?<!to\s)\b(?:recommend|suggest|show|demonstrate|find|improve|reduce|increase|decrease|target|focus|avoid|achieve|result|lead)\b",
+            r"\b(?:should|must|may|can|could|would|will|is|are|was|were|has|have|had|recommended|suggested|suggests|showed|shows|demonstrated|demonstrates|found|finds|improves|improved|reduces|reduced|increases|increased|decreases|decreased|targets|focused|avoided|achieves|achieved|associated|resulted|results|led|occurred|occurs|persisted|persists|compared|compare|investigated|investigate|assigned|assign|received|receive|defined|define|classified|classify)\b|(?<!to\s)\b(?:recommend|suggest|show|demonstrate|find|improve|reduce|increase|decrease|target|focus|avoid|achieve|result|lead|occur|persist|compare|investigate|assign|receive|define|classify)\b",
             claim_text,
             flags=re.IGNORECASE,
         )

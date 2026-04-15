@@ -51,8 +51,8 @@ sub_semantic: FinalReportAssembly
   executive_summary,
   full_report,
   matrix_ref,
-  degraded,
-  degradation_reason,
+  report_status,
+  failure_reason,
   output_path }
 ```
 
@@ -82,8 +82,8 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 - `executive_summary`
 - `full_report`
 - `matrix_ref`
-- `degraded`
-- `degradation_reason`
+- `report_status`
+- `failure_reason`
 - `output_path`
 
 ## 幂等设计
@@ -94,7 +94,7 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 
 ## 失败处理与恢复
 
-- 如果某个子模块结果缺失，报告可以失败退出，也可以降级输出，但必须显式 `degraded=true`
+- 如果某个子模块结果缺失，报告必须失败退出或写为 `report_status=failed|blocked|incomplete`，不得输出替代性成功报告
 - 不允许在缺少 cluster/matrix/controversy 的情况下伪装完整 final report
 
 ## 下游消费者
@@ -107,7 +107,7 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 
 - `final_reports_final_report_assembly` 必须可读且可回链
 - 报告中的每个主要结论都能追到 claim / evidence / paper
-- 降级必须公开暴露，不允许静默降级
+- 报告失败或未完成状态必须公开暴露，不允许静默缺失
 
 ## authority 来源
 

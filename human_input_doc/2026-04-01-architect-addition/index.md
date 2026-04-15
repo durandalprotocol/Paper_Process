@@ -20,7 +20,7 @@ outputs:
 
 ### 数据库是唯一正式转递源
 - 所有阶段之间的正式数据传递都必须经过数据库主表。
-- 文件系统资产目录只承担大文件存储、结果缓存与调试副本职责。
+- 文件系统资产目录只承担被数据库索引的正式大对象资产存储、结果缓存与调试副本职责。
 - `runs/` 只保留为调试、核查、回放与排障入口，不承担正式业务中继。
 
 ### 文档引用规则
@@ -30,7 +30,9 @@ outputs:
 
 ### 对象命名规则
 - 正式对象统一按 `主对象_阶段子语义` 命名。
-- 同一个正式对象在全文中只保留一个主名，不再并列使用裸名、旧名和临时名。
+- 同一个正式对象在全文中只允许出现一个正式主名；正文、表格、流程、示意结构、放行条件、质量要求中一律直接使用正式对象全名。
+- 不允许简称，不允许括号别名，不允许裸名、旧名、临时名与正式主名并列出现。
+- 同一对象若在同一文档中出现两种以上叫法，视为文档不合格。
 - 对象生命周期必须在《对象周期表》中统一维护，并在各 stage `index.md` 中显式回指。
 
 ### 权威裁决顺序
@@ -41,7 +43,7 @@ outputs:
 - [acceptance-standards.md](./acceptance-standards.md) 负责结果验收能力下限。
 - 各阶段 `index.md` 与模块文档全部视为派生说明，不得再单独定义与上述文档冲突的正式对象主名或共享字段主名。
 
-### Parse authority 原则
+### Parse 大对象资产原则
 - `full.md`
 - `content_list_v2.json`
 - `*_content_list.json`
@@ -49,12 +51,12 @@ outputs:
 - `*_model.json`
 - `images/`
 
-以上对象共同构成正式 parse authority。其中 `content_list_v2.json` 负责阅读顺序骨架，`*_content_list.json` 负责扁平 fallback / 对账，`layout.json` 负责 block / line / span provenance，`*_model.json` 负责表图 caption / footnote / ref_text 补丁，`full.md` 仅作为渲染与回查辅助层。任何后续阶段都不得再把 `full.md` 当成唯一主消费面。
+以上对象共同构成由 `paper_parses_mineru_structured_extraction` 与 `parse_bundles_mineru_structured_extraction` 索引的正式 parse 大对象资产。其中 `content_list_v2.json` 负责阅读顺序骨架，`*_content_list.json` 负责扁平对账与补充索引，`layout.json` 负责 block / line / span provenance，`*_model.json` 负责表图 caption / footnote / ref_text 补丁，`full.md` 仅作为渲染与回查辅助层。数据库仍是唯一正式转递源；任何后续阶段都必须先通过正式对象定位该资产，再读取资产内容，且不得再把 `full.md` 当成唯一主消费面。
 
 ### MinerU 初始产物原则
 - MinerU 的正式初始产物目录形态以 `paper-assets/{paper_id}/parse/mineru/` 为准。
 - `PaperParse` 首次生产时就必须直接输出这种目录结构，而不是先落临时结构再由下游整理。
-- 后续阶段必须先通过正式对象定位该目录，再消费其中的 `full.md / content_list_v2.json / *_content_list.json / layout.json / *_model.json / images/`。
+- 后续阶段必须先通过 `paper_parses_mineru_structured_extraction` 与 `parse_bundles_mineru_structured_extraction` 定位该目录，再消费其中的 `full.md / content_list_v2.json / *_content_list.json / layout.json / *_model.json / images/`。
 
 ## 全文档编排索引（按 order 排序）
 
@@ -104,10 +106,12 @@ outputs:
 PaperIntake
   -> PluginPreprocess
   -> PaperParse
-  -> StructuredPreprocess（先融合 parse 多源工件，再清洗 text / table / image 并形成 fused chunks）
+  -> StructuredPreprocess（先融合 parse 多源工件，再清洗并形成 `fused_chunks_chunk_fusion`）
   -> FinalClaimExtract
   -> ClaimRelationBuild
   -> ReportAssemble
+ClaimRelationBuild
+  -> FinalClaimExtract（通过 `feedback_tasks_feedback_orchestration` 定向回流）
 ```
 
 ## 全局正式表分层
@@ -115,7 +119,8 @@ PaperIntake
 全局正式对象、对象生命周期与阶段归属统一收敛到 [object-lifecycle-table.md](./object-lifecycle-table.md)。本节不再重复维护独立对象清单，避免与各阶段 `outputs`、模块 `数据库写入` 和审计口径发生漂移。
 
 - 正式对象命名以《对象周期表》为唯一口径。
-- 共享字段主名、`active/current` 语义与 `degraded` 约束以 [shared-semantics.md](./shared-semantics.md) 为唯一口径。
+- 共享字段主名、`active/current` 语义与失败/阻断记录约束以 [shared-semantics.md](./shared-semantics.md) 为唯一口径。
+- 文档中凡声明为 `L1 / L2 / OCR` 的模块，只有模型成功执行时才能产出正式对象；失败只能记录为 `failed / blocked / provider_unavailable / cannot_judge / incomplete`，不得存在任何替代成功路径。
 - 各阶段 `index.md` 只保留本阶段重点对象引用，不再重复展开生命周期表。
 - 各模块 `数据库写入` 只保留写入范围、字段建议与幂等约束；对象归属与正式性统一回指《对象周期表》。
 - PostgreSQL / PSQL schema 的正式表与字段定义统一以 [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md) 为准。

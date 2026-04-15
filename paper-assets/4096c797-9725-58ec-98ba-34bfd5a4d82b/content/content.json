@@ -1,0 +1,47 @@
+{
+  "paper_id": "4096c797-9725-58ec-98ba-34bfd5a4d82b",
+  "source_id": "30882892",
+  "source": "pubmed",
+  "pmid": "30882892",
+  "pmcid": null,
+  "doi": "10.1111/aas.13354",
+  "title": "Hospital-acquired complications in intensive care unit patients with diabetes: A before-and-after study of a conventional versus liberal glucose control protocol.",
+  "abstract_text": "Critically ill patients with diabetes mellitus (DM) are at increased risk of in-hospital complications and the optimal glycemic target for such patients remains unclear. A more liberal approach to glucose control has recently been suggested for patients with DM, but uncertainty remains regarding its impact on complications. We aimed to test the hypothesis that complications would be more common with a liberal glycemic target in ICU patients with DM. Thus, we compared hospital-acquired complications in the first 400 critically ill patients with DM included in a sequential before-and-after trial of liberal (glucose target: 10-14&#xa0;mmol/L) vs conventional (glucose target: 6-10&#xa0;mmol/L) glucose control. Of the 400 patients studied, 165 (82.5%) patients in the liberal and 177 (88.5%) in the conventional-control group were coded for at least one hospital-acquired complication (P&#xa0;=&#xa0;0.09). When comparing clinically relevant complications diagnosed between ICU admission and hospital discharge, we found no difference in the odds for infectious (adjusted odds ratio [aOR] for liberal-control: 1.15 [95% CI: 0.68-1.96], P&#xa0;=&#xa0;0.60), cardiovascular (aOR 1.40 [95% CI: 0.63-3.12], P&#xa0;=&#xa0;0.41) or neurological complications (aOR: 1.07 [95% CI: 0.61-1.86], P&#xa0;=&#xa0;0.81), acute kidney injury (aOR 0.83 [95% CI: 0.43-1.58], P&#xa0;=&#xa0;0.56) or hospital mortality (aOR: 1.09 [95% CI: 0.59-2.02], P&#xa0;=&#xa0;0.77) between the liberal and the conventional-control group. In this prospective before-and-after study, liberal glucose control was not associated with an increased risk of hospital-acquired infectious, cardiovascular, renal or neurological complications in critically ill patients with diabetes.",
+  "journal": "Acta anaesthesiologica Scandinavica",
+  "publication_date": "2019 Jul",
+  "source_basis": "abstract_only",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "30882892",
+    "pmcid": null,
+    "doi": "10.1111/aas.13354"
+  }
+}

@@ -128,5 +128,5 @@ canonical_table_bundles_physical_splitting[]
 
 ## 恢复语义细化
 
-- 若表格解析器升级，应对 paper 级 `clean_tables` 全量重算。
-- `text_rendering` 或 `summary` 变化必须使 `ChunkFusion` 和 `WideRecall / EmbeddingClusterRecall` 的表格召回路径失效重建。
+- 若表格解析器升级，应对 paper 级 `clean_tables_table_structuring` 全量重算。
+- `text_rendering` 或 `summary` 变化必须使 `fused_chunks_chunk_fusion`、`raw_claims_wide_recall` 与 `cluster_recalls_embedding_cluster_recall` 的表格召回路径失效重建。

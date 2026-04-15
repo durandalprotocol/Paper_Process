@@ -12,7 +12,7 @@ sub_semantic: SemanticDeduplication
 
 ## 模块定位
 
-`SemanticDeduplication` 负责对已经通过 `ReviewApplication` 放行、且在 `final_release_checks_review_application` 中被标记为 ready for final 的 reviewed claims 做最后一轮语义去重，输出供 ClaimRelationBuild 建图使用的唯一正式 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication`，同时保留完整 dedup lineage。`context_claims_reference_context` 作为平行上下文层保留，不参与当前论文正式 final claim 集合的去重闭环。
+`SemanticDeduplication` 负责对已经通过 `ReviewApplication` 放行、且在 `final_release_checks_review_application` 中被标记为 ready for final 的 `reviewed_claims_review_application` 做最后一轮语义去重，输出供 ClaimRelationBuild 建图使用的唯一正式 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication`，同时保留完整 dedup lineage。`context_claims_reference_context` 作为平行上下文层保留，不参与当前论文正式 `final_claims_semantic_deduplication` 集合的去重闭环。
 
 本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；candidate 对使用 `claim_a_id / claim_b_id`，最终 claim / evidence 使用正式的 `claim_text / content / chunk_id / location / provenance_refs` 口径。
 
@@ -28,25 +28,25 @@ sub_semantic: SemanticDeduplication
 - `reviewed_claims_review_application[]`
 - `reviewed_evidences_review_application[]`
 - `final_release_checks_review_application[]`
-- `claim_vectors_embedding_cluster_recall`（若需要可复用 `EmbeddingClusterRecall` 的向量并重算 final claim 向量）
+- `claim_vectors_embedding_cluster_recall`（若需要可复用 `EmbeddingClusterRecall` 的向量并重算 `final_claims_semantic_deduplication` 向量）
 
 ## 模块边界
 
 本模块负责：
 
-- 仅在 final-eligible reviewed claim 子集内部做 candidate generation 与语义去重
-- 生成 dedup log、dedup lineage 与 authoritative final claim/evidence 集合
+- 仅在 final-eligible `reviewed_claims_review_application` 子集内部做 candidate generation 与语义去重
+- 生成 dedup log、dedup lineage 与 authoritative `final_claims_semantic_deduplication / final_evidences_semantic_deduplication` 集合
 
 本模块不负责：
 
 - 决定 `verdict`
 - 决定 `release_status`
-- 把 context claim 重新提升为 final claim
+- 把 `context_claims_reference_context` 重新提升为 `final_claims_semantic_deduplication`
 - 重写 `paper_genre / claim_role / source_scope` 的共享定义
 
 ## 核心任务
 
-1. 基于 `final_release_checks_review_application` 过滤出 final-eligible reviewed claim 子集
+1. 基于 `final_release_checks_review_application` 过滤出 final-eligible `reviewed_claims_review_application` 子集
 2. 识别该 final 子集中仍然存在的语义重复项
 3. 决定 keep / merge / keep_both
 4. 形成 dedup log，保留去重前后 lineage
@@ -130,10 +130,10 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 
 ## 输入与输出边界
 
-- `SemanticDeduplication` 只消费通过 final release gate 的 reviewed claim；不得混入 `context_claims_reference_context`。
+- `SemanticDeduplication` 只消费通过 final release gate 的 `reviewed_claims_review_application`；不得混入 `context_claims_reference_context`。
 - dedup 的职责是 final 集合内部唯一化，而不是重新决定 review 是否通过。
-- dedup 失败时允许保守保留多条 final-eligible claim，但必须留下显式 dedup log；不得静默吞掉 claim。
-- `ClaimRelationBuild`、`ReportAssemble` 的 authoritative final claim 默认只读取 `final_claims_semantic_deduplication`，不得回退读取 broader reviewed set。
+- dedup 未完成时必须留下显式 dedup log；相关 claim family 不得写入成功完成的 `final_claims_semantic_deduplication`。
+- `ClaimRelationBuild`、`ReportAssemble` 的 authoritative `final_claims_semantic_deduplication` 默认只读取 `final_claims_semantic_deduplication`，不得回退读取 broader `reviewed_claims_review_application` set。
 
 ## 数据库写入
 
@@ -149,13 +149,13 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 
 - candidate 唯一键建议：`(run_id, min(claim_a_id, claim_b_id), max(claim_a_id, claim_b_id))`
 - action 唯一键建议：`(run_id, candidate_id)`
-- 重跑 dedup 时覆盖 action 结果，并重建 active final claim 集合
+- 重跑 dedup 时覆盖 action 结果，并重建 active `final_claims_semantic_deduplication` 集合
 
 ## 失败处理与恢复
 
-- dedup 判断失败：允许保守保留两条 claim，但必须打 `dedup_unresolved`
-- 不允许在不确定时直接删除一条 final claim
-- 不允许从 `context_claims_reference_context` 中补拉对象进入 final set 作为临时兜底
+- dedup 判断失败：显式标记 `dedup_unresolved`，并阻断该 family 进入 final set
+- 不允许在不确定时直接删除一条 `final_claims_semantic_deduplication` 记录
+- 不允许从 `context_claims_reference_context` 中补拉对象进入 final set 作为临时补位
 
 ## 下游消费者
 
@@ -166,7 +166,7 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 
 - 去重要减少重复，但不能损失语义边界
 - 所有去重动作必须可回溯
-- ClaimRelationBuild 看到的 active final claim 集合必须与 dedup log 一致
+- `ClaimRelationBuild` 看到的 active `final_claims_semantic_deduplication` 集合必须与 dedup log 一致
 - dedup 后的 authoritative final set 必须仍然保留 `claim_role / source_scope / paper_genre / claim_family_id / granularity_level` 等分类字段
 
 ## authority 来源
@@ -189,5 +189,5 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 ## 恢复语义细化
 
 - 只要 dedup 决策变化，就必须重建 `dedup_removals_semantic_deduplication/final_claims_semantic_deduplication/final_statistics/final_evidences_semantic_deduplication`。
-- `ClaimRelationBuild` 必须只读取 dedup 后 active 的 final claim 集合，不能混读 `reviewed_claims_review_application`。
+- `ClaimRelationBuild` 必须只读取 dedup 后 active 的 `final_claims_semantic_deduplication` 集合，不能混读 `reviewed_claims_review_application`。
 

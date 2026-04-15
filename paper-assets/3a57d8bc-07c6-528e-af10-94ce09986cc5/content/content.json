@@ -1,0 +1,47 @@
+{
+  "paper_id": "3a57d8bc-07c6-528e-af10-94ce09986cc5",
+  "source_id": "25282011",
+  "source": "pubmed",
+  "pmid": "25282011",
+  "pmcid": null,
+  "doi": "10.1016/j.amjmed.2014.07.002",
+  "title": "Individualizing insulin therapy in the management of type 2 diabetes.",
+  "abstract_text": "It is recognized that reducing hyperglycemia early on in disease progression has long-term benefits for patients with diabetes. Insulin therapy has greater potential to reduce hyperglycemia than other therapies; however, there is often a significant delay in insulin initiation and intensification. Insulin replacement therapy in type 2 diabetes should no longer be viewed as the treatment of last resort. With the development of modern insulin analogs, the field has evolved. Large clinical trials have improved our understanding of the potential benefits and risks associated with intensive glycemic control in different patient populations and highlighted the need for individualization of glycemic targets and treatment strategies. Current treatment guidelines recognize the important role of insulin therapy both early on and throughout the progression of type 2 diabetes.",
+  "journal": "The American journal of medicine",
+  "publication_date": "2014 Oct",
+  "source_basis": "abstract_only",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "25282011",
+    "pmcid": null,
+    "doi": "10.1016/j.amjmed.2014.07.002"
+  }
+}

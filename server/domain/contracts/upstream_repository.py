@@ -23,6 +23,10 @@ class UpstreamAuthorityRepository(Protocol):
         self, record: RunPaperLinksPaperRetrievalRecord
     ) -> None: ...
 
+    def prune_run_paper_links_paper_retrieval(
+        self, *, run_id: str, paper_ids: list[str]
+    ) -> None: ...
+
     def upsert_paper_contents_content_acquisition(
         self, record: PaperContentsContentAcquisitionRecord
     ) -> None: ...

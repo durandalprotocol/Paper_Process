@@ -14,7 +14,7 @@ sub_semantic: PhysicalSplitting
 
 `PhysicalSplitting` 是整个系统的 parse 多源融合入口。它不做语义判断，不调用 LLM，只做**稳定、可回放、可定位**的骨架建立：把 `paper-assets/{paper_id}/parse/mineru/` 中的 `content_list_v2.json / *_content_list.json / layout.json / *_model.json / images/ / full.md` 融合成后续三路并行所需的 canonical 原始对象。
 
-本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；canonical parse 层继续使用 `source_refs` 表达原始来源集合，下游 chunk / review / final evidence 层再统一转成 `provenance_refs`。
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；canonical parse 层继续使用 `source_refs` 表达原始来源集合，下游 `fused_chunks_chunk_fusion / reviewed_evidences_review_application / final_evidences_semantic_deduplication` 层再统一转成 `provenance_refs`。
 
 ## 执行者
 
@@ -24,7 +24,7 @@ sub_semantic: PhysicalSplitting
 
 ## 上游依赖
 
-- 正式 parse bundle 根目录：`paper-assets/{paper_id}/parse/mineru/`
+- 被数据库索引的正式 parse 大对象资产根目录：`paper-assets/{paper_id}/parse/mineru/`
 - bundle 内文件：`content_list_v2.json`、`*_content_list.json`、`layout.json`、`*_model.json`、`full.md`
 - bundle 内图像目录：`images/`
 - paper 级元信息：`paper_id`, `run_id`, `is_abstract_only`
@@ -146,7 +146,7 @@ paper-assets/{paper_id}/parse/mineru/
 - `content_list_v2.json`、`layout.json` 或 `*_model.json` 缺失：paper 直接 blocked，记录 authority 不完整原因
 - table caption / footnote 配对失败：保留 table body 与失败标志，不得静默吞掉 table
 - image 路径缺失：保留 canonical image stub 与缺失状态，不得默认为“无图”
-- `full.md` 不可读：允许降级保留 markdown 回查缺失标志，但不得阻断 canonical 融合主流程
+- `full.md` 不可读：记录 markdown 缺失状态；canonical 融合仍只依赖结构化 authority，不得把 markdown 可读性当成正式成功条件
 
 ## 下游消费者
 
@@ -160,7 +160,7 @@ paper-assets/{paper_id}/parse/mineru/
 - 多源融合必须稳定可重放
 - 不能在这一层丢失原始 table/image/caption/footnote/ref_text 引用
 - 必须保留足够的 page / bbox / source_refs 以供后续回链
-- 不能退化成“先读 full.md，再靠 markdown 猜表图位置”
+- 不允许改成“先读 full.md，再靠 markdown 猜表图位置”；若结构化 authority 不足，应直接阻断
 
 ## authority 来源
 

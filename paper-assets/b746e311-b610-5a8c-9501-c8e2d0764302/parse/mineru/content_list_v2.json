@@ -1,0 +1,36 @@
+[
+  [
+    {
+      "type": "title",
+      "bbox": [
+        0,
+        0,
+        1000,
+        120
+      ],
+      "content": {
+        "title_content": [
+          {
+            "content": "Abstract-only paper b746e311-b610-5a8c-9501-c8e2d0764302"
+          }
+        ]
+      }
+    },
+    {
+      "type": "paragraph",
+      "bbox": [
+        0,
+        140,
+        1000,
+        820
+      ],
+      "content": {
+        "paragraph_content": [
+          {
+            "content": "Guidelines for type 2 diabetes (T2D) recommend individualized HbA1c targets to take into account patient age or frailty. We synthesized evidence from randomized controlled trials and observational studies for intensive glycemic control (HbA1c target &#x2264;58&#xa0;mmol/mol) versus standard care, in elderly (age &#x2265;60&#xa0;years) or frail adults with T2D. Searches were performed utilizing recognized terms for T2D, frailty, older age, and HbA1c control and outcomes of interest. Meta-analysis was performed where possible. Primary outcomes included all-cause mortality, severe hypoglycemia, and hospital admission rates. Vascular complications, cognitive decline, and falls/fractures were secondary outcomes. 7,528 studies were identified of which 15 different clinical studies were selected. No difference was noted in all-cause mortality with intensive control (pooled hazard ratio 0.96, 95% confidence interval 0.90-1.03), but risk of severe hypoglycemia increased (2.45, 2.22-2.72). Intensive control was associated reductions in microvascular (0.73, 0.68-0.79) and macrovascular complications (0.84, 0.79-0.89). Outcome data for risk of hospitalization, cognition, and falls/fractures were limited. Intensive glycemic control was associated with reduced rates of complications but increased severe hypoglycemia. Significant heterogeneity exists and the impact of different drug regimens is unclear. Caution is needed when setting glycemic targets in elderly or frail individuals."
+          }
+        ]
+      }
+    }
+  ]
+]

@@ -106,8 +106,8 @@ canonical_image_bundles_physical_splitting[]
 ## 失败处理与恢复
 
 - 图像文件缺失：落 stub 记录 + `quality_flags += ["image_missing"]`
-- OCR 失败：允许保留 caption-only 结果，但必须标记 `ocr_failed`
-- 视觉解析失败：允许保留最低限度 `caption + figure_type=general`，但不得冒充高质量视觉理解
+- OCR 失败：显式记录 `ocr_failed`，该 image 不得写成成功完成的 image understanding 对象
+- 视觉解析失败：显式记录 `image_understanding_failed`，不得用最低限度描述冒充完成的视觉理解结果
 
 ## 下游消费者
 
@@ -136,7 +136,7 @@ canonical_image_bundles_physical_splitting[]
 ## 幂等键细化
 
 - `clean_images_image_understanding` 以 `(run_id, canonical_image_bundle_id)` 唯一，保证同一 canonical 图像 bundle 只有一个当前解析结果。
-- `image_vectors` 以 `(run_id, clean_image_id)` 唯一，保证向量与当前 clean image 绑定。
+- `image_vectors` 以 `(run_id, clean_image_id)` 唯一，保证向量与当前 `clean_images_image_understanding` 绑定。
 
 ## 恢复语义细化
 

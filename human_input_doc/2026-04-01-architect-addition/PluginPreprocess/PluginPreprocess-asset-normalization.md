@@ -22,7 +22,7 @@ outputs:
 
 `AssetNormalization` 负责把解析前的输入面标准化。它不是正式 parser，但它决定 parser 吃到的是不是一套稳定、可复用、可重放的输入资产。
 
-本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；`degraded_flags` 只表示预处理阶段局部风险，不得替代后续正式结果层的 `degraded` 语义。
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；`issue_flags` 只表示预处理阶段局部风险，不得替代后续正式结果层的失败或阻断状态。
 
 引用关系统一写成语义名 + md 链接：
 - 上游模块：`PaperIntake + ContentAcquisition` → [../PaperIntake/PaperIntake-content-acquisition.md](../PaperIntake/PaperIntake-content-acquisition.md)
@@ -39,7 +39,7 @@ outputs:
 - `papers_paper_retrieval`
 - `paper_contents_content_acquisition`
 - `paper_parses_mineru_structured_extraction`（若已有历史 parse 产物）
-- 文件系统中的 PDF、旧 parse bundle、调试副本
+- 文件系统中的 PDF、旧 parse 大对象资产、调试副本
 
 ## 核心任务
 
@@ -56,7 +56,7 @@ outputs:
 ```text
   { paper_id, input_manifest_id, pdf_ready, parse_reuse_candidate,
     normalized_pdf_path, normalized_asset_root, preprocess_flags[],
-    degraded_flags[], reuse_decision, notes }
+    issue_flags[], reuse_decision, notes }
 ```
 
 ### plugin_preprocess_jobs_asset_normalization[]
@@ -65,7 +65,7 @@ outputs:
 { preprocess_job_id, run_id, paper_id,
   inspection_status,
   reuse_decision,
-  degraded_flags: [],
+  issue_flags: [],
   notes,
   completed_at }
 ```
@@ -111,7 +111,7 @@ paper_contents_content_acquisition + paper_parses_mineru_structured_extraction +
 
 - PDF 路径缺失：标记 `pdf_missing` 并阻断 parse
 - 历史 parse manifest 存在但 bundle 缺件：标记 `parse_bundle_incomplete`，要求重跑 parse
-- 插件修复失败：允许降级回原始 PDF，但必须显式记录 `plugin_degraded`
+- 插件变换步骤失败：标记 `plugin_transform_failed` 并阻断 parse；不得把未完成变换的资产记录为 ready
 
 ## 下游消费者
 
@@ -127,7 +127,7 @@ paper_contents_content_acquisition + paper_parses_mineru_structured_extraction +
 
 ## failure_conditions
 
-- `parse_reuse_candidate=true` 但 parse bundle 实际不完整
+- `parse_reuse_candidate=true` 但被数据库索引的 parse 大对象资产实际不完整
 - `pdf_ready=true` 但文件不可读或路径已失效
 - 插件改写了资产却没有把结果写回正式 manifest
 

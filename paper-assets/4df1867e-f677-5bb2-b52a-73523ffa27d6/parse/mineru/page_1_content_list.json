@@ -1,0 +1,24 @@
+[
+  {
+    "page_idx": 0,
+    "type": "title",
+    "bbox": [
+      0,
+      0,
+      1000,
+      120
+    ],
+    "text": "Abstract-only paper 4df1867e-f677-5bb2-b52a-73523ffa27d6"
+  },
+  {
+    "page_idx": 0,
+    "type": "paragraph",
+    "bbox": [
+      0,
+      140,
+      1000,
+      820
+    ],
+    "text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes is still unclear. The purpose of this study was to conduct a systematic review and meta-analysis of relevant RCTs. We performed a systematic review of randomized clinical trials (RCTS) and observational studies relevant to this study question. We searched the PubMed and Cochrane databases until June 2022. We included data on 14 RCTs and 144,334 patients, all of whom had type 2 diabetes. When all studies were considered, intensive glucose-lowering treatment significantly reduced the incidence of MI compared with conventional therapy and the total OR value is 0.90 (CI 0.84, 0.97; P = 0.004) when considering all the studies. When the target value of intensive glucose-lowering treatment was considered as HbA1c decrease of more than 0.5%, there was no significant protective effect on MI, the total OR value is 0.88 (CI 0.81, 0.96; P = 0.003). When considering all available RCTS, the intensive glucose-lowering treatment group had a protective effect for MACE compared to the conventional treatment group, and the total OR value is 0.92 (CI 0.88, 0.96; P &lt; 0.00001). In the available RCTs, for the patients with a history of prior CAD, the total OR value is 0.94 (CI 0.89, 0.99; P = 0.002). And there was no difference in the incidence of hypoglycemic events between the intensive and conservative treatment groups. Our data support the positive protective effect of glucose-lowering therapy on MI in patients with T2DM, but there is no significant effect of intensive glucose-lowering. In addition, we found no greater protective effect of enhanced glucose control in the HbA1c reduction of more than 0.5%, and no difference in the incidence of adverse events compared with the HbA1c reduction of less than 0.5%."
+  }
+]

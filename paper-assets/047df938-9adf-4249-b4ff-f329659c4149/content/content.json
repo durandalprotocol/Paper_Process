@@ -1,12 +1,19 @@
 {
   "paper_id": "047df938-9adf-4249-b4ff-f329659c4149",
-  "source_basis": "full_text",
+  "source_id": null,
+  "source": "local_paper_assets",
+  "pmid": null,
+  "pmcid": null,
+  "doi": null,
+  "title": "Local paper asset 047df938-9adf-4249-b4ff-f329659c4149",
   "abstract_text": "Obesity affects over 40% of US adults, with severe obesity on the rise. Despite recognition of obesity as a chronic disease, it remains underdiagnosed and undertreated. Access to evidence-based obesity treatment is limited, leading to increased obesity severity and related complications. Barriers to obesity treatment include socioeconomic disparities, limited clinician training, stigma, and restrictive or absent reimbursement policies. FDA-approved obesity medications offer significant health benefits, prompting the need for updated, evidence-based guidance.\nThe Obesity Society (TOS), the Obesity Medicine Association (OMA), and the Obesity Action Coalition (OAC) convened a multidisciplinary panel, including patient representatives and obesity care providers, to develop a guidance statement using the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach. Systematic evidence synthesis was conducted via Epistemonikos databases, with outcomes prioritized for clinical relevance, including weight reduction, quality of life, adverse events, and improvements in obesity complications. Recommendations were developed through consensus workshops and graded as strong or conditional based on evidence certainty, benefits, harms, equity, and feasibility using the GRADE Evidence-to-Decision framework.\nThe panel issued recommendations on FDA-approved obesity medications including orlistat, bupropion-naltrexone, phentermine, phentermine-topiramate, liraglutide, semaglutide, tirzepatide, and setmelanotide. Strong recommendations were made for bupropion-naltrexone, semaglutide, tirzepatide, and setmelanotide, with moderate-certainty evidence. Conditional recommendations were made for other agents and specific obesity complications (obstructive sleep apnea, heart failure with preserved ejection fraction, metabolic dysfunction-associated steatotic liver disease/metabolic dysfunction-associated steatohepatitis, osteoarthritis, major adverse cardiovascular events, and type 2 diabetes). Continuing obesity medications during weight maintenance received a strong recommendation.\nObesity is a chronic, often progressive, disease requiring comprehensive, long-term, and person-centered care. Effective obesity medications exist but remain underutilized due to systemic barriers. Expanding access, reducing stigma, and ensuring equitable coverage are essential to translating scientific advances into population health gains. Future priorities include access and integration of comprehensive obesity care in the primary care setting, improving affordability, addressing research gaps, conducting head-to-head trials, and updating guidance as evidence evolves.",
-  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12997229/",
-  "pdf_object_key": "paper-assets/047df938-9adf-4249-b4ff-f329659c4149/content/content.pdf",
-  "xml_object_key": null,
+  "journal": null,
+  "publication_date": null,
+  "source_basis": "full_text",
   "fetch_status": "full_text_ready",
-  "provider": "pmc",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12997229/",
+  "pdf_object_key": "047df938-9adf-4249-b4ff-f329659c4149/content/content.pdf",
+  "provider": "local_paper_assets",
   "provider_payload_ref": {
     "pmcid": "PMC12997229",
     "mapping": {
@@ -34,6 +41,10 @@
         }
       ]
     },
-    "fallback_reason": null
+    "fallback_reason": null,
+    "content_acquisition": {
+      "mode": "reuse_existing_full_text_asset",
+      "reused_pdf_object_key": "047df938-9adf-4249-b4ff-f329659c4149/content/content.pdf"
+    }
   }
 }

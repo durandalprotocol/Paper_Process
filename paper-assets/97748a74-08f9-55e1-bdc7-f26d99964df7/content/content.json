@@ -1,0 +1,66 @@
+{
+  "paper_id": "97748a74-08f9-55e1-bdc7-f26d99964df7",
+  "source_id": "19819121",
+  "source": "pubmed",
+  "pmid": "19819121",
+  "pmcid": null,
+  "doi": "10.1016/j.numecd.2009.07.004",
+  "title": "The association between intensive glycemic control and vascular complications in type 2 diabetes mellitus: a meta-analysis.",
+  "abstract_text": "In patients with type 2 diabetes mellitus, the relationship between lowering glycated hemoglobin (HbA(1c)) and macrovascular complications is not clear and therefore lowering the level of HbA(1c) is controversial. We searched for all randomized controlled trials comparing the effects of intensive and standard glycemic control on vascular events in patients with type 2 diabetes mellitus. The primary endpoint was combined macrovascular complications, including cardiac events, stroke and peripheral vascular disease. Fixed and random effect models were used to analyze the results. Eight studies were included according to selection criteria. The results showed no benefits of intensive glycemic control on macrovascular and microvascular complications (P&gt;0.1), but a higher rate of severe hypoglycemia (P&lt;0.00001) in the intensive control group when the target HbA(1c) level was &lt;7.0%. When the target HbA(1c) level was lowered to 7.0-7.9%, intensive glycemic control showed benefits on the reduction of microvascular events (P&lt;0.05) without increasing the risk of severe hypoglycemia (P=0.74), but no influence on macrovascular complications (P&gt;0.1). The results of this analysis suggest that a target HbA(1c) level of 7.0-7.9% may be a better glycemic control target than that of &lt;7.0% in patients with established type 2 diabetes mellitus.",
+  "journal": "Nutrition, metabolism, and cardiovascular diseases : NMCD",
+  "publication_date": "2009 Nov",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "19819121",
+    "pmcid": null,
+    "doi": "10.1016/j.numecd.2009.07.004",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": null,
+      "attempted_ids": {
+        "pmid": "19819121",
+        "pmcid": null,
+        "doi": "10.1016/j.numecd.2009.07.004"
+      },
+      "fallback_reason": "pmc_mapping_missing",
+      "mapping": {
+        "pmid": 19819121,
+        "requested-id": "19819121",
+        "status": "error",
+        "errmsg": "Identifier not found in PMC"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

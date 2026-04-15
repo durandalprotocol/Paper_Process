@@ -1,0 +1,66 @@
+{
+  "paper_id": "e660ad12-125e-551d-9b1d-cef76404f7d2",
+  "source_id": "17876024",
+  "source": "pubmed",
+  "pmid": "17876024",
+  "pmcid": null,
+  "doi": "10.7326/0003-4819-147-6-200709180-00012",
+  "title": "Glycemic control and type 2 diabetes mellitus: the optimal hemoglobin A1c targets. A guidance statement from the American College of Physicians.",
+  "abstract_text": "This guidance statement is derived from other organizations' guidelines and is based on an evaluation of the strengths and weaknesses of the available guidelines. We used the Appraisal of Guidelines, Research and Evaluation in Europe (AGREE) appraisal instrument to evaluate the guidelines from various organizations. On the basis of the review of the available guidelines, we recommend: STATEMENT 1: To prevent microvascular complications of diabetes, the goal for glycemic control should be as low as is feasible without undue risk for adverse events or an unacceptable burden on patients. Treatment goals should be based on a discussion of the benefits and harms of specific levels of glycemic control with the patient. A hemoglobin A1c level less than 7% based on individualized assessment is a reasonable goal for many but not all patients. STATEMENT 2: The goal for hemoglobin A1c level should be based on individualized assessment of risk for complications from diabetes, comorbidity, life expectancy, and patient preferences. STATEMENT 3: We recommend further research to assess the optimal level of glycemic control, particularly in the presence of comorbid conditions.",
+  "journal": "Annals of internal medicine",
+  "publication_date": "2007 Sep 18",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "17876024",
+    "pmcid": null,
+    "doi": "10.7326/0003-4819-147-6-200709180-00012",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": null,
+      "attempted_ids": {
+        "pmid": "17876024",
+        "pmcid": null,
+        "doi": "10.7326/0003-4819-147-6-200709180-00012"
+      },
+      "fallback_reason": "pmc_mapping_missing",
+      "mapping": {
+        "pmid": 17876024,
+        "requested-id": "17876024",
+        "status": "error",
+        "errmsg": "Identifier not found in PMC"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

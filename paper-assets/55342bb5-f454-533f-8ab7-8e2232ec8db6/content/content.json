@@ -1,0 +1,66 @@
+{
+  "paper_id": "55342bb5-f454-533f-8ab7-8e2232ec8db6",
+  "source_id": "31312579",
+  "source": "local_paper_assets",
+  "pmid": "31312579",
+  "pmcid": "PMC6612881",
+  "doi": "10.1002/jgf2.244",
+  "title": "Challenges to hemoglobin A1c as a therapeutic target for type 2 diabetes mellitus.",
+  "abstract_text": "Glycated hemoglobin (HbA1c) is widely accepted as the most reliable measure of long-term glycemia. However, there is disagreement among professional medical societies on a proper glycemic target for long-term benefits in type 2 diabetes (T2D). The use of some glucose-lowering drugs was associated with heart failure despite substantial lowering of HbA1c. The failure of intensive glycemic control to reduce cardiovascular risk in some trials again brought into question the usefulness of HbA1c as a therapeutic target in T2D. In large cardiovascular outcome trials, some newer glucose-lowering drugs were associated with higher risks of heart failure or amputation despite comparable glycemic control between the test and placebo groups. Here, we provide evidence that variation in hemoglobin glycation between individuals is responsible for these inconsistencies. We suggest that further research be conducted in this area and that the findings be applied to clinical trials and practice.",
+  "journal": "Journal of general and family medicine",
+  "publication_date": "2019 Jul",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "31312579",
+    "pmcid": "PMC6612881",
+    "doi": "10.1002/jgf2.244",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": "PMC6612881",
+      "attempted_ids": {
+        "pmid": "31312579",
+        "pmcid": "PMC6612881",
+        "doi": "10.1002/jgf2.244"
+      },
+      "fallback_reason": "pmc_pdf_fetch_failed:HTTPError",
+      "mapping": {
+        "mapping": {
+          "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>"
+        },
+        "pdf_fetch_error": "HTTP Error 404: Not Found"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

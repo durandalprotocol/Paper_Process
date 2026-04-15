@@ -1,0 +1,29 @@
+{
+  "pdf_info": [
+    {
+      "page_idx": 0,
+      "width": 1000,
+      "height": 1000,
+      "para_blocks": [
+        {
+          "bbox": [
+            0,
+            0,
+            1000,
+            120
+          ],
+          "block_type": "title"
+        },
+        {
+          "bbox": [
+            0,
+            140,
+            1000,
+            820
+          ],
+          "block_type": "paragraph"
+        }
+      ]
+    }
+  ]
+}

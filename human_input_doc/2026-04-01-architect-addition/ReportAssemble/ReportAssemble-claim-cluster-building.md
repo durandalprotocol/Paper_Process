@@ -89,8 +89,8 @@ final_claims_semantic_deduplication + cross_paper_relations_cross_paper_relation
 
 ## 失败处理与恢复
 
-- 若 cross-paper relation 极度缺失，应显式标记 `cluster_degraded`
-- 不允许静默退化到“一篇论文一个簇”而假装正常
+- 若 cross-paper relation 极度缺失，应显式标记 `cluster_build_blocked`
+- 不允许静默改成“一篇论文一个簇”而假装正常；若缺少跨论文 cluster 依据，应直接阻断
 
 ## 下游消费者
 

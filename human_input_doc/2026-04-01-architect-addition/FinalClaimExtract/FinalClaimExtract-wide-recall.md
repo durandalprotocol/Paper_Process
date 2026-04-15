@@ -46,7 +46,7 @@ sub_semantic: WideRecall
 3. 对 raw claim 做 evidence 候选检索与抽取
 4. 抽取干预、结局、人群、设计类型等实体
 5. 保留足够的 exact quote、source chunk、section type、stats 与 provenance 信息
-6. 记录 skipped / degraded / rejected 结果，避免静默丢失
+6. 记录 skipped / failed / rejected 结果，避免静默丢失
 7. 本模块只产出候选层，不产出正式 `final_*`
 
 ## 输出对象
@@ -154,7 +154,7 @@ fused_chunks_chunk_fusion[]
 
 - 不允许 methods / metadata 垃圾内容大规模进入 raw claims
 - evidence 必须能回到 chunk / table / figure provenance
-- entity 不得严重退化成章节名和论文标题残片
+- 若 entity 抽取只剩章节名和论文标题残片，应直接判为失败，不得写入正式结果
 - table / figure chunk 不得被当作普通正文 chunk 粗暴处理，必须保留其独立来源语义
 
 ## authority 来源
@@ -180,4 +180,4 @@ fused_chunks_chunk_fusion[]
 ## 恢复语义细化
 
 - 单 chunk 重跑 WideRecall 时，应先清理该 chunk 关联的 `raw_claims_wide_recall` 与 `claim_statistics_wide_recall`，再重写。
-- 若 `CrossSourceValidation` 产出的 cross-source flags 变化，相关 chunk 的 WideRecall 结果需要重算，以更新 `conflict_warnings`。
+- 若 `CrossSourceValidation` 产出的 `cross_source_flags_cross_source_validation` 变化，相关 chunk 的 `WideRecall` 结果需要重算，以更新 `conflict_warnings`。

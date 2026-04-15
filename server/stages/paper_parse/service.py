@@ -83,6 +83,63 @@ class PaperParseService:
                 )
         else:
             pdf_path = self.workspace.content_pdf_path(paper_id)
+        if source_basis != "full_text":
+            abstract_manifest = self.workspace.materialize_abstract_stub_bundle(
+                paper_id,
+                title=f"Abstract-only paper {paper_id}",
+                abstract_text=str(content_record.get("abstract_text") or ""),
+            )
+            self.workspace.write_parse_manifest(paper_id, abstract_manifest)
+            inspection = self.mineru_router.local_client.inspect_bundle(paper_id)
+            repository.update_run_paper_link_parse_status(
+                run_id=run_id,
+                paper_id=paper_id,
+                parse_status=ParseStatus.NOT_APPLICABLE.value,
+            )
+            parse_record = PaperParsesMineruStructuredExtractionRecord(
+                id=str(uuid4()),
+                paper_id=paper_id,
+                parse_provider=str(
+                    abstract_manifest.get("parse_provider") or "abstract_stub"
+                ),
+                parse_task_id=str(abstract_manifest.get("parse_task_id") or "") or None,
+                parse_batch_id=str(abstract_manifest.get("parse_batch_id") or "")
+                or None,
+                parse_markdown_ready=inspection.parse_markdown_ready,
+                parse_structured_ready=inspection.parse_structured_ready,
+                bundle_root=inspection.bundle_root,
+                result_zip_path=inspection.result_zip_path,
+                workspace_path=inspection.workspace_path,
+                files=inspection.files,
+                structured_files=inspection.structured_files,
+            )
+            repository.upsert_paper_parses_mineru_structured_extraction(parse_record)
+            bundle = ParseBundlesMineruStructuredExtractionRecord(
+                paper_id=paper_id,
+                parse_provider=str(
+                    abstract_manifest.get("parse_provider") or "abstract_stub"
+                ),
+                parse_task_id=str(abstract_manifest.get("parse_task_id") or "") or None,
+                parse_batch_id=str(abstract_manifest.get("parse_batch_id") or "")
+                or None,
+                parse_markdown_ready=inspection.parse_markdown_ready,
+                parse_structured_ready=inspection.parse_structured_ready,
+                bundle_root=inspection.bundle_root,
+                result_zip_path=inspection.result_zip_path,
+                workspace_path=inspection.workspace_path,
+                files=inspection.files,
+                structured_files=inspection.structured_files,
+                image_count=inspection.image_count,
+                table_object_count=inspection.table_object_count,
+                block_object_count=inspection.block_object_count,
+            )
+            repository.upsert_parse_bundles_mineru_structured_extraction(bundle)
+            return PaperParseResult(
+                paper_id=paper_id,
+                parse_status=ParseStatus.NOT_APPLICABLE,
+                disposition="abstract_stub_ready",
+                bundle=bundle,
+            )
         plan = self.mineru_router.plan(
             paper_id=paper_id,
             reuse_candidate=parse_reuse_candidate,

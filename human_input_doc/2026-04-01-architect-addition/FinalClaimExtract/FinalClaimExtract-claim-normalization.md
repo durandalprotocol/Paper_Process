@@ -109,7 +109,7 @@ merged_claims_merge_refinement[] + entity_mentions_wide_recall[]
 
 ## 失败处理与恢复
 
-- 枚举无法判断：允许落 `unknown` 或保守默认，但必须打 `normalization_uncertain`
+- 枚举无法判断：允许落 `unknown`，并显式打 `normalization_uncertain`；不得写入带默认猜测的规范化值
 - 实体规范化失败：保留原 surface 实体，不得硬并到错误 canonical entity
 
 ## 下游消费者

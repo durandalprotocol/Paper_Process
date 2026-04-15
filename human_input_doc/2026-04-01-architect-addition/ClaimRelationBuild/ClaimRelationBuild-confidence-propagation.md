@@ -32,7 +32,7 @@ sub_semantic: ConfidencePropagation
 
 ## 核心任务
 
-1. 为每个 final claim 计算 local score
+1. 为每个 `final_claims_semantic_deduplication` 记录计算 local score
 2. 按 edge 权重和 relation 传播信息
 3. 加入 abstract-only paper 降权与矛盾惩罚
 4. 迭代直到收敛或达到轮数上限

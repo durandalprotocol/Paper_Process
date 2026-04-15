@@ -18,9 +18,9 @@ outputs:
 
 ## 模块定位
 
-`MineruStructuredExtraction` 是正式解析入口。它的职责不是简单下载一个 `full.md`，而是把 MinerU 的多源 parse 工件直接落成 `paper-assets/{paper_id}/parse/mineru/` 目录，并登记成可被后续阶段按职责分工消费的正式 parse authority 层。
+`MineruStructuredExtraction` 是正式解析入口。它的职责不是简单下载一个 `full.md`，而是把 MinerU 的多源 parse 工件直接落成 `paper-assets/{paper_id}/parse/mineru/` 目录，并登记成由 `paper_parses_mineru_structured_extraction` 与 `parse_bundles_mineru_structured_extraction` 索引、可被后续阶段按职责分工消费的正式 parse 大对象资产层。
 
-本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；parse bundle 中的原始来源字段与后续阶段的回链字段必须沿控制文档统一口径衔接。
+本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；被数据库索引的 parse 大对象资产中的原始来源字段与后续阶段的回链字段必须沿控制文档统一口径衔接。
 
 引用关系统一写成语义名 + md 链接：
 - 上游模块：`PluginPreprocess + AssetNormalization` → [../PluginPreprocess/PluginPreprocess-asset-normalization.md](../PluginPreprocess/PluginPreprocess-asset-normalization.md)
@@ -105,7 +105,7 @@ pdf asset
   -> poll result
   -> download result.zip
   -> normalize to paper-assets/{paper_id}/parse/mineru/
-  -> index parse authority files
+  -> index `paper_parses_mineru_structured_extraction` / `parse_bundles_mineru_structured_extraction`
   -> paper_parses_mineru_structured_extraction / parse_bundles_mineru_structured_extraction
 ```
 
@@ -148,8 +148,8 @@ pdf asset
 - 不能只保留 `full.md` 就宣称 parse 已完整完成
 - `content_list_v2.json`、`*_content_list.json`、`layout.json`、`*_model.json`、`images/` 必须被显式登记进 manifest
 - parse ready 标志必须真实反映结构化产物可用性
-- 后续阶段必须能通过 DB manifest 找到 parse bundle，而不是靠人工猜目录
-- `structured_files` 必须足以让下游区分阅读顺序骨架、扁平 fallback、layout provenance、model 补丁和图片资产
+- 后续阶段必须能通过 `paper_parses_mineru_structured_extraction` / `parse_bundles_mineru_structured_extraction` 找到被数据库索引的 parse 大对象资产，而不是靠人工猜目录
+- `structured_files` 必须足以让下游区分阅读顺序骨架、扁平对账层、layout provenance、model 补丁和图片资产
 
 ## failure_conditions
 

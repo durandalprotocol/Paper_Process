@@ -1,0 +1,36 @@
+[
+  [
+    {
+      "type": "title",
+      "bbox": [
+        0,
+        0,
+        1000,
+        120
+      ],
+      "content": {
+        "title_content": [
+          {
+            "content": "Abstract-only paper a792662e-21fe-5aa9-8987-2a92be553c1b"
+          }
+        ]
+      }
+    },
+    {
+      "type": "paragraph",
+      "bbox": [
+        0,
+        140,
+        1000,
+        820
+      ],
+      "content": {
+        "paragraph_content": [
+          {
+            "content": "Currently, there are no uniform standards and methods for perioperative glycemic control in bone fracture patients with Type 2 diabetes mellitus (T2DM). We retrospectively analyzed the efficacy and safety of two intensive insulin therapy regimens administered to bone fracture patients with T2DM in the perioperative period, to explore the best method of achieving perioperative glycemic control. A number of 159 bone fracture patients with T2DM were divided into two groups. One group (n = 81) received multiple subcutaneous insulin injections (MSII group) and the other (n = 78) received continuous subcutaneous insulin infusion (CSII group). Blood glucose (BG) levels, time to achieve glycemic target, insulin dosage, and the incidence of hypoglycemia and complications were compared between groups. Both regimens reduced BG to desired levels before surgery. The time to reach glycemic target in CSII group (2.5 days) was significantly shorter than that in the MSII group (7.3 days; P &lt; 0.001). Mean insulin dosage in the CSII group (0.66 IU&#xd7;kg(-1)&#xd7;d(-1)) was significantly lower than that in the MSII group (0.74 IU&#xd7;kg(-1)&#xd7;d(-1); P = 0.005), as were the incidences of hypoglycemia (15.4% vs 32.1%) and infection (6.4% vs. 23.5%). Multiple regression analysis showed that the time to reach glycemia target was associated with the insulin therapy regimen and dosage. The insulin dosage on reaching glycemia target was positively associated with body mass index (BMI), diabetes mellitus course, glycated hemoglobin A1c (HbA1c), and &#x3b2;-hydroxybutyric acid, and was negatively associated with age. The efficacy and safety of CSII was superior to that achieved with MSII, suggesting that CSII should be considered as initial therapy to control perioperative BG in bone fracture patients with T2DM."
+          }
+        ]
+      }
+    }
+  ]
+]

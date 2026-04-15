@@ -1,0 +1,66 @@
+{
+  "paper_id": "8429634c-2d46-5fde-9fd0-b550aec3e111",
+  "source_id": "21502652",
+  "source": "pubmed",
+  "pmid": "21502652",
+  "pmcid": null,
+  "doi": "10.7326/0003-4819-154-8-201104190-00007",
+  "title": "Individualizing glycemic targets in type 2 diabetes mellitus: implications of recent clinical trials.",
+  "abstract_text": "One of the first steps in the management of patients with type 2 diabetes mellitus is setting glycemic goals. Professional organizations advise setting specific hemoglobin A(1c) (HbA(1c)) targets for patients, and individualization of these goals has more recently been emphasized. However, the operational meaning of glycemic goals, and specific methods for individualizing them, have not been well-described. Choosing a specific HbA(1c) target range for a given patient requires taking several factors into consideration, including an assessment of the patient's risk for hyperglycemia-related complications versus the risks of therapy, all in the context of the overall clinical setting. Comorbid conditions, psychological status, capacity for self-care, economic considerations, and family and social support systems also play a key role in the intensity of therapy. The individualization of HbA(1c) targets has gained more traction after recent clinical trials in older patients with established type 2 diabetes mellitus failed to show a benefit from intensive glucose-lowering therapy on cardiovascular disease (CVD) outcomes. The limited available evidence suggests that near-normal glycemic targets should be the standard for younger patients with relatively recent onset of type 2 diabetes mellitus and little or no micro- or macrovascular complications, with the aim of preventing complications over the many years of life. However, somewhat higher targets should be considered for older patients with long-standing type 2 diabetes mellitus and evidence of CVD (or multiple CVD risk factors). This review explores these issues further and proposes a framework for considering an appropriate and safe HbA(1c) target range for each patient.",
+  "journal": "Annals of internal medicine",
+  "publication_date": "2011 Apr 19",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "21502652",
+    "pmcid": null,
+    "doi": "10.7326/0003-4819-154-8-201104190-00007",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": null,
+      "attempted_ids": {
+        "pmid": "21502652",
+        "pmcid": null,
+        "doi": "10.7326/0003-4819-154-8-201104190-00007"
+      },
+      "fallback_reason": "pmc_mapping_missing",
+      "mapping": {
+        "pmid": 21502652,
+        "requested-id": "21502652",
+        "status": "error",
+        "errmsg": "Identifier not found in PMC"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

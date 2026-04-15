@@ -1,12 +1,19 @@
 {
   "paper_id": "43f27450-d478-44c8-a971-ab65e99e00b4",
-  "source_basis": "full_text",
+  "source_id": null,
+  "source": "local_paper_assets",
+  "pmid": null,
+  "pmcid": null,
+  "doi": null,
+  "title": "Local paper asset 43f27450-d478-44c8-a971-ab65e99e00b4",
   "abstract_text": "As type 2 diabetes (T2D) continues to rise globally and remains a major driver of cardiovascular disease, its remission has emerged as a therapeutic target. Current evidence supports bariatric surgery and low-calorie diets with meal replacements. No clinical trial to date has evaluated plant-based dietary alternatives as an intensive lifestyle intervention (ILI) strategy, despite the emphasis on plant-based diets in current clinical practice guidelines for diabetes and cardiovascular disease. The REmission of diabetes using a PlAnt-based weight loss InteRvention (REPAIR) trial will assess whether a 52-week plant-based ILI targeting ≥15% weight loss is effective for diabetes remission in a multi-ethnic Canadian population.\nThe REPAIR trial is a prospective, randomised, 2-arm, open-label, blinded-endpoint efficacy trial. Participants will include 160 adults with early T2D (<6 years) and living with obesity. They will be randomised to standard of care or a 2-phase ILI targeting ≥15% weight loss consisting of a 12-week weight loss phase on a plant-based total diet meal replacement, followed by a 40-week weight loss maintenance phase on a plant-based dietary pattern combined with a 16-week structured exercise program, and a 52-week (19-session) sustainable behaviour change curriculum. The primary outcome is diabetes remission (HbA1c <6.5% without glucose-lowering medication for ≥3 months) and the key secondary outcome is the proportion achieving ≥15% weight loss at 52 weeks.\nThis trial will provide high-quality clinical evidence on the use of plant-based ILIs to address the epidemics of obesity and diabetes to inform public health policies and programs in Canada and beyond.",
-  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12992195/",
-  "pdf_object_key": "paper-assets/43f27450-d478-44c8-a971-ab65e99e00b4/content/content.pdf",
-  "xml_object_key": null,
+  "journal": null,
+  "publication_date": null,
+  "source_basis": "full_text",
   "fetch_status": "full_text_ready",
-  "provider": "pmc",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12992195/",
+  "pdf_object_key": "43f27450-d478-44c8-a971-ab65e99e00b4/content/content.pdf",
+  "provider": "local_paper_assets",
   "provider_payload_ref": {
     "pmcid": "PMC12992195",
     "mapping": {
@@ -34,6 +41,10 @@
         }
       ]
     },
-    "fallback_reason": null
+    "fallback_reason": null,
+    "content_acquisition": {
+      "mode": "reuse_existing_full_text_asset",
+      "reused_pdf_object_key": "43f27450-d478-44c8-a971-ab65e99e00b4/content/content.pdf"
+    }
   }
 }

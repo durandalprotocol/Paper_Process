@@ -1,12 +1,19 @@
 {
   "paper_id": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
-  "source_basis": "full_text",
+  "source_id": null,
+  "source": "local_paper_assets",
+  "pmid": null,
+  "pmcid": null,
+  "doi": null,
+  "title": "Local paper asset d93e9a5b-ccfd-4beb-bb50-9990b9176da3",
   "abstract_text": "Obesity plays a pivotal and modifiable role in the development and progression of type 2 diabetes mellitus (T2DM). Clinicians increasingly use lower doses of liraglutide (1.2 mg and 1.8 mg) to achieve clinically meaningful weight loss while maintaining effective glycemic control in people with T2DM and obesity. In this meta-analysis, we compared the efficacy and safety of liraglutide 1.2 mg and 1.8 mg in this population.\nWe systematically searched PubMed, the Cochrane Central Register of Controlled Trials, LENS, ClinicalTrials.gov, and the Virtual Health Library (VHL) for randomized controlled trials published in English up to 30 September 2024. We included trials with 24-52 weeks of treatment that evaluated liraglutide at doses of 1.2 mg or 1.8 mg against placebo or glucose-lowering therapies (GLTs). Comparators included insulin, sulfonylureas, dipeptidyl peptidase-4 inhibitors (DPP-4i), sodium-glucose cotransporter-2 inhibitors (SGLT2i), other glucagon-like peptide-1 receptor agonists (GLP-1RAs), and oral antidiabetic drugs (OADs). We assessed changes in body weight and HbA1c as efficacy outcomes and evaluated the occurrence of nausea and vomiting as safety outcomes. Two reviewers independently extracted data and assessed study quality using PRISMA guidelines and the Cochrane Risk of Bias 2 tool.\nWe included 25 RCTs comprising 10,593 participants. Liraglutide 1.2 mg (8 studies, 3,455 participants) produced a mean weight reduction of -1.24 kg versus GLTs, -0.75 kg versus placebo, and -2.46 kg versus OADs. Liraglutide 1.8 mg (22 studies, 8,259 participants) achieved significantly greater weight loss of -2.30 kg versus GLTs, -1.93 kg versus placebo, and -2.81 kg versus OADs. When compared with oral semaglutide, exenatide, dulaglutide, lixisenatide, and albiglutide, liraglutide showed comparable efficacy. For glycemic control, liraglutide 1.2 mg reduced HbA1c by -0.24% versus OADs, while liraglutide 1.8 mg reduced HbA1c by -0.26% versus GLTs. Liraglutide 1.2 mg showed a numerically lower incidence of nausea and similar rates of vomiting compared with other GLP-1RAs.\nLiraglutide 1.2 mg and 1.8 mg doses improve weight and glycemic outcomes with a favourable safety profile, supporting its role as an effective therapeutic option for comprehensive management of T2DM with comorbid obesity.",
-  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982893/",
-  "pdf_object_key": "paper-assets/d93e9a5b-ccfd-4beb-bb50-9990b9176da3/content/content.pdf",
-  "xml_object_key": null,
+  "journal": null,
+  "publication_date": null,
+  "source_basis": "full_text",
   "fetch_status": "full_text_ready",
-  "provider": "pmc",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982893/",
+  "pdf_object_key": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3/content/content.pdf",
+  "provider": "local_paper_assets",
   "provider_payload_ref": {
     "pmcid": "PMC12982893",
     "mapping": {
@@ -34,6 +41,10 @@
         }
       ]
     },
-    "fallback_reason": null
+    "fallback_reason": null,
+    "content_acquisition": {
+      "mode": "reuse_existing_full_text_asset",
+      "reused_pdf_object_key": "d93e9a5b-ccfd-4beb-bb50-9990b9176da3/content/content.pdf"
+    }
   }
 }

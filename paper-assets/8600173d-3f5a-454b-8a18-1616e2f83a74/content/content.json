@@ -1,12 +1,19 @@
 {
   "paper_id": "8600173d-3f5a-454b-8a18-1616e2f83a74",
-  "source_basis": "full_text",
+  "source_id": null,
+  "source": "local_paper_assets",
+  "pmid": null,
+  "pmcid": null,
+  "doi": null,
+  "title": "Local paper asset 8600173d-3f5a-454b-8a18-1616e2f83a74",
   "abstract_text": "While the relationship between genital hygiene practices and infection risk has been well-documented in various clinical settings, limited attention has been paid to preventive strategies specifically targeting male heart failure patients on dapagliflozin. This study aims to evaluate the impact of post-urination external genital cleaning on dapagliflozin medication adherence in male heart failure patients.\nA multicenter, randomized, single-blind, parallel-controlled study was conducted with 1337 male heart failure patients on dapagliflozin therapy. The test group performed simple external genital cleaning post-urination, while the control group maintained routine care. Primary outcomes included genital fungal infection incidence, medication-related concerns, belief intensity, and medication adherence, assessed over a 1-year period. The test group demonstrated significantly lower rates of genital fungal infections compared to controls (0.75% vs. 3.14%, P = 0.002). Additionally, the test group showed higher dapagliflozin adherence rates (72.75% vs. 63.23%, P < 0.001).\nPost-urination external genital cleaning significantly improves dapagliflozin medication adherence in male heart failure patients.",
-  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12802190/",
-  "pdf_object_key": "paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/content/content.pdf",
-  "xml_object_key": null,
+  "journal": null,
+  "publication_date": null,
+  "source_basis": "full_text",
   "fetch_status": "full_text_ready",
-  "provider": "pmc",
+  "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12802190/",
+  "pdf_object_key": "8600173d-3f5a-454b-8a18-1616e2f83a74/content/content.pdf",
+  "provider": "local_paper_assets",
   "provider_payload_ref": {
     "pmcid": "PMC12802190",
     "mapping": {
@@ -34,6 +41,10 @@
         }
       ]
     },
-    "fallback_reason": null
+    "fallback_reason": null,
+    "content_acquisition": {
+      "mode": "reuse_existing_full_text_asset",
+      "reused_pdf_object_key": "8600173d-3f5a-454b-8a18-1616e2f83a74/content/content.pdf"
+    }
   }
 }

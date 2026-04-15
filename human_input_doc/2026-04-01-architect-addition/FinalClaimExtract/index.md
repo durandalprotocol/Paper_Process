@@ -7,14 +7,17 @@ stage_type: stage
 main_semantic: FinalClaimExtract
 sub_semantic: Index
 outputs:
+  - paper_profiles_document_typing
   - entity_registry_claim_normalization
+  - context_claims_reference_context
+  - context_evidences_reference_context
   - final_claims_semantic_deduplication
   - final_evidences_semantic_deduplication
 ---
 
 # FinalClaimExtract：最终论点提取
 
-`FinalClaimExtract` 负责把统一 chunk 输入层转成可审核、可去重、可建图的最终论点层。它主消费 `fused_chunks`，旁路消费 clean table/image 与 cross-source flags，用于补证据、纠偏和严格回链。
+`FinalClaimExtract` 负责把 `fused_chunks_chunk_fusion` 输入层转成可审核、可去重、可建图的最终论点层。它主消费 `fused_chunks_chunk_fusion`，旁路消费 `clean_tables_table_structuring / clean_images_image_understanding / cross_source_flags_cross_source_validation`，用于补证据、纠偏和严格回链。
 
 ## 本阶段包含的文档
 
@@ -28,16 +31,16 @@ outputs:
 ## 阶段职责
 
 - 宽口径召回高价值 claim/evidence/entity
-- 主消费 `fused_chunks`，旁路消费清洗后的 table / image provenance
+- 主消费 `fused_chunks_chunk_fusion`，旁路消费 `clean_tables_table_structuring / clean_images_image_understanding` provenance
 - 用向量聚类与 coverage gap 回补漏召回
 - 归并并精炼多路召回结果
 - 规范化 claim 与 entity
-- 通过审核形成 reviewed 层
+- 通过审核形成 `reviewed_claims_review_application / reviewed_evidences_review_application`
 - 做最后一轮语义去重并保留 lineage
 
 ## 对象生命周期
 
-本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `entity_registry_claim_normalization`、`final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`，其余中间对象也统一以《对象周期表》为准。
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与失败/阻断记录约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `paper_profiles_document_typing`、`entity_registry_claim_normalization`、`context_claims_reference_context`、`context_evidences_reference_context`、`final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`，其余中间对象也统一以《对象周期表》为准。
 
 ## 正式传递原则
 
@@ -49,7 +52,7 @@ outputs:
 
 ## 放行条件
 
-- 所有 active final claim 都可回链到 evidence、chunk lineage 与 canonical text/table/image provenance，且正式 evidence 层必须保留足够的 `exact_quote / location / provenance_refs`
+- 所有 active `final_claims_semantic_deduplication` 记录都可回链到 `final_evidences_semantic_deduplication`、chunk lineage 与 canonical text/table/image provenance，且 `final_evidences_semantic_deduplication` 必须保留足够的 `exact_quote / location / provenance_refs`
 - review 已完成且无关键 blocked 项
 - dedup 后的 active 集合与 dedup log 一致
 

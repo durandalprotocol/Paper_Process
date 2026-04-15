@@ -12,7 +12,7 @@ sub_semantic: CrossPaperRelationJudgement
 
 ## 模块定位
 
-`CrossPaperRelationJudgement` 负责把不同论文中的 final claim 对做跨论文关系判定，输出 AGREE / CONTRADICT / REFINE / INDEPENDENT。这一层是系统跨论文价值的核心。
+`CrossPaperRelationJudgement` 负责把不同论文中的 `final_claims_semantic_deduplication` 对做跨论文关系判定，输出 AGREE / CONTRADICT / REFINE / INDEPENDENT。这一层是系统跨论文价值的核心。
 
 本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；claim 对统一使用 `claim_a_id / claim_b_id`，关系标签统一使用 `relation`。
 
@@ -88,7 +88,7 @@ final_claims_semantic_deduplication + claim_vectors_embedding_cluster_recall + g
 
 ## 失败处理与恢复
 
-- L2 无法判断：允许落 `INDEPENDENT` 之前必须有不确定标记，不可静默保守化
+- L2 无法判断：必须记录 `cannot_judge` 或等价失败轨迹，不得把未完成判断写成 `INDEPENDENT`
 - 某批 pair 失败：允许局部重试，不得把整轮关系层置空
 
 ## 下游消费者
@@ -102,7 +102,7 @@ final_claims_semantic_deduplication + claim_vectors_embedding_cluster_recall + g
 
 - 不能把高相似、实则矛盾的 pair 粗暴判成 AGREE
 - explanation 必须可读、可复核，不是模板废话
-- cross-paper relation 数量不能退化到几乎没有跨论文边
+- 若 cross-paper relation 数量降到几乎没有跨论文边，应视为关系构建失败并直接阻断
 
 ## authority 来源
 
@@ -123,7 +123,7 @@ final_claims_semantic_deduplication + claim_vectors_embedding_cluster_recall + g
 
 ## 恢复语义细化
 
-- final claim 向量或候选 pair 集变化后，cross-paper relation 必须整体重判受影响 pair。
+- `final_claims_semantic_deduplication` 向量或候选 pair 集变化后，cross-paper relation 必须整体重判受影响 pair。
 - `CrossPaperRelationJudgement` 结果变化会直接使 `ConfidencePropagation/FeedbackOrchestration/ClaimClusterBuilding/ControversyReportWriting` 失效。
 
 

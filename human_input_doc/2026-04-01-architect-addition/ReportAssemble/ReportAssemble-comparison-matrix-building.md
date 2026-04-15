@@ -81,7 +81,7 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 
 ## 失败处理与恢复
 
-- 若 cluster 层退化，矩阵仍可生成，但必须打 `matrix_degraded`
+- 若 cluster 层未完成，矩阵构建必须记录 `matrix_build_blocked`，不得生成伪完整 matrix
 - 若某单元格无法判定 stance，不得随意填支持，应显式标记 unknown / --
 
 ## 下游消费者

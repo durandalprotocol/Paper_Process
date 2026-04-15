@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import re
 from typing import Any
 from uuid import uuid4
 
@@ -383,7 +384,30 @@ def _claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
         return "guideline_context"
     if any(
         token in lowered
-        for token in ("should", "target", "goal", "individualized", "personalized")
+        for token in (
+            "guidelines recommend",
+            "guideline recommends",
+            "current recommendations indicate",
+            "ada has advised",
+            "medical societies",
+            "skyler et al",
+        )
+    ):
+        return "guideline_context"
+    if any(
+        token in lowered
+        for token in (
+            "should",
+            "recommended",
+            "recommend",
+            "must",
+            "consideration should",
+            "clinicians should",
+            "future research should",
+            "appropriate for patients",
+            "goals should",
+            "targets should",
+        )
     ):
         return "recommendation"
     if any(
@@ -485,13 +509,7 @@ def _claim_family_id(claim_text: str) -> str:
 def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
     claim_text = str(normalized.get("claim_text") or "")
     publishability = assess_claim_text_publishability(claim_text)
-    sentence_boundary_count = len(
-        [
-            item
-            for item in claim_text.replace("?", ".").replace("!", ".").split(".")
-            if item.strip()
-        ]
-    )
+    sentence_boundary_count = _sentence_boundary_count(claim_text)
     citation_marker_count = claim_text.count("[") + claim_text.count(") ")
     heuristic_non_atomic = (
         (len(claim_text) > 320 and sentence_boundary_count > 1)
@@ -524,6 +542,16 @@ def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
             "publishability": publishability,
         },
     }
+
+
+def _sentence_boundary_count(claim_text: str) -> int:
+    text = " ".join(str(claim_text or "").split())
+    if not text:
+        return 0
+    boundaries = [
+        item for item in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text) if item.strip()
+    ]
+    return max(1, len(boundaries))
 
 
 def _transformation_actions(normalized: dict[str, Any]) -> list[dict[str, Any]]:

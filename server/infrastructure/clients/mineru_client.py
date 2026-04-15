@@ -182,8 +182,8 @@ class LocalMineruBundleClient:
         structured_files: dict[str, object],
         parse_root: Path,
     ) -> dict[str, object]:
-        return {
-            "parse_provider": "mineru",
+        payload = {
+            "parse_provider": str(manifest.get("parse_provider") or "mineru"),
             "parse_task_id": cls._string_or_none(manifest.get("parse_task_id")),
             "parse_batch_id": cls._string_or_none(manifest.get("parse_batch_id")),
             "parse_markdown_ready": bool(parse_root.joinpath("full.md").exists()),
@@ -198,6 +198,10 @@ class LocalMineruBundleClient:
             "block_object_count": cls._count_blocks(parse_root),
             "manifest_complete": True,
         }
+        stub_kind = cls._string_or_none(manifest.get("stub_kind"))
+        if stub_kind:
+            payload["stub_kind"] = stub_kind
+        return payload
 
     @staticmethod
     def _structured_file_index(files: list[str]) -> dict[str, object]:

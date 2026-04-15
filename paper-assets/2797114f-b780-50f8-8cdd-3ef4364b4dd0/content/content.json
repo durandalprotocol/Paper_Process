@@ -1,0 +1,66 @@
+{
+  "paper_id": "2797114f-b780-50f8-8cdd-3ef4364b4dd0",
+  "source_id": "31690574",
+  "source": "pubmed",
+  "pmid": "31690574",
+  "pmcid": null,
+  "doi": "10.1136/bmj.l5887",
+  "title": "Benefits and harms of intensive glycemic control in patients with type 2 diabetes.",
+  "abstract_text": "Diabetes is a major and costly health concern worldwide, with high morbidity, disability, mortality, and impaired quality of life. The vast majority of people living with diabetes have type 2 diabetes. Historically, the main strategy to reduce complications of type 2 diabetes has been intensive glycemic control. However, the body of evidence shows no meaningful benefit of intensive (compared with moderate) glycemic control for microvascular and macrovascular outcomes important to patients, with the exception of reduced rates of non-fatal myocardial infarction. Intensive glycemic control does, however, increase the risk of severe hypoglycemia and incurs additional burden by way of polypharmacy, side effects, and cost. Additionally, data from cardiovascular outcomes trials showed that cardiovascular, kidney, and mortality outcomes may be improved with use of specific classes of glucose lowering drugs largely independently of their glycemic effects. Therefore, delivering evidence based, patient centered care to people with type 2 diabetes requires a paradigm shift and departure from the predominantly glucocentric view of diabetes management. Instead of prioritizing intensive glycemic control, the focus needs to be on ensuring access to adequate diabetes care, aligning glycemic targets to patients' goals and situations, minimizing short term and long term complications, reducing the burden of treatment, and improving quality of life.",
+  "journal": "BMJ (Clinical research ed.)",
+  "publication_date": "2019 Nov 5",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "31690574",
+    "pmcid": null,
+    "doi": "10.1136/bmj.l5887",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": null,
+      "attempted_ids": {
+        "pmid": "31690574",
+        "pmcid": null,
+        "doi": "10.1136/bmj.l5887"
+      },
+      "fallback_reason": "pmc_mapping_missing",
+      "mapping": {
+        "pmid": 31690574,
+        "requested-id": "31690574",
+        "status": "error",
+        "errmsg": "Identifier not found in PMC"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

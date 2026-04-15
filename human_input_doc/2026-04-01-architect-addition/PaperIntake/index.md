@@ -41,7 +41,7 @@ outputs:
 
 ## 对象生命周期
 
-本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `papers_paper_retrieval`、`run_paper_links_paper_retrieval`、`paper_contents_content_acquisition`。
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与失败/阻断记录约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `papers_paper_retrieval`、`run_paper_links_paper_retrieval`、`paper_contents_content_acquisition`。
 
 ## 正式传递原则
 

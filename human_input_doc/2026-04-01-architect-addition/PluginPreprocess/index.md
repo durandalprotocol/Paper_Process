@@ -22,17 +22,17 @@ outputs:
 
 ## 阶段职责
 
-- 校验 PDF / parse bundle / manifest 完整性
+- 校验 PDF / 被数据库索引的 parse 大对象资产 / manifest 完整性
 - 把解析前输入面统一到稳定形态
 - 显式记录 reuse / rerun / blocked 决策
 - 防止把文件系统里的脏状态直接推给 parser
 
 ## 阶段输入
 
-- `papers`
+- `papers_paper_retrieval`
 - `paper_contents_content_acquisition`
 - `paper_parses_mineru_structured_extraction`
-- 文件系统中的 PDF 与历史 parse bundle
+- 文件系统中的 PDF 与历史 parse 大对象资产
 
 ## 阶段输出
 
@@ -42,7 +42,7 @@ outputs:
 
 ## 对象生命周期
 
-本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `plugin_prepared_assets_asset_normalization`、`plugin_preprocess_jobs_asset_normalization`、`parse_input_manifests_asset_normalization`。
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与失败/阻断记录约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `plugin_prepared_assets_asset_normalization`、`plugin_preprocess_jobs_asset_normalization`、`parse_input_manifests_asset_normalization`。
 
 ## 正式传递原则
 

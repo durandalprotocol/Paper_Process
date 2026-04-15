@@ -12,7 +12,7 @@ sub_semantic: GraphConstruction
 
 ## 模块定位
 
-`GraphConstruction` 负责把 dedup 后 final claim 层、final evidence 层和正式 entity registry 层装配成正式图结构。它不做复杂语义推理，而是完成节点、边、边权基础构建，为 `CrossPaperRelationJudgement/ConfidencePropagation` 提供可运算图。
+`GraphConstruction` 负责把 dedup 后 `final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication` 和正式 `entity_registry_claim_normalization` 装配成正式图结构。它不做复杂语义推理，而是完成节点、边、边权基础构建，为 `CrossPaperRelationJudgement/ConfidencePropagation` 提供可运算图。
 
 本文中的共享字段主名统一以 [共享语义契约](../shared-semantics.md) 为准；图节点引用上游对象统一使用 `ref_id`，图边统一使用 `source_id / target_id`。
 
@@ -84,7 +84,7 @@ final_claims_semantic_deduplication + final_evidences_semantic_deduplication + e
 
 ## 失败处理与恢复
 
-- 若 final claims 不完整，`GraphConstruction` 不应静默建残图
+- 若 `final_claims_semantic_deduplication` 不完整，`GraphConstruction` 不应静默建残图
 - 某类 edge 无法生成时应显式标记，而不是默认无边
 
 ## 下游消费者
@@ -116,7 +116,7 @@ final_claims_semantic_deduplication + final_evidences_semantic_deduplication + e
 
 ## 恢复语义细化
 
-- final claim、final evidence、entity registry 任一变化都会使对应 graph nodes/edges 失效。
+- `final_claims_semantic_deduplication`、`final_evidences_semantic_deduplication`、`entity_registry_claim_normalization` 任一变化都会使对应 graph nodes/edges 失效。
 - graph rebuild 应以 run 为单位整体覆盖，不建议在旧图上局部 patch 边集合。
 
 

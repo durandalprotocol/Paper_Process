@@ -88,7 +88,7 @@ claim_clusters_claim_cluster_building + final_claims_semantic_deduplication + fi
 
 ## 失败处理与恢复
 
-- 若 L2 无法生成高质量 representative，可退回为簇内最优原始 claim，但必须打 `representative_fallback`
+- 若 L2 无法生成高质量 representative，必须记录 `representative_generation_failed`，不得把簇内原始 claim 直接冒充 representative
 - 不得输出章节名、元数据或垃圾标签作为 representative claim
 
 ## 下游消费者

@@ -82,8 +82,8 @@ intra_clusters_embedding_cluster_recall + raw_claims_wide_recall + evidence_cand
 
 ## 失败处理与恢复
 
-- 某 cluster 无法 merge：允许回退为单 claim passthrough，但必须标记 `merge_unresolved`
-- recall 补充材料不足：允许保守 merge，不得强行编造统一说法
+- 某 cluster 无法 merge：标记 `merge_unresolved` 并停止输出统一 merge 结果，不得把未确认 cluster 写成单条完成 claim
+- recall 补充材料不足：该 merge 单元保持未完成状态，不得强行编造统一说法
 
 ## 下游消费者
 

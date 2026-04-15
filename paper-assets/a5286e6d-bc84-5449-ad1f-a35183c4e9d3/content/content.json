@@ -1,0 +1,66 @@
+{
+  "paper_id": "a5286e6d-bc84-5449-ad1f-a35183c4e9d3",
+  "source_id": "32139381",
+  "source": "local_paper_assets",
+  "pmid": "32139381",
+  "pmcid": "PMC7171937",
+  "doi": "10.2337/dc19-1745",
+  "title": "Efficacy and Safety of Liraglutide 3.0 mg in Individuals With Overweight or Obesity and Type 2 Diabetes Treated With Basal Insulin: The SCALE Insulin Randomized Controlled Trial.",
+  "abstract_text": "Most individuals with type 2 diabetes also have obesity, and treatment with some diabetes medications, including insulin, can cause further weight gain. No approved chronic weight management medications have been prospectively investigated in individuals with overweight or obesity and insulin-treated type 2 diabetes. The primary objective of this study was to assess the effect of liraglutide 3.0 mg versus placebo on weight loss in this population. Satiety and Clinical Adiposity-Liraglutide Evidence (SCALE) Insulin was a 56-week, randomized, double-blind, placebo-controlled, multinational, multicenter trial in individuals with overweight or obesity and type 2 diabetes treated with basal insulin and &#x2264;2 oral antidiabetic drugs. Individuals were randomized to liraglutide 3.0 mg ( n = 198) or placebo ( n = 198), combined with intensive behavioral therapy (IBT). At 56 weeks, mean weight change was -5.8% for liraglutide 3.0 mg versus -1.5% with placebo (estimated treatment difference -4.3% [95% CI -5.5; -3.2]; P &lt; 0.0001). With liraglutide 3.0 mg, 51.8% of individuals achieved &#x2265;5% weight loss versus 24.0% with placebo (odds ratio 3.41 [95% CI 2.19; 5.31]; P &lt; 0.0001). Liraglutide 3.0 mg was associated with significantly greater reductions in mean HbA 1c and mean daytime glucose values and less need for insulin versus placebo, despite a treat-to-glycemic-target protocol. More hypoglycemic events were observed with placebo than liraglutide 3.0 mg. No new safety or tolerability issues were observed. In individuals with overweight or obesity and insulin-treated type 2 diabetes, liraglutide 3.0 mg as an adjunct to IBT was superior to placebo regarding weight loss and improved glycemic control despite lower doses of basal insulin and without increases in hypoglycemic events.",
+  "journal": "Diabetes care",
+  "publication_date": "2020 May",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "32139381",
+    "pmcid": "PMC7171937",
+    "doi": "10.2337/dc19-1745",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": "PMC7171937",
+      "attempted_ids": {
+        "pmid": "32139381",
+        "pmcid": "PMC7171937",
+        "doi": "10.2337/dc19-1745"
+      },
+      "fallback_reason": "pmc_pdf_fetch_failed:URLError",
+      "mapping": {
+        "mapping": {
+          "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>"
+        },
+        "pdf_fetch_error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

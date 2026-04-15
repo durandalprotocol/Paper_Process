@@ -1,0 +1,69 @@
+{
+  "paper_id": "4df1867e-f677-5bb2-b52a-73523ffa27d6",
+  "source_id": "36873813",
+  "source": "pubmed",
+  "pmid": "36873813",
+  "pmcid": "PMC9984264",
+  "doi": "10.1155/2023/8818502",
+  "title": "Effect of Intensive Glycemic Control on Myocardial Infarction Outcome in Patients with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis.",
+  "abstract_text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes is still unclear. The purpose of this study was to conduct a systematic review and meta-analysis of relevant RCTs. We performed a systematic review of randomized clinical trials (RCTS) and observational studies relevant to this study question. We searched the PubMed and Cochrane databases until June 2022. We included data on 14 RCTs and 144,334 patients, all of whom had type 2 diabetes. When all studies were considered, intensive glucose-lowering treatment significantly reduced the incidence of MI compared with conventional therapy and the total OR value is 0.90 (CI 0.84, 0.97; P = 0.004) when considering all the studies. When the target value of intensive glucose-lowering treatment was considered as HbA1c decrease of more than 0.5%, there was no significant protective effect on MI, the total OR value is 0.88 (CI 0.81, 0.96; P = 0.003). When considering all available RCTS, the intensive glucose-lowering treatment group had a protective effect for MACE compared to the conventional treatment group, and the total OR value is 0.92 (CI 0.88, 0.96; P &lt; 0.00001). In the available RCTs, for the patients with a history of prior CAD, the total OR value is 0.94 (CI 0.89, 0.99; P = 0.002). And there was no difference in the incidence of hypoglycemic events between the intensive and conservative treatment groups. Our data support the positive protective effect of glucose-lowering therapy on MI in patients with T2DM, but there is no significant effect of intensive glucose-lowering. In addition, we found no greater protective effect of enhanced glucose control in the HbA1c reduction of more than 0.5%, and no difference in the incidence of adverse events compared with the HbA1c reduction of less than 0.5%.",
+  "journal": "Journal of diabetes research",
+  "publication_date": "2023",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "36873813",
+    "pmcid": "PMC9984264",
+    "doi": "10.1155/2023/8818502",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": "PMC9984264",
+      "attempted_ids": {
+        "pmid": "36873813",
+        "pmcid": "PMC9984264",
+        "doi": "10.1155/2023/8818502"
+      },
+      "fallback_reason": "pmc_pdf_fetch_failed:ValueError",
+      "mapping": {
+        "mapping": {
+          "doi": "10.1155/2023/8818502",
+          "pmcid": "PMC9984264",
+          "pmid": 36873813,
+          "requested-id": "PMC9984264"
+        },
+        "pdf_fetch_error": "PMC PDF response was not a PDF (content-type=text/html; charset=utf-8, url=https://pmc.ncbi.nlm.nih.gov/articles/PMC9984264/pdf/JDR2023-8818502.pdf)"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

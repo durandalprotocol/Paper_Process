@@ -1,0 +1,25 @@
+{
+  "paper_id": "baec5733-de61-5821-ae56-b1b78bafe7ae",
+  "source_id": "35477454",
+  "source": "local_paper_assets",
+  "pmid": "35477454",
+  "pmcid": "PMC9047276",
+  "doi": "10.1186/s12933-022-01496-7",
+  "title": "Heterogeneous treatment effects of intensive glycemic control on major adverse cardiovascular events in the ACCORD and VADT trials: a machine-learning analysis.",
+  "abstract_text": "BACKGROUND: Evidence to guide type 2 diabetes treatment individualization is limited. We evaluated heterogeneous treatment effects (HTE) of intensive glycemic control in type 2 diabetes patients on major adverse cardiovascular events (MACE) in the Action to Control Cardiovascular Risk in Diabetes Study (ACCORD) and the Veterans Affairs Diabetes Trial (VADT).\n\nMETHODS: Causal forests machine learning analysis was performed using pooled individual data from two randomized trials (n = 12,042) to identify HTE of intensive versus standard glycemic control on MACE in patients with type 2 diabetes. We used variable prioritization from causal forests to build a summary decision tree and examined the risk difference of MACE between treatment arms in the resulting subgroups.\n\nRESULTS: A summary decision tree used five variables (hemoglobin glycation index, estimated glomerular filtration rate, fasting glucose, age, and body mass index) to define eight subgroups in which risk differences of MACE ranged from - 5.1% (95% CI - 8.7, - 1.5) to 3.1% (95% CI 0.2, 6.0) (negative values represent lower MACE associated with intensive glycemic control). Intensive glycemic control was associated with lower MACE in pooled study data in subgroups with low (- 4.2% [95% CI - 8.1, - 1.0]), intermediate (- 5.1% [95% CI - 8.7, - 1.5]), and high (- 4.3% [95% CI - 7.7, - 1.0]) MACE rates with consistent directions of effect in ACCORD and VADT alone.\n\nCONCLUSIONS: This data-driven analysis provides evidence supporting the diabetes treatment guideline recommendation of intensive glucose lowering in diabetes patients with low cardiovascular risk and additionally suggests potential benefits of intensive glycemic control in some individuals at higher cardiovascular risk.",
+  "journal": "Cardiovascular diabetology",
+  "publication_date": "2022",
+  "source_basis": "full_text",
+  "fetch_status": "full_text_ready",
+  "oa_url": "https://link.springer.com/article/10.1186/s12933-022-01496-7?error=cookies_not_supported&code=0ae01ab2-6b22-4f04-a4f6-1a514e689012",
+  "pdf_object_key": "baec5733-de61-5821-ae56-b1b78bafe7ae/content/content.pdf",
+  "provider": "open_access_pdf",
+  "provider_payload_ref": {
+    "pmid": "35477454",
+    "topic": "t2dm-glycemic-target-controversy",
+    "content_acquisition": {
+      "mode": "reuse_existing_full_text_asset",
+      "reused_pdf_object_key": "baec5733-de61-5821-ae56-b1b78bafe7ae/content/content.pdf"
+    }
+  }
+}

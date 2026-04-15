@@ -106,7 +106,7 @@ canonical_text_nodes_physical_splitting[]
 ## 失败处理与恢复
 
 - 单 node L1 失败：允许 node 级重试
-- 多次失败后可标记 `quality_flags += ["cleaning_failed"]`，但不得装作正常 clean text
+- 多次失败后必须显式记录 `cleaning_failed`，且该 node 不得写成成功完成的 clean text
 - 若 section_type 无法判定，应显式落 `OTHER`，而不是伪装成 RESULTS
 
 ## 下游消费者
@@ -142,4 +142,4 @@ canonical_text_nodes_physical_splitting[]
 
 - 单个文本节点清洗失败允许 node 级重试。
 - 若 section_type 或 analytical_value 规则整体变化，应对同一 paper 全量重跑 `TextCleaning`，不要只局部修补少数节点。
-- `TextCleaning` 结果变化后，`ChunkFusion` 的 `fused_chunks` 必须重建。
+- `TextCleaning` 结果变化后，`fused_chunks_chunk_fusion` 必须重建。

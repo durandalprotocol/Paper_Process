@@ -81,7 +81,7 @@
 - 未覆盖：不证明正向 relation 语义质量。
 
 ## 7. commit 记录
-- `4b43cd2` — `Restore live L2 relation judgement main path`
+- `5753de4` — `Restore live L2 relation judgement main path`
 
 ## 8. 已解决的 blocking issues
 - `A4-B3`

@@ -73,7 +73,7 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
   -> fused_chunks_chunk_fusion[]
 ```
 
-`fused_chunks_chunk_fusion[]` 是整个后续分析阶段的统一主消费对象。FinalClaimExtract 默认不再直接读 `full.md`，而是主读 chunk、旁路回到 clean table/image provenance。
+`fused_chunks_chunk_fusion[]` 是整个后续分析阶段的统一主消费对象。`FinalClaimExtract` 默认不再直接读 `full.md`，而是主读 `fused_chunks_chunk_fusion`、旁路回到 `clean_tables_table_structuring` / `clean_images_image_understanding` provenance。
 
 ## 数据库写入
 
@@ -101,7 +101,7 @@ clean_texts_text_cleaning + clean_tables_table_structuring + clean_images_image_
 ## 幂等设计
 
 - 唯一键建议：`(run_id, paper_id, chunk_order)`
-- 同一 paper 重跑时整体覆盖该 paper 的 fused chunks
+- 同一 paper 重跑时整体覆盖该 paper 的 `fused_chunks_chunk_fusion`
 - 不允许在旧 chunk 后继续 append 新 chunk
 
 ## 失败处理与恢复

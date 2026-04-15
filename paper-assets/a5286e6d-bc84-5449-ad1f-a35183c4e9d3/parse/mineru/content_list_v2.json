@@ -1,0 +1,36 @@
+[
+  [
+    {
+      "type": "title",
+      "bbox": [
+        0,
+        0,
+        1000,
+        120
+      ],
+      "content": {
+        "title_content": [
+          {
+            "content": "Abstract-only paper a5286e6d-bc84-5449-ad1f-a35183c4e9d3"
+          }
+        ]
+      }
+    },
+    {
+      "type": "paragraph",
+      "bbox": [
+        0,
+        140,
+        1000,
+        820
+      ],
+      "content": {
+        "paragraph_content": [
+          {
+            "content": "Most individuals with type 2 diabetes also have obesity, and treatment with some diabetes medications, including insulin, can cause further weight gain. No approved chronic weight management medications have been prospectively investigated in individuals with overweight or obesity and insulin-treated type 2 diabetes. The primary objective of this study was to assess the effect of liraglutide 3.0 mg versus placebo on weight loss in this population. Satiety and Clinical Adiposity-Liraglutide Evidence (SCALE) Insulin was a 56-week, randomized, double-blind, placebo-controlled, multinational, multicenter trial in individuals with overweight or obesity and type 2 diabetes treated with basal insulin and &#x2264;2 oral antidiabetic drugs. Individuals were randomized to liraglutide 3.0 mg ( n = 198) or placebo ( n = 198), combined with intensive behavioral therapy (IBT). At 56 weeks, mean weight change was -5.8% for liraglutide 3.0 mg versus -1.5% with placebo (estimated treatment difference -4.3% [95% CI -5.5; -3.2]; P &lt; 0.0001). With liraglutide 3.0 mg, 51.8% of individuals achieved &#x2265;5% weight loss versus 24.0% with placebo (odds ratio 3.41 [95% CI 2.19; 5.31]; P &lt; 0.0001). Liraglutide 3.0 mg was associated with significantly greater reductions in mean HbA 1c and mean daytime glucose values and less need for insulin versus placebo, despite a treat-to-glycemic-target protocol. More hypoglycemic events were observed with placebo than liraglutide 3.0 mg. No new safety or tolerability issues were observed. In individuals with overweight or obesity and insulin-treated type 2 diabetes, liraglutide 3.0 mg as an adjunct to IBT was superior to placebo regarding weight loss and improved glycemic control despite lower doses of basal insulin and without increases in hypoglycemic events."
+          }
+        ]
+      }
+    }
+  ]
+]

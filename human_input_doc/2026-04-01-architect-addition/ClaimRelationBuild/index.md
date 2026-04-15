@@ -27,14 +27,14 @@ outputs:
 
 ## 阶段职责
 
-- 基于 dedup 后 final claims / evidences / entity registry 构建正式图
+- 基于 dedup 后 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication / entity_registry_claim_normalization` 构建正式图
 - 对跨论文 support / contradiction / overlap 做精判
 - 传播可解释 confidence
 - 发现 coverage gap 与结构性空洞并回流提取阶段
 
 ## 对象生命周期
 
-本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与 `degraded` 约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `graph_nodes_graph_construction`、`graph_edges_graph_construction`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`feedback_tasks_feedback_orchestration`。
+本阶段对象的正式命名、对象生命周期与相关阶段统一以 [对象周期表](../object-lifecycle-table.md) 为准；共享字段主名、`active/current` 语义与失败/阻断记录约束统一以 [共享语义契约](../shared-semantics.md) 为准；本阶段重点对象为 `graph_nodes_graph_construction`、`graph_edges_graph_construction`、`cross_paper_relations_cross_paper_relation_judgement`、`confidence_scores_confidence_propagation`、`feedback_tasks_feedback_orchestration`。
 
 ## 正式传递原则
 
@@ -47,7 +47,7 @@ outputs:
 
 - 图节点、图边、关系、confidence 已形成一致的正式数据面
 - 关键 feedback 决策已显式记录
-- 不存在图层与 final claim 层数量或 active 状态对不上的情况
+- 不存在图层与 `final_claims_semantic_deduplication` 数量或 active 状态对不上的情况
 
 ## authority 来源
 

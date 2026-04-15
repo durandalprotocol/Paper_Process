@@ -73,7 +73,7 @@ InputPaperSelection
 ```text
 papers_paper_retrieval + run_paper_links_paper_retrieval
   -> pmc mapping
-  -> pdf fetch or abstract fallback
+  -> pdf fetch or abstract_only path
   -> paper_contents_content_acquisition
   -> run_paper_links_paper_retrieval.source_basis/content_status update
 ```
@@ -96,7 +96,7 @@ papers_paper_retrieval + run_paper_links_paper_retrieval
 
 ## 失败处理与恢复
 
-- PMC mapping 失败：保留 `abstract_only_ready`，并显式写入 `fallback_reason`
+- PMC mapping 失败：保留 `abstract_only_ready`，并显式写入 `status_reason`
 - PDF 下载失败：不得标为 `full_text_ready`
 - 资产文件写入失败：数据库不能先标成功再补写文件
 - 已有 `pdf_object_key` 但文件实际缺失：标记 `content_artifact_missing` 并要求重新抓取
@@ -114,7 +114,7 @@ papers_paper_retrieval + run_paper_links_paper_retrieval
 
 - 每篇 paper 必须明确属于 `full_text` 或 `abstract_only`，不得状态模糊
 - 全文路径必须真实可读，不能只在 DB 里挂一个无效路径
-- fallback 必须可解释，不能把 provider 异常伪装成“论文本来就只有摘要”
+- `abstract_only` 路径必须可解释，不能把 provider 异常伪装成“论文本来就只有摘要”
 
 ## failure_conditions
 

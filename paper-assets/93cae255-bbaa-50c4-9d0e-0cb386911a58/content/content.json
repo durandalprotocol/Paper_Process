@@ -1,0 +1,69 @@
+{
+  "paper_id": "93cae255-bbaa-50c4-9d0e-0cb386911a58",
+  "source_id": "31166153",
+  "source": "pubmed",
+  "pmid": "31166153",
+  "pmcid": "PMC6645638",
+  "doi": "10.1161/JAHA.119.012356",
+  "title": "Glycemic Control, Preexisting Cardiovascular Disease, and Risk of Major Cardiovascular Events in Patients with Type 2 Diabetes Mellitus: Systematic Review With Meta-Analysis of Cardiovascular Outcome Trials and Intensive Glucose Control Trials.",
+  "abstract_text": "Background The value of glycemic control and preexisting cardiovascular disease in determining the risk of major cardiovascular events (MACE) in type 2 diabetes mellitus is uncertain. Intensive glucose control trials suggest that the 9% lower risk of MACE associated with intensive glycemic control, as compared with conventional glycemic control, is only driven by patients with type 2 diabetes mellitus without cardiovascular disease at baseline. Methods and Results We did a meta-analysis of cardiovascular outcome trials dividing patients with or without preexisting cardiovascular disease; we found that the lower risk of MACE is confined to patients with cardiovascular disease at baseline. Compared with placebo, the use of both glucagon-like peptide-1 receptor agonists and sodium-glucose cotransporter-2 inhibitors was associated with a significant 14% lower MACE risk in patients with preexisting cardiovascular disease and with a nonsignificant 2% higher MACE risk in those without preexisting cardiovascular disease ( P for interaction=0.021). The meta-regression analysis of all 12 trials demonstrated a significant ( P=0.002) association between reductions of glycated hemoglobin in glycated hemoglobin A 1C . Accordingly, the reduction of MACE expected if all cardiovascular outcome trials had achieved a 0.9% glycated hemoglobin reduction would have been 33%. Routine clinical care data complement the results of cardiovascular outcome trials but with some differences: the lower risk of MACE with sodium-glucose cotransporter-2 inhibitor use is evident in patients with type 2 diabetes mellitus with or without preexisting cardiovascular disease. Conclusions Sodium-glucose cotransporter-2 inhibitors and glucagon-like peptide-1 receptor agonists should be included in the therapeutic plan of patients with type 2 diabetes mellitus and overt cardiovascular disease, with due attention paid to improvement of glycemic control, which may amplify their benefit on MACE.",
+  "journal": "Journal of the American Heart Association",
+  "publication_date": "2019 Jun 18",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "31166153",
+    "pmcid": "PMC6645638",
+    "doi": "10.1161/JAHA.119.012356",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": "PMC6645638",
+      "attempted_ids": {
+        "pmid": "31166153",
+        "pmcid": "PMC6645638",
+        "doi": "10.1161/JAHA.119.012356"
+      },
+      "fallback_reason": "pmc_pdf_fetch_failed:HTTPError",
+      "mapping": {
+        "mapping": {
+          "doi": "10.1161/JAHA.119.012356",
+          "pmcid": "PMC6645638",
+          "pmid": 31166153,
+          "requested-id": "PMC6645638"
+        },
+        "pdf_fetch_error": "HTTP Error 404: Not Found"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "paper_id": "9fe22c43-23f9-5961-8845-3e711a23a027",
+  "source_id": "33367811",
+  "source": "local_paper_assets",
+  "pmid": "33367811",
+  "pmcid": "PMC7993576",
+  "doi": "10.1210/clinem/dgaa941",
+  "title": "Fasting Glucose Variation Predicts Microvascular Risk in ACCORD and VADT.",
+  "abstract_text": "AIMS: The association of glycemic variability with microvascular disease complications in type 2 diabetes (T2D) has been under-studied and remains unclear. We investigated this relationship using both Action to Control Cardiovascular Risk in Diabetes (ACCORD) and the Veteran Affairs Diabetes Trial (VADT).\n\nMETHODS: In ACCORD, fasting plasma glucose (FPG) was measured 1 to 3 times/year for up to 84 months in 10 251 individuals. In the VADT, FPG was measured every 3 months for up to 87 months in 1791 individuals. Variability measures included coefficient of variation (CV) and average real variability (ARV) for fasting glucose. The primary composite outcome was time to either severe nephropathy or retinopathy event and secondary outcomes included each outcome individually. To assess the association, we considered variability measures as time-dependent covariates in Cox proportional hazard models. We conducted a meta-analysis across the 2 trials to estimate the risk of fasting glucose variability as well as to assess the heterogenous effects of FPG variability across treatment arms.\n\nRESULTS: In both ACCORD and the VADT, the CV and ARV of FPG were associated with development of future microvascular outcomes even after adjusting for other risk factors, including measures of average glycemic control (ie, cumulative average of HbA1c). Meta-analyses of these 2 trials confirmed these findings and indicated FPG variation may be more harmful in those with less intensive glucose control.\n\nCONCLUSIONS: This post hoc analysis indicates that variability of FPG plays a role in, and/or is an independent and readily available marker of, development of microvascular complications in T2D.",
+  "journal": "The Journal of clinical endocrinology and metabolism",
+  "publication_date": "2021",
+  "source_basis": "abstract_only",
+  "fetch_status": "abstract_only_ready",
+  "oa_url": null,
+  "pdf_object_key": null,
+  "provider": "pubmed",
+  "provider_payload_ref": {
+    "pmid": "33367811",
+    "topic": "t2dm-glycemic-target-controversy",
+    "content_acquisition": {
+      "mode": "abstract_only_fallback",
+      "pmcid": "PMC7993576",
+      "attempted_ids": {
+        "pmid": "33367811",
+        "pmcid": "PMC7993576",
+        "doi": "10.1210/clinem/dgaa941"
+      },
+      "fallback_reason": "pmc_pdf_fetch_failed:HTTPError",
+      "mapping": {
+        "mapping": {
+          "doi": "10.1210/clinem/dgaa941",
+          "pmcid": "PMC7993576",
+          "pmid": 33367811,
+          "requested-id": "PMC7993576"
+        },
+        "pdf_fetch_error": "HTTP Error 404: Not Found"
+      },
+      "open_access_error": "ValueError:open_access_pdf_unavailable"
+    }
+  }
+}

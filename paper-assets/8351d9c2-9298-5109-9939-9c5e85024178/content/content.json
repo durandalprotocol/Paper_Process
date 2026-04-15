@@ -1,0 +1,53 @@
+{
+  "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+  "source_id": "40419975",
+  "source": "pubmed",
+  "pmid": "40419975",
+  "pmcid": "PMC12105227",
+  "doi": "10.1186/s12886-025-04139-z",
+  "title": "Effect of intensive glycemic control on the changes of diabetic retinopathy in type 2 diabetes: a prospective observational cohort study.",
+  "abstract_text": "A large body of evidence supports the long-term benefits of intensive glycemic control for patients with type 2 diabetes mellitus (T2DM). However, the relationship between intensive glycemic control and diabetic retinopathy (DR) progression in T2DM patients in the short-term remains under debate. Therefore, we investigated the effect of intensive glycemic control on DR changes in the short-term. A total of 254 patients with T2DM, all exhibition hemoglobin A 1c (HbA 1c ) levels above 7% were included in the study. We collected HbA 1c values at baseline and after 12-months. HbA 1c control classified into two categories: intensive control, targeting an HbA 1c of less than 7%, and less intensive control, targeting an HbA 1c of 7% or higher at 12-month follow-up. The severity of DR were graded based on seven-field 45&#xb0; conventional fundus photographs examinations according to the United Kingdom National Diabetic Eye Screening Program guidelines. After a one-year follow-up, 129 participants achieved a target HbA 1c of less than 7% and 125 achieved 7% or more. We found no significant difference in DR changes (incidence, progression, or regression) between two groups after adjustments for age and gender. Further adjustments for confounding factors such as body mass index (BMI), systolic blood pressure (SBP), diastolic blood pressure (DBP), diabetes duration, insulin use and baseline HbA 1c , revealed no association between intensive glycemic control and the DR changes. This prospective cohort study demonstrates that intensive glycemic control did not associated with DR changes in T2DM patients in the short term. Further research is required to ascertain the long-term effects of intensive glycemic control on DR. The trail has been registered at The UK's Clinical Study Registry ( https://www.isrctn.com ) on 2020/04/13 (ISRCTN15853192).",
+  "journal": "BMC ophthalmology",
+  "publication_date": "2025 May 26",
+  "source_basis": "full_text",
+  "fetch_status": "full_text_ready",
+  "oa_url": "https://link.springer.com/article/10.1186/s12886-025-04139-z?error=cookies_not_supported&code=82e19953-6621-496e-9667-baba221ede87",
+  "pdf_object_key": "8351d9c2-9298-5109-9939-9c5e85024178/content/content.pdf",
+  "provider": "open_access_pdf",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "40419975",
+    "pmcid": "PMC12105227",
+    "doi": "10.1186/s12886-025-04139-z",
+    "content_acquisition": {
+      "mode": "reuse_existing_full_text_asset",
+      "reused_pdf_object_key": "8351d9c2-9298-5109-9939-9c5e85024178/content/content.pdf"
+    }
+  }
+}

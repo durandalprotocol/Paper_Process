@@ -1,0 +1,2740 @@
+[
+    [
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "RESEARCH "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                97,
+                113,
+                220,
+                129
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Open Access "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                774,
+                113,
+                900,
+                130
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Efect of intensive glycemic control on the changes of diabetic retinopathy in type 2 diabetes: a prospective observational cohort study "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                148,
+                873,
+                279
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/f6b6823f3fe0dd02a45cba77d9b557369646d430d56907bae3576350408d6f90.jpg"
+                },
+                "image_caption": [],
+                "image_footnote": []
+            },
+            "bbox": [
+                853,
+                136,
+                904,
+                174
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Xinyan Wu1†, Yayi Yan1†, Yuntong Li1 , Yiran Fan1 , Lingyi Li1 , Ching-Kit Tsui1 , Kaiqun Liu1 , Xiaoling Liang1 , Wenyong Huang1* and Andina Hu1* on behalf of GDES Group "
+                    }
+                ]
+            },
+            "bbox": [
+                87,
+                288,
+                836,
+                326
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Abstract "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                100,
+                367,
+                174,
+                382
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Background A large body of evidence supports the long-term benefts of intensive glycemic control for patients with type 2 diabetes mellitus (T2DM). However, the relationship between intensive glycemic control and diabetic retinopathy (DR) progression in T2DM patients in the short-term remains under debate. Therefore, we investigated the efect of intensive glycemic control on DR changes in the short-term. "
+                    }
+                ]
+            },
+            "bbox": [
+                99,
+                386,
+                870,
+                448
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Methods A total of 254 patients with T2DM, all exhibition hemoglobin "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { A } _ { 1 \\mathsf { c } } \\left( \\mathsf { H b } \\mathsf { A } _ { 1 \\mathsf { c } } \\right)"
+                    },
+                    {
+                        "type": "text",
+                        "content": "levels above "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "were included in the study. We collected "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathrm { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "values at baseline and after 12-months. "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathrm { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "control classifed into two categories: intensive control, targeting an "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathrm { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "of less than "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\% ,"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and less intensive control, targeting an "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathrm { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "or higher at 12-month follow-up. The severity of DR were graded based on seven-feld "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "4 5 ^ { \\circ }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "conventional fundus photographs examinations according to the United Kingdom National Diabetic Eye Screening Program guidelines. "
+                    }
+                ]
+            },
+            "bbox": [
+                99,
+                450,
+                885,
+                527
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Results After a one-year follow-up, 129 participants achieved a target "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { H b A } } _ { 1 \\mathrm { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "of less than "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and 125 achieved "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "or more. We found no signifcant diference in DR changes (incidence, progression, or regression) between two groups after adjustments for age and gender. Further adjustments for confounding factors such as body mass index (BMI), systolic blood pressure (SBP), diastolic blood pressure (DBP), diabetes duration, insulin use and baseline "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { H b A } } _ { 1 \\subset I }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "revealed no association between intensive glycemic control and the DR changes. "
+                    }
+                ]
+            },
+            "bbox": [
+                99,
+                530,
+                885,
+                607
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Conclusions This prospective cohort study demonstrates that intensive glycemic control did not associated with DR changes in T2DM patients in the short term. Further research is required to ascertain the long-term efects of intensive glycemic control on DR. "
+                    }
+                ]
+            },
+            "bbox": [
+                99,
+                610,
+                895,
+                656
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Trial registration The trail has been registered at The UK’s Clinical Study Registry (https://www.isrctn.com) on 2020/04/13 (ISRCTN15853192). "
+                    }
+                ]
+            },
+            "bbox": [
+                100,
+                659,
+                820,
+                689
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Keywords Glycemic control, Diabetic retinopathy, Type 2 diabetes "
+                    }
+                ]
+            },
+            "bbox": [
+                100,
+                694,
+                554,
+                708
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "† Xinyan Wu and Yayi Yan contributed equally as frst authors. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                754,
+                394,
+                767
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "*Correspondence: "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                773,
+                188,
+                784
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Wenyong Huang "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                786,
+                181,
+                796
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "huangwenyong@gzzoc.com "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                797,
+                238,
+                807
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Andina Hu "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                808,
+                149,
+                817
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "huandina@gzzoc.com "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                818,
+                206,
+                829
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/77f960a6651bad5a72bf2364c1598e8f1d824296d923fe236fd05558072a427b.jpg"
+                },
+                "image_caption": [],
+                "image_footnote": []
+            },
+            "bbox": [
+                94,
+                851,
+                141,
+                887
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/72152b23f5c3465780f996b0e7db1627d03950d04a68eeac52aa4754cc75cb2b.jpg"
+                },
+                "image_caption": [],
+                "image_footnote": []
+            },
+            "bbox": [
+                152,
+                851,
+                278,
+                887
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Wu et al. BMC Ophthalmology (2025) 25:313 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                39,
+                354,
+                50
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "https://doi.org/10.1186/s12886-025-04139-z "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                51,
+                344,
+                64
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "BMC Ophthalmology "
+                    }
+                ]
+            },
+            "bbox": [
+                719,
+                39,
+                907,
+                56
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "© The Author(s) 2025. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modifed the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/. "
+                    }
+                ]
+            },
+            "bbox": [
+                297,
+                850,
+                904,
+                934
+            ]
+        }
+    ],
+    [
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Introduction "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                92,
+                110,
+                193,
+                122
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Diabetic retinopathy (DR) is one of the most frequent diabetic complications and is the primary cause of preventable blindness in the working-age population [1]. Epidemiologic studies, including the Diabetes Control and Complication Trial (DCCT) and the Action to Control Cardiovascular Risk in Diabetes (ACCORD) study, have demonstrated that poor hemoglobin A1 C "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { ( H b A _ { \\mathrm { 1 c } } ) }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "control, a widely adopted biomarker for long-term glycemic control, is a risk factor for DR [2, 3]. Good glycemic control has also been proven to efectively lower the risk of DR progression in long-term [4]. Terefore, keeping blood glucose levels within the normal range is an important goal in DR monitoring. Recently, many studies have highlighted the negative infuence of intensive glycemic control in patients with type 1 diabetes mellitus (T1DM), presenting as a risk factor for DR progression [5]. However, the impact of intensive glycemic control on DR progression in patients with type 2 diabetes mellitus (T2DM) in short-term is controversial. Increasing research interest is being towards identifying a small subset of T2DM patients whose DR worsens rapidly due to rapid blood glucose reduction, and to provide them with early ophthalmological examination and intervention [6, 7]. Moreover, most investigations focus on the efect of intensive glycemic control on DR development or DR incidence, there is a paucity of research on the efect of intensive glycemic control on DR regression [6–8]. "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                125,
+                485,
+                532
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Te Guangzhou Diabetic Eye Study (GDES) is the frst large-scale cohort study of T2DM patients in southern China. Terefore, this prospective cohort study aimed to investigate the impacts of intensive glycemic control on DR changes including DR incidence, progression and regression in one-year follow-up period. "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                535,
+                485,
+                624
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Methods "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                92,
+                641,
+                163,
+                653
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Study participants "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                92,
+                656,
+                218,
+                670
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Te GDES is an ongoing prospective cohort study that enrolled T2DM patients in communities in Guangzhou (ISRCTN15853192). Te study protocol was approved by the Zhongshan Ophthalmic Center Ethics Committee (2017 KYPJ094). Written informed consent was obtained from all subjects. Prior to enrollment, the participants were diagnosed with T2DM in comprehensive hospitals and followed up in community health centers. "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                672,
+                485,
+                791
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Te inclusion criteria were as follows: (1) patients with type 2 diabetes between the ages of 30 and 85; (2) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "above "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "; (3) intraocular pressure less than "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "2 1 \\ \\mathrm { m m H g }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "(4) spherical refraction within "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\pm 6 . 0 \\mathrm { D }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and AL "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\leq 2 6 ~ \\mathrm { m m }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "cylinder degree within "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\pm \\ 3 . 0 \\mathrm { D }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "; (5) no severe systemic diseases other than diabetes, such as severe cardiovascular diseases, malignancies, and nephritis; (6) no history of glaucoma, no retinal disease other than DR and "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                793,
+                485,
+                912
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "no history of previous intraocular treatment, a history of systemic surgery, thrombolytic therapy, or renal transplantation including intravitreal injections, retinal laser procedures and intraocular surgery; (7) no history of systemic surgery, thrombolytic therapy, or renal transplantation; (8) no history of ocular diseases, such as glaucoma, amblyopia, or other retinal diseases (rhegmatogenous retinal detachment [RRD], age-related macular degeneration [AMD], or retinal vein occulusion [RVO], etc.); (9) no history of ocular surgery, such as corneal refractive surgery, glaucoma surgery, or cataract surgery. Tey were referred to Zhongshan Ophthalmic Center and underwent ophthalmic and physical examinations at baseline and at the 12-month follow-up visit. Participants were grouped into intensive or less intensive glycemic control, based on their "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "at the 12 month follow-up. According to the most recent blood glucose control guidelines, the American Diabetes Association’s (ADA)“Standards of Care in Diabetes” [9], an "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "target of less than "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "was considered intensive glycemic control while an "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "target of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "or higher was considered less intensive glycemic control. Statistical analysis was performed using data from the eye with poorer visual acuity. "
+                    }
+                ]
+            },
+            "bbox": [
+                510,
+                108,
+                904,
+                456
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "General information and laboratory measurements "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                510,
+                473,
+                850,
+                487
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Basic patient information, including age, gender, diabetes duration, pharmacy history, and past medical history, was collected through questionnaire surveys. Body mass index (BMI), systolic blood pressure (SBP), and diastolic blood pressure (DBP) were measured by experienced nurses. "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "was determined by mono S High-Performance Liquid Chromatography (HPLC) ion exchange chromatography (nondiabetic range "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "3 . 0 0 { - } 6 . 0 0 \\% ,"
+                    },
+                    {
+                        "type": "text",
+                        "content": ") at baseline and end point. Tey were divided into two groups: intensive glycemic control group and less intensive glycemic control group, as described above. "
+                    }
+                ]
+            },
+            "bbox": [
+                510,
+                488,
+                902,
+                654
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Other laboratory indicators, such as total cholesterol (TC), triglycerides (TG), high-density lipoprotein (HDL), and low-density lipoprotein (LDL), were obtained through laboratory tests. "
+                    }
+                ]
+            },
+            "bbox": [
+                510,
+                655,
+                902,
+                715
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Fundus photography and stage of diabetic retinopathy "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                510,
+                732,
+                877,
+                745
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Each patient underwent a comprehensive eye examination. Ophthalmologists conducted a preliminary assessment of the anterior and posterior segments of the patient’s eyes under a slit lamp. "
+                    }
+                ]
+            },
+            "bbox": [
+                510,
+                746,
+                902,
+                806
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Digital fundus photography (Canon CX-1, Tokyo, Japan) was used to capture standard seven-feld fundus images of each eye after pupil dilation. Fundus images with artifacts and poor quality, such as blurring, incorrect orientation, or inability to grade, were excluded. Tree experienced ophthalmologists graded the fundus photographs of both eyes according to the United Kingdom "
+                    }
+                ]
+            },
+            "bbox": [
+                510,
+                808,
+                902,
+                912
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Wu et al. BMC Ophthalmology (2025) 25:313 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                37,
+                354,
+                51
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "Page 2 of 7 "
+                    }
+                ]
+            },
+            "bbox": [
+                838,
+                39,
+                905,
+                53
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "National Diabetic Eye Screening Program classifcation system. Te severity of DR was classifed as R0, R1, R2, or R3 [10]. DR progression was defned as an increase in severity level by 1 step or more among these patients who had DR of R1 or R2 at baseline [8]. DR regression was defned as a decrease in severity level by 1 step or more among these patients with any DR at baseline. DR incidence was defned as any DR presence at the 12-month follow-up among these patients who did not have DR at baseline. "
+                    }
+                ]
+            },
+            "bbox": [
+                87,
+                107,
+                490,
+                259
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Statistical analyses "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                89,
+                275,
+                220,
+                289
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In this study, all analyses were performed using Stata 25.0 software (version 26.0, IBM, Armonk, NY). Continuous variables were frst tested for normal distribution by the Kolmogorov–Smirnov test. After that, unpaired t-test was conducted for the normal distribution continuous variables analysis and Mann–Whitney U test was conducted for the non-normal continuous variables analysis. Normal continuous variables are presented as mean and standard deviation (SD), while non-normal continuous variables are presented as median (M) and interquartile range (IQR). A chi-square test was used for categorical variable analysis. And the categorical variables are presented as numbers "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": ". Tree logistic regression models were employed to investigate the associations between intensive glycemic control with DR changes (incidence, "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                291,
+                489,
+                518
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "progression, or regression) at the one-year follow-up. We included a total of 254 diabetic patients, of whom 14 had DR incidence, 14 had DR progression, and 4 had DR regression after one year follow-up. Initially, the associations were adjusted for age and sex in the model 1. Subsequently, adjustments were made for selected risk factors (universally accepted risk factors) in the model 2 and model 3. Odds ratios (ORs) with "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "9 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "confdence intervals (CIs) were reported. A "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "p"
+                    },
+                    {
+                        "type": "text",
+                        "content": "-value of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "< 0 . 0 5"
+                    },
+                    {
+                        "type": "text",
+                        "content": "was considered statistically signifcant. "
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                107,
+                907,
+                260
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Results "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                275,
+                566,
+                288
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Demographics and baseline characteristics of the study population "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                505,
+                289,
+                878,
+                318
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Figure 1 shows the fow process of the participant selection. A total of 367 T2DM patients completed the baseline examination. Finally, 254 subjects were included in the fnal analysis without previous surgery, low image quality or missing data. Among 254 patients, 226 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 8 8 . 9 8 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "patients without DR at baseline and 28 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 1 1 . 0 2 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "patients with DR. Among 226 patients without DR at baseline, 14 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 6 . 1 9 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "patients had newly developed of any DR. Of the 28 patients with DR at baseline, 14 "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 6 3 . 6 4 \\% )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "had DR progression "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\geq 1"
+                    },
+                    {
+                        "type": "text",
+                        "content": "step after one year follow-up. Four patients experienced DR regression out of the 28 patients with DR (Fig. 1). Te demographics and baseline characteristics of the intensive glycemic control group "
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                321,
+                907,
+                518
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/3acf6500af9181d415f662a6d1974b9a3afec2765b1369d204b9ce9a5325a69c.jpg"
+                },
+                "image_caption": [
+                    {
+                        "type": "text",
+                        "content": "Fig. 1 Flowchart of study patients through one-year follow-up "
+                    }
+                ],
+                "image_footnote": [
+                    {
+                        "type": "text",
+                        "content": "Abbreviations: "
+                    },
+                    {
+                        "type": "text",
+                        "content": "HbAlc,hemoglobin A1C; T2DM, type2 dibetic retinopathy; DR,diabetic retiopathy. "
+                    }
+                ]
+            },
+            "bbox": [
+                104,
+                554,
+                892,
+                853
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Wu et al. BMC Ophthalmology (2025) 25:313 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                37,
+                354,
+                51
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "Page 3 of 7 "
+                    }
+                ]
+            },
+            "bbox": [
+                838,
+                39,
+                902,
+                51
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "and less intensive glycemic control group are shown in Table  1. Tere were no signifcant diferences in age, sex, diabetes duration, BMI, SBP, DBP, the proportion of patients with using of insulin, and the level of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } } ,"
+                    },
+                    {
+                        "type": "text",
+                        "content": "TC, TG, LDL and HDL at baseline between the two groups (Table 1). "
+                    }
+                ]
+            },
+            "bbox": [
+                87,
+                107,
+                489,
+                200
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Association of intensive glycemic control with DR changes "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                87,
+                213,
+                480,
+                227
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Table 2 shows the association of intensive glycemic control with DR incidence. Te results of diferent logistic regression models adjusted by universally accepted confounding factors are shown in Fig.  2. We did not fnd any signifcant association between intensive glycemic control and the DR changes (incidence, progression, or regression) either in the unadjusted model or after progressive adjustments. "
+                    }
+                ]
+            },
+            "bbox": [
+                87,
+                229,
+                489,
+                350
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Discussion "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                505,
+                107,
+                594,
+                121
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In this prospective observational cohort study, our results suggested that intensive glycemic control in the short term was not associated with DR changes (incidence, progression, or regression). Tis is important because most type 2 diabetic mellitus (T2DM) patients had no DR or mild DR in the real world. "
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                122,
+                905,
+                213
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Although exposure to high glycemic levels is a wellestablished risk factor for DR, optimizing glycemic control has always been recommended. However, the velocity and magnitude of the decrease in "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "remain a matter of debate [11]. Diabetic patients with vision impairment due to DR are suggested to lower blood glucose levels as soon as possible, as this is anticipated to alleviate diabetes-related complications in the long term [12]. However, intensive glycemic control in the short "
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                213,
+                905,
+                350
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/ee6d810f87d1478591db85b8d6df9a12664ac16f0c40f7247f3277b4ad7bf2df.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 1 Demographics and baseline characteristics of the study population "
+                    }
+                ],
+                "table_footnote": [
+                    {
+                        "type": "text",
+                        "content": "Data are presented as mean (SD), Median (IQR) or n (%) "
+                    },
+                    {
+                        "type": "text",
+                        "content": "Reduction of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathsf { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "is calculated as "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathsf { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "value at baseline subtract "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathsf { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "value after 1-year follow-up "
+                    },
+                    {
+                        "type": "text",
+                        "content": "Abbreviations: "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "H b A _ { \\scriptscriptstyle { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "hemoglobin A1 C, BMI body mass index, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "S B P"
+                    },
+                    {
+                        "type": "text",
+                        "content": "systolic blood pressure, DBP diastolic blood pressure, TG triglyceride, TC total cholesterol, HDL-C high-density lipoprotein cholesterol, LDL-C low-density lipoprotein cholesterol, SD standard deviation, IQR interquartile range "
+                    }
+                ],
+                "html": "<table><tr><td></td><td>Less intensive control (125)</td><td>Intensive control (129)</td><td>P value</td></tr><tr><td>Age (years), mean (SD)</td><td>65.51 ± 1.03</td><td>66.96 ± 0.74</td><td>0.24</td></tr><tr><td>Male, n (%)</td><td>55 (44.00)</td><td>67 (51.94)</td><td>0.21</td></tr><tr><td>Diabetes duration (years), Median (IQR)</td><td>6.50 (4.00, 13.00)</td><td>6.50 (4.00, 17.00)</td><td>0.84</td></tr><tr><td>HbA1c(%) , Median (IQR)</td><td>8.15 (7.60, 8.80)</td><td>8.00 (7.50, 9.10)</td><td>0.48</td></tr><tr><td>Reduction of HbA1c(%) , Median (IQR)</td><td>0.20 (-1.00, 0.60)</td><td>3.20 (1.50, 5.43)</td><td>&lt; 0.001</td></tr><tr><td>BMI (kg/m2), mean (SD)</td><td>24.68 ± 0.38</td><td>24.82 ± 0.33</td><td>0.93</td></tr><tr><td>SBP (mmHg), mean (SD)</td><td>132.65 ± 2.15</td><td>132.64 ± 1.93</td><td>0.37</td></tr><tr><td>DBP (mmHg), mean (SD)</td><td>67.38 ± 1.09</td><td>66.1 ± 1.11</td><td>0.58</td></tr><tr><td>TC (mg/dL), Median (IQR)</td><td>4.18 (3.93, 5.47)</td><td>3.80 (3.46, 5.54)</td><td>0.64</td></tr><tr><td>TG (mg/dL), Median (IQR)</td><td>3.09 (1.44, 4.41)</td><td>2.60 (1.44, 3.56)</td><td>0.74</td></tr><tr><td>LDL-C (mg/dL), Median (IQR)</td><td>2.52 (1.95, 3.52)</td><td>2.41 (1.74, 3.72)</td><td>0.80</td></tr><tr><td>HDL-C (mg/dL), Median (IQR)</td><td>1.48 (0.99, 2.22)</td><td>1.44 (1.08, 1.90)</td><td>0.90</td></tr><tr><td>Use of insulin, n (%)</td><td>11 (8.80)</td><td>11 (8.53)</td><td>0.94</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                89,
+                415,
+                905,
+                644
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/786c75626ac0d77b79c8dfdba71ba126e8e5f0c7d05025bfc582bfaad8a714b9.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Table 2 Association between "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { H b A } } _ { 1 c }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "control and DR incidence, DR progression and DR regression "
+                    }
+                ],
+                "table_footnote": [
+                    {
+                        "type": "text",
+                        "content": "Model 1, adjusted for age and gender "
+                    },
+                    {
+                        "type": "text",
+                        "content": "Model 2, further adjusted for BMI, SBP and DBP "
+                    },
+                    {
+                        "type": "text",
+                        "content": "Model 3, further adjusted for diabetic duration, use of insulin and baseline "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "{ \\mathsf { H b A } } _ { 1 \\mathrm { c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "Abbreviations: DR diabetic retinopathy, BMI body mass index, SBP systolic blood pressure, DBP diastolic blood pressure, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "H b A _ { 1 c }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "hemoglobin A1 C, OR odds ratio, CI confdence interval "
+                    },
+                    {
+                        "type": "text",
+                        "content": "§ The model failed because of the small sample size "
+                    }
+                ],
+                "html": "<table><tr><td rowspan=\"2\">HbA1ccontrol</td><td colspan=\"2\">Model 1</td><td colspan=\"2\">Model 2</td><td colspan=\"2\">Model 3</td></tr><tr><td>OR (95%CI)</td><td>P value</td><td>OR (95%CI)</td><td>P value</td><td>OR (95%CI)</td><td>P value</td></tr><tr><td>DR incidence</td><td>1.79(0.58, 5.59)</td><td>0.31</td><td>1.83(0.58, 5.77)</td><td>0.31</td><td>0.96(0.19, 4.98)</td><td>0.96</td></tr><tr><td>DR progression</td><td>1.90(0.61, 5.89)</td><td>0.27</td><td>1.89(0.60, 5.91)</td><td>0.27</td><td>1.09(0.22, 5.34)</td><td>0.92</td></tr><tr><td>DR regression</td><td>0.96(0.13, 7.29)</td><td>0.97</td><td>1.11(0.13, 9.51)</td><td>0.92</td><td>$</td><td>$</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                89,
+                739,
+                905,
+                837
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Wu et al. BMC Ophthalmology (2025) 25:313 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                37,
+                356,
+                51
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "Page 4 of 7 "
+                    }
+                ]
+            },
+            "bbox": [
+                838,
+                39,
+                902,
+                51
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Forest plot of odds ratios and confidence interval "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( 9 5 \\% )"
+                    }
+                ]
+            },
+            "bbox": [
+                233,
+                107,
+                591,
+                121
+            ]
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/b64d768677a1504e64036b152b544040829d4a701ce01a3edbcd75545b877cce.jpg"
+                },
+                "image_caption": [
+                    {
+                        "type": "text",
+                        "content": "Fig. 2 Forest plot of ORs for DR changes taking into confounding factors and the control of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathsf { H b A } _ { 1 \\mathrm c }"
+                    }
+                ],
+                "image_footnote": [
+                    {
+                        "type": "text",
+                        "content": " Model 1,adjusted for age and gender. "
+                    },
+                    {
+                        "type": "text",
+                        "content": "Model 2, further adjusted for BMI, SBP and DBP. "
+                    },
+                    {
+                        "type": "text",
+                        "content": " Model 3,further adjusted for diabetic duration, use of insulin and baseline "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A _ { l c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "Abbreviations: DR, diabetic retinopathy; BMI, body mass index ； SBP, systolic blood pressure；DBP,diastolic blood pressure; "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { l c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": ",hemoglobin A1C; OR,odds ratio; CI, confidence interval. "
+                    }
+                ]
+            },
+            "bbox": [
+                231,
+                130,
+                717,
+                448
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "term may also make diabetic retinopathy worse [6]. In one early report, 18 patients with long-term (mean, 14.6 years) poorly controlled diabetes showed that going from a period of poor control to tight control of diabetes was harmful for patients who already had DR. Four patients with moderate-to-severe DR experienced rapid progression of retinopathy within three to six months after initiation of continuous subcutaneous insulin infusion (CSII), while seven patients experienced worsening slightly [13]. Further, it is still difcult to adjust the speed of blood glycemic decline in clinical practice according to a standard protocol, given that patients often respond diferently to the same treatment. Terefore, some patients with inappropriate blood glucose fuctuations can always be seen in the clinic. Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "include weight gain, risk of hypoglycemia, and an increased rate of hospitalization [12]. "
+                    }
+                ]
+            },
+            "bbox": [
+                87,
+                597,
+                489,
+                884
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Te acceleration of diabetes complications owing to intensive glucose control is not confned to systemic "
+                    }
+                ]
+            },
+            "bbox": [
+                89,
+                886,
+                489,
+                917
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "risks. Starting in 1977, 3867 newly diagnosed T2DM patients were enrolled in UKPDS, which was designed to determine whether intensive blood glucose control could reduce the risk of macrovascular or microvascular complications [14]. Tere have been a few RCTs, retrospective studies, broad cross-sectional studies, and meta-analyses on the relationship between rapid blood glucose control and DR progression [11, 12]. However, the data remain controversial. In UKPDS, the intensive blood glucose control group, with a median "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "reduction of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "1 1 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in the frst 10 years, had a "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "2 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "reduced risk of microvascular endpoints, most of which was due to fewer patients requiring photocoagulation [14]. Te researchers also found that few intensive blood glucose control patients experienced late-stage DR, such as vitreous hemorrhage or even blindness, which might be due to insufcient follow-up time or the decreased risk of retinal damage and blindness after photocoagulation [14]. Te ACCORD study demonstrated a reduced incidence or progression of DR in intensive glycemic control in the long term for T2DM patients [3]. In a follow-on study "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                597,
+                907,
+                918
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Wu et al. BMC Ophthalmology (2025) 25:313 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                37,
+                356,
+                51
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "Page 5 of 7 "
+                    }
+                ]
+            },
+            "bbox": [
+                838,
+                39,
+                902,
+                51
+            ]
+        }
+    ],
+    [
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(ACCORDION), DR progressed by "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "5 . 8 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in the intensive glycemic control group versus "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "1 2 . 7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in the standard control group at the trial end (4 years) "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "( p < 0 . 0 0 0 1 )"
+                    },
+                    {
+                        "type": "text",
+                        "content": "). Moreover, although "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "levels had become close in both groups by the end of the study, continued reduced DR progression was observed in the prior intensive glycemic control group, even 8 years after randomization and 4 years after the end of the trial [11]. Te Action in Diabetes and Vascular Disease: Preterax and Diamicron Modifed Release Controlled Evaluation (ADVANCE) trial, a broad cross-section of T2DM patients, concluded that there was no evidence that reduced new or worsening DR resulted in retinal photocoagulation in the intensive glucose control group [12]. A retrospective nested case– control study showed that the reduction of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "was not associated with DR progression in T2DM patients with mild or moderate NPDR [15]. Results from a metaanalysis of four trials (UKPDS, ADVANCE, ACCORD, and VADT) in 27,049 patients with T2DM suggested a "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "1 3 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "risk reduction of eye events (a composite of demand for pars plana vitrectomy [PPV] or retinal photocoagulation, development of PDR, or DR progression) in intensive versus conventional glucose control after a fve-year follow-up [11]. Interestingly, T2DM patients with the greatest "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "reduction who switched to insulin treatment encountered the most severe DR progression, demonstrating that a substantial lowering of blood glucose might be associated with a temporarily increased risk of DR progression [16]. Further, a retrospective, case–control hospital-based study demonstrated that signifcant DR worsening was associated with signifcant improvement of poor glycemic control in predominantly minority patients with T2DM, despite similar average "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "concentrations in the two groups over a two-year period [10]. Te magnitude of the reduction of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "and the presence of preexisting DR were considered the main variables accounting for the DR worsening. "
+                    }
+                ]
+            },
+            "bbox": [
+                87,
+                107,
+                489,
+                669
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "However, there were several inconsistencies among the trials. First, the types of trials were diverse, including RCTs, retrospective studies, broad cross-sectional studies, and meta-analyses. Second, the discrepancy included diferences between the research in terms of the participants’ age, diabetes duration, previous retina status, and previous glycemic control status. Tird, the clinical signifcance of the progression was not precise, with the need for PPV or laser treatment, DR development, or deterioration of visual acuity. Fourth, the defnition of intensive glycemic control varies among the trials [5, 11, 12, 14]. Current recommendations indicate a target "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "level "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "< 7 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in T2DM to minimize the risk of long term vascular complications [10]. We used this latest standard in our study. With the increase in people’s awareness and the development of diabetic mellitus "
+                    }
+                ]
+            },
+            "bbox": [
+                89,
+                670,
+                489,
+                912
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "(DM) diagnosis technology, the diagnosis and treatment of DM now occur earlier than before. Te sample in our study represents the current situation of the T2DM population in the Guangzhou district of China. Our study is a prospective observational cohort study, most of the participants were T2DM patients with no DR or mild DR, which represents a real-world situation. "
+                    }
+                ]
+            },
+            "bbox": [
+                504,
+                107,
+                904,
+                213
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Our study has several key strength. First, this is a realworld study based on T2DM patients, the inclusion of individuals who are often excluded from RCTs. Second, according to the American Diabetes Association (ADA) “Standards of Care in Diabetes” [10], which is the latest guideline for blood glucose control standards, intensive glycemic control was defned as an "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "target of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "< 7 . 0 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "in our study. Tird, this research characterized a cohort through the use of standard seven-feld fundus photography to confrm DR diagnoses. In these respects, the fndings from this cohort may be more generalizable. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                213,
+                907,
+                381
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Despite its strengths, this study has some limitations. First, we did not statistically analyze the impact of different antidiabetic drug treatments on DR changes. Early worsening of diabetic retinopathy (EWDR) does not appear to be agent-specifc. A study revealed no relationship between antidiabetic drugs and EWDR in a real-world population-based sample [17]. Second, the study included only T2DM patients in China, and the fndings may not be applicable to other ethnic groups. Terefore, caution should be taken when generalizing the results to other ethnicities and individuals with T1DM. Tird, DR is a microvasculopathy, theoretically OCTA is the ideal method for assessing DR. In our forthcoming investigation, we would introduce additional valuable metrics beyond fundus photography for assessing DR. Fourth, due to the relatively good baseline glycemic control "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "8 . 1 5 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for the less intensive glycemic control group, "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "8 . 0 0 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": "for the intensive glycemic control group) of the patients we included, the proportion of patients with DR was relatively small. And follow-up period of our study was short, which was also one of the reasons for the small proportion of patients with DR changes. Future research should include more diabetic patients with DR and elongate longer the observational window to further confrm the conclusions. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                381,
+                907,
+                759
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "In summary, this prospective observational cohort study reveals that intensive glycemic control of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "(a targeting "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "of "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "< 7 . 0 \\%"
+                    },
+                    {
+                        "type": "text",
+                        "content": ") in the short term was not associated with DR changes in the real world, with most T2DM patients presenting with no DR or mild DR. Clinicians should not be afraid to optimize glycemic control in a relatively short time in T2DM patients with early stage of DR. However, caution should be exercised in pursuing the strategy for severe stage of DR, in which a careful decrease in "
+                    },
+                    {
+                        "type": "equation_inline",
+                        "content": "\\mathrm { H b A } _ { \\mathrm { 1 c } }"
+                    },
+                    {
+                        "type": "text",
+                        "content": "should be planned. "
+                    }
+                ]
+            },
+            "bbox": [
+                505,
+                760,
+                910,
+                912
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Wu et al. BMC Ophthalmology (2025) 25:313 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                37,
+                356,
+                51
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "Page 6 of 7 "
+                    }
+                ]
+            },
+            "bbox": [
+                838,
+                39,
+                905,
+                53
+            ]
+        }
+    ],
+    [
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Abbreviations "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                92,
+                108,
+                171,
+                118
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "text_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "DR Diabetic retinopathy "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "T2DM Type 2 diabetes mellitus "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "T1DM Type 1 diabetes mellitus "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "equation_inline",
+                                "content": "\\mathsf { H b A } _ { 1 \\mathrm { c } }"
+                            },
+                            {
+                                "type": "text",
+                                "content": "Hemoglobin "
+                            },
+                            {
+                                "type": "equation_inline",
+                                "content": "\\mathsf { A } _ { 1 \\mathsf { c } }"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "BMI Body mass index "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "SBP Systolic blood pressure "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "DBP Diastolic blood pressure "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "GDES Guangzhou Diabetic Eye Study "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "RRD Rhegmatogenous retinal detachment "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "AMD Age-related macular degeneration "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "RVO Retinal vein occulusion "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "TC Total cholesterol "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "TG Triglycerides "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "HDL High-density lipoprotein "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "LDL Low-density lipoprotein "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "EWDR Early worsening of diabetic retinopathy "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "HPLC High-Performance Liquid Chromatography "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "CSII Continuous subcutaneous insulin infusion "
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                120,
+                357,
+                324
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Acknowledgements "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                336,
+                203,
+                346
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The authors express their sincere gratitude to everyone who contributed to the completion of this study.We are grateful to the GDES and staf members,who generously provided their time, knowledge, and resources for this study. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                346,
+                478,
+                393
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Authors’ contributions "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                403,
+                216,
+                413
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "X.W., Conceptualization, Formal analysis, Software, Writing-original draft; Y.Y., Investigation Formal analysis, Data curation, Software, Writing-original draft; Y.L., Conceptualization, Project administration; Y.F., Investigation, Data curation; L.L., Project administration; C.T., Methodology, Project administration; K.L., Writing-review & editing; W.H., Supervision, Writing-review & editing; X.L. Project administration, Resources, Supervision, Writing- review & editing; A.H., Supervision, Writing-review & editing. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                415,
+                480,
+                496
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Funding "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                506,
+                141,
+                517
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Supported by research grants from the National Natural Science Foundation of China (grants 81970807 and 82271099) and the Science and Technology Program of Guangzhou of China (grants 2024 A03 J0333). "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                517,
+                477,
+                551
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Data availability "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                563,
+                184,
+                574
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "No datasets were generated or analysed during the current study. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                575,
+                423,
+                586
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Declarations "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                603,
+                179,
+                616
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Ethics approval and consent to participate "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                627,
+                322,
+                639
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The study was conducted in accordance with the Declaration of Qelsinki, and approved by the Zhongshan Ophthalmic Center Ethics Committee (2017 KYPJ094). Written informed consent was obtained from all patients after the nature and possible consequences of the study were explained. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                639,
+                482,
+                686
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Consent for publication "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                696,
+                223,
+                707
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Not applicable. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                708,
+                169,
+                718
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Competing interests "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                731,
+                205,
+                741
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The authors declare no competing interests. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                741,
+                315,
+                754
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Author details "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                90,
+                764,
+                171,
+                775
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "1 State Key Laboratory of Ophthalmology, Guangdong Provincial Key Laboratory of Ophthalmology and Visual Science, Guangdong Provincial Clinical Research Center for Ocular Diseases, Zhongshan Ophthalmic Center, Sun Yat-Sen University, 7 Jinsui Road, Guangzhou 510060, China. "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                775,
+                477,
+                822
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Received: 7 December 2024 Accepted: 14 May 2025 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                832,
+                369,
+                844
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Published online:26 May 2025 "
+                    }
+                ]
+            },
+            "bbox": [
+                92,
+                845,
+                275,
+                856
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "References "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                509,
+                108,
+                571,
+                118
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "reference_list",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "1. Congdon NG, Friedman DS, Lietman T. Important causes of visual impairment in the world today. JAMA. 2003;290(15):2057–60. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "2. Aiello LP; DCCT/EDIC Research Group. Diabetic retinopathy and other ocular fndings in the diabetes control and complications trial/epidemiology of diabetes interventions and complications study. Diabetes Care. 2014;37(1):17–23. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "3. ACCORD Study Group, ACCORD Eye Study Group, Chew EY, et al. Efects of Medical Therapies on Retinopathy Progression in Type 2 Diabetes. N Engl J Med. 2010;363(3):233–44. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "4. Harris Nwanyanwu K, Talwar N, Gardner TW, et al. Predicting Development of Proliferative Diabetic Retinopathy. Diabetes Care. 2013;36(6):1562–8. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "5. Lavia C, Feldman-Billard S, Erginay A, Guérin O, Virgili G, Gaudric A, Tadayoni R, Dupas B. Rapid Macular Capillary Loss In Patients With Uncontrolled Type 1 Diabetes. Retina. 2020;40(6):1053–61. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "6. Bain SC, Klufas MA, Ho A, Matthews DR. Worsening of diabetic retinopathy with rapid improvement in systemic glucose control: A review. Diabetes Obes Metab. 2019;21(3):454–66. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "7. Beulens JW, Patel A, Vingerling JR, et al. Efects of blood pressure lowering and intensive glucose control on the incidence and progression of retinopathy in patients with type 2 diabetes mellitus: a randomised controlled trial. Diabetologia. 2009;52:2027–36. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "8. Azad N, Bahn GD, Emanuele NV, the VADT Study Group, et al. Association of blood glucose control and lipids with diabetic retinopathy in the Veterans Afairs Diabetes Trial (VADT). Diabetes Care. 2016;39:816–22. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "9. American Diabetes Association Professional Practice Committee. 6. Glycemic Goals and Hypoglycemia: Standards of Care in Diabetes-2024. Diabetes Care. 2024;47(Suppl 1):S111–25. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "10. Jin G, Xiao W, Ding X, Xu X, An L, Congdon N, Zhao J, He M. Prevalence of and Risk Factors for Diabetic Retinopathy in a Rural Chinese Population: The Yangxi Eye Study. Invest Ophthalmol Vis Sci. 2018;59(12):5067–73. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "11. Zoungas S, Arima H, Gerstein HC, et al. Collaborators on Trials of Lowering Glucose (CONTROL) group. Efects of intensive glucose control on microvascular outcomes in patients with type 2 diabetes: a meta-analysis of individual participant data from randomised controlled trials. Lancet Diabetes Endocrinol. 2017;5(6):431–7. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "12. ADVANCE Collaborative Group, Patel A, MacMahon S, Chalmers J, et al. Intensive Blood Glucose Control and Vascular Outcomes in Patients with Type 2 Diabetes. N Engl J Med. 2008;358(24):2560–72. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "13. Hooymans JM, Ballegooie EV, Schweitzer NM, Doorebos H, Reitsma WD, Slutter WJ. Worsening of diabetic retinopathy with strict control of blood sugar. Lancet. 1982;2:438. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "14. UKPD Study Groups. Intensive Blood-Glucose Control with Sulphonylureas or Insulin Compared withConventional Treatment and Risk of Complications inPatients with Type 2 Diabetes (UKPDS 33). The Lancet. 1998;352(9131):837–53. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "15. Simó R, Franch-Nadal J, Vlacho B, et al. Rapid Reduction of HbA1c and Early Worsening of Diabetic Retinopathy: A Real-World Population-Based Study in Subjects With Type 2 Diabetes. Diabetes Care. 2023;46(9):1633–9. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "16. Henricsson M, Janzon L, Groop L. Progression of retinopathy after change of treatment from oral antihyperglycemic agents to insulin in patients with NIDDM. Diabetes Care. 1995;18(12):1571–6. "
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "17. Larroumet A, Rigo M, Lecocq M, et al. Previous dramatic reduction of HbA1c and retinopathy in Type 2 Diabetes. J Diabetes Complications. 2020;34(7): 107604. "
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                510,
+                118,
+                904,
+                745
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Publisher’s Note "
+                    }
+                ],
+                "level": 1
+            },
+            "bbox": [
+                507,
+                762,
+                636,
+                775
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional afliations. "
+                    }
+                ]
+            },
+            "bbox": [
+                507,
+                775,
+                887,
+                798
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Wu et al. BMC Ophthalmology (2025) 25:313 "
+                    }
+                ]
+            },
+            "bbox": [
+                90,
+                39,
+                354,
+                51
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "Page 7 of 7 "
+                    }
+                ]
+            },
+            "bbox": [
+                840,
+                40,
+                905,
+                51
+            ]
+        }
+    ]
+]

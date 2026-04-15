@@ -29,6 +29,7 @@ outputs:
 - 旧名、别名、模块内临时名只允许在迁移说明里出现，不得继续作为正式字段并列使用。
 - 模块文档中的输出对象若为示意，必须与本文字段主名一致；具体表字段、类型与约束仍以 [PSQL-Schema-Registry.md](./PSQL-Schema-Registry.md) 为准。
 - 共享字段主名优先按“业务可读 + 跨阶段稳定”命名，而不是按某一模块局部实现习惯命名。
+- 一旦引用《对象周期表》中的正式对象，必须直接写正式对象全名；不允许简称，不允许括号别名。
 
 ## 当前正式集合语义
 
@@ -36,12 +37,12 @@ outputs:
 - 当前体系默认采用“同一 run 全量覆盖”语义；正式结果表不额外依赖 `is_active` 才能表达当前集合。
 - 历史版本、审计记录、去重 lineage、恢复线索应落到附属表、日志表或 lineage 字段中，不与当前正式结果并列混放。
 
-## 降级语义
+## 失败与阻断语义
 
-- `degraded` 不是常规路径，只能用于外部输入缺失、无法回链、上游正式对象不完整或其他不可恢复异常。
-- 只要存在 `degraded=true`，必须同时保留明确 `degradation_reason`。
-- 正常业务路径应优先补强正式对象与正式字段，不允许把 degraded 当成默认兜底设计。
-- `quality_flags` 用于表达局部风险或可审计警告；只有当风险已经影响当前正式结果完整性时，才升级为 `degraded`。
+- 正式对象只有两类状态：**成功完成并可正式消费**，或**失败/阻断而不得进入正式主链**。
+- 文档中不允许定义任何“失败后仍生成替代成功对象”的语义；模型阶段不存在第二条成功路径。
+- `failed / blocked / provider_unavailable / cannot_judge / incomplete` 只用于显式记录失败、缺失或未完成状态，不得伪装成正式成功对象。
+- `quality_flags` 只表达局部风险或审计提示，不得把本应失败的对象改写成可继续消费的正式结果。
 
 ## 共享字段主名
 
@@ -53,7 +54,7 @@ outputs:
 | 文本内容 | `content` | `evidence_text` | 统一表示文本型正文/证据内容 |
 | 精确引用 | `exact_quote` | - | 统一表示原文精确引句 |
 | parse 原始来源集合 | `source_refs` | `source_ref`（泛指单个来源时） | 仅用于 canonical parse / physical splitting 层的原始来源集合 |
-| provenance | `provenance_refs` | - | 用于 chunk、review、final evidence 等下游正式对象的回链引用集合 |
+| provenance | `provenance_refs` | - | 用于 chunk、review、`final_evidences_semantic_deduplication` 等下游正式对象的回链引用集合 |
 | location | `location` | - | 统一表示正文/表格/图片中的位置描述 |
 | 实体 mention 主键 | `mention_id` | `entity_id` | 宽召回实体候选主键 |
 | 审核召回主键 | `review_recall_id` | `id`（在 review recall 表中） | review 输入召回对象主键 |
@@ -78,8 +79,8 @@ outputs:
 ## 共享结构约束
 
 - claim / evidence / relation / report 这类跨阶段核心对象，只要进入正式表，就必须保留稳定主键与可回链字段主名。
-- `final_claims` 只承载当前论文正式放行的 final claim；背景引文或 guideline context 应进入平行 context claim 层，不得与 final claim 混放。
-- canonical parse / physical splitting 层允许继续使用 `source_refs` 表达原始 parse 来源；一旦进入 chunk、review、final evidence 等下游正式消费层，应统一转成 `provenance_refs`。
+- `final_claims_semantic_deduplication` 只承载当前论文正式放行的 authoritative final 结论记录；背景引文或 guideline context 应进入 `context_claims_reference_context`，不得与 `final_claims_semantic_deduplication` 混放。
+- canonical parse / physical splitting 层允许继续使用 `source_refs` 表达原始 parse 来源；一旦进入 chunk、review、`final_evidences_semantic_deduplication` 等下游正式消费层，应统一转成 `provenance_refs`。
 - 最终 evidence 层必须能表达 `source_type / source_id / location / exact_quote / provenance_refs` 之一组可复审回链信息，而不能只保留摘要内容。
 - report 主对象只保留最终正式报告所需的稳定字段；排序、段落引用、局部 section 引用优先下沉到 section 层或 refs 字段。
 
@@ -119,11 +120,11 @@ outputs:
 
 ## 禁止混淆
 
-- `reviewed_claims` 是 review 后可继续处理的对象层，**不等于** `final_claims`。
-- `final_claims` 是当前论文 authoritative final set，必须是 `reviewed_claims` 的真子集，而不是平行集合。
-- `context_claims` 是平行保留层，**不等于** rejected claims，也不是失败垃圾桶。
+- `reviewed_claims_review_application` 是 review 后可继续处理的对象层，**不等于** `final_claims_semantic_deduplication`。
+- `final_claims_semantic_deduplication` 是当前论文 authoritative final set，必须是 `reviewed_claims_review_application` 的真子集，而不是平行集合。
+- `context_claims_reference_context` 是平行保留层，**不等于** rejected claims，也不是失败垃圾桶。
 - `verdict=pass` 只表示 review 通过，**不自动等于** ready for final release。
-- `source_scope=current_paper`、角色允许、证据可回链，是进入 final release gate 的必要条件；缺任一项都不得直接进入 `final_claims`。
+- `source_scope=current_paper`、角色允许、证据可回链，是进入 final release gate 的必要条件；缺任一项都不得直接进入 `final_claims_semantic_deduplication`。
 
 ## authority 来源
 

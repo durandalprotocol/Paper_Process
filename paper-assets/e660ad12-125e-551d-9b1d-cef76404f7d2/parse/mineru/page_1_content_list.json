@@ -1,0 +1,24 @@
+[
+  {
+    "page_idx": 0,
+    "type": "title",
+    "bbox": [
+      0,
+      0,
+      1000,
+      120
+    ],
+    "text": "Abstract-only paper e660ad12-125e-551d-9b1d-cef76404f7d2"
+  },
+  {
+    "page_idx": 0,
+    "type": "paragraph",
+    "bbox": [
+      0,
+      140,
+      1000,
+      820
+    ],
+    "text": "This guidance statement is derived from other organizations' guidelines and is based on an evaluation of the strengths and weaknesses of the available guidelines. We used the Appraisal of Guidelines, Research and Evaluation in Europe (AGREE) appraisal instrument to evaluate the guidelines from various organizations. On the basis of the review of the available guidelines, we recommend: STATEMENT 1: To prevent microvascular complications of diabetes, the goal for glycemic control should be as low as is feasible without undue risk for adverse events or an unacceptable burden on patients. Treatment goals should be based on a discussion of the benefits and harms of specific levels of glycemic control with the patient. A hemoglobin A1c level less than 7% based on individualized assessment is a reasonable goal for many but not all patients. STATEMENT 2: The goal for hemoglobin A1c level should be based on individualized assessment of risk for complications from diabetes, comorbidity, life expectancy, and patient preferences. STATEMENT 3: We recommend further research to assess the optimal level of glycemic control, particularly in the presence of comorbid conditions."
+  }
+]

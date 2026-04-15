@@ -1,0 +1,53 @@
+{
+  "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+  "source_id": "19898642",
+  "source": "pubmed",
+  "pmid": "19898642",
+  "pmcid": "PMC2773745",
+  "doi": "10.2147/vhrm.s4808",
+  "title": "Cardiovascular disease and intensive glucose control in type 2 diabetes mellitus: moving practice toward evidence-based strategies.",
+  "abstract_text": "Type 2 diabetes mellitus (T2DM) is associated with a high risk of complications, essentially macrovascular events. Surprisingly, the effect of improved glucose control on coronary and cerebrovascular complications and the target level of glycated hemoglobin (HbA(1c)) in this population remains questionable. We here report the results of 4 recently published randomized controlled trials (ACCORD, ADVANCE, VADT, UKPDS post-trial), which did not demonstrate a significant reduction of cardiovascular events in the intensive group compared to the standard group. On the contrary, in ACCORD, the study with the most ambitious goal (HbA(1c) &lt; 6%), the overall and cardiovascular mortality was greater in the intensive group, although the risk of microangiopathic complications, especially nephropathy, was significantly decreased. VADT suggests that one possibility for the lack of observed effect of intensive therapy could be that the cardiovascular benefit is delayed. This contrasts strongly with the long-term postintervention outcomes of UKPDS, which show a persistent benefit of glycemic control during 10 years of post-trial follow-up ('legacy effect'). Therefore, the best way to protect patients with T2DM against coronary and cerebrovascular disease is to target all cardiovascular risk factors as early as possible by an individualized approach.",
+  "journal": "Vascular health and risk management",
+  "publication_date": "2009",
+  "source_basis": "full_text",
+  "fetch_status": "full_text_ready",
+  "oa_url": "https://www.dovepress.com/cardiovascular-disease-and-intensive-glucose-control-in-type-2-diabete-peer-reviewed-fulltext-article-VHRM",
+  "pdf_object_key": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c/content/content.pdf",
+  "provider": "open_access_pdf",
+  "provider_payload_ref": {
+    "query_plan": {
+      "normalized_question": "2型糖尿病患者血糖控制目标的循证争议——强化降糖 vs 个体化管理",
+      "normalized_keywords": [
+        "type 2 diabetes",
+        "t2dm",
+        "diabetes",
+        "glycemic",
+        "glucose",
+        "glycemic target",
+        "treatment target",
+        "intensive glucose control",
+        "intensive glycemic control",
+        "intensive",
+        "individualized management",
+        "individualized target",
+        "individualized",
+        "personalized",
+        "management",
+        "controversy",
+        "conflict",
+        "debate",
+        "evidence",
+        "trial",
+        "guidance"
+      ],
+      "pubmed_query": "(\"type 2 diabetes\" OR \"t2dm\" OR \"diabetes\") AND (\"glycemic target\") AND (\"intensive glycemic control\" OR \"intensive glucose control\" OR \"intensive\" OR \"individualized management\" OR \"individualized target\" OR \"personalized\")"
+    },
+    "pmid": "19898642",
+    "pmcid": "PMC2773745",
+    "doi": "10.2147/vhrm.s4808",
+    "content_acquisition": {
+      "mode": "reuse_existing_full_text_asset",
+      "reused_pdf_object_key": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c/content/content.pdf"
+    }
+  }
+}
