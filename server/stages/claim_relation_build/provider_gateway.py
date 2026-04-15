@@ -56,12 +56,37 @@ def _request_path_for_mode(mode: str) -> str:
     return "/chat/completions"
 
 
+def _gemini_generate_path(model: str) -> str:
+    return f"/v1beta/models/{model}:generateContent"
+
+
+def _infer_sdk_family(group_payload: dict[str, Any]) -> str:
+    explicit = str(group_payload.get("sdk_family") or "").strip().lower()
+    if explicit:
+        return explicit
+    provider = str(group_payload.get("provider") or "").strip().lower()
+    model = str(group_payload.get("model") or "").strip().lower()
+    base_url = str(group_payload.get("base_url") or "").strip().lower()
+    if (
+        provider in {"foxcode", "gemini"}
+        or model.startswith("gemini")
+        or "/gemini" in base_url
+    ):
+        return "gemini-native"
+    return "openai-compatible"
+
+
 def _join_url(base_url: str, path: str) -> str:
     return f"{base_url.rstrip('/')}{path}"
 
 
 def _live_l2_route(group_payload: dict[str, Any]) -> dict[str, Any]:
-    request_mode = _default_request_mode(group_payload)
+    sdk_family = _infer_sdk_family(group_payload)
+    request_mode = (
+        "generateContent"
+        if sdk_family == "gemini-native"
+        else _default_request_mode(group_payload)
+    )
     return {
         "provider_tier": "L2",
         "provider": group_payload.get("provider") or "openai-compatible",
@@ -71,9 +96,11 @@ def _live_l2_route(group_payload: dict[str, Any]) -> dict[str, Any]:
         "available": True,
         "status": "ready",
         "mode": "live-l2-json",
-        "sdk_family": group_payload.get("sdk_family") or "openai-compatible",
+        "sdk_family": sdk_family,
         "request_mode": request_mode,
-        "request_path": _request_path_for_mode(request_mode),
+        "request_path": _gemini_generate_path(str(group_payload.get("model") or ""))
+        if sdk_family == "gemini-native"
+        else _request_path_for_mode(request_mode),
         "config_source": group_payload.get("config_source", "server_env"),
         "reason": "",
     }
@@ -144,6 +171,23 @@ class ClaimRelationBuildProviderContext:
             raise ProviderCallError(
                 self.l2_route.get("reason") or "L2 route unavailable."
             )
+        if self.l2_route.get("sdk_family") == "gemini-native":
+            payload, meta = _call_gemini_json(
+                self.l2_group,
+                system_prompt=system_prompt,
+                user_content=user_content,
+                expected_json_keys=expected_json_keys,
+                max_tokens=max_tokens,
+                timeout=max(1, int(timeout_sec or self.l2_timeout_sec)),
+            )
+            meta["route"] = {
+                **route_summary,
+                "request_mode": "generateContent",
+                "request_path": _gemini_generate_path(
+                    str(self.l2_group.get("model") or "")
+                ),
+            }
+            return payload, meta
         if self.l2_route.get("sdk_family") != "openai-compatible":
             raise ProviderCallError(
                 f"Unsupported L2 sdk_family={self.l2_route.get('sdk_family') or 'unknown'}"
@@ -218,7 +262,7 @@ def build_claim_relation_provider_context(
                 "sdk_family": str(
                     os.environ.get("ARCHITECT_ADDITION_L2_SDK_FAMILY")
                     or credential_group.get("sdk_family")
-                    or "openai-compatible"
+                    or ""
                 ),
                 "live_ready": True,
                 "configured": True,
@@ -235,11 +279,11 @@ def build_claim_relation_provider_context(
         and str(l2_group.get("api_key") or "").strip()
     )
     l2_group["configured"] = configured
-    l2_group["live_ready"] = (
-        configured
-        and str(l2_group.get("sdk_family") or "openai-compatible").strip().lower()
-        == "openai-compatible"
-    )
+    l2_group["sdk_family"] = _infer_sdk_family(l2_group)
+    l2_group["live_ready"] = configured and l2_group["sdk_family"] in {
+        "openai-compatible",
+        "gemini-native",
+    }
     l2_route = (
         _live_l2_route(l2_group)
         if l2_group.get("live_ready")
@@ -318,6 +362,52 @@ def _call_openai_compatible_json(
     return parsed, {"request_mode": mode}
 
 
+def _call_gemini_json(
+    group: dict[str, Any],
+    *,
+    system_prompt: str,
+    user_content: str,
+    expected_json_keys: tuple[str, ...],
+    max_tokens: int,
+    timeout: int,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    base_url = str(group.get("base_url") or "").strip()
+    api_key = str(group.get("api_key") or "").strip()
+    model = str(group.get("model") or "").strip()
+    if not (base_url and api_key and model):
+        raise ProviderCallError("L2 Gemini route missing base_url/model/api_key.")
+    payload = {
+        "contents": [
+            {
+                "role": "user",
+                "parts": [
+                    {"text": system_prompt},
+                    {"text": user_content},
+                ],
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.0,
+            "maxOutputTokens": max_tokens,
+            "responseMimeType": "application/json",
+        },
+    }
+    raw = _post_json(
+        _join_url(base_url, _gemini_generate_path(model)),
+        payload,
+        api_key=api_key,
+        timeout=timeout,
+    )
+    text = _extract_gemini_text(raw)
+    parsed = _extract_json_object(text)
+    missing = [key for key in expected_json_keys if key not in parsed]
+    if missing:
+        raise ProviderCallError(
+            f"L2 Gemini response missing expected JSON keys: {', '.join(missing)}"
+        )
+    return parsed, {"request_mode": "generateContent"}
+
+
 def _post_json(url: str, payload: dict[str, Any], *, api_key: str, timeout: int) -> Any:
     body = json.dumps(payload).encode("utf-8")
     req = request.Request(
@@ -326,6 +416,7 @@ def _post_json(url: str, payload: dict[str, Any], *, api_key: str, timeout: int)
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "User-Agent": "architect-addition-server/1.0",
         },
         method="POST",
     )
@@ -401,6 +492,29 @@ def _extract_response_text(payload: Any) -> str:
         if parts:
             return "\n".join(parts)
     raise ProviderCallError("Unable to extract text from L2 provider payload.")
+
+
+def _extract_gemini_text(payload: Any) -> str:
+    if not isinstance(payload, dict):
+        raise ProviderCallError("L2 Gemini provider returned non-object payload.")
+    candidates = payload.get("candidates")
+    if not isinstance(candidates, list) or not candidates:
+        raise ProviderCallError("L2 Gemini provider returned no candidates.")
+    parts = (
+        (candidates[0].get("content") or {}).get("parts")
+        if isinstance(candidates[0], dict)
+        else None
+    )
+    if not isinstance(parts, list):
+        raise ProviderCallError("L2 Gemini provider returned no content parts.")
+    texts = [
+        str(item.get("text") or "").strip()
+        for item in parts
+        if isinstance(item, dict) and str(item.get("text") or "").strip()
+    ]
+    if not texts:
+        raise ProviderCallError("L2 Gemini provider returned empty text.")
+    return "\n".join(texts)
 
 
 def _extract_streamed_chat_text(events: list[dict[str, Any]]) -> str:
