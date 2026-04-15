@@ -272,7 +272,13 @@ def analysis_results_table_specs() -> tuple[AnalysisTableSpec, ...]:
             "confidence_scores_confidence_propagation",
             "phase2",
             "confidence_scores_confidence_propagation",
-            "claim_id",
+            "id",
+        ),
+        AnalysisTableSpec(
+            "robustness_checks",
+            "phase2",
+            "robustness_checks",
+            "id",
         ),
         AnalysisTableSpec(
             "feedback_tasks_feedback_orchestration",
