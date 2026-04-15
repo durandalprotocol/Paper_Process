@@ -677,7 +677,10 @@ def _compute_perturbed_scores(
 
 
 def _max_score_delta(left: dict[str, float], right: dict[str, float]) -> float:
+    claim_ids = set(left) | set(right)
+    if not claim_ids:
+        return 0.0
     return max(
         abs(left.get(claim_id, 0.0) - right.get(claim_id, 0.0))
-        for claim_id in set(left) | set(right)
+        for claim_id in claim_ids
     )
