@@ -105,6 +105,14 @@ def build_claim_normalization_outputs(
             run_id=run_id,
             merged_claim=merged_claim,
             claim_mentions=claim_mentions,
+            paper_primary_evidence_mode=next(
+                (
+                    row.get("paper_primary_evidence_mode")
+                    for row in paper_profiles
+                    if row.get("paper_id") == merged_claim.get("paper_id")
+                ),
+                "abstract_only",
+            ),
         )
         normalized_claims.extend(normalized_rows)
         for normalized_row in normalized_rows:
@@ -150,6 +158,15 @@ def _paper_genre(
     if any(
         token in lowered
         for token in (
+            "systematic review",
+            "meta-analysis",
+            "meta analysis",
+        )
+    ):
+        return "meta_analysis"
+    if any(
+        token in lowered
+        for token in (
             "guidance statement",
             "consensus statement",
             "consensus",
@@ -158,6 +175,16 @@ def _paper_genre(
     ):
         return "guideline"
     if "grand rounds" in lowered:
+        return "clinical_discussion"
+    if any(
+        token in lowered
+        for token in (
+            "implications of recent clinical trials",
+            "benefits and harms",
+            "individualizing glycemic targets",
+            "optimal hemoglobin a1c targets",
+        )
+    ):
         return "clinical_discussion"
     if "follow-up" in lowered:
         return "follow_up_study"
@@ -276,6 +303,8 @@ def _allowed_final_claim_roles(paper_genre: str) -> list[str]:
         return ["recommendation"]
     if paper_genre == "clinical_discussion":
         return ["primary_finding", "recommendation"]
+    if paper_genre == "meta_analysis":
+        return ["primary_finding", "recommendation"]
     return ["primary_finding"]
 
 
@@ -311,6 +340,7 @@ def _build_normalized_claim_rows(
     run_id: str,
     merged_claim: dict[str, Any],
     claim_mentions: list[dict[str, Any]],
+    paper_primary_evidence_mode: str,
 ) -> list[dict[str, Any]]:
     merged_claim_id = str(merged_claim["merged_claim_id"])
     merged_claim_text = str(merged_claim.get("merged_claim_text") or "")
@@ -319,7 +349,11 @@ def _build_normalized_claim_rows(
         for raw_claim_id in (merged_claim.get("source_raw_claim_ids") or [])
         if str(raw_claim_id)
     ]
-    evidence_level = str(merged_claim.get("evidence_level") or "abstract_only")
+    evidence_level = _finalize_claim_evidence_level(
+        evidence_level=str(merged_claim.get("evidence_level") or "abstract_only"),
+        merged_claim=merged_claim,
+        paper_primary_evidence_mode=paper_primary_evidence_mode,
+    )
     atomized_claim_texts = _atomize_claim_text(merged_claim_text)
     parent_normalized_claim_id = str(uuid4()) if len(atomized_claim_texts) > 1 else None
     child_normalized_claim_ids = [str(uuid4()) for _ in atomized_claim_texts]
@@ -430,6 +464,48 @@ def _build_normalized_claim_rows(
             }
         )
     return rows
+
+
+def _finalize_claim_evidence_level(
+    *,
+    evidence_level: str,
+    merged_claim: dict[str, Any],
+    paper_primary_evidence_mode: str,
+) -> str:
+    normalized_level = str(evidence_level or "abstract_only")
+    if paper_primary_evidence_mode != "structured_full_text":
+        return normalized_level
+    section_type = str(merged_claim.get("section_type") or "").strip().lower()
+    provider_tier = str(merged_claim.get("provider_tier") or "").strip().lower()
+    claim_type = str(merged_claim.get("claim_type") or "").strip().lower()
+    claim_text = str(merged_claim.get("merged_claim_text") or "").lower()
+    if section_type in {"results", "discussion", "conclusion", "body", "other"}:
+        return "structured_full_text"
+    if (
+        normalized_level == "abstract_only"
+        and provider_tier == "quote_grounded"
+        and (
+            claim_type in {"finding", "recommendation"}
+            or any(
+                token in claim_text
+                for token in (
+                    "hazard ratio",
+                    "odds ratio",
+                    "relative risk",
+                    "confidence interval",
+                    "p=",
+                    "p <",
+                    "reduced",
+                    "increased",
+                    "no significant difference",
+                    "recommended",
+                    "should",
+                )
+            )
+        )
+    ):
+        return "quoted_result"
+    return normalized_level
 
 
 def _atomize_claim_text(claim_text: str) -> list[str]:

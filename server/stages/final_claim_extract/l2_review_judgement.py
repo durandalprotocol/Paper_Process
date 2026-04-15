@@ -56,7 +56,7 @@ def review_claim_with_l2(
                 "quality_flags",
             ),
             max_tokens=900,
-            retry_attempts=1,
+            retry_attempts=3,
         )
         return _normalize_provider_payload(
             provider_payload,
@@ -161,6 +161,7 @@ def _system_prompt() -> str:
         "Only current-paper authoritative findings or recommendations with evidence should be ready_for_final. "
         "Background, guideline context, methods, objectives, hypotheses, statistical plans, external study summaries, and ownership-uncertain claims must not be ready_for_final. "
         "If evidence or provenance is weak, set needs_recall=true. "
+        "Do not downgrade current-paper abstract conclusions or abstract-only guideline recommendations to context_only merely because the paper lacks full text; preserve uncertainty in quality_flags while keeping current-paper ownership when the statement is the paper's own authoritative finding or recommendation. "
         "Required keys: verdict, claim_role, source_scope, release_status, needs_recall, judgement_reasons, quality_flags."
     )
 
@@ -170,7 +171,9 @@ def _user_prompt(review_payload: dict[str, Any]) -> str:
         {
             "task": "review_authoritative_claim_release",
             "paper_id": review_payload.get("paper", {}).get("paper_id"),
+            "paper_title": review_payload.get("paper", {}).get("title"),
             "paper_genre": review_payload.get("paper_profile", {}).get("paper_genre"),
+            "source_basis": review_payload.get("paper", {}).get("source_basis"),
             "paper_primary_evidence_mode": review_payload.get("paper_profile", {}).get(
                 "paper_primary_evidence_mode"
             ),
@@ -185,6 +188,12 @@ def _user_prompt(review_payload: dict[str, Any]) -> str:
             ),
             "study_design": review_payload.get("normalized_claim", {}).get(
                 "study_design"
+            ),
+            "section_type": review_payload.get("normalized_claim", {}).get(
+                "section_type"
+            ),
+            "provider_tier": review_payload.get("normalized_claim", {}).get(
+                "provider_tier"
             ),
             "drugs": review_payload.get("normalized_claim", {}).get("drugs"),
             "outcomes": review_payload.get("normalized_claim", {}).get("outcomes"),

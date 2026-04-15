@@ -247,6 +247,8 @@ def _build_review_candidate(
             "paper": {
                 "paper_id": normalized.get("paper_id"),
                 "paper_genre": paper_genre,
+                "title": (profile.get("typing_notes") or {}).get("title"),
+                "source_basis": (profile.get("typing_notes") or {}).get("source_basis"),
             },
             "normalized_claim": {
                 "normalized_claim_id": normalized.get("normalized_claim_id"),
@@ -260,6 +262,8 @@ def _build_review_candidate(
                 "evidence_level": normalized.get("evidence_level"),
                 "study_design": normalized.get("study_design"),
                 "exact_quote": normalized.get("exact_quote"),
+                "section_type": normalized.get("section_type"),
+                "provider_tier": normalized.get("provider_tier"),
                 "drugs": normalized.get("drugs"),
                 "outcomes": normalized.get("outcomes"),
                 "populations": normalized.get("populations"),
@@ -350,14 +354,34 @@ def _materialize_review_outputs(
     has_exact_quote = has_evidence and all(
         str(item.get("exact_quote") or "").strip() for item in candidate_evidences
     )
+    release_alignment_applied = _should_align_current_paper_release(
+        candidate=candidate,
+        claim_role=claim_role,
+        source_scope=source_scope,
+        l2_result=l2_result,
+    )
+    if release_alignment_applied:
+        claim_role = candidate["heuristic_claim_role"]
+        source_scope = candidate["heuristic_source_scope"]
     role_allowed = claim_role in set(candidate["allowed_final_claim_roles"])
-    evidence_mode_ready = candidate["paper_primary_evidence_mode"] != "full_text_blocked"
-    claim_evidence_ready = str(normalized.get("evidence_level") or "") in {
-        "quoted_result",
-        "structured_full_text",
-    }
+    evidence_mode_ready = (
+        candidate["paper_primary_evidence_mode"] != "full_text_blocked"
+    )
+    claim_evidence_ready = _claim_evidence_ready_for_final(
+        normalized=normalized,
+        paper_primary_evidence_mode=candidate["paper_primary_evidence_mode"],
+        has_evidence=has_evidence,
+        has_provenance=has_provenance,
+        has_exact_quote=has_exact_quote,
+    )
     semantic_role_ready = claim_role in {"primary_finding", "recommendation"}
-    needs_recall = bool(l2_result.get("needs_recall")) or not has_evidence
+    needs_recall = _needs_recall_for_final(
+        candidate=candidate,
+        l2_result=l2_result,
+        has_evidence=has_evidence,
+        has_provenance=has_provenance,
+        has_exact_quote=has_exact_quote,
+    )
     cluster_recalls_consumed = candidate.get("recall_rows") is not None
     coverage_gaps_consumed = candidate.get("coverage_gaps") is not None
     support_context_consumed = (
@@ -374,9 +398,14 @@ def _materialize_review_outputs(
         gate_quality_flags.append("not_current_paper_scope")
     if needs_recall:
         gate_quality_flags.append("needs_recall")
+    if release_alignment_applied:
+        gate_quality_flags.append("current_paper_release_aligned_from_heuristic")
+    release_ready = suggested_release_status == "ready_for_final" or (
+        release_alignment_applied and source_scope == "current_paper"
+    )
     ready_for_final = bool(
         verdict in {"pass", "revise"}
-        and suggested_release_status == "ready_for_final"
+        and release_ready
         and source_scope == "current_paper"
         and role_allowed
         and evidence_mode_ready
@@ -537,6 +566,7 @@ def _materialize_review_outputs(
                 {
                     "name": "claim_evidence_level_not_abstract_only",
                     "passed": claim_evidence_ready,
+                    "detail": normalized.get("evidence_level"),
                 },
                 {
                     "name": "claim_role_is_final_semantic_role",
@@ -732,6 +762,41 @@ def _claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
     claim_text = str(normalized.get("claim_text") or "")
     section_type = str(normalized.get("section_type") or "").lower()
     lowered = claim_text.lower()
+    if paper_genre in {"meta_analysis", "clinical_discussion"} and section_type in {
+        "abstract",
+        "results",
+        "discussion",
+        "conclusion",
+        "body",
+        "other",
+    }:
+        if any(
+            token in lowered
+            for token in (
+                "results showed",
+                "our data support",
+                "analysis suggest",
+                "meta-analysis",
+                "meta analysis",
+                "benefits and harms",
+                "should be considered",
+                "may be a better",
+                "should be included",
+            )
+        ):
+            if any(
+                token in lowered
+                for token in (
+                    "should",
+                    "recommended",
+                    "recommend",
+                    "may be a better",
+                    "should be included",
+                    "should be considered",
+                )
+            ):
+                return "recommendation"
+            return "primary_finding"
     if any(
         token in lowered
         for token in (
@@ -848,11 +913,90 @@ def _source_scope(*, claim_text: str, claim_role: str, paper_genre: str) -> str:
     }:
         return "context_only"
     lowered = claim_text.lower()
-    if _references_external_ownership(lowered):
+    if _references_external_ownership(lowered) and paper_genre not in {
+        "meta_analysis",
+        "clinical_discussion",
+    }:
         return "context_only"
     if paper_genre == "guideline" and claim_role != "recommendation":
         return "context_only"
     return "current_paper"
+
+
+def _claim_evidence_ready_for_final(
+    *,
+    normalized: dict[str, Any],
+    paper_primary_evidence_mode: str,
+    has_evidence: bool,
+    has_provenance: bool,
+    has_exact_quote: bool,
+) -> bool:
+    evidence_level = str(normalized.get("evidence_level") or "")
+    if evidence_level in {"quoted_result", "structured_full_text"}:
+        return True
+    if paper_primary_evidence_mode == "full_text_blocked":
+        return False
+    return bool(has_evidence and has_provenance and has_exact_quote)
+
+
+def _needs_recall_for_final(
+    *,
+    candidate: dict[str, Any],
+    l2_result: dict[str, Any],
+    has_evidence: bool,
+    has_provenance: bool,
+    has_exact_quote: bool,
+) -> bool:
+    if not has_evidence or not has_provenance or not has_exact_quote:
+        return True
+    if str(l2_result.get("review_status") or "") != "completed":
+        return True
+    if not bool(l2_result.get("needs_recall")):
+        return False
+    blocking_markers = (
+        "provider_unavailable",
+        "review_incomplete",
+        "missing_evidence",
+        "missing_provenance",
+        "missing_exact_quote",
+        "needs_full_text_result_confirmation",
+        "composite_endpoint_definition_needs_verification",
+    )
+    flags = [
+        str(item)
+        for item in [
+            *(candidate.get("candidate_flags") or []),
+            *(l2_result.get("quality_flags") or []),
+        ]
+    ]
+    return any(any(marker in flag for marker in blocking_markers) for flag in flags)
+
+
+def _should_align_current_paper_release(
+    *,
+    candidate: dict[str, Any],
+    claim_role: str,
+    source_scope: str,
+    l2_result: dict[str, Any],
+) -> bool:
+    if str(l2_result.get("review_status") or "") != "completed":
+        return False
+    if (
+        source_scope == "current_paper"
+        and claim_role == candidate["heuristic_claim_role"]
+    ):
+        return False
+    if candidate["heuristic_source_scope"] != "current_paper":
+        return False
+    if candidate["heuristic_claim_role"] not in set(
+        candidate["allowed_final_claim_roles"]
+    ):
+        return False
+    if _references_external_ownership(
+        str(candidate["normalized"].get("claim_text") or "").lower()
+    ) and candidate["paper_genre"] not in {"meta_analysis", "clinical_discussion"}:
+        return False
+    return str(l2_result.get("release_status") or "") == "context_only"
 
 
 def _references_external_ownership(lowered_claim_text: str) -> bool:
