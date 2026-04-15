@@ -122,11 +122,13 @@ def _build_side_payloads(
 def _side_summary(label: str, side: dict[str, set[str]]) -> str:
     texts = sorted(side["texts"])
     representative = texts[0] if texts else "no representative claim"
+    additional = "; ".join(texts[1:3])
     return (
-        f"{label}; papers={', '.join(sorted(side['paper_ids'])) or 'none'}; "
-        f"claim_ids={', '.join(sorted(side['claim_ids'])) or 'none'}; "
-        f"representative={representative}; "
-        f"evidence refs={', '.join(sorted(side['evidence_refs'])[:5]) or 'none'}"
+        f"{label} is supported by {len(side['claim_ids'])} claims from "
+        f"{len(side['paper_ids'])} papers ({', '.join(sorted(side['paper_ids'])) or 'none'}). "
+        f"Representative position: {representative}. "
+        f"Additional bounded support: {additional or 'no secondary representative available'}. "
+        f"Evidence refs: {', '.join(sorted(side['evidence_refs'])[:5]) or 'none'}."
     )
 
 

@@ -548,6 +548,28 @@ class ArchitectAdditionPipeline:
             run_id=run_id,
             papers=papers,
             fused_chunks=fused_chunks,
+            clean_tables=[
+                row
+                for row in structured_snapshot.get("clean_tables_table_structuring", [])
+                if row.get("run_id") == run_id
+                and str(row.get("paper_id") or "") in current_paper_ids
+            ],
+            clean_images=[
+                row
+                for row in structured_snapshot.get(
+                    "clean_images_image_understanding", []
+                )
+                if row.get("run_id") == run_id
+                and str(row.get("paper_id") or "") in current_paper_ids
+            ],
+            cross_source_flags=[
+                row
+                for row in structured_snapshot.get(
+                    "cross_source_flags_cross_source_validation", []
+                )
+                if row.get("run_id") == run_id
+                and str(row.get("paper_id") or "") in current_paper_ids
+            ],
         )
         ensure_context = getattr(self.analysis_repository, "ensure_context", None)
         if callable(ensure_context):

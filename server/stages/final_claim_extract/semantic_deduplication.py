@@ -17,6 +17,8 @@ def build_semantic_deduplication_outputs(
         row["reviewed_claim_id"]
         for row in final_release_checks
         if bool(row.get("ready_for_final"))
+        and str(row.get("source_scope") or "") == "current_paper"
+        and str(row.get("claim_role") or "") in {"primary_finding", "recommendation"}
     }
     evidences_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for evidence in reviewed_evidences:

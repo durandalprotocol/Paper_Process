@@ -4,6 +4,11 @@ from collections import defaultdict
 from typing import Any
 from uuid import uuid4
 
+from server.stages.final_claim_extract.claim_normalization import (
+    assess_claim_text_publishability,
+    detect_parallel_claim_bundle,
+)
+
 
 def build_merge_refinement_outputs(
     *,
@@ -48,8 +53,17 @@ def build_merge_refinement_outputs(
         if not member_ids:
             continue
         member_claims = [raw_claim_by_id[raw_claim_id] for raw_claim_id in member_ids]
+        publishable_claims = [
+            row
+            for row in member_claims
+            if assess_claim_text_publishability(str(row.get("claim_text") or ""))[
+                "publishable"
+            ]
+            and not detect_parallel_claim_bundle(str(row.get("claim_text") or ""))
+        ]
+        anchor_pool = publishable_claims or member_claims
         anchor_claim = max(
-            member_claims,
+            anchor_pool,
             key=lambda row: (
                 _provider_priority(str(row.get("provider_tier") or "")),
                 len(str(row.get("claim_text") or "")),
@@ -71,6 +85,15 @@ def build_merge_refinement_outputs(
             for cross_cluster_id in related_cross_clusters
             for recall in recall_rows_by_cross_cluster.get(cross_cluster_id, [])
         ]
+        quality_flags = []
+        focus_signatures = {
+            _merge_focus_signature(str(row.get("claim_text") or ""))
+            for row in member_claims
+        }
+        if len({item for item in focus_signatures if item}) > 1:
+            quality_flags.append("merge_unresolved:heterogeneous_focus")
+        if not publishable_claims:
+            quality_flags.append("merge_unresolved:no_publishable_anchor")
         merged_claims.append(
             {
                 "merged_claim_id": merged_claim_id,
@@ -94,7 +117,7 @@ def build_merge_refinement_outputs(
                     "cross_cluster_ids": related_cross_clusters,
                     "recall_count": len(related_recalls),
                 },
-                "quality_flags": [],
+                "quality_flags": quality_flags,
                 "sig_flag": anchor_claim.get("sig_flag"),
                 "exact_quote": anchor_claim.get("exact_quote"),
                 "provider_tier": anchor_claim.get("provider_tier"),
@@ -144,3 +167,29 @@ def _evidence_level(member_claims: list[dict[str, Any]]) -> str:
             return "structured_full_text"
         return "quoted_result"
     return "abstract_only"
+
+
+def _merge_focus_signature(claim_text: str) -> str:
+    lowered = claim_text.lower()
+    if "blood pressure" in lowered or " bp " in f" {lowered} ":
+        return "blood_pressure"
+    if any(
+        token in lowered
+        for token in (
+            "hba1c",
+            "hemoglobin a1c",
+            "glycemic target",
+            "target hba1c",
+            "individualized",
+            "personalized",
+        )
+    ):
+        return "glycemic_target_policy"
+    if "hypoglyc" in lowered:
+        return "hypoglycemia"
+    if any(
+        token in lowered
+        for token in ("microvascular", "macrovascular", "cardiovascular", "mortality")
+    ):
+        return "vascular_outcome"
+    return "general"

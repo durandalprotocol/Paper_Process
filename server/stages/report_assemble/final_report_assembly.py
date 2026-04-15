@@ -45,6 +45,13 @@ def build_final_report(
         members_by_cluster.setdefault(cluster_id, []).append(claim_id)
         cluster_by_claim[claim_id] = cluster_id
     detail_by_cluster = {row["cluster_id"]: row for row in cluster_details}
+    representative_failures = [
+        row
+        for row in cluster_details
+        if str(row.get("representative_claim") or "").strip()
+        == "Representative claim unavailable: representative_generation_failed"
+        or "representative_generation_failed" in (row.get("quality_flags") or [])
+    ]
     matrix_by_cluster: dict[str, list[dict[str, Any]]] = {}
     for row in matrix_rows:
         matrix_by_cluster.setdefault(str(row.get("cluster_id") or ""), []).append(row)
@@ -71,6 +78,9 @@ def build_final_report(
     elif unstable_confidences:
         report_status = "blocked"
         failure_reason = "confidence_propagation_unstable"
+    elif representative_failures:
+        report_status = "blocked"
+        failure_reason = "representative_generation_failed"
     if report_status_override:
         report_status = report_status_override
     if failure_reason_override:
@@ -85,6 +95,10 @@ def build_final_report(
     ]
     if failure_reason:
         executive_summary_lines.append(f"- failure_reason: {failure_reason}")
+    if representative_failures:
+        executive_summary_lines.append(
+            f"- representative_failures: {len(representative_failures)} clusters missing authoritative representative claims"
+        )
     if unstable_confidences:
         executive_summary_lines.append(
             f"- uncertainty: {len(unstable_confidences)}/{len(confidence_scores)} "
@@ -174,8 +188,14 @@ def build_final_report(
         start=1,
     ):
         detail = detail_by_cluster.get(cluster["cluster_id"], {})
+        representative_claim = str(detail.get("representative_claim") or "n/a")
+        if (
+            representative_claim
+            == "Representative claim unavailable: representative_generation_failed"
+        ):
+            representative_claim = "Representative claim generation failed; see report_status/failure_reason and cluster refs."
         body = (
-            f"Representative claim: {detail.get('representative_claim', 'n/a')}\n"
+            f"Representative claim: {representative_claim}\n"
             f"Aggregate confidence: {cluster['aggregate_confidence']}\n"
             f"Cluster type: {cluster['cluster_type']}\n"
             f"Matrix rows: {len(matrix_by_cluster.get(cluster['cluster_id'], []))}\n"

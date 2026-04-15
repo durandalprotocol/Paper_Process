@@ -241,6 +241,20 @@ def _paper_primary_evidence_mode(
     }
     if any(_raw_claim_has_authoritative_result_signal(item) for item in raw_claims):
         return "structured_full_text"
+    if any(
+        str(item.get("exact_quote") or "").strip()
+        and str(item.get("section_type") or "").lower()
+        not in {"introduction", "background", "abstract", "summary", "unknown", ""}
+        for item in raw_claims
+    ):
+        return "structured_full_text"
+    if any(
+        str(item.get("sig_flag") or "") == "reported"
+        and str(item.get("section_type") or "").lower()
+        in {"results", "discussion", "conclusion", "body", "other"}
+        for item in raw_claims
+    ):
+        return "structured_full_text"
     if evidence_levels & {"structured_full_text", "quoted_result"}:
         return "structured_full_text"
     if section_types & {
@@ -268,6 +282,17 @@ def _allowed_final_claim_roles(paper_genre: str) -> list[str]:
 def _evidence_level(raw_claim: dict[str, Any]) -> str:
     section_type = str(raw_claim.get("section_type") or "").lower()
     provider_tier = str(raw_claim.get("provider_tier") or "").lower()
+    exact_quote = str(raw_claim.get("exact_quote") or "").strip()
+    if exact_quote and section_type in {
+        "results",
+        "discussion",
+        "conclusion",
+        "body",
+        "other",
+    }:
+        return "structured_full_text"
+    if exact_quote and raw_claim.get("sig_flag") == "reported":
+        return "quoted_result"
     if provider_tier != "quote_grounded":
         return "abstract_only"
     if section_type in {"results", "discussion", "conclusion", "body"}:
@@ -346,6 +371,7 @@ def _build_normalized_claim_rows(
             claim_text=claim_text,
             allow_fallback=len(atomized_claim_texts) == 1,
         )
+        ownership_risk_notes = _ownership_risk_notes(claim_text)
         rows.append(
             {
                 "normalized_claim_id": normalized_claim_id,
@@ -378,7 +404,7 @@ def _build_normalized_claim_rows(
                 ),
                 "source_papers": [merged_claim["paper_id"]],
                 "l1_raw_claim_ids": source_raw_claim_ids,
-                "conflict_notes": [],
+                "conflict_notes": ownership_risk_notes,
                 "validation_notes": (
                     [
                         f"atomized_from_merged_claim:{merged_claim_id}",
@@ -386,14 +412,15 @@ def _build_normalized_claim_rows(
                     ]
                     if parent_normalized_claim_id
                     else []
-                ),
+                )
+                + [f"ownership_risk:{note}" for note in ownership_risk_notes],
                 "split_from": parent_normalized_claim_id,
                 "split_siblings": [
                     item
                     for item in child_normalized_claim_ids
                     if item != normalized_claim_id
                 ],
-                "normalization_uncertain": False,
+                "normalization_uncertain": bool(ownership_risk_notes),
                 "raw_claim_id": source_raw_claim_ids[0]
                 if source_raw_claim_ids
                 else None,
@@ -759,6 +786,22 @@ def _select_mentions_for_fragment(
     if matched or not allow_fallback:
         return matched
     return claim_mentions
+
+
+def _ownership_risk_notes(claim_text: str) -> list[str]:
+    lowered = claim_text.lower()
+    notes: list[str] = []
+    if re.search(r"\b(?:framingham|ukpds|accord|advance|vadt|dcct)\b", lowered):
+        notes.append("named_external_study_reference")
+    if re.search(r"\bet al\.?\b", lowered):
+        notes.append("explicit_citation_reference")
+    if re.search(r"\b(?:compared with|compared to) the general population\b", lowered):
+        notes.append("epidemiology_background_frame")
+    if re.search(r"\bblood pressure\b", lowered):
+        notes.append("blood_pressure_side_topic")
+    if re.search(r"\bthe results of .* are discussed further below\b", lowered):
+        notes.append("narrative_placeholder_fragment")
+    return notes
 
 
 def _unique_values(values: Any) -> list[str]:

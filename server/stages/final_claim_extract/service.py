@@ -27,9 +27,16 @@ class FinalClaimExtractService:
         run_id: str,
         papers: list[dict[str, Any]],
         fused_chunks: list[dict[str, Any]],
+        clean_tables: list[dict[str, Any]] | None = None,
+        clean_images: list[dict[str, Any]] | None = None,
+        cross_source_flags: list[dict[str, Any]] | None = None,
     ) -> dict[str, list[dict[str, Any]]]:
         wide_recall = build_wide_recall_outputs(
-            run_id=run_id, fused_chunks=fused_chunks
+            run_id=run_id,
+            fused_chunks=fused_chunks,
+            clean_tables=clean_tables or [],
+            clean_images=clean_images or [],
+            cross_source_flags=cross_source_flags or [],
         )
         embedding_cluster_recall = build_embedding_cluster_recall_outputs(
             run_id=run_id,
@@ -71,6 +78,16 @@ class FinalClaimExtractService:
             entity_links=normalization[
                 "entity_registry_claim_links_claim_normalization"
             ],
+            cluster_recalls=embedding_cluster_recall[
+                "cluster_recalls_embedding_cluster_recall"
+            ],
+            coverage_gaps=embedding_cluster_recall[
+                "coverage_gaps_embedding_cluster_recall"
+            ],
+            cross_source_flags=cross_source_flags or [],
+            fused_chunks=fused_chunks,
+            clean_tables=clean_tables or [],
+            clean_images=clean_images or [],
         )
         dedup = build_semantic_deduplication_outputs(
             run_id=run_id,

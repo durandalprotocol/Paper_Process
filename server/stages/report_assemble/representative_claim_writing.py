@@ -173,7 +173,7 @@ def _representative_candidate_text(
     entity_by_registry_id: dict[str, dict[str, Any]],
 ) -> tuple[str | None, list[str]]:
     flags: list[str] = []
-    claim_text = _normalize_text(claim.get("claim_text"))
+    claim_text = _clean_candidate_surface(_normalize_text(claim.get("claim_text")))
     if _is_scientific_claim(claim_text) and _claim_text_matches_entity_contract(
         claim, claim_text, entity_by_registry_id
     ):
@@ -293,6 +293,18 @@ def _strip_citation_artifacts(text: str) -> str:
 
 def _normalize_text(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def _clean_candidate_surface(text: str) -> str:
+    cleaned = text
+    cleaned = re.sub(
+        r"^(?:in this context, it is important to emphasize that|in summary,|however,|notably,|therefore,|thus,)\s+",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" ,.;")
+    return cleaned
 
 
 def _dedupe_flags(flags: list[str]) -> list[str]:

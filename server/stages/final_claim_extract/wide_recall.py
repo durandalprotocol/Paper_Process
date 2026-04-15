@@ -29,23 +29,46 @@ def build_wide_recall_outputs(
     *,
     run_id: str,
     fused_chunks: list[dict[str, Any]],
+    clean_tables: list[dict[str, Any]],
+    clean_images: list[dict[str, Any]],
+    cross_source_flags: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
     raw_claims: list[dict[str, Any]] = []
     evidences: list[dict[str, Any]] = []
     mentions: list[dict[str, Any]] = []
     statistics: list[dict[str, Any]] = []
+    cross_source_flags_by_chunk: dict[str, list[dict[str, Any]]] = {}
+    for flag in cross_source_flags:
+        chunk_ref = str(flag.get("chunk_ref") or "")
+        if chunk_ref:
+            cross_source_flags_by_chunk.setdefault(chunk_ref, []).append(flag)
+    tables_by_paper: dict[str, list[dict[str, Any]]] = {}
+    for row in clean_tables:
+        paper_id = str(row.get("paper_id") or "")
+        if paper_id:
+            tables_by_paper.setdefault(paper_id, []).append(row)
+    images_by_paper: dict[str, list[dict[str, Any]]] = {}
+    for row in clean_images:
+        paper_id = str(row.get("paper_id") or "")
+        if paper_id:
+            images_by_paper.setdefault(paper_id, []).append(row)
     for chunk in fused_chunks:
         chunk_id = str(chunk.get("chunk_id") or "")
         paper_id = str(chunk.get("paper_id") or "")
         chunk_text = str(chunk.get("chunk_text") or "").strip()
         section_type = str(chunk.get("section_type") or "unknown")
         has_provenance = bool(chunk.get("provenance_refs"))
+        chunk_flags = cross_source_flags_by_chunk.get(chunk_id, [])
         if not chunk_id or not paper_id or not chunk_text:
             continue
         for sentence_index, sentence in enumerate(
             split_claim_candidates(chunk_text), start=1
         ):
-            if not _looks_like_claim(sentence, section_type):
+            if not _looks_like_claim(
+                sentence,
+                section_type,
+                chunk_type=str(chunk.get("chunk_type") or "text"),
+            ):
                 continue
             raw_claim_id = str(uuid4())
             claim_type = _claim_type(sentence)
@@ -55,6 +78,13 @@ def build_wide_recall_outputs(
                 sentence=sentence,
                 section_type=section_type,
                 has_provenance=has_provenance,
+            )
+            topic_risk_flags = _topic_risk_flags(
+                sentence=sentence,
+                section_type=section_type,
+                chunk_flags=chunk_flags,
+                supporting_tables=tables_by_paper.get(paper_id, []),
+                supporting_images=images_by_paper.get(paper_id, []),
             )
             raw_claims.append(
                 {
@@ -69,7 +99,8 @@ def build_wide_recall_outputs(
                     "exact_quote": exact_quote,
                     "section_type": section_type,
                     "provider_tier": provider_tier,
-                    "quality_flags": [] if has_provenance else ["missing_provenance"],
+                    "quality_flags": ([] if has_provenance else ["missing_provenance"])
+                    + topic_risk_flags,
                     "claim_order": sentence_index,
                 }
             )
@@ -90,7 +121,8 @@ def build_wide_recall_outputs(
                     "stats": _extract_stats(sentence),
                     "strength": "moderate" if _has_number(sentence) else "low",
                     "provenance_refs": list(chunk.get("provenance_refs") or []),
-                    "quality_flags": [] if has_provenance else ["missing_provenance"],
+                    "quality_flags": ([] if has_provenance else ["missing_provenance"])
+                    + topic_risk_flags,
                 }
             )
             mention_count = 0
@@ -148,12 +180,16 @@ def split_claim_candidates(text: str) -> list[str]:
     ]
 
 
-def _looks_like_claim(sentence: str, section_type: str) -> bool:
+def _looks_like_claim(sentence: str, section_type: str, *, chunk_type: str) -> bool:
     lowered = sentence.lower()
     section_lower = section_type.lower()
     if _looks_like_metadata_or_method(sentence):
         return False
     if _looks_like_context_or_setup(sentence):
+        return False
+    if _looks_like_external_background(sentence):
+        return False
+    if _looks_like_fragment(sentence):
         return False
     if section_lower in {"methods", "method", "materials", "protocol", "appendix"}:
         return False
@@ -197,6 +233,8 @@ def _looks_like_claim(sentence: str, section_type: str) -> bool:
         return False
     if not any(word in lowered for word in trigger_words):
         return False
+    if chunk_type in {"table", "figure"}:
+        return True
     return _has_number(sentence) or _has_recommendation_or_result_signal(lowered)
 
 
@@ -249,6 +287,59 @@ def _looks_like_context_or_setup(sentence: str) -> bool:
             flags=re.I,
         )
     )
+
+
+def _looks_like_external_background(sentence: str) -> bool:
+    lowered = sentence.lower()
+    if re.search(r"\b(?:compared with|compared to) the general population\b", lowered):
+        return True
+    if re.search(r"\b(?:epidemiologic|epidemiological|historically)\b", lowered):
+        return True
+    if re.search(r"\b(?:framingham|ukpds|accord|advance|vadt|dcct)\b", lowered):
+        return True
+    if re.search(r"\b[A-Z]{3,8}\b", sentence) and re.search(
+        r"\b(?:trial|study|cohort|arm|post-trial)\b", lowered
+    ):
+        return True
+    if re.search(r"\bet al\.?\b", lowered):
+        return True
+    return False
+
+
+def _looks_like_fragment(sentence: str) -> bool:
+    lowered = sentence.lower().strip(" .;")
+    if re.match(r"^compared to the standard group, the use of\b", lowered):
+        return True
+    if re.match(r"^compared with the standard group, the use of\b", lowered):
+        return True
+    if re.match(r"^the results of .* are discussed further below$", lowered):
+        return True
+    if lowered in {"9]", "[5", "[5,10]"}:
+        return True
+    return False
+
+
+def _topic_risk_flags(
+    *,
+    sentence: str,
+    section_type: str,
+    chunk_flags: list[dict[str, Any]],
+    supporting_tables: list[dict[str, Any]],
+    supporting_images: list[dict[str, Any]],
+) -> list[str]:
+    lowered = sentence.lower()
+    flags: list[str] = []
+    if any(token in lowered for token in ("blood pressure", " bp ", "bp-")):
+        flags.append("topic_drift_risk:blood_pressure_context")
+    if _looks_like_external_background(sentence):
+        flags.append("ownership_risk:external_background")
+    if section_type.lower() in {"introduction", "background"}:
+        flags.append("section_context_risk:introduction_background")
+    if chunk_flags:
+        flags.append("cross_source_review_required")
+    if supporting_tables or supporting_images:
+        flags.append("multisource_context_available")
+    return flags
 
 
 def _has_recommendation_or_result_signal(lowered: str) -> bool:
