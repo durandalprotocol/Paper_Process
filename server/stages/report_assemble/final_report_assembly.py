@@ -16,7 +16,6 @@ def build_final_report(
     cluster_details: list[dict[str, Any]],
     matrix_rows: list[dict[str, Any]],
     controversies: list[dict[str, Any]],
-    final_claims: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
     report_status_override: str | None = None,
@@ -27,21 +26,28 @@ def build_final_report(
     report_dir = settings.runs_root / run_id / "reports"
     report_dir.mkdir(parents=True, exist_ok=True)
     paper_by_id = {str(paper.get("paper_id") or ""): paper for paper in papers}
-    claim_by_id = {row["final_claim_id"]: row for row in final_claims}
     evidence_by_claim: dict[str, list[dict[str, Any]]] = {}
+    paper_ids_by_claim: dict[str, set[str]] = {}
     for evidence in final_evidences:
-        evidence_by_claim.setdefault(
-            str(evidence.get("final_claim_id") or ""), []
-        ).append(evidence)
-    confidence_by_claim = {row["final_claim_id"]: row for row in confidence_scores}
+        claim_id = str(evidence.get("final_claim_id") or "")
+        evidence_by_claim.setdefault(claim_id, []).append(evidence)
+        paper_id = str(evidence.get("paper_id") or "")
+        if paper_id:
+            paper_ids_by_claim.setdefault(claim_id, set()).add(paper_id)
     unstable_confidences = [
         row for row in confidence_scores if not bool(row.get("confidence_stable", True))
     ]
     members_by_cluster: dict[str, list[str]] = {}
+    cluster_by_claim: dict[str, str] = {}
     for row in cluster_members:
-        members_by_cluster.setdefault(str(row.get("cluster_id") or ""), []).append(
-            str(row.get("final_claim_id") or "")
-        )
+        cluster_id = str(row.get("cluster_id") or "")
+        claim_id = str(row.get("final_claim_id") or "")
+        members_by_cluster.setdefault(cluster_id, []).append(claim_id)
+        cluster_by_claim[claim_id] = cluster_id
+    detail_by_cluster = {row["cluster_id"]: row for row in cluster_details}
+    matrix_by_cluster: dict[str, list[dict[str, Any]]] = {}
+    for row in matrix_rows:
+        matrix_by_cluster.setdefault(str(row.get("cluster_id") or ""), []).append(row)
     cluster_rank = {
         row["cluster_id"]: index
         for index, row in enumerate(
@@ -53,7 +59,7 @@ def build_final_report(
     }
     report_status = "completed"
     failure_reason = None
-    if not final_claims:
+    if not confidence_scores:
         report_status = "failed"
         failure_reason = "no_authoritative_final_claims_after_release_gate"
     elif not clusters:
@@ -71,11 +77,11 @@ def build_final_report(
         failure_reason = failure_reason_override
     executive_summary_lines = [
         f"- papers: {len(papers)}",
-        f"- final claims: {len(final_claims)}",
+        f"- final claims: {len(confidence_scores)}",
         f"- final evidences: {len(final_evidences)}",
         f"- controversy clusters: {len(controversies)}",
         f"- report_status: {report_status}",
-        "- note: every listed claim section carries claim/evidence/paper refs for audit back-linking.",
+        "- note: every listed report section carries claim/evidence/paper refs for audit back-linking.",
     ]
     if failure_reason:
         executive_summary_lines.append(f"- failure_reason: {failure_reason}")
@@ -102,7 +108,9 @@ def build_final_report(
             "body": "\n".join(executive_summary_lines),
             "refs": {
                 "paper_ids": sorted(paper_by_id),
-                "final_claim_ids": [row["final_claim_id"] for row in final_claims],
+                "final_claim_ids": [
+                    str(row.get("final_claim_id") or "") for row in confidence_scores
+                ],
                 "final_evidence_ids": [
                     row["final_evidence_id"] for row in final_evidences
                 ],
@@ -117,20 +125,28 @@ def build_final_report(
         uncertainty_claim_ids: list[str] = []
         uncertainty_paper_ids: list[str] = []
         for row in unstable_confidences:
-            claim = claim_by_id.get(str(row.get("final_claim_id") or ""), {})
-            paper_id = str(claim.get("paper_id") or "")
-            paper = paper_by_id.get(paper_id, {})
-            claim_text = str(claim.get("claim_text") or row.get("final_claim_id") or "")
+            claim_id = str(row.get("final_claim_id") or "")
+            cluster_id = cluster_by_claim.get(claim_id, "")
+            detail = detail_by_cluster.get(cluster_id, {})
+            representative_claim = str(detail.get("representative_claim") or "n/a")
+            linked_paper_ids = sorted(paper_ids_by_claim.get(claim_id, set()))
+            paper_label = (
+                ", ".join(
+                    str(paper_by_id.get(paper_id, {}).get("title") or paper_id)
+                    for paper_id in linked_paper_ids
+                )
+                or "unknown paper"
+            )
             uncertainty_lines.append(
                 "- "
-                f"{paper.get('title', paper_id or 'unknown paper')}: "
-                f"{claim_text} "
+                f"{paper_label}: "
+                f"final_claim_id={claim_id} "
+                f"(cluster_representative={representative_claim}) "
                 f"(global_confidence={row.get('global_confidence', 'n/a')}, "
                 f"score_explanation={row.get('score_explanation') or 'n/a'})"
             )
-            uncertainty_claim_ids.append(str(row.get("final_claim_id") or ""))
-            if paper_id:
-                uncertainty_paper_ids.append(paper_id)
+            uncertainty_claim_ids.append(claim_id)
+            uncertainty_paper_ids.extend(linked_paper_ids)
         lines.extend(
             [
                 "## Uncertainty and blocking conditions",
@@ -153,10 +169,6 @@ def build_final_report(
             }
         )
     lines.append("## Cluster summaries")
-    detail_by_cluster = {row["cluster_id"]: row for row in cluster_details}
-    matrix_by_cluster = {}
-    for row in matrix_rows:
-        matrix_by_cluster.setdefault(row["cluster_id"], []).append(row)
     for order, cluster in enumerate(
         sorted(clusters, key=lambda item: item["aggregate_confidence"], reverse=True),
         start=1,
@@ -178,9 +190,9 @@ def build_final_report(
         ]
         cluster_paper_ids = sorted(
             {
-                claim_by_id[claim_id]["paper_id"]
-                for claim_id in cluster_claim_ids
-                if claim_id in claim_by_id
+                str(row.get("paper_id") or "")
+                for row in matrix_by_cluster.get(cluster["cluster_id"], [])
+                if str(row.get("paper_id") or "")
             }
         )
         section_rows.append(
@@ -200,52 +212,6 @@ def build_final_report(
                         row["row_id"]
                         for row in matrix_by_cluster.get(cluster["cluster_id"], [])
                     ],
-                },
-            }
-        )
-    lines.append("## Final claim inventory")
-    ordered_claims = sorted(
-        final_claims,
-        key=lambda row: confidence_by_claim.get(row["final_claim_id"], {}).get(
-            "global_confidence", 0.0
-        ),
-        reverse=True,
-    )
-    for order, claim in enumerate(ordered_claims, start=1):
-        claim_evidences = evidence_by_claim.get(claim["final_claim_id"], [])
-        paper = paper_by_id.get(claim["paper_id"], {})
-        confidence = confidence_by_claim.get(claim["final_claim_id"], {})
-        body = (
-            f"Paper: {paper.get('title', claim['paper_id'])}\n"
-            f"Claim: {claim['claim_text']}\n"
-            f"Direction: {claim['direction']}\n"
-            f"Confidence: {confidence.get('global_confidence', 'n/a')}\n"
-            f"Evidence count: {len(claim_evidences)}\n"
-            f"Exact quote: {claim.get('exact_quote') or 'n/a'}"
-        )
-        lines.extend([f"### Claim {order}", body, ""])
-        section_rows.append(
-            {
-                "section_id": str(uuid4()),
-                "report_id": report_id,
-                "section_type": "final_claim",
-                "section_order": 200 + order,
-                "title": f"Claim {order}",
-                "body": body,
-                "refs": {
-                    "cluster_id": next(
-                        (
-                            cluster_id
-                            for cluster_id, claim_ids in members_by_cluster.items()
-                            if claim["final_claim_id"] in claim_ids
-                        ),
-                        None,
-                    ),
-                    "final_claim_ids": [claim["final_claim_id"]],
-                    "final_evidence_ids": [
-                        row["final_evidence_id"] for row in claim_evidences
-                    ],
-                    "paper_ids": [claim["paper_id"]],
                 },
             }
         )
@@ -272,9 +238,11 @@ def build_final_report(
                         "final_claim_ids": cluster_claim_ids,
                         "paper_ids": sorted(
                             {
-                                claim_by_id[claim_id]["paper_id"]
-                                for claim_id in cluster_claim_ids
-                                if claim_id in claim_by_id
+                                str(row.get("paper_id") or "")
+                                for row in matrix_by_cluster.get(
+                                    controversy["cluster_id"], []
+                                )
+                                if str(row.get("paper_id") or "")
                             }
                         ),
                     },
