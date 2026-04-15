@@ -35,7 +35,7 @@ def judge_claim_pair_semantics(
                 "refinement_axes",
             ),
             max_tokens=1000,
-            retry_attempts=1,
+            retry_attempts=3,
         )
         return _normalize_provider_payload(
             provider_payload,
