@@ -7,6 +7,7 @@ from server.stages.final_claim_extract.claim_normalization import (
     assess_claim_text_publishability,
     detect_parallel_claim_bundle,
 )
+from server.stages.final_claim_extract.claim_semantics import generic_claim_family_id
 
 
 _CONTEXT_CLAIM_ROLES = {
@@ -402,16 +403,7 @@ def references_external_ownership(lowered_claim_text: str) -> bool:
 
 
 def claim_family_id(claim_text: str) -> str:
-    lowered = claim_text.lower()
-    if "microvascular" in lowered:
-        return "microvascular-outcomes"
-    if "cardiovascular" in lowered or "macrovascular" in lowered:
-        return "cardiovascular-outcomes"
-    if "frailty" in lowered or "older adult" in lowered:
-        return "older-adults-targets"
-    if any(token in lowered for token in ("individualized", "personalized", "target")):
-        return "glycemic-targets"
-    return "intensive-vs-standard-control"
+    return generic_claim_family_id(claim_text=claim_text)
 
 
 def atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
@@ -432,6 +424,13 @@ def atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
         detect_parallel_claim_bundle(claim_text)
         or publishability["multiple_assertions"]
         or heuristic_non_atomic
+        or bool(
+            re.search(
+                r"\b(?:but|however|whereas)\s+there\s+(?:is|are|was|were)\b",
+                claim_text,
+                flags=re.IGNORECASE,
+            )
+        )
     )
     is_atomic = publishability["publishable"] and not bundle_detected
     requires_split_lineage = bundle_detected

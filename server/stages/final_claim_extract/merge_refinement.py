@@ -8,6 +8,7 @@ from server.stages.final_claim_extract.claim_normalization import (
     assess_claim_text_publishability,
     detect_parallel_claim_bundle,
 )
+from server.stages.final_claim_extract.claim_semantics import generic_focus_signature
 
 
 def build_merge_refinement_outputs(
@@ -191,26 +192,4 @@ def _evidence_level(member_claims: list[dict[str, Any]]) -> str:
 
 
 def _merge_focus_signature(claim_text: str) -> str:
-    lowered = claim_text.lower()
-    if "blood pressure" in lowered or " bp " in f" {lowered} ":
-        return "blood_pressure"
-    if any(
-        token in lowered
-        for token in (
-            "hba1c",
-            "hemoglobin a1c",
-            "glycemic target",
-            "target hba1c",
-            "individualized",
-            "personalized",
-        )
-    ):
-        return "glycemic_target_policy"
-    if "hypoglyc" in lowered:
-        return "hypoglycemia"
-    if any(
-        token in lowered
-        for token in ("microvascular", "macrovascular", "cardiovascular", "mortality")
-    ):
-        return "vascular_outcome"
-    return "general"
+    return generic_focus_signature(claim_text)

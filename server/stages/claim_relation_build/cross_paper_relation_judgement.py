@@ -21,6 +21,10 @@ from server.stages.claim_relation_build.l2_semantic_judgement import (
 from server.stages.claim_relation_build.provider_gateway import (
     ClaimRelationBuildProviderContext,
 )
+from server.stages.claim_relation_build.relation_contract import (
+    has_stable_semantic_anchor,
+    stable_relation_decision,
+)
 
 
 _L2_PAIR_CONCURRENCY = 1
@@ -146,7 +150,13 @@ def _judge_candidate_pair(
                 or "L2_structured_semantic_relation_judgement",
             },
         }
-    relation = str(semantic_judgement.get("relation") or "")
+    contract = stable_relation_decision(
+        left=left,
+        right=right,
+        dimension=dimension,
+        semantic_judgement=semantic_judgement,
+    )
+    relation = str(contract.get("relation") or "")
     if not relation:
         return {
             "row": None,
@@ -170,10 +180,10 @@ def _judge_candidate_pair(
             "claim_a_id": claim_a_id,
             "claim_b_id": claim_b_id,
             "relation": relation,
-            "contradiction_type": semantic_judgement["contradiction_type"],
+            "contradiction_type": contract.get("contradiction_type"),
             "explanation": build_relation_explanation(left, right, relation, dimension),
             "dimension_comparison": dimension,
-            "model_role": semantic_judgement["model_role"],
+            "model_role": f"{semantic_judgement['model_role']}|{contract.get('decision_source')}",
         },
         "failure": None,
     }
@@ -198,6 +208,8 @@ def _candidate_pair_passes_vector_gate(
         if raw_claim_id in vector_by_raw_claim
     ]
     if not left_vectors or not right_vectors:
+        return True
+    if has_stable_semantic_anchor(left_profile, right_profile):
         return True
     return _max_cosine_similarity(left_vectors, right_vectors) >= 0.45
 

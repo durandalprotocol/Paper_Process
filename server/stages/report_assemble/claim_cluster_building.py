@@ -192,7 +192,11 @@ def build_claim_clusters(
                     ),
                     "side_map": side_map,
                     "claim_basis": claim_basis,
-                    "side_basis": _build_side_basis(claim_basis),
+                    "side_basis": _build_side_basis(
+                        claim_basis=claim_basis,
+                        side_map=side_map,
+                        claim_by_id=claim_by_id,
+                    ),
                     "question_signatures": question_signatures,
                 }
             )
@@ -452,7 +456,10 @@ def _build_claim_basis(
 
 
 def _build_side_basis(
+    *,
     claim_basis: dict[str, dict[str, Any]],
+    side_map: dict[str, str],
+    claim_by_id: dict[str, dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
     side_basis = {
         "side_a": {"claim_ids": [], "relation_ids": []},
@@ -460,8 +467,16 @@ def _build_side_basis(
         "unknown": {"claim_ids": [], "relation_ids": []},
     }
     for claim_id, basis in claim_basis.items():
-        side_key = "side_b" if basis["stance"] == "contradict" else "side_a"
-        if basis["stance"] == "unknown":
+        claim_direction = str(
+            (claim_by_id.get(claim_id) or {}).get("direction") or ""
+        ).lower()
+        if claim_direction == "contradictory" or basis["stance"] == "contradict":
+            side_key = "side_b"
+        elif claim_direction == "supportive":
+            side_key = "side_a"
+        else:
+            side_key = str(side_map.get(claim_id) or "unknown")
+        if side_key not in {"side_a", "side_b"}:
             side_key = "unknown"
         side_basis[side_key]["claim_ids"].append(claim_id)
         side_basis[side_key]["relation_ids"].extend(basis["relation_ids"])

@@ -614,6 +614,8 @@ def _has_leading_residue(claim_text: str) -> bool:
         return True
     if re.match(r"^(?:also|additionally|furthermore)\b", lowered):
         return True
+    if re.match(r"^(?:however|in addition|moreover|therefore),?\b", lowered):
+        return True
     if re.match(r"^as it is agreed that\b", lowered):
         return True
     if re.match(
@@ -635,6 +637,11 @@ def _has_trailing_residue(claim_text: str) -> bool:
     if re.search(
         r"\b(?:with\s+the\s+use\s+of|use\s+of)\s+strateg(?:y|ies)$",
         claim_text.lower(),
+    ):
+        return True
+    if (
+        "including all in the context of the overall clinical setting"
+        in claim_text.lower()
     ):
         return True
     return bool(
@@ -666,17 +673,46 @@ def _has_malformed_action_chain(claim_text: str) -> bool:
 
 
 def _has_multiple_assertions(claim_text: str) -> bool:
+    lowered = claim_text.lower()
     modal_chain = re.search(
         r"\b(?:should|must|may|can|could|would|will)\b.*\b(?:and|or|but)\b.*\b(?:should|must|may|can|could|would|will)\b",
         claim_text,
         flags=re.IGNORECASE,
     )
     finite_chain = re.search(
-        r"\b(?:is|are|was|were|has|have|had|showed|demonstrated|found|improved|reduced|increased|decreased|resulted|led)\b.*\b(?:and|or|but|whereas|however)\b.*\b(?:is|are|was|were|has|have|had|showed|demonstrated|found|improved|reduced|increased|decreased|resulted|led)\b",
+        r"\b(?:is|are|was|were|has|have|had|showed|demonstrated|found|supports?|suggests?|indicates?|improved|reduced|increased|decreased|resulted|led)\b.*\b(?:and|or|but|whereas|however)\b.*\b(?:there\s+(?:is|are|was|were)|is|are|was|were|has|have|had|showed|demonstrated|found|supports?|suggests?|indicates?|improved|reduced|increased|decreased|resulted|led)\b",
         claim_text,
         flags=re.IGNORECASE,
     )
-    return bool(modal_chain or finite_chain)
+    coordinated_action_chain = re.search(
+        r"\b(?:should|must|may|can|could|would|will|to)\b.*\b(?:minimi(?:ze|zing)|avoid(?:ing)?|incur(?:s|red|ring)?|reduc(?:e|ing|es|ed)|improv(?:e|ing|es|ed)|treat(?:ing)?|deintensif(?:y|ying|ies|ied)|achiev(?:e|ing|es|ed))\b.*\band\b.*\b(?:minimi(?:ze|zing)|avoid(?:ing)?|incur(?:s|red|ring)?|reduc(?:e|ing|es|ed)|improv(?:e|ing|es|ed)|treat(?:ing)?|deintensif(?:y|ying|ies|ied)|achiev(?:e|ing|es|ed))\b",
+        claim_text,
+        flags=re.IGNORECASE,
+    )
+    repeated_stat_chain = bool(
+        (claim_text.count("%") >= 2 or len(re.findall(r"\bP\s*[=<]", claim_text)) >= 2)
+        and lowered.count(" and ") >= 2
+    )
+    difference_chain = " and no difference in " in lowered
+    burden_chain = any(
+        marker in lowered
+        for marker in (
+            "increase the risk of",
+            "increases the risk of",
+            "increased the risk of",
+        )
+    ) and any(
+        marker in lowered
+        for marker in (" and incurs ", " and incur ", " and increases burden ")
+    )
+    return bool(
+        modal_chain
+        or finite_chain
+        or coordinated_action_chain
+        or repeated_stat_chain
+        or difference_chain
+        or burden_chain
+    )
 
 
 def _split_on_multi_assertion_connectors(claim_text: str) -> list[str]:
@@ -684,7 +720,7 @@ def _split_on_multi_assertion_connectors(claim_text: str) -> list[str]:
     if len(text.split()) < 18:
         return [text]
     connector_pattern = re.compile(
-        r"\s+(?:(?i:however|conversely|meanwhile|whereas),?\s+|but\s+)(?=(?:[A-Z0-9]|was\b|were\b|did\b|is\b|are\b|has\b|have\b|had\b|should\b|may\b|can\b|could\b|would\b|will\b))",
+        r"\s+(?:(?i:however|conversely|meanwhile|whereas),?\s+|but\s+)(?=(?:[A-Z0-9]|there\b|was\b|were\b|did\b|is\b|are\b|has\b|have\b|had\b|should\b|may\b|can\b|could\b|would\b|will\b))",
     )
     parts = [
         item.strip(" .;") for item in connector_pattern.split(text) if item.strip()

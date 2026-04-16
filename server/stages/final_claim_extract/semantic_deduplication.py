@@ -8,6 +8,7 @@ from uuid import uuid4
 from server.stages.final_claim_extract.review_application_rules import (
     has_contextual_ownership_signals,
 )
+from server.stages.final_claim_extract.claim_semantics import generic_claim_family_id
 
 
 def build_semantic_deduplication_outputs(
@@ -105,7 +106,13 @@ def build_semantic_deduplication_outputs(
                 "claim_type": keeper["claim_type"],
                 "claim_role": keeper["claim_role"],
                 "source_scope": keeper["source_scope"],
-                "claim_family_id": _claim_family_id(keeper["claim_text"]),
+                "claim_family_id": generic_claim_family_id(
+                    claim_text=keeper["claim_text"],
+                    claim_role=str(keeper.get("claim_role") or ""),
+                    outcomes=keeper.get("outcomes") or [],
+                    drugs=keeper.get("drugs") or [],
+                    populations=keeper.get("populations") or [],
+                ),
                 "granularity_level": "atomic",
                 "direction": keeper["direction"],
                 "strength": keeper["strength"],
@@ -180,17 +187,6 @@ def _signature(text: str) -> str:
         for token in normalized.split()
         if token not in {"the", "a", "an", "and", "of", "to", "in", "for", "with"}
     )
-
-
-def _claim_family_id(claim_text: str) -> str:
-    lowered = claim_text.lower()
-    if "microvascular" in lowered:
-        return "microvascular-outcomes"
-    if "cardiovascular" in lowered or "macrovascular" in lowered:
-        return "cardiovascular-outcomes"
-    if any(token in lowered for token in ("individualized", "personalized", "target")):
-        return "glycemic-targets"
-    return "intensive-vs-standard-control"
 
 
 def _semantic_group_key(claim: dict[str, Any]) -> tuple[str, ...]:
@@ -304,6 +300,28 @@ def _final_contract_passed(
         *list(reviewed_claim.get("conflict_notes") or []),
         *list(reviewed_claim.get("quality_flags") or []),
     ]
+    lowered_notes = [str(item).lower() for item in notes]
+    if any(
+        marker in note
+        for note in lowered_notes
+        for marker in (
+            "non_atomic_claim",
+            "wording_truncated_or_incomplete",
+            "missing_split_lineage",
+        )
+    ):
+        return False
+    atomicity_check = next(
+        (
+            item
+            for item in (final_release_check.get("checks") or [])
+            if str(item.get("name") or "") == "claim_atomic"
+        ),
+        {},
+    )
+    atomicity_detail = dict(atomicity_check.get("detail") or {})
+    if bool(atomicity_detail.get("bundle_detected")):
+        return False
     return not has_contextual_ownership_signals(
         claim_text=str(reviewed_claim.get("claim_text") or ""),
         claim_role=str(reviewed_claim.get("claim_role") or ""),

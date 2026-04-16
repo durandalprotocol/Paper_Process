@@ -9,11 +9,12 @@ from server.stages.claim_relation_build.provider_gateway import (
     build_claim_relation_provider_context,
 )
 from server.stages.final_claim_extract.claim_normalization import is_split_parent_claim
+from server.stages.final_claim_extract.claim_semantics import generic_claim_family_id
 from server.stages.final_claim_extract.l2_review_judgement import review_claim_with_l2
+from server.stages.final_claim_extract.review_contract import canonical_review_decision
 from server.stages.final_claim_extract.review_application_rules import (
     atomicity_check,
     claim_evidence_ready_for_final,
-    claim_family_id,
     claim_role,
     compact_chunk_context,
     compact_cross_source_flag,
@@ -351,27 +352,32 @@ def _materialize_review_outputs(
     reviewer_model = str(
         (l2_result.get("provider_route") or {}).get("model") or model_role
     )
-    verdict = str(l2_result.get("verdict") or "reject")
-    claim_role = str(l2_result.get("claim_role") or candidate["heuristic_claim_role"])
+    canonical_review = canonical_review_decision(
+        candidate=candidate, l2_result=l2_result
+    )
+    verdict = str(canonical_review["verdict"] or "reject")
+    claim_role = str(
+        canonical_review["claim_role"] or candidate["heuristic_claim_role"]
+    )
     source_scope = str(
-        l2_result.get("source_scope") or candidate["heuristic_source_scope"]
+        canonical_review["source_scope"] or candidate["heuristic_source_scope"]
     )
     suggested_release_status = str(
         l2_result.get("release_status") or "blocked_not_ready_for_final"
     )
-    rewritten_claim_text = str(l2_result.get("rewritten_claim_text") or "").strip()
-    transformed_claim_text = rewritten_claim_text or str(
-        normalized.get("claim_text") or ""
+    rewritten_claim_text = ""
+    transformed_claim_text = str(
+        canonical_review["claim_text"] or normalized.get("claim_text") or ""
     )
     transformation_actions = build_transformation_actions(normalized) + [
         item for item in (l2_result.get("transformation_actions") or []) if item
     ]
-    if rewritten_claim_text and rewritten_claim_text != normalized.get("claim_text"):
+    if canonical_review.get("rewrite_suppressed"):
         transformation_actions.append(
             {
-                "action": "rewrite",
+                "action": "rewrite_suppressed_for_rerun_stability",
                 "before_text": normalized.get("claim_text"),
-                "after_text": rewritten_claim_text,
+                "after_text": str(l2_result.get("rewritten_claim_text") or "").strip(),
             }
         )
     atomicity = candidate["atomicity"]
@@ -711,7 +717,13 @@ def _materialize_review_outputs(
                 "claim_type": normalized["claim_type"],
                 "claim_role": claim_role,
                 "source_scope": source_scope,
-                "claim_family_id": claim_family_id(transformed_claim_text),
+                "claim_family_id": generic_claim_family_id(
+                    claim_text=transformed_claim_text,
+                    claim_role=claim_role,
+                    outcomes=normalized.get("outcomes") or [],
+                    drugs=normalized.get("drugs") or [],
+                    populations=normalized.get("populations") or [],
+                ),
                 "granularity_level": "atomic",
                 "exact_quote": normalized["exact_quote"],
                 "source_papers": normalized["source_papers"],
