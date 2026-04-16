@@ -12,10 +12,12 @@ def build_final_report(
     run_id: str,
     papers: list[dict[str, Any]],
     clusters: list[dict[str, Any]],
+    cluster_blockers: list[dict[str, Any]],
     cluster_members: list[dict[str, Any]],
     cluster_details: list[dict[str, Any]],
     matrix_rows: list[dict[str, Any]],
     controversies: list[dict[str, Any]],
+    controversy_blockers: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
     report_status_override: str | None = None,
@@ -85,6 +87,19 @@ def build_final_report(
     elif representative_failures:
         report_status = "blocked"
         failure_reason = "representative_generation_failed"
+    elif cluster_blockers:
+        report_status = "blocked"
+        failure_reason = str(
+            cluster_blockers[0].get("failure_reason") or "cluster_build_blocked"
+        )
+    elif controversy_blockers:
+        report_status = "blocked"
+        failure_reason = str(
+            controversy_blockers[0].get("failure_reason") or "controversy_not_auditable"
+        )
+    elif _contains_non_auditable_controversy(controversies):
+        report_status = "blocked"
+        failure_reason = "controversy_not_auditable"
     if report_status_override:
         report_status = report_status_override
     if failure_reason_override:
@@ -183,6 +198,37 @@ def build_final_report(
                 "refs": {
                     "final_claim_ids": uncertainty_claim_ids,
                     "paper_ids": sorted(set(uncertainty_paper_ids)),
+                },
+            }
+        )
+    if cluster_blockers or controversy_blockers:
+        blocker_lines = [
+            "The current run contains report-layer blockers, so the final report is not a completed authoritative delivery.",
+        ]
+        for blocker in [*cluster_blockers, *controversy_blockers]:
+            blocker_lines.append(
+                "- "
+                f"status={blocker.get('blocker_status')} "
+                f"reason={blocker.get('failure_reason')} "
+                f"cluster_id={blocker.get('cluster_id')}"
+            )
+        lines.extend(["## Blocking conditions", *blocker_lines, ""])
+        section_rows.append(
+            {
+                "section_id": str(uuid4()),
+                "report_id": report_id,
+                "section_type": "blocking_conditions",
+                "section_order": 3,
+                "title": "Blocking conditions",
+                "body": "\n".join(blocker_lines),
+                "refs": {
+                    "cluster_ids": sorted(
+                        {
+                            str(blocker.get("cluster_id") or "")
+                            for blocker in [*cluster_blockers, *controversy_blockers]
+                            if str(blocker.get("cluster_id") or "")
+                        }
+                    )
                 },
             }
         )
@@ -316,3 +362,15 @@ def build_final_report(
             }
         ],
     }
+
+
+def _contains_non_auditable_controversy(controversies: list[dict[str, Any]]) -> bool:
+    for controversy in controversies:
+        side_basis = controversy.get("side_basis") or {}
+        for side_name in ("side_a", "side_b"):
+            side = side_basis.get(side_name) or {}
+            if not side.get("claim_ids"):
+                return True
+        if not controversy.get("evidence_refs"):
+            return True
+    return False

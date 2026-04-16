@@ -118,16 +118,15 @@ def candidate_triage(
     shared_entities, _, _ = overlap(
         left_profile["entity_refs"], right_profile["entity_refs"]
     )
-    shared_topic_tags, _, _ = overlap(
-        left_profile.get("topic_tags", []), right_profile.get("topic_tags", [])
-    )
     token_overlap = sorted((left_profile["terms"] & right_profile["terms"]))[:12]
     candidate_pair = bool(
         shared_outcomes
         or shared_interventions
         or (shared_classes and token_overlap)
         or shared_entities
-        or shared_topic_tags
+        or (shared_outcomes and token_overlap)
+        or (shared_interventions and token_overlap)
+        or len(token_overlap) >= 4
     )
     return {
         "candidate_pair": candidate_pair,
@@ -135,8 +134,8 @@ def candidate_triage(
         "shared_interventions": shared_interventions,
         "shared_therapy_classes": shared_classes,
         "shared_entities": shared_entities,
-        "shared_topic_tags": shared_topic_tags,
         "token_overlap": token_overlap,
+        "lexical_anchor": len(token_overlap) >= 4,
     }
 
 
@@ -369,20 +368,28 @@ def same_question_judgement(
 ) -> tuple[bool, list[str], list[str]]:
     boundary_reasons: list[str] = []
     hard_stops: list[str] = []
+    lexical_anchor = bool(triage_hints.get("lexical_anchor"))
     if not triage_hints["candidate_pair"]:
         hard_stops.append("candidate pair triage found no formal comparison anchor")
     if scope["status"] != "compatible":
         hard_stops.extend(scope["notes"])
     if focus["status"] != "compatible":
         hard_stops.extend(focus["notes"])
-    if outcome["status"] != "same_outcome":
+    if outcome["status"] != "same_outcome" and not lexical_anchor:
         hard_stops.extend(outcome["notes"] or ["outcome not formally aligned"])
+    elif outcome["status"] != "same_outcome":
+        boundary_reasons.append(
+            "shared lexical anchor keeps the pair inside one comparison question despite sparse formal outcome slots"
+        )
     if intervention["status"] in {
         "different_intervention",
         "same_class_different_drug",
-        "one_side_underspecified",
     }:
         hard_stops.extend(intervention["notes"] or ["intervention boundary differs"])
+    elif intervention["status"] == "one_side_underspecified":
+        boundary_reasons.extend(
+            intervention["notes"] or ["one side leaves intervention partially implicit"]
+        )
     if comparator["status"] == "different_comparator":
         boundary_reasons.extend(comparator["notes"])
     if not hard_stops:

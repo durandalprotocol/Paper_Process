@@ -28,6 +28,7 @@ def build_controversy_reports(
             str(evidence.get("final_evidence_id") or "")
         )
     rows_by_signature: dict[str, dict[str, Any]] = {}
+    blockers: list[dict[str, Any]] = []
     for cluster in clusters:
         if cluster.get("cluster_type") != "controversy":
             continue
@@ -49,6 +50,31 @@ def build_controversy_reports(
             claim_by_id=claim_by_id,
             evidences_by_claim=evidences_by_claim,
         )
+        blocker_reason = _controversy_blocker_reason(side_a=side_a, side_b=side_b)
+        if blocker_reason is not None:
+            blockers.append(
+                {
+                    "blocker_id": str(uuid4()),
+                    "run_id": run_id,
+                    "cluster_id": cluster_id,
+                    "blocker_status": "controversy_not_auditable",
+                    "failure_reason": blocker_reason,
+                    "side_a_claim_ids": sorted(side_a["claim_ids"]),
+                    "side_b_claim_ids": sorted(side_b["claim_ids"]),
+                    "side_a_paper_ids": sorted(side_a["paper_ids"]),
+                    "side_b_paper_ids": sorted(side_b["paper_ids"]),
+                    "side_a_evidence_refs": sorted(side_a["evidence_refs"]),
+                    "side_b_evidence_refs": sorted(side_b["evidence_refs"]),
+                    "relation_ids": [
+                        row["relation_id"] for row in contradiction_relations
+                    ],
+                    "stable_controversy_signature": str(
+                        cluster.get("stable_controversy_signature")
+                        or _member_signature(member_claim_ids, claim_by_id)
+                    ),
+                }
+            )
+            continue
         detail = detail_by_cluster.get(cluster_id, {})
         relation_ids = [row["relation_id"] for row in contradiction_relations]
         stable_signature = str(
@@ -89,7 +115,8 @@ def build_controversy_reports(
     return {
         "controversy_reports_controversy_report_writing": list(
             rows_by_signature.values()
-        )
+        ),
+        "controversy_report_blockers": blockers,
     }
 
 
@@ -180,6 +207,19 @@ def _current_resolution(contradiction_relations: list[dict[str, Any]]) -> str:
         f"The competing sides remain inside the same formal question set after relation-layer boundary review. "
         f"Most visible conditional differences are: {reason_text}. Additional refinement axes: {refinement_text}."
     )
+
+
+def _controversy_blocker_reason(
+    *, side_a: dict[str, set[str]], side_b: dict[str, set[str]]
+) -> str | None:
+    for label, side in (("side_a", side_a), ("side_b", side_b)):
+        if not side["claim_ids"]:
+            return f"{label}_missing_claim_basis"
+        if not side["paper_ids"]:
+            return f"{label}_missing_paper_basis"
+        if not side["evidence_refs"]:
+            return f"{label}_missing_evidence_basis"
+    return None
 
 
 def _member_signature(

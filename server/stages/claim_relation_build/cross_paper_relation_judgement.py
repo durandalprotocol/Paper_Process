@@ -23,7 +23,7 @@ from server.stages.claim_relation_build.provider_gateway import (
 )
 
 
-_L2_PAIR_CONCURRENCY = 8
+_L2_PAIR_CONCURRENCY = 1
 
 
 def build_cross_paper_relations(
@@ -187,11 +187,6 @@ def _candidate_pair_passes_vector_gate(
     left_profile: dict[str, Any],
     right_profile: dict[str, Any],
 ) -> bool:
-    shared_topic_tags = set(left_profile.get("topic_tags") or []) & set(
-        right_profile.get("topic_tags") or []
-    )
-    if shared_topic_tags:
-        return True
     left_vectors = [
         vector_by_raw_claim[raw_claim_id]
         for raw_claim_id in (left.get("raw_claim_ids") or [])
@@ -204,7 +199,7 @@ def _candidate_pair_passes_vector_gate(
     ]
     if not left_vectors or not right_vectors:
         return True
-    return _max_cosine_similarity(left_vectors, right_vectors) >= 0.55
+    return _max_cosine_similarity(left_vectors, right_vectors) >= 0.45
 
 
 def _max_cosine_similarity(

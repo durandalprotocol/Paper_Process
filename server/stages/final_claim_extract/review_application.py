@@ -31,7 +31,7 @@ from server.stages.final_claim_extract.review_application_rules import (
 )
 
 
-_REVIEW_L2_CONCURRENCY = 2
+_REVIEW_L2_CONCURRENCY = 1
 
 
 def build_review_outputs(
@@ -48,6 +48,15 @@ def build_review_outputs(
     clean_tables: list[dict[str, Any]],
     clean_images: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
+    normalized_claims = sorted(normalized_claims, key=_normalized_claim_sort_key)
+    evidence_candidates = sorted(evidence_candidates, key=_evidence_sort_key)
+    entity_links = sorted(entity_links, key=_entity_link_sort_key)
+    cluster_recalls = sorted(cluster_recalls, key=_recall_sort_key)
+    coverage_gaps = sorted(coverage_gaps, key=_coverage_gap_sort_key)
+    cross_source_flags = sorted(cross_source_flags, key=_cross_source_flag_sort_key)
+    fused_chunks = sorted(fused_chunks, key=_fused_chunk_sort_key)
+    clean_tables = sorted(clean_tables, key=_support_asset_sort_key)
+    clean_images = sorted(clean_images, key=_support_asset_sort_key)
     profile_by_paper = {row["paper_id"]: row for row in paper_profiles}
     evidence_by_raw_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for evidence in evidence_candidates:
@@ -202,6 +211,11 @@ def _build_review_candidate(
         paper_genre=paper_genre,
     )
     atomicity = atomicity_check(normalized)
+    candidate_evidences = sorted(candidate_evidences, key=_evidence_sort_key)
+    recall_rows = sorted(recall_rows, key=_recall_sort_key)
+    coverage_gaps = sorted(coverage_gaps, key=_coverage_gap_sort_key)
+    clean_tables = sorted(clean_tables, key=_support_asset_sort_key)
+    clean_images = sorted(clean_images, key=_support_asset_sort_key)
     chunk_ids = sorted(
         {
             str(item.get("chunk_id") or "")
@@ -719,4 +733,77 @@ def _build_review_note_text(
         f"Heuristic prior role/scope={candidate['heuristic_claim_role']}/{candidate['heuristic_source_scope']}. "
         f"L2 decision={l2_result.get('verdict')} / {l2_result.get('release_status')}. "
         f"Reasons: {reasons}"
+    )
+
+
+def _normalized_claim_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("paper_id") or ""),
+        str(row.get("normalized_claim_id") or ""),
+        " ".join(str(row.get("claim_text") or "").lower().split()),
+    )
+
+
+def _evidence_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("raw_claim_id") or ""),
+        str(row.get("chunk_id") or ""),
+        str(row.get("source_type") or ""),
+        str(row.get("source_id") or ""),
+        " ".join(str(row.get("content") or "").lower().split()),
+    )
+
+
+def _entity_link_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("normalized_claim_id") or ""),
+        str(row.get("registry_id") or ""),
+    )
+
+
+def _recall_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("source_id") or ""),
+        str(row.get("source_type") or ""),
+        str(row.get("recall_type") or ""),
+        f"{-float(row.get('score') or 0.0):.6f}",
+    )
+
+
+def _coverage_gap_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("paper_id") or ""),
+        str(row.get("gap_type") or ""),
+        str(row.get("target_area") or ""),
+        str(row.get("severity") or ""),
+    )
+
+
+def _cross_source_flag_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("chunk_ref") or ""),
+        str(row.get("data_point") or ""),
+        str(row.get("status") or ""),
+        str(row.get("flag_id") or ""),
+    )
+
+
+def _fused_chunk_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("paper_id") or ""),
+        f"{int(row.get('chunk_order') or 0):08d}",
+        str(row.get("chunk_id") or ""),
+    )
+
+
+def _support_asset_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("paper_id") or ""),
+        str(
+            row.get("clean_table_id")
+            or row.get("clean_image_id")
+            or row.get("canonical_table_bundle_id")
+            or row.get("canonical_image_bundle_id")
+            or ""
+        ),
     )

@@ -92,12 +92,14 @@ class ReportAssembleService:
             run_id=run_id,
             papers=papers,
             clusters=clusters["claim_clusters_claim_cluster_building"],
+            cluster_blockers=clusters.get("claim_cluster_build_blockers", []),
             cluster_members=clusters["cluster_members"],
             cluster_details=details["cluster_details_representative_claim_writing"],
             matrix_rows=matrix["comparison_matrix_comparison_matrix_building"],
             controversies=controversies[
                 "controversy_reports_controversy_report_writing"
             ],
+            controversy_blockers=controversies.get("controversy_report_blockers", []),
             final_evidences=final_claim_extract_outputs[
                 "final_evidences_semantic_deduplication"
             ],

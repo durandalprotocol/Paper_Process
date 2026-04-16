@@ -137,8 +137,6 @@ def _system_prompt() -> str:
         "Treat the provided formal_boundary and candidate generation signals as authoritative prior structure, not optional background. "
         "If formal_boundary.status is candidate_same_question, default to same_question=true unless the payload gives a clear intervention/outcome/comparator mismatch. "
         "Recommendation statements and result statements can still be the same question at different abstraction levels; in that case prefer REFINE, not INDEPENDENT. "
-        "When both claims are glycemic-target policy statements, treat them as the same clinical question unless the payload shows a clearly different organ system or outcome family. "
-        "If one glycemic-target policy claim pushes tighter/lower/faster control while the other favors individualized/current-goal/cautious control, default to CONTRADICT rather than INDEPENDENT. "
         "If same_question=true and directions are incompatible, prefer CONTRADICT. "
         "If same_question=true and the question matches but the claims differ by population, study design, comparator, abstraction level, or other conditioning details, prefer REFINE. "
         "Only use contradiction_type for CONTRADICT. "
@@ -165,8 +163,6 @@ def _user_prompt(candidate_payload: dict[str, Any]) -> str:
             "interventions": left_profile.get("interventions"),
             "outcomes": left_profile.get("outcomes"),
             "populations": left_profile.get("populations"),
-            "topic_tags": left_profile.get("topic_tags"),
-            "policy_position": left_profile.get("policy_position"),
         },
         "right_claim": {
             "final_claim_id": right_claim.get("final_claim_id"),
@@ -179,8 +175,6 @@ def _user_prompt(candidate_payload: dict[str, Any]) -> str:
             "interventions": right_profile.get("interventions"),
             "outcomes": right_profile.get("outcomes"),
             "populations": right_profile.get("populations"),
-            "topic_tags": right_profile.get("topic_tags"),
-            "policy_position": right_profile.get("policy_position"),
         },
         "dimension_comparison": {
             "candidate_pair": dimension.get("candidate_pair"),
@@ -195,8 +189,6 @@ def _user_prompt(candidate_payload: dict[str, Any]) -> str:
             "authoritative_priors": [
                 "Treat formal_boundary.status=candidate_same_question as a strong prior for same_question=true.",
                 "Recommendation vs result phrasing can still be the same question when intervention and outcome family align; usually label REFINE instead of INDEPENDENT.",
-                "If both claims carry topic_tags containing glycemic_target_policy, assume they are the same management question unless the boundary notes show a different target domain.",
-                "If policy_position indicates tighter_control versus individualized_or_current_goal or cautious_tightening, prefer CONTRADICT.",
                 "If same_question=true and direction_pair contains supportive plus contradictory, prefer CONTRADICT.",
                 "If same_question=true and refinement_axes or boundary notes show conditioning/context differences, prefer REFINE.",
             ],

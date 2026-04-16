@@ -73,6 +73,7 @@ def build_claim_clusters(
     emitted_component_indices: set[int] = set()
     clusters: list[dict[str, Any]] = []
     members: list[dict[str, Any]] = []
+    blockers: list[dict[str, Any]] = []
     for component_index, _component_claim_ids in enumerate(base_components):
         if component_index in emitted_component_indices:
             continue
@@ -195,6 +196,20 @@ def build_claim_clusters(
                     "question_signatures": question_signatures,
                 }
             )
+            if cluster_type == "controversy":
+                blocker = _controversy_side_blocker(
+                    run_id=run_id,
+                    cluster_id=cluster_id,
+                    cluster_claims=cluster_claims,
+                    side_basis=clusters[-1]["side_basis"],
+                    claim_basis=claim_basis,
+                )
+                if blocker is not None:
+                    clusters[-1]["quality_flags"] = sorted(
+                        set(clusters[-1]["quality_flags"])
+                        | {"invalid_controversy_side_basis"}
+                    )
+                    blockers.append(blocker)
             for claim_id in cluster_claim_ids:
                 members.append(
                     {
@@ -209,7 +224,7 @@ def build_claim_clusters(
     return {
         "claim_clusters_claim_cluster_building": clusters,
         "cluster_members": members,
-        "claim_cluster_build_blockers": [],
+        "claim_cluster_build_blockers": blockers,
     }
 
 
@@ -454,3 +469,30 @@ def _build_side_basis(
         payload["claim_ids"] = sorted(set(payload["claim_ids"]))
         payload["relation_ids"] = sorted(set(payload["relation_ids"]))
     return side_basis
+
+
+def _controversy_side_blocker(
+    *,
+    run_id: str,
+    cluster_id: str,
+    cluster_claims: list[dict[str, Any]],
+    side_basis: dict[str, dict[str, Any]],
+    claim_basis: dict[str, dict[str, Any]],
+) -> dict[str, Any] | None:
+    side_a_claim_ids = list((side_basis.get("side_a") or {}).get("claim_ids") or [])
+    side_b_claim_ids = list((side_basis.get("side_b") or {}).get("claim_ids") or [])
+    if side_a_claim_ids and side_b_claim_ids:
+        return None
+    return {
+        "blocker_id": str(uuid4()),
+        "run_id": run_id,
+        "cluster_id": cluster_id,
+        "blocker_status": "cluster_build_blocked",
+        "failure_reason": "invalid_controversy_side_basis",
+        "side_a_claim_ids": sorted(side_a_claim_ids),
+        "side_b_claim_ids": sorted(side_b_claim_ids),
+        "member_claim_ids": sorted(
+            str(claim.get("final_claim_id") or "") for claim in cluster_claims
+        ),
+        "claim_basis": claim_basis,
+    }

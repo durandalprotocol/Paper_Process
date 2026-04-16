@@ -17,6 +17,9 @@ def build_semantic_deduplication_outputs(
     reviewed_evidences: list[dict[str, Any]],
     final_release_checks: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
+    reviewed_claims = sorted(reviewed_claims, key=_reviewed_claim_sort_key)
+    reviewed_evidences = sorted(reviewed_evidences, key=_reviewed_evidence_sort_key)
+    final_release_checks = sorted(final_release_checks, key=_final_check_sort_key)
     final_check_by_claim = {
         str(row.get("reviewed_claim_id") or ""): row for row in final_release_checks
     }
@@ -30,7 +33,7 @@ def build_semantic_deduplication_outputs(
         final_check = final_check_by_claim.get(claim["reviewed_claim_id"])
         if not final_check or not _final_contract_passed(claim, final_check):
             continue
-        grouped[(claim["paper_id"], _signature(claim["claim_text"]))].append(claim)
+        grouped[_semantic_group_key(claim)].append(claim)
     dedup_candidates: list[dict[str, Any]] = []
     dedup_actions: list[dict[str, Any]] = []
     dedup_groups: list[dict[str, Any]] = []
@@ -46,7 +49,7 @@ def build_semantic_deduplication_outputs(
         dedup_groups.append(
             {"group_id": group_id, "run_id": run_id, "group_index": group_index}
         )
-        keeper = claims[0]
+        keeper = _select_keeper(claims, evidences_by_claim)
         for claim in claims:
             dedup_group_members.append(
                 {"group_id": group_id, "reviewed_claim_id": claim["reviewed_claim_id"]}
@@ -72,7 +75,7 @@ def build_semantic_deduplication_outputs(
                         "action": "merge",
                         "kept_final_claim_id": None,
                         "removed_final_claim_id": duplicate["reviewed_claim_id"],
-                        "reasoning": "same signature within the same paper",
+                        "reasoning": "same semantic final signature within the same paper",
                     }
                 )
                 dedup_decisions.append(
@@ -81,7 +84,7 @@ def build_semantic_deduplication_outputs(
                         "claim_a_id": keeper["reviewed_claim_id"],
                         "claim_b_id": duplicate["reviewed_claim_id"],
                         "relation": "duplicate",
-                        "reason": "same signature within same paper",
+                        "reason": "same semantic final signature within same paper",
                     }
                 )
                 dedup_removals.append(
@@ -89,7 +92,7 @@ def build_semantic_deduplication_outputs(
                         "group_id": group_id,
                         "removed_claim_id": duplicate["reviewed_claim_id"],
                         "absorbed_by": keeper["reviewed_claim_id"],
-                        "removal_reason": "same signature within same paper",
+                        "removal_reason": "same semantic final signature within same paper",
                     }
                 )
         final_claim_id = str(uuid4())
@@ -161,7 +164,22 @@ def build_semantic_deduplication_outputs(
 
 
 def _signature(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+    normalized = text.lower()
+    replacements = {
+        "type 2 diabetes mellitus": "t2dm",
+        "type 2 dm": "t2dm",
+        "t 2 dm": "t2dm",
+        "glycaemic": "glycemic",
+        "haemoglobin": "hemoglobin",
+    }
+    for before, after in replacements.items():
+        normalized = normalized.replace(before, after)
+    normalized = re.sub(r"[^a-z0-9]+", " ", normalized)
+    return " ".join(
+        token
+        for token in normalized.split()
+        if token not in {"the", "a", "an", "and", "of", "to", "in", "for", "with"}
+    )
 
 
 def _claim_family_id(claim_text: str) -> str:
@@ -173,6 +191,75 @@ def _claim_family_id(claim_text: str) -> str:
     if any(token in lowered for token in ("individualized", "personalized", "target")):
         return "glycemic-targets"
     return "intensive-vs-standard-control"
+
+
+def _semantic_group_key(claim: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(claim.get("paper_id") or ""),
+        str(claim.get("claim_role") or ""),
+        str(claim.get("source_scope") or ""),
+        str(claim.get("direction") or ""),
+        ",".join(
+            sorted(
+                str(item).lower()
+                for item in (claim.get("drugs") or [])
+                if str(item).strip()
+            )
+        ),
+        ",".join(
+            sorted(
+                str(item).lower()
+                for item in (claim.get("outcomes") or [])
+                if str(item).strip()
+            )
+        ),
+        ",".join(
+            sorted(
+                str(item).lower()
+                for item in (claim.get("populations") or [])
+                if str(item).strip()
+            )
+        ),
+        _signature(str(claim.get("claim_text") or "")),
+    )
+
+
+def _select_keeper(
+    claims: list[dict[str, Any]],
+    evidences_by_claim: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    return sorted(
+        claims,
+        key=lambda claim: (
+            -len(evidences_by_claim.get(str(claim.get("reviewed_claim_id") or ""), [])),
+            -len(str(claim.get("exact_quote") or "").strip()),
+            -len(str(claim.get("claim_text") or "").strip()),
+            str(claim.get("reviewed_claim_id") or ""),
+        ),
+    )[0]
+
+
+def _reviewed_claim_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("paper_id") or ""),
+        str(row.get("reviewed_claim_id") or ""),
+        _signature(str(row.get("claim_text") or "")),
+    )
+
+
+def _reviewed_evidence_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("reviewed_claim_id") or ""),
+        str(row.get("original_evidence_id") or ""),
+        str(row.get("chunk_id") or ""),
+    )
+
+
+def _final_check_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
+    return (
+        str(row.get("reviewed_claim_id") or ""),
+        str(row.get("review_id") or ""),
+    )
 
 
 def _mandatory_final_gate_passed(final_release_check: dict[str, Any]) -> bool:
