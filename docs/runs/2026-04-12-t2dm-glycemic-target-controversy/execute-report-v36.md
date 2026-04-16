@@ -135,7 +135,7 @@ what_not_to_do 对账：
 | group_3 | 两次 rerun 的 `final_claims -> relations -> controversies -> final_report` 必须形成同一批 formal outputs | ❌ | `finals=12 vs 10`、`relations=16 vs 6`、`report_status=completed vs blocked` | rerun 稳定性未解决 |
 
 ## 10. commit 记录
-- 待补：`<pending>`
+- `3c6a280` — `remove relation oracle and fail-close controversy outputs`
 
 ## 11. 已解决的 blocking issues
 - `A35-B1`：已解决。硬编码 glycemic-target topic oracle 已从 `ClaimRelationBuild` 候选门、same-question judgement、L2 prompt/payload 中移除；fresh rerun explanation/report 不再出现该 oracle 话术。
