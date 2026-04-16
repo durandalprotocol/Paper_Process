@@ -3,8 +3,8 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from typing import Any
-from uuid import uuid4
 
+from server.core.stable_ids import stable_uuid
 from server.stages.final_claim_extract.review_application_rules import (
     has_contextual_ownership_signals,
 )
@@ -46,7 +46,12 @@ def build_semantic_deduplication_outputs(
     group_index = 0
     for _, claims in grouped.items():
         group_index += 1
-        group_id = str(uuid4())
+        group_id = stable_uuid(
+            "dedup_group",
+            run_id,
+            group_index,
+            [item["reviewed_claim_id"] for item in claims],
+        )
         dedup_groups.append(
             {"group_id": group_id, "run_id": run_id, "group_index": group_index}
         )
@@ -57,7 +62,11 @@ def build_semantic_deduplication_outputs(
             )
         if len(claims) > 1:
             for duplicate in claims[1:]:
-                candidate_id = str(uuid4())
+                candidate_id = stable_uuid(
+                    "dedup_candidate",
+                    keeper["reviewed_claim_id"],
+                    duplicate["reviewed_claim_id"],
+                )
                 dedup_candidates.append(
                     {
                         "candidate_id": candidate_id,
@@ -70,7 +79,7 @@ def build_semantic_deduplication_outputs(
                 )
                 dedup_actions.append(
                     {
-                        "dedup_action_id": str(uuid4()),
+                        "dedup_action_id": stable_uuid("dedup_action", candidate_id),
                         "run_id": run_id,
                         "candidate_id": candidate_id,
                         "action": "merge",
@@ -96,7 +105,14 @@ def build_semantic_deduplication_outputs(
                         "removal_reason": "same semantic final signature within same paper",
                     }
                 )
-        final_claim_id = str(uuid4())
+        final_claim_id = stable_uuid(
+            "final_claim",
+            keeper.get("paper_id"),
+            keeper.get("claim_role"),
+            keeper.get("source_scope"),
+            keeper.get("direction"),
+            _signature(str(keeper.get("claim_text") or "")),
+        )
         final_claims.append(
             {
                 "final_claim_id": final_claim_id,
@@ -141,7 +157,11 @@ def build_semantic_deduplication_outputs(
         for evidence in evidences_by_claim.get(keeper["reviewed_claim_id"], []):
             final_evidences.append(
                 {
-                    "final_evidence_id": str(uuid4()),
+                    "final_evidence_id": stable_uuid(
+                        "final_evidence",
+                        final_claim_id,
+                        evidence["original_evidence_id"],
+                    ),
                     "run_id": run_id,
                     "final_claim_id": final_claim_id,
                     "original_evidence_id": evidence["original_evidence_id"],

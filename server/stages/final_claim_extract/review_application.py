@@ -3,8 +3,8 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import defaultdict
 from typing import Any
-from uuid import uuid4
 
+from server.core.stable_ids import stable_uuid
 from server.stages.claim_relation_build.provider_gateway import (
     build_claim_relation_provider_context,
 )
@@ -346,8 +346,6 @@ def _materialize_review_outputs(
     normalized = candidate["normalized"]
     normalized_claim_id = normalized["normalized_claim_id"]
     candidate_evidences = candidate["candidate_evidences"]
-    review_id = str(uuid4())
-    reviewed_claim_id = str(uuid4())
     model_role = str(l2_result.get("model_role") or "L2")
     reviewer_model = str(
         (l2_result.get("provider_route") or {}).get("model") or model_role
@@ -362,13 +360,13 @@ def _materialize_review_outputs(
     source_scope = str(
         canonical_review["source_scope"] or candidate["heuristic_source_scope"]
     )
+    transformed_claim_text = str(
+        canonical_review["claim_text"] or normalized.get("claim_text") or ""
+    )
     suggested_release_status = str(
         l2_result.get("release_status") or "blocked_not_ready_for_final"
     )
     rewritten_claim_text = ""
-    transformed_claim_text = str(
-        canonical_review["claim_text"] or normalized.get("claim_text") or ""
-    )
     transformation_actions = build_transformation_actions(normalized) + [
         item for item in (l2_result.get("transformation_actions") or []) if item
     ]
@@ -398,9 +396,16 @@ def _materialize_review_outputs(
         claim_role=claim_role,
         notes=ownership_notes,
     ) or not topic_relevance_ready(candidate)
-    release_alignment_applied = False
     if ownership_blocked:
         source_scope = "context_only"
+    reviewed_claim_id = stable_uuid(
+        "reviewed_claim",
+        normalized_claim_id,
+        transformed_claim_text,
+        claim_role,
+        source_scope,
+    )
+    review_id = stable_uuid("review", reviewed_claim_id)
     role_allowed = claim_role in set(candidate["allowed_final_claim_roles"])
     evidence_mode_ready = (
         candidate["paper_primary_evidence_mode"] != "full_text_blocked"
@@ -439,10 +444,17 @@ def _materialize_review_outputs(
         gate_quality_flags.append("not_current_paper_scope")
     if needs_recall:
         gate_quality_flags.append("needs_recall")
-    if release_alignment_applied:
-        gate_quality_flags.append("current_paper_release_aligned_from_heuristic")
-    release_ready = suggested_release_status == "ready_for_final" or (
-        release_alignment_applied and source_scope == "current_paper"
+    release_ready = bool(
+        source_scope == "current_paper"
+        and role_allowed
+        and evidence_mode_ready
+        and claim_evidence_ready
+        and semantic_role_ready
+        and topic_relevance_gate_ready
+        and has_provenance
+        and has_exact_quote
+        and not needs_recall
+        and atomicity["ready_for_final"]
     )
     ready_for_final = bool(
         verdict in {"pass", "revise"}
@@ -487,7 +499,12 @@ def _materialize_review_outputs(
     for recall in recall_items:
         review_recalls.append(
             {
-                "review_recall_id": str(uuid4()),
+                "review_recall_id": stable_uuid(
+                    "review_recall",
+                    normalized_claim_id,
+                    recall.get("source_type") or "cluster_recall",
+                    recall.get("source_id") or normalized.get("raw_claim_id"),
+                ),
                 "run_id": run_id,
                 "normalized_claim_id": normalized_claim_id,
                 "source_type": recall.get("source_type") or "cluster_recall",
@@ -500,7 +517,12 @@ def _materialize_review_outputs(
     if not recall_items:
         review_recalls.append(
             {
-                "review_recall_id": str(uuid4()),
+                "review_recall_id": stable_uuid(
+                    "review_recall",
+                    normalized_claim_id,
+                    "normalized_claim",
+                    normalized.get("raw_claim_id"),
+                ),
                 "run_id": run_id,
                 "normalized_claim_id": normalized_claim_id,
                 "source_type": "normalized_claim",
@@ -527,7 +549,7 @@ def _materialize_review_outputs(
     )
     review_notes.append(
         {
-            "note_id": str(uuid4()),
+            "note_id": stable_uuid("review_note", review_id, "summary"),
             "run_id": run_id,
             "review_id": review_id,
             "normalized_claim_id": normalized_claim_id,
@@ -576,7 +598,9 @@ def _materialize_review_outputs(
     )
     final_checks.append(
         {
-            "final_release_check_id": str(uuid4()),
+            "final_release_check_id": stable_uuid(
+                "final_release_check", reviewed_claim_id
+            ),
             "run_id": run_id,
             "review_id": review_id,
             "reviewed_claim_id": reviewed_claim_id,
@@ -670,7 +694,11 @@ def _materialize_review_outputs(
     )
     for evidence in candidate_evidences:
         reviewed_evidence = {
-            "reviewed_evidence_id": str(uuid4()),
+            "reviewed_evidence_id": stable_uuid(
+                "reviewed_evidence",
+                reviewed_claim_id,
+                evidence["evidence_id"],
+            ),
             "run_id": run_id,
             "reviewed_claim_id": reviewed_claim_id,
             "original_evidence_id": evidence["evidence_id"],
@@ -692,7 +720,11 @@ def _materialize_review_outputs(
         if preserve_as_context and not ready_for_final:
             context_evidences.append(
                 {
-                    "context_evidence_id": str(uuid4()),
+                    "context_evidence_id": stable_uuid(
+                        "context_evidence",
+                        reviewed_claim_id,
+                        evidence["evidence_id"],
+                    ),
                     "run_id": run_id,
                     "context_claim_id": reviewed_claim_id,
                     "content": reviewed_evidence["content"],

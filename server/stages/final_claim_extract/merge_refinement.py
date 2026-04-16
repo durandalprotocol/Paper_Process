@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 from typing import Any
-from uuid import uuid4
 
+from server.core.stable_ids import stable_uuid
 from server.stages.final_claim_extract.claim_normalization import (
     assess_claim_text_publishability,
     detect_parallel_claim_bundle,
@@ -64,7 +64,11 @@ def build_merge_refinement_outputs(
         ]
         anchor_pool = publishable_claims or member_claims
         anchor_claim = max(anchor_pool, key=_anchor_priority)
-        merged_claim_id = str(uuid4())
+        merged_claim_id = stable_uuid(
+            "merged_claim",
+            anchor_claim.get("paper_id"),
+            sorted(member_ids),
+        )
         related_cross_clusters = sorted(
             {
                 cross_cluster_id

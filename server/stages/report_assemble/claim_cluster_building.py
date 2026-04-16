@@ -49,7 +49,7 @@ def build_claim_clusters(
         if relation_type in {"AGREE", "REFINE"}:
             positive_adjacency[left].add(right)
             positive_adjacency[right].add(left)
-        elif relation_type == "CONTRADICT":
+        elif relation_type == "CONTRADICT" and _is_auditable_contradiction(relation):
             contradiction_pairs.add(pair)
             contradiction_signatures[pair] = str(
                 (relation.get("dimension_comparison") or {}).get("question_signature")
@@ -511,3 +511,18 @@ def _controversy_side_blocker(
         ),
         "claim_basis": claim_basis,
     }
+
+
+def _is_auditable_contradiction(relation: dict[str, Any]) -> bool:
+    explanation = " ".join(str(relation.get("explanation") or "").lower().split())
+    if not explanation:
+        return True
+    return not any(
+        marker in explanation
+        for marker in (
+            "not directionally incompatible",
+            "directionally compatible",
+            "better captured as refine",
+            "better captured as agree",
+        )
+    )

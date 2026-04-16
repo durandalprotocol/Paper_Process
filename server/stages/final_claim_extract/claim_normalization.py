@@ -5,6 +5,7 @@ import re
 from typing import Any
 from uuid import uuid4
 
+from server.core.stable_ids import stable_uuid
 from server.stages.final_claim_extract.wide_recall import split_claim_candidates
 
 
@@ -25,12 +26,14 @@ def detect_parallel_claim_bundle(claim_text: str) -> bool:
         return False
     if len(_split_parallel_claim_bundle(text)) > 1:
         return True
+    if _has_multi_outcome_result_bundle(text):
+        return True
     if "such as" in text.lower():
         return False
     comma_count = text.count(",")
     conjunction_count = len(re.findall(r"\b(?:and|or)\b", text, flags=re.IGNORECASE))
     if comma_count < 2 or conjunction_count < 1:
-        return False
+        return _has_multi_outcome_result_bundle(text)
     return bool(
         re.search(
             r"\b(?:should|must|recommend|recommended|focus on|include|emphasize|prioritize|provide|providing|promote|maintain|avoid|management of|control of|cessation of|use of)\b",
@@ -355,8 +358,15 @@ def _build_normalized_claim_rows(
         paper_primary_evidence_mode=paper_primary_evidence_mode,
     )
     atomized_claim_texts = _atomize_claim_text(merged_claim_text)
-    parent_normalized_claim_id = str(uuid4()) if len(atomized_claim_texts) > 1 else None
-    child_normalized_claim_ids = [str(uuid4()) for _ in atomized_claim_texts]
+    parent_normalized_claim_id = (
+        stable_uuid("normalized_claim_parent", merged_claim_id, merged_claim_text)
+        if len(atomized_claim_texts) > 1
+        else None
+    )
+    child_normalized_claim_ids = [
+        stable_uuid("normalized_claim", merged_claim_id, index, claim_text)
+        for index, claim_text in enumerate(atomized_claim_texts, start=1)
+    ]
     rows: list[dict[str, Any]] = []
     if parent_normalized_claim_id:
         rows.append(
@@ -712,7 +722,38 @@ def _has_multiple_assertions(claim_text: str) -> bool:
         or repeated_stat_chain
         or difference_chain
         or burden_chain
+        or _has_multi_outcome_result_bundle(claim_text)
     )
+
+
+def _has_multi_outcome_result_bundle(claim_text: str) -> bool:
+    lowered = " ".join(str(claim_text or "").lower().split())
+    if not lowered:
+        return False
+    cue_count = sum(
+        1
+        for pattern in (
+            r"\bbenefit(?:s)?\b",
+            r"\bwithout increasing\b",
+            r"\bwithout reducing\b",
+            r"\bno (?:effect|influence|difference) on\b",
+            r"\bno significant (?:effect|difference)\b",
+            r"\breduc(?:ed|tion) of\b",
+            r"\bincreas(?:ed|e) the risk of\b",
+        )
+        if re.search(pattern, lowered)
+    )
+    if cue_count >= 2 and any(
+        token in lowered for token in (" but ", " while ", " without ")
+    ):
+        return True
+    outcome_markers = len(
+        re.findall(
+            r"\b(?:microvascular|macrovascular|hypoglyc(?:emia|emic)|cardiovascular|mortality|adverse events?|complications?)\b",
+            lowered,
+        )
+    )
+    return outcome_markers >= 2 and cue_count >= 2
 
 
 def _split_on_multi_assertion_connectors(claim_text: str) -> list[str]:

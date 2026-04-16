@@ -19,23 +19,16 @@ def stable_relation_decision(
             "contradiction_type": None,
             "decision_source": "stable_boundary_contract",
         }
-    if _numeric_target_conflict(left, right):
+    provider_relation = str(semantic_judgement.get("relation") or "").upper()
+    if provider_relation == "CONTRADICT" and not _has_compatibility_signal(
+        dimension, semantic_judgement
+    ):
         return {
             "same_question": True,
             "relation": "CONTRADICT",
-            "contradiction_type": "population_scope_conflict",
-            "decision_source": "stable_numeric_target_conflict",
-        }
-    directions = {
-        str(dimension.get("left_direction") or ""),
-        str(dimension.get("right_direction") or ""),
-    }
-    if "supportive" in directions and "contradictory" in directions:
-        return {
-            "same_question": True,
-            "relation": "CONTRADICT",
-            "contradiction_type": "outcome_direction_conflict",
-            "decision_source": "stable_direction_contract",
+            "contradiction_type": semantic_judgement.get("contradiction_type")
+            or "outcome_direction_conflict",
+            "decision_source": "stable_provider_passthrough",
         }
     if _has_refinement_signal(dimension):
         return {
@@ -44,13 +37,19 @@ def stable_relation_decision(
             "contradiction_type": None,
             "decision_source": "stable_refinement_contract",
         }
-    provider_relation = str(semantic_judgement.get("relation") or "").upper()
-    if provider_relation in {"AGREE", "REFINE", "CONTRADICT"}:
+    if provider_relation in {"AGREE", "REFINE"}:
         return {
             "same_question": True,
             "relation": provider_relation,
             "contradiction_type": semantic_judgement.get("contradiction_type"),
             "decision_source": "stable_provider_passthrough",
+        }
+    if _numeric_target_conflict(left, right) or _direction_pair_conflicts(dimension):
+        return {
+            "same_question": True,
+            "relation": "REFINE",
+            "contradiction_type": None,
+            "decision_source": "stable_boundary_refinement_contract",
         }
     return {
         "same_question": True,
@@ -99,6 +98,38 @@ def _numeric_target_conflict(left: dict[str, Any], right: dict[str, Any]) -> boo
     if not left_ranges or not right_ranges:
         return False
     return all(not _ranges_overlap(a, b) for a in left_ranges for b in right_ranges)
+
+
+def _direction_pair_conflicts(dimension: dict[str, Any]) -> bool:
+    directions = {
+        str(dimension.get("left_direction") or ""),
+        str(dimension.get("right_direction") or ""),
+    }
+    return "supportive" in directions and "contradictory" in directions
+
+
+def _has_compatibility_signal(
+    dimension: dict[str, Any], semantic_judgement: dict[str, Any]
+) -> bool:
+    notes = [
+        *[str(item) for item in (dimension.get("difference_reasons") or [])],
+        *[
+            str(item)
+            for item in ((dimension.get("formal_boundary") or {}).get("reasons") or [])
+        ],
+        *[str(item) for item in (semantic_judgement.get("judgement_reasons") or [])],
+    ]
+    lowered = " ".join(note.lower() for note in notes)
+    return any(
+        marker in lowered
+        for marker in (
+            "not directionally incompatible",
+            "directionally compatible",
+            "better captured as refine",
+            "better captured as agree",
+            "compatible",
+        )
+    )
 
 
 def _extract_numeric_ranges(text: str) -> list[tuple[float, float]]:

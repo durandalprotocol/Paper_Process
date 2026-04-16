@@ -373,4 +373,16 @@ def _contains_non_auditable_controversy(controversies: list[dict[str, Any]]) -> 
                 return True
         if not controversy.get("evidence_refs"):
             return True
+        resolution = " ".join(
+            str(controversy.get("current_resolution") or "").lower().split()
+        )
+        if any(
+            marker in resolution
+            for marker in (
+                "better captured as refine",
+                "directionally compatible",
+                "not directionally incompatible",
+            )
+        ):
+            return True
     return False

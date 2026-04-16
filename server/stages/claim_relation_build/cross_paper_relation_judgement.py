@@ -5,6 +5,7 @@ from itertools import combinations
 from typing import Any
 from uuid import uuid4
 
+from server.core.stable_ids import stable_uuid
 from server.stages.claim_relation_build.boundary_comparison import dimension_comparison
 from server.stages.claim_relation_build.candidate_semantics import (
     apply_semantic_judgement,
@@ -175,7 +176,13 @@ def _judge_candidate_pair(
     claim_a_id, claim_b_id = sorted([left["final_claim_id"], right["final_claim_id"]])
     return {
         "row": {
-            "relation_id": str(uuid4()),
+            "relation_id": stable_uuid(
+                "relation",
+                claim_a_id,
+                claim_b_id,
+                relation,
+                (dimension.get("question_signature") or "question"),
+            ),
             "run_id": left["run_id"],
             "claim_a_id": claim_a_id,
             "claim_b_id": claim_b_id,

@@ -38,6 +38,7 @@ def build_controversy_reports(
             row
             for row in relations
             if row.get("relation") == "CONTRADICT"
+            and _is_auditable_contradiction(row)
             and str(row.get("claim_a_id") or "") in member_claim_ids
             and str(row.get("claim_b_id") or "") in member_claim_ids
         ]
@@ -220,6 +221,21 @@ def _controversy_blocker_reason(
         if not side["evidence_refs"]:
             return f"{label}_missing_evidence_basis"
     return None
+
+
+def _is_auditable_contradiction(relation: dict[str, Any]) -> bool:
+    explanation = " ".join(str(relation.get("explanation") or "").lower().split())
+    if not explanation:
+        return True
+    return not any(
+        marker in explanation
+        for marker in (
+            "not directionally incompatible",
+            "directionally compatible",
+            "better captured as refine",
+            "better captured as agree",
+        )
+    )
 
 
 def _member_signature(

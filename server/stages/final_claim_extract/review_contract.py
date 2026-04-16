@@ -5,6 +5,7 @@ from typing import Any
 
 from server.stages.final_claim_extract.claim_normalization import (
     assess_claim_text_publishability,
+    detect_parallel_claim_bundle,
 )
 
 
@@ -67,6 +68,8 @@ def canonical_review_decision(
 
 def _looks_truncated_or_bundled(claim_text: str) -> bool:
     lowered = " ".join(str(claim_text or "").lower().split())
+    if detect_parallel_claim_bundle(claim_text):
+        return True
     if re.search(r"\b(?:but|however|whereas)\s+there\s+(?:is|are|was|were)\b", lowered):
         return True
     if " and no difference in " in lowered:
