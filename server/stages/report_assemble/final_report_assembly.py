@@ -59,7 +59,11 @@ def build_final_report(
         row["cluster_id"]: index
         for index, row in enumerate(
             sorted(
-                clusters, key=lambda item: item["aggregate_confidence"], reverse=True
+                clusters,
+                key=lambda item: (
+                    -item["aggregate_confidence"],
+                    str(item.get("stable_member_signature") or item["cluster_id"]),
+                ),
             ),
             start=1,
         )
@@ -184,7 +188,13 @@ def build_final_report(
         )
     lines.append("## Cluster summaries")
     for order, cluster in enumerate(
-        sorted(clusters, key=lambda item: item["aggregate_confidence"], reverse=True),
+        sorted(
+            clusters,
+            key=lambda item: (
+                -item["aggregate_confidence"],
+                str(item.get("stable_member_signature") or item["cluster_id"]),
+            ),
+        ),
         start=1,
     ):
         detail = detail_by_cluster.get(cluster["cluster_id"], {})
@@ -237,7 +247,15 @@ def build_final_report(
         )
     if controversies:
         lines.append("## Controversies")
-        for order, controversy in enumerate(controversies, start=1):
+        for order, controversy in enumerate(
+            sorted(
+                controversies,
+                key=lambda item: str(
+                    item.get("stable_controversy_signature") or item["controversy_id"]
+                ),
+            ),
+            start=1,
+        ):
             cluster_claim_ids = members_by_cluster.get(controversy["cluster_id"], [])
             body = (
                 f"{controversy['side_a_summary']}\n{controversy['side_b_summary']}\n"

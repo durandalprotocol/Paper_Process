@@ -2,19 +2,33 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import defaultdict
-import re
 from typing import Any
 from uuid import uuid4
 
 from server.stages.claim_relation_build.provider_gateway import (
     build_claim_relation_provider_context,
 )
-from server.stages.final_claim_extract.claim_normalization import (
-    assess_claim_text_publishability,
-    detect_parallel_claim_bundle,
-    is_split_parent_claim,
-)
+from server.stages.final_claim_extract.claim_normalization import is_split_parent_claim
 from server.stages.final_claim_extract.l2_review_judgement import review_claim_with_l2
+from server.stages.final_claim_extract.review_application_rules import (
+    atomicity_check,
+    claim_evidence_ready_for_final,
+    claim_family_id,
+    claim_role,
+    compact_chunk_context,
+    compact_cross_source_flag,
+    compact_evidence_row,
+    compact_gap_row,
+    compact_recall_row,
+    compact_table_or_image_row,
+    dedupe_list,
+    has_contextual_ownership_signals,
+    needs_recall_for_final,
+    references_external_ownership,
+    source_scope,
+    topic_relevance_ready,
+    transformation_actions as build_transformation_actions,
+)
 
 
 _REVIEW_L2_CONCURRENCY = 2
@@ -181,13 +195,13 @@ def _build_review_candidate(
     paper_primary_evidence_mode = str(
         profile.get("paper_primary_evidence_mode") or "abstract_only"
     )
-    heuristic_claim_role = _claim_role(normalized=normalized, paper_genre=paper_genre)
-    heuristic_source_scope = _source_scope(
+    heuristic_claim_role = claim_role(normalized=normalized, paper_genre=paper_genre)
+    heuristic_source_scope = source_scope(
         claim_text=normalized["claim_text"],
         claim_role=heuristic_claim_role,
         paper_genre=paper_genre,
     )
-    atomicity = _atomicity_check(normalized)
+    atomicity = atomicity_check(normalized)
     chunk_ids = sorted(
         {
             str(item.get("chunk_id") or "")
@@ -217,12 +231,12 @@ def _build_review_candidate(
     if heuristic_source_scope != "current_paper":
         candidate_flags.append("heuristic_context_scope")
     cross_source_context = [
-        _compact_cross_source_flag(item)
+        compact_cross_source_flag(item)
         for chunk_id in chunk_ids
         for item in cross_source_flags_by_chunk.get(chunk_id, [])[:3]
     ]
     fused_chunk_context = [
-        _compact_chunk_context(fused_chunk_by_id.get(chunk_id, {}))
+        compact_chunk_context(fused_chunk_by_id.get(chunk_id, {}))
         for chunk_id in chunk_ids[:2]
     ]
     return {
@@ -280,21 +294,21 @@ def _build_review_candidate(
                 "typing_notes": profile.get("typing_notes") or {},
             },
             "evidence_summary": [
-                _compact_evidence_row(item) for item in candidate_evidences[:4]
+                compact_evidence_row(item) for item in candidate_evidences[:4]
             ],
             "cluster_recall_summary": [
-                _compact_recall_row(item) for item in recall_rows[:4]
+                compact_recall_row(item) for item in recall_rows[:4]
             ],
             "coverage_gap_summary": [
-                _compact_gap_row(item) for item in coverage_gaps[:3]
+                compact_gap_row(item) for item in coverage_gaps[:3]
             ],
             "cross_source_summary": cross_source_context,
             "fused_chunk_context": fused_chunk_context,
             "table_context": [
-                _compact_table_or_image_row(item) for item in clean_tables[:2]
+                compact_table_or_image_row(item) for item in clean_tables[:2]
             ],
             "image_context": [
-                _compact_table_or_image_row(item) for item in clean_images[:2]
+                compact_table_or_image_row(item) for item in clean_images[:2]
             ],
         },
     }
@@ -335,7 +349,7 @@ def _materialize_review_outputs(
     transformed_claim_text = rewritten_claim_text or str(
         normalized.get("claim_text") or ""
     )
-    transformation_actions = _transformation_actions(normalized) + [
+    transformation_actions = build_transformation_actions(normalized) + [
         item for item in (l2_result.get("transformation_actions") or []) if item
     ]
     if rewritten_claim_text and rewritten_claim_text != normalized.get("claim_text"):
@@ -354,20 +368,24 @@ def _materialize_review_outputs(
     has_exact_quote = has_evidence and all(
         str(item.get("exact_quote") or "").strip() for item in candidate_evidences
     )
-    release_alignment_applied = _should_align_current_paper_release(
-        candidate=candidate,
+    ownership_notes = [
+        *list(normalized.get("conflict_notes") or []),
+        *list(normalized.get("validation_notes") or []),
+        *[str(item) for item in (l2_result.get("judgement_reasons") or [])],
+    ]
+    ownership_blocked = has_contextual_ownership_signals(
+        claim_text=transformed_claim_text,
         claim_role=claim_role,
-        source_scope=source_scope,
-        l2_result=l2_result,
-    )
-    if release_alignment_applied:
-        claim_role = candidate["heuristic_claim_role"]
-        source_scope = candidate["heuristic_source_scope"]
+        notes=ownership_notes,
+    ) or not topic_relevance_ready(candidate)
+    release_alignment_applied = False
+    if ownership_blocked:
+        source_scope = "context_only"
     role_allowed = claim_role in set(candidate["allowed_final_claim_roles"])
     evidence_mode_ready = (
         candidate["paper_primary_evidence_mode"] != "full_text_blocked"
     )
-    claim_evidence_ready = _claim_evidence_ready_for_final(
+    claim_evidence_ready = claim_evidence_ready_for_final(
         normalized=normalized,
         paper_primary_evidence_mode=candidate["paper_primary_evidence_mode"],
         has_evidence=has_evidence,
@@ -375,8 +393,8 @@ def _materialize_review_outputs(
         has_exact_quote=has_exact_quote,
     )
     semantic_role_ready = claim_role in {"primary_finding", "recommendation"}
-    topic_relevance_ready = _topic_relevance_ready(candidate)
-    needs_recall = _needs_recall_for_final(
+    topic_relevance_gate_ready = topic_relevance_ready(candidate)
+    needs_recall = needs_recall_for_final(
         candidate=candidate,
         l2_result=l2_result,
         has_evidence=has_evidence,
@@ -393,6 +411,8 @@ def _materialize_review_outputs(
     gate_quality_flags.extend(
         str(item) for item in (l2_result.get("quality_flags") or [])
     )
+    if ownership_blocked:
+        gate_quality_flags.append("ownership_context_blocked")
     if not role_allowed:
         gate_quality_flags.append(f"claim_role_blocked:{claim_role}")
     if source_scope != "current_paper":
@@ -407,12 +427,13 @@ def _materialize_review_outputs(
     ready_for_final = bool(
         verdict in {"pass", "revise"}
         and release_ready
+        and not ownership_blocked
         and source_scope == "current_paper"
         and role_allowed
         and evidence_mode_ready
         and claim_evidence_ready
         and semantic_role_ready
-        and topic_relevance_ready
+        and topic_relevance_gate_ready
         and has_provenance
         and has_exact_quote
         and not needs_recall
@@ -481,7 +502,7 @@ def _materialize_review_outputs(
             "reviewer_model": reviewer_model,
             "needs_recall": needs_recall,
             "release_status": release_status,
-            "quality_flags": _dedupe_list(gate_quality_flags),
+            "quality_flags": dedupe_list(gate_quality_flags),
         }
     )
     review_notes.append(
@@ -520,12 +541,12 @@ def _materialize_review_outputs(
             "populations": normalized["populations"],
             "source_papers": normalized["source_papers"],
             "l1_raw_claim_ids": normalized.get("l1_raw_claim_ids") or [],
-            "conflict_notes": _dedupe_list(
+            "conflict_notes": dedupe_list(
                 list(normalized.get("conflict_notes") or [])
                 + [str(item) for item in (l2_result.get("judgement_reasons") or [])]
             ),
             "entity_refs": candidate["entity_refs"],
-            "quality_flags": _dedupe_list(gate_quality_flags),
+            "quality_flags": dedupe_list(gate_quality_flags),
             "paper_genre": candidate["paper_genre"],
             "claim_role": claim_role,
             "source_scope": source_scope,
@@ -556,6 +577,11 @@ def _materialize_review_outputs(
                     "passed": source_scope == "current_paper",
                 },
                 {
+                    "name": "ownership_current_paper",
+                    "passed": not ownership_blocked,
+                    "detail": ownership_notes[:6],
+                },
+                {
                     "name": "claim_role_allowed",
                     "passed": role_allowed,
                     "detail": claim_role,
@@ -576,7 +602,11 @@ def _materialize_review_outputs(
                 },
                 {
                     "name": "topic_relevance_ready",
-                    "passed": topic_relevance_ready,
+                    "passed": topic_relevance_gate_ready,
+                },
+                {
+                    "name": "final_scope_not_contextual",
+                    "passed": not ownership_blocked and source_scope == "current_paper",
                 },
                 {"name": "needs_recall_false", "passed": not needs_recall},
                 {
@@ -635,7 +665,7 @@ def _materialize_review_outputs(
             "evidence_type": evidence["evidence_type"],
             "strength": evidence["strength"],
             "paper_id": evidence["paper_id"],
-            "quality_flags": _dedupe_list(gate_quality_flags),
+            "quality_flags": dedupe_list(gate_quality_flags),
             "is_supplementary": False,
         }
         reviewed_evidences.append(reviewed_evidence)
@@ -667,74 +697,14 @@ def _materialize_review_outputs(
                 "claim_type": normalized["claim_type"],
                 "claim_role": claim_role,
                 "source_scope": source_scope,
-                "claim_family_id": _claim_family_id(transformed_claim_text),
+                "claim_family_id": claim_family_id(transformed_claim_text),
                 "granularity_level": "atomic",
                 "exact_quote": normalized["exact_quote"],
                 "source_papers": normalized["source_papers"],
                 "linked_final_candidate_id": None,
-                "quality_flags": _dedupe_list(gate_quality_flags),
+                "quality_flags": dedupe_list(gate_quality_flags),
             }
         )
-
-
-def _compact_evidence_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "evidence_id": row.get("evidence_id"),
-        "content": str(row.get("content") or "")[:280],
-        "exact_quote": str(row.get("exact_quote") or "")[:280],
-        "source_type": row.get("source_type"),
-        "source_id": row.get("source_id"),
-        "chunk_id": row.get("chunk_id"),
-        "stance": row.get("stance"),
-        "strength": row.get("strength"),
-        "provenance_refs": row.get("provenance_refs") or [],
-        "quality_flags": row.get("quality_flags") or [],
-    }
-
-
-def _compact_recall_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "source_type": row.get("source_type"),
-        "source_id": row.get("source_id"),
-        "recall_type": row.get("recall_type"),
-        "score": row.get("score"),
-        "content_snapshot": row.get("content_snapshot") or {},
-    }
-
-
-def _compact_gap_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "gap_type": row.get("gap_type"),
-        "target_area": row.get("target_area"),
-        "severity": row.get("severity"),
-    }
-
-
-def _compact_cross_source_flag(row: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "flag_id": row.get("flag_id"),
-        "data_point": row.get("data_point"),
-        "status": row.get("status"),
-        "note": row.get("note"),
-    }
-
-
-def _compact_chunk_context(row: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "chunk_id": row.get("chunk_id"),
-        "chunk_type": row.get("chunk_type"),
-        "section_type": row.get("section_type"),
-        "chunk_text": str(row.get("chunk_text") or "")[:500],
-    }
-
-
-def _compact_table_or_image_row(row: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "id": row.get("clean_table_id") or row.get("clean_image_id"),
-        "summary": row.get("summary") or row.get("description") or row.get("caption"),
-        "key_datapoints": row.get("key_datapoints") or [],
-        "structured_data": row.get("structured_data") or {},
-    }
 
 
 def _build_review_note_text(
@@ -750,402 +720,3 @@ def _build_review_note_text(
         f"L2 decision={l2_result.get('verdict')} / {l2_result.get('release_status')}. "
         f"Reasons: {reasons}"
     )
-
-
-def _dedupe_list(values: list[Any]) -> list[str]:
-    ordered: list[str] = []
-    seen: set[str] = set()
-    for value in values:
-        text = str(value or "").strip()
-        if not text or text in seen:
-            continue
-        seen.add(text)
-        ordered.append(text)
-    return ordered
-
-
-def _claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
-    claim_text = str(normalized.get("claim_text") or "")
-    section_type = str(normalized.get("section_type") or "").lower()
-    lowered = claim_text.lower()
-    if paper_genre in {"meta_analysis", "clinical_discussion"} and section_type in {
-        "abstract",
-        "results",
-        "discussion",
-        "conclusion",
-        "body",
-        "other",
-    }:
-        if any(
-            token in lowered
-            for token in (
-                "results showed",
-                "our data support",
-                "analysis suggest",
-                "meta-analysis",
-                "meta analysis",
-                "benefits and harms",
-                "should be considered",
-                "may be a better",
-                "should be included",
-            )
-        ):
-            if any(
-                token in lowered
-                for token in (
-                    "should",
-                    "recommended",
-                    "recommend",
-                    "may be a better",
-                    "should be included",
-                    "should be considered",
-                )
-            ):
-                return "recommendation"
-            return "primary_finding"
-    if any(
-        token in lowered
-        for token in (
-            "previous studies",
-            "earlier studies",
-            "other studies",
-            "historically",
-            "prior trials",
-            "prior evidence",
-        )
-    ):
-        return "cited_background"
-    if section_type in {"methods", "method", "materials", "protocol", "appendix"}:
-        return "method_design"
-    if any(
-        token in lowered
-        for token in (
-            "we searched",
-            "we did a meta-analysis",
-            "methods and results",
-            "trial registration",
-            "current controlled trials number",
-            "clinicaltrials.gov",
-            "registered",
-        )
-    ):
-        return "method_design"
-    if paper_genre == "guideline":
-        if any(
-            token in lowered
-            for token in (
-                "should",
-                "recommended",
-                "recommend",
-                "less stringent",
-                "individualized",
-                "personalized",
-                "target of",
-                "goals should",
-            )
-        ):
-            return "recommendation"
-        return "guideline_context"
-    if any(
-        token in lowered
-        for token in (
-            "guidelines recommend",
-            "guideline recommends",
-            "current recommendations indicate",
-            "ada has advised",
-            "medical societies",
-            "skyler et al",
-        )
-    ):
-        return "guideline_context"
-    if any(
-        token in lowered
-        for token in (
-            "should",
-            "recommended",
-            "recommend",
-            "must",
-            "consideration should",
-            "clinicians should",
-            "future research should",
-            "appropriate for patients",
-            "goals should",
-            "targets should",
-        )
-    ):
-        return "recommendation"
-    if any(
-        token in lowered
-        for token in (
-            "objective",
-            "aim",
-            "purpose",
-            "to guide clinicians",
-            "to provide clinicians",
-            "guidance statement to",
-        )
-    ):
-        return "objective"
-    if any(token in lowered for token in ("hypothesis", "hypothesized")):
-        return "hypothesis"
-    if any(token in lowered for token in ("statistical analysis", "power calculation")):
-        return "statistical_plan"
-    if any(
-        token in lowered
-        for token in (
-            "drug and device developers",
-            "serve as an incentive",
-            "promulgation of those strategies",
-        )
-    ):
-        return "speculative_implication"
-    if any(token in lowered for token in ("blood pressure", " bp ", "bp targets")):
-        return "cited_background"
-    if any(
-        token in lowered
-        for token in (
-            "background",
-            "prior",
-            "historical",
-            "previous studies",
-            "earlier studies",
-            "other studies",
-            "guidelines recommend",
-        )
-    ):
-        return "cited_background"
-    if section_type in {"introduction", "background"}:
-        return "cited_background"
-    return "primary_finding"
-
-
-def _source_scope(*, claim_text: str, claim_role: str, paper_genre: str) -> str:
-    if claim_role in {
-        "cited_background",
-        "guideline_context",
-        "method_design",
-        "objective",
-        "hypothesis",
-        "statistical_plan",
-    }:
-        return "context_only"
-    lowered = claim_text.lower()
-    if _references_external_ownership(lowered) and paper_genre not in {
-        "meta_analysis",
-        "clinical_discussion",
-    }:
-        return "context_only"
-    if paper_genre == "guideline" and claim_role != "recommendation":
-        return "context_only"
-    return "current_paper"
-
-
-def _claim_evidence_ready_for_final(
-    *,
-    normalized: dict[str, Any],
-    paper_primary_evidence_mode: str,
-    has_evidence: bool,
-    has_provenance: bool,
-    has_exact_quote: bool,
-) -> bool:
-    evidence_level = str(normalized.get("evidence_level") or "")
-    if evidence_level in {"quoted_result", "structured_full_text"}:
-        return True
-    if paper_primary_evidence_mode == "full_text_blocked":
-        return False
-    return bool(has_evidence and has_provenance and has_exact_quote)
-
-
-def _needs_recall_for_final(
-    *,
-    candidate: dict[str, Any],
-    l2_result: dict[str, Any],
-    has_evidence: bool,
-    has_provenance: bool,
-    has_exact_quote: bool,
-) -> bool:
-    if not has_evidence or not has_provenance or not has_exact_quote:
-        return True
-    if str(l2_result.get("review_status") or "") != "completed":
-        return True
-    if not bool(l2_result.get("needs_recall")):
-        return False
-    blocking_markers = (
-        "provider_unavailable",
-        "review_incomplete",
-        "missing_evidence",
-        "missing_provenance",
-        "missing_exact_quote",
-        "needs_full_text_result_confirmation",
-        "composite_endpoint_definition_needs_verification",
-    )
-    flags = [
-        str(item)
-        for item in [
-            *(candidate.get("candidate_flags") or []),
-            *(l2_result.get("quality_flags") or []),
-        ]
-    ]
-    return any(any(marker in flag for marker in blocking_markers) for flag in flags)
-
-
-def _topic_relevance_ready(candidate: dict[str, Any]) -> bool:
-    normalized_text = str(candidate["normalized"].get("claim_text") or "").lower()
-    if any(
-        flag.startswith("topic_drift_risk:")
-        for flag in (candidate.get("candidate_flags") or [])
-    ):
-        return False
-    if any(
-        token in normalized_text
-        for token in (
-            "blood pressure",
-            " bp ",
-            "serve as an incentive",
-            "drug and device developers",
-            "promulgation of those strategies",
-        )
-    ):
-        return False
-    return True
-
-
-def _should_align_current_paper_release(
-    *,
-    candidate: dict[str, Any],
-    claim_role: str,
-    source_scope: str,
-    l2_result: dict[str, Any],
-) -> bool:
-    if str(l2_result.get("review_status") or "") != "completed":
-        return False
-    if (
-        source_scope == "current_paper"
-        and claim_role == candidate["heuristic_claim_role"]
-    ):
-        return False
-    if candidate["heuristic_source_scope"] != "current_paper":
-        return False
-    if candidate["heuristic_claim_role"] not in set(
-        candidate["allowed_final_claim_roles"]
-    ):
-        return False
-    if _references_external_ownership(
-        str(candidate["normalized"].get("claim_text") or "").lower()
-    ) and candidate["paper_genre"] not in {"meta_analysis", "clinical_discussion"}:
-        return False
-    return str(l2_result.get("release_status") or "") == "context_only"
-
-
-def _references_external_ownership(lowered_claim_text: str) -> bool:
-    if any(
-        token in lowered_claim_text
-        for token in (
-            "previous studies",
-            "earlier studies",
-            "other studies",
-            "prior trials",
-            "historically",
-            "according to",
-            "as reported by",
-            "x et al",
-            "et al.",
-        )
-    ):
-        return True
-    if any(
-        token in lowered_claim_text
-        for token in (
-            "guidelines recommend",
-            "the guideline recommends",
-            "consensus recommends",
-            "prior evidence suggests",
-            "meta-analysis showed",
-            "meta analysis showed",
-        )
-    ):
-        return True
-    return False
-
-
-def _claim_family_id(claim_text: str) -> str:
-    lowered = claim_text.lower()
-    if "microvascular" in lowered:
-        return "microvascular-outcomes"
-    if "cardiovascular" in lowered or "macrovascular" in lowered:
-        return "cardiovascular-outcomes"
-    if "frailty" in lowered or "older adult" in lowered:
-        return "older-adults-targets"
-    if any(token in lowered for token in ("individualized", "personalized", "target")):
-        return "glycemic-targets"
-    return "intensive-vs-standard-control"
-
-
-def _atomicity_check(normalized: dict[str, Any]) -> dict[str, Any]:
-    claim_text = str(normalized.get("claim_text") or "")
-    publishability = assess_claim_text_publishability(claim_text)
-    sentence_boundary_count = _sentence_boundary_count(claim_text)
-    citation_marker_count = claim_text.count("[") + claim_text.count(") ")
-    heuristic_non_atomic = (
-        (len(claim_text) > 320 and sentence_boundary_count > 1)
-        or sentence_boundary_count > 2
-        or citation_marker_count > 3
-    )
-    split_from = normalized.get("split_from")
-    split_siblings = list(normalized.get("split_siblings") or [])
-    has_split_lineage = bool(split_from or split_siblings)
-    candidate_fragments = [publishability["cleaned_text"] or claim_text.strip()]
-    bundle_detected = (
-        detect_parallel_claim_bundle(claim_text)
-        or publishability["multiple_assertions"]
-        or heuristic_non_atomic
-    )
-    is_atomic = publishability["publishable"] and not bundle_detected
-    requires_split_lineage = bundle_detected
-    return {
-        "is_atomic": is_atomic,
-        "ready_for_final": is_atomic,
-        "requires_split_lineage": requires_split_lineage,
-        "has_split_lineage": has_split_lineage,
-        "detail": {
-            "candidate_fragments": candidate_fragments,
-            "sentence_boundary_count": sentence_boundary_count,
-            "citation_marker_count": citation_marker_count,
-            "split_from": split_from,
-            "split_siblings": split_siblings,
-            "bundle_detected": bundle_detected,
-            "publishability": publishability,
-        },
-    }
-
-
-def _sentence_boundary_count(claim_text: str) -> int:
-    text = " ".join(str(claim_text or "").split())
-    if not text:
-        return 0
-    boundaries = [
-        item for item in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])", text) if item.strip()
-    ]
-    return max(1, len(boundaries))
-
-
-def _transformation_actions(normalized: dict[str, Any]) -> list[dict[str, Any]]:
-    split_from = normalized.get("split_from")
-    split_siblings = list(normalized.get("split_siblings") or [])
-    if not split_from and not split_siblings:
-        return []
-    child_claim_ids = [split_from] if split_from else []
-    child_claim_ids.extend(
-        [normalized.get("normalized_claim_id")]
-        if normalized.get("normalized_claim_id")
-        else []
-    )
-    child_claim_ids.extend(split_siblings)
-    return [
-        {
-            "action": "split",
-            "split_from": split_from,
-            "split_siblings": split_siblings,
-            "child_claim_ids": [item for item in child_claim_ids if item != split_from],
-        }
-    ]

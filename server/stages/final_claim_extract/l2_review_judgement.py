@@ -160,6 +160,7 @@ def _system_prompt() -> str:
         "release_status must be ready_for_final context_only or blocked_not_ready_for_final. "
         "Only current-paper authoritative findings or recommendations with evidence should be ready_for_final. "
         "Background, guideline context, methods, objectives, hypotheses, statistical plans, external study summaries, and ownership-uncertain claims must not be ready_for_final. "
+        "If risk_flags mention external guideline, prior literature, cited background, not current paper finding, or topic drift, you must return source_scope=context_only or release_status=blocked_not_ready_for_final; do not let exact quotes or provenance override ownership. "
         "If evidence or provenance is weak, set needs_recall=true. "
         "Do not downgrade current-paper abstract conclusions or abstract-only guideline recommendations to context_only merely because the paper lacks full text; preserve uncertainty in quality_flags while keeping current-paper ownership when the statement is the paper's own authoritative finding or recommendation. "
         "Required keys: verdict, claim_role, source_scope, release_status, needs_recall, judgement_reasons, quality_flags."

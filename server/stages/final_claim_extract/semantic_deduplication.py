@@ -5,6 +5,10 @@ from collections import defaultdict
 from typing import Any
 from uuid import uuid4
 
+from server.stages.final_claim_extract.review_application_rules import (
+    has_contextual_ownership_signals,
+)
+
 
 def build_semantic_deduplication_outputs(
     *,
@@ -13,13 +17,8 @@ def build_semantic_deduplication_outputs(
     reviewed_evidences: list[dict[str, Any]],
     final_release_checks: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
-    ready_ids = {
-        row["reviewed_claim_id"]
-        for row in final_release_checks
-        if bool(row.get("ready_for_final"))
-        and str(row.get("source_scope") or "") == "current_paper"
-        and str(row.get("claim_role") or "") in {"primary_finding", "recommendation"}
-        and _mandatory_final_gate_passed(row)
+    final_check_by_claim = {
+        str(row.get("reviewed_claim_id") or ""): row for row in final_release_checks
     }
     evidences_by_claim: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for evidence in reviewed_evidences:
@@ -28,7 +27,8 @@ def build_semantic_deduplication_outputs(
         )
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for claim in reviewed_claims:
-        if claim["reviewed_claim_id"] not in ready_ids:
+        final_check = final_check_by_claim.get(claim["reviewed_claim_id"])
+        if not final_check or not _final_contract_passed(claim, final_check):
             continue
         grouped[(claim["paper_id"], _signature(claim["claim_text"]))].append(claim)
     dedup_candidates: list[dict[str, Any]] = []
@@ -182,10 +182,12 @@ def _mandatory_final_gate_passed(final_release_check: dict[str, Any]) -> bool:
         "provenance_available",
         "exact_quote_available",
         "source_scope_current_paper",
+        "ownership_current_paper",
         "claim_role_allowed",
         "paper_primary_evidence_mode_ready_for_final",
         "claim_evidence_level_not_abstract_only",
         "claim_role_is_final_semantic_role",
+        "final_scope_not_contextual",
         "needs_recall_false",
         "claim_atomic",
         "split_lineage_present_when_needed",
@@ -195,3 +197,28 @@ def _mandatory_final_gate_passed(final_release_check: dict[str, Any]) -> bool:
         for item in final_release_check.get("checks") or []
     }
     return all(check_status.get(name, False) for name in required_checks)
+
+
+def _final_contract_passed(
+    reviewed_claim: dict[str, Any], final_release_check: dict[str, Any]
+) -> bool:
+    if not bool(final_release_check.get("ready_for_final")):
+        return False
+    if str(final_release_check.get("source_scope") or "") != "current_paper":
+        return False
+    if str(final_release_check.get("claim_role") or "") not in {
+        "primary_finding",
+        "recommendation",
+    }:
+        return False
+    if not _mandatory_final_gate_passed(final_release_check):
+        return False
+    notes = [
+        *list(reviewed_claim.get("conflict_notes") or []),
+        *list(reviewed_claim.get("quality_flags") or []),
+    ]
+    return not has_contextual_ownership_signals(
+        claim_text=str(reviewed_claim.get("claim_text") or ""),
+        claim_role=str(reviewed_claim.get("claim_role") or ""),
+        notes=[str(item) for item in notes],
+    )

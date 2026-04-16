@@ -27,7 +27,7 @@ def build_controversy_reports(
         evidences_by_claim[str(evidence.get("final_claim_id") or "")].append(
             str(evidence.get("final_evidence_id") or "")
         )
-    rows: list[dict[str, Any]] = []
+    rows_by_signature: dict[str, dict[str, Any]] = {}
     for cluster in clusters:
         if cluster.get("cluster_type") != "controversy":
             continue
@@ -51,26 +51,46 @@ def build_controversy_reports(
         )
         detail = detail_by_cluster.get(cluster_id, {})
         relation_ids = [row["relation_id"] for row in contradiction_relations]
-        rows.append(
-            {
-                "controversy_id": str(uuid4()),
-                "run_id": run_id,
-                "cluster_id": cluster_id,
-                "side_a_summary": _side_summary("side_a", side_a),
-                "side_b_summary": _side_summary("side_b", side_b),
-                "current_resolution": _current_resolution(contradiction_relations),
-                "quality_flags": list(cluster.get("quality_flags") or []),
-                "relation_ids": relation_ids,
-                "final_claim_ids": sorted(side_a["claim_ids"] | side_b["claim_ids"]),
-                "paper_ids": sorted(side_a["paper_ids"] | side_b["paper_ids"]),
-                "evidence_refs": sorted(
-                    side_a["evidence_refs"] | side_b["evidence_refs"]
-                ),
-                "side_basis": side_basis,
-                "cluster_summary": detail.get("representative_claim"),
-            }
+        stable_signature = str(
+            cluster.get("stable_controversy_signature")
+            or _member_signature(member_claim_ids, claim_by_id)
         )
-    return {"controversy_reports_controversy_report_writing": rows}
+        existing = rows_by_signature.get(stable_signature)
+        if existing is not None:
+            existing["relation_ids"] = sorted(
+                set(existing["relation_ids"]) | set(relation_ids)
+            )
+            existing["source_cluster_ids"] = sorted(
+                set(existing["source_cluster_ids"]) | {cluster_id}
+            )
+            existing["quality_flags"] = sorted(
+                set(existing["quality_flags"])
+                | {"deduped_repeated_controversy_cluster"}
+            )
+            continue
+        rows_by_signature[stable_signature] = {
+            "controversy_id": str(uuid4()),
+            "run_id": run_id,
+            "cluster_id": cluster_id,
+            "side_a_summary": _side_summary("side_a", side_a),
+            "side_b_summary": _side_summary("side_b", side_b),
+            "current_resolution": _current_resolution(contradiction_relations),
+            "quality_flags": list(cluster.get("quality_flags") or []),
+            "relation_ids": relation_ids,
+            "final_claim_ids": sorted(side_a["claim_ids"] | side_b["claim_ids"]),
+            "paper_ids": sorted(side_a["paper_ids"] | side_b["paper_ids"]),
+            "evidence_refs": sorted(side_a["evidence_refs"] | side_b["evidence_refs"]),
+            "side_basis": side_basis,
+            "cluster_summary": detail.get("representative_claim"),
+            "stable_controversy_signature": stable_signature,
+            "source_cluster_ids": [cluster_id],
+            "member_signature": _member_signature(member_claim_ids, claim_by_id),
+        }
+    return {
+        "controversy_reports_controversy_report_writing": list(
+            rows_by_signature.values()
+        )
+    }
 
 
 def _build_side_payloads(
@@ -160,3 +180,23 @@ def _current_resolution(contradiction_relations: list[dict[str, Any]]) -> str:
         f"The competing sides remain inside the same formal question set after relation-layer boundary review. "
         f"Most visible conditional differences are: {reason_text}. Additional refinement axes: {refinement_text}."
     )
+
+
+def _member_signature(
+    member_claim_ids: set[str], claim_by_id: dict[str, dict[str, Any]]
+) -> str:
+    entries: list[str] = []
+    for claim_id in sorted(member_claim_ids):
+        claim = claim_by_id.get(claim_id) or {}
+        entries.append(
+            "|".join(
+                [
+                    str(claim.get("paper_id") or ""),
+                    str(claim.get("claim_role") or ""),
+                    str(claim.get("source_scope") or ""),
+                    str(claim.get("direction") or ""),
+                    str(claim.get("claim_text") or "").strip().lower(),
+                ]
+            )
+        )
+    return "||".join(entries)

@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from collections import defaultdict, deque
+import re
 from typing import Any
-from uuid import uuid4
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 
 def build_claim_clusters(
@@ -87,12 +88,7 @@ def build_claim_clusters(
             }
         )
         combined_claims = [claim_by_id[claim_id] for claim_id in combined_claim_ids]
-        cluster_groups = _split_claim_ids_by_question_signature(
-            claim_ids=combined_claim_ids,
-            contradiction_pairs=contradiction_pairs,
-            contradiction_signatures=contradiction_signatures,
-            positive_adjacency=positive_adjacency,
-        )
+        cluster_groups = [combined_claim_ids]
         for cluster_claim_ids in cluster_groups:
             cluster_claims = [claim_by_id[claim_id] for claim_id in cluster_claim_ids]
             cluster_relation_ids = sorted(
@@ -128,12 +124,16 @@ def build_claim_clusters(
                         }
                     ],
                 }
-            anchor_claim_id = max(
-                cluster_claim_ids,
-                key=lambda claim_id: confidence_by_claim.get(claim_id, {}).get(
-                    "global_confidence", 0.0
+            ordered_claims = sorted(
+                cluster_claims,
+                key=lambda row: (
+                    -confidence_by_claim.get(row["final_claim_id"], {}).get(
+                        "global_confidence", 0.0
+                    ),
+                    _stable_claim_signature(row),
                 ),
             )
+            anchor_claim_id = ordered_claims[0]["final_claim_id"]
             side_map = _build_side_map(
                 claim_ids=cluster_claim_ids,
                 anchor_claim_id=anchor_claim_id,
@@ -148,18 +148,27 @@ def build_claim_clusters(
                 positive_adjacency=positive_adjacency,
                 contradiction_pairs=contradiction_pairs,
             )
-            cluster_id = str(uuid4())
             cluster_type = _cluster_type(
                 claim_ids=cluster_claim_ids,
                 contradiction_pairs=contradiction_pairs,
                 claims=cluster_claims,
             )
+            stable_member_signature = _stable_member_signature(cluster_claims)
             question_signatures = sorted(
                 {
                     signature
                     for pair, signature in contradiction_signatures.items()
                     if pair[0] in cluster_claim_ids and pair[1] in cluster_claim_ids
                 }
+            )
+            stable_controversy_signature = _stable_controversy_signature(
+                cluster_claims=cluster_claims,
+                cluster_claim_ids=cluster_claim_ids,
+                contradiction_pairs=contradiction_pairs,
+                contradiction_signatures=contradiction_signatures,
+            )
+            cluster_id = str(
+                uuid5(NAMESPACE_URL, f"{run_id}:cluster:{stable_member_signature}")
             )
             clusters.append(
                 {
@@ -171,10 +180,15 @@ def build_claim_clusters(
                     "paper_count": len({claim["paper_id"] for claim in cluster_claims}),
                     "quality_flags": []
                     if len(question_signatures) <= 1
-                    else ["multi_signature_cluster_split"],
+                    else ["multi_signature_cluster"],
                     "member_claim_ids": cluster_claim_ids,
+                    "stable_member_signature": stable_member_signature,
+                    "stable_controversy_signature": stable_controversy_signature,
                     "relation_ids": cluster_relation_ids,
                     "anchor_claim_id": anchor_claim_id,
+                    "anchor_claim_signature": _stable_claim_signature(
+                        claim_by_id[anchor_claim_id]
+                    ),
                     "side_map": side_map,
                     "claim_basis": claim_basis,
                     "side_basis": _build_side_basis(claim_basis),
@@ -258,60 +272,50 @@ def _cluster_type(
     )
 
 
-def _split_claim_ids_by_question_signature(
+def _stable_claim_signature(claim: dict[str, Any]) -> str:
+    claim_text_signature = re.sub(
+        r"[^a-z0-9]+", " ", str(claim.get("claim_text") or "").lower()
+    ).strip()
+    return "|".join(
+        [
+            str(claim.get("paper_id") or ""),
+            str(claim.get("claim_role") or ""),
+            str(claim.get("source_scope") or ""),
+            str(claim.get("direction") or ""),
+            claim_text_signature,
+        ]
+    )
+
+
+def _stable_member_signature(cluster_claims: list[dict[str, Any]]) -> str:
+    return "||".join(sorted(_stable_claim_signature(claim) for claim in cluster_claims))
+
+
+def _stable_controversy_signature(
     *,
-    claim_ids: list[str],
+    cluster_claims: list[dict[str, Any]],
+    cluster_claim_ids: list[str],
     contradiction_pairs: set[tuple[str, str]],
     contradiction_signatures: dict[tuple[str, str], str],
-    positive_adjacency: dict[str, set[str]],
-) -> list[list[str]]:
-    claim_id_set = set(claim_ids)
-    signature_pairs: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    for pair in contradiction_pairs:
-        if pair[0] in claim_id_set and pair[1] in claim_id_set:
-            signature_pairs[contradiction_signatures.get(pair, "question")].append(pair)
-    if len(signature_pairs) <= 1:
-        return [claim_ids]
-    assigned: set[str] = set()
-    groups: list[list[str]] = []
-    for signature, pairs in sorted(signature_pairs.items()):
-        seed_claims = {claim_id for pair in pairs for claim_id in pair}
-        queue: deque[str] = deque(sorted(seed_claims))
-        group: set[str] = set()
-        while queue:
-            current = queue.popleft()
-            if current in group:
-                continue
-            group.add(current)
-            for neighbor in sorted(positive_adjacency.get(current, set())):
-                if neighbor in claim_id_set and neighbor not in group:
-                    queue.append(neighbor)
-            for left_id, right_id in pairs:
-                if (
-                    current == left_id
-                    and right_id in claim_id_set
-                    and right_id not in group
-                ):
-                    queue.append(right_id)
-                if (
-                    current == right_id
-                    and left_id in claim_id_set
-                    and left_id not in group
-                ):
-                    queue.append(left_id)
-        if group:
-            ordered_group = sorted(group)
-            groups.append(ordered_group)
-            assigned.update(group)
-    remaining = sorted(claim_id_set - assigned)
-    if remaining:
-        groups.extend(
-            _collect_base_components(
-                [{"final_claim_id": claim_id} for claim_id in remaining],
-                positive_adjacency,
+) -> str:
+    claim_by_id = {claim["final_claim_id"]: claim for claim in cluster_claims}
+    claim_id_set = set(cluster_claim_ids)
+    contradiction_basis: list[str] = []
+    for pair in sorted(contradiction_pairs):
+        if pair[0] not in claim_id_set or pair[1] not in claim_id_set:
+            continue
+        contradiction_basis.append(
+            "|".join(
+                [
+                    contradiction_signatures.get(pair, "question"),
+                    _stable_claim_signature(claim_by_id[pair[0]]),
+                    _stable_claim_signature(claim_by_id[pair[1]]),
+                ]
             )
         )
-    return [group for group in groups if group]
+    if not contradiction_basis:
+        return _stable_member_signature(cluster_claims)
+    return "~~".join(contradiction_basis)
 
 
 def _build_side_map(

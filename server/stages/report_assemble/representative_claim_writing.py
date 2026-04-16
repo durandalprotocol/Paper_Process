@@ -60,18 +60,24 @@ def build_cluster_details(
         members = members_by_cluster.get(cluster_id, [])
         ranked_claims = sorted(
             (claim_by_id[item["final_claim_id"]] for item in members),
-            key=lambda row: confidence_by_claim[row["final_claim_id"]][
-                "global_confidence"
-            ],
-            reverse=True,
+            key=lambda row: (
+                -confidence_by_claim[row["final_claim_id"]]["global_confidence"],
+                _stable_claim_order_key(row),
+            ),
         )
         if not ranked_claims:
             continue
+        anchor_claim_signature = str(cluster.get("anchor_claim_signature") or "")
         anchor_claim_id = str(
             cluster.get("anchor_claim_id") or ranked_claims[0]["final_claim_id"]
         )
         anchor_claim = next(
-            (row for row in ranked_claims if row["final_claim_id"] == anchor_claim_id),
+            (
+                row
+                for row in ranked_claims
+                if row["final_claim_id"] == anchor_claim_id
+                or _stable_claim_order_key(row) == anchor_claim_signature
+            ),
             ranked_claims[0],
         )
         representative_claim, representative_source_claim_id, representative_flags = (
@@ -314,6 +320,7 @@ def _representative_user_prompt(
             "task": "write_cluster_representative_claim",
             "cluster": {
                 "cluster_id": cluster.get("cluster_id"),
+                "stable_member_signature": cluster.get("stable_member_signature"),
                 "cluster_type": cluster.get("cluster_type"),
                 "question_signatures": cluster.get("question_signatures") or [],
                 "anchor_claim_id": anchor_claim.get("final_claim_id"),
@@ -520,3 +527,18 @@ def _list_field(row: dict[str, Any], key: str) -> list[str]:
     if isinstance(value, list):
         return [str(item) for item in value if str(item)]
     return []
+
+
+def _stable_claim_order_key(claim: dict[str, Any]) -> str:
+    normalized_text = re.sub(
+        r"[^a-z0-9]+", " ", str(claim.get("claim_text") or "").lower()
+    ).strip()
+    return "|".join(
+        [
+            str(claim.get("paper_id") or ""),
+            str(claim.get("claim_role") or ""),
+            str(claim.get("source_scope") or ""),
+            str(claim.get("direction") or ""),
+            normalized_text,
+        ]
+    )
