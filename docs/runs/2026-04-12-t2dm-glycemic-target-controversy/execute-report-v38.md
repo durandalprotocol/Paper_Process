@@ -135,7 +135,7 @@ what_not_to_do 对账：
 | group_3 | 两次 rerun 的 `claim_clusters` / `controversy_reports` / `final_report.report_status/failure_reason` 完全一致 | ❌ | `clusters=10 vs 13`、`controversies=0 vs 1`；两次都 `blocked` 但 cluster/controversy 视图不同 | same-code rerun 仍漂移 |
 
 ## 10. commit 记录
-- 待本轮 commit 后回填。
+- `d671732` — `tighten final atomicity and de-oracle contradiction gating`
 
 ## 11. 已解决的 blocking issues
 - `A37-B2`：已解决。fresh rerun 中不再存在 contract-shaped false contradiction；persisted `CONTRADICT` 不再与 explanation 自相矛盾。
