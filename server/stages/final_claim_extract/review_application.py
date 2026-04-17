@@ -35,6 +35,10 @@ from server.stages.final_claim_extract.review_application_rules import (
 from server.stages.final_claim_extract.review_release_gate import (
     build_final_release_gate,
 )
+from server.stages.final_claim_extract.warning_signal_contract import (
+    normalize_warning_signals,
+    warning_signal_codes,
+)
 
 
 _REVIEW_L2_CONCURRENCY = 64
@@ -218,6 +222,13 @@ def _build_review_candidate(
         paper_genre=paper_genre,
     )
     atomicity = atomicity_check(normalized)
+    upstream_warning_signals = normalize_warning_signals(
+        normalized.get("warning_signals") or [],
+        source_module="ClaimNormalization",
+        source_object_type="normalized_claims_claim_normalization",
+        source_object_id=normalized.get("normalized_claim_id"),
+        evidence_refs=normalized.get("l1_raw_claim_ids") or [],
+    )
     candidate_evidences = sorted(candidate_evidences, key=_evidence_sort_key)
     recall_rows = sorted(recall_rows, key=_recall_sort_key)
     coverage_gaps = sorted(coverage_gaps, key=_coverage_gap_sort_key)
@@ -280,6 +291,8 @@ def _build_review_candidate(
         "clean_images": clean_images[:2],
         "atomicity": atomicity,
         "entity_refs": entity_refs,
+        "upstream_warning_signals": upstream_warning_signals,
+        "upstream_signal_codes": warning_signal_codes(upstream_warning_signals),
         "candidate_flags": candidate_flags,
         "review_payload": {
             "paper": {
@@ -307,6 +320,7 @@ def _build_review_candidate(
                 "populations": normalized.get("populations"),
                 "conflict_notes": normalized.get("conflict_notes") or [],
                 "validation_notes": normalized.get("validation_notes") or [],
+                "warning_signals": upstream_warning_signals,
                 "atomicity": atomicity,
                 "heuristic_claim_role": heuristic_claim_role,
                 "heuristic_source_scope": heuristic_source_scope,
@@ -373,7 +387,9 @@ def _materialize_review_outputs(
         canonical_review["claim_text"] or normalized.get("claim_text") or ""
     )
     suggested_release_status = str(
-        l2_result.get("release_status") or "blocked_not_ready_for_final"
+        canonical_review.get("release_status")
+        or l2_result.get("release_status")
+        or "blocked_not_ready_for_final"
     )
     rewritten_claim_text = ""
     transformation_actions = build_transformation_actions(normalized) + [

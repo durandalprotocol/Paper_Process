@@ -14,7 +14,7 @@ from server.stages.claim_relation_build.provider_gateway import (
 )
 
 
-_RELATION_ADJUDICATION_VERSION = "v41"
+_RELATION_ADJUDICATION_VERSION = "v42"
 
 
 def judge_claim_pair_semantics(
@@ -106,14 +106,20 @@ def _relation_cache_identity(
 ) -> dict[str, Any]:
     left_claim = dict(candidate_payload.get("left_claim") or {})
     right_claim = dict(candidate_payload.get("right_claim") or {})
+    left_profile = dict(candidate_payload.get("left_profile") or {})
+    right_profile = dict(candidate_payload.get("right_profile") or {})
     dimension = dict(candidate_payload.get("dimension_comparison") or {})
     return {
         "provider": route_summary.get("provider") or "none",
         "model": route_summary.get("model") or "",
-        "left_final_claim_id": left_claim.get("final_claim_id"),
-        "right_final_claim_id": right_claim.get("final_claim_id"),
+        "left_paper_id": left_claim.get("paper_id"),
+        "right_paper_id": right_claim.get("paper_id"),
         "left_claim_text": left_claim.get("claim_text"),
         "right_claim_text": right_claim.get("claim_text"),
+        "left_claim_role": left_profile.get("claim_role"),
+        "right_claim_role": right_profile.get("claim_role"),
+        "left_direction": left_profile.get("direction"),
+        "right_direction": right_profile.get("direction"),
         "question_signature": dimension.get("question_signature"),
         "direction_pair": dimension.get("direction_pair"),
         "formal_boundary": dimension.get("formal_boundary") or {},

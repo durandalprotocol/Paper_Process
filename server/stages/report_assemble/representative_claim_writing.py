@@ -33,7 +33,7 @@ FRAGMENT_PATTERNS = (
     ),
     re.compile(r"^The results of .* are discussed further below\.?$", re.IGNORECASE),
 )
-_REPRESENTATIVE_ADJUDICATION_VERSION = "v41"
+_REPRESENTATIVE_ADJUDICATION_VERSION = "v42"
 
 
 def build_cluster_details(
@@ -410,7 +410,6 @@ def _representative_cache_identity(
 ) -> dict[str, Any]:
     top_claims = [
         {
-            "final_claim_id": claim.get("final_claim_id"),
             "paper_id": claim.get("paper_id"),
             "claim_role": claim.get("claim_role"),
             "source_scope": claim.get("source_scope"),
@@ -425,7 +424,7 @@ def _representative_cache_identity(
         "stable_member_signature": cluster.get("stable_member_signature") or "",
         "question_signatures": cluster.get("question_signatures") or [],
         "cluster_type": cluster.get("cluster_type") or "",
-        "anchor_claim_id": anchor_claim.get("final_claim_id"),
+        "anchor_claim_signature": _stable_claim_order_key(anchor_claim),
         "anchor_claim_text": anchor_claim.get("claim_text"),
         "top_claims": top_claims,
     }
@@ -724,8 +723,20 @@ def _is_scientific_claim(text: str) -> bool:
         "did not",
         "had",
         "achieved",
+        "appropriate",
+        "compared",
+        "versus",
+        "associated with",
+        "not associated with",
+        "no significant difference",
+        "similar to",
+        "recommended",
+        "recommend",
+        "may be appropriate",
     )
     if not any(verb in lower for verb in scientific_verbs):
+        return False
+    if not re.search(r"\b(?:[0-9]|risk|outcome|target|therapy|control|patients|population|compared|associated|recommended|appropriate)\b", lower):
         return False
     if (
         lower.startswith("compared to the standard group, the use of")

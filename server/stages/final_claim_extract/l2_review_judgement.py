@@ -32,7 +32,7 @@ _ALLOWED_RELEASE_STATUS = {
     "context_only",
     "blocked_not_ready_for_final",
 }
-_REVIEW_ADJUDICATION_VERSION = "v41"
+_REVIEW_ADJUDICATION_VERSION = "v42"
 
 
 def review_claim_with_l2(
@@ -122,22 +122,37 @@ def _review_cache_identity(
 ) -> dict[str, Any]:
     normalized_claim = dict(review_payload.get("normalized_claim") or {})
     paper_profile = dict(review_payload.get("paper_profile") or {})
+    evidence_summary = [
+        {
+            "source_type": item.get("source_type"),
+            "chunk_id": item.get("chunk_id"),
+            "exact_quote": item.get("exact_quote"),
+            "quality_flags": item.get("quality_flags") or [],
+        }
+        for item in (review_payload.get("evidence_summary") or [])[:4]
+    ]
     return {
         "provider": route_summary.get("provider") or "none",
         "model": route_summary.get("model") or "",
         "paper_id": review_payload.get("paper", {}).get("paper_id"),
-        "normalized_claim_id": normalized_claim.get("normalized_claim_id"),
         "claim_text": normalized_claim.get("claim_text"),
         "claim_type": normalized_claim.get("claim_type"),
         "direction": normalized_claim.get("direction"),
         "evidence_level": normalized_claim.get("evidence_level"),
         "study_design": normalized_claim.get("study_design"),
+        "exact_quote": normalized_claim.get("exact_quote"),
         "heuristic_claim_role": normalized_claim.get("heuristic_claim_role"),
         "heuristic_source_scope": normalized_claim.get("heuristic_source_scope"),
+        "warning_signal_codes": [
+            str(item.get("signal_code") or "")
+            for item in (normalized_claim.get("warning_signals") or [])
+            if str(item.get("signal_code") or "")
+        ],
         "paper_genre": paper_profile.get("paper_genre"),
         "paper_primary_evidence_mode": paper_profile.get("paper_primary_evidence_mode"),
         "allowed_final_claim_roles": paper_profile.get("allowed_final_claim_roles")
         or [],
+        "evidence_summary": evidence_summary,
     }
 
 

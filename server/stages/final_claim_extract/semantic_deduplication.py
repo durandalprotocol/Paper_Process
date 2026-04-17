@@ -330,6 +330,21 @@ def _final_contract_passed(
         return False
     if not _mandatory_final_gate_passed(final_release_check):
         return False
+    required_gate_checks = {
+        "source_scope_current_paper",
+        "ownership_current_paper",
+        "claim_role_allowed",
+        "claim_role_is_final_semantic_role",
+        "final_scope_not_contextual",
+        "authoritative_quality_flags_clear",
+        "claim_atomic",
+    }
+    checks_by_name = {
+        str(item.get("name") or ""): item
+        for item in (final_release_check.get("checks") or [])
+    }
+    if any(not bool((checks_by_name.get(name) or {}).get("passed")) for name in required_gate_checks):
+        return False
     notes = [
         *list(reviewed_claim.get("conflict_notes") or []),
         *list(reviewed_claim.get("quality_flags") or []),
@@ -350,14 +365,7 @@ def _final_contract_passed(
         claim_text=str(reviewed_claim.get("claim_text") or ""),
     ):
         return False
-    atomicity_check = next(
-        (
-            item
-            for item in (final_release_check.get("checks") or [])
-            if str(item.get("name") or "") == "claim_atomic"
-        ),
-        {},
-    )
+    atomicity_check = checks_by_name.get("claim_atomic") or {}
     atomicity_detail = dict(atomicity_check.get("detail") or {})
     if bool(atomicity_detail.get("bundle_detected")):
         return False

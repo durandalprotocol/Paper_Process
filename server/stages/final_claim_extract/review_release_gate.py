@@ -6,6 +6,7 @@ from server.stages.final_claim_extract.review_application_rules import (
     dedupe_list,
     normalize_signal_codes,
 )
+from server.stages.final_claim_extract.warning_signal_contract import warning_signal_codes
 
 
 _BLOCKING_SIGNAL_CODES = {
@@ -86,6 +87,7 @@ def build_final_release_gate(
 ) -> dict[str, Any]:
     gate_quality_flags = dedupe_list(
         [
+            *warning_signal_codes(candidate.get("upstream_warning_signals") or []),
             *list(candidate.get("candidate_flags") or []),
             *list(blocking_authoritative_flags),
             *(["needs_recall"] if needs_recall else []),
@@ -93,7 +95,11 @@ def build_final_release_gate(
     )
     triggered_signal_codes = normalize_signal_codes(
         flags=gate_quality_flags,
-        notes=ownership_notes,
+        notes=ownership_notes
+        + [
+            str(signal.get("detail") or "")
+            for signal in (candidate.get("upstream_warning_signals") or [])
+        ],
         claim_text=str(candidate.get("normalized", {}).get("claim_text") or ""),
     )
     blocking_signal_codes = dedupe_list(

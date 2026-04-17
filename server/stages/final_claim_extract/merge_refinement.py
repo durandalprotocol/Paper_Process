@@ -9,6 +9,10 @@ from server.stages.final_claim_extract.claim_normalization import (
     detect_parallel_claim_bundle,
 )
 from server.stages.final_claim_extract.claim_semantics import generic_focus_signature
+from server.stages.final_claim_extract.warning_signal_contract import (
+    merge_warning_signals,
+    normalize_warning_signals,
+)
 
 
 def build_merge_refinement_outputs(
@@ -93,6 +97,25 @@ def build_merge_refinement_outputs(
             quality_flags.append("merge_unresolved:heterogeneous_focus")
         if not publishable_claims:
             quality_flags.append("merge_unresolved:no_publishable_anchor")
+        upstream_warning_signals = merge_warning_signals(
+            *[
+                normalize_warning_signals(
+                    member_claim.get("warning_signals") or [],
+                    source_module="WideRecall",
+                    source_object_type="raw_claims_wide_recall",
+                    source_object_id=member_claim.get("raw_claim_id"),
+                    evidence_refs=[member_claim.get("raw_claim_id")],
+                )
+                for member_claim in member_claims
+            ]
+        )
+        merge_warning_signals_structured = normalize_warning_signals(
+            quality_flags,
+            source_module="MergeRefinement",
+            source_object_type="merged_claims_merge_refinement",
+            source_object_id=merged_claim_id,
+            evidence_refs=member_ids,
+        )
         merged_claims.append(
             {
                 "merged_claim_id": merged_claim_id,
@@ -116,6 +139,10 @@ def build_merge_refinement_outputs(
                     "cross_cluster_ids": related_cross_clusters,
                     "recall_count": len(related_recalls),
                 },
+                "warning_signals": merge_warning_signals(
+                    upstream_warning_signals,
+                    merge_warning_signals_structured,
+                ),
                 "quality_flags": quality_flags,
                 "sig_flag": anchor_claim.get("sig_flag"),
                 "exact_quote": anchor_claim.get("exact_quote"),

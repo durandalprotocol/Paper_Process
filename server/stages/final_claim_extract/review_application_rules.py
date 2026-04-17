@@ -151,6 +151,7 @@ _FREE_TEXT_BLOCKING_PATTERNS: tuple[tuple[str, str], ...] = (
 )
 
 _CONTEXT_PRESERVABLE_FLAGS = {
+    "claim_role_blocked:recommendation",
     "ownership_context_blocked",
     "heuristic_context_scope",
     "review_or_contextual_summary",

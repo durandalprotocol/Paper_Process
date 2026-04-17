@@ -5,6 +5,11 @@ import re
 from typing import Any
 
 from server.core.stable_ids import stable_uuid
+from server.stages.final_claim_extract.warning_signal_contract import (
+    derived_claim_normalization_signal_codes,
+    merge_warning_signals,
+    normalize_warning_signals,
+)
 from server.stages.final_claim_extract.wide_recall import split_claim_candidates
 
 
@@ -180,6 +185,13 @@ def _build_normalized_claim_rows(
         merged_claim=merged_claim,
         paper_primary_evidence_mode=paper_primary_evidence_mode,
     )
+    merged_warning_signals = normalize_warning_signals(
+        merged_claim.get("warning_signals") or [],
+        source_module="MergeRefinement",
+        source_object_type="merged_claims_merge_refinement",
+        source_object_id=merged_claim_id,
+        evidence_refs=source_raw_claim_ids,
+    )
     atomized_claim_texts = _atomize_claim_text(merged_claim_text)
     parent_normalized_claim_id = (
         stable_uuid("normalized_claim_parent", merged_claim_id, merged_claim_text)
@@ -219,6 +231,7 @@ def _build_normalized_claim_rows(
                     f"atomized_from_merged_claim:{merged_claim_id}",
                     f"{_SPLIT_PARENT_NOTE_PREFIX}{','.join(child_normalized_claim_ids)}",
                 ],
+                "warning_signals": merged_warning_signals,
                 "split_from": None,
                 "split_siblings": child_normalized_claim_ids,
                 "normalization_uncertain": False,
@@ -239,6 +252,18 @@ def _build_normalized_claim_rows(
             allow_fallback=len(atomized_claim_texts) == 1,
         )
         ownership_risk_notes = _ownership_risk_notes(claim_text)
+        publishability = assess_claim_text_publishability(claim_text)
+        derived_warning_signals = normalize_warning_signals(
+            derived_claim_normalization_signal_codes(
+                claim_text=claim_text,
+                ownership_risk_notes=ownership_risk_notes,
+                publishability=publishability,
+            ),
+            source_module="ClaimNormalization",
+            source_object_type="normalized_claims_claim_normalization",
+            source_object_id=normalized_claim_id,
+            evidence_refs=source_raw_claim_ids,
+        )
         rows.append(
             {
                 "normalized_claim_id": normalized_claim_id,
@@ -281,6 +306,10 @@ def _build_normalized_claim_rows(
                     else []
                 )
                 + [f"ownership_risk:{note}" for note in ownership_risk_notes],
+                "warning_signals": merge_warning_signals(
+                    merged_warning_signals,
+                    derived_warning_signals,
+                ),
                 "split_from": parent_normalized_claim_id,
                 "split_siblings": [
                     item
