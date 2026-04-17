@@ -379,6 +379,8 @@ def _contains_non_auditable_controversy(controversies: list[dict[str, Any]]) -> 
         if any(
             marker in resolution
             for marker in (
+                "not logically incompatible",
+                "contradict is not justified",
                 "better captured as refine",
                 "directionally compatible",
                 "not directionally incompatible",

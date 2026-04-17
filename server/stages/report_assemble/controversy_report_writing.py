@@ -245,17 +245,9 @@ def _is_auditable_controversy_relation(
     relation: dict[str, Any], claim_by_id: dict[str, dict[str, Any]]
 ) -> bool:
     relation_type = str(relation.get("relation") or "")
-    if relation_type == "CONTRADICT":
-        return _is_auditable_contradiction(relation)
-    if relation_type != "REFINE":
+    if relation_type != "CONTRADICT":
         return False
-    left_claim = claim_by_id.get(str(relation.get("claim_a_id") or "")) or {}
-    right_claim = claim_by_id.get(str(relation.get("claim_b_id") or "")) or {}
-    directions = {
-        str(left_claim.get("direction") or ""),
-        str(right_claim.get("direction") or ""),
-    }
-    return directions == {"supportive", "contradictory"}
+    return _is_auditable_contradiction(relation)
 
 
 def _member_signature(

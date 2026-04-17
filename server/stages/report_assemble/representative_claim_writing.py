@@ -33,7 +33,7 @@ FRAGMENT_PATTERNS = (
     ),
     re.compile(r"^The results of .* are discussed further below\.?$", re.IGNORECASE),
 )
-_REPRESENTATIVE_ADJUDICATION_VERSION = "v40"
+_REPRESENTATIVE_ADJUDICATION_VERSION = "v41"
 
 
 def build_cluster_details(
@@ -519,6 +519,13 @@ def _representative_candidate_text(
         claim, claim_text, entity_by_registry_id
     ):
         return claim_text, flags
+    salvaged_claim_surface = _salvage_scientific_surface(
+        claim=claim,
+        candidate_text=claim_text,
+        entity_by_registry_id=entity_by_registry_id,
+    )
+    if salvaged_claim_surface:
+        return salvaged_claim_surface, [*flags, "representative_salvaged_from_claim"]
     for evidence in evidences:
         evidence_text = _clean_candidate_surface(
             _normalize_text(evidence.get("exact_quote") or evidence.get("content"))
@@ -527,6 +534,17 @@ def _representative_candidate_text(
             claim, evidence_text, entity_by_registry_id
         ):
             return evidence_text, [*flags, "representative_from_authoritative_evidence"]
+        salvaged_evidence_surface = _salvage_scientific_surface(
+            claim=claim,
+            candidate_text=evidence_text,
+            entity_by_registry_id=entity_by_registry_id,
+        )
+        if salvaged_evidence_surface:
+            return salvaged_evidence_surface, [
+                *flags,
+                "representative_from_authoritative_evidence",
+                "representative_salvaged_from_evidence",
+            ]
     return None, [*flags, "representative_generation_failed"]
 
 
@@ -573,7 +591,81 @@ def _matches_claim_entity_contract(
     normalized_claim_text = _strip_citation_artifacts(
         _normalize_text(claim.get("claim_text"))
     ).lower()
-    return bool(normalized_claim_text) and normalized_claim_text in lowered_candidate
+    if bool(normalized_claim_text) and normalized_claim_text in lowered_candidate:
+        return True
+    return _token_overlap_ratio(normalized_claim_text, lowered_candidate) >= 0.6
+
+
+def _salvage_scientific_surface(
+    *,
+    claim: dict[str, Any],
+    candidate_text: str,
+    entity_by_registry_id: dict[str, dict[str, Any]],
+) -> str | None:
+    sentences = _candidate_sentences(candidate_text)
+    if not sentences:
+        return None
+    for sentence in sentences:
+        if _is_scientific_claim(sentence) and _claim_text_matches_entity_contract(
+            claim, sentence, entity_by_registry_id
+        ):
+            return sentence
+    for sentence in sentences:
+        if _is_scientific_claim(sentence) and _token_overlap_ratio(
+            _strip_citation_artifacts(_normalize_text(claim.get("claim_text"))).lower(),
+            sentence.lower(),
+        ) >= 0.6:
+            return sentence
+    return None
+
+
+def _candidate_sentences(text: str) -> list[str]:
+    cleaned = _strip_citation_artifacts(text)
+    sentences = [
+        _clean_candidate_surface(fragment)
+        for fragment in re.split(r"(?<=[.!?])\s+", cleaned)
+        if _clean_candidate_surface(fragment)
+    ]
+    if sentences:
+        return sentences
+    return [_clean_candidate_surface(cleaned)] if _clean_candidate_surface(cleaned) else []
+
+
+def _token_overlap_ratio(left: str, right: str) -> float:
+    left_tokens = _informative_tokens(left)
+    right_tokens = _informative_tokens(right)
+    if not left_tokens or not right_tokens:
+        return 0.0
+    return len(left_tokens & right_tokens) / max(1, len(left_tokens))
+
+
+def _informative_tokens(text: str) -> set[str]:
+    return {
+        token
+        for token in re.sub(r"[^a-z0-9]+", " ", text.lower()).split()
+        if token
+        and token
+        not in {
+            "the",
+            "a",
+            "an",
+            "and",
+            "or",
+            "of",
+            "to",
+            "in",
+            "for",
+            "with",
+            "on",
+            "by",
+            "is",
+            "was",
+            "were",
+            "be",
+            "been",
+            "being",
+        }
+    }
 
 
 def _cluster_key_entities(
