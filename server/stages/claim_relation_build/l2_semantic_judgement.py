@@ -3,11 +3,18 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from server.core.canonical_adjudication_cache import (
+    load_canonical_adjudication,
+    save_canonical_adjudication,
+)
 from server.stages.claim_relation_build.provider_gateway import (
     ClaimRelationBuildProviderContext,
     ProviderCallError,
     sanitized_provider_error,
 )
+
+
+_RELATION_ADJUDICATION_VERSION = "v39"
 
 
 def judge_claim_pair_semantics(
@@ -16,13 +23,31 @@ def judge_claim_pair_semantics(
     candidate_payload: dict[str, Any],
 ) -> dict[str, Any]:
     route_summary = provider_context.l2_route_summary()
+    cache_identity = _relation_cache_identity(
+        candidate_payload=candidate_payload,
+        route_summary=route_summary,
+    )
+    cached = load_canonical_adjudication(
+        namespace="judge_claim_pair_semantics",
+        version=_RELATION_ADJUDICATION_VERSION,
+        identity=cache_identity,
+    )
+    if cached is not None:
+        return cached
     if not route_summary.get("available"):
-        return _cannot_judge_result(
+        result = _cannot_judge_result(
             route_summary=route_summary,
             reason=route_summary.get("reason")
             or "L2 route unavailable before provider call.",
             decision_source="cannot_judge_provider_unavailable",
         )
+        save_canonical_adjudication(
+            namespace="judge_claim_pair_semantics",
+            version=_RELATION_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
+        return result
     try:
         provider_payload, provider_meta = provider_context.call_l2_json(
             system_prompt=_system_prompt(),
@@ -37,10 +62,17 @@ def judge_claim_pair_semantics(
             max_tokens=1000,
             retry_attempts=3,
         )
-        return _normalize_provider_payload(
+        result = _normalize_provider_payload(
             provider_payload,
             route_summary=provider_meta.get("route") or route_summary,
         )
+        save_canonical_adjudication(
+            namespace="judge_claim_pair_semantics",
+            version=_RELATION_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
+        return result
     except (
         ProviderCallError,
         ValueError,
@@ -48,7 +80,7 @@ def judge_claim_pair_semantics(
         KeyError,
         json.JSONDecodeError,
     ) as exc:
-        return _cannot_judge_result(
+        result = _cannot_judge_result(
             route_summary={
                 **route_summary,
                 "available": False,
@@ -60,6 +92,33 @@ def judge_claim_pair_semantics(
             decision_source="cannot_judge_after_provider_error",
             reason=sanitized_provider_error(exc),
         )
+        save_canonical_adjudication(
+            namespace="judge_claim_pair_semantics",
+            version=_RELATION_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
+        return result
+
+
+def _relation_cache_identity(
+    *, candidate_payload: dict[str, Any], route_summary: dict[str, Any]
+) -> dict[str, Any]:
+    left_claim = dict(candidate_payload.get("left_claim") or {})
+    right_claim = dict(candidate_payload.get("right_claim") or {})
+    dimension = dict(candidate_payload.get("dimension_comparison") or {})
+    return {
+        "provider": route_summary.get("provider") or "none",
+        "model": route_summary.get("model") or "",
+        "left_final_claim_id": left_claim.get("final_claim_id"),
+        "right_final_claim_id": right_claim.get("final_claim_id"),
+        "left_claim_text": left_claim.get("claim_text"),
+        "right_claim_text": right_claim.get("claim_text"),
+        "question_signature": dimension.get("question_signature"),
+        "direction_pair": dimension.get("direction_pair"),
+        "formal_boundary": dimension.get("formal_boundary") or {},
+        "difference_reasons": dimension.get("difference_reasons") or [],
+    }
 
 
 def _cannot_judge_result(

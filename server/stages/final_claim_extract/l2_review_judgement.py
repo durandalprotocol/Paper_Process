@@ -3,6 +3,10 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from server.core.canonical_adjudication_cache import (
+    load_canonical_adjudication,
+    save_canonical_adjudication,
+)
 from server.stages.claim_relation_build.provider_gateway import (
     ClaimRelationBuildProviderContext,
     ProviderCallError,
@@ -28,6 +32,7 @@ _ALLOWED_RELEASE_STATUS = {
     "context_only",
     "blocked_not_ready_for_final",
 }
+_REVIEW_ADJUDICATION_VERSION = "v39"
 
 
 def review_claim_with_l2(
@@ -36,12 +41,29 @@ def review_claim_with_l2(
     review_payload: dict[str, Any],
 ) -> dict[str, Any]:
     route_summary = provider_context.l2_route_summary()
+    cache_identity = _review_cache_identity(
+        review_payload=review_payload, route_summary=route_summary
+    )
+    cached = load_canonical_adjudication(
+        namespace="review_claim_with_l2",
+        version=_REVIEW_ADJUDICATION_VERSION,
+        identity=cache_identity,
+    )
+    if cached is not None:
+        return cached
     if not route_summary.get("available"):
-        return _provider_failure_result(
+        result = _provider_failure_result(
             route_summary=route_summary,
             reason=route_summary.get("reason")
             or "L2 route unavailable before review call.",
         )
+        save_canonical_adjudication(
+            namespace="review_claim_with_l2",
+            version=_REVIEW_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
+        return result
     try:
         provider_payload, provider_meta = provider_context.call_l2_json(
             system_prompt=_system_prompt(),
@@ -58,10 +80,17 @@ def review_claim_with_l2(
             max_tokens=900,
             retry_attempts=3,
         )
-        return _normalize_provider_payload(
+        result = _normalize_provider_payload(
             provider_payload,
             route_summary=provider_meta.get("route") or route_summary,
         )
+        save_canonical_adjudication(
+            namespace="review_claim_with_l2",
+            version=_REVIEW_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
+        return result
     except (
         ProviderCallError,
         ValueError,
@@ -69,7 +98,7 @@ def review_claim_with_l2(
         KeyError,
         json.JSONDecodeError,
     ) as exc:
-        return _provider_failure_result(
+        result = _provider_failure_result(
             route_summary={
                 **route_summary,
                 "available": False,
@@ -79,6 +108,37 @@ def review_claim_with_l2(
             },
             reason=sanitized_provider_error(exc),
         )
+        save_canonical_adjudication(
+            namespace="review_claim_with_l2",
+            version=_REVIEW_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
+        return result
+
+
+def _review_cache_identity(
+    *, review_payload: dict[str, Any], route_summary: dict[str, Any]
+) -> dict[str, Any]:
+    normalized_claim = dict(review_payload.get("normalized_claim") or {})
+    paper_profile = dict(review_payload.get("paper_profile") or {})
+    return {
+        "provider": route_summary.get("provider") or "none",
+        "model": route_summary.get("model") or "",
+        "paper_id": review_payload.get("paper", {}).get("paper_id"),
+        "normalized_claim_id": normalized_claim.get("normalized_claim_id"),
+        "claim_text": normalized_claim.get("claim_text"),
+        "claim_type": normalized_claim.get("claim_type"),
+        "direction": normalized_claim.get("direction"),
+        "evidence_level": normalized_claim.get("evidence_level"),
+        "study_design": normalized_claim.get("study_design"),
+        "heuristic_claim_role": normalized_claim.get("heuristic_claim_role"),
+        "heuristic_source_scope": normalized_claim.get("heuristic_source_scope"),
+        "paper_genre": paper_profile.get("paper_genre"),
+        "paper_primary_evidence_mode": paper_profile.get("paper_primary_evidence_mode"),
+        "allowed_final_claim_roles": paper_profile.get("allowed_final_claim_roles")
+        or [],
+    }
 
 
 def _provider_failure_result(
