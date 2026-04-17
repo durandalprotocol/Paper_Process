@@ -565,6 +565,7 @@ def topic_relevance_ready(candidate: dict[str, Any]) -> bool:
         token in normalized_text
         for token in (
             "blood pressure",
+            "hypertension",
             " bp ",
             "serve as an incentive",
             "drug and device developers",
