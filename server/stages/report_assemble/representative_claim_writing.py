@@ -6,6 +6,10 @@ import re
 from typing import Any
 from uuid import uuid4
 
+from server.core.canonical_adjudication_cache import (
+    load_canonical_adjudication,
+    save_canonical_adjudication,
+)
 from server.stages.claim_relation_build.provider_gateway import (
     ClaimRelationBuildProviderContext,
     ProviderCallError,
@@ -29,6 +33,7 @@ FRAGMENT_PATTERNS = (
     ),
     re.compile(r"^The results of .* are discussed further below\.?$", re.IGNORECASE),
 )
+_REPRESENTATIVE_ADJUDICATION_VERSION = "v39"
 
 
 def build_cluster_details(
@@ -176,9 +181,54 @@ def _generate_representative_claim(
     confidence_by_claim: dict[str, dict[str, Any]],
     entity_by_registry_id: dict[str, dict[str, Any]],
 ) -> tuple[str | None, str | None, list[str]]:
+    cache_identity = _representative_cache_identity(
+        cluster=cluster,
+        ranked_claims=ranked_claims,
+        anchor_claim=anchor_claim,
+        route_summary=provider_context.l2_route_summary(),
+    )
+    local_fallback = _fallback_representative_from_authoritative_claims(
+        ranked_claims=ranked_claims,
+        anchor_claim=anchor_claim,
+        evidence_by_claim=evidence_by_claim,
+        entity_by_registry_id=entity_by_registry_id,
+    )
+    if local_fallback[0]:
+        return (
+            local_fallback[0],
+            local_fallback[1],
+            _dedupe_flags(
+                [*local_fallback[2], "representative_local_authoritative_passthrough"]
+            ),
+        )
+    cached = load_canonical_adjudication(
+        namespace="representative_claim_writing",
+        version=_REPRESENTATIVE_ADJUDICATION_VERSION,
+        identity=cache_identity,
+    )
+    if cached is not None:
+        return (
+            cached.get("representative_claim"),
+            cached.get("selected_final_claim_id"),
+            list(cached.get("quality_flags") or []),
+        )
     route_summary = provider_context.l2_route_summary()
     if not route_summary.get("available"):
-        return None, None, ["representative_generation_failed", "provider_unavailable"]
+        result = {
+            "representative_claim": None,
+            "selected_final_claim_id": None,
+            "quality_flags": [
+                "representative_generation_failed",
+                "provider_unavailable",
+            ],
+        }
+        save_canonical_adjudication(
+            namespace="representative_claim_writing",
+            version=_REPRESENTATIVE_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
+        return None, None, list(result["quality_flags"])
     try:
         payload, provider_meta = provider_context.call_l2_json(
             system_prompt=_representative_system_prompt(),
@@ -218,18 +268,30 @@ def _generate_representative_claim(
             fallback = _fallback_representative_from_authoritative_claims(
                 ranked_claims=ranked_claims,
                 anchor_claim=selected_claim,
+                evidence_by_claim=evidence_by_claim,
                 entity_by_registry_id=entity_by_registry_id,
             )
             if fallback[0]:
-                return (
-                    fallback[0],
-                    fallback[1],
-                    _dedupe_flags(
+                result = {
+                    "representative_claim": fallback[0],
+                    "selected_final_claim_id": fallback[1],
+                    "quality_flags": _dedupe_flags(
                         [
                             *fallback[2],
                             "representative_provider_fallback:non_scientific",
                         ]
                     ),
+                }
+                save_canonical_adjudication(
+                    namespace="representative_claim_writing",
+                    version=_REPRESENTATIVE_ADJUDICATION_VERSION,
+                    identity=cache_identity,
+                    adjudication=result,
+                )
+                return (
+                    result["representative_claim"],
+                    result["selected_final_claim_id"],
+                    list(result["quality_flags"]),
                 )
             raise ValueError("representative provider returned non-scientific claim")
         if not _claim_text_matches_entity_contract(
@@ -238,18 +300,30 @@ def _generate_representative_claim(
             fallback = _fallback_representative_from_authoritative_claims(
                 ranked_claims=ranked_claims,
                 anchor_claim=selected_claim,
+                evidence_by_claim=evidence_by_claim,
                 entity_by_registry_id=entity_by_registry_id,
             )
             if fallback[0]:
-                return (
-                    fallback[0],
-                    fallback[1],
-                    _dedupe_flags(
+                result = {
+                    "representative_claim": fallback[0],
+                    "selected_final_claim_id": fallback[1],
+                    "quality_flags": _dedupe_flags(
                         [
                             *fallback[2],
                             "representative_provider_fallback:entity_contract",
                         ]
                     ),
+                }
+                save_canonical_adjudication(
+                    namespace="representative_claim_writing",
+                    version=_REPRESENTATIVE_ADJUDICATION_VERSION,
+                    identity=cache_identity,
+                    adjudication=result,
+                )
+                return (
+                    result["representative_claim"],
+                    result["selected_final_claim_id"],
+                    list(result["quality_flags"]),
                 )
             raise ValueError("representative provider violated entity contract")
         flags = [
@@ -261,6 +335,17 @@ def _generate_representative_claim(
             flags.append("representative_anchor_replaced")
         route = provider_meta.get("route") or route_summary
         flags.append(f"representative_provider:{route.get('provider') or 'unknown'}")
+        result = {
+            "representative_claim": representative_claim,
+            "selected_final_claim_id": selected_final_claim_id,
+            "quality_flags": _dedupe_flags(flags),
+        }
+        save_canonical_adjudication(
+            namespace="representative_claim_writing",
+            version=_REPRESENTATIVE_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
+        )
         return representative_claim, selected_final_claim_id, _dedupe_flags(flags)
     except (
         ProviderCallError,
@@ -273,28 +358,77 @@ def _generate_representative_claim(
         fallback = _fallback_representative_from_authoritative_claims(
             ranked_claims=ranked_claims,
             anchor_claim=anchor_claim,
+            evidence_by_claim=evidence_by_claim,
             entity_by_registry_id=entity_by_registry_id,
         )
         if fallback[0]:
-            return (
-                fallback[0],
-                fallback[1],
-                _dedupe_flags(
+            result = {
+                "representative_claim": fallback[0],
+                "selected_final_claim_id": fallback[1],
+                "quality_flags": _dedupe_flags(
                     [
                         *fallback[2],
                         "representative_provider_fallback:authoritative_claim",
                         f"representative_provider_error:{detail}",
                     ]
                 ),
+            }
+            save_canonical_adjudication(
+                namespace="representative_claim_writing",
+                version=_REPRESENTATIVE_ADJUDICATION_VERSION,
+                identity=cache_identity,
+                adjudication=result,
             )
-        return (
-            None,
-            None,
-            [
+            return (
+                result["representative_claim"],
+                result["selected_final_claim_id"],
+                list(result["quality_flags"]),
+            )
+        result = {
+            "representative_claim": None,
+            "selected_final_claim_id": None,
+            "quality_flags": [
                 "representative_generation_failed",
                 f"representative_provider_error:{detail}",
             ],
+        }
+        save_canonical_adjudication(
+            namespace="representative_claim_writing",
+            version=_REPRESENTATIVE_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=result,
         )
+        return None, None, list(result["quality_flags"])
+
+
+def _representative_cache_identity(
+    *,
+    cluster: dict[str, Any],
+    ranked_claims: list[dict[str, Any]],
+    anchor_claim: dict[str, Any],
+    route_summary: dict[str, Any],
+) -> dict[str, Any]:
+    top_claims = [
+        {
+            "final_claim_id": claim.get("final_claim_id"),
+            "paper_id": claim.get("paper_id"),
+            "claim_role": claim.get("claim_role"),
+            "source_scope": claim.get("source_scope"),
+            "direction": claim.get("direction"),
+            "claim_text": claim.get("claim_text"),
+        }
+        for claim in ranked_claims[:5]
+    ]
+    return {
+        "provider": route_summary.get("provider") or "none",
+        "model": route_summary.get("model") or "",
+        "stable_member_signature": cluster.get("stable_member_signature") or "",
+        "question_signatures": cluster.get("question_signatures") or [],
+        "cluster_type": cluster.get("cluster_type") or "",
+        "anchor_claim_id": anchor_claim.get("final_claim_id"),
+        "anchor_claim_text": anchor_claim.get("claim_text"),
+        "top_claims": top_claims,
+    }
 
 
 def _representative_system_prompt() -> str:
@@ -356,11 +490,13 @@ def _fallback_representative_from_authoritative_claims(
     *,
     ranked_claims: list[dict[str, Any]],
     anchor_claim: dict[str, Any],
+    evidence_by_claim: dict[str, list[dict[str, Any]]],
     entity_by_registry_id: dict[str, dict[str, Any]],
 ) -> tuple[str | None, str | None, list[str]]:
     for claim in [anchor_claim, *ranked_claims]:
         candidate_text, candidate_flags = _representative_candidate_text(
             claim=claim,
+            evidences=evidence_by_claim.get(claim["final_claim_id"], []),
             entity_by_registry_id=entity_by_registry_id,
         )
         if candidate_text:
@@ -374,6 +510,7 @@ def _fallback_representative_from_authoritative_claims(
 def _representative_candidate_text(
     *,
     claim: dict[str, Any],
+    evidences: list[dict[str, Any]],
     entity_by_registry_id: dict[str, dict[str, Any]],
 ) -> tuple[str | None, list[str]]:
     flags: list[str] = []
@@ -382,6 +519,14 @@ def _representative_candidate_text(
         claim, claim_text, entity_by_registry_id
     ):
         return claim_text, flags
+    for evidence in evidences:
+        evidence_text = _clean_candidate_surface(
+            _normalize_text(evidence.get("exact_quote") or evidence.get("content"))
+        )
+        if _is_scientific_claim(evidence_text) and _claim_text_matches_entity_contract(
+            claim, evidence_text, entity_by_registry_id
+        ):
+            return evidence_text, [*flags, "representative_from_authoritative_evidence"]
     return None, [*flags, "representative_generation_failed"]
 
 
