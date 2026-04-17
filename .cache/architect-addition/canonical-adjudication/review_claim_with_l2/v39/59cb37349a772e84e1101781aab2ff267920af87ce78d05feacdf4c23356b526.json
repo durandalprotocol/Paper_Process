@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement summarizes results of a prior trial rather than presenting a novel finding from the current paper.",
+      "The paper title and claim wording indicate review/synthesis context about intensive glucose control and cardiovascular outcomes, not a current-paper primary analysis.",
+      "Only current-paper authoritative findings are eligible for ready_for_final release; external study summaries must remain context_only."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "full_text_available",
+      "quote_grounded",
+      "ownership_not_current_paper",
+      "appears_to_summarize_prior_trial",
+      "not_eligible_as_current_paper_primary_finding"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "There was no difference in macrovascular disease in the intensive and conventional therapy groups (mean HbA1c values of 7% and 7.9%, respectively) in the primary analysis",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "2fd47f31-e7b3-5943-8bcc-c458cb9e9bc6",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

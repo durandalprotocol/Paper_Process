@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as this paper's own recommendation in the abstract, so ownership is current-paper.",
+      "However, the quoted text is an atomized fragment and is not a complete, standalone recommendation.",
+      "Because the claim is incomplete, its meaning, direction, and conditions cannot be reliably verified for final release.",
+      "Abstract-only guideline recommendations can be current-paper authoritative claims, but this specific fragment needs reconstruction from the full recommendation text."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "incomplete_atomized_claim",
+      "exact_quote_fragment",
+      "derived_from_parent_claim",
+      "semantic_undercoverage"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "recommendation"
+    ],
+    "claim_text": "We recommend particularly in the presence of comorbid conditions",
+    "claim_type": "recommendation",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "d1010ab7-e11e-52fc-9cd8-9143937ae084",
+    "paper_genre": "guideline",
+    "paper_id": "e660ad12-125e-551d-9b1d-cef76404f7d2",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

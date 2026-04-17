@@ -1,0 +1,46 @@
+{
+  "parse_provider": "mineru",
+  "parse_task_id": null,
+  "parse_batch_id": "70f7bd41-6206-4d65-aa6f-780a2a748018",
+  "parse_markdown_ready": true,
+  "parse_structured_ready": true,
+  "bundle_root": "/home/porter/codebase/paper/paper_process/paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru",
+  "result_zip_path": "/home/porter/codebase/paper/paper_process/paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru/result.zip",
+  "workspace_path": "/home/porter/codebase/paper/paper_process/paper-assets/6b096273-6ddd-406f-838d-753be2b99ff0/parse/mineru",
+  "files": [
+    "580cf2c8-6f1c-471e-9226-198b22896a27_content_list.json",
+    "580cf2c8-6f1c-471e-9226-198b22896a27_model.json",
+    "580cf2c8-6f1c-471e-9226-198b22896a27_origin.pdf",
+    "content_list_v2.json",
+    "full.md",
+    "images/202ce8521de250c47c0d57e0e77cfefea766752c3d3a256a695160f19e858ac2.jpg",
+    "images/277776ae83c69d53ba3033b734e9a9e42e3aaf3b6565a64eb6b28dae59d6197e.jpg",
+    "images/4617f8259c44b62744160a22aae3e42b2314f2fe4a2c0580bfbed6a28c0dbaf5.jpg",
+    "images/610efbc8ec98d79de063c0c1792ff51d2f1e6d8843e56325e4c410e72f079795.jpg",
+    "images/7ddafcda9a1a30a8b601e8905be71aa62eda7051c6d1cd18787cb8869e36f762.jpg",
+    "images/9a486e211d278348aec61de8427fe23ab0fee0cd5606822fd849f48e2dee1afe.jpg",
+    "images/abd9dc137e3f7fb2524b6cbf45e9c0ad2a1022aa9bf261fcff6b3d8a8a8b6aaf.jpg",
+    "images/c0e2bb13088055857d4a5dfa7fdfa874c843d4cbcda810f96dca33bd79728ccb.jpg",
+    "images/c9fc15f15937c48ca3f23cae0b7b7d220855f11eabf4bfc5c7dbe686f82c016c.jpg",
+    "images/efed442e8c581bc1b584b7d3b0b0764a1c035bf10cba718a0e4a9f442d4d49f8.jpg",
+    "images/fdef4e21f4001d65b43365fdf88d1cab18040b7a3a8875fd03d36ca061ffcaec.jpg",
+    "layout.json",
+    "result.zip"
+  ],
+  "structured_files": {
+    "flat_content_lists": [
+      "580cf2c8-6f1c-471e-9226-198b22896a27_content_list.json"
+    ],
+    "model_jsons": [
+      "580cf2c8-6f1c-471e-9226-198b22896a27_model.json"
+    ],
+    "content_list_v2": "content_list_v2.json",
+    "markdown": "full.md",
+    "images_dir": "images",
+    "layout": "layout.json"
+  },
+  "image_count": 11,
+  "table_object_count": 6,
+  "block_object_count": 141,
+  "manifest_complete": true
+}

@@ -1,0 +1,148 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Despite the candidate_same_question prior and shared intervention/comparator frame, the claims evaluate different clinical outcomes.",
+      "The left claim is about macrovascular/CVD outcomes during randomized trials of intensive vs standard glycemic control in T1DM/T2DM.",
+      "The right claim is about diabetic retinopathy changes in T2DM patients in the short term under intensive glycemic control.",
+      "Because cardiovascular macrovascular outcomes and retinopathy changes are distinct endpoints, the pair is not the same clinical question at the result level."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome mismatch",
+      "study design differs",
+      "evidence level differs",
+      "population scope differs"
+    ],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "formal_boundary marked candidate_same_question",
+      "right-side structured outcome metadata is coarse and does not fully reflect the retinopathy-specific text"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "evidence level differs",
+      "study design differs"
+    ],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "structured_full_text",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "macrovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [
+          "94a8ef4a-3110-48db-af11-924c884cce6a"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "claims share the same comparator frame"
+      ],
+      "refinement_axes": [
+        "evidence level differs",
+        "study design differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "randomized_trial",
+        "notes": [
+          "study design differs"
+        ],
+        "right_study_design": "abstract_inference",
+        "status": "different_study_design"
+      }
+    },
+    "left_claim_text": "Macrovascular disease: In T 1 DM and T 2 DM, randomized controlled trials of intensive vs standard glycemic control have not shown a significant reduction in CVD outcomes during the randomized portion of the trials",
+    "left_final_claim_id": "4149a21c-f3f4-576e-8287-6f0a9f0ff4b7",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:control",
+    "right_claim_text": "This prospective cohort study demonstrates that intensive glycemic control was not associated with DR changes in T 2 DM patients in the short term",
+    "right_final_claim_id": "a2018a6a-6ee4-5c23-a0de-1affc81cbd64"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

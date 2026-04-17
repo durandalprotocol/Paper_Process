@@ -1,0 +1,31 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "representative_generation_failed",
+      "representative_provider_error:representative provider returned non-scientific claim"
+    ],
+    "representative_claim": null,
+    "selected_final_claim_id": null
+  },
+  "identity": {
+    "anchor_claim_id": "9cbb5054-2019-5973-aa2b-7c3a2bad38c3",
+    "anchor_claim_text": "Participants were grouped into intensive or less intensive glycemic control based on their HbA1c at the 12-month follow-up",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "8351d9c2-9298-5109-9939-9c5e85024178|primary_finding|current_paper|mixed|participants were grouped into intensive or less intensive glycemic control based on their hba1c at the 12 month follow up",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "Participants were grouped into intensive or less intensive glycemic control based on their HbA1c at the 12-month follow-up",
+        "direction": "mixed",
+        "final_claim_id": "9cbb5054-2019-5973-aa2b-7c3a2bad38c3",
+        "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

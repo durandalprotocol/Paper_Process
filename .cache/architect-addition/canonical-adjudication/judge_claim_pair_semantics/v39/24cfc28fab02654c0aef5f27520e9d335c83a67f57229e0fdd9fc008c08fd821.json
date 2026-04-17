@@ -1,0 +1,154 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, and both claims concern intensive glucose-lowering therapy in type 2 diabetes against a less intensive/control frame.",
+      "The left claim is broad and largely describes the trial allocation/framework for intensive versus conventional glucose control, without asserting a specific benefit or harm direction.",
+      "The right claim is a more specific result-level statement: in older patients with established type 2 diabetes, intensive glucose lowering did not improve cardiovascular outcomes, motivating individualized HbA1c targets.",
+      "Because the claims differ in outcome emphasis (general glucose-control trial framework vs cardiovascular outcomes/HbA1c target implications), population framing, and abstraction level, the right claim is best treated as a contextual refinement rather than direct agreement or contradiction.",
+      "There is no direct directional conflict because the left claim does not state that intensive therapy improved cardiovascular outcomes or overall outcomes."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "population",
+      "outcome_scope",
+      "abstraction_level",
+      "comparator frame is partially specified",
+      "study design differs"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is primarily a study-design/randomization description rather than an explicit comparative outcome claim.",
+      "Outcome overlap is partial: shared glucose-control context exists, but the right claim centers on cardiovascular outcomes and HbA1c target individualization."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "study design differs"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [
+          "target"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "cardiovascular",
+          "hba1c"
+        ],
+        "shared_entities": [
+          "33a5e5d3-52ad-411b-94d3-48e46a5ef2f3"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "study design differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "follow_up_study",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [
+          "study design differs"
+        ],
+        "right_study_design": "randomized_trial",
+        "status": "different_study_design"
+      }
+    },
+    "left_claim_text": "Of 5102 patients with newly diagnosed type 2 diabetes, 4209 were randomly assigned to receive either conventional therapy (dietary restriction) or intensive therapy (either sulfonylurea or insulin or, in overweight patients, metformin) for glucose control",
+    "left_final_claim_id": "0672753c-b7ea-503d-b84f-8e74a921fd3d",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "The individualization of HbA1c targets has gained more traction after recent clinical trials in older patients with established type 2 diabetes mellitus failed to show a benefit from intensive glucose-lowering therapy on cardiovascular disease (CVD) outcomes",
+    "right_final_claim_id": "194c2e6d-141e-5b22-be91-a299c0b02aab"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

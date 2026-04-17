@@ -1,0 +1,151 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The authoritative formal_boundary marks this pair as candidate_same_question with compatible scope/focus and same outcome family, so the default is same_question=true.",
+      "Both claims sit within the glucose-lowering/glycemic-control question boundary, but they address it at different abstraction levels.",
+      "The left claim is a study-specific operationalization/classification of intensive versus less intensive glycemic control based on achieved HbA1c at 12 months, whereas the right claim is a broader interpretive statement about the likely cardiovascular benefit of glucose lowering in type 2 diabetes.",
+      "Because one claim is about how intensity groups were defined and the other is about the expected magnitude of benefit, they are not directly directionally comparable enough for AGREE or CONTRADICT.",
+      "The pair differs in intervention/comparator specification and evidentiary framing, which fits REFINE rather than INDEPENDENT under the provided rules."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "abstraction_level",
+      "intervention_specification",
+      "comparator_frame",
+      "outcome_framing",
+      "evidence_level"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is methodological/descriptive rather than a clear effect claim.",
+      "Right claim text discusses CVD benefit, while the structured outcome metadata is broader/underspecified; this creates some outcome-framing ambiguity.",
+      "Population is unspecified on the left and explicit type 2 diabetes appears only in the right text."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "structured_full_text",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "quoted_result",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [
+          "intensive"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "hba1c"
+        ],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Participants were grouped into intensive or less intensive glycemic control, based on their HbA1c at the 12-month follow-up",
+    "left_final_claim_id": "9cbb5054-2019-5973-aa2b-7c3a2bad38c3",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "It is likely that a real benefit of glucose lowering on CVD in T 2 DM, even if it could be proven, is modest compared with and incremental to treatment of other established CVD risk factors.[5]",
+    "right_final_claim_id": "e0ace459-96fb-5daf-8db9-240c7543eb23"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

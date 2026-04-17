@@ -1,0 +1,145 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Both claims concern the clinical management question of how aggressively to pursue glycemic control in type 2 diabetes.",
+      "The left claim is a specific evidence statement: near-normal glycemic control in patients with long-standing T2DM and recognized CVD does not reduce mortality.",
+      "The right claim is a broader recommendation statement about setting glycemic targets through discussion of benefits and harms with the patient.",
+      "These are not directionally incompatible; the left result can support or help contextualize the broader individualized-target recommendation rather than contradict it.",
+      "The pair differs mainly by abstraction level, claim role, and outcome specificity, which fits REFINE rather than INDEPENDENT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "claim_role",
+      "focus/result_vs_recommendation",
+      "abstraction_level",
+      "outcome_scope",
+      "population_scope"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "formal_boundary marked candidate_boundary_mismatch due to result vs recommendation focus",
+      "right claim does not specify mortality or the high-risk long-standing T2DM with CVD subgroup",
+      "intervention intensity is underspecified in both structured fields and inferred mainly from claim text"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "claim role differs"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "recommendation",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs",
+        "claim role differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "underspecified_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "mortality"
+        ],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [
+          "claim role differs"
+        ],
+        "right": {
+          "claim_role": "recommendation",
+          "paper_genre": "guideline",
+          "source_scope": "current_paper"
+        },
+        "status": "mismatch"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "In patients with established T 2 DM (8 to 10 or more years) and recognized CVD, however, glycemic control to normal or near-normal levels does not reduce mortality",
+    "left_final_claim_id": "2e2105ee-137a-5941-ba6e-e1b858f282fa",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:control",
+    "right_claim_text": "Treatment goals should be based on a discussion of the benefits and harms of specific levels of glycemic control with the patient",
+    "right_final_claim_id": "41a1ec00-ed5b-54d6-8bf5-02fe9df1f855"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

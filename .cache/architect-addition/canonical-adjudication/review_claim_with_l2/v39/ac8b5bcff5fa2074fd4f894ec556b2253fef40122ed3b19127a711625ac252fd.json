@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement appears in the INTRO section and is framed as a summary of prior evidence rather than this paper's own primary result.",
+      "The content describes a ten-year benefit in newly diagnosed type 2 diabetes patients, which does not align with the cited VADT population in the excerpt and suggests background synthesis or topic drift.",
+      "Authoritative final release is limited to current-paper findings; background or external-study summaries must remain context_only."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "intro_section_not_result",
+      "likely_prior_literature_summary",
+      "population_mismatch_with_local_excerpt",
+      "ownership_uncertain",
+      "requires_provenance_recall"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In summary, these results indicate that a sustained period of glycemic control over ten years in newly diagnosed patients with T 2 DM has a long-term benefit in reducing cardiovascular morbidity",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "212297bd-c724-5865-96af-a3714d4d0535",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

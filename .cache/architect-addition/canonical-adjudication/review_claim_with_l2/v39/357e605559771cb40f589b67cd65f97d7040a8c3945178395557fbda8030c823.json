@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The claim is presented as a result from the current paper's abstract, so ownership is with the current paper and the role is a primary finding.",
+      "However, the textual interpretation is internally inconsistent with the reported statistics: OR 0.88 with 95% CI 0.81 to 0.96 and P=0.003 indicates a statistically significant reduction in MI odds, not 'no significant protective effect'.",
+      "Because the claim wording misstates the apparent direction/significance of the reported result, it is not ready for final release without correction."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source",
+      "internal inconsistency between narrative and quoted statistics",
+      "non-atomic claim",
+      "meta-analysis abstract inference"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "When the target value of intensive glucose-lowering treatment was considered as HbA1c decrease of more than 0.5%, there was no significant protective effect on MI; the total OR value is 0.88 (CI 0.81, 0.96; P =0.003)",
+    "claim_type": "recommendation",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "c297cb28-3237-5df1-9bcb-d9cb0adac8ed",
+    "paper_genre": "meta_analysis",
+    "paper_id": "4df1867e-f677-5bb2-b52a-73523ffa27d6",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as a result from this paper's abstract meta-regression analysis, so ownership is with the current paper.",
+      "However, the claim text is incomplete/truncated and does not clearly state what the significant association is with, making the finding not interpretable as written.",
+      "Because the result wording is not self-contained, it is not ready for final release without recalling or reconstructing the full abstract conclusion/result language."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "claim_text_truncated_or_incomplete",
+      "result_not_self_contained",
+      "requires_quote_recall_for_complete_meaning"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "The meta-regression analysis of all 12 trials demonstrated a significant (P=0.002) association between reductions of glycated hemoglobin in glycated hemoglobin A1C",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "73b059b9-33c4-52c0-a818-87bc90b2f881",
+    "paper_genre": "meta_analysis",
+    "paper_id": "93cae255-bbaa-50c4-9d0e-0cb386911a58",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "randomized_trial"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

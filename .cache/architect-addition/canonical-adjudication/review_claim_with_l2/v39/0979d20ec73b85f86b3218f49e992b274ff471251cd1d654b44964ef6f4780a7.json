@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement summarizes characteristics and HbA1c outcomes of an external trial rather than this paper's own primary finding.",
+      "Citation markers and review-style phrasing indicate cited background/context, not an authoritative current-paper result.",
+      "Allowed final claim roles are limited to primary_finding, but this claim is not owned by the current paper as a primary finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "review_article_context",
+      "external_trial_summary",
+      "not_current_paper_finding",
+      "non_atomic_claim"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The study cohort of 10,250 adults (mean age 62 years) with a After a median of 5 years of follow-up, the intensive and standard groups achieved mean HbA1c values of 6.5 and 7.3%, respectively, with the HbA1c in the intensive group on average 0.67% lower.[5,10]",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "7d11b0d0-1145-5900-b115-46908907357e",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

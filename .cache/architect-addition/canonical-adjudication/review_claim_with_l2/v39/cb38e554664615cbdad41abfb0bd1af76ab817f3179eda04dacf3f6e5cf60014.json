@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a future-research recommendation, not a primary efficacy or safety finding from the study.",
+      "It reflects limitations/next steps rather than an evidence-backed authoritative result suitable for final claim release.",
+      "The allowed final claim role is primary_finding only, so this claim cannot be released as final."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "current-paper ownership is present",
+      "quote-grounded provenance available",
+      "non-primary-finding claim",
+      "forward-looking future research statement",
+      "section labeling may be inconsistent with claim content"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Future research should include more diabetic patients with DR and lengthen the observational window to further confirm the conclusions",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "facdbdd8-c045-5581-97f2-a05f0f74d22d",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

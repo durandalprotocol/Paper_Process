@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement appears to summarize results from cited reference [21] rather than report this paper's own study finding.",
+      "The paper title and excerpt indicate a review/commentary context, so the claim is background literature synthesis, not a current-paper primary finding.",
+      "The described 3-group comparative outcome result is ownership-uncertain and likely belongs to an external trial, making it unsuitable for authoritative final release as a current-paper finding.",
+      "There is topic/provenance drift between the paper focus and the specific trial-style result, so recall is needed before any release."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "external study summary",
+      "ownership uncertain",
+      "not current paper finding",
+      "topic drift",
+      "review/commentary context"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "After a median follow-up of 56 months, no significant differences were observed between the 3 groups either in the primary composite outcome (death from cardiovascular causes, MI, stroke, or hospitalization for heart failure), or in each of its components, total mortality and other secondary outcomes.[21]",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "2807bf6d-bcf1-5d66-a293-b44c8d0a4fd9",
+    "paper_genre": "follow_up_study",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

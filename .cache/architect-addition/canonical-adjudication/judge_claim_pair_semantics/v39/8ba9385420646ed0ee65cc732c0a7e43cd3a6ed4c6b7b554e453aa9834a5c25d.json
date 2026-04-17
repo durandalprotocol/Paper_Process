@@ -1,0 +1,141 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, and both claims concern the clinical question of what glycemic control target should be used.",
+      "Both are recommendation-level claims about glycemic control targets rather than unrelated interventions or outcomes.",
+      "The left claim is a broad recommendation for further research on the optimal level of glycemic control, while the right claim gives a more specific tentative target range (HbA1c 7.0-7.9% vs <7.0%).",
+      "These statements are not logically incompatible: a paper can suggest a potentially better target while still acknowledging that more research is needed to determine the optimal level.",
+      "The right claim therefore refines the left claim by adding intervention specificity, target threshold detail, and disease context."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention_specificity",
+      "target_threshold_detail",
+      "population_context",
+      "abstraction_level"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is explicitly non-committal and calls for further research rather than endorsing a specific target.",
+      "Right claim is tentative ('may be a better target') rather than definitive.",
+      "Left population is unspecified, while the right claim is framed for patients with established type 2 diabetes mellitus."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "recommendation",
+        "notes": [],
+        "right_focus": "recommendation",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [
+          "target"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "claims share the same comparator frame"
+      ],
+      "refinement_axes": [],
+      "scope": {
+        "left": {
+          "claim_role": "recommendation",
+          "paper_genre": "guideline",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "recommendation",
+          "paper_genre": "meta_analysis",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "We recommend further research to assess the optimal level of glycemic control",
+    "left_final_claim_id": "1467c80a-00ad-5ef6-9ca8-c5154c20063a",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:control",
+    "right_claim_text": "The results of this analysis suggest that a target HbA1c level of 7.0-7.9% may be a better glycemic control target than <7.0% in patients with established type 2 diabetes mellitus",
+    "right_final_claim_id": "e1a72b29-97c5-5a5a-a349-1a8d312fc96f"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

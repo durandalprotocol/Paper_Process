@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a background/context-setting claim about uncertainty in the literature, not this paper's own result or recommendation.",
+      "It appears in the abstract as rationale for conducting the review rather than as a meta-analytic finding.",
+      "Only current-paper authoritative findings or recommendations are eligible for ready_for_final release."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source",
+      "non-atomic combined statement",
+      "background framing rather than outcome result"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "02a0cca0-0a92-5cb2-82cc-f342c7ff8950",
+    "paper_genre": "meta_analysis",
+    "paper_id": "4df1867e-f677-5bb2-b52a-73523ffa27d6",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

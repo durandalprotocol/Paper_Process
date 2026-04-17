@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented in the paper's abstract as the authors' own clinical recommendation about glycemic target individualization.",
+      "It is directly supported by quoted abstract text with clear provenance to the current paper.",
+      "Recommendation claims are allowed for final release when they are the current paper's authoritative recommendation, even if the source basis is abstract-only."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "clinical_discussion_genre",
+      "non_atomic_claim",
+      "population_and_condition_details_are_broad"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "However, somewhat higher targets should be considered for older patients with long-standing type 2 diabetes mellitus and evidence of CVD (or multiple CVD risk factors)",
+    "claim_type": "finding",
+    "direction": "contradictory",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "d11f6701-c32f-5f0e-83eb-8a2793e79fd3",
+    "paper_genre": "clinical_discussion",
+    "paper_id": "8429634c-2d46-5fde-9fd0-b550aec3e111",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

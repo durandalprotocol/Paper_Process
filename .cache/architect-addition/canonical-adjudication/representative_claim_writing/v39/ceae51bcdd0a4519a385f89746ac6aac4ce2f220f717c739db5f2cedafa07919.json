@@ -1,0 +1,35 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "single_claim_cluster",
+      "abstract_inference",
+      "intervention_unspecified",
+      "population_unspecified",
+      "outcome_abbreviated_from_CVD",
+      "representative_provider:opus5"
+    ],
+    "representative_claim": "The paper reports clear evidence that this approach was associated with significant cardiovascular disease outcome benefits lasting up to 13 years",
+    "selected_final_claim_id": "8769e8a4-4271-5c06-80f4-7d02ca209f37"
+  },
+  "identity": {
+    "anchor_claim_id": "8769e8a4-4271-5c06-80f4-7d02ca209f37",
+    "anchor_claim_text": "There is clear evidence for such an approach where benefits in terms of CVD outcomes remained significant up to a period of 13 years",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c|primary_finding|current_paper|supportive|there is clear evidence for such an approach where benefits in terms of cvd outcomes remained significant up to a period of 13 years",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "There is clear evidence for such an approach where benefits in terms of CVD outcomes remained significant up to a period of 13 years",
+        "direction": "supportive",
+        "final_claim_id": "8769e8a4-4271-5c06-80f4-7d02ca209f37",
+        "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

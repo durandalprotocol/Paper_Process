@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement appears in the Introduction and functions as background/recommendation rather than a result of the current study.",
+      "The claim explicitly relies on citation [12], indicating support from prior literature rather than the paper's own primary finding.",
+      "It is not an authoritative current-paper finding suitable for final release under the allowed role of primary_finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "intro_section_claim",
+      "externally_cited_support",
+      "not_current_paper_finding",
+      "ownership_not_current_paper"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Diabetic patients with vision impairment due to DR are suggested to lower blood glucose levels as soon as possible, as this is anticipated to alleviate diabetes-related complications in the long term [12]",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "e543369d-4979-596f-b81d-4138a3ff6e9c",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

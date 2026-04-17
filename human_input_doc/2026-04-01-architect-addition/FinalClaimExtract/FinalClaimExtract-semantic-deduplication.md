@@ -72,7 +72,41 @@ sub_semantic: SemanticDeduplication
   action,
   kept_final_claim_id,
   removed_final_claim_id,
+  warning_signal_snapshot: [],
   reasoning }
+```
+
+### dedup_groups_semantic_deduplication[]
+
+```text
+{ group_id, run_id,
+  group_index }
+```
+
+### dedup_group_members_semantic_deduplication[]
+
+```text
+{ group_id,
+  reviewed_claim_id }
+```
+
+### dedup_decisions_semantic_deduplication[]
+
+```text
+{ group_id,
+  claim_a_id,
+  claim_b_id,
+  relation,
+  reason }
+```
+
+### dedup_removals_semantic_deduplication[]
+
+```text
+{ group_id,
+  removed_claim_id,
+  absorbed_by,
+  removal_reason }
 ```
 
 ### final_claims_semantic_deduplication[]
@@ -93,8 +127,17 @@ sub_semantic: SemanticDeduplication
   study_design,
   paper_genre,
   exact_quote,
+  drugs: [],
+  outcomes: [],
+  populations: [],
   source_papers: [],
+  conflict_notes: [],
   dedup_group_id,
+  absorbed_claim_ids: [],
+  normalized_claim_id,
+  merged_claim_id,
+  raw_claim_ids: [],
+  warning_signal_snapshot: [],
   quality_flags: [] }
 ```
 
@@ -117,6 +160,15 @@ sub_semantic: SemanticDeduplication
   quality_flags: [] }
 ```
 
+### final_statistics[]
+
+```text
+{ stat_id, run_id,
+  metric,
+  metric_value,
+  note }
+```
+
 ## 数据流
 
 ```text
@@ -131,9 +183,11 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 ## 输入与输出边界
 
 - `SemanticDeduplication` 只消费通过 final release gate 的 `reviewed_claims_review_application`；不得混入 `context_claims_reference_context`。
+- dedup 依赖 `reviewed_claims_review_application` 中保留的 `claim_role / source_scope / claim_family_id / granularity_level / merged_claim_id / raw_claim_ids`，不得在本层重新从更早中间层补拼这些正式字段。
 - dedup 的职责是 final 集合内部唯一化，而不是重新决定 review 是否通过。
 - dedup 未完成时必须留下显式 dedup log；相关 claim family 不得写入成功完成的 `final_claims_semantic_deduplication`。
 - `ClaimRelationBuild`、`ReportAssemble` 的 authoritative `final_claims_semantic_deduplication` 默认只读取 `final_claims_semantic_deduplication`，不得回退读取 broader `reviewed_claims_review_application` set。
+- `SemanticDeduplication` 必须保留来自 `final_release_checks_review_application` 的上游风险快照（如 `triggered_signal_codes / blocking_signal_codes`），用于 lineage 与审计；但它不得新增 authoritativeness 裁决，也不得洗掉上游阻断信号。
 
 ## 数据库写入
 
@@ -142,8 +196,13 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 ### 主表
 - `dedup_candidates_semantic_deduplication`
 - `dedup_actions_semantic_deduplication`
+- `dedup_groups_semantic_deduplication`
+- `dedup_group_members_semantic_deduplication`
+- `dedup_decisions_semantic_deduplication`
+- `dedup_removals_semantic_deduplication`
 - `final_claims_semantic_deduplication`
 - `final_evidences_semantic_deduplication`
+- `final_statistics`
 
 ## 幂等设计
 
@@ -156,6 +215,7 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 - dedup 判断失败：显式标记 `dedup_unresolved`，并阻断该 family 进入 final set
 - 不允许在不确定时直接删除一条 `final_claims_semantic_deduplication` 记录
 - 不允许从 `context_claims_reference_context` 中补拉对象进入 final set 作为临时补位
+- 若 dedup 层观察到上游已判定为阻断的 signal 快照，必须原样保留在 `warning_signal_snapshot` / lineage 中，不得在本层静默清除
 
 ## 下游消费者
 
@@ -168,6 +228,7 @@ reviewed_claims_review_application[] + final_release_checks_review_application[]
 - 所有去重动作必须可回溯
 - `ClaimRelationBuild` 看到的 active `final_claims_semantic_deduplication` 集合必须与 dedup log 一致
 - dedup 后的 authoritative final set 必须仍然保留 `claim_role / source_scope / paper_genre / claim_family_id / granularity_level` 等分类字段
+- dedup 后的 final 对象必须仍能回看上游 warning 快照，便于审计解释“为什么这条 claim 虽然带风险仍被保留”或“为什么被阻断未入 final”
 
 ## authority 来源
 

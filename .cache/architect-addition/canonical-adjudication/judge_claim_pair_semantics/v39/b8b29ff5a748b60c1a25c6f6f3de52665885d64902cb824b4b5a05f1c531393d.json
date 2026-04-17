@@ -1,0 +1,146 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The authoritative formal boundary marks this pair as candidate_same_question, and there is no clear hard mismatch in intervention frame that would justify overriding that prior.",
+      "Both claims are within the same overall UKPDS-style intensive glucose-control comparison context in newly diagnosed type 2 diabetes.",
+      "The left claim is a broad trial-design/result-context statement describing randomization to conventional versus intensive therapy, including metformin as an intensive option in overweight patients.",
+      "The right claim is a more specific comparative efficacy result nested within that broader intervention framework, stating that metformin outperformed sulfonylurea or insulin for diabetes-related endpoints and all-cause mortality.",
+      "Because the claims operate at different abstraction levels and use different comparator framing rather than asserting opposite effects, REFINE is more appropriate than AGREE or CONTRADICT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "abstraction level",
+      "comparator frame is partially specified",
+      "outcome specificity",
+      "intervention subclass within intensive therapy"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is primarily a study-allocation description rather than a direct outcome effect statement.",
+      "Outcome alignment is broad/imperfect: left references glycemic-control/weight-related treatment context, whereas right gives mortality and diabetes-related endpoints.",
+      "Comparator framing differs: left contrasts intensive therapy with conventional therapy, while right contrasts metformin with other intensive therapies."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "glycemic_control",
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "mortality"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [],
+        "status": "entity_aligned_without_formal_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "shared lexical anchor keeps the pair inside one comparison question despite sparse formal outcome slots",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "follow_up_study",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Of 5102 patients with newly diagnosed type 2 diabetes, 4209 were randomly assigned to receive either conventional therapy (dietary restriction) or intensive therapy (either sulfonylurea or insulin or, in overweight patients, metformin) for glucose control",
+    "left_final_claim_id": "0672753c-b7ea-503d-b84f-8e74a921fd3d",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:unspecified_outcome|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "Metformin also had a greater effect upon any diabetes-related endpoint and all-cause mortality than intensive therapy with a sulfonylurea or insulin (P =0.003)",
+    "right_final_claim_id": "ed6b9204-cdca-5f97-bb36-b444d645d08d"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

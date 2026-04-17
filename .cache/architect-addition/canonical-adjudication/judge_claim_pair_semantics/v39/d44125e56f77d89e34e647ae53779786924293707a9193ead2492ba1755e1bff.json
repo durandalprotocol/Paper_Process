@@ -1,0 +1,157 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The left claim is a treatment-target recommendation for younger patients with recent type 2 diabetes and minimal complications, aiming to prevent long-term complications.",
+      "The right claim is an empirical finding about a specific harm of intensive glucose control with rapid HbA1c reduction compared with standard control: weight gain.",
+      "The intervention framing does not match closely enough: 'near-normal glycemic targets should be the standard' versus 'intensive glucose control with rapid reduction of HbA1c' are related but not clearly the same intervention question.",
+      "The primary outcomes differ materially: long-term complication prevention on the left versus weight gain harm on the right.",
+      "The formal boundary marks a mismatch with hard stops on claim focus and intervention frame, and there is no sufficiently clear shared comparator/outcome structure to override that prior."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention framing",
+      "outcome focus",
+      "claim role/focus",
+      "comparator specification"
+    ],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "Related therapeutic area: both concern glycemic treatment intensity in type 2 diabetes.",
+      "A broader evidence-synthesis view could connect intensive targets and their harms/benefits, but these specific claims are framed around different clinical questions."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "claim role differs",
+      "comparator frame is partially specified",
+      "intervention frame differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [
+          "control"
+        ],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "recommendation",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "result",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs",
+        "claim role differs",
+        "intervention frame differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [
+          "target"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "intervention frame differs"
+        ],
+        "right_only_interventions": [
+          "intensive"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "different_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "macrovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c",
+          "weight_loss"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "recommendation",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "notes": [
+          "claim role differs"
+        ],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "mismatch"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "The limited available evidence suggests that near-normal glycemic targets should be the standard for younger patients with relatively recent onset of type 2 diabetes mellitus and little or no micro- or macrovascular complications, with the aim of preventing complications over the many years of life",
+    "left_final_claim_id": "12d90a65-a640-5d84-b5b8-f67064b3c72c",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include weight gain",
+    "right_final_claim_id": "c4de1bad-6ba7-5fb0-a89f-c591298eba07"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

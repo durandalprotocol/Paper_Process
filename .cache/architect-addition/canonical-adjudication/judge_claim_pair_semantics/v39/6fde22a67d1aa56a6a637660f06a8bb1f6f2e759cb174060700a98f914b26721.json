@@ -1,0 +1,146 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The authoritative formal boundary marks this pair as candidate_same_question, and both claims concern recommended glycemic-intensity targets in type 2 diabetes using HbA1c as the outcome frame.",
+      "The claims are directionally compatible: both favor less intensive glycemic management rather than pushing to very low HbA1c levels.",
+      "The left claim recommends deintensifying drug therapy when HbA1c is already <6.5%, while the right claim recommends a higher target range (7.0-7.9%) versus <7.0%; this is a difference in intervention framing and threshold specificity, not a direct opposition.",
+      "Because the right claim provides a more explicit target/comparator structure and the left claim is a broader practice recommendation about deintensification, the relation is best captured as REFINE rather than AGREE or INDEPENDENT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention framing",
+      "HbA1c threshold specificity",
+      "comparator frame is partially specified",
+      "population specificity"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim does not explicitly name an intervention beyond deintensification of pharmacologic therapy, whereas the right claim is framed as HbA1c target selection.",
+      "Comparator framing is only explicit on the right (<7.0%), making exact head-to-head alignment partial.",
+      "Population detail is limited on the left and more specific on the right ('established' type 2 diabetes mellitus)."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [
+          "control"
+        ],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "recommendation",
+        "notes": [],
+        "right_focus": "recommendation",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [
+          "target"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [
+          "a8b3066c-c32d-4dcc-9b73-c66e6db3d4d5"
+        ],
+        "shared_outcomes": [
+          "glycemic_control",
+          "hba1c"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "recommendation",
+          "paper_genre": "guideline",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "recommendation",
+          "paper_genre": "meta_analysis",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Clinicians should consider deintensifying pharmacologic therapy in patients with type 2 diabetes who achieve HbA1c levels less than 6.5%",
+    "left_final_claim_id": "2a9440b3-81a4-568b-aa04-fc688e244b2f",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "The results of this analysis suggest that a target HbA1c level of 7.0-7.9% may be a better glycemic control target than <7.0% in patients with established type 2 diabetes mellitus",
+    "right_final_claim_id": "e1a72b29-97c5-5a5a-a349-1a8d312fc96f"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

@@ -1,0 +1,31 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "representative_generation_failed",
+      "representative_provider_error:representative provider returned non-scientific claim"
+    ],
+    "representative_claim": null,
+    "selected_final_claim_id": null
+  },
+  "identity": {
+    "anchor_claim_id": "cc71cfcd-ef99-5dcc-b45a-880f84fefa5f",
+    "anchor_claim_text": "The primary outcome endpoint was a combination of microvascular events (nephropathy and retinopathy) and major adverse cardiovascular events (MI, stroke, and cardiovascular death).[5,10]",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c|primary_finding|current_paper|mixed|the primary outcome endpoint was a combination of microvascular events nephropathy and retinopathy and major adverse cardiovascular events mi stroke and cardiovascular death 5 10",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "The primary outcome endpoint was a combination of microvascular events (nephropathy and retinopathy) and major adverse cardiovascular events (MI, stroke, and cardiovascular death).[5,10]",
+        "direction": "mixed",
+        "final_claim_id": "cc71cfcd-ef99-5dcc-b45a-880f84fefa5f",
+        "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

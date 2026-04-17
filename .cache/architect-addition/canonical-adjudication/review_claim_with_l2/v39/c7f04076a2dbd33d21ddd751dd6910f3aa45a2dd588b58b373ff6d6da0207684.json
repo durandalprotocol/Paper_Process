@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a direct current-paper abstract result reporting quantitative outcome reductions in the metformin group.",
+      "It fits the allowed final claim role of primary_finding and is presented as the paper's own follow-up study finding rather than external background or guideline context.",
+      "Evidence and provenance are strong enough for release because the claim is quote-grounded, atomic, and supported by explicit effect sizes and P values in the abstract."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source basis",
+      "study design inferred from abstract",
+      "full-text verification unavailable"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In the metformin group, significant risk reductions persisted for any diabetes-related end point (21%, P=0.01), myocardial infarction (33%, P=0.005), and death from any cause (27%, P=0.002)",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "353ec30c-9e4d-55a9-8a56-4ab98e7ef2ab",
+    "paper_genre": "follow_up_study",
+    "paper_id": "69d8acf6-9651-520e-8898-32d07c975706",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

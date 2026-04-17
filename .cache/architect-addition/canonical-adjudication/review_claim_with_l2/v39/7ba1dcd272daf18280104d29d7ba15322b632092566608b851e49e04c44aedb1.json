@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement appears in the INTRO section and functions as background context rather than a current-paper primary finding.",
+      "The wording summarizes broader evidence about intensive glycemic control and cardiovascular outcomes in established type 2 diabetes with CVD, which is ownership-uncertain and likely reflects prior literature rather than a novel result from this paper.",
+      "Allowed final claim roles are limited to primary_finding, but this claim is better classified as cited_background and therefore is not ready for final authoritative release."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type_intro",
+      "likely_prior_literature_summary",
+      "not_current_paper_finding",
+      "ownership_uncertain",
+      "quote_grounded_but_contextual"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In patients with established T 2 DM (8 to 10 or more years) and recognized CVD, however, glycemic control to normal or near-normal levels does not reduce the risk of further CVD events",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "b1ca38ff-5098-5289-9b8c-1b665fdce97a",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

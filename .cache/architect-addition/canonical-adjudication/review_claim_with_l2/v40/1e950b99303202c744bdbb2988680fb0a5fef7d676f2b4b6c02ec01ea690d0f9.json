@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as the paper's own abstract conclusion about the comparative effects of intensive versus moderate glycemic control.",
+      "It functions as a primary finding rather than background, methods, or external guideline context.",
+      "Evidence and provenance are present, including an exact quote grounded in the abstract."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source_basis",
+      "abstract_only_primary_evidence_mode",
+      "non_atomic_claim",
+      "cross_source_flag_present"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "However, the body of evidence shows no meaningful benefit of intensive (compared with moderate) glycemic control for microvascular and macrovascular outcomes important to patients, with the exception of reduced rates of non-fatal myocardial infarction",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "92569d50-6100-51e5-a139-5f231b27d211",
+    "paper_genre": "clinical_research",
+    "paper_id": "2797114f-b780-50f8-8cdd-3ef4364b4dd0",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

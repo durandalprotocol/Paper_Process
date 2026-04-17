@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "speculative_implication",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is attributable to the current paper and appears in the abstract, so ownership is current-paper.",
+      "However, the wording is counterfactual/model-based ('expected if all cardiovascular outcome trials had achieved...'), which makes it an extrapolated implication rather than a direct observed primary finding.",
+      "Only current-paper authoritative findings or recommendations should be ready_for_final; this claim is better treated as speculative implication and should not be released as a final finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source",
+      "exact quote present",
+      "evidence/provenance present",
+      "counterfactual extrapolation",
+      "not a direct observed effect estimate"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "Accordingly, the reduction of MACE expected if all cardiovascular outcome trials had achieved a 0.9% glycated hemoglobin reduction would have been 33%",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "ff390b1c-bccd-5531-904f-6af0ff0aae45",
+    "paper_genre": "meta_analysis",
+    "paper_id": "93cae255-bbaa-50c4-9d0e-0cb386911a58",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "randomized_trial"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

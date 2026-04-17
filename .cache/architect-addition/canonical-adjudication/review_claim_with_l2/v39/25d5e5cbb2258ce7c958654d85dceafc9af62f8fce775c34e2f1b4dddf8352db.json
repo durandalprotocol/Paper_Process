@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is phrased as a practice recommendation ('may be appropriate') rather than as a direct study finding.",
+      "It does not report a paper-specific empirical result; it reflects the authors' treatment guidance for a high-risk population.",
+      "Only current-paper primary findings are eligible for final release here, so this recommendation is not ready_for_final."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "discussion_or_commentary_style_statement",
+      "not_an_empirical_primary_finding",
+      "likely_interpretive_practice_guidance"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "A target HbA1c level of approximately 7% may be appropriate in this high-risk population, especially when the use of aggressive pharmacologic therapy is under consideration",
+    "claim_type": "finding",
+    "direction": "contradictory",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "db38fc64-7058-5a66-a8d1-eb532ddb9efe",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

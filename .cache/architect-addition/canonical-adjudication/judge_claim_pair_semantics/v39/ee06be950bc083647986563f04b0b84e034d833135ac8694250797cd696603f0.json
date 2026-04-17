@@ -1,0 +1,145 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Although both claims concern intensive glucose-lowering/intensive glucose control, they evaluate materially different clinical outcomes.",
+      "The left claim is about an adverse effect of intensive control: increased risk of hypoglycemia during rapid HbA1c reduction versus standard control.",
+      "The right claim is about whether intensive glucose-lowering affects cardiovascular events, especially myocardial infarction, in type 2 diabetes, concluding that this effect is uncertain.",
+      "This is a clear outcome mismatch rather than two statements about the same endpoint; therefore the strong prior from formal_boundary.candidate_same_question is overridden."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome mismatch",
+      "comparator specification differs",
+      "right claim is restricted to cardiovascular/MI risk in type 2 diabetes while left claim addresses hypoglycemia risk"
+    ],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "formal_boundary_prior_indicated_candidate_same_question",
+      "shared_intervention_and_broad_glycemic_control_theme_may_create_surface_similarity"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "hba1c",
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "cardiovascular"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "meta_analysis",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include risk of hypoglycemia",
+    "left_final_claim_id": "1b9490b8-af1b-527c-9352-1dfa38459789",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes is still unclear",
+    "right_final_claim_id": "407a4724-076c-53e1-83ab-e8e0be3b94cb"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

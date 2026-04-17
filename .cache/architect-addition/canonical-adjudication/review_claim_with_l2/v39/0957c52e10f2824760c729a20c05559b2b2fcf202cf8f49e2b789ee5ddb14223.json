@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a clinical recommendation rather than a primary finding.",
+      "It is sourced from the INTRO section, so it is not presented as this paper's own reported result.",
+      "Authoritative final release is limited to current-paper primary findings; this recommendation should not be released as a final finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type_intro",
+      "non_primary_finding",
+      "recommendation_language",
+      "not_result_statement"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Clinicians should not be afraid to optimize glycemic control in a relatively short time in T 2 DM patients with early stage of DR",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "b86b0722-e5f0-5bc5-9f49-d806b43e52bd",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

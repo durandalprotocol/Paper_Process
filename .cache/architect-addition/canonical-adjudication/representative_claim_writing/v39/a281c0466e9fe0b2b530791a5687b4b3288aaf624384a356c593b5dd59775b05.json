@@ -1,0 +1,31 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "representative_generation_failed",
+      "representative_provider_error:representative provider returned non-scientific claim"
+    ],
+    "representative_claim": null,
+    "selected_final_claim_id": null
+  },
+  "identity": {
+    "anchor_claim_id": "4149a21c-f3f4-576e-8287-6f0a9f0ff4b7",
+    "anchor_claim_text": "Macrovascular disease: In T 1 DM and T 2 DM, randomized controlled trials of intensive vs standard glycemic control have not shown a significant reduction in CVD outcomes during the randomized portion of the trials",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c|primary_finding|current_paper|mixed|macrovascular disease in t 1 dm and t 2 dm randomized controlled trials of intensive vs standard glycemic control have not shown a significant reduction in cvd outcomes during the randomized portion of the trials",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "Macrovascular disease: In T 1 DM and T 2 DM, randomized controlled trials of intensive vs standard glycemic control have not shown a significant reduction in CVD outcomes during the randomized portion of the trials",
+        "direction": "mixed",
+        "final_claim_id": "4149a21c-f3f4-576e-8287-6f0a9f0ff4b7",
+        "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

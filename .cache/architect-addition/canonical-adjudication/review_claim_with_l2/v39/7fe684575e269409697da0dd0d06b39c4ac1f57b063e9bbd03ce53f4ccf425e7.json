@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a background summary of existing evidence, not a current-paper primary finding.",
+      "It references robustness of evidence for statins, blood pressure treatment, aspirin, and other interventions broadly rather than reporting a result produced by this paper.",
+      "The contrast about antihyperglycemic therapies being less evident is an interpretive literature-context statement, not an original study outcome eligible for final authoritative release."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "exact_quote_present",
+      "abstract_section",
+      "background_context_not_current_paper_finding",
+      "not_in_allowed_final_claim_roles"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In summary, although the evidence for CVD prevention by statin therapy, BP treatment, aspirin therapy in high-risk patients, and other interventions is robust,[5] data on the effects of antihyperglycemic therapies are less evident",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "cited_background",
+    "heuristic_source_scope": "context_only",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "8b35691e-f836-5fca-ab7c-e7adeff9f5af",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

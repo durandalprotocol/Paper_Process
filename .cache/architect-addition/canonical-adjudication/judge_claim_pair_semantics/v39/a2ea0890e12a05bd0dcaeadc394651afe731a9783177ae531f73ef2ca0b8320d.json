@@ -1,0 +1,148 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Despite the candidate_same_question prior, the claims address different clinical questions on close reading.",
+      "The left claim is an efficacy/result claim about intensive versus standard glycemic control and its effect on cardiovascular/macrovascular outcomes during randomized trials.",
+      "The right claim is a baseline balance claim, stating that two study groups did not differ significantly at baseline on demographic and metabolic variables including HbA1c.",
+      "These are not competing or nested answers to the same intervention-outcome question: baseline comparability is not a result about the effect of glycemic-control strategy on macrovascular or glycemic outcomes.",
+      "There is also a clear intervention/comparator mismatch because the right claim does not specify an intensive-versus-standard glycemic control comparison, only generic 'two groups'."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome mismatch: treatment effect on CVD/macrovascular outcomes vs baseline group comparability",
+      "intervention/comparator underspecified on the right",
+      "study design differs"
+    ],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "formal_boundary marked candidate_same_question, but the specific claim texts show a substantive outcome/frame mismatch"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "study design differs"
+    ],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [
+          "intensive"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "macrovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "study design differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "randomized_trial",
+        "notes": [
+          "study design differs"
+        ],
+        "right_study_design": "abstract_inference",
+        "status": "different_study_design"
+      }
+    },
+    "left_claim_text": "Macrovascular disease: In Type 1 DM and Type 2 DM, randomized controlled trials of intensive vs standard glycemic control have not shown a significant reduction in CVD outcomes during the randomized portion of the trials",
+    "left_final_claim_id": "0b18d5f5-4384-5963-9fa2-3d1baa027775",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "There were no significant differences in age, sex, diabetes duration, BMI, SBP, DBP, the proportion of patients using insulin, and the levels of HbA1c, TC, TG, LDL, and HDL at baseline between the two groups (Table 1)",
+    "right_final_claim_id": "3aeb3378-4e6d-5573-84ef-c63404805864"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

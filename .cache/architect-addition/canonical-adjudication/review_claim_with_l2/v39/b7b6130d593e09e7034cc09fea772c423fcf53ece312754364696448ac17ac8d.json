@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The paper title and genre suggest a review/commentary rather than a primary trial report, while the claim is a specific hazard-ratio result from an active-versus-placebo study.",
+      "This appears to summarize results of an external trial within the paper's abstract/background context, not a current-paper primary finding attributable to this article itself.",
+      "Because ownership of the result is uncertain and there are cross-source signals, the claim should not be released as a current-paper authoritative finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "ownership_uncertain",
+      "likely_external_study_summary",
+      "abstract_only_location",
+      "cross_source_signals_present"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The relative risk of a major macrovascular or microvascular event was reduced by 9% (861 [15.5%] active vs 938 [16.8%] placebo; HR 0.91, 95% CI 0.83 to 1.00, P =0.04)",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "78dd4beb-cfed-56c8-8868-2b0485be3e76",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

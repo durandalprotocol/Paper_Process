@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as the paper's own recommendation in the abstract, not merely as background or a summary of external guidance.",
+      "The claim role matches an allowed final role: recommendation.",
+      "Despite abstract-only access, current-paper abstract conclusions or recommendations can be released as authoritative when ownership is clear.",
+      "The recommendation is appropriately qualified by the phrase 'limited available evidence suggests,' which preserves the evidentiary uncertainty."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only",
+      "clinical_discussion",
+      "recommendation_based_on_limited_evidence",
+      "non_primary_study_design"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "The limited available evidence suggests that near-normal glycemic targets should be the standard for younger patients with relatively recent onset of type 2 diabetes mellitus and little or no micro- or macrovascular complications, with the aim of preventing complications over the many years of life",
+    "claim_type": "recommendation",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "600a8db4-8005-5432-903f-4d3c6e6fccc8",
+    "paper_genre": "clinical_discussion",
+    "paper_id": "8429634c-2d46-5fde-9fd0-b550aec3e111",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

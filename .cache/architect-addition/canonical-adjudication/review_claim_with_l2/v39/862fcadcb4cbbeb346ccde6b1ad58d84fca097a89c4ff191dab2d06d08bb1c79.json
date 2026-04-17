@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The claim does not align with the named paper's apparent scope, which is a systematic review/meta-analysis of cardiovascular outcome and intensive glucose control trials, not a primary analysis of routine clinical care data.",
+      "The statement appears to summarize external evidence context ('Routine clinical care data complement the results of cardiovascular outcome trials') rather than this paper's own authoritative finding.",
+      "The SGLT2 inhibitor subgroup statement is ownership-uncertain relative to the provided paper title and excerpt, creating topic-drift/provenance concerns despite quote grounding."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source basis",
+      "ownership uncertain",
+      "topic drift from paper scope",
+      "possible external literature/context summary",
+      "evidence/provenance mismatch"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "Routine clinical care data complement the results of cardiovascular outcome trials but with some differences: the lower risk of MACE with sodium-glucose cotransporter-2 inhibitor use is evident in patients with type 2 diabetes mellitus with or without preexisting cardiovascular disease",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "a9b6808b-9927-5b6b-bc1d-08d8648529d6",
+    "paper_genre": "meta_analysis",
+    "paper_id": "93cae255-bbaa-50c4-9d0e-0cb386911a58",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "randomized_trial"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

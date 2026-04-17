@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The claim is an incomplete sentence fragment and does not state an interpretable result.",
+      "It describes a secondary analysis/comparison rather than this paper's own authoritative primary finding.",
+      "The paper title indicates a practice/evidence review context, so this is more likely a summary of prior literature than a current-paper finding.",
+      "Because ownership and evidentiary meaning are unclear, it is not ready for final release as an authoritative claim."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "incomplete_fragment",
+      "ownership_uncertain",
+      "likely_prior_literature_summary",
+      "not_an_authoritative_result_statement",
+      "needs_more_context"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "A secondary analysis compared the 342 patients allocated to metformin with 951 patients receiving intensive",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "3e57651d-45b3-54f0-85b6-507deb7d1546",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -1,0 +1,35 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "single_claim_cluster",
+      "quoted_result",
+      "baseline_characteristics",
+      "terminology_standardized",
+      "no_incompatibility_detected",
+      "representative_provider:opus5"
+    ],
+    "representative_claim": "At baseline, the two groups did not differ significantly in age, sex, diabetes duration, BMI, systolic or diastolic blood pressure, insulin use, or levels of HbA1c, total cholesterol, triglycerides, LDL, and HDL",
+    "selected_final_claim_id": "3aeb3378-4e6d-5573-84ef-c63404805864"
+  },
+  "identity": {
+    "anchor_claim_id": "3aeb3378-4e6d-5573-84ef-c63404805864",
+    "anchor_claim_text": "There were no significant differences in age, sex, diabetes duration, BMI, SBP, DBP, the proportion of patients using insulin, and the levels of HbA1c, TC, TG, LDL, and HDL at baseline between the two groups (Table 1)",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "8351d9c2-9298-5109-9939-9c5e85024178|primary_finding|current_paper|mixed|there were no significant differences in age sex diabetes duration bmi sbp dbp the proportion of patients using insulin and the levels of hba1c tc tg ldl and hdl at baseline between the two groups table 1",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "There were no significant differences in age, sex, diabetes duration, BMI, SBP, DBP, the proportion of patients using insulin, and the levels of HbA1c, TC, TG, LDL, and HDL at baseline between the two groups (Table 1)",
+        "direction": "mixed",
+        "final_claim_id": "3aeb3378-4e6d-5573-84ef-c63404805864",
+        "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

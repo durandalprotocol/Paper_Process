@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement summarizes results from an external study/trial rather than this paper's own primary finding.",
+      "It appears in the introduction/background context, which supports classification as cited background instead of a current-paper authoritative result.",
+      "Although the claim is evidence-backed and quote-grounded, ownership remains with the cited prior study, so it is not eligible for final release as a current-paper primary finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type_intro",
+      "external_study_summary",
+      "not_current_paper_finding",
+      "full_text_quote_grounded"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In 2008, the intensive blood sugar-lowering arm of the study was halted based upon a recommendation of the external Data Safety Monitoring Board due to a higher number of total and cardiovascular deaths (257 vs 203) in subjects assigned to intensive therapy (HR 1.22; 95% CI 1.01 to 1.46)",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "dd2b73f0-fb10-5e91-a214-70a0f5799424",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

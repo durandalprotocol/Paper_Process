@@ -1,0 +1,149 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, and both claims concern glycemic goal-setting/target selection within type 2 diabetes management.",
+      "The left claim is a high-level management statement that glycemic goals should be set early; the right claim gives a more specific instantiation of such a goal by proposing an HbA1c target of about 7% in a high-risk context.",
+      "There is no direct directional incompatibility: the left claim does not reject any specific HbA1c target, and the right claim does not deny the importance of setting glycemic goals.",
+      "The main difference is abstraction and conditioning: the right claim is narrower, specifying target level, biomarker framing, and clinical context, whereas the left is generic."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "abstraction_level",
+      "intervention_specificity",
+      "outcome_specificity",
+      "population_context",
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is broad and process-oriented rather than a concrete comparative result.",
+      "Right claim references a high-risk population and aggressive pharmacologic therapy context that are not explicit in the left claim.",
+      "Population details are underspecified in the structured payload despite being implied in the right claim text."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "structured_full_text",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [
+          "target"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "One of the first steps in the management of patients with type 2 diabetes mellitus is setting glycemic goals",
+    "left_final_claim_id": "38156377-76d8-572b-b98c-0213d2659586",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "A target HbA1c level of approximately 7% may be appropriate in this high-risk population, especially when the use of aggressive pharmacologic therapy is under consideration",
+    "right_final_claim_id": "7e476283-491f-5d15-9890-10e9f2767d02"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

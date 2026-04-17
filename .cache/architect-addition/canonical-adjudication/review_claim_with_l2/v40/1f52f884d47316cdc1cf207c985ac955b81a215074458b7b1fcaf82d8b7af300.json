@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The opening sentence is a current-paper results finding: after multivariable adjustment, intensive glycemic control was not associated with diabetic retinopathy changes.",
+      "The submitted claim is not atomic and includes unrelated exclusion-criteria/methods text appended to the finding, so it cannot be released as a clean authoritative claim.",
+      "Because the claim text is fused across result and eligibility content, ownership and scope of the full statement are unreliable without recall/re-extraction."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "non_atomic_claim",
+      "fused_result_and_methods_text",
+      "topic_drift_within_claim",
+      "requires_clean_recall_from_results_section",
+      "quote_grounding_contaminated_by_appended_eligibility_text"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Further adjustments for confounding factors such as body mass index (BMI), systolic blood pressure (SBP), diastolic blood pressure (DBP), diabetes duration, insulin use and baseline HbA1c revealed no association between intensive glycemic control and the DR changes. no history of previous intraocular treatment, a history of systemic surgery, thrombolytic therapy, or renal transplantation including intravitreal injections, retinal laser procedures and intraocular surgery; (7) no history of systemic surgery, thrombolytic therapy, or renal transplantation; (8) no history of ocular diseases, such as glaucoma, amblyopia, or other retinal diseases (rhegmatogenous retinal detachment [RRD], age-related macular degeneration [AMD], or retinal vein occlusion [RVO], etc.); (9) no history of ocular surgery, such as corneal refractive surgery, glaucoma surgery, or cataract surgery",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "cited_background",
+    "heuristic_source_scope": "context_only",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "4c43cd34-bca2-57f6-8dc3-1517a5e85109",
+    "paper_genre": "follow_up_study",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

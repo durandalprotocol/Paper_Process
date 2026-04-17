@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is the paper's own guideline recommendation for clinical management, matching the allowed final claim role of recommendation.",
+      "The claim is grounded in the abstract with evidence and provenance present, including an exact quote.",
+      "Abstract-only status does not preclude release because this is a current-paper authoritative recommendation rather than external background."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "guideline_paper",
+      "composite_non_atomic_recommendation"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "recommendation"
+    ],
+    "claim_text": "Clinicians should treat patients with type 2 diabetes to minimize symptoms related to hyperglycemia and avoid targeting an HbA1c level in patients with a life expectancy less than 10 years due to advanced age (80 years or older), residence in a nursing home, or chronic conditions (such as dementia, cancer, end-stage kidney disease, or severe chronic obstructive pulmonary disease or congestive heart failure) because the harms outweigh the benefits in this population",
+    "claim_type": "recommendation",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "7c15eaec-a61b-5b75-b86a-79f3590537bd",
+    "paper_genre": "guideline",
+    "paper_id": "e017e074-98a9-51ba-80d4-0d8c2db7908b",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

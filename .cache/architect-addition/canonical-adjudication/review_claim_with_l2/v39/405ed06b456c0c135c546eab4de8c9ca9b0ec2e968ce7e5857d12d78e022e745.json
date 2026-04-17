@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement appears in the INTRO section and summarizes results of a cited prior study rather than reporting this paper's own primary finding.",
+      "The claim includes citation markers '(5,9)' and presents specific trial event counts and hazard ratio consistent with external literature/background context.",
+      "Only current-paper authoritative findings are eligible for ready_for_final; external study summaries must remain context_only."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "intro_section_background",
+      "external_study_summary",
+      "not_current_paper_finding",
+      "full_text_provenance_present"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The primary outcome (a composite of nonfatal myocardial infarction (MI), nonfatal stroke, or death from cardiovascular causes) occurred in 352 and 371 patients in the intensive and standard therapy groups, although this finding was not statistically significant (0.90 [0.78 to 1.04], P =0.16). (5,9)",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "abstract_only",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "a2d37976-41ee-5a2b-a261-795d4b6a912d",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is framed as the paper's own recommendation ('We recommend'), matching the allowed claim role.",
+      "The claim is supported by abstract-grounded quote evidence and clear provenance to the current guideline paper.",
+      "Abstract-only status does not by itself prevent release for a current-paper authoritative recommendation."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only",
+      "guideline_paper",
+      "recommendation_is_broad_and_nonquantitative",
+      "paper_notes_derivation_from_review_of_other_guidelines"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "recommendation"
+    ],
+    "claim_text": "We recommend further research to assess the optimal level of glycemic control",
+    "claim_type": "recommendation",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "7c522d33-b3ec-5ca3-9066-dcd1a035e0f2",
+    "paper_genre": "guideline",
+    "paper_id": "e660ad12-125e-551d-9b1d-cef76404f7d2",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -1,0 +1,155 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "formal_boundary marks this pair as candidate_same_question, with compatible scope/focus and the same intervention family centered on intensive glucose control/HbA1c lowering",
+      "the claims are not logically incompatible: the left says intensive control did not improve cardiovascular outcomes in older patients with established type 2 diabetes, while the right says intensive control with rapid HbA1c reduction has a disadvantage of weight gain versus standard control",
+      "the difference is mainly in outcome emphasis and framing: left focuses on lack of cardiovascular benefit, right focuses on an adverse effect (weight gain) under a more explicit comparator",
+      "because the question overlap is about effects/disadvantages of intensive glucose control, but each claim adds different conditional detail rather than opposing the other, REFINE is more appropriate than CONTRADICT or AGREE"
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome emphasis differs (cardiovascular benefit vs weight gain adverse effect)",
+      "comparator frame is partially specified",
+      "study design differs",
+      "intervention framing is narrower on the right (rapid reduction of HbA1c)",
+      "population detail is narrower on the left (older patients with established type 2 diabetes mellitus)"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "left claim is framed partly as a broader interpretive statement about individualized HbA1c targets after recent trials, not a single trial result",
+      "outcome alignment is imperfect because left foregrounds cardiovascular outcomes while right foregrounds weight gain, despite shared intensive-control/HbA1c context",
+      "right claim specifies a standard-control comparator and rapid HbA1c reduction, which narrows the intervention frame relative to the left"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "study design differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [
+          "control"
+        ],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [
+          "target"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "cardiovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "weight_loss"
+        ],
+        "shared_entities": [
+          "33a5e5d3-52ad-411b-94d3-48e46a5ef2f3",
+          "dc5f254a-bd55-45a1-a86c-dc074988a920"
+        ],
+        "shared_outcomes": [
+          "glycemic_control",
+          "hba1c"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "study design differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "randomized_trial",
+        "notes": [
+          "study design differs"
+        ],
+        "right_study_design": "abstract_inference",
+        "status": "different_study_design"
+      }
+    },
+    "left_claim_text": "The individualization of HbA1c targets has gained more traction after recent clinical trials in older patients with established type 2 diabetes mellitus failed to show a benefit from intensive glucose-lowering therapy on cardiovascular disease (CVD) outcomes",
+    "left_final_claim_id": "194c2e6d-141e-5b22-be91-a299c0b02aab",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include weight gain",
+    "right_final_claim_id": "c4de1bad-6ba7-5fb0-a89f-c591298eba07"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

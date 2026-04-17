@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The claim is drawn from the INTRO/background rather than from this study's reported results or conclusions.",
+      "The excerpt explicitly references prior reports and external evidence, indicating cited background rather than a current-paper finding.",
+      "As framed, the statement does not present this paper's own supported primary finding and therefore cannot be released as an authoritative final claim."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type:intro",
+      "ownership_uncertain_not_current_paper_finding",
+      "external_prior_literature_background",
+      "not_eligible_primary_finding_release"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA 1 c include weight gain",
+    "claim_type": "finding",
+    "direction": "contradictory",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "0f1897b4-db60-5e2e-a529-3ce8d8bf1ab3",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

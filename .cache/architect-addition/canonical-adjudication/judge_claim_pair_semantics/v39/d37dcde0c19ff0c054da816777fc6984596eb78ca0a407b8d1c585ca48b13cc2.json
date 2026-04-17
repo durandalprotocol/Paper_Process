@@ -1,0 +1,141 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The authoritative formal boundary marks this pair as candidate_same_question with same intervention, comparator, and overlapping outcome frame, so they are treated as the same clinical question family.",
+      "The left claim is a broad trial/setup statement describing randomization to conventional versus intensive glucose control in newly diagnosed type 2 diabetes, not a specific directional result about weight effects.",
+      "The right claim gives a more specific result within that question family: intensive glucose control with rapid HbA1c reduction has the disadvantage of weight gain versus standard control.",
+      "Because the left claim is broader and less specific while the right claim narrows to a particular disadvantage/outcome direction, the relation is better captured as REFINE rather than AGREE or CONTRADICT.",
+      "There is no clear direct incompatibility because the left claim does not assert the opposite weight effect."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "abstraction_level",
+      "outcome_specificity",
+      "conditioning_details",
+      "population_context"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim text is primarily about study assignment/randomization rather than an explicit comparative outcome result.",
+      "The left metadata includes weight_loss/glycemic_control outcomes, but these are not directly stated in the left claim text."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [
+          "33a5e5d3-52ad-411b-94d3-48e46a5ef2f3"
+        ],
+        "shared_outcomes": [
+          "glycemic_control",
+          "weight_loss"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "claims share the same comparator frame"
+      ],
+      "refinement_axes": [],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "follow_up_study",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Of 5102 patients with newly diagnosed type 2 diabetes, 4209 were randomly assigned to receive either conventional therapy (dietary restriction) or intensive therapy (either sulfonylurea or insulin or, in overweight patients, metformin) for glucose control",
+    "left_final_claim_id": "0672753c-b7ea-503d-b84f-8e74a921fd3d",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:control",
+    "right_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include weight gain",
+    "right_final_claim_id": "c4de1bad-6ba7-5fb0-a89f-c591298eba07"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

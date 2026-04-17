@@ -1,0 +1,150 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, with compatible intervention focus on intensive glucose control/HbA1c management, so same_question defaults to true.",
+      "The left claim describes how intensive versus standard glycemic targets were operationalized, noting insulin was added to most participants to achieve HbA1c thresholds.",
+      "The right claim addresses a more specific consequence within that same intervention frame, stating that intensive glucose control with rapid HbA1c reduction has the disadvantage of weight gain compared with standard control.",
+      "These claims are not directionally incompatible: one is about treatment implementation/target attainment strategy, while the other is about an adverse effect under the intensive-control strategy.",
+      "Because they differ in outcome framing and comparator specificity rather than making opposing assertions about the same effect, REFINE is more appropriate than AGREE or CONTRADICT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome framing differs",
+      "comparator frame is partially specified",
+      "evidence level differs",
+      "abstraction level: protocol implementation vs adverse-effect result"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is partly protocol/process-oriented rather than a direct comparative efficacy or harm result.",
+      "Right claim introduces an added adverse outcome (weight gain) that is not explicitly discussed in the left claim."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [
+          "control"
+        ],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "structured_full_text",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "quoted_result",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [
+          "weight_loss"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a",
+          "a8b3066c-c32d-4dcc-9b73-c66e6db3d4d5"
+        ],
+        "shared_outcomes": [
+          "glycemic_control",
+          "hba1c"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Insulin was added to most participants to achieve HbA1c levels less than 6.0% in the intensive-treatment arm and less than 9.0% in the standard-therapy arm.[11]",
+    "left_final_claim_id": "2579c4fc-946c-5743-8dca-368d959aca96",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include weight gain",
+    "right_final_claim_id": "c4de1bad-6ba7-5fb0-a89f-c591298eba07"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

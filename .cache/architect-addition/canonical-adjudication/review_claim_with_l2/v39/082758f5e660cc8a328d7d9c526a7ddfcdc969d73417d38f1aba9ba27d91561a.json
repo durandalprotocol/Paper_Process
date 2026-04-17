@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The quoted statement is drawn from the INTRO/background discussion rather than this study's own results or conclusion.",
+      "The excerpt explicitly summarizes prior reports about rapid HbA1c reduction and worsening outcomes, so ownership is external literature, not a current-paper primary finding.",
+      "Allowed final release is limited to current-paper primary findings; this background claim should not be released as an authoritative finding from this paper."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type=INTRO indicates background context",
+      "claim ownership is external/cited literature rather than current study evidence",
+      "study_design metadata does not support treating this as a reported result from the present cohort"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA 1 c include risk of hypoglycemia",
+    "claim_type": "finding",
+    "direction": "contradictory",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "ef9d239a-c015-5aea-9854-b31927e513c5",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

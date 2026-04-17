@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "guideline_context",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a practice-oriented recommendation tied to currently recommended glycemic goals rather than a current-paper primary finding.",
+      "It relies on external society recommendations and cited guidance ([29]), so ownership is contextual rather than an original evidentiary conclusion from this paper.",
+      "Guideline/context statements are not eligible for ready_for_final release as authoritative current-paper findings."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "external_guideline_context",
+      "not_a_primary_finding",
+      "recommendation_based_on_cited_background",
+      "current_paper_ownership_limited"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The patient's viewpoint Rather than changing our current glycemic target, we may best serve our patients with T 2 DM by implementing programs to help more of them reach the currently recommended goals.[29]",
+    "claim_type": "recommendation",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "4e17b8b7-1495-508d-bd1d-b1b237f4635c",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is the paper's own explicit recommendation in the abstract.",
+      "The claim is guideline/recommendation content, which is an allowed final claim role for this paper.",
+      "Evidence and provenance are present, including exact quote grounding from the abstract."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "guidance_statement_based_on_review_of_other_guidelines",
+      "claim_text_is_a_paraphrased_recommendation"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "recommendation"
+    ],
+    "claim_text": "Treatment goals should be based on a discussion of the benefits and harms of specific levels of glycemic control with the patient",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "62de2a7b-443d-5a33-8a7e-1e9676961ff8",
+    "paper_genre": "guideline",
+    "paper_id": "e660ad12-125e-551d-9b1d-cef76404f7d2",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -1,0 +1,135 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question with compatible scope/focus and same structured outcome, so the default is to keep same_question=true.",
+      "Both claims concern the effect of glucose lowering in diabetes, but they operate at different abstraction levels and contexts.",
+      "The left claim is a broad recommendation/inference in diabetic patients with diabetic retinopathy-related vision impairment, suggesting prompt glucose lowering to reduce long-term diabetes complications.",
+      "The right claim narrows the benefit question to cardiovascular disease in type 2 diabetes and further qualifies the expected effect as modest and incremental relative to other CVD risk-factor treatment.",
+      "These are not directly incompatible: the right claim refines/conditions the broad benefit framing rather than denying benefit altogether."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome specificity (broad long-term diabetes complications vs CVD-specific benefit)",
+      "population/context (diabetic patients with vision impairment due to DR vs T2DM/CVD context)",
+      "abstraction level (general recommendation vs qualified estimate of modest incremental benefit)",
+      "comparator frame is partially specified"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "The claim texts imply somewhat different outcome emphases (broad diabetes complications/retinopathy context vs CVD-specific benefit), while the structured metadata collapses both under glycemic_control.",
+      "Intervention and comparator are underspecified in both claims, limiting precision of comparison."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "underspecified_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Diabetic patients with vision impairment due to DR are suggested to lower blood glucose levels as soon as possible, as this is anticipated to alleviate diabetes-related complications in the long term [12]",
+    "left_final_claim_id": "833bba93-5a82-5668-a6dd-e39b51b7a550",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "It is likely that a real benefit of glucose lowering on CVD in T 2 DM, even if it could be proven, is modest compared with and incremental to treatment of other established CVD risk factors.[5]",
+    "right_final_claim_id": "e0ace459-96fb-5daf-8db9-240c7543eb23"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

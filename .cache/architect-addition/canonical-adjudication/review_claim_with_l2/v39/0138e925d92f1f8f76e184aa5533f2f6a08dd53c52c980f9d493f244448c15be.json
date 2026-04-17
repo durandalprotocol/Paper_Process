@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented in the INTRO as background context, not as a finding produced by the current paper.",
+      "It attributes a position to external regulatory bodies and is supported by citation [33], indicating cited background rather than current-paper evidence.",
+      "The claim is not an authoritative primary finding eligible for final release from this paper."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "intro_section_background",
+      "external_regulatory_context",
+      "citation_dependent_claim",
+      "not_current_paper_finding",
+      "heuristic_role_mismatch"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Nowadays, also the US Food and Drug Administration and the European Medicines Agency focus more and more on patient outcomes rather than intermediate or surrogate markers as some therapeutic strategies.[33]",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "abstract_only",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "30176f6f-489a-5a0d-835b-365b58bdc46a",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -1,0 +1,144 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question with compatible scope, focus, comparator, and study design, so the default is to treat them as addressing the same overarching clinical question.",
+      "Both claims concern effects of more intensive glycemic control relative to standard/control management in type 2 diabetes.",
+      "The claims do not make opposing statements about the same endpoint. The left claim focuses on a harm of intensive control (increased hypoglycemia risk with rapid HbA1c reduction), while the right claim focuses on lack of mortality benefit in a specific high-risk population.",
+      "Because the claims differ mainly by outcome emphasis and population/context rather than directly disagreeing, the best label is REFINE rather than CONTRADICT or INDEPENDENT.",
+      "The right claim is more population-conditioned (long-standing T2DM with recognized CVD), while the left claim is more generally framed and explicitly specifies intensive rapid HbA1c reduction."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome",
+      "population",
+      "intervention_specificity",
+      "clinical_context"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Right claim lacks an explicit intervention label, though its wording implies intensive/near-normal glycemic control.",
+      "Outcome alignment is only partial: one claim is about hypoglycemia harm and the other about mortality benefit."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [
+          "intensive"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "hba1c",
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "mortality"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "claims share the same comparator frame"
+      ],
+      "refinement_axes": [],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include risk of hypoglycemia",
+    "left_final_claim_id": "1b9490b8-af1b-527c-9352-1dfa38459789",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:control",
+    "right_claim_text": "In patients with established T 2 DM (8 to 10 or more years) and recognized CVD, however, glycemic control to normal or near-normal levels does not reduce mortality",
+    "right_final_claim_id": "2e2105ee-137a-5941-ba6e-e1b858f282fa"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

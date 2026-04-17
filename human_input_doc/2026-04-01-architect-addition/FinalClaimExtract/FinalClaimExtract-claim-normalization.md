@@ -57,9 +57,31 @@ sub_semantic: ClaimNormalization
   outcomes: [],
   populations: [],
   source_papers: [],
+  l1_raw_claim_ids: [],
   conflict_notes: [],
   validation_notes: [],
+  warning_signals: [],
+  split_from,
+  split_siblings: [],
   normalization_uncertain }
+```
+
+### normalization_log_claim_normalization[]
+
+```text
+{ normalized_claim_id,
+  field,
+  before_value,
+  after_value,
+  reason }
+```
+
+### atomization_log_claim_normalization[]
+
+```text
+{ parent_claim_id,
+  child_claim_ids: [],
+  split_reason }
 ```
 
 ### entity_registry_claim_normalization[]
@@ -68,6 +90,13 @@ sub_semantic: ClaimNormalization
 { registry_id, run_id,
   canonical_name,
   entity_type }
+```
+
+### entity_aliases_claim_normalization[]
+
+```text
+{ registry_id,
+  alias }
 ```
 
 ### entity_registry_claim_links_claim_normalization[]
@@ -85,8 +114,18 @@ sub_semantic: ClaimNormalization
 merged_claims_merge_refinement[] + entity_mentions_wide_recall[]
   -> enum normalization
   -> entity normalization
+  -> preserve / append warning_signals
   -> normalized_claims_claim_normalization[]
 ```
+
+- `ClaimNormalization` 不负责 final/context 裁决，但必须保留并继续传递上游 `warning_signals`。
+- `ClaimNormalization` 也是 split / atomization 的唯一正式发生层；若后续 review 认为需要更细粒度 claim，必须回到本层重建 `normalized_claims_claim_normalization`，而不是在 `ReviewApplication` 内继续拆分。
+- 当前真实 runs 已在 review / final 层稳定暴露、且规范化层不得丢失的基线 signals 包括：
+  - `section_type_intro`
+  - `abstract_only_source`
+  - `ownership_uncertain`
+  - `external_study_summary`
+  - `heuristic_context_scope`
 
 ## 数据库写入
 
@@ -94,11 +133,16 @@ merged_claims_merge_refinement[] + entity_mentions_wide_recall[]
 
 ### 主表
 - `normalized_claims_claim_normalization`
+- `normalization_log_claim_normalization`
+- `atomization_log_claim_normalization`
 - `entity_registry_claim_normalization`
+- `entity_aliases_claim_normalization`
 - `entity_registry_claim_links_claim_normalization`
 
 ### 建议关键列
-- `normalized_claims_claim_normalization(normalized_claim_id, run_id, merged_claim_id, claim_text, claim_type, direction, strength, sig_flag, evidence_level, study_design, exact_quote, normalization_uncertain)`
+- `normalized_claims_claim_normalization(normalized_claim_id, run_id, merged_claim_id, claim_text, claim_type, direction, strength, sig_flag, evidence_level, study_design, exact_quote, l1_raw_claim_ids, warning_signals, split_from, split_siblings, normalization_uncertain)`
+- `normalization_log_claim_normalization(normalized_claim_id, field, before_value, after_value, reason)`
+- `atomization_log_claim_normalization(parent_claim_id, child_claim_ids, split_reason)`
 
 ## 幂等设计
 
@@ -111,6 +155,7 @@ merged_claims_merge_refinement[] + entity_mentions_wide_recall[]
 
 - 枚举无法判断：允许落 `unknown`，并显式打 `normalization_uncertain`；不得写入带默认猜测的规范化值
 - 实体规范化失败：保留原 surface 实体，不得硬并到错误 canonical entity
+- 若规范化过程中发现上游 `warning_signals` 对应的限定条件、ownership 线索或 abstract/full-text 语义无法安全保留，不得静默删除相关 signals；必须原样保留并继续交给 `ReviewApplication`
 
 ## 下游消费者
 
@@ -122,6 +167,7 @@ merged_claims_merge_refinement[] + entity_mentions_wide_recall[]
 - 枚举必须稳定可控，不能任由模型发散
 - entity canonicalization 不能误并不同药物/结局/人群
 - 规范化后文本不能丢掉关键限定条件
+- 规范化层不得把上游风险 signal 洗白；凡进入本层时已存在的 `warning_signals`，下游 `ReviewApplication` 必须仍可见
 
 ## authority 来源
 

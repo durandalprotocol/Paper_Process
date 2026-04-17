@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "speculative_implication",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a speculative implication about how evidence-based strategies may influence drug and device development, not a current-paper primary finding.",
+      "It does not report study results, effect estimates, or an evidence-supported recommendation attributable as an authoritative finding from this paper.",
+      "The claim is policy/commentary oriented and unsuitable for final release as a primary finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "exact_quote_present",
+      "abstract_section_statement",
+      "non_authoritative_claim_role",
+      "speculative_or_forward_looking",
+      "not_a_primary_finding"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The promulgation of those strategies that are shown to be effective will serve as an incentive for drug and device developers to provide not just about how a drug or device affects intermediate outcomes.[33]",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "speculative_implication",
+    "heuristic_source_scope": "context_only",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "9d4bc401-1cb0-5b68-ab4c-9a33f19977f2",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

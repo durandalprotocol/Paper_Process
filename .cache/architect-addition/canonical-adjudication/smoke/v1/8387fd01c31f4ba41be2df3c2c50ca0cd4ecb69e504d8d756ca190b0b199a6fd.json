@@ -1,0 +1,13 @@
+{
+  "adjudication": {
+    "ok": true
+  },
+  "identity": {
+    "a": 1,
+    "b": [
+      "x"
+    ]
+  },
+  "namespace": "smoke",
+  "version": "v1"
+}

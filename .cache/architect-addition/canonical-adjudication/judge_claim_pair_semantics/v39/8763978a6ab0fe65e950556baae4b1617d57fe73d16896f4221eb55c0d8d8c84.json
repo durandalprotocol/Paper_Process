@@ -1,0 +1,145 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The claims share the HbA1c/glycemic-control outcome family, but they do not address the same clinical question.",
+      "The left claim is a recommendation/inference about an appropriate HbA1c target (~7%) in a high-risk population when considering aggressive pharmacologic therapy.",
+      "The right claim is a study-classification statement describing how participants were grouped into intensive versus less intensive glycemic control based on 12-month HbA1c; it does not make a claim about what target is appropriate or beneficial.",
+      "The formal boundary marks a candidate boundary mismatch with a hard stop that the intervention frame differs ('target' versus 'intensive').",
+      "There is also a comparator mismatch/partial specification, further separating the clinical questions."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention frame differs",
+      "comparator frame is partially specified"
+    ],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "Both claims are abstract_inference summaries with limited population detail.",
+      "The shared outcome family could make them seem related at a broad topic level, but the right claim is primarily a grouping definition rather than a treatment-effect or target recommendation claim."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "intervention frame differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [
+          "control"
+        ],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "structured_full_text",
+        "notes": [],
+        "right_evidence_level": "structured_full_text",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [
+        "intervention frame differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [
+          "target"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "intervention frame differs"
+        ],
+        "right_only_interventions": [
+          "intensive"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "different_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [
+          "c4d7ae2e-bff3-4ca2-a422-8021d83004c6"
+        ],
+        "shared_outcomes": [
+          "glycemic_control",
+          "hba1c"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "A target HbA1c level of approximately 7% may be appropriate in this high-risk population, especially when the use of aggressive pharmacologic therapy is under consideration",
+    "left_final_claim_id": "7e476283-491f-5d15-9890-10e9f2767d02",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "Participants were grouped into intensive or less intensive glycemic control based on their HbA1c at the 12-month follow-up",
+    "right_final_claim_id": "9cbb5054-2019-5973-aa2b-7c3a2bad38c3"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

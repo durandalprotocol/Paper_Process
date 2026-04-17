@@ -134,6 +134,7 @@ pdf asset
 - batch 无 upload_url 或 batch_id：`invalid_batch`
 - full_zip_url 缺失：`failed`
 - 结构化文件部分缺失：允许 `parse_markdown_ready=true` 且 `parse_structured_ready=false`，但不得标记为完整 parse
+- `full.md` 缺失：允许 `parse_markdown_ready=false` 且 `parse_structured_ready=true`；只能记录 markdown 资产缺失，不得把它直接等同于结构化 authority 失败
 - `*_content_list.json` 或 `*_model.json` 缺失：不得放行为可进入多源融合的完整 authority
 
 ## 下游消费者
@@ -146,6 +147,7 @@ pdf asset
 本模块产物必须满足以下最低质量底线：
 
 - 不能只保留 `full.md` 就宣称 parse 已完整完成
+- `full.md` 属于正式 bundle 资产，但不是 `parse_structured_ready=true` 的必要条件；结构化成功与 markdown 可读性必须分开表达
 - `content_list_v2.json`、`*_content_list.json`、`layout.json`、`*_model.json`、`images/` 必须被显式登记进 manifest
 - parse ready 标志必须真实反映结构化产物可用性
 - 后续阶段必须能通过 `paper_parses_mineru_structured_extraction` / `parse_bundles_mineru_structured_extraction` 找到被数据库索引的 parse 大对象资产，而不是靠人工猜目录

@@ -1,0 +1,34 @@
+{
+  "parse_provider": "abstract_stub",
+  "parse_task_id": null,
+  "parse_batch_id": null,
+  "parse_markdown_ready": true,
+  "parse_structured_ready": true,
+  "bundle_root": "/home/porter/codebase/paper/paper_process/paper-assets/f786e310-dbab-5994-8ec5-cb18753a39ff/parse/mineru",
+  "result_zip_path": "/home/porter/codebase/paper/paper_process/paper-assets/f786e310-dbab-5994-8ec5-cb18753a39ff/parse/mineru/result.zip",
+  "workspace_path": "/home/porter/codebase/paper/paper_process/paper-assets/f786e310-dbab-5994-8ec5-cb18753a39ff/parse/mineru",
+  "files": [
+    "content_list_v2.json",
+    "full.md",
+    "layout.json",
+    "page_1_content_list.json",
+    "page_1_model.json",
+    "result.zip"
+  ],
+  "structured_files": {
+    "flat_content_lists": [
+      "page_1_content_list.json"
+    ],
+    "model_jsons": [
+      "page_1_model.json"
+    ],
+    "content_list_v2": "content_list_v2.json",
+    "markdown": "full.md",
+    "layout": "layout.json"
+  },
+  "image_count": 0,
+  "table_object_count": 0,
+  "block_object_count": 2,
+  "manifest_complete": true,
+  "stub_kind": "abstract_only"
+}

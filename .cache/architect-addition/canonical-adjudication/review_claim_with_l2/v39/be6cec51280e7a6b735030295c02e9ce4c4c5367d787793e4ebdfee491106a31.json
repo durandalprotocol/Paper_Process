@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "method_design",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is owned by the current paper and supported by quoted baseline data/table context.",
+      "It reports baseline comparability between groups rather than the study's main clinical outcome or primary efficacy finding.",
+      "Baseline characteristic balance is better classified as study/method context than as an authoritative final primary finding for release."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type_intro_mismatch_for_result",
+      "baseline_table_characteristics_only",
+      "not_main_outcome_finding"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "There were no significant differences in age, sex, diabetes duration, BMI, SBP, DBP, the proportion of patients using insulin, or the levels of HbA1c, TC, TG, LDL, and HDL at baseline between the two groups (Table 1)",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "e0be1e40-14d6-52cf-9fe2-23e01939ba12",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

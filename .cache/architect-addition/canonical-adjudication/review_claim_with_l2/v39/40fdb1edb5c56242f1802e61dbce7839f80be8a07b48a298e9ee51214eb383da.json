@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as the paper's own pooled meta-analytic result, not as background or an external guideline.",
+      "It reports a quantitative effect estimate with confidence interval and P value, supporting classification as a primary finding.",
+      "Abstract-only availability does not negate current-paper ownership for an abstract conclusion/result when provenance is clear."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source basis",
+      "quoted_result from abstract",
+      "non-atomic wording combines comparison and effect estimate",
+      "full-text methods/details unavailable for deeper verification"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "When all studies were considered, intensive glucose-lowering treatment significantly reduced the incidence of MI compared with conventional therapy, and the total OR value is 0.90 (CI 0.84, 0.97; P =0.004) when considering all the studies",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "406ef280-d8fe-5163-8134-3250776e27bc",
+    "paper_genre": "meta_analysis",
+    "paper_id": "4df1867e-f677-5bb2-b52a-73523ffa27d6",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

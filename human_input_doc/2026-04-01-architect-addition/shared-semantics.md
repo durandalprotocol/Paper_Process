@@ -75,22 +75,119 @@ outputs:
 | 节点引用对象 | `ref_id` | `source_object_id` | 图节点所指向的上游对象主键 |
 | 边起点 | `source_id` | `src_node_id` | 图边起点节点 |
 | 边终点 | `target_id` | `dst_node_id` | 图边终点节点 |
+| 上游警告信号集合 | `warning_signals` | `warning_flags`, `risk_signals` | 非裁决模块向审批层传递的结构化风险信号集合 |
+| 单条警告编码 | `signal_code` | `warning_code`, `risk_code` | 优先复用真实 runs 中已经出现的风险编码 |
+| 警告家族 | `signal_family` | `warning_family` | 对真实 signal code 的语义归类，不替代原始编码 |
+| 上游建议阻断 | `blocking_candidate` | `should_block`, `block_hint` | 上游认为该信号可能应阻断 final，但最终裁决权仍在审批层 |
 
 ## 共享结构约束
 
 - claim / evidence / relation / report 这类跨阶段核心对象，只要进入正式表，就必须保留稳定主键与可回链字段主名。
 - `final_claims_semantic_deduplication` 只承载当前论文正式放行的 authoritative final 结论记录；背景引文或 guideline context 应进入 `context_claims_reference_context`，不得与 `final_claims_semantic_deduplication` 混放。
+- `final_release_checks_review_application` 是 `reviewed_claims_review_application -> final/context` 的正式 gate 对象；它不是可有可无的说明表，也不是仅供调试的 review 摘要。
+- `final_release_checks_review_application.checks` 必须使用结构化判定项数组表达，单项至少包含 `name / category / blocking / passed / detail`；允许后续增补新 check，但不得静默改写既有 `name` 的正式语义。
+- `checks[].blocking=true` 表示该项失败会直接阻断 authoritative final 放行；`checks[].blocking=false` 主要承担审计、消费轨迹与复核说明职责。
+- `checks[].detail` 只负责解释，不具备独立裁决效力；若 detail 已明确写出“非 current paper / 非 authoritative / fragment / boilerplate / 需 recall / 不满足 final 条件”，对应 blocking check 不得仍写成 `passed=true`。
+- `ready_for_final=true` 的共享语义是：所有 `blocking=true` 的 gate checks 均已通过；不能把 advisory check 的通过、review 摘要文字或人工主观解释当作 final 放行替代条件。
+- `release_status` 只允许作为 review 后分流摘要字段存在；它不得替代 `final_release_checks_review_application.ready_for_final / checks[]` 的正式 gate 语义。
+- `warning_signals` 是**上游风险传递结构**，不是正式裁决字段；`WideRecall / MergeRefinement / ClaimNormalization / SemanticDeduplication` 可以发出 warning，但不得直接改写 final/context/block 结论。
+- `warning_signals[]` 的最小结构为 `{ signal_code, signal_family, source_module, source_object_type, source_object_id, blocking_candidate, detail, evidence_refs }`。
+- `signal_code` 必须优先复用真实 runs 中已经出现的编码；如需新增新编码，必须在文档中显式注册，不得用同义新名隐式替换历史 code。
+- 审批层必须显式消费上游 `warning_signals`：要么转成 `final_release_checks_review_application.checks` / `blocking_signal_codes`，要么给出“不阻断”的明确理由；不得静默丢失。
+
+### `warning_signals`
+
+- `warning_signals` 由**非裁决模块**产生，用于把真实风险一路传到 `ReviewApplication / final_release_checks_review_application`。
+- `blocking_candidate=true` 只表示“该信号应提交审批层重点处理”，不等于已经 blocked，更不等于上游模块已完成 final 裁决。
+- 同一风险允许在不同层重复出现，但必须保留原始 `signal_code` 与 `source_module`，不得把多个真实问题揉成一个抽象 warning。
+
+#### 当前基线 `signal_family`
+
+以下家族全部来自近期真实 runs 中已经出现的风险编码：
+
+- `ownership_scope`
+  - `ownership_context_blocked`
+  - `not_current_paper_scope`
+  - `not_current_paper_finding`
+  - `not_current_paper_primary_finding`
+  - `ownership_uncertain`
+  - `heuristic_context_scope`
+  - `external_study_summary`
+  - `possible_external_literature_summary`
+  - `review_or_contextual_summary`
+  - `intro_section_background`
+  - `intro_section_background_context`
+- `claim_role_release`
+  - `claim_role_blocked:recommendation`
+  - `claim_role_blocked:cited_background`
+  - `not_a_primary_finding`
+  - `role_mismatch_with_primary_finding`
+  - `interpretive_practice_implication`
+  - `not_direct_outcome_result`
+- `evidence_traceability`
+  - `paper_evidence_mode:abstract_only`
+  - `abstract_only_source`
+  - `claim_abstract_only`
+  - `provenance_needs_recall`
+  - `provenance_mismatch_with_excerpt`
+  - `cross_source_review_required`
+  - `cross_source_flag_present`
+  - `multisource_context_available`
+- `content_integrity`
+  - `boilerplate_contamination`
+  - `fragmentary_quote`
+  - `garbled_quote`
+  - `incomplete_statement`
+  - `weak_claim_integrity`
+  - `needs_full_statement_recall`
+  - `section_type_intro`
+- `merge_integrity`
+  - `merge_unresolved:no_publishable_anchor`
+  - `merge_unresolved:heterogeneous_focus`
+  - `non_atomic_claim`
+- `topic_or_document_context`
+  - `topic_drift_risk:blood_pressure_context`
+  - `guideline_paper`
+  - `guideline_recommendation`
+  - `derived_from_review_of_other_guidelines`
+  - `review_article_context`
+  - `paper_title_suggests_review_or_commentary`
 - canonical parse / physical splitting 层允许继续使用 `source_refs` 表达原始 parse 来源；一旦进入 chunk、review、`final_evidences_semantic_deduplication` 等下游正式消费层，应统一转成 `provenance_refs`。
 - 最终 evidence 层必须能表达 `source_type / source_id / location / exact_quote / provenance_refs` 之一组可复审回链信息，而不能只保留摘要内容。
 - report 主对象只保留最终正式报告所需的稳定字段；排序、段落引用、局部 section 引用优先下沉到 section 层或 refs 字段。
 
 ## 核心字段语义边界
 
+### `paper_profiles_document_typing`
+
+- `paper_profiles_document_typing` 是**论文级 gate 输入对象**，承载 `paper_genre / paper_primary_evidence_mode / allowed_final_claim_roles / background_claim_policy` 的正式组合快照。
+- 它服务于 `ReviewApplication` 的 final release gate 与 report 侧的论文语义解释，不直接替代 claim 级 `verdict / release_status / ready_for_final`。
+- 同一 `run_id + paper_id` 下只应存在一个当前可消费的正式 profile；下游不得在缺失该对象时静默脑补默认 paper genre。
+
 ### `paper_genre`
 
 - `paper_genre` 是**论文级语义画像字段**，描述整篇 paper 当前被当作什么类型文档看待。
 - 它约束当前论文允许出现哪些 `claim_role` 进入正式 final 流程，但**不直接替代**单条 claim 的 review 结论。
 - 它不是 claim 级标签；同一篇论文内的 claim 不应各自发明不同 `paper_genre`。
+
+### `paper_primary_evidence_mode`
+
+- `paper_primary_evidence_mode` 是**论文级证据可用性与主证据形态字段**，回答“这篇 paper 的 authoritative final 主要建立在什么证据模式上”。
+- 它用于约束 `ReviewApplication` 的 final release gate，例如区分 `full_text_primary`、`abstract_only`、`guideline_recommendation` 等模式；**不得**被 claim 级模块拿来直接替代单条 evidence 充分性判断。
+- 它是 paper profile 的组成部分，不应在同一篇论文的不同 claim 上各自漂移。
+- 上游默认映射来源是 `PaperIntake` 的 `source_basis`：`full_text -> full_text_primary`、`abstract_only -> abstract_only`；若后续需要更细模式，只能在此基础上收窄，不得让下游模块各自发明另一套 abstract/full-text 判断字段。
+
+### `allowed_final_claim_roles`
+
+- `allowed_final_claim_roles` 是**论文级 final 角色白名单**，回答“当前 paper 哪些 `claim_role` 有资格进入 authoritative final 候选集”。
+- 它只定义允许范围，不直接表示某条 claim 已经通过 final gate；具体 claim 仍需结合 `source_scope / evidence / warning_signals / checks[]` 审核。
+- 若 paper 属于 review / guideline / commentary，允许集合可以显著收窄，但不得靠下游模块静默改写其正式含义。
+
+### `background_claim_policy`
+
+- `background_claim_policy` 是**论文级背景/引文类 claim 处理策略字段**，回答“背景、外部研究总结、guideline context 默认应如何留存”。
+- 它用于指导 `ReviewApplication` 把对象分流到 `context_claims_reference_context` 还是继续保留为 final 候选，不直接替代 claim 级 `release_status`。
+- 它必须是可解释的明确策略，而不是模糊备注；若存在例外，应通过 downstream checks / notes 显式说明。
 
 ### `claim_role`
 
@@ -108,8 +205,9 @@ outputs:
 
 ### `transformation_actions`
 
-- `transformation_actions` 只记录 review 后对 claim 本体做过的动作，例如 rewrite / split / backfill / metadata normalize。
+- `transformation_actions` 只记录 review 后对 claim 本体做过的动作，例如 rewrite / backfill / metadata normalize。
 - 它是**动作日志**，不是裁决字段；不得拿 `transformation_actions` 直接代替 `verdict` 或 `release_status`。
+- 若对象需要 split / atomization，必须回到 `ClaimNormalization` 形成新的 `normalized_claims_claim_normalization`，而不是在 `ReviewApplication` 内一条 `normalized_claim` 产出多条 `reviewed_claims_review_application`。
 - 若 claim 原样通过 review，可以为空；为空不代表没有审过。
 
 ### `claim_family_id` 与 `granularity_level`
@@ -122,9 +220,11 @@ outputs:
 
 - `reviewed_claims_review_application` 是 review 后可继续处理的对象层，**不等于** `final_claims_semantic_deduplication`。
 - `final_claims_semantic_deduplication` 是当前论文 authoritative final set，必须是 `reviewed_claims_review_application` 的真子集，而不是平行集合。
+- `final_release_checks_review_application` 是正式审批闸门，**不等于** “review 说明文字集合”；它的 `checks[].passed` 才是 gate 裁决面，`detail` 不能代替布尔结论。
 - `context_claims_reference_context` 是平行保留层，**不等于** rejected claims，也不是失败垃圾桶。
 - `verdict=pass` 只表示 review 通过，**不自动等于** ready for final release。
-- `source_scope=current_paper`、角色允许、证据可回链，是进入 final release gate 的必要条件；缺任一项都不得直接进入 `final_claims_semantic_deduplication`。
+- `source_scope=current_paper`、角色允许、证据可回链，只是 final release gate 的必要条件子集，不得被误写成“只要满足这三项就一定可放行”；最终是否可放行仍以 blocking gate checks 的整体通过为准。
+- 不允许出现“blocking check 的 detail 已明确说明不满足 final 条件，但 `passed=true` 且 `ready_for_final=true`”的自相矛盾写法；这是正式语义冲突，不是可接受的实现细节。
 
 ## authority 来源
 

@@ -63,6 +63,7 @@ sub_semantic: WideRecall
   exact_quote,
   section_type,
   provider_tier,
+  warning_signals: [],
   quality_flags: [] }
 ```
 
@@ -81,6 +82,7 @@ sub_semantic: WideRecall
   stats: [],
   strength,
   provenance_refs: [],
+  warning_signals: [],
   quality_flags: [] }
 ```
 
@@ -93,8 +95,25 @@ sub_semantic: WideRecall
   canonical_name,
   entity_type,
   chunk_id,
+  warning_signals: [],
   quality_flags: [] }
 ```
+
+### claim_statistics_wide_recall[]
+
+```text
+{ stat_id, run_id, paper_id,
+  metric,
+  metric_value,
+  note }
+```
+
+- `WideRecall` 可以发出 `warning_signals`，但这些 signals 只用于把风险传给下游审批层，不构成 final/context 裁决。
+- 当前真实 runs 已稳定出现的 `WideRecall` 基线 signals 包括：
+  - `cross_source_review_required`
+  - `multisource_context_available`
+  - `topic_drift_risk:blood_pressure_context`
+- 上述 signals 必须随 `raw_claims_wide_recall / evidence_candidates_wide_recall / entity_mentions_wide_recall` 一路传递，不得在进入 `ReviewApplication` 之前静默丢失。
 
 ## 数据流
 
@@ -118,31 +137,38 @@ fused_chunks_chunk_fusion[]
 - `raw_claims_wide_recall`
 - `evidence_candidates_wide_recall`
 - `entity_mentions_wide_recall`
+- `claim_statistics_wide_recall`
 
 ### 建议关键列
 - `raw_claims_wide_recall(raw_claim_id, run_id, paper_id, chunk_id, claim_text, claim_type, direction, sig_flag, exact_quote, provider_tier)`
 - `evidence_candidates_wide_recall(evidence_id, run_id, raw_claim_id, chunk_id, content, source_type, source_id, stance, evidence_type, strength, exact_quote, provenance_refs)`
 - `entity_mentions_wide_recall(mention_id, run_id, paper_id, raw_claim_id, canonical_name, entity_type, chunk_id)`
+- `claim_statistics_wide_recall(stat_id, run_id, paper_id, metric, metric_value, note)`
 
 ## 幂等设计
 
 ### raw claim
-- 唯一键建议：`(run_id, paper_id, chunk_id, claim_order)`
+- 唯一键建议：使用稳定逻辑签名，如 `(run_id, paper_id, chunk_id, claim_text)`
 - 同一 chunk 重跑覆盖旧 raw claims
 
 ### evidence
-- 唯一键建议：`(run_id, raw_claim_id, chunk_id, evidence_order)`
+- 唯一键建议：使用稳定逻辑签名，如 `(run_id, raw_claim_id, content, source_type, source_id)`
 - evidence 重跑覆盖旧 evidence 集合
 
 ### entity
-- 唯一键建议：`(run_id, paper_id, chunk_id, entity_order)`
+- 唯一键建议：使用稳定逻辑签名，如 `(run_id, raw_claim_id, canonical_name, entity_type, chunk_id)`
 - 先保留 surface 粒度，后续 ClaimNormalization 再做规范化合并
+
+### statistics
+- 唯一键建议：使用稳定逻辑签名，如 `(run_id, paper_id, metric, note)`
+- 统计观测用于审计与调参，不得反向覆盖 claim/evidence 主对象
 
 ## 失败处理与恢复
 
 - claim 提取空结果：必须区分“真的没有 claim”与“调用失败”
 - evidence 检索失败：保留 claim，但打 `no_evidence_yet`，不得伪造 evidence
 - entity 噪声过高：允许保留，但必须打 `entity_low_precision`
+- 命中 `cross_source_review_required / multisource_context_available / topic_drift_risk:*` 时，应写入 `warning_signals` 并继续交给下游审批层处理；不得在本模块直接替代 review / final release 裁决
 
 ## 下游消费者
 
@@ -156,6 +182,7 @@ fused_chunks_chunk_fusion[]
 - evidence 必须能回到 chunk / table / figure provenance
 - 若 entity 抽取只剩章节名和论文标题残片，应直接判为失败，不得写入正式结果
 - table / figure chunk 不得被当作普通正文 chunk 粗暴处理，必须保留其独立来源语义
+- `WideRecall` 命中的风险必须结构化保留为 `warning_signals`；上游发现风险但未显式传给 `ReviewApplication`，视为本模块质量不合格
 
 ## authority 来源
 
@@ -173,11 +200,11 @@ fused_chunks_chunk_fusion[]
 
 ## 幂等键细化
 
-- `raw_claims_wide_recall` 建议逻辑唯一键：`(run_id, paper_id, chunk_id, claim_text)` 或更稳妥地用 `(run_id, paper_id, chunk_id, claim_order)`。
-- `claim_statistics_wide_recall` 建议逻辑唯一键：`(run_id, raw_claim_id, value, context, source_type, source_id)`。
-- `is_supplement=TRUE` 的二次提取 claim 不能覆盖一轮正常提取 claim，二者必须可区分。
+- `raw_claims_wide_recall` 建议逻辑唯一键：`(run_id, paper_id, chunk_id, claim_text)`；若实现采用归一化签名，也必须保证重跑稳定。
+- `claim_statistics_wide_recall` 建议逻辑唯一键：`(run_id, paper_id, metric, note)`；若同一 metric 需要多条分组统计，必须把分组维度显式写入 `note`。
+- 二次补提取若形成额外候选或统计，只能新增独立记录，不得覆盖首轮正常提取痕迹。
 
 ## 恢复语义细化
 
 - 单 chunk 重跑 WideRecall 时，应先清理该 chunk 关联的 `raw_claims_wide_recall` 与 `claim_statistics_wide_recall`，再重写。
-- 若 `CrossSourceValidation` 产出的 `cross_source_flags_cross_source_validation` 变化，相关 chunk 的 `WideRecall` 结果需要重算，以更新 `conflict_warnings`。
+- 若 `CrossSourceValidation` 产出的 `cross_source_flags_cross_source_validation` 变化，相关 chunk 的 `WideRecall` 结果需要重算，以更新并重传对应 `warning_signals`。

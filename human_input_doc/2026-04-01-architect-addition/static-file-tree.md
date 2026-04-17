@@ -188,7 +188,7 @@ project-root/
 │           ├─ layout.json
 │           ├─ *_content_list.json
 │           ├─ *_model.json
-│           ├─ *_origin.pdf
+│           ├─ *_origin.pdf  # 可选源文件镜像/调试副本，不属于结构化 authority 核心清单
 │           ├─ result.zip
 │           └─ images/
 │
@@ -231,6 +231,7 @@ project-root/
 - `MineruStructuredExtraction` 首次成功时就必须直接写入 `paper-assets/{paper_id}/parse/mineru/`。
 - 不允许先落临时 parse 目录，再由后处理重排成正式目录。
 - 下游必须同时可读取 `full.md`、结构化 json 与 `images/`，不能只依赖 markdown。
+- `*_origin.pdf` 若保留，只能作为 source 镜像或调试副本；正式 parse authority 仍以 `full.md / content_list_v2.json / *_content_list.json / layout.json / *_model.json / images/` 为准。
 
 ### 5. runs 与 docs 层
 

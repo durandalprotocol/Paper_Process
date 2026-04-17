@@ -1,0 +1,150 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The authoritative formal boundary marks this pair as candidate_same_question, and both claims align on the intensive-versus-control glycemic-control question.",
+      "Both claims concern glycemic control under an intensive versus less intensive/control frame, so they are not truly independent clinical questions.",
+      "The left claim describes random assignment to conventional versus intensive therapy in newly diagnosed type 2 diabetes, whereas the right claim defines exposure groups retrospectively/by achieved HbA1c status at 12 months.",
+      "Because the claims operate at different levels of intervention operationalization and study framing, they are better understood as related but conditioned differently rather than directly agreeing or contradicting.",
+      "There is no direct incompatibility in outcome direction or conclusion; the claims mainly differ in how intensive control is defined and applied."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention operationalization differs",
+      "comparator framing differs",
+      "study framing/design context differs",
+      "population detail differs",
+      "outcome specificity differs",
+      "evidence level differs"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Both claims are largely descriptive of group assignment/classification rather than explicit comparative efficacy results.",
+      "Population details are sparse on the right claim, limiting exact scope matching.",
+      "The comparator/intervention frame is only approximately aligned because randomized treatment assignment differs from grouping by follow-up HbA1c."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "structured_full_text",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "claims share the same comparator frame"
+      ],
+      "refinement_axes": [
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "follow_up_study",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Of 5102 patients with newly diagnosed type 2 diabetes, 4209 were randomly assigned to receive either conventional therapy (dietary restriction) or intensive therapy (either sulfonylurea or insulin or, in overweight patients, metformin) for glucose control",
+    "left_final_claim_id": "0672753c-b7ea-503d-b84f-8e74a921fd3d",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:control",
+    "right_claim_text": "Participants were grouped into intensive or less intensive glycemic control based on their HbA1c at the 12-month follow-up",
+    "right_final_claim_id": "9cbb5054-2019-5973-aa2b-7c3a2bad38c3"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

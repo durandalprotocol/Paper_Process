@@ -1,0 +1,147 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The authoritative formal boundary marks this pair as candidate_same_question, and both claims concern targeted intervention trials with cardiovascular/long-term outcomes in diabetes-related risk management.",
+      "The left claim is narrower: in older patients with established type 2 diabetes, intensive glucose lowering did not improve cardiovascular outcomes.",
+      "The right claim is broader and more heterogeneous: across multiple single risk-factor interventions (hyperglycemia, hypertension, dyslipidemia, procoagulation, microalbuminuria, existing cardiovascular disorders), trials showed major long-term benefit.",
+      "Because the right claim pools several intervention types and a broader outcome framing, its positive direction does not cleanly map to intensive glucose lowering alone; therefore the pair is better treated as differing in intervention frame and abstraction level rather than as a direct head-to-head contradiction.",
+      "This makes the relationship a refinement/contextualization rather than agreement or true independence."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention scope/bundling",
+      "outcome abstraction level",
+      "population conditioning",
+      "comparator frame is partially specified"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Right claim bundles several intervention domains, so the contribution of hyperglycemia-targeting trials alone is unclear.",
+      "Right claim refers to long-term outcome broadly, while the left specifically emphasizes cardiovascular outcomes.",
+      "Left claim specifies older patients with established type 2 diabetes; right population scope is less explicit."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [
+          "intensive"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "target"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "glycemic_control",
+          "hba1c"
+        ],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [
+          "6d851acf-43c3-43e0-a3c8-c957d48863c0",
+          "cac645cd-d9ab-443a-b0ff-1071cdca3dda"
+        ],
+        "shared_outcomes": [
+          "cardiovascular"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "randomized_trial",
+        "notes": [],
+        "right_study_design": "randomized_trial",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "The individualization of HbA1c targets has gained more traction after recent clinical trials in older patients with established type 2 diabetes mellitus failed to show a benefit from intensive glucose-lowering therapy on cardiovascular disease (CVD) outcomes",
+    "left_final_claim_id": "194c2e6d-141e-5b22-be91-a299c0b02aab",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:cardiovascular|intervention:target|comparator:unspecified_comparator",
+    "right_claim_text": "A number of recent single risk factor intervention trials targeting hyperglycemia, hypertension, dyslipidemia, procoagulation, microalbuminuria, and existing cardiovascular disorders have shown major beneficial effects on long-term outcome",
+    "right_final_claim_id": "6f87d6fb-5a0a-532d-93d1-33e26c4bea9f"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

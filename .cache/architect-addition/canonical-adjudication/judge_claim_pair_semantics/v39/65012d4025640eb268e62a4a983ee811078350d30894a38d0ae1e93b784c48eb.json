@@ -1,0 +1,161 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Both claims address the clinical question of how intensive glycemic control should be pursued in type 2 diabetes, even though one is an empirical subgroup finding and the other is a practice recommendation.",
+      "The left claim gives conditional evidence: intensive glycemic control may improve cardiovascular outcomes in patients with shorter diabetes duration but may be harmful in those with longer duration.",
+      "The right claim states a broader treatment target recommendation (HbA1c 7% to 8% for most patients), which is a higher-level clinical framing rather than a direct test result.",
+      "There is no direct incompatibility because the subgroup-dependent benefits/harms on the left can reasonably inform or refine the broader recommendation on the right.",
+      "The claims differ in intervention framing, outcome emphasis, and abstraction level, so REFINE fits better than AGREE or CONTRADICT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention framing",
+      "outcome focus",
+      "population conditioning by diabetes duration",
+      "abstraction level (empirical subgroup result vs guideline recommendation)",
+      "comparator specification",
+      "evidence level"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Right claim does not explicitly state comparator or rationale, so linkage to intensive-vs-standard glycemic control is partly inferred.",
+      "Left claim emphasizes cardiovascular benefit/adverse effect by diabetes duration, whereas right emphasizes HbA1c target for most patients; outcome framing is not fully aligned.",
+      "Formal boundary indicates mismatch in focus and claim role, so same-question classification is somewhat borderline despite shared therapeutic domain."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "claim role differs",
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "structured_full_text",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "quoted_result",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "safety",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "recommendation",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs",
+        "claim role differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [
+          "intensive"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "adverse_events"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [
+          "claim role differs"
+        ],
+        "right": {
+          "claim_role": "recommendation",
+          "paper_genre": "guideline",
+          "source_scope": "current_paper"
+        },
+        "status": "mismatch"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Post hoc subgroup analyses further indicated that participants with duration of diabetes <12 years appeared to have a CVD benefit of intensive glycemic control whereas participants with longer duration of diabetes might experience an adverse effect of intensive glycemic control",
+    "left_final_claim_id": "10bd6bfe-95d9-5f83-9183-d508e30536ed",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "Clinicians should aim to achieve an HbA1c level between 7% and 8% in most patients with type 2 diabetes",
+    "right_final_claim_id": "b94d2979-1d82-5066-949d-c294a31317d5"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

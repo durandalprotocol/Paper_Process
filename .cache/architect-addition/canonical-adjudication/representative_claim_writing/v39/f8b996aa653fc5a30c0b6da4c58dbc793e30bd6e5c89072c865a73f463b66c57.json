@@ -1,0 +1,31 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "representative_generation_failed",
+      "representative_provider_error:representative provider returned non-scientific claim"
+    ],
+    "representative_claim": null,
+    "selected_final_claim_id": null
+  },
+  "identity": {
+    "anchor_claim_id": "dcd0f4d1-a622-5cf9-a0b6-db382c941f13",
+    "anchor_claim_text": "On the basis of the data presented, special consideration may now need to be given to high-risk patients with multiple risk factors and heart disease",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c|primary_finding|current_paper|mixed|on the basis of the data presented special consideration may now need to be given to high risk patients with multiple risk factors and heart disease",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "On the basis of the data presented, special consideration may now need to be given to high-risk patients with multiple risk factors and heart disease",
+        "direction": "mixed",
+        "final_claim_id": "dcd0f4d1-a622-5cf9-a0b6-db382c941f13",
+        "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

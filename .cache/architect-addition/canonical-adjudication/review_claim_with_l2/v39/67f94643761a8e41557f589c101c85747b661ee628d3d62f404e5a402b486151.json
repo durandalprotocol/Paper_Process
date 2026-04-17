@@ -1,0 +1,61 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is framed as a clinical recommendation ('Clinicians should not be afraid...') rather than a primary study finding.",
+      "The release target allows only primary_finding claims, so this wording is not eligible for final authoritative release as-is.",
+      "The cited location is INTRO, which weakens its status as the paper's own evidence-backed conclusion compared with a results/conclusion statement.",
+      "The recommendation is broader than a directly reported outcome and should be rewritten into a study-specific finding if used."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type_intro",
+      "role_mismatch_with_allowed_final_claim_roles",
+      "recommendation_not_primary_finding",
+      "broad_clinical_implication",
+      "study_design_field_abstract_inference_despite_full_text",
+      "cross_source_flag_count_2"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Clinicians should not be afraid to optimize glycemic control in a relatively short time in T 2 DM patients with early-stage DR",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "77dba155-d576-5333-89cb-a2033a704d8b",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

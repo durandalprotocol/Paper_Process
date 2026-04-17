@@ -66,12 +66,48 @@ sub_semantic: EmbeddingClusterRecall
   cluster_index }
 ```
 
+### intra_cluster_members_embedding_cluster_recall[]
+
+```text
+{ intra_cluster_id,
+  raw_claim_id,
+  similarity_to_centroid }
+```
+
 ### cross_clusters_embedding_cluster_recall[]
 
 ```text
 { cross_cluster_id, run_id,
   cluster_index,
   cluster_type }
+```
+
+### cross_cluster_members_embedding_cluster_recall[]
+
+```text
+{ cross_cluster_id,
+  raw_claim_id,
+  similarity_to_centroid }
+```
+
+### intra_arbitration_log_embedding_cluster_recall[]
+
+```text
+{ log_id, run_id,
+  cluster_id,
+  raw_claim_id,
+  decision,
+  reason }
+```
+
+### cross_arbitration_log_embedding_cluster_recall[]
+
+```text
+{ log_id, run_id,
+  cluster_id,
+  raw_claim_id,
+  decision,
+  reason }
 ```
 
 ### cluster_recalls_embedding_cluster_recall[]
@@ -96,6 +132,15 @@ sub_semantic: EmbeddingClusterRecall
   severity }
 ```
 
+### supplement_extractions_embedding_cluster_recall[]
+
+```text
+{ supplement_id, run_id,
+  gap_id,
+  raw_claim_id,
+  note }
+```
+
 ## 数据流
 
 ```text
@@ -114,16 +159,26 @@ raw_claims_wide_recall[]
 ### 主表
 - `claim_vectors_embedding_cluster_recall`
 - `intra_clusters_embedding_cluster_recall`
+- `intra_cluster_members_embedding_cluster_recall`
 - `cross_clusters_embedding_cluster_recall`
+- `cross_cluster_members_embedding_cluster_recall`
+- `intra_arbitration_log_embedding_cluster_recall`
+- `cross_arbitration_log_embedding_cluster_recall`
 - `cluster_recalls_embedding_cluster_recall`
 - `coverage_gaps_embedding_cluster_recall`
+- `supplement_extractions_embedding_cluster_recall`
 
 ### 建议关键列
-- `claim_vectors_embedding_cluster_recall(id, run_id, raw_claim_id, embedding)`
+- `claim_vectors_embedding_cluster_recall(id, run_id, raw_claim_id, embedding, embedding_model, vector_version)`
 - `intra_clusters_embedding_cluster_recall(intra_cluster_id, run_id, paper_id, cluster_index)`
+- `intra_cluster_members_embedding_cluster_recall(intra_cluster_id, raw_claim_id, similarity_to_centroid)`
 - `cross_clusters_embedding_cluster_recall(cross_cluster_id, run_id, cluster_index, cluster_type)`
+- `cross_cluster_members_embedding_cluster_recall(cross_cluster_id, raw_claim_id, similarity_to_centroid)`
+- `intra_arbitration_log_embedding_cluster_recall(log_id, run_id, cluster_id, raw_claim_id, decision, reason)`
+- `cross_arbitration_log_embedding_cluster_recall(log_id, run_id, cluster_id, raw_claim_id, decision, reason)`
 - `cluster_recalls_embedding_cluster_recall(recall_id, run_id, cross_cluster_id, source_type, source_id, recall_type, score, content_snapshot)`
-- `coverage_gaps_embedding_cluster_recall(gap_id, run_id, paper_id, gap_type, target_area, severity)`
+- `coverage_gaps_embedding_cluster_recall(gap_id, run_id, paper_id, gap_type, target_area, evidence_hint, severity)`
+- `supplement_extractions_embedding_cluster_recall(supplement_id, run_id, gap_id, raw_claim_id, note)`
 
 ## 幂等设计
 
@@ -163,12 +218,14 @@ raw_claims_wide_recall[]
 
 ## 幂等键细化
 
-- `claim_vectors_embedding_cluster_recall`: `(run_id, raw_claim_id)`
-- `intra_clusters_embedding_cluster_recall`: `(run_id, paper_id, cluster_index)`
-- `cross_clusters_embedding_cluster_recall`: `(run_id, cluster_index)`
-- `coverage_gaps_embedding_cluster_recall`: 可按 `(run_id, chunk_id)` 保持当前唯一分析结果
-- `supplement_extractions_embedding_cluster_recall`: 可按 `(run_id, gap_id, raw_claim_id)` 去重
-- `cluster_recalls_embedding_cluster_recall`: 建议按 `(run_id, cross_cluster_id, source_type, source_id, recall_type)` 去重
+- `claim_vectors_embedding_cluster_recall`: `(run_id, raw_claim_id)`；若 embedding 模型或向量版本变化，应整体失效重算。
+- `intra_clusters_embedding_cluster_recall`: `(run_id, paper_id, cluster_index)`。
+- `intra_cluster_members_embedding_cluster_recall`: `(intra_cluster_id, raw_claim_id)`。
+- `cross_clusters_embedding_cluster_recall`: `(run_id, cluster_index)`。
+- `cross_cluster_members_embedding_cluster_recall`: `(cross_cluster_id, raw_claim_id)`。
+- `coverage_gaps_embedding_cluster_recall`: 建议按 `(run_id, paper_id, gap_type, target_area)` 去重，不再依赖未正式注册的 `chunk_id`。
+- `supplement_extractions_embedding_cluster_recall`: `(run_id, gap_id, raw_claim_id)`。
+- `cluster_recalls_embedding_cluster_recall`: 建议按 `(run_id, cross_cluster_id, source_type, source_id, recall_type)` 去重。
 
 ## 恢复语义细化
 

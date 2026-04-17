@@ -1,0 +1,31 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "representative_generation_failed",
+      "representative_provider_error:representative provider returned non-scientific claim"
+    ],
+    "representative_claim": null,
+    "selected_final_claim_id": null
+  },
+  "identity": {
+    "anchor_claim_id": "7e476283-491f-5d15-9890-10e9f2767d02",
+    "anchor_claim_text": "A target HbA1c level of approximately 7% may be appropriate in this high-risk population, especially when the use of aggressive pharmacologic therapy is under consideration",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c|primary_finding|current_paper|contradictory|a target hba1c level of approximately 7 may be appropriate in this high risk population especially when the use of aggressive pharmacologic therapy is under consideration",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "A target HbA1c level of approximately 7% may be appropriate in this high-risk population, especially when the use of aggressive pharmacologic therapy is under consideration",
+        "direction": "contradictory",
+        "final_claim_id": "7e476283-491f-5d15-9890-10e9f2767d02",
+        "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

@@ -18,6 +18,8 @@ outputs:
 
 `ReportAssemble` 负责把图层、关系层、confidence 层聚合成最终对人可读的输出，包括论点簇、代表表述、对比矩阵、争议报告与最终报告。
 
+它同时消费 authoritative final 层与 `context_claims_reference_context / context_evidences_reference_context` 背景保留层；前者用于主结论，后者只用于背景、比较与补充说明。
+
 ## 本阶段包含的文档
 
 - `ReportAssemble + ClaimClusterBuilding` → [ReportAssemble-claim-cluster-building.md](./ReportAssemble-claim-cluster-building.md)
@@ -42,6 +44,7 @@ outputs:
 
 - 数据库是唯一正式转递源。
 - `claim_clusters_claim_cluster_building / cluster_details_representative_claim_writing / comparison_matrix_comparison_matrix_building / controversy_reports_controversy_report_writing / final_reports_final_report_assembly` 是最终结构化交付层。
+- `ReportAssemble` 必须显式区分 final 与 context：主结论只消费 `final_claims_semantic_deduplication / final_evidences_semantic_deduplication`，`context_claims_reference_context / context_evidences_reference_context` 只允许进入背景、比较、引文或补充说明段。
 - cluster 成员映射、report section refs 与其他附属对象必须使用 schema 中的附表/refs 结构表达，不再在主表里平行定义另一套内嵌结构。
 - 文本报告文件、导出副本、可视化快照都只是对正式结构化结果的渲染与调试产物。
 

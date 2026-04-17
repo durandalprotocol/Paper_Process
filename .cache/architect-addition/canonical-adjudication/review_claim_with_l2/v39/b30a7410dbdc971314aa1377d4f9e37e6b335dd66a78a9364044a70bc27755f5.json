@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "This is the paper's own quantitative meta-analytic result reported in the abstract.",
+      "The claim is a primary finding, not background, method, or external guideline context.",
+      "Evidence and provenance are present, including an exact quoted result with effect estimate, confidence interval, and P value.",
+      "Abstract-only sourcing limits depth of verification but does not negate current-paper ownership of the finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "meta_analysis_result",
+      "non_atomic_claim",
+      "terminology_abbreviation_unexpanded"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "When considering all available RCTs, the intensive glucose-lowering treatment group had a protective effect for MACE compared to the conventional treatment group, and the total OR value is 0.92 (CI 0.88, 0.96; P <0.00001)",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "f02c0c2f-09c4-5f0d-87b8-87a10d6a279b",
+    "paper_genre": "meta_analysis",
+    "paper_id": "4df1867e-f677-5bb2-b52a-73523ffa27d6",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

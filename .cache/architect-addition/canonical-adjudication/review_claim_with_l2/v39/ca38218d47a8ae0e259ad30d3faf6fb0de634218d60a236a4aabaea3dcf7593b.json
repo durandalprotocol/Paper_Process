@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "method_design",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a baseline comparability/descriptive table result rather than the study's primary outcome finding.",
+      "It is owned by the current paper and appears supported by Table 1, but it does not constitute an authoritative final claim suitable for release as a primary finding.",
+      "The section tagging as INTRO and study_design inferred from abstract create minor framing uncertainty, but provenance to the current paper is still adequate."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "baseline_characteristics_not_primary_endpoint",
+      "table_based_descriptive_result",
+      "section_type_intro_mismatch",
+      "study_design_inferred_not_explicit"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "There were no significant differences in age, sex, diabetes duration, BMI, SBP, DBP, the proportion of patients using insulin, and the levels of HbA1c, TC, TG, LDL, and HDL at baseline between the two groups (Table 1)",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "72c73813-8fdf-5eb5-aede-855549e09859",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

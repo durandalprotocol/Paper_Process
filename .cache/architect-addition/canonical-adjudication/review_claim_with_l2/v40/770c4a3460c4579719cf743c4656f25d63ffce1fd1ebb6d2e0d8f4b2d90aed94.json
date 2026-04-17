@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as this paper's own conclusion and is an authoritative current-paper finding.",
+      "The claim matches the allowed final claim role of primary_finding.",
+      "Evidence and provenance are present, with quote grounding and full-text/structured evidence support.",
+      "The finding is appropriately framed as an association result in a prospective observational cohort study."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "Observational cohort design limits causal interpretation.",
+      "Short-term timeframe should be preserved in final wording.",
+      "Study design metadata is partially inferred/abstract-labeled despite full-text sourcing.",
+      "Cross-source flag count is nonzero, so ownership should remain monitored, though no specific source-scope risk flags were triggered."
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Conclusions: This prospective cohort study demonstrates that intensive glycemic control was not associated with DR changes in T 2 DM patients in the short term",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "14a7a3e5-e7a3-5bb8-be2c-af72c88028ae",
+    "paper_genre": "follow_up_study",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

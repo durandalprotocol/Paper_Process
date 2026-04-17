@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The claim reports detailed effect estimates from an external prior trial rather than this paper's own primary finding.",
+      "The manuscript title and genre indicate a follow-up/commentary-style paper, making these numerical results likely cited background used to frame discussion.",
+      "The trailing citation marker ('26') further suggests the statement is summarizing prior literature, not presenting current-paper original results.",
+      "Only current-paper authoritative findings are eligible for final release; externally sourced study results must remain context only."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "ownership_uncertain",
+      "appears_to_summarize_prior_literature",
+      "citation_marker_present",
+      "not_current_paper_finding",
+      "quote_grounded_but_context_misaligned"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Reductions in risk in the group assigned to tight control compared with that assigned to less tight control were 24% in diabetes related endpoints (95% CI 8% to 38%) (P =0.0046), 32% in deaths related to diabetes (6% to 51%) (P =0.019), 44% in strokes (11% to 65%) (P =0.013), and 37% in microvascular end points (11% to 56%) (P =0.0092). 26",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "082b6df5-925c-5ded-a82b-a700d90f1f36",
+    "paper_genre": "follow_up_study",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

@@ -1,0 +1,148 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, with compatible scope/focus and the same core outcome family of glycemic control.",
+      "The left claim states that multiple glucose-lowering agents were used to achieve glycemic goals, while the right claim specifies a more structured intervention/comparator frame by classifying participants into intensive versus less intensive glycemic control using 12-month HbA1c.",
+      "These statements are not directionally incompatible: one describes treatment means used to reach glycemic targets, and the other describes how glycemic control intensity was operationalized.",
+      "Because the right claim adds intervention/comparator and measurement detail rather than opposing the left claim, the best label is REFINE rather than AGREE or INDEPENDENT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention specificity",
+      "comparator frame",
+      "outcome operationalization via HbA1c",
+      "abstraction level",
+      "evidence level"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is intervention-underspecified and reads partly as a descriptive treatment-use statement rather than a direct comparative effect statement.",
+      "Right claim is also primarily about group definition/classification based on achieved HbA1c, which makes exact question alignment somewhat loose despite the formal same-question boundary prior."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [
+          "control"
+        ],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "structured_full_text",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [
+          "intensive"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "A variety of agents (metformin, glimepiride, rosiglitazone, insulin) were used to achieve glycemic goals.[11]",
+    "left_final_claim_id": "68add6b6-6199-595c-b8df-6858f0fcd65a",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "Participants were grouped into intensive or less intensive glycemic control based on their HbA1c at the 12-month follow-up",
+    "right_final_claim_id": "9cbb5054-2019-5973-aa2b-7c3a2bad38c3"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

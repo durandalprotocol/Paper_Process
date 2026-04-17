@@ -1,0 +1,144 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The left claim is primarily a trial-design/randomization statement describing assignment of newly diagnosed type 2 diabetes patients to conventional versus intensive glucose-control therapy, not an effect estimate.",
+      "The right claim addresses a different clinical focus: post hoc subgroup effects of intensive glycemic control on cardiovascular benefit versus harm according to diabetes duration.",
+      "Although both mention intensive glycemic control versus control, the outcome frame and question being answered differ materially: trial allocation/glycemic-control context on the left versus subgroup cardiovascular/safety effect modification on the right.",
+      "The authoritative boundary signals indicate a focus mismatch (left_focus=result, right_focus=safety) with candidate_boundary_mismatch, which supports treating these as not the same clinical question."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "Left claim metadata lists outcomes such as glycemic_control, but the quoted text itself is mainly methodological and does not report comparative outcome direction.",
+      "Right claim text mentions CVD benefit/adverse effect, which is not cleanly aligned with the structured outcome tags."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "structured_full_text",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "safety",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "adverse_events"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "follow_up_study",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Of 5102 patients with newly diagnosed type 2 diabetes, 4209 were randomly assigned to receive either conventional therapy (dietary restriction) or intensive therapy (either sulfonylurea or insulin or, in overweight patients, metformin) for glucose control",
+    "left_final_claim_id": "0672753c-b7ea-503d-b84f-8e74a921fd3d",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:control",
+    "right_claim_text": "Post hoc subgroup analyses further indicated that participants with duration of diabetes <12 years appeared to have a CVD benefit of intensive glycemic control whereas participants with longer duration of diabetes might experience an adverse effect of intensive glycemic control",
+    "right_final_claim_id": "10bd6bfe-95d9-5f83-9183-d508e30536ed"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

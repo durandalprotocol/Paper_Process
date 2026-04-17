@@ -1,0 +1,146 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, and both claims use the same intervention/comparator frame: intensive versus standard/control glycemic management.",
+      "Both claims concern effects of intensive glucose control, but they address different outcome facets: the left claim reports no significant macrovascular/CVD benefit during randomized trial follow-up, while the right claim reports an adverse effect/disadvantage of intensive control with rapid HbA1c reduction, namely weight gain.",
+      "These claims are not directionally incompatible because lack of CVD benefit can coexist with weight gain as a harm; therefore they do not contradict.",
+      "The right claim is narrower and more specific on outcome framing, while the left claim is broader on cardiovascular efficacy; this is better captured as a refinement rather than agreement."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome scope/detail",
+      "study design differs"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Outcome overlap is only partial: the shared frame is intensive glycemic control, but the explicit endpoints differ substantially (macrovascular/CVD vs weight gain).",
+      "Study design framing differs: randomized trial result versus abstracted inference/result statement."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "study design differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "macrovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c",
+          "weight_loss"
+        ],
+        "shared_entities": [
+          "33a5e5d3-52ad-411b-94d3-48e46a5ef2f3"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "claims share the same comparator frame"
+      ],
+      "refinement_axes": [
+        "study design differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "randomized_trial",
+        "notes": [
+          "study design differs"
+        ],
+        "right_study_design": "abstract_inference",
+        "status": "different_study_design"
+      }
+    },
+    "left_claim_text": "Macrovascular disease: In Type 1 DM and Type 2 DM, randomized controlled trials of intensive vs standard glycemic control have not shown a significant reduction in CVD outcomes during the randomized portion of the trials",
+    "left_final_claim_id": "0b18d5f5-4384-5963-9fa2-3d1baa027775",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:control",
+    "right_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include weight gain",
+    "right_final_claim_id": "c4de1bad-6ba7-5fb0-a89f-c591298eba07"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

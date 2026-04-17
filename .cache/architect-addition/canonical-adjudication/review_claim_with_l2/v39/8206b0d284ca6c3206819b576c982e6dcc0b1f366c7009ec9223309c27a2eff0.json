@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement appears in the Introduction and functions as background framing rather than as a reported result of the current paper.",
+      "The sentence includes citation [16] and summarizes an association attributed to prior work, so ownership is external rather than a current-paper authoritative finding.",
+      "Only current-paper primary findings are eligible for ready_for_final release; this claim should be retained only as context."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type=INTRO indicates likely background context",
+      "explicit citation suggests prior-literature summary",
+      "claim ownership is not the current study's primary finding",
+      "wording includes 'might be associated,' adding interpretive/speculative framing"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Interestingly, T 2 DM patients with the greatest HbA1c reduction who switched to insulin treatment encountered the most severe DR progression, demonstrating that a substantial lowering of blood glucose might be associated with a temporarily increased risk of DR progression [16]",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "a7b9b950-3dbf-52cc-8013-c8510e1ac83c",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

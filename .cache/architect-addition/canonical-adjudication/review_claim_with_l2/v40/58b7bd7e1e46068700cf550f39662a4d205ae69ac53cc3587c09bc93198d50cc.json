@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement summarizes results of the ONTARGET trial and is explicitly tied to a citation rather than presented as a novel finding of the current paper.",
+      "The paper appears to be a practice-oriented review/follow-up article, so this claim functions as background evidence used to support discussion, not a current-paper primary finding.",
+      "Allowed final claim roles are limited to primary_finding, and this statement does not qualify as an owned primary finding of the current paper."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "external study summary",
+      "citation-dependent claim",
+      "not current paper finding",
+      "ownership uncertain due to review context"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The combination of the 2 drugs in this population (without congestive heart failure and proteinuric nephropathy), however, did not bring increased benefit (no superiority), but was associated with more adverse events (hypotension, syncope and renal dysfunction).[21]",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "a51c8548-92f6-5d6f-84ed-4424747db7ad",
+    "paper_genre": "follow_up_study",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

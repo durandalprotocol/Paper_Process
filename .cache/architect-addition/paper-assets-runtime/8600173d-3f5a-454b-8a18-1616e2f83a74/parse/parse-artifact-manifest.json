@@ -1,0 +1,40 @@
+{
+  "parse_provider": "mineru",
+  "parse_task_id": null,
+  "parse_batch_id": "dc748d75-31f5-4b1f-ae8f-a2e47577b780",
+  "parse_markdown_ready": true,
+  "parse_structured_ready": true,
+  "bundle_root": "/home/porter/codebase/paper/paper_process/paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru",
+  "result_zip_path": "/home/porter/codebase/paper/paper_process/paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru/result.zip",
+  "workspace_path": "/home/porter/codebase/paper/paper_process/paper-assets/8600173d-3f5a-454b-8a18-1616e2f83a74/parse/mineru",
+  "files": [
+    "51c1bf6d-c870-43f3-9944-3b59052cfca8_content_list.json",
+    "51c1bf6d-c870-43f3-9944-3b59052cfca8_model.json",
+    "51c1bf6d-c870-43f3-9944-3b59052cfca8_origin.pdf",
+    "content_list_v2.json",
+    "full.md",
+    "images/62279bf5ce73394efe77f9aca01e4aafff0ac78127f0f0dd500a73c73183d205.jpg",
+    "images/aa70746b1a5fc30d803adcd8fb8bd7b6f65b4981392c8b317c1d0ccee28d84f4.jpg",
+    "images/c6d6ea02bcd22a7fb331005fb0c2720a0c3e2b3cb67f9438f0b4d6364eb90ba2.jpg",
+    "images/cb063877a962c8bfc9516dc9df50e8fd3d27ad4e96d55d6fc4f04ee1121e0e7c.jpg",
+    "images/d79e9d1135470844e55304946ed337630a3210e5ceb35ad6bb3f63e5e3cb3c23.jpg",
+    "layout.json",
+    "result.zip"
+  ],
+  "structured_files": {
+    "flat_content_lists": [
+      "51c1bf6d-c870-43f3-9944-3b59052cfca8_content_list.json"
+    ],
+    "model_jsons": [
+      "51c1bf6d-c870-43f3-9944-3b59052cfca8_model.json"
+    ],
+    "content_list_v2": "content_list_v2.json",
+    "markdown": "full.md",
+    "images_dir": "images",
+    "layout": "layout.json"
+  },
+  "image_count": 5,
+  "table_object_count": 4,
+  "block_object_count": 140,
+  "manifest_complete": true
+}

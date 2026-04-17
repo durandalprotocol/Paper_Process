@@ -1,0 +1,147 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal_boundary status is candidate_same_question, with compatible intervention framing and no hard-stop mismatch, so the pair should be treated as addressing the same broad clinical question.",
+      "Both claims concern intensive glucose-lowering therapy in patients with type 2 diabetes against a conventional/control frame, but they operate at different levels of specificity and evidentiary abstraction.",
+      "The left claim mainly reports the randomized trial treatment allocation structure for newly diagnosed type 2 diabetes, whereas the right claim gives a higher-level conclusion that cardiovascular effects of intensive glucose lowering remain uncertain.",
+      "These are not directionally incompatible effect claims: the left claim does not assert a cardiovascular benefit or harm, so it does not contradict the right claim's uncertainty statement.",
+      "The claims differ in outcome emphasis and abstraction level, making REFINE more appropriate than AGREE or CONTRADICT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome emphasis",
+      "abstraction level",
+      "comparator frame is partially specified",
+      "claim function/result-context versus synthesized uncertainty statement"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "The left claim is primarily a trial-assignment/context statement rather than a direct effect estimate.",
+      "The right claim text emphasizes cardiovascular/myocardial infarction outcomes, while the structured outcome matching includes glycemic_control; this creates some outcome-label ambiguity.",
+      "Comparator framing is only partially specified across the pair."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "cardiovascular"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "follow_up_study",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "meta_analysis",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Of 5102 patients with newly diagnosed type 2 diabetes, 4209 were randomly assigned to receive either conventional therapy (dietary restriction) or intensive therapy (either sulfonylurea or insulin or, in overweight patients, metformin) for glucose control",
+    "left_final_claim_id": "0672753c-b7ea-503d-b84f-8e74a921fd3d",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes is still unclear",
+    "right_final_claim_id": "407a4724-076c-53e1-83ab-e8e0be3b94cb"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

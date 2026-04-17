@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a general clinical background premise about diabetes management, not an original finding from this paper.",
+      "It does not report study results, comparative evidence, or a paper-specific recommendation supported as an authoritative conclusion.",
+      "Although the quote is grounded in the abstract and owned by the paper text, its function is contextual framing rather than a current-paper primary finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source",
+      "clinical_discussion/review genre",
+      "quoted and provenance-grounded",
+      "not an evidence-bearing current-paper finding",
+      "broad management background statement"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "One of the first steps in the management of patients with type 2 diabetes mellitus is setting glycemic goals",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "9f5e8c92-204e-53c1-9c1e-d06cc79f69c2",
+    "paper_genre": "clinical_discussion",
+    "paper_id": "8429634c-2d46-5fde-9fd0-b550aec3e111",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

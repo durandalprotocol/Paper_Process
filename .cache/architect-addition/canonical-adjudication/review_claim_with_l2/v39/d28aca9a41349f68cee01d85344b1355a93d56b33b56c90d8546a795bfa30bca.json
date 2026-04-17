@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a recommendation/cautionary practice implication rather than a primary finding.",
+      "The paper appears to own the statement, so it remains current_paper rather than context_only.",
+      "This submission only allows primary_finding for final release, so a recommendation cannot be released as final in this form.",
+      "The quoted wording is actionable and inferential ('should be exercised', 'should be planned') rather than a direct measured result."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "section_type is INTRO, which weakens confidence that this is the paper's final authoritative results statement.",
+      "study_design is labeled abstract_inference despite full_text source basis.",
+      "Claim is non-atomic and mixes disease stage context with management advice.",
+      "Evidence is quote-grounded and provenance is present, but the statement is recommendation-level rather than result-level."
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "However, caution should be exercised in pursuing the strategy for severe stage of DR, in which a careful decrease in HbA1c should be planned",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "6d8393d8-8886-5ba7-8bf0-63e6abbc1241",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

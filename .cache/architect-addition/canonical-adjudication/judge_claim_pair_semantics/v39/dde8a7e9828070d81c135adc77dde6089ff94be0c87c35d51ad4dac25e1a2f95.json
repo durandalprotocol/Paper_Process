@@ -1,0 +1,157 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Both claims address the clinical issue of glycemic intensity/HbA1c targeting in diabetes management.",
+      "The left claim is a result-level statement about a harm of intensive glucose control with rapid HbA1c reduction versus standard control: increased risk of hypoglycemia.",
+      "The right claim is a recommendation-level statement setting a less intensive HbA1c goal (7% to 8%) for most patients with type 2 diabetes.",
+      "These are not directly opposing statements; rather, the recommendation is a higher-level clinical guidance that can be informed by the kind of harm described on the left.",
+      "The pair differs in abstraction level, intervention framing, comparator explicitness, and population specification, which supports REFINE rather than AGREE or CONTRADICT."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "claim role differs: result versus recommendation",
+      "focus differs: specific harm finding versus target-setting guidance",
+      "intervention framing differs: explicit intensive control versus implicit HbA1c target strategy",
+      "comparator frame is partially specified",
+      "population scope differs or is more explicit on the right"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "right_claim_intervention_implicit_not_explicit",
+      "right_claim_comparator_unspecified",
+      "left_population_unspecified_while_right_mentions_most_type_2_diabetes_patients"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "claim role differs",
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "recommendation",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs",
+        "claim role differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [
+          "intensive"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [
+          "dc5f254a-bd55-45a1-a86c-dc074988a920"
+        ],
+        "shared_outcomes": [
+          "glycemic_control",
+          "hba1c"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [
+          "claim role differs"
+        ],
+        "right": {
+          "claim_role": "recommendation",
+          "paper_genre": "guideline",
+          "source_scope": "current_paper"
+        },
+        "status": "mismatch"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include risk of hypoglycemia",
+    "left_final_claim_id": "1b9490b8-af1b-527c-9352-1dfa38459789",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "Clinicians should aim to achieve an HbA1c level between 7% and 8% in most patients with type 2 diabetes",
+    "right_final_claim_id": "b94d2979-1d82-5066-949d-c294a31317d5"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

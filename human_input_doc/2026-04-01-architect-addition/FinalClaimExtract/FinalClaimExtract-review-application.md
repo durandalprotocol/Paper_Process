@@ -24,8 +24,8 @@ sub_semantic: ReviewApplication
 `ReviewApplication` 必须把三类事情分开写清：
 
 1. `verdict`：这条 normalized claim 在 review 视角下是 pass / revise / reject  
-2. `transformation_actions`：为了得到 `reviewed_claims_review_application` 版本做过哪些 rewrite / split / backfill / normalize  
-3. `release_status`：review 通过后的对象最终是进入 final release 候选，还是分流到 context 保留层
+2. `transformation_actions`：为了得到 `reviewed_claims_review_application` 版本做过哪些 rewrite / backfill / normalize  
+3. `release_status`：review 通过后的对象当前处于 final 候选还是 context 保留摘要；正式 gate 仍以 `final_release_checks_review_application` 为准
 
 背景引文、guideline context 或 speculative claim 可以被保留，但不得越过 final release gate 直接进入 `final_claims_semantic_deduplication`。
 
@@ -45,8 +45,10 @@ sub_semantic: ReviewApplication
 - `evidence_candidates_wide_recall[]`
 - `cluster_recalls_embedding_cluster_recall[]`
 - `coverage_gaps_embedding_cluster_recall[]`
+- `supplement_extractions_embedding_cluster_recall[]`
 - `cross_source_flags_cross_source_validation[]`
 - `fused_chunks_chunk_fusion[]`
+- 上游对象附带的 `warning_signals[]`
 - `clean_tables_table_structuring[]`
 - `clean_images_image_understanding[]`
 
@@ -119,6 +121,43 @@ sub_semantic: ReviewApplication
   suggested_fix }
 ```
 
+### review_quality_flags_review_application[]
+
+```text
+{ review_id,
+  category,
+  code,
+  detail }
+```
+
+### causal_language_flags_review_application[]
+
+```text
+{ flag_id,
+  review_id,
+  code,
+  detail }
+```
+
+### population_scope_flags_review_application[]
+
+```text
+{ flag_id,
+  review_id,
+  code,
+  detail }
+```
+
+### revision_deltas_review_application[]
+
+```text
+{ delta_id,
+  review_id,
+  before_text,
+  after_text,
+  reason }
+```
+
 ### reviewed_claims_review_application[]
 
 ```text
@@ -127,6 +166,10 @@ sub_semantic: ReviewApplication
   review_id,
   claim_text,
   claim_type,
+  claim_role,
+  source_scope,
+  claim_family_id,
+  granularity_level,
   direction,
   strength,
   sig_flag,
@@ -138,6 +181,8 @@ sub_semantic: ReviewApplication
   populations: [],
   source_papers: [],
   conflict_notes: [],
+  merged_claim_id,
+  raw_claim_ids: [],
   entity_refs: [],
   quality_flags: [] }
 ```
@@ -159,7 +204,8 @@ sub_semantic: ReviewApplication
   exact_quote,
   provenance_refs: [],
   paper_id,
-  quality_flags: [] }
+  quality_flags: [],
+  is_supplementary }
 ```
 
 ### final_release_checks_review_application[]
@@ -172,8 +218,69 @@ sub_semantic: ReviewApplication
   claim_role,
   source_scope,
   ready_for_final,
-  checks: [] }
+  triggered_signal_codes: [],
+  blocking_signal_codes: [],
+  checks: [
+    {
+      name,
+      category,
+      blocking,
+      passed,
+      detail
+    }
+  ] }
 ```
+
+- `checks` 是 final release gate 的结构化判定明细，不允许继续使用裸 `[]` 表示“由实现自行发挥”。
+- `checks[].name` 采用**可扩展但受控**的固定命名：文档给出当前基线枚举；后续允许新增条目，但不得静默改写既有条目的含义。
+- `checks[].blocking=true` 表示该项失败会直接阻断 `ready_for_final`；`blocking=false` 表示该项主要用于审计、消费轨迹与复核说明。
+- `checks[].detail` 只负责解释，不得替代 `passed`；若 detail 明确写出不满足 final 准入，则对应 blocking check 不得仍写成 `passed=true`。
+- `triggered_signal_codes` 用于记录本条 claim 在审批时命中的全部上游 `warning_signals.signal_code`。
+- `blocking_signal_codes` 用于记录其中被审批层实际作为 final 阻断依据使用的 signal code；它是 `triggered_signal_codes` 的子集，不允许凭空生成未在上游出现的 code。
+
+#### `final_release_checks_review_application.checks[]` 当前基线枚举
+
+以下为当前实现已经稳定产出的 gate check 名单；后续可以增补，但不得省略或改名重用已有语义。
+
+| check name | category | 默认语义 | 默认 blocking |
+|---|---|---|---|
+| `l2_review_completed` | review_status | L2 review 已完成并形成可消费裁决 | 是 |
+| `has_evidence` | evidence | 已绑定正式 evidence | 是 |
+| `provenance_available` | evidence | evidence / claim 具备 provenance 回链 | 是 |
+| `exact_quote_available` | evidence | 具备 exact quote 或等价精确引句能力 | 是 |
+| `source_scope_current_paper` | ownership | 语义归属为当前论文 | 是 |
+| `ownership_current_paper` | ownership | ownership 复核未命中 context / external / uncertain | 是 |
+| `claim_role_allowed` | semantic_role | 当前 `claim_role` 落在 paper profile 允许进入 final 的角色集合内 | 是 |
+| `paper_primary_evidence_mode_ready_for_final` | evidence_mode | 当前论文证据模式允许 authoritative final 放行 | 是 |
+| `claim_evidence_level_not_abstract_only` | evidence_mode | 该 claim 的 evidence level 不落入禁止直接 final 的 abstract-only 阻断态 | 是 |
+| `claim_role_is_final_semantic_role` | semantic_role | claim role 属于 final 允许的语义角色层 | 是 |
+| `topic_relevance_ready` | relevance | 未命中 topic drift / topic irrelevant 阻断 | 是 |
+| `final_scope_not_contextual` | ownership | 未被 final gate 判定为应留在 context 层 | 是 |
+| `needs_recall_false` | recall | 当前对象不需要额外 recall 才能安全放行 | 是 |
+| `claim_atomic` | atomicity | claim 已满足原子性与可发布性要求 | 是 |
+| `split_lineage_present_when_needed` | lineage | 若发生 split / atomization，则 lineage 完整 | 是 |
+| `cluster_recalls_consumed` | audit_trace | review 已显式消费 cluster recall 辅助输入 | 否 |
+| `coverage_gaps_consumed` | audit_trace | review 已显式消费 coverage gap 辅助输入 | 否 |
+| `cross_source_flags_consumed` | audit_trace | review 已显式消费 cross-source flags | 否 |
+| `fused_chunks_consumed` | audit_trace | review 已显式消费 fused chunk 主输入 | 否 |
+| `clean_tables_or_images_available` | audit_trace | 需要时已具备 table / image 旁路消费能力 | 否 |
+
+- 若后续新增新的 blocking check，必须同时更新本文档与 [PSQL-Schema-Registry.md](../PSQL-Schema-Registry.md)，并在审计中显式说明新增理由。
+- `ready_for_final=true` 的最低要求是：所有 `blocking=true` 的 check 都 `passed=true`；任何 `blocking=true` 项失败时，只允许进入 `context_claims_reference_context` 或 blocked 路径，不得写入 authoritative `final_claims_semantic_deduplication`。
+- `ReviewApplication` 必须显式消费上游 `warning_signals`，不得把这些风险静默丢失在 review 过程中。
+
+#### 当前 runs 驱动的重点 `signal_code` 基线
+
+以下 signal codes 均来自近期真实 runs，审批层必须重点处理：
+
+| signal_family | 真实 signal codes |
+|---|---|
+| `ownership_scope` | `ownership_context_blocked` / `not_current_paper_scope` / `not_current_paper_finding` / `not_current_paper_primary_finding` / `ownership_uncertain` / `heuristic_context_scope` / `external_study_summary` / `possible_external_literature_summary` / `review_or_contextual_summary` / `intro_section_background` / `intro_section_background_context` |
+| `claim_role_release` | `claim_role_blocked:recommendation` / `claim_role_blocked:cited_background` / `not_a_primary_finding` / `role_mismatch_with_primary_finding` / `interpretive_practice_implication` / `not_direct_outcome_result` |
+| `evidence_traceability` | `paper_evidence_mode:abstract_only` / `abstract_only_source` / `claim_abstract_only` / `provenance_needs_recall` / `provenance_mismatch_with_excerpt` / `cross_source_review_required` / `cross_source_flag_present` / `multisource_context_available` |
+| `content_integrity` | `boilerplate_contamination` / `fragmentary_quote` / `garbled_quote` / `incomplete_statement` / `weak_claim_integrity` / `needs_full_statement_recall` / `section_type_intro` |
+| `merge_integrity` | `merge_unresolved:no_publishable_anchor` / `merge_unresolved:heterogeneous_focus` / `non_atomic_claim` |
+| `topic_or_document_context` | `topic_drift_risk:blood_pressure_context` / `guideline_paper` / `guideline_recommendation` / `derived_from_review_of_other_guidelines` / `review_article_context` / `paper_title_suggests_review_or_commentary` |
 
 ### context_claims_reference_context[]
 
@@ -211,7 +318,7 @@ sub_semantic: ReviewApplication
 ## 数据流
 
 ```text
-normalized_claims_claim_normalization + paper_profiles_document_typing + evidence_candidates_wide_recall + cluster_recalls_embedding_cluster_recall + coverage_gaps_embedding_cluster_recall + fused_chunks_chunk_fusion
+normalized_claims_claim_normalization + paper_profiles_document_typing + evidence_candidates_wide_recall + cluster_recalls_embedding_cluster_recall + coverage_gaps_embedding_cluster_recall + supplement_extractions_embedding_cluster_recall + fused_chunks_chunk_fusion
   -> L2 review（必要时旁路回到 `clean_tables_table_structuring / clean_images_image_understanding / cross_source_flags_cross_source_validation`）
   -> review_results_review_application + review_notes_review_application
   -> reviewed_claims_review_application + reviewed_evidences_review_application
@@ -225,9 +332,12 @@ normalized_claims_claim_normalization + paper_profiles_document_typing + evidenc
 
 - `verdict=reject`：不得产生 `reviewed_claims_review_application`，更不得进入 `final_claims_semantic_deduplication / context_claims_reference_context`。
 - `verdict=pass/revise`：可以产生 `reviewed_claims_review_application`，但仍需经过 `final_release_checks_review_application`。
+- `final_release_checks_review_application.ready_for_final` 必须由 blocking checks 的通过情况决定，不得把 detail 里的说明文字当作“虽有问题但仍可放行”的补充注释。
 - cited background / guideline context / mixed speculative content：允许保留为 `context_claims_reference_context`，但不得进入 authoritative `final_claims_semantic_deduplication` 集合。
 - 当前论文的 method / objective / hypothesis / statistical plan 是否能进入 final，取决于 `paper_genre` 对允许角色集合的约束。
 - `needs_recall=true` 或证据回链不足时，不得把对象标记为 ready for final。
+- 上游 `warning_signals.blocking_candidate=true` 的对象，不得被静默忽略；必须在本模块被明确处理为：转成 `blocking_signal_codes`、降级为 advisory 并写明原因、或通过补证据/改写消解并留痕。
+- 近期真实 runs 中已反复出现的 `boilerplate_contamination / fragmentary_quote / not_a_primary_finding / external_study_summary / paper_evidence_mode:abstract_only / topic_drift_risk:blood_pressure_context / merge_unresolved:*` 等 signals，必须在本模块有显式 disposition，不得只留在 `quality_flags`。
 
 ## 数据库写入
 
@@ -236,6 +346,10 @@ normalized_claims_claim_normalization + paper_profiles_document_typing + evidenc
 ### 主表
 - `review_recalls_review_application`
 - `review_results_review_application`
+- `review_quality_flags_review_application`
+- `causal_language_flags_review_application`
+- `population_scope_flags_review_application`
+- `revision_deltas_review_application`
 - `review_notes_review_application`
 - `reviewed_claims_review_application`
 - `reviewed_evidences_review_application`

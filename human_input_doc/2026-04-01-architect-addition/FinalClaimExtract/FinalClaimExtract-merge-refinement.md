@@ -46,16 +46,34 @@ sub_semantic: MergeRefinement
 ### merged_claims_merge_refinement[]
 
 ```text
-{ merged_claim_id, run_id,
+{ merged_claim_id, run_id, paper_id,
   source_raw_claim_ids: [],
   merged_claim_text,
   claim_type,
   direction,
+  evidence_level,
   sig_flag,
   evidence_refs: [],
   merge_reason,
+  warning_signals: [],
   quality_flags: [] }
 ```
+
+### merged_claim_sources_merge_refinement[]
+
+```text
+{ merged_claim_id,
+  source_type,
+  source_id,
+  source_role,
+  note }
+```
+
+- `MergeRefinement` 可以为归并后的对象补充 merge 风险 `warning_signals`，但不得在本模块直接决定 final/context 去向。
+- 当前真实 runs 已稳定出现的 `MergeRefinement` 基线 signals 包括：
+  - `merge_unresolved:no_publishable_anchor`
+  - `merge_unresolved:heterogeneous_focus`
+  - `non_atomic_claim`
 
 ## 数据流
 
@@ -71,9 +89,11 @@ intra_clusters_embedding_cluster_recall + raw_claims_wide_recall + evidence_cand
 
 ### 主表
 - `merged_claims_merge_refinement`
+- `merged_claim_sources_merge_refinement`
 
 ### 建议关键列
-- `merged_claims_merge_refinement(merged_claim_id, run_id, source_raw_claim_ids, merged_claim_text, claim_type, direction, sig_flag, evidence_refs, merge_reason)`
+- `merged_claims_merge_refinement(merged_claim_id, run_id, paper_id, source_raw_claim_ids, merged_claim_text, claim_type, direction, evidence_level, sig_flag, evidence_refs, merge_reason, warning_signals)`
+- `merged_claim_sources_merge_refinement(merged_claim_id, source_type, source_id, source_role, note)`
 
 ## 幂等设计
 
@@ -84,6 +104,7 @@ intra_clusters_embedding_cluster_recall + raw_claims_wide_recall + evidence_cand
 
 - 某 cluster 无法 merge：标记 `merge_unresolved` 并停止输出统一 merge 结果，不得把未确认 cluster 写成单条完成 claim
 - recall 补充材料不足：该 merge 单元保持未完成状态，不得强行编造统一说法
+- 命中 `merge_unresolved:*` 或 `non_atomic_claim` 时，应写入 `warning_signals` 并原样传给 `ClaimNormalization / ReviewApplication`；不得把 unresolved merge 伪装成普通已完成 merged claim
 
 ## 下游消费者
 
@@ -95,6 +116,7 @@ intra_clusters_embedding_cluster_recall + raw_claims_wide_recall + evidence_cand
 - merge 后文本必须更清晰，不是更模糊
 - 不得把相互矛盾或条件不同的 claims 粗暴揉成一句话
 - merge 后仍必须保留 source_raw_claim_ids 与 evidence_refs
+- merge 风险必须显式保留为 `warning_signals`，不得只留在自由文本 `merge_reason` 中
 
 ## authority 来源
 
@@ -108,14 +130,13 @@ intra_clusters_embedding_cluster_recall + raw_claims_wide_recall + evidence_cand
 
 ## 幂等键细化
 
-- `merged_claims_merge_refinement` 建议逻辑唯一键：`(run_id, cross_cluster_id)`。
-- `merged_claim_sources_merge_refinement` 用 `(merged_claim_id, raw_claim_id)` 保证来源边唯一。
-- `merged_statistics` 建议按 `(run_id, merged_claim_id, value, context, source_type, source_id)` 去重。
-- `entity_registry_claim_links_claim_normalization` 或等价的实体-claim 关联层，必须使用稳定 `registry_id / normalized_claim_id` 约束防止重复关联。
+- `merged_claims_merge_refinement` 建议逻辑唯一键：`(run_id, stable_source_raw_claim_signature)`。
+- `merged_claim_sources_merge_refinement` 建议逻辑唯一键：`(merged_claim_id, source_type, source_id, source_role)`。
+- 若 merge 规则变化导致 source 集合或 merge reason 改变，应整体重写该 merged claim 及其 source 链，不得只局部补丁某一条来源边。
 
 ## 恢复语义细化
 
 - EmbeddingClusterRecall cluster 成员变化后，对应 `merged_claims_merge_refinement` 必须整体重建。
-- merged claim 重建时，相关 evidence 候选 / entity registry 关联也要跟着失效并重写，不能沿用旧 merged_claim_id 的子对象。
+- merged claim 重建时，相关 source 链与下游 normalization 结果也要跟着失效并重写，不能沿用旧 `merged_claim_id` 的子对象。
 
 

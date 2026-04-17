@@ -1,0 +1,153 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Both claims address the effect of intensive glucose-lowering/glycemic control on cardiovascular outcomes in type 2 diabetes, so they concern the same underlying clinical question despite different framing.",
+      "The left claim gives a post hoc subgroup-dependent result: possible cardiovascular benefit with diabetes duration under 12 years and possible harm with longer duration.",
+      "The right claim gives a higher-level summary that the overall cardiovascular effect of intensive treatment remains uncertain, especially for myocardial infarction.",
+      "These are not directly incompatible: subgroup-heterogeneous effects can contribute to an overall conclusion of uncertainty.",
+      "The left claim is more conditioned and specific than the right claim, differing by subgroup conditioning, outcome framing, and abstraction level."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "population/conditioning details (duration of diabetes <12 years vs longer duration)",
+      "abstraction level (subgroup-specific finding vs overall uncertainty statement)",
+      "outcome specificity (cardiovascular benefit/adverse effect vs overall cardiovascular events and myocardial infarction emphasis)",
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left claim is based on post hoc subgroup analysis and uses tentative language ('appeared', 'might'), which limits definitiveness.",
+      "Right claim is a broad uncertainty statement rather than a directional efficacy/harm estimate.",
+      "Comparator is not fully aligned in the payload, though both imply intensive treatment versus less intensive/control management."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "structured_full_text",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "quoted_result",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "safety",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "result",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "adverse_events"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "cardiovascular"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "meta_analysis",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Post hoc subgroup analyses further indicated that participants with duration of diabetes <12 years appeared to have a CVD benefit of intensive glycemic control whereas participants with longer duration of diabetes might experience an adverse effect of intensive glycemic control",
+    "left_final_claim_id": "10bd6bfe-95d9-5f83-9183-d508e30536ed",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes is still unclear",
+    "right_final_claim_id": "407a4724-076c-53e1-83ab-e8e0be3b94cb"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is an authoritative recommendation made by the current paper, which is a guidance statement from the American College of Physicians.",
+      "The claim is supported by abstract-grounded evidence with provenance and an exact quote present.",
+      "Abstract-only status does not negate current-paper ownership for a guideline recommendation when the recommendation is presented as the paper's own statement."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "guideline_recommendation",
+      "derived_via_guideline_review"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "recommendation"
+    ],
+    "claim_text": "Treatment goals should be based on a discussion of the benefits and harms of specific levels of glycemic control with the patient",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "bf2beb90-97c1-5eb9-a8c5-1c9a633fdbec",
+    "paper_genre": "guideline",
+    "paper_id": "e660ad12-125e-551d-9b1d-cef76404f7d2",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

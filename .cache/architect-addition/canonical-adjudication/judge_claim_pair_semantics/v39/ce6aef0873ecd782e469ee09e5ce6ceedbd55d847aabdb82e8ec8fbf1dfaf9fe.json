@@ -1,0 +1,138 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The left claim is an effect estimate/inference: intensive glycemic control may confer cardiovascular benefit in participants with diabetes duration under 12 years and possible harm in those with longer duration.",
+      "The right claim is a study classification/method statement: participants were assigned to intensive versus less intensive glycemic control groups according to 12-month HbA1c.",
+      "These claims do not address the same clinical question because the left asks about outcome effects of treatment intensity, while the right describes how exposure groups were defined rather than reporting outcome effects.",
+      "The formal boundary marks a focus mismatch, and that mismatch is substantive here rather than a mere abstraction-level difference."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "Outcome tagging overlap on glycemic control may create superficial similarity, but the right claim is primarily about exposure grouping rather than treatment effect."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [
+          "control"
+        ],
+        "status": "same_comparator"
+      },
+      "evidence_level": {
+        "left_evidence_level": "structured_full_text",
+        "notes": [],
+        "right_evidence_level": "structured_full_text",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "safety",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "result",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "adverse_events"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Post hoc subgroup analyses further indicated that participants with duration of diabetes <12 years appeared to have a CVD benefit of intensive glycemic control whereas participants with longer duration of diabetes might experience an adverse effect of intensive glycemic control",
+    "left_final_claim_id": "10bd6bfe-95d9-5f83-9183-d508e30536ed",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:intensive|comparator:control",
+    "right_claim_text": "Participants were grouped into intensive or less intensive glycemic control based on their HbA1c at the 12-month follow-up",
+    "right_final_claim_id": "9cbb5054-2019-5973-aa2b-7c3a2bad38c3"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as this paper's own quantitative result/conclusion from the meta-analysis, not as external background or guideline context.",
+      "The claim is grounded in the abstract and appears to report a paper-specific estimated effect size related to MACE reduction under a specified HbA1c reduction scenario.",
+      "Current-paper abstract conclusions/findings may be released as authoritative findings when ownership and evidentiary grounding are clear, even without full text."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source basis",
+      "modeled/conditional estimate rather than directly observed trial outcome",
+      "wording should preserve the hypothetical condition ('if all cardiovascular outcome trials had achieved a 0.9% glycated hemoglobin reduction')",
+      "meta-analysis finding with limited full-text verification"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "Accordingly, the reduction of MACE expected if all cardiovascular outcome trials had achieved a 0.9% glycated hemoglobin reduction would have been 33%",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "580afff7-5449-5051-9d19-2ff75209589a",
+    "paper_genre": "meta_analysis",
+    "paper_id": "93cae255-bbaa-50c4-9d0e-0cb386911a58",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "randomized_trial"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

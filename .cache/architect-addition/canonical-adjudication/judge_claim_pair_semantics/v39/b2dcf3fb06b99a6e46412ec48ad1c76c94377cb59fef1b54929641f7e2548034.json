@@ -1,0 +1,150 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, and there is no clear hard mismatch that would justify overriding that prior.",
+      "Both claims sit within the diabetes glycemic-management question family: the right claim discusses setting glycemic goals in type 2 diabetes management, while the left claim evaluates an intensive glycemic-control strategy against standard control.",
+      "The left claim is a narrower empirical result about whether intensive glycemic control reduces macrovascular/CVD outcomes in randomized trials; the right claim is a broader management statement and does not assert the same outcome effect.",
+      "Because the right claim is more general and underspecified, and the left claim adds comparator, trial-design, and outcome-detail constraints, the relationship is best treated as refinement rather than agreement or contradiction.",
+      "There is no direct incompatibility: saying glycemic goals should be set does not conflict with evidence that intensive control did not significantly reduce CVD outcomes during randomized follow-up."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "comparator frame is partially specified",
+      "study design differs",
+      "intervention specificity",
+      "outcome scope",
+      "abstraction level"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "right_claim_is_generic_management_statement",
+      "right_claim_lacks_explicit_intervention_and_comparator",
+      "shared_question_boundary_depends_on_authoritative_formal_boundary"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "study design differs"
+    ],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [
+          "intensive"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "macrovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "study design differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "randomized_trial",
+        "notes": [
+          "study design differs"
+        ],
+        "right_study_design": "abstract_inference",
+        "status": "different_study_design"
+      }
+    },
+    "left_claim_text": "Macrovascular disease: In Type 1 DM and Type 2 DM, randomized controlled trials of intensive vs standard glycemic control have not shown a significant reduction in CVD outcomes during the randomized portion of the trials",
+    "left_final_claim_id": "0b18d5f5-4384-5963-9fa2-3d1baa027775",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "One of the first steps in the management of patients with type 2 diabetes mellitus is setting glycemic goals",
+    "right_final_claim_id": "38156377-76d8-572b-b98c-0213d2659586"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

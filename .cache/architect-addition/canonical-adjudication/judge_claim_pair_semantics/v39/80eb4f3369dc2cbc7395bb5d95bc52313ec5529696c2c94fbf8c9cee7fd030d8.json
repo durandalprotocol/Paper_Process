@@ -1,0 +1,147 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The formal boundary marks this pair as candidate_same_question, and both claims concern glucose-lowering/glycemic control in type 2 diabetes and downstream clinical outcomes.",
+      "The claims are not directly incompatible: one reports reduced mortality after sustained glycemic control in newly diagnosed patients, while the other states that the effect of intensive glucose lowering on cardiovascular events, especially myocardial infarction, remains uncertain.",
+      "Mortality and cardiovascular events are related but not identical outcome scopes, so uncertainty about cardiovascular event reduction does not negate a mortality benefit claim.",
+      "The right claim specifies an intensive treatment frame, whereas the left claim is broader/less explicit about the intervention and emphasizes long-term sustained control over ten years.",
+      "The left claim is conditioned on newly diagnosed patients and long-term follow-up, which further narrows it relative to the broader uncertainty statement on cardiovascular outcomes."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention specification",
+      "outcome scope",
+      "population/timing context",
+      "comparator frame is partially specified"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "left intervention is underspecified relative to right intensive glucose-lowering treatment",
+      "outcome scopes only partially overlap: mortality vs cardiovascular events/myocardial infarction",
+      "left population/time context is more specific: newly diagnosed patients with ten-year sustained control"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [
+          "intensive"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "mortality"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "cardiovascular"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "meta_analysis",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "In summary, these results indicate that a sustained period of glycemic control over ten years in newly diagnosed patients with T 2 DM has a long-term benefit in reducing mortality",
+    "left_final_claim_id": "213126c8-ede3-5d27-900c-17ba2bdc77db",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes is still unclear",
+    "right_final_claim_id": "407a4724-076c-53e1-83ab-e8e0be3b94cb"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

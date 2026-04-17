@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement summarizes results from the VADT trial rather than this paper's own primary finding.",
+      "The paper title and excerpt indicate a review/context-setting discussion of intensive glucose control and cardiovascular outcomes, making ownership of the finding external to the current paper.",
+      "Only current-paper authoritative findings should be released as ready_for_final; external trial summaries must remain context_only."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "ownership_uncertain",
+      "external_study_summary",
+      "not_current_paper_finding",
+      "review_article_context"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "After a median follow-up of 6.5 years, there was no significant difference in the first occurrence of any cardiovascular event (composite of stroke, death from cardiovascular causes, chronic heart failure, surgery for vascular disease, inoperable coronary disease, amputation for ischemic gangrene) between the intensive (achieved HbA1c 6.9%) and standard (HbA1c 8.4%) groups (HR in the intensive group 0.88, 95% CI 0.74 to 1.05)",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "a6585d53-6421-5c88-92a2-fbe901339c21",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

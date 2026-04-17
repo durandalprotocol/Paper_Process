@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "method_design",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement describes trial enrollment and random assignment, which is study design/methodology rather than a results-based primary finding.",
+      "Only current-paper authoritative findings are eligible for final release in this task; methods content is not ready for final.",
+      "The claim is clearly attributable to the current paper's abstract, so ownership is current_paper, but its role is not an authoritative finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source",
+      "claim role mislabeled as primary_finding",
+      "methods/design statement rather than outcome finding"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Of 5102 patients with newly diagnosed type 2 diabetes, 4209 were randomly assigned to receive either conventional therapy (dietary restriction) or intensive therapy (either sulfonylurea or insulin or, in overweight patients, metformin) for glucose control",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "abd69454-23cc-55ad-830e-a5431fb8974b",
+    "paper_genre": "follow_up_study",
+    "paper_id": "69d8acf6-9651-520e-8898-32d07c975706",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

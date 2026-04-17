@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "speculative_implication",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is future-oriented and interpretive rather than a current-paper primary finding.",
+      "It appears in the introduction as background/commentary, not as a reported study result.",
+      "The claim is explicitly supported by citation [33] and discusses an editorial perspective, so ownership is external/contextual rather than this paper's own authoritative evidence-based finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "intro_section_context",
+      "externally_anchored_to_citation",
+      "not_current_paper_primary_finding",
+      "future_or_speculative_wording",
+      "non_atomic_claim"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In the future, therefore, doctors will have to appreciate that improvement of risk factor levels or other intermediate outcomes may not necessarily predict its effect on individual patient outcomes.[33]",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "fc05a8f9-2594-578d-8ff6-2e8e55017b6e",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

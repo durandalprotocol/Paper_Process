@@ -31,6 +31,8 @@ sub_semantic: FinalReportAssembly
 - `comparison_matrix_comparison_matrix_building[]`
 - `controversy_reports_controversy_report_writing[]`
 - `confidence_scores_confidence_propagation[]`
+- `context_claims_reference_context[]`
+- `context_evidences_reference_context[]`
 - `final_evidences_semantic_deduplication[]`
 
 ## 核心任务
@@ -38,7 +40,7 @@ sub_semantic: FinalReportAssembly
 1. 生成报告总体摘要
 2. 按 aggregate confidence 排列论点簇
 3. 嵌入 comparison matrix 视角
-4. 插入 controversy 专题
+4. 插入 controversy 专题，并把 context 对象放入背景/比较/补充段
 5. 拼装成唯一正式 `final_reports_final_report_assembly`
 6. 导出 `final_report.txt` 作为渲染副本（如需要）
 
@@ -59,7 +61,7 @@ sub_semantic: FinalReportAssembly
 ## 数据流
 
 ```text
-claim_clusters_claim_cluster_building + cluster_details_representative_claim_writing + comparison_matrix_comparison_matrix_building + controversy_reports_controversy_report_writing
+claim_clusters_claim_cluster_building + cluster_details_representative_claim_writing + comparison_matrix_comparison_matrix_building + controversy_reports_controversy_report_writing + context_claims_reference_context + context_evidences_reference_context
   -> code assembly + L2 summary writing
   -> final_reports_final_report_assembly
 ```
@@ -96,6 +98,7 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 
 - 如果某个子模块结果缺失，报告必须失败退出或写为 `report_status=failed|blocked|incomplete`，不得输出替代性成功报告
 - 不允许在缺少 cluster/matrix/controversy 的情况下伪装完整 final report
+- 不允许把 `context_claims_reference_context` 包装成当前论文 authoritative final 结论；context 只能进入背景、比较、引文或补充说明段
 
 ## 下游消费者
 
@@ -108,6 +111,7 @@ claim_clusters_claim_cluster_building + cluster_details_representative_claim_wri
 - `final_reports_final_report_assembly` 必须可读且可回链
 - 报告中的每个主要结论都能追到 claim / evidence / paper
 - 报告失败或未完成状态必须公开暴露，不允许静默缺失
+- 主结论层必须忠实对应 `final_claims_semantic_deduplication`；若使用 `context_claims_reference_context / context_evidences_reference_context`，必须在语气、归属和结构位置上与 final 结论显式区分
 
 ## authority 来源
 

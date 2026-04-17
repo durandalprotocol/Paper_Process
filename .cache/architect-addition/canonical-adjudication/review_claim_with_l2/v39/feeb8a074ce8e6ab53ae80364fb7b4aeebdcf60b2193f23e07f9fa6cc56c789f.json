@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "This is the paper's own guidance recommendation for clinicians, not a background summary of external studies.",
+      "The claim is supported by abstract-grounded quoted text with provenance present.",
+      "Guideline recommendations from the current paper are eligible for final release even when the source basis is abstract only."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "guideline_paper",
+      "quoted_recommendation",
+      "provider_tier_quote_grounded",
+      "cross_source_flag_present"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "recommendation"
+    ],
+    "claim_text": "Clinicians should consider deintensifying pharmacologic therapy in patients with type 2 diabetes who achieve HbA1c levels less than 6.5%",
+    "claim_type": "finding",
+    "direction": "contradictory",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "bb6cc27d-6d42-5771-a8ff-450dadbcbdc9",
+    "paper_genre": "guideline",
+    "paper_id": "e017e074-98a9-51ba-80d4-0d8c2db7908b",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

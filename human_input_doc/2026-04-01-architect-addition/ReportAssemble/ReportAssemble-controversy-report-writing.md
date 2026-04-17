@@ -77,7 +77,7 @@ cross_paper_relations_cross_paper_relation_judgement + cluster_details_represent
 
 ## 幂等设计
 
-- 唯一键建议：`(run_id, cluster_id, stable_controversy_signature)`
+- 唯一键建议：`(run_id, cluster_id)`
 - 重跑时覆盖旧 controversy narrative
 
 ## 失败处理与恢复
@@ -108,7 +108,7 @@ cross_paper_relations_cross_paper_relation_judgement + cluster_details_represent
 
 ## 幂等键细化
 
-- `controversy_reports_controversy_report_writing`: 可按 `(run_id, relation_id)` 保证一条 cross-paper contradiction 只有一个当前 controversy narrative。
+- `controversy_reports_controversy_report_writing`: `(run_id, cluster_id)`，保证同一争议簇只有一个当前 controversy narrative。
 - 若严重度或 explanation 重算，应 update 当前记录，不生成重复 controversy。
 
 ## 恢复语义细化

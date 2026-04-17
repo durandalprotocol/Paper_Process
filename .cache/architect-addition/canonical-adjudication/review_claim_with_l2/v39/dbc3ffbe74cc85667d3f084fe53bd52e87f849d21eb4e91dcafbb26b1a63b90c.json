@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a current-paper abstract conclusion/result reporting the study's own 10-year follow-up findings.",
+      "It is a primary finding, which is an allowed final claim role.",
+      "The claim is supported by quoted numerical results and P values in the abstract, providing direct evidence and provenance.",
+      "Despite abstract-only availability, this remains the paper's own authoritative finding rather than background or external context."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source",
+      "quoted_result support",
+      "non-atomic multi-endpoint claim",
+      "follow-up study result"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In the sulfonylurea-insulin group, relative reductions in risk persisted at 10 years for any diabetes-related end point (9%, P=0.04) and microvascular disease (24%, P=0.001), and risk reductions for myocardial infarction (15%, P=0.01) and death from any cause (13%, P=0.007) emerged over time, as more events occurred",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "b7c75ae9-107b-51a1-a475-8480c50a3a12",
+    "paper_genre": "follow_up_study",
+    "paper_id": "69d8acf6-9651-520e-8898-32d07c975706",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

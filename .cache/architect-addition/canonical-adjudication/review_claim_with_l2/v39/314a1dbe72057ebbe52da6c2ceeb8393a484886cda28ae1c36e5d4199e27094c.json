@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented as the paper's own result using first-person language ('we found').",
+      "It reports a substantive comparative outcome from the current meta-analysis rather than background, methods, or external guideline context.",
+      "Evidence and provenance are present as an abstract-grounded quoted result from the current paper."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only source basis",
+      "composite/non-atomic claim with two linked findings",
+      "full-text details unavailable for deeper verification"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "In addition, we found no greater protective effect of enhanced glucose control with HbA1c reduction of more than 0.5%, and no difference in the incidence of adverse events compared with HbA1c reduction of less than 0.5%",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "2d01ee8c-74ef-59bb-8631-a882c0036348",
+    "paper_genre": "meta_analysis",
+    "paper_id": "4df1867e-f677-5bb2-b52a-73523ffa27d6",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -28,7 +28,7 @@ sub_semantic: NaturalLanguageRubric
 
 ### 0.1 review 裁决与 release 分流必须分离
 
-`verdict`、`transformation_actions`、`release_status/final_release_checks` 必须表达三个不同层面的信息：review 是否通过、review 中做过什么动作、以及该对象能否进入 final 正式集合。三者不得混写、代写、互相偷换。任何把 `verdict=pass` 直接当作“可以进入 final”的实现或结果，都视为架构失败。
+`verdict`、`transformation_actions`、`final_release_checks` 必须表达三个不同层面的信息：review 是否通过、review 中做过什么动作、以及该对象能否进入 final 正式集合。三者不得混写、代写、互相偷换。`release_status` 若保留，只能作为辅助摘要，不得替代正式 gate。任何把 `verdict=pass` 直接当作“可以进入 final”的实现或结果，都视为架构失败。
 
 验收方式：抽取一批 `review_results_review_application`、`reviewed_claims_review_application`、`final_release_checks_review_application` 联合检查。若发现有对象缺少 final gate 轨迹、或仅靠 verdict 就进入 `final_claims_semantic_deduplication`，则该条不通过。
 

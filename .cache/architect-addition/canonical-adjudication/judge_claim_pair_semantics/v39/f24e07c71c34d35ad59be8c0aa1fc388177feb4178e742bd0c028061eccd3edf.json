@@ -1,0 +1,148 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "formal_boundary marks this pair as candidate_same_question, and both claims concern glucose-lowering/glycemic control in type 2 diabetes with cardiovascular-related hard outcomes",
+      "the left claim gives a more specific result: in patients with longstanding T2DM and recognized CVD, near-normal glycemic control does not reduce mortality",
+      "the right claim is broader and more cautious, stating that intensive glucose lowering has uncertain effects on cardiovascular events, especially myocardial infarction",
+      "these are not directly incompatible because they differ in outcome focus (mortality vs cardiovascular events/MI) and in scope/population specificity; a null mortality result in a high-risk subgroup can coexist with broader uncertainty about cardiovascular event outcomes",
+      "because the claims address the same general clinical question but at different levels of conditioning and outcome granularity, REFINE is more appropriate than AGREE or CONTRADICT"
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "outcome specificity",
+      "population scope",
+      "intervention explicitness",
+      "comparator frame is partially specified"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "left intervention is implicit/underspecified relative to the right's explicit intensive glucose-lowering framing",
+      "outcome overlap is partial rather than exact",
+      "left population appears narrower and higher-risk than the right claim's broader T2DM population"
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified"
+    ],
+    "direction_pair": [
+      "mixed",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [
+          "intensive"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "mortality"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "cardiovascular"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "meta_analysis",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "In patients with established T 2 DM (8 to 10 or more years) and recognized CVD, however, glycemic control to normal or near-normal levels does not reduce mortality",
+    "left_final_claim_id": "2e2105ee-137a-5941-ba6e-e1b858f282fa",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "The effect of intensive glucose-lowering treatment on the risk of cardiovascular events in type 2 diabetes remains uncertain, especially the effect on the occurrence of myocardial infarction in patients with type 2 diabetes is still unclear",
+    "right_final_claim_id": "407a4724-076c-53e1-83ab-e8e0be3b94cb"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The quoted numerical results are presented with a citation marker ('14'), indicating they are attributed to a prior study rather than reported as this paper's own primary finding.",
+      "The paper title and genre suggest a practice-oriented review/follow-up discussion, so this statement is best treated as cited background/context, not an authoritative current-paper result.",
+      "Only current-paper authoritative findings are eligible for ready_for_final release; external study summaries must remain context_only."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "external-study-summary",
+      "not-current-paper-finding",
+      "abstract_inference",
+      "non-atomic-claim",
+      "cross-source-signal-present"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The relative risk of death from CVD was reduced by 18% (211 [3.8%] active vs 257 [4.6%] placebo; 0.82, 0.68–0.98, P =0.03) and death from any cause was reduced by 14% (408 [7.3%] active vs 471 [8.5%] placebo; 0.86, 0.75 to 0.98, P =0.03). 14",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "1b6c3f0b-072d-51b7-81ee-15b1969361af",
+    "paper_genre": "follow_up_study",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v40"
+}

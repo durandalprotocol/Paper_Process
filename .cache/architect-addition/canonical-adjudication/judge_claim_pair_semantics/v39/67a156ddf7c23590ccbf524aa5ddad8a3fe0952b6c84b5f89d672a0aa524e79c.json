@@ -1,0 +1,143 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The claims do not address the same clinical question because their primary outcomes are materially different: the left claim is about weight gain as a disadvantage of intensive glucose control, while the right claim is about diabetes-related endpoints and all-cause mortality.",
+      "The comparator structures also differ: the left explicitly compares intensive control with a standard control protocol, whereas the right compares metformin with intensive therapy using sulfonylurea or insulin.",
+      "The formal boundary marks a candidate boundary mismatch with a hard stop of outcome not formally aligned, which outweighs the shared mention of 'intensive'.",
+      "Both are result statements in clinical research, but the overlap is too generic at the intervention label level to treat them as the same question."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "comparator frame is partially specified",
+      "outcome mismatch"
+    ],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "Intervention naming overlaps via 'intensive', but this is insufficient to establish the same question given the outcome and comparator mismatch.",
+      "Population details are unspecified in both claims, but this does not resolve the core mismatch in question focus."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "outcome not formally aligned"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [
+          "control"
+        ],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [
+        "outcome not formally aligned"
+      ],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "intensive"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "glycemic_control",
+          "hba1c",
+          "weight_loss"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "mortality"
+        ],
+        "shared_entities": [
+          "9e765437-26e7-47d9-8ba6-79a3d6fd9f7a"
+        ],
+        "shared_outcomes": [],
+        "status": "entity_aligned_without_formal_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include weight gain",
+    "left_final_claim_id": "c4de1bad-6ba7-5fb0-a89f-c591298eba07",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:unspecified_outcome|intervention:intensive|comparator:unspecified_comparator",
+    "right_claim_text": "Metformin also had a greater effect upon any diabetes-related endpoint and all-cause mortality than intensive therapy with a sulfonylurea or insulin (P =0.003)",
+    "right_final_claim_id": "ed6b9204-cdca-5f97-bb36-b444d645d08d"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

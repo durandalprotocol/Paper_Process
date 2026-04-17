@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement summarizes established cardiovascular risk-reduction strategies rather than reporting a finding produced by this paper.",
+      "The claim is explicitly supported by cited external references ([3,4]) and aligns with guideline-style background/context.",
+      "It is not a current-paper primary finding suitable for final authoritative release.",
+      "The claim is also non-atomic because it combines aspirin, statins, blood pressure lowering, and a combined-benefit implication in one statement."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "external_reference_supported",
+      "not_current_paper_finding",
+      "guideline_or_background_context",
+      "non_atomic_claim"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "There is clear evidence that aspirin, statins and the targeted lowering of BP are each associated with substantial reductions in cardiovascular risk in patients with T 2 DM; there may be even greater benefit when these reductions are achieved together.[3,4]",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "cited_background",
+    "heuristic_source_scope": "context_only",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "01bbeed7-05f9-5fa9-a391-0605b9794f8d",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

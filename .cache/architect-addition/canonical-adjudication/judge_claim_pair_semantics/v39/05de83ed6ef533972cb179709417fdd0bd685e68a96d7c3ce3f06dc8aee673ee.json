@@ -1,0 +1,155 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The left claim asks whether near-normal glycemic targets should be used in a specific subgroup of younger patients with recent-onset type 2 diabetes and minimal complications to prevent future complications.",
+      "The right claim reports that various single risk factor interventions, including but not limited to hyperglycemia treatment, have beneficial effects on long-term outcomes; it is a broader statement about multiple intervention domains rather than specifically about near-normal glycemic targets.",
+      "There is a clear intervention-frame mismatch: the left is specifically about glycemic target intensity, while the right aggregates hyperglycemia, hypertension, dyslipidemia, procoagulation, microalbuminuria, and existing cardiovascular disorder interventions.",
+      "There is also an outcome-frame mismatch: the left emphasizes preventing diabetes complications broadly over many years, whereas the right emphasizes long-term outcome/cardiovascular benefit in a broader multifactorial risk context.",
+      "The formal boundary indicates candidate_boundary_mismatch with hard stops on claim focus and outcome alignment, and the payload does not provide enough direct overlap to override that mismatch."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "intervention scope",
+      "outcome framing",
+      "population specificity",
+      "study design",
+      "claim role"
+    ],
+    "relation": "INDEPENDENT",
+    "same_question": false,
+    "uncertainty_flags": [
+      "Both claims involve risk-factor targeting in type 2 diabetes and long-term vascular outcomes, creating some thematic overlap.",
+      "The right claim includes hyperglycemia among its intervention targets, so a narrower reading could partially intersect with the left claim, but the claim as stated is too broad to treat as the same clinical question."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "claim role differs",
+      "comparator frame is partially specified",
+      "outcome not formally aligned",
+      "study design differs"
+    ],
+    "direction_pair": [
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "recommendation",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "result",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs",
+        "claim role differs",
+        "outcome not formally aligned"
+      ],
+      "intervention": {
+        "left_only_interventions": [],
+        "left_only_therapy_classes": [],
+        "notes": [],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [
+          "target"
+        ],
+        "shared_therapy_classes": [],
+        "status": "same_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "glycemic_control",
+          "macrovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "cardiovascular"
+        ],
+        "shared_entities": [
+          "cac645cd-d9ab-443a-b0ff-1071cdca3dda"
+        ],
+        "shared_outcomes": [],
+        "status": "entity_aligned_without_formal_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "study design differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "recommendation",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "notes": [
+          "claim role differs"
+        ],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "mismatch"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [
+          "study design differs"
+        ],
+        "right_study_design": "randomized_trial",
+        "status": "different_study_design"
+      }
+    },
+    "left_claim_text": "The limited available evidence suggests that near-normal glycemic targets should be the standard for younger patients with relatively recent onset of type 2 diabetes mellitus and little or no micro- or macrovascular complications, with the aim of preventing complications over the many years of life",
+    "left_final_claim_id": "12d90a65-a640-5d84-b5b8-f67064b3c72c",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:unspecified_outcome|intervention:target|comparator:unspecified_comparator",
+    "right_claim_text": "A number of recent single risk factor intervention trials targeting hyperglycemia, hypertension, dyslipidemia, procoagulation, microalbuminuria, and existing cardiovascular disorders have shown major beneficial effects on long-term outcome",
+    "right_final_claim_id": "6f87d6fb-5a0a-532d-93d1-33e26c4bea9f"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

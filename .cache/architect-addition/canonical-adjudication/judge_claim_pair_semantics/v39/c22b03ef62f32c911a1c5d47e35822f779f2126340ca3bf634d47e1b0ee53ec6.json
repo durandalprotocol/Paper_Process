@@ -1,0 +1,147 @@
+{
+  "adjudication": {
+    "contradiction_type": "intervention_frame_conflict",
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The authoritative formal boundary marks this pair as candidate_same_question, with compatible scope/focus and the same outcome family of glycemic control.",
+      "Both claims address how intensively/rapidly blood glucose should be lowered in diabetic patients to manage long-term complications, so they fall within the same clinical question boundary despite one claim being more explicit about HbA1c target.",
+      "The left claim endorses a relatively moderate glycemic target (~7% HbA1c) in a high-risk context, especially cautioning when aggressive pharmacologic therapy is considered.",
+      "The right claim recommends lowering blood glucose as soon as possible to reduce long-term diabetes-related complications, implying a more aggressive/intensive glycemic-lowering approach.",
+      "Given same_question=true and the direction pair includes contradictory vs supportive, the claims are best labeled CONTRADICT rather than REFINE."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "population/context specificity",
+      "intervention explicitness",
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "relation": "CONTRADICT",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Right claim does not specify an exact HbA1c target, so the degree of aggressiveness is inferred from 'lower blood glucose levels as soon as possible'.",
+      "Left claim explicitly references a high-risk population, while the right claim specifies patients with vision impairment due to diabetic retinopathy; population overlap is plausible but not exact."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "comparator frame is partially specified",
+      "evidence level differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "supportive"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "structured_full_text",
+        "notes": [
+          "evidence level differs"
+        ],
+        "right_evidence_level": "quoted_result",
+        "status": "different_evidence_level"
+      },
+      "focus": {
+        "left_focus": "result",
+        "notes": [],
+        "right_focus": "result",
+        "status": "compatible"
+      },
+      "hard_stops": [],
+      "intervention": {
+        "left_only_interventions": [
+          "target"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "one claim lacks explicit intervention"
+        ],
+        "right_only_interventions": [],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "one_side_underspecified"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "hba1c"
+        ],
+        "notes": [],
+        "right_only_outcomes": [],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [
+        "one claim lacks explicit intervention",
+        "claim pair stays inside the same formal question boundary",
+        "comparator is not explicit enough to narrow the question further"
+      ],
+      "refinement_axes": [
+        "comparator frame is partially specified",
+        "evidence level differs"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "notes": [],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "compatible"
+      },
+      "status": "candidate_same_question",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "A target HbA1c level of approximately 7% may be appropriate in this high-risk population, especially when the use of aggressive pharmacologic therapy is under consideration",
+    "left_final_claim_id": "7e476283-491f-5d15-9890-10e9f2767d02",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "Diabetic patients with vision impairment due to DR are suggested to lower blood glucose levels as soon as possible, as this is anticipated to alleviate diabetes-related complications in the long term [12]",
+    "right_final_claim_id": "833bba93-5a82-5668-a6dd-e39b51b7a550"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

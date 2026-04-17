@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "cited_background",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is presented in a clinical discussion/review context and appears to summarize the broader evidence base rather than report a current-paper original finding.",
+      "The claim bundles multiple harms (severe hypoglycemia, polypharmacy, side effects, cost), making ownership and evidentiary support for each component less certain.",
+      "Abstract-only provenance preserves that the paper states this, but does not establish it as a current-paper authoritative result suitable for final release."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "clinical_discussion_genre",
+      "external_evidence_summary",
+      "ownership_uncertain",
+      "non_atomic_claim"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "Intensive glycemic control does, however, increase the risk of severe hypoglycemia and incurs additional burden by way of polypharmacy, side effects, and cost",
+    "claim_type": "finding",
+    "direction": "contradictory",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "5613b306-ca32-57b3-a496-e445d8643565",
+    "paper_genre": "clinical_discussion",
+    "paper_id": "2797114f-b780-50f8-8cdd-3ef4364b4dd0",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

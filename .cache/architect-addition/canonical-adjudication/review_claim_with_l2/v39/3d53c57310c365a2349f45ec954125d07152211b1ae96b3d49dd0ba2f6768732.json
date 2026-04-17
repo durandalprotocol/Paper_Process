@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "method_design",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement describes how participants were classified into comparison groups, which is a study design/analysis setup detail rather than an authoritative study finding.",
+      "Although located in the Results section, it does not report an outcome effect, association, or recommendation from the paper.",
+      "Only current-paper primary findings are eligible for ready_for_final release here, and this claim does not meet that role."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "Claim is descriptive of grouping criteria rather than an outcome finding.",
+      "Evidence and provenance appear sufficient from the quoted full-text Results excerpt.",
+      "Study design metadata is somewhat uncertain (listed as abstract_inference despite full-text basis), but ownership of the statement remains current paper."
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Participants were grouped into intensive or less intensive glycemic control based on their HbA1c at the 12-month follow-up",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "50c56e82-483f-5192-b4db-ce477cb58280",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

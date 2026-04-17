@@ -1,0 +1,58 @@
+{
+  "adjudication": {
+    "claim_role": "speculative_implication",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a forward-looking policy/speculative implication about incentives for developers, not a primary finding supported by study results.",
+      "It does not report a direct cardiovascular or glucose-control outcome from the paper and is therefore not an authoritative current-paper finding eligible for final release.",
+      "Although the quote is present in the abstract and provenance is clear, the content is commentary rather than evidence-backed study results or a recommendation."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_statement",
+      "non_authoritative_claim_type",
+      "not_primary_finding",
+      "atomized_from_merged_claim"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "The promulgation of those strategies that are shown to be effective will serve as an incentive for drug and device developers to provide not just about how a drug or device affects intermediate outcomes.[33]",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "speculative_implication",
+    "heuristic_source_scope": "context_only",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "64bd5629-7367-516b-8f49-9a48b66c3a85",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

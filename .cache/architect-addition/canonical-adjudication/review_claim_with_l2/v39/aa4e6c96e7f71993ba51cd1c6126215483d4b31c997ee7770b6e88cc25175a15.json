@@ -1,0 +1,61 @@
+{
+  "adjudication": {
+    "claim_role": "guideline_context",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The quoted text is not a current-paper primary finding; it combines management guidance about stricter lipid/BP targets with a speculative explanation for excess mortality attributed to cited sources.",
+      "The statement is fused and non-atomic, mixing guideline-style context and speculation rather than a single authoritative result from this paper.",
+      "Risk flags indicate topic drift/ownership uncertainty around blood pressure, so it cannot be released as a current-paper authoritative claim.",
+      "Only primary findings are eligible for final release here, and this text does not qualify."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "non_atomic_claim",
+      "mixed_claim_types",
+      "external_citation_dependence",
+      "ownership_uncertain",
+      "topic_drift",
+      "not_current_paper_finding"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Also, identification and aggressive treatment of associated cardiovascular risk factors, with more stringent target levels for lipids and blood pressure (BP) than those recommended for the general population.[5] (Continued) It is unclear whether the glycemia between the treatment groups or the different profile of medications utilized to achieve the glycemic levels was responsible for the excess mortality.[5,9]",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "50db44cb-ca3f-52ee-8819-b6029244f40d",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

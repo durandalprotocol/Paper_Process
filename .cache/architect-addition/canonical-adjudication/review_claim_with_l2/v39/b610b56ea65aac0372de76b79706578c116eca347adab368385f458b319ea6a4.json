@@ -1,0 +1,61 @@
+{
+  "adjudication": {
+    "claim_role": "speculative_implication",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The submitted text is not a single current-paper authoritative finding; it fuses a management recommendation about lipids/BP with a speculative statement about causes of excess mortality.",
+      "The recommendation appears tied to cited material and broader clinical context rather than a clearly owned finding from this paper.",
+      "The statement about whether glycemia differences or medication profile caused excess mortality is explicitly speculative, not an established study result.",
+      "Risk flags indicate topic drift/ownership uncertainty around blood pressure and cardiovascular risk factor management, so it cannot be released as a current-paper final finding."
+    ],
+    "model_role": "L2",
+    "needs_recall": true,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "non_atomic_fused_claim",
+      "ownership_uncertain",
+      "contains_speculation",
+      "includes_cited_background_or_context",
+      "topic_drift_blood_pressure",
+      "not_allowed_final_role_primary_finding"
+    ],
+    "release_status": "blocked_not_ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "Also identification and aggressive treatment of associated cardiovascular risk factors, with more stringent target levels for lipids and blood pressure (BP) than those recommended for the general population.[5] (Continued) Whether differences in glycemia between the treatment groups or the different profile of medications utilized to achieve glycemic levels was responsible for the excess mortality.[5,9]",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "969fa074-817a-5c1d-8775-39cfbda4620e",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

@@ -51,7 +51,7 @@ outputs:
 - `*_model.json`
 - `images/`
 
-以上对象共同构成由 `paper_parses_mineru_structured_extraction` 与 `parse_bundles_mineru_structured_extraction` 索引的正式 parse 大对象资产。其中 `content_list_v2.json` 负责阅读顺序骨架，`*_content_list.json` 负责扁平对账与补充索引，`layout.json` 负责 block / line / span provenance，`*_model.json` 负责表图 caption / footnote / ref_text 补丁，`full.md` 仅作为渲染与回查辅助层。数据库仍是唯一正式转递源；任何后续阶段都必须先通过正式对象定位该资产，再读取资产内容，且不得再把 `full.md` 当成唯一主消费面。
+以上对象共同构成由 `paper_parses_mineru_structured_extraction` 与 `parse_bundles_mineru_structured_extraction` 索引的正式 parse 大对象资产。其中 `content_list_v2.json` 负责阅读顺序骨架，`*_content_list.json` 负责扁平对账与补充索引，`layout.json` 负责 block / line / span provenance，`*_model.json` 负责表图 caption / footnote / ref_text 补丁，`full.md` 仅作为渲染与回查辅助层。数据库仍是唯一正式转递源；任何后续阶段都必须先通过正式对象定位该资产，再读取资产内容，且不得再把 `full.md` 当成唯一主消费面；`full.md` 缺失也不得被解释为结构化 authority 必然失败。
 
 ### MinerU 初始产物原则
 - MinerU 的正式初始产物目录形态以 `paper-assets/{paper_id}/parse/mineru/` 为准。
@@ -82,6 +82,7 @@ outputs:
 | 303 | StructuredPreprocess + ChunkFusion | [StructuredPreprocess/StructuredPreprocess-chunk-fusion.md](./StructuredPreprocess/StructuredPreprocess-chunk-fusion.md) | 统一分块融合 |
 | 304 | StructuredPreprocess + CrossSourceValidation | [StructuredPreprocess/StructuredPreprocess-cross-source-validation.md](./StructuredPreprocess/StructuredPreprocess-cross-source-validation.md) | 跨源校验 |
 | 400 | FinalClaimExtract + Index | [FinalClaimExtract/index.md](./FinalClaimExtract/index.md) | 最终论点提取总控 |
+| 400a | FinalClaimExtract + DocumentTyping | [FinalClaimExtract/FinalClaimExtract-document-typing.md](./FinalClaimExtract/FinalClaimExtract-document-typing.md) | 论文级文档类型判定 |
 | 401a | FinalClaimExtract + WideRecall | [FinalClaimExtract/FinalClaimExtract-wide-recall.md](./FinalClaimExtract/FinalClaimExtract-wide-recall.md) | 宽口径召回 |
 | 401b | FinalClaimExtract + EmbeddingClusterRecall | [FinalClaimExtract/FinalClaimExtract-embedding-cluster-recall.md](./FinalClaimExtract/FinalClaimExtract-embedding-cluster-recall.md) | 向量聚类召回 |
 | 402 | FinalClaimExtract + MergeRefinement | [FinalClaimExtract/FinalClaimExtract-merge-refinement.md](./FinalClaimExtract/FinalClaimExtract-merge-refinement.md) | 归并精炼 |
@@ -110,6 +111,8 @@ PaperIntake
   -> FinalClaimExtract
   -> ClaimRelationBuild
   -> ReportAssemble
+FinalClaimExtract
+  -> ReportAssemble（通过 `context_claims_reference_context / context_evidences_reference_context` 提供背景/引文保留层）
 ClaimRelationBuild
   -> FinalClaimExtract（通过 `feedback_tasks_feedback_orchestration` 定向回流）
 ```

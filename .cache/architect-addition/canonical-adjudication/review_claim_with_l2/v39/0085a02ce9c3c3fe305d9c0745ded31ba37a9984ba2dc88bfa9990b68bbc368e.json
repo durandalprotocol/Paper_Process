@@ -1,0 +1,60 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "This is the paper's own results statement from the abstract, so ownership is current_paper.",
+      "The claim is a primary finding reporting comparative outcomes from the meta-analysis rather than background, methods, or external guidance.",
+      "Evidence and provenance are sufficient for release because the claim is quote-grounded and explicitly attributed to the study results.",
+      "Abstract-only sourcing does not preclude release for a current-paper authoritative finding; uncertainty is captured in quality flags."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "meta_analysis",
+      "compound_claim",
+      "subgroup_condition_present"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "The results showed no benefits of intensive glycemic control on macrovascular and microvascular complications (P>0.1), but a higher rate of severe hypoglycemia (P<0.00001) in the intensive control group when the target HbA1c level was <7.0%",
+    "claim_type": "finding",
+    "direction": "supportive",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "0125576f-8c8f-566a-b12c-f10408003bc5",
+    "paper_genre": "meta_analysis",
+    "paper_id": "97748a74-08f9-55e1-bdc7-f26d99964df7",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

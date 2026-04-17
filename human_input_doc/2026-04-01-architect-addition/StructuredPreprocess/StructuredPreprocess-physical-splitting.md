@@ -27,7 +27,7 @@ sub_semantic: PhysicalSplitting
 - 被数据库索引的正式 parse 大对象资产根目录：`paper-assets/{paper_id}/parse/mineru/`
 - bundle 内文件：`content_list_v2.json`、`*_content_list.json`、`layout.json`、`*_model.json`、`full.md`
 - bundle 内图像目录：`images/`
-- paper 级元信息：`paper_id`, `run_id`, `is_abstract_only`
+- paper 级元信息：`paper_id`, `run_id`, `source_basis`
 
 ## 输入对象
 
@@ -37,7 +37,7 @@ InputPaperBundle
     content_list_v2_path, flat_content_list_paths[],
     layout_path, model_paths[],
     full_md_path, images_path,
-    is_abstract_only }
+    source_basis }
 ```
 
 ## 核心任务
@@ -49,6 +49,8 @@ InputPaperBundle
 5. 融合 table body / caption / footnote / image_source，形成 `canonical_table_bundles_physical_splitting[]`
 6. 融合 image body / caption / footnote / image_path，形成 `canonical_image_bundles_physical_splitting[]`
 7. 建立统一 `block_index_physical_splitting`，记录 canonical 对象顺序、位置、所属 paper 与多源 provenance
+
+- `PhysicalSplitting` 只读取上游正式 `source_basis` 作为 abstract/full-text 事实来源，不再单独引入 `is_abstract_only` 之类局部字段名。
 
 ## 输出对象
 

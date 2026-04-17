@@ -93,6 +93,7 @@ papers_paper_retrieval + run_paper_links_paper_retrieval
 - 同一篇 paper 若已存在 `full_text_ready` 内容，不得被更差的 `abstract_only` 静默覆盖
 - 若本轮重新成功下载 PDF，可把 `abstract_only_ready` 升级为 `full_text_ready`
 - `run_paper_links_paper_retrieval` 中 `(run_id, paper_id)` 记录必须同步回写 `source_basis/content_status`
+- `source_basis` 是后续 `paper_primary_evidence_mode` 判断的正式上游事实源，不得由下游阶段绕过或自行重命名为新的 abstract/full-text 主字段
 
 ## 失败处理与恢复
 

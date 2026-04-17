@@ -1,0 +1,31 @@
+{
+  "adjudication": {
+    "quality_flags": [
+      "representative_generation_failed",
+      "representative_provider_error:representative provider returned non-scientific claim"
+    ],
+    "representative_claim": null,
+    "selected_final_claim_id": null
+  },
+  "identity": {
+    "anchor_claim_id": "a2018a6a-6ee4-5c23-a0de-1affc81cbd64",
+    "anchor_claim_text": "This prospective cohort study demonstrates that intensive glycemic control was not associated with DR changes in T 2 DM patients in the short term",
+    "cluster_type": "single_paper",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signatures": [],
+    "stable_member_signature": "8351d9c2-9298-5109-9939-9c5e85024178|primary_finding|current_paper|mixed|this prospective cohort study demonstrates that intensive glycemic control was not associated with dr changes in t 2 dm patients in the short term",
+    "top_claims": [
+      {
+        "claim_role": "primary_finding",
+        "claim_text": "This prospective cohort study demonstrates that intensive glycemic control was not associated with DR changes in T 2 DM patients in the short term",
+        "direction": "mixed",
+        "final_claim_id": "a2018a6a-6ee4-5c23-a0de-1affc81cbd64",
+        "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+        "source_scope": "current_paper"
+      }
+    ]
+  },
+  "namespace": "representative_claim_writing",
+  "version": "v39"
+}

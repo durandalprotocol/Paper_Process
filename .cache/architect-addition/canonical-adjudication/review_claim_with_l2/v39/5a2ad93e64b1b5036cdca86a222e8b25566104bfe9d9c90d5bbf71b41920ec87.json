@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "primary_finding",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a direct current-paper abstract result reporting persistent significant risk reductions in the metformin group.",
+      "The claim is an authoritative primary finding, matching the allowed final claim role.",
+      "Evidence and provenance are present, including an exact quote grounded in the abstract."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only",
+      "follow_up_study",
+      "quoted_result"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In the metformin group, significant risk reductions persisted for any diabetes-related end point (21%, P=0.01), myocardial infarction (33%, P=0.005), and death from any cause (27%, P=0.002)",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "92b3ac72-9ccb-5658-8fbb-95fe1502c9dd",
+    "paper_genre": "follow_up_study",
+    "paper_id": "69d8acf6-9651-520e-8898-32d07c975706",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

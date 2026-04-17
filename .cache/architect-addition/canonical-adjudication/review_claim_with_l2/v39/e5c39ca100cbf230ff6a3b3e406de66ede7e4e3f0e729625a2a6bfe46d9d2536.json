@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is the paper's own concluding recommendation in the abstract, not external background or guideline context.",
+      "It is supported by preceding abstract evidence summarizing limited benefits and harms of intensive glycemic control, making it an evidence-based recommendation rather than a mere hypothesis or objective.",
+      "Current-paper ownership is clear despite abstract-only access."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "abstract_only_source",
+      "clinical_discussion_genre",
+      "recommendation_inference_from_abstract_conclusion",
+      "non_atomic_claim"
+    ],
+    "release_status": "ready_for_final",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "current_paper",
+    "transformation_actions": [],
+    "verdict": "pass"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding",
+      "recommendation"
+    ],
+    "claim_text": "Therefore, delivering evidence-based, patient-centered care to people with type 2 diabetes requires a paradigm shift and departure from the predominantly glucocentric view of diabetes management",
+    "claim_type": "finding",
+    "direction": "mixed",
+    "evidence_level": "quoted_result",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "cb37275d-26cf-5969-a619-ac2bf6018a31",
+    "paper_genre": "clinical_discussion",
+    "paper_id": "2797114f-b780-50f8-8cdd-3ef4364b4dd0",
+    "paper_primary_evidence_mode": "abstract_only",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

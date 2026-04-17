@@ -21,6 +21,7 @@ outputs:
 
 ## 本阶段包含的文档
 
+- `FinalClaimExtract + DocumentTyping` → [FinalClaimExtract-document-typing.md](./FinalClaimExtract-document-typing.md)
 - `FinalClaimExtract + WideRecall` → [FinalClaimExtract-wide-recall.md](./FinalClaimExtract-wide-recall.md)
 - `FinalClaimExtract + EmbeddingClusterRecall` → [FinalClaimExtract-embedding-cluster-recall.md](./FinalClaimExtract-embedding-cluster-recall.md)
 - `FinalClaimExtract + MergeRefinement` → [FinalClaimExtract-merge-refinement.md](./FinalClaimExtract-merge-refinement.md)
@@ -30,6 +31,7 @@ outputs:
 
 ## 阶段职责
 
+- 先建立 `paper_profiles_document_typing`，给 final release gate 提供论文级语义约束
 - 宽口径召回高价值 claim/evidence/entity
 - 主消费 `fused_chunks_chunk_fusion`，旁路消费 `clean_tables_table_structuring / clean_images_image_understanding` provenance
 - 用向量聚类与 coverage gap 回补漏召回

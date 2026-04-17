@@ -1,0 +1,57 @@
+{
+  "adjudication": {
+    "claim_role": "guideline_context",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement summarizes ADA guideline thresholds rather than a finding produced by this study.",
+      "It is external guideline/contextual material, not a current-paper primary finding or recommendation supported as this paper's own authoritative conclusion.",
+      "Only current-paper authoritative findings are eligible for final release here, and this claim does not meet that ownership requirement."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "external_guideline_context",
+      "not_current_paper_finding",
+      "section_role_mismatch_results_contains_background"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "reject"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "According to the most recent blood glucose control guidelines, the American Diabetes Association’s (ADA) “Standards of Care in Diabetes” [9], an HbA1c target of less than 7% was considered intensive glycemic control, while an HbA1c target of 7% or higher was considered less intensive glycemic control",
+    "claim_type": "recommendation",
+    "direction": "contradictory",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "primary_finding",
+    "heuristic_source_scope": "context_only",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "9a36b84d-5c39-53c6-aab1-6bed5ab48971",
+    "paper_genre": "clinical_research",
+    "paper_id": "8351d9c2-9298-5109-9939-9c5e85024178",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}

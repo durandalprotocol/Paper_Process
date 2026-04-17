@@ -1,0 +1,159 @@
+{
+  "adjudication": {
+    "contradiction_type": null,
+    "decision_source": "provider_l2_semantic_judgement",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "Both claims address the clinical question of tighter/intensive glycemic control versus less intensive standard control in type 2 diabetes.",
+      "The left claim is a recommendation favoring near-normal glycemic targets for a specific subgroup: younger patients with recent-onset disease and minimal complications, with the goal of long-term complication prevention.",
+      "The right claim is a result statement about a disadvantage of intensive glucose control with rapid HbA1c reduction: increased hospitalization compared with standard control.",
+      "These claims are not directly incompatible because the right claim describes a harm/disadvantage under a particular intensive-control framing, while the left claim recommends tighter targets only in a selected population and for long-term benefit considerations.",
+      "The pair therefore matches at the same broad clinical question but differs in intervention framing, comparator explicitness, population conditioning, and outcome emphasis, which is better captured as refinement rather than contradiction."
+    ],
+    "judgement_status": "completed",
+    "model_role": "L2",
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "refinement_axes": [
+      "population",
+      "intervention framing",
+      "outcome emphasis",
+      "comparator specification",
+      "claim role/abstraction level"
+    ],
+    "relation": "REFINE",
+    "same_question": true,
+    "uncertainty_flags": [
+      "Left intervention is framed as 'near-normal glycemic targets' while right is framed as 'intensive glucose control with rapid reduction of HbA1c'; overlap is strong but not exact.",
+      "Left claim is a guideline-style recommendation and right claim is an empirical finding, so the abstraction levels differ.",
+      "The right claim focuses on hospitalization harm, whereas the left emphasizes long-term prevention of complications."
+    ]
+  },
+  "identity": {
+    "difference_reasons": [
+      "claim focus differs",
+      "claim role differs",
+      "comparator frame is partially specified",
+      "intervention frame differs"
+    ],
+    "direction_pair": [
+      "contradictory",
+      "mixed"
+    ],
+    "formal_boundary": {
+      "comparator": {
+        "left_only_comparators": [],
+        "notes": [],
+        "right_only_comparators": [
+          "control"
+        ],
+        "shared_comparators": [],
+        "status": "comparator_unspecified"
+      },
+      "evidence_level": {
+        "left_evidence_level": "quoted_result",
+        "notes": [],
+        "right_evidence_level": "quoted_result",
+        "status": "same_evidence_level"
+      },
+      "focus": {
+        "left_focus": "recommendation",
+        "notes": [
+          "claim focus differs"
+        ],
+        "right_focus": "result",
+        "status": "mismatch"
+      },
+      "hard_stops": [
+        "claim focus differs",
+        "claim role differs",
+        "intervention frame differs"
+      ],
+      "intervention": {
+        "left_only_interventions": [
+          "target"
+        ],
+        "left_only_therapy_classes": [],
+        "notes": [
+          "intervention frame differs"
+        ],
+        "right_only_interventions": [
+          "intensive"
+        ],
+        "right_only_therapy_classes": [],
+        "shared_interventions": [],
+        "shared_therapy_classes": [],
+        "status": "different_intervention"
+      },
+      "outcome": {
+        "left_only_outcomes": [
+          "macrovascular"
+        ],
+        "notes": [],
+        "right_only_outcomes": [
+          "hba1c",
+          "weight_loss"
+        ],
+        "shared_entities": [],
+        "shared_outcomes": [
+          "glycemic_control"
+        ],
+        "status": "same_outcome"
+      },
+      "population": {
+        "left_only_populations": [],
+        "notes": [],
+        "right_only_populations": [],
+        "shared_populations": [],
+        "status": "population_unspecified"
+      },
+      "reasons": [],
+      "refinement_axes": [
+        "comparator frame is partially specified"
+      ],
+      "scope": {
+        "left": {
+          "claim_role": "recommendation",
+          "paper_genre": "clinical_discussion",
+          "source_scope": "current_paper"
+        },
+        "notes": [
+          "claim role differs"
+        ],
+        "right": {
+          "claim_role": "primary_finding",
+          "paper_genre": "clinical_research",
+          "source_scope": "current_paper"
+        },
+        "status": "mismatch"
+      },
+      "status": "candidate_boundary_mismatch",
+      "study_design": {
+        "left_study_design": "abstract_inference",
+        "notes": [],
+        "right_study_design": "abstract_inference",
+        "status": "same_study_design"
+      }
+    },
+    "left_claim_text": "The limited available evidence suggests that near-normal glycemic targets should be the standard for younger patients with relatively recent onset of type 2 diabetes mellitus and little or no micro- or macrovascular complications, with the aim of preventing complications over the many years of life",
+    "left_final_claim_id": "12d90a65-a640-5d84-b5b8-f67064b3c72c",
+    "model": "gpt-5.4-L",
+    "provider": "opus5",
+    "question_signature": "outcome:glycemic_control|intervention:different_intervention_boundary|comparator:unspecified_comparator",
+    "right_claim_text": "Compared with the standard control protocol, the disadvantages of intensive glucose control with rapid reduction of HbA1c include an increased rate of hospitalization [12]",
+    "right_final_claim_id": "65aabeb5-efec-57a6-8218-bcf8f24c98a1"
+  },
+  "namespace": "judge_claim_pair_semantics",
+  "version": "v39"
+}

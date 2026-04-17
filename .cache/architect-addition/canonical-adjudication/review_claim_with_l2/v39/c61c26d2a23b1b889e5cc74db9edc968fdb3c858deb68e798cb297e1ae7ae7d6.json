@@ -1,0 +1,59 @@
+{
+  "adjudication": {
+    "claim_role": "recommendation",
+    "failure_reason": "",
+    "judgement_reasons": [
+      "The statement is a practice recommendation rather than a primary finding.",
+      "The paper title and quoted conclusion indicate a review/synthesis that moves practice based on prior evidence, not a newly reported study result from this paper.",
+      "The excerpt explicitly grounds the recommendation in subgroup analyses and evidence from named trials, so the claim is better treated as context derived from cited literature.",
+      "Only current-paper authoritative findings are eligible for final release here, and this claim does not meet that role."
+    ],
+    "model_role": "L2",
+    "needs_recall": false,
+    "provider_route": {
+      "available": true,
+      "config_source": "server_env_or_repo_credentials",
+      "mode": "live-l2-json",
+      "model": "gpt-5.4-L",
+      "provider": "opus5",
+      "provider_tier": "L2",
+      "reason": "",
+      "request_mode": "chat.completions",
+      "request_path": "/chat/completions",
+      "sdk_family": "openai-compatible",
+      "status": "ready"
+    },
+    "quality_flags": [
+      "Review-style conclusion rather than original trial result",
+      "Recommendation not in allowed_final_claim_roles for this release",
+      "Cites/supports recommendation with external trials (DCCT, UKPDS, ADVANCE)",
+      "Study_design metadata is abstract_inference despite full-text source basis"
+    ],
+    "release_status": "context_only",
+    "review_status": "completed",
+    "rewritten_claim_text": "",
+    "source_scope": "context_only",
+    "transformation_actions": [],
+    "verdict": "revise"
+  },
+  "identity": {
+    "allowed_final_claim_roles": [
+      "primary_finding"
+    ],
+    "claim_text": "In conclusion, BP targets should be aimed to be as low as possible in patients with T 2 DM",
+    "claim_type": "recommendation",
+    "direction": "mixed",
+    "evidence_level": "structured_full_text",
+    "heuristic_claim_role": "recommendation",
+    "heuristic_source_scope": "current_paper",
+    "model": "gpt-5.4-L",
+    "normalized_claim_id": "95b4110e-2e74-5fab-ac71-e274786e4cce",
+    "paper_genre": "clinical_research",
+    "paper_id": "1295a321-0c8c-5965-b4ea-2ba48b01dd4c",
+    "paper_primary_evidence_mode": "structured_full_text",
+    "provider": "opus5",
+    "study_design": "abstract_inference"
+  },
+  "namespace": "review_claim_with_l2",
+  "version": "v39"
+}
