@@ -85,15 +85,16 @@ def build_final_release_gate(
     coverage_gaps_consumed: bool,
     support_context_consumed: bool,
 ) -> dict[str, Any]:
+    upstream_signal_codes = warning_signal_codes(candidate.get("upstream_warning_signals") or [])
     gate_quality_flags = dedupe_list(
         [
-            *warning_signal_codes(candidate.get("upstream_warning_signals") or []),
+            *upstream_signal_codes,
             *list(candidate.get("candidate_flags") or []),
             *list(blocking_authoritative_flags),
             *(["needs_recall"] if needs_recall else []),
         ]
     )
-    triggered_signal_codes = normalize_signal_codes(
+    derived_signal_codes = normalize_signal_codes(
         flags=gate_quality_flags,
         notes=ownership_notes
         + [
@@ -102,6 +103,7 @@ def build_final_release_gate(
         ],
         claim_text=str(candidate.get("normalized", {}).get("claim_text") or ""),
     )
+    triggered_signal_codes = dedupe_list([*upstream_signal_codes, *derived_signal_codes])
     blocking_signal_codes = dedupe_list(
         [
             signal_code

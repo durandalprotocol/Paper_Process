@@ -167,8 +167,8 @@ def warning_signal_codes(signals: list[dict[str, Any]] | None) -> list[str]:
         signal_code = str(signal.get("signal_code") or "").strip()
         if not signal_code or signal_code in seen:
             continue
-            seen.add(signal_code)
-            codes.append(signal_code)
+        seen.add(signal_code)
+        codes.append(signal_code)
     return codes
 
 
