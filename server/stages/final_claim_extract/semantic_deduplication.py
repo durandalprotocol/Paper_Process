@@ -86,6 +86,15 @@ def build_semantic_deduplication_outputs(
                         "action": "merge",
                         "kept_final_claim_id": None,
                         "removed_final_claim_id": duplicate["reviewed_claim_id"],
+                        "warning_signal_snapshot": list(
+                            (
+                                final_check_by_claim.get(
+                                    duplicate["reviewed_claim_id"], {}
+                                )
+                                or {}
+                            ).get("triggered_signal_codes")
+                            or []
+                        ),
                         "reasoning": "same semantic final signature within the same paper",
                     }
                 )
@@ -123,14 +132,15 @@ def build_semantic_deduplication_outputs(
                 "claim_type": keeper["claim_type"],
                 "claim_role": keeper["claim_role"],
                 "source_scope": keeper["source_scope"],
-                "claim_family_id": generic_claim_family_id(
+                "claim_family_id": keeper.get("claim_family_id")
+                or generic_claim_family_id(
                     claim_text=keeper["claim_text"],
                     claim_role=str(keeper.get("claim_role") or ""),
                     outcomes=keeper.get("outcomes") or [],
                     drugs=keeper.get("drugs") or [],
                     populations=keeper.get("populations") or [],
                 ),
-                "granularity_level": "atomic",
+                "granularity_level": keeper.get("granularity_level") or "atomic",
                 "direction": keeper["direction"],
                 "strength": keeper["strength"],
                 "sig_flag": keeper["sig_flag"],
@@ -149,7 +159,23 @@ def build_semantic_deduplication_outputs(
                 ],
                 "normalized_claim_id": keeper["normalized_claim_id"],
                 "merged_claim_id": keeper.get("merged_claim_id"),
-                "raw_claim_ids": keeper.get("l1_raw_claim_ids") or [],
+                "raw_claim_ids": keeper.get("raw_claim_ids") or [],
+                "warning_signal_snapshot": {
+                    "triggered_signal_codes": list(
+                        (
+                            final_check_by_claim.get(keeper["reviewed_claim_id"], {})
+                            or {}
+                        ).get("triggered_signal_codes")
+                        or []
+                    ),
+                    "blocking_signal_codes": list(
+                        (
+                            final_check_by_claim.get(keeper["reviewed_claim_id"], {})
+                            or {}
+                        ).get("blocking_signal_codes")
+                        or []
+                    ),
+                },
                 "quality_flags": keeper["quality_flags"],
                 "paper_id": keeper["paper_id"],
                 "entity_refs": keeper.get("entity_refs") or [],
@@ -280,28 +306,12 @@ def _final_check_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
 
 
 def _mandatory_final_gate_passed(final_release_check: dict[str, Any]) -> bool:
-    required_checks = {
-        "l2_review_completed",
-        "has_evidence",
-        "provenance_available",
-        "exact_quote_available",
-        "source_scope_current_paper",
-        "ownership_current_paper",
-        "claim_role_allowed",
-        "paper_primary_evidence_mode_ready_for_final",
-        "claim_evidence_level_not_abstract_only",
-        "claim_role_is_final_semantic_role",
-        "final_scope_not_contextual",
-        "needs_recall_false",
-        "authoritative_quality_flags_clear",
-        "claim_atomic",
-        "split_lineage_present_when_needed",
-    }
-    check_status = {
-        str(item.get("name") or ""): bool(item.get("passed"))
-        for item in final_release_check.get("checks") or []
-    }
-    return all(check_status.get(name, False) for name in required_checks)
+    checks = list(final_release_check.get("checks") or [])
+    if not checks:
+        return False
+    return all(
+        bool(item.get("passed")) for item in checks if bool(item.get("blocking"))
+    )
 
 
 def _final_contract_passed(

@@ -46,8 +46,10 @@ _BLOCKING_FINAL_QUALITY_MARKERS = (
     "incomplete_statement",
     "weak_claim_integrity",
     "not_a_primary_finding",
+    "not_a_direct_result_statement",
     "external_study_design_description",
     "review_or_contextual_summary",
+    "likely_review_or_evidence_synthesis_context",
     "needs_full_statement_recall",
     "needs_full_text_result_confirmation",
     "missing_evidence",
@@ -58,6 +60,9 @@ _BLOCKING_FINAL_QUALITY_MARKERS = (
     "claim_abstract_only",
     "heuristic_context_scope",
     "ownership_context_blocked",
+    "ownership_is_background_synthesis",
+    "not_current_paper_primary_finding",
+    "current-paper_ownership_for_primary_finding_not_established",
 )
 
 _BLOCKING_FINAL_QUALITY_PREFIXES = (
@@ -68,7 +73,15 @@ _BLOCKING_FINAL_QUALITY_PREFIXES = (
 
 _FREE_TEXT_BLOCKING_PATTERNS: tuple[tuple[str, str], ...] = (
     (r"\bnot[_ -]?current[_ -]?paper\b", "ownership_context_blocked"),
+    (
+        r"\bnot[_ -]?current[_ -]?paper[_ -]?primary[_ -]?finding\b",
+        "not_current_paper_primary_finding",
+    ),
     (r"\bownership[_ -]?(?:not[_ -]?current|uncertain)\b", "ownership_context_blocked"),
+    (
+        r"\bcurrent[_ -]?paper[_ -]?ownership[_ -]?for[_ -]?primary[_ -]?finding[_ -]?not[_ -]?established\b",
+        "current-paper_ownership_for_primary_finding_not_established",
+    ),
     (r"\bextern(?:al|ally)[_ -]", "ownership_context_blocked"),
     (r"\bcites?[_ -]?external|external[_ -]?citation\b", "ownership_context_blocked"),
     (
@@ -80,8 +93,16 @@ _FREE_TEXT_BLOCKING_PATTERNS: tuple[tuple[str, str], ...] = (
         "review_or_contextual_summary",
     ),
     (
+        r"\blikely[_ -]?review[_ -]?or[_ -]?evidence[_ -]?synthesis[_ -]?context\b",
+        "likely_review_or_evidence_synthesis_context",
+    ),
+    (
         r"\bbackground[_ -]statement|intro[_ -]section|context[_ -]only|ownership[_ -]?not[_ -]?authoritative\b",
         "review_or_contextual_summary",
+    ),
+    (
+        r"\bownership[_ -]?is[_ -]?background[_ -]?synthesis\b",
+        "ownership_is_background_synthesis",
     ),
     (
         r"\babstract[_ -]?only|abstract[_ -]section|abstract[_ -]statement\b",
@@ -94,6 +115,10 @@ _FREE_TEXT_BLOCKING_PATTERNS: tuple[tuple[str, str], ...] = (
     (
         r"\bnot[_ -]?a[_ -]?primary|not[_ -]?primary|not[_ -]?direct[_ -]?outcome|not[_ -]?an[_ -]?outcome\b",
         "not_a_primary_finding",
+    ),
+    (
+        r"\bnot[_ -]?a[_ -]?direct[_ -]?result[_ -]?statement\b",
+        "not_a_direct_result_statement",
     ),
     (
         r"\bpractice[_ -]recommendation[_ -]not[_ -]result|not[_ -]eligible[_ -]for[_ -]final[_ -]release\b",
@@ -129,9 +154,34 @@ _CONTEXT_PRESERVABLE_FLAGS = {
     "ownership_context_blocked",
     "heuristic_context_scope",
     "review_or_contextual_summary",
+    "likely_review_or_evidence_synthesis_context",
     "claim_abstract_only",
     "not_a_primary_finding",
+    "not_a_direct_result_statement",
+    "ownership_is_background_synthesis",
+    "not_current_paper_primary_finding",
+    "current-paper_ownership_for_primary_finding_not_established",
 }
+
+_CANONICAL_SIGNAL_PATTERNS: tuple[tuple[str, str], ...] = (
+    (r"\bbackground[_ -]?synthesis\b", "ownership_is_background_synthesis"),
+    (
+        r"\blikely[_ -]?review[_ -]?or[_ -]?evidence[_ -]?synthesis[_ -]?context\b",
+        "likely_review_or_evidence_synthesis_context",
+    ),
+    (
+        r"\bnot[_ -]?a[_ -]?direct[_ -]?result[_ -]?statement\b",
+        "not_a_direct_result_statement",
+    ),
+    (
+        r"\bnot[_ -]?current[_ -]?paper[_ -]?primary[_ -]?finding\b",
+        "not_current_paper_primary_finding",
+    ),
+    (
+        r"\bcurrent[_ -]?paper[_ -]?ownership[_ -]?for[_ -]?primary[_ -]?finding[_ -]?not[_ -]?established\b",
+        "current-paper_ownership_for_primary_finding_not_established",
+    ),
+)
 
 
 def dedupe_list(values: list[Any]) -> list[str]:
@@ -470,6 +520,27 @@ def blocking_final_quality_flags(*, flags: list[str], claim_text: str) -> list[s
             normalized_flags.append("fragmentary_quote")
             seen.add("fragmentary_quote")
     return normalized_flags
+
+
+def normalize_signal_codes(
+    *, flags: list[str], notes: list[str], claim_text: str
+) -> list[str]:
+    signal_codes = dedupe_list(
+        [
+            *flags,
+            *blocking_final_quality_flags(flags=flags + notes, claim_text=claim_text),
+        ]
+    )
+    seen = set(signal_codes)
+    for raw_note in notes:
+        lowered = re.sub(r"[^a-z0-9]+", "_", str(raw_note or "").lower()).strip("_")
+        if not lowered:
+            continue
+        for pattern, signal_code in _CANONICAL_SIGNAL_PATTERNS:
+            if re.search(pattern, lowered) and signal_code not in seen:
+                signal_codes.append(signal_code)
+                seen.add(signal_code)
+    return signal_codes
 
 
 def context_preservable_only(*, flags: list[str], claim_text: str) -> bool:

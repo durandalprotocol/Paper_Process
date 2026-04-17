@@ -5,6 +5,9 @@ from typing import Any
 from server.stages.final_claim_extract.claim_normalization import (
     build_claim_normalization_outputs,
 )
+from server.stages.final_claim_extract.document_typing import (
+    build_document_typing_outputs,
+)
 from server.stages.final_claim_extract.embedding_cluster_recall import (
     build_embedding_cluster_recall_outputs,
 )
@@ -64,15 +67,20 @@ class FinalClaimExtractService:
                 "cluster_recalls_embedding_cluster_recall"
             ],
         )
-        normalization = build_claim_normalization_outputs(
+        document_typing = build_document_typing_outputs(
             run_id=run_id,
             papers=papers,
+            fused_chunks=fused_chunks,
+        )
+        normalization = build_claim_normalization_outputs(
+            run_id=run_id,
+            paper_profiles=document_typing["paper_profiles_document_typing"],
             merged_claims=merge_refinement["merged_claims_merge_refinement"],
             mentions=wide_recall["entity_mentions_wide_recall"],
         )
         review = build_review_outputs(
             run_id=run_id,
-            paper_profiles=normalization["paper_profiles_document_typing"],
+            paper_profiles=document_typing["paper_profiles_document_typing"],
             normalized_claims=normalization["normalized_claims_claim_normalization"],
             evidence_candidates=wide_recall["evidence_candidates_wide_recall"],
             entity_links=normalization[
@@ -99,6 +107,7 @@ class FinalClaimExtractService:
             **wide_recall,
             **embedding_cluster_recall,
             **merge_refinement,
+            **document_typing,
             **normalization,
             **review,
             **dedup,

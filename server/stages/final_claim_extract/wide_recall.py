@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import re
 from typing import Any
-from uuid import uuid4
+
+from server.core.stable_ids import stable_uuid
 
 
 _ENTITY_PATTERNS: tuple[tuple[str, str], ...] = (
@@ -70,7 +71,14 @@ def build_wide_recall_outputs(
                 chunk_type=str(chunk.get("chunk_type") or "text"),
             ):
                 continue
-            raw_claim_id = str(uuid4())
+            normalized_sentence = _normalize_sentence(sentence)
+            raw_claim_id = stable_uuid(
+                "raw_claim",
+                paper_id,
+                chunk_id,
+                sentence_index,
+                normalized_sentence,
+            )
             claim_type = _claim_type(sentence)
             direction = _direction(sentence)
             exact_quote = sentence.strip()
@@ -92,19 +100,22 @@ def build_wide_recall_outputs(
                     "run_id": run_id,
                     "paper_id": paper_id,
                     "chunk_id": chunk_id,
-                    "claim_text": _normalize_sentence(sentence),
+                    "claim_text": normalized_sentence,
                     "claim_type": claim_type,
                     "direction": direction,
                     "sig_flag": "reported" if _has_number(sentence) else "not_reported",
                     "exact_quote": exact_quote,
                     "section_type": section_type,
                     "provider_tier": provider_tier,
+                    "warning_signals": topic_risk_flags,
                     "quality_flags": ([] if has_provenance else ["missing_provenance"])
                     + topic_risk_flags,
                     "claim_order": sentence_index,
                 }
             )
-            evidence_id = str(uuid4())
+            evidence_id = stable_uuid(
+                "evidence_candidate", raw_claim_id, chunk_id, exact_quote
+            )
             evidences.append(
                 {
                     "evidence_id": evidence_id,
@@ -121,6 +132,7 @@ def build_wide_recall_outputs(
                     "stats": _extract_stats(sentence),
                     "strength": "moderate" if _has_number(sentence) else "low",
                     "provenance_refs": list(chunk.get("provenance_refs") or []),
+                    "warning_signals": topic_risk_flags,
                     "quality_flags": ([] if has_provenance else ["missing_provenance"])
                     + topic_risk_flags,
                 }
@@ -131,7 +143,13 @@ def build_wide_recall_outputs(
                     mention_count += 1
                     mentions.append(
                         {
-                            "mention_id": str(uuid4()),
+                            "mention_id": stable_uuid(
+                                "entity_mention",
+                                raw_claim_id,
+                                entity_type,
+                                match.group(0).lower(),
+                                match.start(),
+                            ),
                             "run_id": run_id,
                             "paper_id": paper_id,
                             "raw_claim_id": raw_claim_id,
@@ -144,7 +162,9 @@ def build_wide_recall_outputs(
                     )
             statistics.append(
                 {
-                    "stat_id": str(uuid4()),
+                    "stat_id": stable_uuid(
+                        "wide_recall_stat", raw_claim_id, "entities_detected"
+                    ),
                     "run_id": run_id,
                     "paper_id": paper_id,
                     "metric": "entities_detected",

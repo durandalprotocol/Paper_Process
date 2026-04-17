@@ -34,15 +34,14 @@ def build_controversy_reports(
             continue
         cluster_id = cluster["cluster_id"]
         member_claim_ids = set(members_by_cluster.get(cluster_id, []))
-        contradiction_relations = [
+        controversy_relations = [
             row
             for row in relations
-            if row.get("relation") == "CONTRADICT"
-            and _is_auditable_contradiction(row)
+            if _is_auditable_controversy_relation(row, claim_by_id)
             and str(row.get("claim_a_id") or "") in member_claim_ids
             and str(row.get("claim_b_id") or "") in member_claim_ids
         ]
-        if not contradiction_relations:
+        if not controversy_relations:
             continue
         side_basis = dict(cluster.get("side_basis") or {})
         side_a, side_b = _build_side_payloads(
@@ -67,7 +66,7 @@ def build_controversy_reports(
                     "side_a_evidence_refs": sorted(side_a["evidence_refs"]),
                     "side_b_evidence_refs": sorted(side_b["evidence_refs"]),
                     "relation_ids": [
-                        row["relation_id"] for row in contradiction_relations
+                        row["relation_id"] for row in controversy_relations
                     ],
                     "stable_controversy_signature": str(
                         cluster.get("stable_controversy_signature")
@@ -77,7 +76,7 @@ def build_controversy_reports(
             )
             continue
         detail = detail_by_cluster.get(cluster_id, {})
-        relation_ids = [row["relation_id"] for row in contradiction_relations]
+        relation_ids = [row["relation_id"] for row in controversy_relations]
         stable_signature = str(
             cluster.get("stable_controversy_signature")
             or _member_signature(member_claim_ids, claim_by_id)
@@ -101,7 +100,7 @@ def build_controversy_reports(
             "cluster_id": cluster_id,
             "side_a_summary": _side_summary("side_a", side_a),
             "side_b_summary": _side_summary("side_b", side_b),
-            "current_resolution": _current_resolution(contradiction_relations),
+            "current_resolution": _current_resolution(controversy_relations),
             "quality_flags": list(cluster.get("quality_flags") or []),
             "relation_ids": relation_ids,
             "final_claim_ids": sorted(side_a["claim_ids"] | side_b["claim_ids"]),
@@ -180,16 +179,20 @@ def _side_summary(label: str, side: dict[str, set[str]]) -> str:
     )
 
 
-def _current_resolution(contradiction_relations: list[dict[str, Any]]) -> str:
+def _current_resolution(controversy_relations: list[dict[str, Any]]) -> str:
     anchors: list[str] = []
     reasons: list[str] = []
     refinement_axes: list[str] = []
-    for relation in contradiction_relations:
+    relation_types: list[str] = []
+    for relation in controversy_relations:
         comparison = relation.get("dimension_comparison") or {}
         formal_boundary = comparison.get("formal_boundary") or {}
         anchor = str(comparison.get("question_signature") or "")
         if anchor and anchor not in anchors:
             anchors.append(anchor)
+        relation_type = str(relation.get("relation") or "")
+        if relation_type and relation_type not in relation_types:
+            relation_types.append(relation_type)
         for reason in comparison.get("difference_reasons") or []:
             if reason not in reasons:
                 reasons.append(reason)
@@ -204,8 +207,8 @@ def _current_resolution(contradiction_relations: list[dict[str, Any]]) -> str:
         ", ".join(refinement_axes[:4]) or "no extra refinement axis recorded"
     )
     return (
-        f"Unresolved contradiction around {', '.join(anchors) or 'shared clinical question'}. "
-        f"The competing sides remain inside the same formal question set after relation-layer boundary review. "
+        f"Unresolved controversy around {', '.join(anchors) or 'shared clinical question'}. "
+        f"The competing sides remain inside the same formal question set after relation-layer boundary review across relations {', '.join(relation_types) or 'unknown'}. "
         f"Most visible conditional differences are: {reason_text}. Additional refinement axes: {refinement_text}."
     )
 
@@ -236,6 +239,23 @@ def _is_auditable_contradiction(relation: dict[str, Any]) -> bool:
             "better captured as agree",
         )
     )
+
+
+def _is_auditable_controversy_relation(
+    relation: dict[str, Any], claim_by_id: dict[str, dict[str, Any]]
+) -> bool:
+    relation_type = str(relation.get("relation") or "")
+    if relation_type == "CONTRADICT":
+        return _is_auditable_contradiction(relation)
+    if relation_type != "REFINE":
+        return False
+    left_claim = claim_by_id.get(str(relation.get("claim_a_id") or "")) or {}
+    right_claim = claim_by_id.get(str(relation.get("claim_b_id") or "")) or {}
+    directions = {
+        str(left_claim.get("direction") or ""),
+        str(right_claim.get("direction") or ""),
+    }
+    return directions == {"supportive", "contradictory"}
 
 
 def _member_signature(

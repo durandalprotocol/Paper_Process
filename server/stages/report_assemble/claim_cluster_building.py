@@ -153,6 +153,7 @@ def build_claim_clusters(
                 claim_ids=cluster_claim_ids,
                 contradiction_pairs=contradiction_pairs,
                 claims=cluster_claims,
+                relation_types_by_pair=relation_types_by_pair,
             )
             stable_member_signature = _stable_member_signature(cluster_claims)
             question_signatures = sorted(
@@ -279,16 +280,34 @@ def _cluster_type(
     claim_ids: list[str],
     contradiction_pairs: set[tuple[str, str]],
     claims: list[dict[str, Any]],
+    relation_types_by_pair: dict[tuple[str, str], list[str]],
 ) -> str:
     for left_index, left_id in enumerate(claim_ids):
         for right_id in claim_ids[left_index + 1 :]:
-            if tuple(sorted((left_id, right_id))) in contradiction_pairs:
+            pair = tuple(sorted((left_id, right_id)))
+            if pair in contradiction_pairs:
+                return "controversy"
+            relation_types = relation_types_by_pair.get(pair, [])
+            if "REFINE" in relation_types and _claims_have_directional_tension(
+                left_id=left_id,
+                right_id=right_id,
+                claims=claims,
+            ):
                 return "controversy"
     return (
         "cross_paper_consensus"
         if len({claim["paper_id"] for claim in claims}) > 1
         else "single_paper"
     )
+
+
+def _claims_have_directional_tension(
+    *, left_id: str, right_id: str, claims: list[dict[str, Any]]
+) -> bool:
+    claim_by_id = {claim["final_claim_id"]: claim for claim in claims}
+    left_direction = str((claim_by_id.get(left_id) or {}).get("direction") or "")
+    right_direction = str((claim_by_id.get(right_id) or {}).get("direction") or "")
+    return {left_direction, right_direction} == {"supportive", "contradictory"}
 
 
 def _stable_claim_signature(claim: dict[str, Any]) -> str:

@@ -21,6 +21,8 @@ def build_relation_explanation(
         judgement = "make incompatible directional claims inside the same formal question boundary"
     elif relation == "REFINE":
         judgement = "stay on the same formal question but differ on important conditioning dimensions"
+    elif relation == "INDEPENDENT":
+        judgement = "do not stay on the same formal question and must remain independent rather than controversy-linked"
     else:
         judgement = "stay aligned on the same formal question with no material boundary difference"
     return (

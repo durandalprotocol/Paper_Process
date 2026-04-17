@@ -4,7 +4,8 @@ from collections import defaultdict
 import math
 import re
 from typing import Any
-from uuid import uuid4
+
+from server.core.stable_ids import stable_uuid
 
 
 def build_embedding_cluster_recall_outputs(
@@ -50,7 +51,7 @@ def build_embedding_cluster_recall_outputs(
         raw_claims_by_signature[signature].append(raw_claim)
         claim_vectors.append(
             {
-                "id": str(uuid4()),
+                "id": stable_uuid("claim_vector", raw_claim_id),
                 "run_id": run_id,
                 "raw_claim_id": raw_claim_id,
                 "embedding": embedding,
@@ -64,7 +65,7 @@ def build_embedding_cluster_recall_outputs(
         raw_claims_by_paper_and_signature.items()
     ):
         intra_index_by_paper[paper_id] += 1
-        intra_cluster_id = str(uuid4())
+        intra_cluster_id = stable_uuid("intra_cluster", paper_id, signature)
         intra_clusters.append(
             {
                 "intra_cluster_id": intra_cluster_id,
@@ -96,7 +97,9 @@ def build_embedding_cluster_recall_outputs(
             )
             intra_arbitration_log.append(
                 {
-                    "log_id": str(uuid4()),
+                    "log_id": stable_uuid(
+                        "intra_arbitration_log", intra_cluster_id, raw_claim_id
+                    ),
                     "run_id": run_id,
                     "cluster_id": intra_cluster_id,
                     "raw_claim_id": raw_claim_id,
@@ -111,7 +114,7 @@ def build_embedding_cluster_recall_outputs(
         if len(paper_ids) < 2:
             continue
         cross_cluster_index += 1
-        cross_cluster_id = str(uuid4())
+        cross_cluster_id = stable_uuid("cross_cluster", signature)
         cross_clusters.append(
             {
                 "cross_cluster_id": cross_cluster_id,
@@ -143,7 +146,9 @@ def build_embedding_cluster_recall_outputs(
             )
             cross_arbitration_log.append(
                 {
-                    "log_id": str(uuid4()),
+                    "log_id": stable_uuid(
+                        "cross_arbitration_log", cross_cluster_id, raw_claim_id
+                    ),
                     "run_id": run_id,
                     "cluster_id": cross_cluster_id,
                     "raw_claim_id": raw_claim_id,
@@ -153,7 +158,12 @@ def build_embedding_cluster_recall_outputs(
             )
             cluster_recalls.append(
                 {
-                    "recall_id": str(uuid4()),
+                    "recall_id": stable_uuid(
+                        "cluster_recall",
+                        cross_cluster_id,
+                        "raw_claim",
+                        raw_claim_id,
+                    ),
                     "run_id": run_id,
                     "cross_cluster_id": cross_cluster_id,
                     "source_type": "raw_claim",
@@ -175,7 +185,12 @@ def build_embedding_cluster_recall_outputs(
             for evidence in evidence_by_claim.get(raw_claim_id, []):
                 cluster_recalls.append(
                     {
-                        "recall_id": str(uuid4()),
+                        "recall_id": stable_uuid(
+                            "cluster_recall",
+                            cross_cluster_id,
+                            "evidence_candidate",
+                            str(evidence.get("evidence_id") or ""),
+                        ),
                         "run_id": run_id,
                         "cross_cluster_id": cross_cluster_id,
                         "source_type": "evidence_candidate",
@@ -199,7 +214,7 @@ def build_embedding_cluster_recall_outputs(
             signature_by_raw_claim[str(row.get("raw_claim_id") or "")] for row in claims
         }
         if len(distinct_signatures) <= 1:
-            gap_id = str(uuid4())
+            gap_id = stable_uuid("coverage_gap", paper_id, sorted(distinct_signatures))
             chunk_ids = [str(row.get("chunk_id") or "") for row in claims]
             target_area = "single_signature_claim_surface"
             evidence_hint = {
@@ -224,7 +239,11 @@ def build_embedding_cluster_recall_outputs(
             for claim in claims:
                 supplement_extractions.append(
                     {
-                        "supplement_id": str(uuid4()),
+                        "supplement_id": stable_uuid(
+                            "supplement_extraction",
+                            gap_id,
+                            str(claim.get("raw_claim_id") or ""),
+                        ),
                         "run_id": run_id,
                         "gap_id": gap_id,
                         "raw_claim_id": str(claim.get("raw_claim_id") or ""),

@@ -33,7 +33,7 @@ FRAGMENT_PATTERNS = (
     ),
     re.compile(r"^The results of .* are discussed further below\.?$", re.IGNORECASE),
 )
-_REPRESENTATIVE_ADJUDICATION_VERSION = "v39"
+_REPRESENTATIVE_ADJUDICATION_VERSION = "v40"
 
 
 def build_cluster_details(
@@ -553,25 +553,27 @@ def _matches_claim_entity_contract(
         if registry_id in entity_by_registry_id
         and _normalize_text(entity_by_registry_id[registry_id].get("canonical_name"))
     }
-    if not expected_entities:
+    claim_field_entities = {
+        _normalize_text(item)
+        for key in ("drugs", "outcomes", "populations")
+        for item in (claim.get(key) or [])
+        if _normalize_text(item)
+    }
+    expected_terms = expected_entities | claim_field_entities
+    if not expected_terms:
         return True
     lowered_candidate = candidate_text.lower()
     mentioned_entities = {
         entity_name
-        for entity_name in expected_entities
+        for entity_name in expected_terms
         if entity_name.lower() in lowered_candidate
     }
-    all_registry_entities = {
-        _normalize_text(row.get("canonical_name"))
-        for row in entity_by_registry_id.values()
-        if _normalize_text(row.get("canonical_name"))
-    }
-    unexpected_entities = {
-        entity_name
-        for entity_name in all_registry_entities - expected_entities
-        if entity_name.lower() in lowered_candidate
-    }
-    return bool(mentioned_entities) and not unexpected_entities
+    if mentioned_entities:
+        return True
+    normalized_claim_text = _strip_citation_artifacts(
+        _normalize_text(claim.get("claim_text"))
+    ).lower()
+    return bool(normalized_claim_text) and normalized_claim_text in lowered_candidate
 
 
 def _cluster_key_entities(
