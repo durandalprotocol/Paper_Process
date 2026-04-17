@@ -9,7 +9,10 @@ from server.stages.final_claim_extract.review_application_rules import (
     has_blocking_authoritative_quality_flags,
     has_contextual_ownership_signals,
 )
-from server.stages.final_claim_extract.claim_semantics import generic_claim_family_id
+from server.stages.final_claim_extract.claim_semantics import (
+    canonical_claim_surface,
+    generic_claim_family_id,
+)
 
 
 def build_semantic_deduplication_outputs(
@@ -218,16 +221,7 @@ def build_semantic_deduplication_outputs(
 
 
 def _signature(text: str) -> str:
-    normalized = text.lower()
-    replacements = {
-        "type 2 diabetes mellitus": "t2dm",
-        "type 2 dm": "t2dm",
-        "t 2 dm": "t2dm",
-        "glycaemic": "glycemic",
-        "haemoglobin": "hemoglobin",
-    }
-    for before, after in replacements.items():
-        normalized = normalized.replace(before, after)
+    normalized = canonical_claim_surface(text).lower()
     normalized = re.sub(r"[^a-z0-9]+", " ", normalized)
     return " ".join(
         token

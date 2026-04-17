@@ -7,6 +7,7 @@ from server.stages.final_claim_extract.claim_normalization import (
     assess_claim_text_publishability,
     detect_parallel_claim_bundle,
 )
+from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 from server.stages.final_claim_extract.review_application_rules import (
     has_blocking_authoritative_quality_flags,
 )
@@ -150,4 +151,4 @@ def _canonical_claim_text(claim_text: str) -> str:
         str(claim_text or "").strip(),
         flags=re.IGNORECASE,
     )
-    return re.sub(r"\s+", " ", cleaned).strip()
+    return canonical_claim_surface(cleaned)

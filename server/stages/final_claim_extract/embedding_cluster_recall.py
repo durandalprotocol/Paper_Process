@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from server.core.stable_ids import stable_uuid
+from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 
 
 def build_embedding_cluster_recall_outputs(
@@ -266,7 +267,7 @@ def build_embedding_cluster_recall_outputs(
 
 
 def _claim_signature(raw_claim: dict[str, Any]) -> str:
-    claim_text = str(raw_claim.get("claim_text") or "").lower()
+    claim_text = canonical_claim_surface(str(raw_claim.get("claim_text") or "")).lower()
     normalized = re.sub(r"[^a-z0-9\s]", " ", claim_text)
     normalized = " ".join(normalized.split())
     anchors = []

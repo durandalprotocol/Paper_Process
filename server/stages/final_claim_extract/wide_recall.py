@@ -4,6 +4,7 @@ import re
 from typing import Any
 
 from server.core.stable_ids import stable_uuid
+from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 
 
 _ENTITY_PATTERNS: tuple[tuple[str, str], ...] = (
@@ -467,7 +468,7 @@ def _has_number(sentence: str) -> bool:
 
 
 def _normalize_sentence(sentence: str) -> str:
-    return re.sub(r"\s+", " ", sentence).strip(" .;")
+    return canonical_claim_surface(sentence)
 
 
 def _canonical_entity(surface: str) -> str:

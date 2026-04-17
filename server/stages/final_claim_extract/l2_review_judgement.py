@@ -12,6 +12,7 @@ from server.stages.claim_relation_build.provider_gateway import (
     ProviderCallError,
     sanitized_provider_error,
 )
+from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 
 
 _ALLOWED_VERDICTS = {"pass", "revise", "reject"}
@@ -126,7 +127,7 @@ def _review_cache_identity(
         {
             "source_type": item.get("source_type"),
             "chunk_id": item.get("chunk_id"),
-            "exact_quote": item.get("exact_quote"),
+            "exact_quote": canonical_claim_surface(item.get("exact_quote")),
             "quality_flags": item.get("quality_flags") or [],
         }
         for item in (review_payload.get("evidence_summary") or [])[:4]
@@ -135,12 +136,12 @@ def _review_cache_identity(
         "provider": route_summary.get("provider") or "none",
         "model": route_summary.get("model") or "",
         "paper_id": review_payload.get("paper", {}).get("paper_id"),
-        "claim_text": normalized_claim.get("claim_text"),
+        "claim_text": canonical_claim_surface(normalized_claim.get("claim_text")),
         "claim_type": normalized_claim.get("claim_type"),
         "direction": normalized_claim.get("direction"),
         "evidence_level": normalized_claim.get("evidence_level"),
         "study_design": normalized_claim.get("study_design"),
-        "exact_quote": normalized_claim.get("exact_quote"),
+        "exact_quote": canonical_claim_surface(normalized_claim.get("exact_quote")),
         "heuristic_claim_role": normalized_claim.get("heuristic_claim_role"),
         "heuristic_source_scope": normalized_claim.get("heuristic_source_scope"),
         "warning_signal_codes": [

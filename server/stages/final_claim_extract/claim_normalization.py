@@ -10,6 +10,7 @@ from server.stages.final_claim_extract.warning_signal_contract import (
     merge_warning_signals,
     normalize_warning_signals,
 )
+from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 from server.stages.final_claim_extract.wide_recall import split_claim_candidates
 
 
@@ -436,7 +437,7 @@ def assess_claim_text_publishability(claim_text: str) -> dict[str, Any]:
 
 
 def _normalize_claim_surface(claim_text: str) -> str:
-    cleaned = " ".join(str(claim_text or "").strip().split())
+    cleaned = canonical_claim_surface(claim_text)
     cleaned = re.sub(r"^(?:[.·…]+\s*)+", "", cleaned)
     cleaned = re.sub(
         r"^(?:conclusions?|summary|statement\s+\d+\s*:?)\s+",

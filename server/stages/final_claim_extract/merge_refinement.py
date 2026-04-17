@@ -9,6 +9,7 @@ from server.stages.final_claim_extract.claim_normalization import (
     detect_parallel_claim_bundle,
 )
 from server.stages.final_claim_extract.claim_semantics import generic_focus_signature
+from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 from server.stages.final_claim_extract.warning_signal_contract import (
     merge_warning_signals,
     normalize_warning_signals,
@@ -121,7 +122,9 @@ def build_merge_refinement_outputs(
                 "merged_claim_id": merged_claim_id,
                 "run_id": run_id,
                 "paper_id": anchor_claim["paper_id"],
-                "merged_claim_text": str(anchor_claim.get("claim_text") or ""),
+                "merged_claim_text": canonical_claim_surface(
+                    anchor_claim.get("claim_text") or ""
+                ),
                 "claim_type": anchor_claim.get("claim_type"),
                 "direction": anchor_claim.get("direction"),
                 "evidence_level": _evidence_level(member_claims),
