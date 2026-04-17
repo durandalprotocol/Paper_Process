@@ -28,7 +28,7 @@ from server.stages.claim_relation_build.relation_contract import (
 )
 
 
-_L2_PAIR_CONCURRENCY = 1
+_L2_PAIR_CONCURRENCY = 64
 
 
 def build_cross_paper_relations(

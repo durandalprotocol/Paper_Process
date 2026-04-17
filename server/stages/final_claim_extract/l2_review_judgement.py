@@ -32,7 +32,7 @@ _ALLOWED_RELEASE_STATUS = {
     "context_only",
     "blocked_not_ready_for_final",
 }
-_REVIEW_ADJUDICATION_VERSION = "v40"
+_REVIEW_ADJUDICATION_VERSION = "v41"
 
 
 def review_claim_with_l2(

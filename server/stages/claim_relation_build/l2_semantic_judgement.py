@@ -14,7 +14,7 @@ from server.stages.claim_relation_build.provider_gateway import (
 )
 
 
-_RELATION_ADJUDICATION_VERSION = "v40"
+_RELATION_ADJUDICATION_VERSION = "v41"
 
 
 def judge_claim_pair_semantics(

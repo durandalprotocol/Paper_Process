@@ -90,8 +90,6 @@ def _paper_genre(
             "perspective",
             "grand rounds",
             "review article",
-            "individualizing glycemic targets",
-            "optimal hemoglobin a1c targets",
         )
     ):
         return "clinical_discussion"
@@ -156,8 +154,10 @@ def _paper_primary_evidence_mode(
 def _allowed_final_claim_roles(paper_genre: str) -> list[str]:
     if paper_genre == "guideline":
         return ["recommendation"]
-    if paper_genre in {"clinical_discussion", "meta_analysis"}:
-        return ["primary_finding", "recommendation"]
+    if paper_genre == "meta_analysis":
+        return ["primary_finding"]
+    if paper_genre == "clinical_discussion":
+        return []
     return ["primary_finding"]
 
 
@@ -181,6 +181,9 @@ def _genre_evidence(*, title: str, fused_chunks: list[dict[str, Any]]) -> list[s
         "meta-analysis",
         "guideline",
         "consensus",
+        "commentary",
+        "perspective",
+        "review article",
         "randomized",
         "trial",
         "cohort",

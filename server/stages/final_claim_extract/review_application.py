@@ -37,7 +37,7 @@ from server.stages.final_claim_extract.review_release_gate import (
 )
 
 
-_REVIEW_L2_CONCURRENCY = 1
+_REVIEW_L2_CONCURRENCY = 64
 
 
 def build_review_outputs(
@@ -487,7 +487,6 @@ def _materialize_review_outputs(
         coverage_gaps_consumed=coverage_gaps_consumed,
         support_context_consumed=support_context_consumed,
     )
-    release_ready = bool(gate_payload["release_ready"])
     ready_for_final = bool(gate_payload["ready_for_final"])
     preserve_as_context = bool(
         verdict in {"pass", "revise"}
@@ -511,7 +510,7 @@ def _materialize_review_outputs(
     )
     release_status = (
         "ready_for_final"
-        if release_ready
+        if ready_for_final
         else "context_only"
         if preserve_as_context
         else "blocked_not_ready_for_final"

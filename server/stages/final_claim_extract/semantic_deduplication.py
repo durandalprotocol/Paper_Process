@@ -319,6 +319,8 @@ def _final_contract_passed(
 ) -> bool:
     if not bool(final_release_check.get("ready_for_final")):
         return False
+    if list(final_release_check.get("blocking_signal_codes") or []):
+        return False
     if str(final_release_check.get("source_scope") or "") != "current_paper":
         return False
     if str(final_release_check.get("claim_role") or "") not in {

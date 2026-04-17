@@ -8,6 +8,57 @@ from server.stages.final_claim_extract.review_application_rules import (
 )
 
 
+_BLOCKING_SIGNAL_CODES = {
+    "paper_profile_missing",
+    "needs_recall",
+    "ownership_context_blocked",
+    "not_current_paper_scope",
+    "not_current_paper_finding",
+    "not_current_paper_primary_finding",
+    "ownership_uncertain",
+    "heuristic_context_scope",
+    "external_study_summary",
+    "possible_external_literature_summary",
+    "review_or_contextual_summary",
+    "intro_section_background",
+    "intro_section_background_context",
+    "claim_role_blocked:recommendation",
+    "claim_role_blocked:cited_background",
+    "not_a_primary_finding",
+    "role_mismatch_with_primary_finding",
+    "interpretive_practice_implication",
+    "not_direct_outcome_result",
+    "not_a_direct_result_statement",
+    "paper_evidence_mode:abstract_only",
+    "abstract_only_source",
+    "claim_abstract_only",
+    "provenance_needs_recall",
+    "provenance_mismatch_with_excerpt",
+    "cross_source_review_required",
+    "cross_source_flag_present",
+    "multisource_context_available",
+    "boilerplate_contamination",
+    "fragmentary_quote",
+    "garbled_quote",
+    "incomplete_statement",
+    "weak_claim_integrity",
+    "needs_full_statement_recall",
+    "section_type_intro",
+    "merge_unresolved:no_publishable_anchor",
+    "merge_unresolved:heterogeneous_focus",
+    "non_atomic_claim",
+    "topic_drift_risk:blood_pressure_context",
+    "guideline_paper",
+    "guideline_recommendation",
+    "derived_from_review_of_other_guidelines",
+    "review_article_context",
+    "paper_title_suggests_review_or_commentary",
+    "current-paper_ownership_for_primary_finding_not_established",
+    "ownership_is_background_synthesis",
+    "external_study_design_description",
+}
+
+
 def build_final_release_gate(
     *,
     verdict: str,
@@ -45,12 +96,48 @@ def build_final_release_gate(
         notes=ownership_notes,
         claim_text=str(candidate.get("normalized", {}).get("claim_text") or ""),
     )
-    blocking_signal_codes = [
-        signal_code
-        for signal_code in triggered_signal_codes
-        if signal_code in set(blocking_authoritative_flags)
-        or signal_code in {"paper_profile_missing", "needs_recall"}
-    ]
+    blocking_signal_codes = dedupe_list(
+        [
+            signal_code
+            for signal_code in triggered_signal_codes
+            if signal_code in _BLOCKING_SIGNAL_CODES
+            or signal_code in set(blocking_authoritative_flags)
+        ]
+    )
+    contextual_blocked = bool(
+        {
+            "ownership_context_blocked",
+            "not_current_paper_scope",
+            "not_current_paper_finding",
+            "not_current_paper_primary_finding",
+            "heuristic_context_scope",
+            "external_study_summary",
+            "possible_external_literature_summary",
+            "review_or_contextual_summary",
+            "intro_section_background",
+            "intro_section_background_context",
+            "current-paper_ownership_for_primary_finding_not_established",
+            "ownership_is_background_synthesis",
+        }
+        & set(blocking_signal_codes)
+    )
+    role_blocked = bool(
+        {
+            "claim_role_blocked:recommendation",
+            "claim_role_blocked:cited_background",
+            "not_a_primary_finding",
+            "role_mismatch_with_primary_finding",
+            "interpretive_practice_implication",
+            "not_direct_outcome_result",
+            "not_a_direct_result_statement",
+        }
+        & set(blocking_signal_codes)
+    )
+    ownership_check_passed = (
+        not ownership_blocked
+        and source_scope == "current_paper"
+        and not contextual_blocked
+    )
     checks = [
         _final_gate_check(
             "l2_review_completed",
@@ -84,25 +171,32 @@ def build_final_release_gate(
             "source_scope_current_paper",
             category="ownership",
             blocking=True,
-            passed=source_scope == "current_paper",
-            detail={"source_scope": source_scope},
+            passed=source_scope == "current_paper" and not contextual_blocked,
+            detail={
+                "source_scope": source_scope,
+                "blocking_signal_codes": blocking_signal_codes,
+            },
         ),
         _final_gate_check(
             "ownership_current_paper",
             category="ownership",
             blocking=True,
-            passed=not ownership_blocked,
-            detail=ownership_notes[:6],
+            passed=ownership_check_passed,
+            detail={
+                "ownership_notes": ownership_notes[:6],
+                "blocking_signal_codes": blocking_signal_codes,
+            },
         ),
         _final_gate_check(
             "claim_role_allowed",
             category="semantic_role",
             blocking=True,
-            passed=role_allowed,
+            passed=role_allowed and not role_blocked,
             detail={
                 "claim_role": claim_role,
                 "allowed_final_claim_roles": candidate.get("allowed_final_claim_roles")
                 or [],
+                "blocking_signal_codes": blocking_signal_codes,
             },
         ),
         _final_gate_check(
@@ -142,10 +236,11 @@ def build_final_release_gate(
             "final_scope_not_contextual",
             category="ownership",
             blocking=True,
-            passed=not ownership_blocked and source_scope == "current_paper",
+            passed=ownership_check_passed,
             detail={
                 "source_scope": source_scope,
                 "ownership_blocked": ownership_blocked,
+                "blocking_signal_codes": blocking_signal_codes,
             },
         ),
         _final_gate_check(
@@ -159,8 +254,11 @@ def build_final_release_gate(
             "authoritative_quality_flags_clear",
             category="content_integrity",
             blocking=True,
-            passed=not blocking_authoritative_flags,
-            detail=blocking_authoritative_flags,
+            passed=not blocking_signal_codes,
+            detail={
+                "blocking_authoritative_flags": blocking_authoritative_flags,
+                "blocking_signal_codes": blocking_signal_codes,
+            },
         ),
         _final_gate_check(
             "claim_atomic",
@@ -227,23 +325,8 @@ def build_final_release_gate(
             },
         ),
     ]
-    release_ready = bool(
-        source_scope == "current_paper"
-        and role_allowed
-        and evidence_mode_ready
-        and claim_evidence_ready
-        and semantic_role_ready
-        and topic_relevance_gate_ready
-        and has_provenance
-        and has_exact_quote
-        and not needs_recall
-        and not blocking_authoritative_flags
-        and atomicity["ready_for_final"]
-    )
-    ready_for_final = bool(
-        verdict in {"pass", "revise"}
-        and all(check["passed"] for check in checks if check["blocking"])
-    )
+    release_ready = bool(all(check["passed"] for check in checks if check["blocking"]))
+    ready_for_final = bool(verdict in {"pass", "revise"} and release_ready)
     return {
         "release_ready": release_ready,
         "ready_for_final": ready_for_final,
