@@ -39,6 +39,100 @@ _OWNERSHIP_CONTEXT_MARKERS = (
     "topic drift",
 )
 
+_BLOCKING_FINAL_QUALITY_MARKERS = (
+    "boilerplate_contamination",
+    "fragmentary_quote",
+    "garbled_quote",
+    "incomplete_statement",
+    "weak_claim_integrity",
+    "not_a_primary_finding",
+    "external_study_design_description",
+    "review_or_contextual_summary",
+    "needs_full_statement_recall",
+    "needs_full_text_result_confirmation",
+    "missing_evidence",
+    "missing_provenance",
+    "missing_exact_quote",
+    "missing_split_lineage",
+    "non_atomic_claim",
+    "claim_abstract_only",
+    "heuristic_context_scope",
+    "ownership_context_blocked",
+)
+
+_BLOCKING_FINAL_QUALITY_PREFIXES = (
+    "topic_drift_risk:",
+    "ownership_risk:",
+    "claim_role_blocked:",
+)
+
+_FREE_TEXT_BLOCKING_PATTERNS: tuple[tuple[str, str], ...] = (
+    (r"\bnot[_ -]?current[_ -]?paper\b", "ownership_context_blocked"),
+    (r"\bownership[_ -]?(?:not[_ -]?current|uncertain)\b", "ownership_context_blocked"),
+    (r"\bextern(?:al|ally)[_ -]", "ownership_context_blocked"),
+    (r"\bcites?[_ -]?external|external[_ -]?citation\b", "ownership_context_blocked"),
+    (
+        r"\bprior[_ -]literature|prior[_ -]trial|previous[_ -]stud|recent[_ -]clinical[_ -]trials\b",
+        "ownership_context_blocked",
+    ),
+    (
+        r"\breview[_ -]like|review[_ -]or[_ -]contextual|narrative[_ -]context\b",
+        "review_or_contextual_summary",
+    ),
+    (
+        r"\bbackground[_ -]statement|intro[_ -]section|context[_ -]only|ownership[_ -]?not[_ -]?authoritative\b",
+        "review_or_contextual_summary",
+    ),
+    (
+        r"\babstract[_ -]?only|abstract[_ -]section|abstract[_ -]statement\b",
+        "claim_abstract_only",
+    ),
+    (
+        r"\bdiscussion[_ -]based[_ -]claim|hedged[_ -]language|speculative[_ -]wording|may[_ -]be[_ -]appropriate\b",
+        "not_a_primary_finding",
+    ),
+    (
+        r"\bnot[_ -]?a[_ -]?primary|not[_ -]?primary|not[_ -]?direct[_ -]?outcome|not[_ -]?an[_ -]?outcome\b",
+        "not_a_primary_finding",
+    ),
+    (
+        r"\bpractice[_ -]recommendation[_ -]not[_ -]result|not[_ -]eligible[_ -]for[_ -]final[_ -]release\b",
+        "not_a_primary_finding",
+    ),
+    (
+        r"\brole[_ -]mismatch|claim[_ -]role[_ -]mismatch|mismatch[_ -]with[_ -]allowed[_ -]final[_ -]claim[_ -]roles\b",
+        "not_a_primary_finding",
+    ),
+    (
+        r"\bnot[_ -]authoritative[_ -]finding|evidence[_ -]present[_ -]but[_ -]not[_ -]authoritative[_ -]finding\b",
+        "not_a_primary_finding",
+    ),
+    (
+        r"\bpractice[_ -]?implication|recommendation[_ -]?based[_ -]?on[_ -]?limited[_ -]?evidence\b",
+        "not_a_primary_finding",
+    ),
+    (
+        r"\bstudy[_ -]?design|analysis[_ -]?detail|baseline[_ -]balance|grouped[_ -]into|grouping[_ -]definition[_ -]not[_ -]outcome|not[_ -]?an[_ -]?outcome[_ -]?conclusion\b",
+        "external_study_design_description",
+    ),
+    (
+        r"\bprimary[_ -]?outcome[_ -]?endpoint|primary[_ -]?endpoint\b",
+        "external_study_design_description",
+    ),
+    (
+        r"\bgeneral[_ -]background|general[_ -]disease[_ -]risk\b",
+        "review_or_contextual_summary",
+    ),
+)
+
+_CONTEXT_PRESERVABLE_FLAGS = {
+    "ownership_context_blocked",
+    "heuristic_context_scope",
+    "review_or_contextual_summary",
+    "claim_abstract_only",
+    "not_a_primary_finding",
+}
+
 
 def dedupe_list(values: list[Any]) -> list[str]:
     ordered: list[str] = []
@@ -289,9 +383,6 @@ def claim_evidence_ready_for_final(
     has_provenance: bool,
     has_exact_quote: bool,
 ) -> bool:
-    evidence_level = str(normalized.get("evidence_level") or "")
-    if evidence_level in {"quoted_result", "structured_full_text"}:
-        return True
     if paper_primary_evidence_mode == "full_text_blocked":
         return False
     return bool(has_evidence and has_provenance and has_exact_quote)
@@ -304,8 +395,11 @@ def needs_recall_for_final(
     has_evidence: bool,
     has_provenance: bool,
     has_exact_quote: bool,
+    blocking_quality_flags: list[str] | None = None,
 ) -> bool:
     if not has_evidence or not has_provenance or not has_exact_quote:
+        return True
+    if blocking_quality_flags:
         return True
     if str(l2_result.get("review_status") or "") != "completed":
         return True
@@ -328,6 +422,65 @@ def needs_recall_for_final(
         ]
     ]
     return any(any(marker in flag for marker in blocking_markers) for flag in flags)
+
+
+def blocking_final_quality_flags(*, flags: list[str], claim_text: str) -> list[str]:
+    normalized_flags: list[str] = []
+    seen: set[str] = set()
+    for raw_flag in flags:
+        flag = str(raw_flag or "").strip()
+        lowered = flag.lower()
+        if not lowered:
+            continue
+        if lowered in _BLOCKING_FINAL_QUALITY_MARKERS or lowered.startswith(
+            _BLOCKING_FINAL_QUALITY_PREFIXES
+        ):
+            if flag not in seen:
+                normalized_flags.append(flag)
+                seen.add(flag)
+        normalized_free_text = re.sub(r"[^a-z0-9]+", "_", lowered).strip("_")
+        for pattern, derived_flag in _FREE_TEXT_BLOCKING_PATTERNS:
+            if re.search(pattern, normalized_free_text):
+                if derived_flag not in seen:
+                    normalized_flags.append(derived_flag)
+                    seen.add(derived_flag)
+    lowered_claim = claim_text.lower()
+    if lowered_claim.startswith("abstract:") and "claim_abstract_only" not in seen:
+        normalized_flags.append("claim_abstract_only")
+        seen.add("claim_abstract_only")
+    if (
+        "submit your manuscript here" in lowered_claim
+        and "boilerplate_contamination" not in seen
+    ):
+        normalized_flags.append("boilerplate_contamination")
+        seen.add("boilerplate_contamination")
+    if re.search(
+        r"\beach\s+(?:study|trial)\s+was\s+designed\s+to\s+evaluate\b",
+        lowered_claim,
+    ):
+        for marker in (
+            "external_study_design_description",
+            "not_a_primary_finding",
+        ):
+            if marker not in seen:
+                normalized_flags.append(marker)
+                seen.add(marker)
+    if re.match(r"^(?:we\s+)?recommend\s+particularly\b", lowered_claim):
+        if "fragmentary_quote" not in seen:
+            normalized_flags.append("fragmentary_quote")
+            seen.add("fragmentary_quote")
+    return normalized_flags
+
+
+def context_preservable_only(*, flags: list[str], claim_text: str) -> bool:
+    derived = blocking_final_quality_flags(flags=flags, claim_text=claim_text)
+    return bool(derived) and all(flag in _CONTEXT_PRESERVABLE_FLAGS for flag in derived)
+
+
+def has_blocking_authoritative_quality_flags(
+    *, flags: list[str], claim_text: str
+) -> bool:
+    return bool(blocking_final_quality_flags(flags=flags, claim_text=claim_text))
 
 
 def topic_relevance_ready(candidate: dict[str, Any]) -> bool:

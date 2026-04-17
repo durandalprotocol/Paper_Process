@@ -241,6 +241,8 @@ def _looks_like_claim(sentence: str, section_type: str, *, chunk_type: str) -> b
 def _looks_like_metadata_or_method(sentence: str) -> bool:
     lowered = sentence.lower()
     metadata_markers = (
+        "submit your manuscript here",
+        "dovepress",
         "trial registration",
         "current controlled trials number",
         "clinicaltrials.gov",
@@ -253,6 +255,13 @@ def _looks_like_metadata_or_method(sentence: str) -> bool:
         "copyright",
     )
     objective_markers = (
+        "each study was designed to evaluate",
+        "each trial was designed to evaluate",
+        "designed to evaluate the effect",
+        "primary outcome endpoint was",
+        "primary endpoint was",
+        "participants were grouped into",
+        "patients were grouped into",
         "the objective of this",
         "our objective was",
         "the aim of this",
@@ -265,6 +274,8 @@ def _looks_like_metadata_or_method(sentence: str) -> bool:
 def _looks_like_context_or_setup(sentence: str) -> bool:
     lowered = sentence.lower()
     setup_markers = (
+        "it is noteworthy that",
+        "conventional wisdom",
         "to guide clinicians",
         "this guidance statement",
         "this consensus statement",
@@ -315,6 +326,18 @@ def _looks_like_fragment(sentence: str) -> bool:
     if re.match(r"^compared with the standard group, the use of\b", lowered):
         return True
     if re.match(r"^the results of .* are discussed further below$", lowered):
+        return True
+    if re.match(r"^we recommend particularly\b", lowered):
+        return True
+    if re.match(r"^recommend particularly\b", lowered):
+        return True
+    if re.match(r"^there were no significant differences .* at baseline", lowered):
+        return True
+    if re.match(r"^participants were grouped into\b", lowered):
+        return True
+    if re.match(r"^patients were grouped into\b", lowered):
+        return True
+    if re.match(r"^primary (?:outcome )?endpoint was\b", lowered):
         return True
     if lowered in {"9]", "[5", "[5,10]"}:
         return True

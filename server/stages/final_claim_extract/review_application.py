@@ -22,7 +22,9 @@ from server.stages.final_claim_extract.review_application_rules import (
     compact_gap_row,
     compact_recall_row,
     compact_table_or_image_row,
+    context_preservable_only,
     dedupe_list,
+    blocking_final_quality_flags,
     has_contextual_ownership_signals,
     needs_recall_for_final,
     references_external_ownership,
@@ -390,6 +392,8 @@ def _materialize_review_outputs(
         *list(normalized.get("conflict_notes") or []),
         *list(normalized.get("validation_notes") or []),
         *[str(item) for item in (l2_result.get("judgement_reasons") or [])],
+        *[str(item) for item in (l2_result.get("quality_flags") or [])],
+        *[str(item) for item in (candidate.get("candidate_flags") or [])],
     ]
     ownership_blocked = has_contextual_ownership_signals(
         claim_text=transformed_claim_text,
@@ -419,13 +423,6 @@ def _materialize_review_outputs(
     )
     semantic_role_ready = claim_role in {"primary_finding", "recommendation"}
     topic_relevance_gate_ready = topic_relevance_ready(candidate)
-    needs_recall = needs_recall_for_final(
-        candidate=candidate,
-        l2_result=l2_result,
-        has_evidence=has_evidence,
-        has_provenance=has_provenance,
-        has_exact_quote=has_exact_quote,
-    )
     cluster_recalls_consumed = candidate.get("recall_rows") is not None
     coverage_gaps_consumed = candidate.get("coverage_gaps") is not None
     support_context_consumed = (
@@ -442,8 +439,22 @@ def _materialize_review_outputs(
         gate_quality_flags.append(f"claim_role_blocked:{claim_role}")
     if source_scope != "current_paper":
         gate_quality_flags.append("not_current_paper_scope")
+    blocking_authoritative_flags = blocking_final_quality_flags(
+        flags=gate_quality_flags,
+        claim_text=transformed_claim_text,
+    )
+    needs_recall = needs_recall_for_final(
+        candidate=candidate,
+        l2_result=l2_result,
+        has_evidence=has_evidence,
+        has_provenance=has_provenance,
+        has_exact_quote=has_exact_quote,
+        blocking_quality_flags=blocking_authoritative_flags,
+    )
     if needs_recall:
         gate_quality_flags.append("needs_recall")
+    gate_quality_flags.extend(blocking_authoritative_flags)
+    gate_quality_flags = dedupe_list(gate_quality_flags)
     release_ready = bool(
         source_scope == "current_paper"
         and role_allowed
@@ -454,6 +465,7 @@ def _materialize_review_outputs(
         and has_provenance
         and has_exact_quote
         and not needs_recall
+        and not blocking_authoritative_flags
         and atomicity["ready_for_final"]
     )
     ready_for_final = bool(
@@ -469,13 +481,13 @@ def _materialize_review_outputs(
         and has_provenance
         and has_exact_quote
         and not needs_recall
+        and not blocking_authoritative_flags
         and atomicity["ready_for_final"]
     )
     preserve_as_context = bool(
         verdict in {"pass", "revise"}
         and (
-            suggested_release_status == "context_only"
-            or source_scope != "current_paper"
+            source_scope != "current_paper"
             or claim_role
             in {
                 "cited_background",
@@ -486,6 +498,10 @@ def _materialize_review_outputs(
                 "statistical_plan",
                 "speculative_implication",
             }
+            or context_preservable_only(
+                flags=gate_quality_flags,
+                claim_text=transformed_claim_text,
+            )
         )
     )
     release_status = (
@@ -653,6 +669,11 @@ def _materialize_review_outputs(
                     "passed": not ownership_blocked and source_scope == "current_paper",
                 },
                 {"name": "needs_recall_false", "passed": not needs_recall},
+                {
+                    "name": "authoritative_quality_flags_clear",
+                    "passed": not blocking_authoritative_flags,
+                    "detail": blocking_authoritative_flags,
+                },
                 {
                     "name": "claim_atomic",
                     "passed": atomicity["is_atomic"],

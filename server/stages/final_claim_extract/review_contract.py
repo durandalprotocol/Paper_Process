@@ -7,6 +7,9 @@ from server.stages.final_claim_extract.claim_normalization import (
     assess_claim_text_publishability,
     detect_parallel_claim_bundle,
 )
+from server.stages.final_claim_extract.review_application_rules import (
+    has_blocking_authoritative_quality_flags,
+)
 
 
 _CONTEXT_CLAIM_ROLES = {
@@ -45,11 +48,17 @@ def canonical_review_decision(
             *(l2_result.get("quality_flags") or []),
         ]
     ]
+    blocking_authoritative_quality = has_blocking_authoritative_quality_flags(
+        flags=blocking_quality_flags,
+        claim_text=claim_text,
+    )
     obviously_truncated = _looks_truncated_or_bundled(claim_text)
     verdict = "pass"
     if not l2_completed or not evidence_present:
         verdict = "reject"
     elif obviously_truncated or (requires_split and not has_split):
+        verdict = "reject"
+    elif blocking_authoritative_quality:
         verdict = "reject"
     elif not publishability["publishable"] and source_scope == "current_paper":
         verdict = "reject"

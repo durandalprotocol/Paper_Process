@@ -6,6 +6,7 @@ from typing import Any
 
 from server.core.stable_ids import stable_uuid
 from server.stages.final_claim_extract.review_application_rules import (
+    has_blocking_authoritative_quality_flags,
     has_contextual_ownership_signals,
 )
 from server.stages.final_claim_extract.claim_semantics import generic_claim_family_id
@@ -292,6 +293,7 @@ def _mandatory_final_gate_passed(final_release_check: dict[str, Any]) -> bool:
         "claim_role_is_final_semantic_role",
         "final_scope_not_contextual",
         "needs_recall_false",
+        "authoritative_quality_flags_clear",
         "claim_atomic",
         "split_lineage_present_when_needed",
     }
@@ -329,6 +331,11 @@ def _final_contract_passed(
             "wording_truncated_or_incomplete",
             "missing_split_lineage",
         )
+    ):
+        return False
+    if has_blocking_authoritative_quality_flags(
+        flags=[str(item) for item in notes],
+        claim_text=str(reviewed_claim.get("claim_text") or ""),
     ):
         return False
     atomicity_check = next(
