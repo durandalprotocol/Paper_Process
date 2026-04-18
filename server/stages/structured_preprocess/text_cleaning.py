@@ -10,6 +10,10 @@ from server.domain.models.structured_preprocess import (
     CanonicalTextNodesPhysicalSplittingRecord,
     CleanTextsTextCleaningRecord,
 )
+from server.core.canonical_adjudication_cache import (
+    load_canonical_adjudication,
+    save_canonical_adjudication,
+)
 from server.stages.structured_preprocess.text_normalization import (
     normalize_heading_token,
     normalize_text_surface,
@@ -89,6 +93,7 @@ ALLOWED_CONTENT_NATURES = {
 DEFAULT_TEXT_CLEANING_WORKERS = 16
 ABSTRACT_STUB_RETRY_ATTEMPTS = 3
 ABSTRACT_STUB_PAPER_RECOVERY_ROUNDS = 2
+_TEXT_CLEANING_ADJUDICATION_VERSION = "v43"
 
 
 def _processing_state(payload: dict[str, Any]) -> str:
@@ -307,6 +312,20 @@ def _prepare_block_semantics(
             reason="provider_context_missing",
             route_summary=_missing_provider_route(),
         )
+    route_summary = provider_context.l1_route_summary()
+    cache_identity = _text_cleaning_cache_identity(
+        block=block,
+        cleaned_text=cleaned,
+        linked_refs=linked_refs,
+        route_summary=route_summary,
+    )
+    cached = load_canonical_adjudication(
+        namespace="structured_preprocess_text_cleaning",
+        version=_TEXT_CLEANING_ADJUDICATION_VERSION,
+        identity=cache_identity,
+    )
+    if isinstance(cached, dict) and str(cached.get("processing_status") or "") == "completed":
+        return cached
     try:
         payload, _meta = provider_context.call_l1_json(
             system_prompt=(
@@ -330,6 +349,12 @@ def _prepare_block_semantics(
         normalized["extraction_method"] = "l1-text-cleaning"
         normalized["model_backed"] = True
         normalized["failure_reason"] = ""
+        save_canonical_adjudication(
+            namespace="structured_preprocess_text_cleaning",
+            version=_TEXT_CLEANING_ADJUDICATION_VERSION,
+            identity=cache_identity,
+            adjudication=normalized,
+        )
         return normalized
     except Exception as exc:  # pragma: no cover - network dependent
         failure_reason = sanitized_provider_error(exc)
@@ -338,13 +363,29 @@ def _prepare_block_semantics(
                 f"retry_budget_exhausted(retry_attempts={retry_attempts}): "
                 f"{failure_reason}"
             ),
-            route_summary=(
-                provider_context.l1_route_summary()
-                if provider_context
-                else _missing_provider_route()
-            ),
+            route_summary=route_summary,
             extra_flags=["l1_cleaning_failed"],
         )
+
+
+def _text_cleaning_cache_identity(
+    *,
+    block: CanonicalTextNodesPhysicalSplittingRecord,
+    cleaned_text: str,
+    linked_refs: dict[str, list[str]],
+    route_summary: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "provider": route_summary.get("provider") or "none",
+        "model": route_summary.get("model") or "",
+        "paper_id": block.paper_id,
+        "page_index": block.page_index,
+        "node_order": block.node_order,
+        "authority_type": str(block.payload.get("authority_type") or "").lower(),
+        "raw_text": cleaned_text,
+        "table_ref_count": len(linked_refs.get("table") or []),
+        "image_ref_count": len(linked_refs.get("image") or []),
+    }
 
 
 def _failed_text_output(

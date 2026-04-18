@@ -13,7 +13,7 @@ def build_document_typing_outputs(
     fused_chunks: list[dict[str, Any]],
 ) -> dict[str, list[dict[str, Any]]]:
     chunks_by_paper: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for chunk in fused_chunks:
+    for chunk in sorted(fused_chunks, key=_fused_chunk_sort_key):
         paper_id = str(chunk.get("paper_id") or "")
         if paper_id:
             chunks_by_paper[paper_id].append(chunk)
@@ -57,6 +57,14 @@ def build_document_typing_outputs(
             }
         )
     return {"paper_profiles_document_typing": paper_profiles}
+
+
+def _fused_chunk_sort_key(chunk: dict[str, Any]) -> tuple[str, str, str]:
+    return (
+        str(chunk.get("paper_id") or ""),
+        f"{int(chunk.get('chunk_order') or 0):08d}",
+        str(chunk.get("chunk_id") or ""),
+    )
 
 
 def _paper_genre(

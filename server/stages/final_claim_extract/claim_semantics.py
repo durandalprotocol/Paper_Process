@@ -143,6 +143,8 @@ def canonical_claim_surface(value: Any) -> str:
     text = re.sub(r"^(?:abstract|summary)\s*:\s*", "", text, flags=re.IGNORECASE)
     text = re.sub(r"^(?:[-–—•·]+\s*)+", "", text)
     text = re.sub(r"\bT\s*2\s*DM\b", "T2DM", text, flags=re.IGNORECASE)
+    text = re.sub(r"\bHb\s*A\s*1\s*C\b", "HbA1c", text, flags=re.IGNORECASE)
+    text = re.sub(r"\(continued\)", "", text, flags=re.IGNORECASE)
     text = re.sub(
         r"\(mean of ([0-9.]+) years of follow-up\)",
         r"(mean follow-up of \1 years)",

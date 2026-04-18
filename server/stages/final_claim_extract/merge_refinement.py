@@ -51,11 +51,13 @@ def build_merge_refinement_outputs(
     merged_sources: list[dict[str, Any]] = []
     for intra_cluster in intra_clusters:
         intra_cluster_id = str(intra_cluster.get("intra_cluster_id") or "")
-        member_ids = [
+        member_ids = sorted(
+            [
             raw_claim_id
             for raw_claim_id in members_by_intra_cluster.get(intra_cluster_id, [])
             if raw_claim_id in raw_claim_by_id
-        ]
+            ]
+        )
         if not member_ids:
             continue
         member_claims = [raw_claim_by_id[raw_claim_id] for raw_claim_id in member_ids]
