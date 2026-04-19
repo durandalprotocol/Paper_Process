@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import defaultdict
+import json
 from typing import Any
 
 from server.core.stable_ids import stable_uuid
@@ -9,7 +10,10 @@ from server.stages.claim_relation_build.provider_gateway import (
     build_claim_relation_provider_context,
 )
 from server.stages.final_claim_extract.claim_normalization import is_split_parent_claim
-from server.stages.final_claim_extract.claim_semantics import generic_claim_family_id
+from server.stages.final_claim_extract.claim_semantics import (
+    canonical_claim_surface,
+    generic_claim_family_id,
+)
 from server.stages.final_claim_extract.l2_review_judgement import review_claim_with_l2
 from server.stages.final_claim_extract.review_contract import canonical_review_decision
 from server.stages.final_claim_extract.review_application_rules import (
@@ -109,11 +113,13 @@ def build_review_outputs(
             _build_review_candidate(
                 normalized=normalized,
                 profile=profile_by_paper.get(normalized["paper_id"], {}),
-                candidate_evidences=evidence_by_raw_claim.get(
-                    str(normalized.get("raw_claim_id") or ""), []
+                candidate_evidences=_rows_for_normalized_claim(
+                    row_map=evidence_by_raw_claim,
+                    normalized=normalized,
                 ),
-                recall_rows=recall_rows_by_source.get(
-                    str(normalized.get("raw_claim_id") or ""), []
+                recall_rows=_rows_for_normalized_claim(
+                    row_map=recall_rows_by_source,
+                    normalized=normalized,
                 ),
                 coverage_gaps=coverage_gaps_by_paper.get(
                     str(normalized.get("paper_id") or ""), []
@@ -264,15 +270,31 @@ def _build_review_candidate(
         candidate_flags.append("heuristic_context_scope")
     if not profile_present:
         candidate_flags.append("paper_profile_missing")
-    cross_source_context = [
+    cross_source_context = _canonical_compact_rows(
         compact_cross_source_flag(item)
         for chunk_id in chunk_ids
-        for item in cross_source_flags_by_chunk.get(chunk_id, [])[:3]
-    ]
-    fused_chunk_context = [
+        for item in cross_source_flags_by_chunk.get(chunk_id, [])
+    )[:6]
+    fused_chunk_context = _canonical_compact_rows(
         compact_chunk_context(fused_chunk_by_id.get(chunk_id, {}))
-        for chunk_id in chunk_ids[:2]
-    ]
+        for chunk_id in chunk_ids
+        if fused_chunk_by_id.get(chunk_id)
+    )[:3]
+    canonical_evidence_rows = _canonical_compact_rows(
+        compact_evidence_row(item) for item in candidate_evidences
+    )
+    canonical_recall_rows = _canonical_compact_rows(
+        compact_recall_row(item) for item in recall_rows
+    )
+    canonical_gap_rows = _canonical_compact_rows(
+        compact_gap_row(item) for item in coverage_gaps
+    )
+    canonical_table_rows = _canonical_compact_rows(
+        compact_table_or_image_row(item) for item in clean_tables
+    )
+    canonical_image_rows = _canonical_compact_rows(
+        compact_table_or_image_row(item) for item in clean_images
+    )
     return {
         "normalized": normalized,
         "profile": profile,
@@ -331,22 +353,31 @@ def _build_review_candidate(
                 "allowed_final_claim_roles": allowed_final_claim_roles,
                 "typing_notes": profile.get("typing_notes") or {},
             },
-            "evidence_summary": [
-                compact_evidence_row(item) for item in candidate_evidences[:4]
-            ],
-            "cluster_recall_summary": [
-                compact_recall_row(item) for item in recall_rows[:4]
-            ],
-            "coverage_gap_summary": [
-                compact_gap_row(item) for item in coverage_gaps[:3]
-            ],
+            "evidence_summary": canonical_evidence_rows[:6],
+            "cluster_recall_summary": canonical_recall_rows[:6],
+            "coverage_gap_summary": canonical_gap_rows[:4],
             "cross_source_summary": cross_source_context,
             "fused_chunk_context": fused_chunk_context,
-            "table_context": [
-                compact_table_or_image_row(item) for item in clean_tables[:2]
+            "table_context": canonical_table_rows[:3],
+            "image_context": canonical_image_rows[:3],
+            "canonical_warning_signal_codes": sorted(
+                candidate["signal_code"]
+                for candidate in upstream_warning_signals
+                if str(candidate.get("signal_code") or "")
+            ),
+            "canonical_evidence_signatures": [
+                _evidence_identity_signature(item) for item in candidate_evidences
             ],
-            "image_context": [
-                compact_table_or_image_row(item) for item in clean_images[:2]
+            "canonical_recall_signatures": [
+                _recall_identity_signature(item) for item in recall_rows
+            ],
+            "canonical_cross_source_signatures": [
+                _json_signature(item) for item in cross_source_context
+            ],
+            "canonical_fused_chunk_signatures": [
+                _chunk_identity_signature(item)
+                for item in (fused_chunk_by_id.get(chunk_id, {}) for chunk_id in chunk_ids)
+                if item
             ],
         },
     }
@@ -412,10 +443,6 @@ def _materialize_review_outputs(
         str(item.get("exact_quote") or "").strip() for item in candidate_evidences
     )
     ownership_notes = [
-        *list(normalized.get("conflict_notes") or []),
-        *list(normalized.get("validation_notes") or []),
-        *[str(item) for item in (l2_result.get("judgement_reasons") or [])],
-        *[str(item) for item in (l2_result.get("quality_flags") or [])],
         *[str(item) for item in (candidate.get("candidate_flags") or [])],
     ]
     ownership_blocked = has_contextual_ownership_signals(
@@ -454,9 +481,13 @@ def _materialize_review_outputs(
         and candidate.get("clean_images") is not None
     )
     gate_quality_flags = list(candidate["candidate_flags"])
-    gate_quality_flags.extend(
-        str(item) for item in (l2_result.get("quality_flags") or [])
-    )
+    if str(l2_result.get("review_status") or "") != "completed":
+        gate_quality_flags.append("review_incomplete")
+    if any(
+        "provider_unavailable" in str(item)
+        for item in (l2_result.get("quality_flags") or [])
+    ):
+        gate_quality_flags.append("provider_unavailable")
     if ownership_blocked:
         gate_quality_flags.append("ownership_context_blocked")
     if not role_allowed:
@@ -630,7 +661,6 @@ def _materialize_review_outputs(
             "source_papers": normalized["source_papers"],
             "conflict_notes": dedupe_list(
                 list(normalized.get("conflict_notes") or [])
-                + [str(item) for item in (l2_result.get("judgement_reasons") or [])]
             ),
             "raw_claim_ids": normalized.get("l1_raw_claim_ids") or [],
             "entity_refs": candidate["entity_refs"],
@@ -753,13 +783,44 @@ def _normalized_claim_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
     )
 
 
+def _rows_for_normalized_claim(
+    *, row_map: dict[str, list[dict[str, Any]]], normalized: dict[str, Any]
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for raw_claim_id in _normalized_raw_claim_ids(normalized):
+        for row in row_map.get(raw_claim_id, []):
+            row_key = json.dumps(row, ensure_ascii=False, sort_keys=True)
+            if row_key in seen:
+                continue
+            seen.add(row_key)
+            rows.append(row)
+    return rows
+
+
+def _normalized_raw_claim_ids(normalized: dict[str, Any]) -> list[str]:
+    raw_ids = {
+        str(item).strip()
+        for item in [
+            normalized.get("raw_claim_id"),
+            *(normalized.get("l1_raw_claim_ids") or []),
+        ]
+        if str(item or "").strip()
+    }
+    return sorted(raw_ids)
+
+
 def _evidence_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
     return (
         str(row.get("raw_claim_id") or ""),
-        str(row.get("chunk_id") or ""),
+        canonical_claim_surface(str(row.get("exact_quote") or "")),
+        canonical_claim_surface(str(row.get("content") or "")),
         str(row.get("source_type") or ""),
+        json.dumps(sorted(_provenance_signature_values(row.get("provenance_refs") or []))),
+        str(row.get("stance") or ""),
+        str(row.get("strength") or ""),
         str(row.get("source_id") or ""),
-        " ".join(str(row.get("content") or "").lower().split()),
+        str(row.get("chunk_id") or ""),
     )
 
 
@@ -772,10 +833,13 @@ def _entity_link_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
 
 def _recall_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
     return (
-        str(row.get("source_id") or ""),
         str(row.get("source_type") or ""),
         str(row.get("recall_type") or ""),
         f"{-float(row.get('score') or 0.0):.6f}",
+        canonical_claim_surface(
+            json.dumps(row.get("content_snapshot") or {}, ensure_ascii=False, sort_keys=True)
+        ),
+        str(row.get("source_id") or ""),
     )
 
 
@@ -808,6 +872,9 @@ def _fused_chunk_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
 def _support_asset_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
     return (
         str(row.get("paper_id") or ""),
+        canonical_claim_surface(
+            str(row.get("summary") or row.get("description") or row.get("caption") or "")
+        ),
         str(
             row.get("clean_table_id")
             or row.get("clean_image_id")
@@ -815,4 +882,67 @@ def _support_asset_sort_key(row: dict[str, Any]) -> tuple[str, ...]:
             or row.get("canonical_image_bundle_id")
             or ""
         ),
+    )
+
+
+def _provenance_signature_values(values: list[Any]) -> list[str]:
+    signatures: list[str] = []
+    for value in values:
+        if isinstance(value, dict):
+            signatures.append(json.dumps(value, ensure_ascii=False, sort_keys=True))
+        else:
+            signatures.append(str(value or "").strip())
+    return sorted(item for item in signatures if item)
+
+
+def _json_signature(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
+def _canonical_compact_rows(rows: Any) -> list[dict[str, Any]]:
+    unique: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if not row:
+            continue
+        signature = _json_signature(row)
+        unique.setdefault(signature, row)
+    return [unique[key] for key in sorted(unique)]
+
+
+def _evidence_identity_signature(row: dict[str, Any]) -> str:
+    return _json_signature(
+        {
+            "content": canonical_claim_surface(str(row.get("content") or "")),
+            "exact_quote": canonical_claim_surface(str(row.get("exact_quote") or "")),
+            "source_type": str(row.get("source_type") or ""),
+            "stance": str(row.get("stance") or ""),
+            "strength": str(row.get("strength") or ""),
+            "provenance_refs": _provenance_signature_values(
+                row.get("provenance_refs") or []
+            ),
+            "quality_flags": sorted(
+                str(flag) for flag in (row.get("quality_flags") or []) if str(flag)
+            ),
+        }
+    )
+
+
+def _recall_identity_signature(row: dict[str, Any]) -> str:
+    return _json_signature(
+        {
+            "source_type": str(row.get("source_type") or ""),
+            "recall_type": str(row.get("recall_type") or ""),
+            "score": round(float(row.get("score") or 0.0), 6),
+            "content_snapshot": row.get("content_snapshot") or {},
+        }
+    )
+
+
+def _chunk_identity_signature(row: dict[str, Any]) -> str:
+    return _json_signature(
+        {
+            "chunk_type": str(row.get("chunk_type") or ""),
+            "section_type": str(row.get("section_type") or ""),
+            "chunk_text": canonical_claim_surface(str(row.get("chunk_text") or "")),
+        }
     )

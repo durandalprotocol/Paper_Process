@@ -199,12 +199,9 @@ def dedupe_list(values: list[Any]) -> list[str]:
 
 def compact_evidence_row(row: dict[str, Any]) -> dict[str, Any]:
     return {
-        "evidence_id": row.get("evidence_id"),
         "content": str(row.get("content") or "")[:280],
         "exact_quote": str(row.get("exact_quote") or "")[:280],
         "source_type": row.get("source_type"),
-        "source_id": row.get("source_id"),
-        "chunk_id": row.get("chunk_id"),
         "stance": row.get("stance"),
         "strength": row.get("strength"),
         "provenance_refs": row.get("provenance_refs") or [],
@@ -232,7 +229,6 @@ def compact_gap_row(row: dict[str, Any]) -> dict[str, Any]:
 
 def compact_cross_source_flag(row: dict[str, Any]) -> dict[str, Any]:
     return {
-        "flag_id": row.get("flag_id"),
         "data_point": row.get("data_point"),
         "status": row.get("status"),
         "note": row.get("note"),
@@ -241,7 +237,6 @@ def compact_cross_source_flag(row: dict[str, Any]) -> dict[str, Any]:
 
 def compact_chunk_context(row: dict[str, Any]) -> dict[str, Any]:
     return {
-        "chunk_id": row.get("chunk_id"),
         "chunk_type": row.get("chunk_type"),
         "section_type": row.get("section_type"),
         "chunk_text": str(row.get("chunk_text") or "")[:500],
@@ -250,7 +245,6 @@ def compact_chunk_context(row: dict[str, Any]) -> dict[str, Any]:
 
 def compact_table_or_image_row(row: dict[str, Any]) -> dict[str, Any]:
     return {
-        "id": row.get("clean_table_id") or row.get("clean_image_id"),
         "summary": row.get("summary") or row.get("description") or row.get("caption"),
         "key_datapoints": row.get("key_datapoints") or [],
         "structured_data": row.get("structured_data") or {},

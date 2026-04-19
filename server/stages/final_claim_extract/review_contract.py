@@ -10,6 +10,7 @@ from server.stages.final_claim_extract.claim_normalization import (
 from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 from server.stages.final_claim_extract.review_application_rules import (
     has_blocking_authoritative_quality_flags,
+    normalize_signal_codes,
 )
 from server.stages.final_claim_extract.warning_signal_contract import warning_signal_codes
 
@@ -33,12 +34,8 @@ def canonical_review_decision(
     heuristic_claim_role = str(
         candidate.get("heuristic_claim_role") or "primary_finding"
     )
-    l2_claim_role = str(l2_result.get("claim_role") or "").strip() or heuristic_claim_role
-    source_scope = (
-        str(l2_result.get("source_scope") or "").strip()
-        or str(candidate.get("heuristic_source_scope") or "current_paper")
-    )
-    claim_role = l2_claim_role
+    source_scope = str(candidate.get("heuristic_source_scope") or "current_paper")
+    claim_role = heuristic_claim_role
     publishability = assess_claim_text_publishability(claim_text)
     evidence_present = bool(candidate.get("candidate_evidences"))
     l2_completed = str(l2_result.get("review_status") or "") == "completed"
@@ -51,12 +48,30 @@ def canonical_review_decision(
         for item in [
             *list(candidate.get("upstream_signal_codes") or []),
             *(candidate.get("candidate_flags") or []),
-            *(l2_result.get("quality_flags") or []),
+            *(
+                ["provider_unavailable"]
+                if any(
+                    "provider_unavailable" in str(flag)
+                    for flag in (l2_result.get("quality_flags") or [])
+                )
+                else []
+            ),
         ]
     ]
     upstream_signal_codes = set(
         warning_signal_codes(candidate.get("upstream_warning_signals") or [])
     )
+    adjudication_signal_codes = set(
+        normalize_signal_codes(
+            flags=blocking_quality_flags,
+            notes=[
+                *[str(item) for item in (l2_result.get("judgement_reasons") or [])],
+                *[str(item) for item in (candidate.get("candidate_flags") or [])],
+            ],
+            claim_text=claim_text,
+        )
+    )
+    authoritative_signal_codes = upstream_signal_codes | adjudication_signal_codes
     contextual_signal_codes = {
         "ownership_context_blocked",
         "not_current_paper_scope",
@@ -80,20 +95,23 @@ def canonical_review_decision(
         "review_article_context",
         "guideline_paper",
     }
-    if upstream_signal_codes & contextual_signal_codes:
+    if authoritative_signal_codes & contextual_signal_codes:
         source_scope = "context_only"
     if claim_role in _CONTEXT_CLAIM_ROLES:
         source_scope = "context_only"
-    if upstream_signal_codes & recommendation_signal_codes:
+    if authoritative_signal_codes & recommendation_signal_codes:
         claim_role = "recommendation"
-    elif upstream_signal_codes & cited_background_signal_codes:
+    elif authoritative_signal_codes & cited_background_signal_codes:
         claim_role = "cited_background"
+    if claim_role in _CONTEXT_CLAIM_ROLES:
+        source_scope = "context_only"
     blocking_authoritative_quality = has_blocking_authoritative_quality_flags(
         flags=blocking_quality_flags,
         claim_text=claim_text,
     )
     obviously_truncated = _looks_truncated_or_bundled(claim_text)
-    verdict = str(l2_result.get("verdict") or "pass")
+    l2_verdict = str(l2_result.get("verdict") or "pass")
+    verdict = "pass"
     if not l2_completed or not evidence_present:
         verdict = "reject"
     elif obviously_truncated or (requires_split and not has_split):
@@ -104,6 +122,8 @@ def canonical_review_decision(
         verdict = "reject"
     elif any("provider_unavailable" in flag for flag in blocking_quality_flags):
         verdict = "reject"
+    elif l2_verdict == "revise":
+        verdict = "revise"
     release_status = str(
         l2_result.get("release_status")
         or ("context_only" if source_scope == "context_only" else "blocked_not_ready_for_final")

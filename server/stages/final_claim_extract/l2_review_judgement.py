@@ -33,7 +33,7 @@ _ALLOWED_RELEASE_STATUS = {
     "context_only",
     "blocked_not_ready_for_final",
 }
-_REVIEW_ADJUDICATION_VERSION = "v43"
+_REVIEW_ADJUDICATION_VERSION = "v45"
 
 
 def review_claim_with_l2(
@@ -131,7 +131,7 @@ def _review_cache_identity(
                 str(flag) for flag in (item.get("quality_flags") or []) if str(flag)
             ),
         }
-        for item in (review_payload.get("evidence_summary") or [])[:4]
+        for item in (review_payload.get("evidence_summary") or [])
     ]
     return {
         "provider": route_summary.get("provider") or "none",
@@ -145,16 +145,26 @@ def _review_cache_identity(
         "exact_quote": canonical_claim_surface(normalized_claim.get("exact_quote")),
         "heuristic_claim_role": normalized_claim.get("heuristic_claim_role"),
         "heuristic_source_scope": normalized_claim.get("heuristic_source_scope"),
-        "warning_signal_codes": [
-            str(item.get("signal_code") or "")
-            for item in (normalized_claim.get("warning_signals") or [])
-            if str(item.get("signal_code") or "")
-        ],
+        "warning_signal_codes": list(
+            review_payload.get("canonical_warning_signal_codes") or []
+        ),
         "paper_genre": paper_profile.get("paper_genre"),
         "paper_primary_evidence_mode": paper_profile.get("paper_primary_evidence_mode"),
         "allowed_final_claim_roles": paper_profile.get("allowed_final_claim_roles")
         or [],
         "evidence_summary": evidence_summary,
+        "canonical_evidence_signatures": list(
+            review_payload.get("canonical_evidence_signatures") or []
+        ),
+        "canonical_recall_signatures": list(
+            review_payload.get("canonical_recall_signatures") or []
+        ),
+        "canonical_cross_source_signatures": list(
+            review_payload.get("canonical_cross_source_signatures") or []
+        ),
+        "canonical_fused_chunk_signatures": list(
+            review_payload.get("canonical_fused_chunk_signatures") or []
+        ),
     }
 
 
