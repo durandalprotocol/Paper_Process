@@ -64,10 +64,7 @@ def canonical_review_decision(
     adjudication_signal_codes = set(
         normalize_signal_codes(
             flags=blocking_quality_flags,
-            notes=[
-                *[str(item) for item in (l2_result.get("judgement_reasons") or [])],
-                *[str(item) for item in (candidate.get("candidate_flags") or [])],
-            ],
+            notes=[],
             claim_text=claim_text,
         )
     )

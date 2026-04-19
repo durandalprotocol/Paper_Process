@@ -109,6 +109,22 @@ _FREE_TEXT_BLOCKING_PATTERNS: tuple[tuple[str, str], ...] = (
         "claim_abstract_only",
     ),
     (
+        r"\b(?:the[_ -]?authors|authors|we)[_ -]?assume[_ -]?that\b",
+        "interpretive_practice_implication",
+    ),
+    (
+        r"\bmay[_ -]?even[_ -]?have[_ -]?(?:beneficial|harmful)[_ -]?effects[_ -]?beyond[_ -]?(?:their|its)[_ -]?effect[_ -]?on[_ -]?a[_ -]?risk[_ -]?factor\b",
+        "interpretive_practice_implication",
+    ),
+    (
+        r"\bon[_ -]?the[_ -]?basis[_ -]?of[_ -]?the[_ -]?data[_ -]?presented.*\bspecial[_ -]?consideration\b",
+        "claim_role_blocked:recommendation",
+    ),
+    (
+        r"\bspecial[_ -]?consideration[_ -]?(?:may[_ -]?(?:now[_ -]?)?need|needs?)[_ -]?to[_ -]?be[_ -]?given\b",
+        "claim_role_blocked:recommendation",
+    ),
+    (
         r"\bdiscussion[_ -]based[_ -]claim|hedged[_ -]language|speculative[_ -]wording|may[_ -]be[_ -]appropriate\b",
         "not_a_primary_finding",
     ),
@@ -159,6 +175,7 @@ _CONTEXT_PRESERVABLE_FLAGS = {
     "claim_abstract_only",
     "not_a_primary_finding",
     "not_a_direct_result_statement",
+    "interpretive_practice_implication",
     "ownership_is_background_synthesis",
     "not_current_paper_primary_finding",
     "current-paper_ownership_for_primary_finding_not_established",
@@ -183,6 +200,9 @@ _CANONICAL_SIGNAL_PATTERNS: tuple[tuple[str, str], ...] = (
         "current-paper_ownership_for_primary_finding_not_established",
     ),
 )
+
+
+_STRUCTURED_SIGNAL_CODE_RE = re.compile(r"^[a-z0-9][a-z0-9_:-]{2,}$")
 
 
 def dedupe_list(values: list[Any]) -> list[str]:
@@ -255,6 +275,23 @@ def claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
     claim_text = str(normalized.get("claim_text") or "")
     section_type = str(normalized.get("section_type") or "").lower()
     lowered = claim_text.lower()
+    if re.search(r"\b(?:the authors|authors|we)\s+assume\s+that\b", lowered):
+        return "speculative_implication"
+    if re.search(
+        r"\bmay\s+even\s+have\s+(?:beneficial|harmful)\s+effects\s+beyond\s+(?:their|its)\s+effect\s+on\s+a\s+risk\s+factor\b",
+        lowered,
+    ):
+        return "speculative_implication"
+    if re.search(
+        r"\bon\s+the\s+basis\s+of\s+the\s+data\s+presented\b",
+        lowered,
+    ) and re.search(r"\bspecial\s+consideration\b", lowered):
+        return "recommendation"
+    if re.search(
+        r"\bspecial\s+consideration\s+(?:may\s+(?:now\s+)?need|needs?)\s+to\s+be\s+given\b",
+        lowered,
+    ):
+        return "recommendation"
     if paper_genre in {"meta_analysis", "clinical_discussion"} and section_type in {
         "abstract",
         "results",
@@ -490,6 +527,32 @@ def blocking_final_quality_flags(*, flags: list[str], claim_text: str) -> list[s
                     normalized_flags.append(derived_flag)
                     seen.add(derived_flag)
     lowered_claim = claim_text.lower()
+    if re.search(r"\b(?:the authors|authors|we)\s+assume\s+that\b", lowered_claim):
+        for marker in ("interpretive_practice_implication", "not_a_primary_finding"):
+            if marker not in seen:
+                normalized_flags.append(marker)
+                seen.add(marker)
+    if re.search(
+        r"\bmay\s+even\s+have\s+(?:beneficial|harmful)\s+effects\s+beyond\s+(?:their|its)\s+effect\s+on\s+a\s+risk\s+factor\b",
+        lowered_claim,
+    ):
+        if "interpretive_practice_implication" not in seen:
+            normalized_flags.append("interpretive_practice_implication")
+            seen.add("interpretive_practice_implication")
+    if re.search(
+        r"\bon\s+the\s+basis\s+of\s+the\s+data\s+presented\b",
+        lowered_claim,
+    ) and re.search(r"\bspecial\s+consideration\b", lowered_claim):
+        if "claim_role_blocked:recommendation" not in seen:
+            normalized_flags.append("claim_role_blocked:recommendation")
+            seen.add("claim_role_blocked:recommendation")
+    if re.search(
+        r"\bspecial\s+consideration\s+(?:may\s+(?:now\s+)?need|needs?)\s+to\s+be\s+given\b",
+        lowered_claim,
+    ):
+        if "claim_role_blocked:recommendation" not in seen:
+            normalized_flags.append("claim_role_blocked:recommendation")
+            seen.add("claim_role_blocked:recommendation")
     if lowered_claim.startswith("abstract:") and "claim_abstract_only" not in seen:
         normalized_flags.append("claim_abstract_only")
         seen.add("claim_abstract_only")
@@ -523,18 +586,17 @@ def normalize_signal_codes(
     signal_codes = dedupe_list(
         [
             *flags,
-            *blocking_final_quality_flags(flags=flags + notes, claim_text=claim_text),
+            *blocking_final_quality_flags(flags=flags, claim_text=claim_text),
         ]
     )
     seen = set(signal_codes)
     for raw_note in notes:
-        lowered = re.sub(r"[^a-z0-9]+", "_", str(raw_note or "").lower()).strip("_")
-        if not lowered:
+        lowered = str(raw_note or "").strip().lower()
+        if not lowered or not _STRUCTURED_SIGNAL_CODE_RE.fullmatch(lowered):
             continue
-        for pattern, signal_code in _CANONICAL_SIGNAL_PATTERNS:
-            if re.search(pattern, lowered) and signal_code not in seen:
-                signal_codes.append(signal_code)
-                seen.add(signal_code)
+        if lowered not in seen:
+            signal_codes.append(lowered)
+            seen.add(lowered)
     return signal_codes
 
 

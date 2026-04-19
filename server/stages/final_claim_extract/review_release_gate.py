@@ -6,10 +6,22 @@ from server.stages.final_claim_extract.review_application_rules import (
     dedupe_list,
     normalize_signal_codes,
 )
-from server.stages.final_claim_extract.warning_signal_contract import warning_signal_codes
+from server.stages.final_claim_extract.warning_signal_contract import (
+    signal_family_for_code,
+    warning_signal_codes,
+)
 
 
-_BLOCKING_SIGNAL_CODES = {
+_FAMILY_CATEGORY_MAP = {
+    "ownership_scope": "ownership",
+    "claim_role_release": "semantic_role",
+    "evidence_traceability": "evidence_traceability",
+    "content_integrity": "content_integrity",
+    "merge_integrity": "merge_integrity",
+    "topic_or_document_context": "relevance",
+}
+
+_CATEGORY_BLOCKING_SIGNAL_CODES = {
     "paper_profile_missing",
     "needs_recall",
     "ownership_context_blocked",
@@ -59,6 +71,12 @@ _BLOCKING_SIGNAL_CODES = {
     "external_study_design_description",
 }
 
+_ADVISORY_SIGNAL_CODES = {
+    "cross_source_review_required",
+    "cross_source_flag_present",
+    "multisource_context_available",
+}
+
 
 def build_final_release_gate(
     *,
@@ -96,22 +114,10 @@ def build_final_release_gate(
     )
     derived_signal_codes = normalize_signal_codes(
         flags=gate_quality_flags,
-        notes=ownership_notes
-        + [
-            str(signal.get("detail") or "")
-            for signal in (candidate.get("upstream_warning_signals") or [])
-        ],
+        notes=[],
         claim_text=str(candidate.get("normalized", {}).get("claim_text") or ""),
     )
     triggered_signal_codes = dedupe_list([*upstream_signal_codes, *derived_signal_codes])
-    blocking_signal_codes = dedupe_list(
-        [
-            signal_code
-            for signal_code in triggered_signal_codes
-            if signal_code in _BLOCKING_SIGNAL_CODES
-            or signal_code in set(blocking_authoritative_flags)
-        ]
-    )
     contextual_blocked = bool(
         {
             "ownership_context_blocked",
@@ -127,7 +133,7 @@ def build_final_release_gate(
             "current-paper_ownership_for_primary_finding_not_established",
             "ownership_is_background_synthesis",
         }
-        & set(blocking_signal_codes)
+        & set(triggered_signal_codes)
     )
     role_blocked = bool(
         {
@@ -139,14 +145,14 @@ def build_final_release_gate(
             "not_direct_outcome_result",
             "not_a_direct_result_statement",
         }
-        & set(blocking_signal_codes)
+        & set(triggered_signal_codes)
     )
     ownership_check_passed = (
         not ownership_blocked
         and source_scope == "current_paper"
         and not contextual_blocked
     )
-    checks = [
+    base_checks = [
         _final_gate_check(
             "l2_review_completed",
             category="review_status",
@@ -182,7 +188,7 @@ def build_final_release_gate(
             passed=source_scope == "current_paper" and not contextual_blocked,
             detail={
                 "source_scope": source_scope,
-                "blocking_signal_codes": blocking_signal_codes,
+                "triggered_signal_codes": triggered_signal_codes,
             },
         ),
         _final_gate_check(
@@ -192,7 +198,7 @@ def build_final_release_gate(
             passed=ownership_check_passed,
             detail={
                 "ownership_notes": ownership_notes[:6],
-                "blocking_signal_codes": blocking_signal_codes,
+                "triggered_signal_codes": triggered_signal_codes,
             },
         ),
         _final_gate_check(
@@ -204,7 +210,7 @@ def build_final_release_gate(
                 "claim_role": claim_role,
                 "allowed_final_claim_roles": candidate.get("allowed_final_claim_roles")
                 or [],
-                "blocking_signal_codes": blocking_signal_codes,
+                "triggered_signal_codes": triggered_signal_codes,
             },
         ),
         _final_gate_check(
@@ -248,7 +254,7 @@ def build_final_release_gate(
             detail={
                 "source_scope": source_scope,
                 "ownership_blocked": ownership_blocked,
-                "blocking_signal_codes": blocking_signal_codes,
+                "triggered_signal_codes": triggered_signal_codes,
             },
         ),
         _final_gate_check(
@@ -257,16 +263,6 @@ def build_final_release_gate(
             blocking=True,
             passed=not needs_recall,
             detail={"needs_recall": needs_recall},
-        ),
-        _final_gate_check(
-            "authoritative_quality_flags_clear",
-            category="content_integrity",
-            blocking=True,
-            passed=not blocking_signal_codes,
-            detail={
-                "blocking_authoritative_flags": blocking_authoritative_flags,
-                "blocking_signal_codes": blocking_signal_codes,
-            },
         ),
         _final_gate_check(
             "claim_atomic",
@@ -333,6 +329,30 @@ def build_final_release_gate(
             },
         ),
     ]
+    blocking_signal_codes = _blocking_signal_codes_for_checks(
+        triggered_signal_codes=triggered_signal_codes,
+        base_checks=base_checks,
+        blocking_authoritative_flags=blocking_authoritative_flags,
+    )
+    checks = [
+        *base_checks[:13],
+        _final_gate_check(
+            "authoritative_quality_flags_clear",
+            category="content_integrity",
+            blocking=True,
+            passed=not blocking_signal_codes,
+            detail={
+                "blocking_authoritative_flags": blocking_authoritative_flags,
+                "blocking_signal_codes": blocking_signal_codes,
+                "advisory_signal_codes": [
+                    code
+                    for code in triggered_signal_codes
+                    if code not in set(blocking_signal_codes)
+                ],
+            },
+        ),
+        *base_checks[13:],
+    ]
     release_ready = bool(all(check["passed"] for check in checks if check["blocking"]))
     ready_for_final = bool(verdict in {"pass", "revise"} and release_ready)
     return {
@@ -342,6 +362,64 @@ def build_final_release_gate(
         "blocking_signal_codes": dedupe_list(blocking_signal_codes),
         "checks": checks,
     }
+
+
+def _blocking_signal_codes_for_checks(
+    *,
+    triggered_signal_codes: list[str],
+    base_checks: list[dict[str, Any]],
+    blocking_authoritative_flags: list[str],
+) -> list[str]:
+    failed_categories = {
+        str(check.get("category") or "")
+        for check in base_checks
+        if bool(check.get("blocking")) and not bool(check.get("passed"))
+    }
+    blocking: list[str] = []
+    seen: set[str] = set()
+    for code in triggered_signal_codes:
+        if code in _ADVISORY_SIGNAL_CODES and not failed_categories & {
+            "evidence_traceability",
+            "content_integrity",
+            "merge_integrity",
+            "recall",
+        }:
+            continue
+        family = signal_family_for_code(code)
+        category = _FAMILY_CATEGORY_MAP.get(family)
+        if category == "evidence_traceability":
+            category = "evidence_traceability" if failed_categories & {
+                "evidence",
+                "evidence_mode",
+                "recall",
+            } else ""
+        elif category == "content_integrity":
+            category = "content_integrity" if failed_categories & {
+                "content_integrity",
+                "evidence",
+                "recall",
+            } else ""
+        elif category == "merge_integrity":
+            category = "merge_integrity" if failed_categories & {
+                "atomicity",
+                "lineage",
+                "content_integrity",
+            } else ""
+        elif category == "semantic_role":
+            category = "semantic_role" if failed_categories & {"semantic_role"} else ""
+        elif category == "ownership":
+            category = "ownership" if failed_categories & {"ownership"} else ""
+        elif category == "relevance":
+            category = "relevance" if failed_categories & {"relevance"} else ""
+        if code in _CATEGORY_BLOCKING_SIGNAL_CODES and (category or code in {"paper_profile_missing", "needs_recall"}):
+            if code not in seen:
+                blocking.append(code)
+                seen.add(code)
+    for code in blocking_authoritative_flags:
+        if code not in seen and code not in _ADVISORY_SIGNAL_CODES:
+            blocking.append(code)
+            seen.add(code)
+    return sorted(blocking)
 
 
 def _final_gate_check(
