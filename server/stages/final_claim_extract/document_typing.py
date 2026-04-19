@@ -161,7 +161,7 @@ def _paper_primary_evidence_mode(
 
 def _allowed_final_claim_roles(paper_genre: str) -> list[str]:
     if paper_genre == "guideline":
-        return ["recommendation"]
+        return []
     if paper_genre == "meta_analysis":
         return ["primary_finding"]
     if paper_genre == "clinical_discussion":

@@ -292,6 +292,8 @@ def claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
         lowered,
     ):
         return "recommendation"
+    if _is_recommendation_like_surface(lowered):
+        return "recommendation"
     if paper_genre in {"meta_analysis", "clinical_discussion"} and section_type in {
         "abstract",
         "results",
@@ -465,7 +467,7 @@ def claim_evidence_ready_for_final(
     has_provenance: bool,
     has_exact_quote: bool,
 ) -> bool:
-    if paper_primary_evidence_mode == "full_text_blocked":
+    if paper_primary_evidence_mode in {"full_text_blocked", "abstract_only"}:
         return False
     return bool(has_evidence and has_provenance and has_exact_quote)
 
@@ -553,6 +555,14 @@ def blocking_final_quality_flags(*, flags: list[str], claim_text: str) -> list[s
         if "claim_role_blocked:recommendation" not in seen:
             normalized_flags.append("claim_role_blocked:recommendation")
             seen.add("claim_role_blocked:recommendation")
+    if _is_recommendation_like_surface(lowered_claim):
+        for marker in (
+            "claim_role_blocked:recommendation",
+            "not_a_primary_finding",
+        ):
+            if marker not in seen:
+                normalized_flags.append(marker)
+                seen.add(marker)
     if lowered_claim.startswith("abstract:") and "claim_abstract_only" not in seen:
         normalized_flags.append("claim_abstract_only")
         seen.add("claim_abstract_only")
@@ -598,6 +608,29 @@ def normalize_signal_codes(
             signal_codes.append(lowered)
             seen.add(lowered)
     return signal_codes
+
+
+def _is_recommendation_like_surface(lowered_claim: str) -> bool:
+    compact = " ".join(str(lowered_claim or "").split())
+    if not compact:
+        return False
+    if re.search(r"\bmay\s+be\s+appropriate\b", compact):
+        return True
+    if re.search(r"\breasonable\s+goal\b", compact):
+        return True
+    if re.search(
+        r"\b(?:target|hba1c\s+level|hemoglobin\s+a1c\s+level).{0,80}\bmay\s+be\s+appropriate\b",
+        compact,
+    ):
+        return True
+    if re.search(r"\bbased\s+on\s+individualized\s+assessment\b", compact):
+        return True
+    if re.search(
+        r"\bshould\s+be\s+based\s+on\s+a\s+discussion\s+of\s+the\s+benefits\s+and\s+harms\b",
+        compact,
+    ):
+        return True
+    return False
 
 
 def context_preservable_only(*, flags: list[str], claim_text: str) -> bool:

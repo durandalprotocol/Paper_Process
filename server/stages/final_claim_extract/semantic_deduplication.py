@@ -319,7 +319,6 @@ def _final_contract_passed(
         return False
     if str(final_release_check.get("claim_role") or "") not in {
         "primary_finding",
-        "recommendation",
     }:
         return False
     if not _mandatory_final_gate_passed(final_release_check):

@@ -463,7 +463,7 @@ def _materialize_review_outputs(
     role_allowed = claim_role in set(candidate["allowed_final_claim_roles"])
     evidence_mode_ready = (
         candidate["profile_present"]
-        and candidate["paper_primary_evidence_mode"] != "full_text_blocked"
+        and candidate["paper_primary_evidence_mode"] == "structured_full_text"
     )
     claim_evidence_ready = claim_evidence_ready_for_final(
         normalized=normalized,
@@ -472,7 +472,7 @@ def _materialize_review_outputs(
         has_provenance=has_provenance,
         has_exact_quote=has_exact_quote,
     )
-    semantic_role_ready = claim_role in {"primary_finding", "recommendation"}
+    semantic_role_ready = claim_role == "primary_finding"
     topic_relevance_gate_ready = topic_relevance_ready(candidate)
     cluster_recalls_consumed = candidate.get("recall_rows") is not None
     coverage_gaps_consumed = candidate.get("coverage_gaps") is not None
