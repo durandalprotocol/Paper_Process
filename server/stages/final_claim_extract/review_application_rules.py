@@ -37,6 +37,9 @@ _OWNERSHIP_CONTEXT_MARKERS = (
     "ownership uncertain",
     "ownership mismatch",
     "topic drift",
+    "review_article_context",
+    "paper_title_suggests_review_or_commentary",
+    "external_study_summary",
 )
 
 _BLOCKING_FINAL_QUALITY_MARKERS = (
@@ -298,7 +301,7 @@ def claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
         return "cited_background"
     if _is_recommendation_like_surface(lowered):
         return "recommendation"
-    if paper_genre in {"meta_analysis", "clinical_discussion"} and section_type in {
+    if paper_genre == "meta_analysis" and section_type in {
         "abstract",
         "results",
         "discussion",
@@ -454,13 +457,12 @@ def claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
 def source_scope(*, claim_text: str, claim_role: str, paper_genre: str) -> str:
     if claim_role in _CONTEXT_CLAIM_ROLES:
         return "context_only"
+    if paper_genre == "clinical_discussion":
+        return "context_only"
     lowered = claim_text.lower()
     if speculative_surface(lowered) or background_risk_surface(lowered):
         return "context_only"
-    if references_external_ownership(lowered) and paper_genre not in {
-        "meta_analysis",
-        "clinical_discussion",
-    }:
+    if references_external_ownership(lowered) and paper_genre != "meta_analysis":
         return "context_only"
     if paper_genre == "guideline" and claim_role != "recommendation":
         return "context_only"
@@ -761,7 +763,7 @@ def has_contextual_ownership_signals(
     *, claim_text: str, claim_role: str, notes: list[str]
 ) -> bool:
     lowered_claim = claim_text.lower()
-    lowered_notes = [str(note or "").lower() for note in notes]
+    lowered_notes = [str(note or "").lower().replace("_", " ") for note in notes]
     if claim_role in _CONTEXT_CLAIM_ROLES:
         return True
     if any(marker in lowered_claim for marker in _OWNERSHIP_CONTEXT_MARKERS):
@@ -776,8 +778,11 @@ def has_contextual_ownership_signals(
 
 
 def references_external_ownership(lowered_claim_text: str) -> bool:
+    compact = " ".join(str(lowered_claim_text or "").split())
+    if re.search(r"\[[0-9,\-\s]+\]", compact):
+        return True
     if any(
-        token in lowered_claim_text
+        token in compact
         for token in (
             "previous studies",
             "earlier studies",
@@ -790,11 +795,15 @@ def references_external_ownership(lowered_claim_text: str) -> bool:
             "et al.",
             "several studies demonstrated",
             "many guidelines suggest",
+            "has been shown",
+            "have shown",
+            "randomized controlled trials",
+            "randomised controlled trials",
         )
     ):
         return True
     if any(
-        token in lowered_claim_text
+        token in compact
         for token in (
             "guidelines recommend",
             "the guideline recommends",

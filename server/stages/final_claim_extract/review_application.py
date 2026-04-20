@@ -41,7 +41,9 @@ from server.stages.final_claim_extract.review_release_gate import (
     build_final_release_gate,
 )
 from server.stages.final_claim_extract.warning_signal_contract import (
+    merge_warning_signals,
     normalize_warning_signals,
+    paper_profile_review_signals,
     warning_signal_codes,
 )
 
@@ -235,6 +237,14 @@ def _build_review_candidate(
         source_object_type="normalized_claims_claim_normalization",
         source_object_id=normalized.get("normalized_claim_id"),
         evidence_refs=normalized.get("l1_raw_claim_ids") or [],
+    )
+    profile_warning_signals = paper_profile_review_signals(
+        profile=profile,
+        normalized_claim=normalized,
+    )
+    upstream_warning_signals = merge_warning_signals(
+        upstream_warning_signals,
+        profile_warning_signals,
     )
     candidate_evidences = sorted(candidate_evidences, key=_evidence_sort_key)
     recall_rows = sorted(recall_rows, key=_recall_sort_key)
@@ -445,6 +455,7 @@ def _materialize_review_outputs(
     )
     ownership_notes = [
         *[str(item) for item in (candidate.get("candidate_flags") or [])],
+        *[str(item) for item in (candidate.get("upstream_signal_codes") or [])],
     ]
     ownership_blocked = has_contextual_ownership_signals(
         claim_text=transformed_claim_text,
@@ -495,8 +506,12 @@ def _materialize_review_outputs(
         gate_quality_flags.append("provider_unavailable")
     if ownership_blocked:
         gate_quality_flags.append("ownership_context_blocked")
-    if not role_allowed:
-        gate_quality_flags.append(f"claim_role_blocked:{claim_role}")
+    if not role_allowed and claim_role == "recommendation":
+        gate_quality_flags.append("claim_role_blocked:recommendation")
+    if not role_allowed and claim_role == "cited_background":
+        gate_quality_flags.append("claim_role_blocked:cited_background")
+    if not role_allowed and claim_role not in {"recommendation", "cited_background"}:
+        gate_quality_flags.append("role_mismatch_with_primary_finding")
     if source_scope != "current_paper":
         gate_quality_flags.append("not_current_paper_scope")
     if not semantic_role_ready:

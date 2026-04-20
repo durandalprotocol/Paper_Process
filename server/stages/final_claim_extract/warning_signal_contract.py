@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
+import re
 
 
 _SIGNAL_FAMILY_PREFIXES: tuple[tuple[str, str], ...] = (
@@ -197,3 +198,59 @@ def derived_claim_normalization_signal_codes(
         if cleaned_text and len(cleaned_text.split()) < 8:
             derived.append("weak_claim_integrity")
     return list(dict.fromkeys(item for item in derived if item))
+
+
+def paper_profile_review_signals(
+    *,
+    profile: dict[str, Any],
+    normalized_claim: dict[str, Any],
+) -> list[dict[str, Any]]:
+    profile_id = profile.get("paper_profile_id")
+    claim_text = str(normalized_claim.get("claim_text") or "")
+    lowered_claim = " ".join(claim_text.lower().split())
+    evidence_refs = list(normalized_claim.get("l1_raw_claim_ids") or [])
+    signal_codes: list[str] = []
+    paper_genre = str(profile.get("paper_genre") or "")
+    typing_notes = profile.get("typing_notes") or {}
+    genre_evidence = [str(item or "") for item in (typing_notes.get("genre_evidence") or [])]
+    if paper_genre == "clinical_discussion":
+        signal_codes.append("review_article_context")
+    if any(
+        marker in evidence
+        for evidence in genre_evidence
+        for marker in (
+            "title:commentary",
+            "title:perspective",
+            "title:review article",
+            "title:moving practice toward evidence-based strategies",
+            "title:we here report the results of",
+            "title:recently published randomized controlled trials",
+            "paper:review_like_signal",
+        )
+    ):
+        signal_codes.append("paper_title_suggests_review_or_commentary")
+    if _claim_text_looks_like_external_study_summary(lowered_claim):
+        signal_codes.append("external_study_summary")
+    if paper_genre == "clinical_discussion" and signal_codes:
+        signal_codes.append("review_or_contextual_summary")
+    return normalize_warning_signals(
+        signal_codes,
+        source_module="DocumentTyping",
+        source_object_type="paper_profiles_document_typing",
+        source_object_id=profile_id or normalized_claim.get("normalized_claim_id"),
+        default_blocking_candidate=True,
+        evidence_refs=evidence_refs,
+    )
+
+
+def _claim_text_looks_like_external_study_summary(lowered_claim: str) -> bool:
+    if not lowered_claim:
+        return False
+    if re.search(r"\[[0-9,\-\s]+\]", lowered_claim):
+        return True
+    return bool(
+        re.search(r"\b(?:has|have) been shown\b", lowered_claim)
+        or re.search(r"\brandomi[sz]ed controlled trials?\b", lowered_claim)
+        or re.search(r"\b(?:other|prior|previous|recently published) trials?\b", lowered_claim)
+        or re.search(r"\baccording to\b", lowered_claim)
+    )

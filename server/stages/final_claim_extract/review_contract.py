@@ -101,7 +101,6 @@ def canonical_review_decision(
     recommendation_signal_codes = {
         "claim_role_blocked:recommendation",
         "guideline_recommendation",
-        "interpretive_practice_implication",
     }
     cited_background_signal_codes = {
         "claim_role_blocked:cited_background",
@@ -112,9 +111,15 @@ def canonical_review_decision(
         source_scope = "context_only"
     if claim_role in _CONTEXT_CLAIM_ROLES:
         source_scope = "context_only"
-    if authoritative_signal_codes & recommendation_signal_codes:
+    if (
+        authoritative_signal_codes & recommendation_signal_codes
+        and claim_role != "speculative_implication"
+    ):
         claim_role = "recommendation"
-    elif authoritative_signal_codes & cited_background_signal_codes:
+    elif (
+        authoritative_signal_codes & cited_background_signal_codes
+        and claim_role != "speculative_implication"
+    ):
         claim_role = "cited_background"
     if claim_role in _CONTEXT_CLAIM_ROLES:
         source_scope = "context_only"
