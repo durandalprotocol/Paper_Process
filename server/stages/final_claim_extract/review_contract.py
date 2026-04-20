@@ -9,8 +9,11 @@ from server.stages.final_claim_extract.claim_normalization import (
 )
 from server.stages.final_claim_extract.claim_semantics import canonical_claim_surface
 from server.stages.final_claim_extract.review_application_rules import (
+    authoritative_factual_surface,
+    background_risk_surface,
     has_blocking_authoritative_quality_flags,
     normalize_signal_codes,
+    speculative_surface,
 )
 from server.stages.final_claim_extract.warning_signal_contract import warning_signal_codes
 
@@ -32,10 +35,23 @@ def canonical_review_decision(
     normalized = candidate["normalized"]
     claim_text = _canonical_claim_text(str(normalized.get("claim_text") or ""))
     heuristic_claim_role = str(
-        candidate.get("heuristic_claim_role") or "primary_finding"
+        candidate.get("heuristic_claim_role") or "cited_background"
     )
-    source_scope = str(candidate.get("heuristic_source_scope") or "current_paper")
+    source_scope = str(candidate.get("heuristic_source_scope") or "context_only")
     claim_role = heuristic_claim_role
+    if claim_role == "primary_finding" and not authoritative_factual_surface(
+        claim_text=claim_text,
+        section_type=str(normalized.get("section_type") or ""),
+    ):
+        claim_role = (
+            "speculative_implication"
+            if speculative_surface(claim_text.lower())
+            else "cited_background"
+        )
+        source_scope = "context_only"
+    if background_risk_surface(claim_text.lower()):
+        claim_role = "cited_background"
+        source_scope = "context_only"
     publishability = assess_claim_text_publishability(claim_text)
     evidence_present = bool(candidate.get("candidate_evidences"))
     l2_completed = str(l2_result.get("review_status") or "") == "completed"

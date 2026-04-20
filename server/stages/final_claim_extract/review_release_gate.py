@@ -419,6 +419,9 @@ def _blocking_signal_codes_for_checks(
         if code not in seen and code not in _ADVISORY_SIGNAL_CODES:
             blocking.append(code)
             seen.add(code)
+    if "semantic_role" in failed_categories and "not_a_primary_finding" not in seen:
+        blocking.append("not_a_primary_finding")
+        seen.add("not_a_primary_finding")
     return sorted(blocking)
 
 

@@ -17,6 +17,7 @@ from server.stages.final_claim_extract.claim_semantics import (
 from server.stages.final_claim_extract.l2_review_judgement import review_claim_with_l2
 from server.stages.final_claim_extract.review_contract import canonical_review_decision
 from server.stages.final_claim_extract.review_application_rules import (
+    authoritative_factual_surface,
     atomicity_check,
     claim_evidence_ready_for_final,
     claim_role,
@@ -473,6 +474,10 @@ def _materialize_review_outputs(
         has_exact_quote=has_exact_quote,
     )
     semantic_role_ready = claim_role == "primary_finding"
+    semantic_role_ready = semantic_role_ready and authoritative_factual_surface(
+        claim_text=transformed_claim_text,
+        section_type=str(normalized.get("section_type") or ""),
+    )
     topic_relevance_gate_ready = topic_relevance_ready(candidate)
     cluster_recalls_consumed = candidate.get("recall_rows") is not None
     coverage_gaps_consumed = candidate.get("coverage_gaps") is not None
@@ -494,6 +499,8 @@ def _materialize_review_outputs(
         gate_quality_flags.append(f"claim_role_blocked:{claim_role}")
     if source_scope != "current_paper":
         gate_quality_flags.append("not_current_paper_scope")
+    if not semantic_role_ready:
+        gate_quality_flags.append("not_a_primary_finding")
     blocking_authoritative_flags = blocking_final_quality_flags(
         flags=gate_quality_flags,
         claim_text=transformed_claim_text,

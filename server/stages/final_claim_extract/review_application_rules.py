@@ -292,6 +292,10 @@ def claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
         lowered,
     ):
         return "recommendation"
+    if speculative_surface(lowered):
+        return "speculative_implication"
+    if background_risk_surface(lowered):
+        return "cited_background"
     if _is_recommendation_like_surface(lowered):
         return "recommendation"
     if paper_genre in {"meta_analysis", "clinical_discussion"} and section_type in {
@@ -442,13 +446,17 @@ def claim_role(*, normalized: dict[str, Any], paper_genre: str) -> str:
         return "cited_background"
     if section_type in {"introduction", "background"}:
         return "cited_background"
-    return "primary_finding"
+    if authoritative_factual_surface(claim_text=claim_text, section_type=section_type):
+        return "primary_finding"
+    return "cited_background"
 
 
 def source_scope(*, claim_text: str, claim_role: str, paper_genre: str) -> str:
     if claim_role in _CONTEXT_CLAIM_ROLES:
         return "context_only"
     lowered = claim_text.lower()
+    if speculative_surface(lowered) or background_risk_surface(lowered):
+        return "context_only"
     if references_external_ownership(lowered) and paper_genre not in {
         "meta_analysis",
         "clinical_discussion",
@@ -563,6 +571,22 @@ def blocking_final_quality_flags(*, flags: list[str], claim_text: str) -> list[s
             if marker not in seen:
                 normalized_flags.append(marker)
                 seen.add(marker)
+    if speculative_surface(lowered_claim):
+        for marker in (
+            "interpretive_practice_implication",
+            "not_a_primary_finding",
+        ):
+            if marker not in seen:
+                normalized_flags.append(marker)
+                seen.add(marker)
+    if background_risk_surface(lowered_claim):
+        for marker in (
+            "review_or_contextual_summary",
+            "not_a_primary_finding",
+        ):
+            if marker not in seen:
+                normalized_flags.append(marker)
+                seen.add(marker)
     if lowered_claim.startswith("abstract:") and "claim_abstract_only" not in seen:
         normalized_flags.append("claim_abstract_only")
         seen.add("claim_abstract_only")
@@ -630,7 +654,74 @@ def _is_recommendation_like_surface(lowered_claim: str) -> bool:
         compact,
     ):
         return True
+    if re.search(r"\b(?:is|are)\s+suggested\s+to\b", compact):
+        return True
+    if re.search(r"\b(?:is|are)\s+advised\s+to\b", compact):
+        return True
     return False
+
+
+def speculative_surface(lowered_claim: str) -> bool:
+    compact = " ".join(str(lowered_claim or "").split())
+    if not compact:
+        return False
+    return bool(
+        re.search(r"\bit is likely that\b", compact)
+        or re.search(r"\blikely that\b", compact)
+        or re.search(r"\beven if it could be proven\b", compact)
+        or re.search(r"\bmay be modest\b", compact)
+        or re.search(r"\bcould be modest\b", compact)
+    )
+
+
+def background_risk_surface(lowered_claim: str) -> bool:
+    compact = " ".join(str(lowered_claim or "").split())
+    if not compact:
+        return False
+    return bool(
+        re.search(r"\bis associated with a high risk of\b", compact)
+        and re.search(
+            r"\b(complication|complications|macrovascular|microvascular|cardiovascular events|cvd)\b",
+            compact,
+        )
+    )
+
+
+def authoritative_factual_surface(*, claim_text: str, section_type: str) -> bool:
+    compact = " ".join(str(claim_text or "").lower().split())
+    normalized_section = str(section_type or "").lower()
+    if not compact:
+        return False
+    if normalized_section in {
+        "introduction",
+        "background",
+        "methods",
+        "method",
+        "materials",
+        "protocol",
+        "appendix",
+    }:
+        return False
+    if (
+        _is_recommendation_like_surface(compact)
+        or speculative_surface(compact)
+        or background_risk_surface(compact)
+        or references_external_ownership(compact)
+    ):
+        return False
+    quantitative_result = bool(
+        re.search(
+            r"\b(p\s*[<=>]|hazard ratio|odds ratio|risk ratio|relative risk|confidence interval|ci\b|%|mmol/l|mg/dl|hb?a1c\s*[<=>])",
+            compact,
+        )
+    )
+    result_language = bool(
+        re.search(
+            r"\b(results? (?:show|showed|demonstrate|demonstrated|found)|we found|compared with|versus|vs\.?|reduced?|decreased?|increased?|improved?|lower(?:ed)?|higher|no significant difference|significant(?:ly)?|was observed|were observed)\b",
+            compact,
+        )
+    )
+    return quantitative_result or result_language
 
 
 def context_preservable_only(*, flags: list[str], claim_text: str) -> bool:
