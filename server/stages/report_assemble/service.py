@@ -100,6 +100,12 @@ class ReportAssembleService:
                 "controversy_reports_controversy_report_writing"
             ],
             controversy_blockers=controversies.get("controversy_report_blockers", []),
+            context_claims=final_claim_extract_outputs[
+                "context_claims_reference_context"
+            ],
+            context_evidences=final_claim_extract_outputs[
+                "context_evidences_reference_context"
+            ],
             final_evidences=final_claim_extract_outputs[
                 "final_evidences_semantic_deduplication"
             ],

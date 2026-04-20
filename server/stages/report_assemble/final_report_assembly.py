@@ -18,6 +18,8 @@ def build_final_report(
     matrix_rows: list[dict[str, Any]],
     controversies: list[dict[str, Any]],
     controversy_blockers: list[dict[str, Any]],
+    context_claims: list[dict[str, Any]],
+    context_evidences: list[dict[str, Any]],
     final_evidences: list[dict[str, Any]],
     confidence_scores: list[dict[str, Any]],
     report_status_override: str | None = None,
@@ -57,6 +59,23 @@ def build_final_report(
     matrix_by_cluster: dict[str, list[dict[str, Any]]] = {}
     for row in matrix_rows:
         matrix_by_cluster.setdefault(str(row.get("cluster_id") or ""), []).append(row)
+    context_claims_by_paper: dict[str, list[dict[str, Any]]] = {}
+    for row in context_claims:
+        context_claims_by_paper.setdefault(str(row.get("paper_id") or ""), []).append(row)
+    context_evidences_by_claim: dict[str, list[dict[str, Any]]] = {}
+    for row in context_evidences:
+        context_evidences_by_claim.setdefault(str(row.get("context_claim_id") or ""), []).append(
+            row
+        )
+    context_section_bundle = _build_context_sections(
+        report_id=report_id,
+        papers=papers,
+        context_claims=context_claims,
+        context_claims_by_paper=context_claims_by_paper,
+        context_evidences=context_evidences,
+        context_evidences_by_claim=context_evidences_by_claim,
+        matrix_rows=matrix_rows,
+    )
     cluster_rank = {
         row["cluster_id"]: index
         for index, row in enumerate(
@@ -100,6 +119,9 @@ def build_final_report(
     elif _contains_non_auditable_controversy(controversies):
         report_status = "blocked"
         failure_reason = "controversy_not_auditable"
+    elif (context_claims or context_evidences) and not context_section_bundle["consumed"]:
+        report_status = "blocked"
+        failure_reason = "formal_context_inputs_not_consumed"
     if report_status_override:
         report_status = report_status_override
     if failure_reason_override:
@@ -108,6 +130,9 @@ def build_final_report(
         f"- papers: {len(papers)}",
         f"- final claims: {len(confidence_scores)}",
         f"- final evidences: {len(final_evidences)}",
+        f"- context claims: {len(context_claims)}",
+        f"- context evidences: {len(context_evidences)}",
+        f"- context sections: {len(context_section_bundle['sections'])}",
         f"- controversy clusters: {len(controversies)}",
         f"- report_status: {report_status}",
         "- note: every listed report section carries claim/evidence/paper refs for audit back-linking.",
@@ -148,6 +173,12 @@ def build_final_report(
                     row["final_evidence_id"] for row in final_evidences
                 ],
                 "cluster_ids": [row["cluster_id"] for row in clusters],
+                "context_claim_ids": [
+                    str(row.get("context_claim_id") or "") for row in context_claims
+                ],
+                "context_evidence_ids": [
+                    str(row.get("context_evidence_id") or "") for row in context_evidences
+                ],
             },
         }
     )
@@ -232,6 +263,10 @@ def build_final_report(
                 },
             }
         )
+    if context_section_bundle["sections"]:
+        lines.extend(context_section_bundle["lines"])
+        lines.append("")
+        section_rows.extend(context_section_bundle["sections"])
     lines.append("## Cluster summaries")
     for order, cluster in enumerate(
         sorted(
@@ -356,6 +391,8 @@ def build_final_report(
                 "matrix_ref": {
                     "row_count": len(matrix_rows),
                     "cluster_rank": cluster_rank,
+                    "context_row_count": len(context_claims),
+                    "context_section_count": len(context_section_bundle["sections"]),
                 },
                 "report_status": report_status,
                 "failure_reason": failure_reason,
@@ -388,3 +425,179 @@ def _contains_non_auditable_controversy(controversies: list[dict[str, Any]]) -> 
         ):
             return True
     return False
+
+
+def _build_context_sections(
+    *,
+    report_id: str,
+    papers: list[dict[str, Any]],
+    context_claims: list[dict[str, Any]],
+    context_claims_by_paper: dict[str, list[dict[str, Any]]],
+    context_evidences: list[dict[str, Any]],
+    context_evidences_by_claim: dict[str, list[dict[str, Any]]],
+    matrix_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    if not context_claims and not context_evidences:
+        return {"lines": [], "sections": [], "consumed": True}
+    paper_by_id = {str(paper.get("paper_id") or ""): paper for paper in papers}
+    matrix_row_ids_by_paper: dict[str, list[str]] = {}
+    for row in matrix_rows:
+        paper_id = str(row.get("paper_id") or "")
+        row_id = str(row.get("row_id") or "")
+        if paper_id and row_id:
+            matrix_row_ids_by_paper.setdefault(paper_id, []).append(row_id)
+    paper_ids = sorted(
+        {
+            *[str(row.get("paper_id") or "") for row in context_claims],
+            *[str(row.get("paper_id") or "") for row in context_evidences],
+        }
+        - {""}
+    )
+    if not paper_ids:
+        return {"lines": [], "sections": [], "consumed": False}
+
+    all_context_claim_ids = sorted(
+        str(row.get("context_claim_id") or "")
+        for row in context_claims
+        if str(row.get("context_claim_id") or "")
+    )
+    all_context_evidence_ids = sorted(
+        str(row.get("context_evidence_id") or "")
+        for row in context_evidences
+        if str(row.get("context_evidence_id") or "")
+    )
+
+    background_lines = [
+        "## Background context",
+        "Context claims are preserved as background/context-only material and are not part of the authoritative final cluster summaries.",
+    ]
+    comparison_lines = [
+        "## Comparison supplements",
+        "The following paper-level context inventory supplements matrix interpretation without changing final stances.",
+    ]
+    supplement_lines = [
+        "## Supplementary context evidence",
+        "Representative context claims and evidence excerpts remain auditable through the refs attached to these sections.",
+    ]
+
+    supplement_claim_ids: list[str] = []
+    supplement_evidence_ids: list[str] = []
+    comparison_matrix_row_ids: list[str] = []
+    for paper_id in paper_ids:
+        title = str(paper_by_id.get(paper_id, {}).get("title") or paper_id)
+        paper_context_claims = sorted(
+            context_claims_by_paper.get(paper_id, []),
+            key=lambda row: (
+                str(row.get("claim_role") or ""),
+                str(row.get("claim_text") or ""),
+            ),
+        )
+        paper_context_claim_ids = [
+            str(row.get("context_claim_id") or "")
+            for row in paper_context_claims
+            if str(row.get("context_claim_id") or "")
+        ]
+        paper_context_evidences = [
+            evidence
+            for claim in paper_context_claims
+            for evidence in context_evidences_by_claim.get(
+                str(claim.get("context_claim_id") or ""), []
+            )
+        ]
+        paper_context_evidence_ids = [
+            str(row.get("context_evidence_id") or "")
+            for row in paper_context_evidences
+            if str(row.get("context_evidence_id") or "")
+        ]
+        background_lines.append(
+            f"- {title}: {len(paper_context_claim_ids)} context claims, {len(paper_context_evidence_ids)} context evidences preserved outside authoritative final."
+        )
+        comparison_matrix_row_ids.extend(matrix_row_ids_by_paper.get(paper_id, []))
+        comparison_lines.append(
+            f"- {title}: matrix_rows={len(matrix_row_ids_by_paper.get(paper_id, []))}, context_claims={len(paper_context_claim_ids)}."
+        )
+        for claim in paper_context_claims[:3]:
+            claim_id = str(claim.get("context_claim_id") or "")
+            supplement_claim_ids.append(claim_id)
+            claim_text = " ".join(str(claim.get("claim_text") or "").split())
+            claim_role = str(claim.get("claim_role") or "")
+            supplement_lines.append(f"- {title} [{claim_role}]: {claim_text}")
+            for evidence in context_evidences_by_claim.get(claim_id, [])[:2]:
+                evidence_id = str(evidence.get("context_evidence_id") or "")
+                supplement_evidence_ids.append(evidence_id)
+                quote = " ".join(
+                    str(
+                        evidence.get("exact_quote")
+                        or evidence.get("content")
+                        or ""
+                    ).split()
+                )
+                location = str(evidence.get("location") or "")
+                supplement_lines.append(
+                    f"  - evidence ({location or 'location:unknown'}): {quote[:280]}"
+                )
+
+    sections = [
+        {
+            "section_id": str(uuid4()),
+            "report_id": report_id,
+            "section_type": "background_context",
+            "section_order": 4,
+            "title": "Background context",
+            "body": "\n".join(background_lines[1:]),
+            "refs": {
+                "paper_ids": paper_ids,
+                "context_claim_ids": all_context_claim_ids,
+                "context_evidence_ids": all_context_evidence_ids,
+            },
+        },
+        {
+            "section_id": str(uuid4()),
+            "report_id": report_id,
+            "section_type": "comparison_context",
+            "section_order": 5,
+            "title": "Comparison supplements",
+            "body": "\n".join(comparison_lines[1:]),
+            "refs": {
+                "paper_ids": paper_ids,
+                "context_claim_ids": all_context_claim_ids,
+                "context_evidence_ids": all_context_evidence_ids,
+                "matrix_row_ids": sorted(set(comparison_matrix_row_ids)),
+            },
+        },
+        {
+            "section_id": str(uuid4()),
+            "report_id": report_id,
+            "section_type": "supplement_context",
+            "section_order": 6,
+            "title": "Supplementary context evidence",
+            "body": "\n".join(supplement_lines[1:]),
+            "refs": {
+                "paper_ids": paper_ids,
+                "context_claim_ids": all_context_claim_ids,
+                "context_evidence_ids": all_context_evidence_ids,
+                "highlight_context_claim_ids": sorted(set(supplement_claim_ids)),
+                "highlight_context_evidence_ids": sorted(set(supplement_evidence_ids)),
+            },
+        },
+    ]
+    consumed = bool(
+        sections
+        and {
+            *sections[0]["refs"]["context_claim_ids"],
+            *sections[1]["refs"]["context_claim_ids"],
+            *sections[2]["refs"]["context_claim_ids"],
+        }
+        == set(all_context_claim_ids)
+        and {
+            *sections[0]["refs"]["context_evidence_ids"],
+            *sections[1]["refs"]["context_evidence_ids"],
+            *sections[2]["refs"]["context_evidence_ids"],
+        }
+        == set(all_context_evidence_ids)
+    )
+    return {
+        "lines": [*background_lines, "", *comparison_lines, "", *supplement_lines],
+        "sections": sections,
+        "consumed": consumed,
+    }
